@@ -1761,6 +1761,22 @@
             "provisions outside the closure",
             "versions after the pinned date"
           ]
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, independent blind bilingual verification run (4 sittings of 26 rules, EN and FR; same-family second-reading), Google Gemini google/gemini-4-neon (contributed run, gdevenyi); docs/rules-blocks.json on main records drafter as Google Gemini (Antigravity)",
+          "date": "2026-12-11",
+          "sourceVersion": "Old Age Security Act (O-9), Justice Canada XML snapshot 37bd482 (2026-12-11), lims:pit-date 2025-10-01 (matches block pin), lims:current-date 2025-10-14, English and French",
+          "scope": "104 of 104 rules, 832 of 832 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust) on post-PR-#38 rules, each wrong, missing, and contestable verdict mechanically anchored to a verbatim substring of official O-9.xml (0 anchor failures)",
+          "found": "72 of 104 rules ok on every field (32 with findings); 787 ok, 13 wrong, 14 missing, 18 contestable across 832 fields (3.25% wrong/missing rate, 5.41% raw non-ok rate; 0 anchor failures). Bilingual pass (all 104 rules): 75 agree, 23 diverge-shared-meaning, 6 diverge-escalate. Headline defects on post-PR-#38 rules: OAS-11-7(e) omits 'the pensioner is a person in respect of whom' in statement and conditions; OAS-11-2 (prohibition) drops 'unless' in conditions, inverting polarity; OAS-15-6.1(b) omits mandatory prior s. 15(3)(b) direction prerequisite in statement and conditions; OAS-15-3.1B and OAS-15-3.3B narrow Ministerial cancellation powers to continued directions; OAS-12-2 omits cpiRatio numerator/denominator orientation; OAS-13 omits three operative conditions limits/carve-outs and carries surplus OAS-2-INCOME defLink; OAS-2-INCOME narrows provincial pension plans to 'QPP' and Canada Recovery Benefits Act to 'CRB' and recasts para. (e) deductibility; OAS-2-INCOME-D recasts s. 121 deductibility; OAS-2-PENSION cites Part I as ss. 3-9 instead of ss. 3-9.3; OAS-12.1-1B statement recasts payability as receipt; OAS-15-3 statement narrows dwelling test; OAS-18 formula collapses opposite (a)/(b) norms via magnitude-sorted variables; 4 missing $4 rounding-multiple amounts (OAS-12.1-1A..2B); 1 missing deeming edge (OAS-15-5.1); 4 FR-enacted defLinks (OAS-11-4, OAS-15-2.2, OAS-15-3, OAS-15-4.1). 18 escalations (6 diverge-escalate bilingual conflicts including OAS-12-6-B/C2, OAS-14-6, OAS-15-2, OAS-17, OAS-18, plus bare-subtraction floor questions on OAS-12-5, OAS-12-6-B, OAS-12.1-1A..2B and additive baseSupp=0 questions on OAS-12-1.1/1.2); 36 gap calls; 1 guidance note. Confirms PR #38 cleanly resolved 14 of PR #37's 19 defects. No rule was changed by this run.",
+          "artifact": "verifications/oas-gis/google-gemini-4-neon-2026-12-11.md and verifications/oas-gis/google-gemini-4-neon-2026-12-11.json",
+          "notChecked": [
+            "French version: checked across all 104 encoded rules (75 agree, 23 diverge-shared-meaning, 6 diverge-escalate); French texts of unencoded provisions outside the closure were not checked",
+            "case law: outside the packet by design",
+            "guidance divergence: ESDC / Service Canada administrative guidance was not consulted",
+            "provisions outside the closure: Old Age Security Act Part I (ss. 3-9.3, oas-pension), Part III (ss. 19-26, oas-allowance), Part IV (ss. 26.1-47, oas-general-recovery), Old Age Security Regulations, and external statutes (Income Tax Act, Canada Pension Plan, Employment Insurance Act, Immigration and Refugee Protection Act, Statistics Act, Corrections and Conditional Release Act, Family Allowances Act, Veterans Well-being Act)",
+            "versions after the pinned date (lims:pit-date 2025-10-01)"
+          ]
         }
       ],
       "dependsOn": [
