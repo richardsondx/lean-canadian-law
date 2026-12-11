@@ -1,0 +1,1676 @@
+{
+  "run": {
+    "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+    "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The block's registry notes record the drafter's family, but because this runner's family is undeclared, whether it is a different family cannot be established. Filed as second-reading, not cross-family-judge.",
+    "modelFamily": "unknown (Grok Bot)",
+    "model": "unknown",
+    "date": "2026-12-11",
+    "block": "csfa-forgiveness-recovery",
+    "statementHash": "stmt-08596f14 (as recorded in the block's registry notes; not recomputed)",
+    "sourceVersion": "Canada Student Financial Assistance Act (S-22.7), lims current-date 2026-03-31, point-in-time date 2026-03-26, justicecanada/laws-lois-xml snapshot 855cdfc (Laws Site Update 2026-11-16), English and French",
+    "repoCommitJudged": "37d60637b390e3d6c564b89df2aefb85d32ffcf5",
+    "packets": "Assembled from results/csfa-forgiveness-recovery-rules.json and tools/rules_csfa-forgiveness-recovery.py, against the full English and French text of ss. 2(1), 2(2), 9.2, 10, 10.1, 11, 11.1, 16.01, 16.02 and 16.03 extracted from the pinned XML (eng/acts/S-22.7.xml, fra/lois/S-22.7.xml); docs/error-patterns.md and docs/rule-shape.md.",
+    "relationToEarlierRuns": "Third independent reading. No earlier Grok Bot run exists for this block. The two earlier runs (2026-12-10) were opened only after every verdict in perRule was written. Disagreements are listed in 'disagreements'; points conceded on review do not change the blind verdicts."
+  },
+  "mechanical": {
+    "tools/rules_csfa-forgiveness-recovery.py": "S-22.7 csfa-forgiveness-recovery: 41 rules (27 definitions), 1 override edges (0 resolved inside the block, 1 marked unencoded), 1 combination theorems; all quote, override-words and section checks pass. A fresh render produced no diff against the committed files.",
+    "lake build CaLaw": "Build completed successfully (72 jobs), Lean 4.23.0, LEAN_NUM_THREADS=2",
+    "lake env lean CaLaw/Rules/CsfaForgivenessRecovery.lean": "exit 0, no errors",
+    "grep sorry|native_decide in CaLaw/": "no matches",
+    "tools/check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only)",
+    "tools/check_counts.py": "COUNTS CHECK PASSED",
+    "tools/check_design_rules.py": "9 warning(s), 0 error(s); none concerns csfa-forgiveness-recovery",
+    "tools/comparators.py": "0 formula rules, 0 unaccounted items",
+    "CI smoke shards": "sh tools/check-shard.sh over Gen/en-acts-01, en-acts-02, en-acts-13, fr-acts-01, fr-acts-13, en-regs-05, fr-regs-05 (the lean.yml list): all 7 pass"
+  },
+  "accounting": {
+    "command": "tools/accounting.py --rules results/csfa-forgiveness-recovery-rules.json --xml src-data/laws-lois-xml/eng/acts/S-22.7.xml",
+    "result": "41 rules, 2 unaccounted items (exit 1): CSFA-10-1A D1 'lender' and D1 'minister' unlinked. Both terms occur only in the s. 10(1) payment branch, which CSFA-10-1B encodes and links. This is the shared-provision-text attribution limit; recorded, not re-decided. Accounting did not flag CSFA-11-B's missing severe permanent disability link (D-1 below), which this run found by reading."
+  },
+  "totals": {
+    "rulesJudged": 41,
+    "rulesTotal": 41,
+    "fieldsJudged": 328,
+    "ok": 327,
+    "wrong": 0,
+    "contestable": 0,
+    "missing": 1,
+    "byField": {
+      "kind": {
+        "ok": 41
+      },
+      "actor": {
+        "ok": 41
+      },
+      "statement": {
+        "ok": 41
+      },
+      "conditions": {
+        "ok": 41
+      },
+      "amounts": {
+        "ok": 41
+      },
+      "formula": {
+        "ok": 41
+      },
+      "overrides": {
+        "ok": 41
+      },
+      "defLinks": {
+        "ok": 40,
+        "missing": 1
+      }
+    },
+    "distinctDefects": 1,
+    "rulesRightOnEveryField": 40
+  },
+  "defects": [
+    {
+      "id": "D-1",
+      "rules": [
+        "CSFA-11-B"
+      ],
+      "fields": [
+        "defLinks"
+      ],
+      "class": "missing definition link (inconsistent with the parallel CSFA-10-1B treatment)",
+      "summary": "CSFA-11-B links every other term of the s. 11 trigger it depends on, but not CSFA-2-SEVERE-PERMANENT-DISABILITY.",
+      "anchor": "by reason of the borrower’s severe permanent disability, is unable to repay the student loan and will never be able to repay it"
+    }
+  ],
+  "contestable": [],
+  "gapCalls": [
+    {
+      "id": "G1",
+      "rules": "all 22 s. 2(2) definition rules and every operative rule using them",
+      "what": "The meanings of the s. 2(2) terms (borrower, student loan, severe permanent disability, underserved rural or remote community, the 13 occupation terms, and others)",
+      "where": "Canada Student Financial Assistance Regulations (outside the packet)",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "id": "G2",
+      "rules": "CSFA-16.01 (and CSFA-10.1-1, -10.1-2, CSFA-11.1)",
+      "what": "Whether the regulatory meaning of 'student loan' reaches every loan made under a s. 6.1 agreement. s. 16.01 uses the defined term in English, while ss. 10.1 and 11.1 say 'loan', and the French s. 16.01 says 'prêt'.",
+      "where": "Regulations under s. 2(2); s. 6.1 (outside the closure)",
+      "limits": [
+        "statement"
+      ]
+    },
+    {
+      "id": "G3",
+      "rules": "CSFA-10-1B, CSFA-11-B",
+      "what": "The amounts payable under s. 5(a)(iii)",
+      "where": "s. 5 (outside the closure)",
+      "limits": [
+        "amounts"
+      ]
+    },
+    {
+      "id": "G4",
+      "rules": "CSFA-10-1A, CSFA-10-1B, CSFA-10-2",
+      "what": "Which student loans are 'prescribed by regulations made under paragraph 15(1)(j)'",
+      "where": "s. 15(1)(j) regulations",
+      "limits": [
+        "conditions"
+      ]
+    },
+    {
+      "id": "G5",
+      "rules": "CSFA-16.01",
+      "what": "'full age' (age of majority)",
+      "where": "provincial law",
+      "limits": [
+        "conditions"
+      ]
+    },
+    {
+      "id": "G6",
+      "rules": "CSFA-2-LENDER, CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION, CSFA-2-PRESCRIBED",
+      "what": "Bank Act 'financial institution'; Canada Student Loans Act 'specified educational institution'; s. 3(1) designation; s. 2(3) prescribed terms",
+      "where": "outside the closure",
+      "limits": [
+        "statement"
+      ]
+    },
+    {
+      "id": "G7",
+      "rules": "CSFA-10-2",
+      "what": "The coming-into-force day of s. 10(2), which is not stated in the rule. In the pinned XML, s. 10.1's date (2005-06-29) is recorded for the section and both subsections.",
+      "where": "amending Act and XML lims attributes",
+      "limits": [
+        "conditions"
+      ]
+    }
+  ],
+  "escalations": [],
+  "guidanceNotes": [],
+  "bilingualNotes": [
+    {
+      "rule": "CSFA-9.2-3",
+      "note": "EN 'a student loan made by the lender' vs FR 'une créance correspondant à un prêt d’études' (no origination limit). The French is wider; the rule follows the narrower shared English meaning. Not escalated."
+    },
+    {
+      "rule": "CSFA-16.01",
+      "note": "EN defined 'student loan' vs FR generic 'prêt'. See G2. Not escalated."
+    },
+    {
+      "rule": "CSFA-10.1-2",
+      "note": "EN 'this section' vs FR 'paragraphe (1)'. The same in-force date (2005-06-29) is recorded for s. 10.1 and its subsections, so no field turns on it."
+    },
+    {
+      "rule": "CSFA-10-1B, CSFA-11-B",
+      "note": "FR 'effectue le paiement visé au sous-alinéa 5a)(iii)' does not repeat 'to the lender'; the payee follows from s. 5(a)(iii)."
+    },
+    {
+      "rule": "CSFA-2-PRESCRIBED",
+      "note": "The French s. 2(1) marks the definition '(Version anglaise seulement)'."
+    },
+    {
+      "rule": "CSFA-2-MINISTER, CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION",
+      "note": "Wording differences ('chargé ... de l’application'; 'agréé ... ou au sens de la Loi fédérale sur les prêts aux étudiants') with no effect on the encoded meaning."
+    },
+    {
+      "rule": "CSFA-10-2, CSFA-10.1-2",
+      "addedAfterComparison": true,
+      "note": "The French opens both subsections with 'Toutefois', which marks them as exceptions to the respective subsection (1). The English has no such marker. Missed in the blind pass; see disagreements."
+    }
+  ],
+  "versionDrift": {
+    "checked": "Every section in the block, English and French, compared between snapshot 855cdfc and the latest snapshot 37bd482 (Laws Site Update 2026-12-11).",
+    "result": "no textual change in any compared provision in either language"
+  },
+  "perRule": {
+    "CSFA-2-MINISTER": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches 'such member of the Queen’s Privy Council for Canada as may be designated by the Governor in Council as the Minister for the purposes of this Act'."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both limbs (Privy Council member; Governor in Council designation) carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term used."
+      },
+      "bilingual": "agree in effect: the French reads 'chargé par le gouverneur en conseil de l’application de la présente loi' (charged with administering the Act) where the English says 'designated ... as the Minister for the purposes of this Act'. Same designation either way; no field turns on it."
+    },
+    "CSFA-2-LENDER": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Carries both classes and the s. 5 agreement requirement; the unencoded s. 5 and Bank Act are marked."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both conditions carried; 'party to an agreement with the Minister entered into under section 5'."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links CSFA-2-MINISTER, the one encoded term used."
+      },
+      "bilingual": "agree: 'institution financière au sens de la Loi sur les banques ou autre personne morale qui est partie à un accord conclu avec le ministre en vertu de l’article 5'."
+    },
+    "CSFA-2-PRESCRIBED": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Both branches (forms: Minister; otherwise: regulations) carried."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both branches carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links CSFA-2-MINISTER."
+      },
+      "bilingual": "English only: the French s. 2(1) marks this definition '(Version anglaise seulement)', and the French text uses 'réglementaire' or 'prévu par règlement' directly. No divergence turns on it."
+    },
+    "CSFA-2-QUALIFYING-STUDENT": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "All three conjunctive paragraphs (status, enrolment, intention) carried, including 'if it is financially possible for that person to do so'."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Paragraphs (a) to (c) carried verbatim in substance."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links all five encoded terms used: designated educational institution, full-time student, part-time student, period of studies, post-secondary school level."
+      },
+      "bilingual": "agree: 'à la fois' confirms the conjunctive test; (c) 'a l’intention de suivre ... s’il a les moyens financiers pour le faire'."
+    },
+    "CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Definition."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Designation under s. 3(1), plus the inclusion of a CSLA 'specified educational institution'."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "The two alternatives carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term used ('institution of learning' is undefined)."
+      },
+      "bilingual": "agree in effect: the French reads 'agréé conformément au paragraphe 3(1) ou au sens de la Loi fédérale sur les prêts aux étudiants'. The French uses 'agréé' for the CSLA limb where the English uses 'specified', the CSLA's own term. The same class is meant."
+    },
+    "CSFA-2-BORROWER": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'borrower' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-STUDENT-LOAN": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'student loan' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-FINANCIAL-ASSISTANCE": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'financial assistance' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-SEVERE-PERMANENT-DISABILITY": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'severe permanent disability' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-UNDERSERVED-COMMUNITY": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'underserved rural or remote community' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-FAMILY-PHYSICIAN": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'family physician' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-NURSE": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'nurse' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-NURSE-PRACTITIONER": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'nurse practitioner' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-EARLY-CHILDHOOD-EDUCATOR": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'early childhood educator' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-DENTIST": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'dentist' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-DENTAL-HYGIENIST": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'dental hygienist' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-PHARMACIST": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'pharmacist' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-MIDWIFE": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'midwife' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-TEACHER": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'teacher' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-SOCIAL-WORKER": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'social worker' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-PSYCHOLOGIST": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'psychologist' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-PERSONAL-SUPPORT-WORKER": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'personal support worker' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-PHYSIOTHERAPIST": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'physiotherapist' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-FULL-TIME-STUDENT": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'full-time student' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-PART-TIME-STUDENT": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'part-time student' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-PERIOD-OF-STUDIES": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'period of studies' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-2-POST-SECONDARY-SCHOOL-LEVEL": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "s. 2(2) assigns the term's meaning to the regulations; carried as a definition by cross-reference."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Definition: 'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "'post-secondary school level' appears in the s. 2(2) list ('have the meanings assigned by the regulations'). The 'Used in' pointer was checked against the block's provisions and is accurate."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded term is used in the definition itself; the regulatory meaning is a marked gap."
+      },
+      "bilingual": "agree: the French s. 2(2) list carries the counterpart term, and both lists have the same 28 entries."
+    },
+    "CSFA-9.2-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Power: 'The Minister may forgive'."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Minister'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Carries the prescribed conditions, 'begins to work in an underserved rural or remote community', and the 13 occupations (a) to (m); correctly records that no amount is fixed."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "All four conditions carried; the occupation list is complete (13 paragraphs)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links every encoded term used, including all 13 occupation terms and 'prescribed'."
+      },
+      "bilingual": "agree: 'Le ministre peut dispenser du remboursement d’une somme à l’égard de son prêt d’études'; the French list a) to m) matches the English list."
+    },
+    "CSFA-9.2-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "applicationGate: the subsection fixes when the 9.2(1) forgiveness takes effect ('takes effect on the prescribed day'). This reading of the stage 1 kind ('a provision that fixes when another rule applies') holds for a commencement-of-effect rule; there are no gating words for an edge to sit on."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Act'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches 'The forgiveness takes effect on the prescribed day.'"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words ('subject to', 'only if') in the subsection, so no edge is required."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links CSFA-2-PRESCRIBED."
+      },
+      "bilingual": "agree: 'La dispense prend effet le jour prévu par règlement.'"
+    },
+    "CSFA-9.2-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Power: 'may enter into an agreement'."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Minister'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches the English text, including 'made by the lender'."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "All three carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Minister, lender and student loan linked."
+      },
+      "bilingual": "diverge, not escalated: the English limits the purchase to 'a student loan made by the lender'. The French reads 'le rachat d’une créance correspondant à un prêt d’études', which has no 'made by the lender' limit, and 'tout prêteur'. The French is wider. The shared meaning is the narrower English, and the rule follows it. The divergence is not recorded in the rule; it is noted here so a later pass can record it."
+    },
+    "CSFA-10-1A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Exemption: the borrower is taken out of the repayment obligations ('All obligations ... terminate')."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The borrower of a s. 15(1)(j)-prescribed student loan."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches the termination branch of s. 10(1)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Borrower, student loan and prescribed linked. Accounting flags 'lender' and 'Minister' unlinked here (D1), but both occur only in the payment branch, which CSFA-10-1B encodes and links. This is the shared-provision-text attribution limit the tool documents. Recorded, not re-decided."
+      },
+      "bilingual": "agree: 'les obligations de l’emprunteur s’éteignent au décès de celui-ci'."
+    },
+    "CSFA-10-1B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Duty: 'shall pay'."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Minister'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches 'in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii)'; s. 5(a)(iii) marked unencoded."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Trigger and measure carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links the payment branch's terms (Minister, lender) and the trigger's (borrower, student loan, prescribed)."
+      },
+      "bilingual": "agree in effect: the French 'le ministre effectue le paiement visé au sous-alinéa 5a)(iii)' does not repeat 'to the lender'; the payee follows from s. 5(a)(iii). No field turns on it."
+    },
+    "CSFA-10-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Exemption (transitional termination)."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "A borrower who died before s. 10(2) came into force."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches the subsection; correctly records that termination falls on the coming-into-force day, not the day of death."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "All three carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Borrower, student loan and prescribed linked ('such a student loan')."
+      },
+      "bilingual": "agree: 'avant la date d’entrée en vigueur du présent paragraphe'."
+    },
+    "CSFA-10.1-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "A borrower of a s. 6.1 loan."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches s. 10.1(1); the text says 'a loan', not 'student loan', and the rule follows it."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Borrower linked; 'loan' is not a defined term."
+      },
+      "bilingual": "agree: 'Dans le cas d’un prêt consenti sous le régime de l’article 6.1, les obligations de l’emprunteur s’éteignent'."
+    },
+    "CSFA-10.1-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Exemption (transitional)."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "A borrower who died before s. 10.1 came into force."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Follows the English 'before this section comes into force'."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "All three carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Borrower linked."
+      },
+      "bilingual": "diverge in wording, no effect: the English says 'before this section comes into force' and the French says 'avant la date d’entrée en vigueur du paragraphe (1)'. In the pinned XML, s. 10.1 and both of its subsections carry the same lims:inforce-start-date (2005-06-29), so the two references name the same day and no field turns on the difference."
+    },
+    "CSFA-11-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Exemption: the borrower is taken out of the lender's rights against them."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The borrower is the class taken out of the charge, which fits the exemption kind. The lender's rights are what terminate, and the statement says so."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches s. 11, including the Minister's satisfaction test, the information limb, 'unable to repay ... and will never be able to repay it', and the correct note that the section terminates the lender's rights rather than the borrower's other obligations."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links lender, borrower, student loan, Minister, severe permanent disability and prescribed."
+      },
+      "bilingual": "agree: 'les droits du prêteur à l’égard de l’emprunteur s’éteignent lorsque ... le ministre est convaincu que ce dernier ... ne peut et ne pourra jamais rembourser son prêt'."
+    },
+    "CSFA-11-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Duty: 'shall pay'."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Minister'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches the payment branch of s. 11."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Trigger and measure carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "missing",
+        "reason": "The rule links every other term of the s. 11 trigger it depends on (lender, borrower, student loan, Minister, prescribed), as CSFA-10-1B does for s. 10(1). It does not link CSFA-2-SEVERE-PERMANENT-DISABILITY, and the termination this duty is conditioned on turns on that term.",
+        "anchor": "by reason of the borrower’s severe permanent disability, is unable to repay the student loan and will never be able to repay it",
+        "anchorLang": "en"
+      },
+      "bilingual": "agree: 'le ministre effectue alors le paiement visé au sous-alinéa 5a)(iii)'."
+    },
+    "CSFA-11.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Exemption."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "A borrower of a s. 6.1 loan."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches s. 11.1 ('All obligations of a borrower', not lender's rights, which is correctly different from s. 11)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Borrower, Minister, severe permanent disability linked."
+      },
+      "bilingual": "agree."
+    },
+    "CSFA-16.01": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Power: recovery by the Minister ('is recoverable by the Minister'; French 'Le ministre peut recouvrer')."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Minister'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Carries the minority, the s. 6.1 agreement, the interest and the full-age fiction; the 'full age' gap is marked."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "All three carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "One deeming edge on 'as though the borrower had been of full age at the time the agreement was entered into', never encoded by convention; correct."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Student loan, borrower and Minister linked."
+      },
+      "bilingual": "diverge, not escalated: the English uses the defined term 'A student loan' (s. 2(2), meaning assigned by the regulations), where ss. 10.1 and 11.1 say only 'a loan' for s. 6.1 loans. The French says 'un prêt consenti à un emprunteur mineur', which has no 'prêt d’études'. Whether the regulatory meaning of 'student loan' reaches every s. 6.1 loan cannot be settled from the packet (gap call G2). The English is at most narrower, and the rule follows it."
+    },
+    "CSFA-16.02": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Power: 'may ... waive'."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Minister'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Carries the application, the undue-hardship purpose, and both waivable requirements (a) and (b)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "All four carried; (a) and (b) as alternatives."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Qualifying student, borrower and Minister linked."
+      },
+      "bilingual": "agree: 'pour éviter qu’un préjudice injustifié ne soit causé'; (b) 'les modalités — de forme et autres —' renders 'form or manner'."
+    },
+    "CSFA-16.03": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Power: 'may take remedial action'."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "'the Minister'."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Carries the satisfaction test, the error in administration, and the restorative measure."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Both carried."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in the text."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Minister and financial assistance linked."
+      },
+      "bilingual": "agree."
+    }
+  },
+  "disagreements": [
+    {
+      "rule": "CSFA-10-2",
+      "field": "overrides",
+      "thisRun": "ok",
+      "google-gemini-4-neon-2026-12-10": "wrong",
+      "openai-gpt-6-2026-12-10": "ok",
+      "note": "Gemini: wrong (exception edge to 10(1), citing the French 'Toutefois'). This run: ok blind, and that verdict stands on the English, which has no override words. Conceded on review: the blind bilingual note for s. 10 missed that the French opens 10(2) with 'Toutefois', which marks it as an exception to 10(1). That is a bilingual fact worth recording. Whether it needs an edge, given there are no English override words, is contestable, not wrong."
+    },
+    {
+      "rule": "CSFA-10.1-2",
+      "field": "overrides",
+      "thisRun": "ok",
+      "google-gemini-4-neon-2026-12-10": "wrong",
+      "openai-gpt-6-2026-12-10": "ok",
+      "note": "Gemini: wrong (exception edge, French 'Toutefois'). Same position as CSFA-10-2: ok blind on the English; the French 'Toutefois' is conceded as a missed bilingual note; an edge is at most contestable."
+    },
+    {
+      "rule": "CSFA-11-A",
+      "field": "actor",
+      "thisRun": "ok",
+      "google-gemini-4-neon-2026-12-10": "wrong",
+      "openai-gpt-6-2026-12-10": "contestable",
+      "note": "Gemini: wrong; GPT-6: contestable. This run: ok. An exemption's actor is the class taken out of the charge, and s. 11 takes the borrower out of the lender's rights. The statement already says it is the lender's rights that terminate. All three runs agree on the facts; they differ only on how the actor field should be read."
+    },
+    {
+      "rule": "CSFA-11-B",
+      "field": "defLinks",
+      "thisRun": "missing",
+      "google-gemini-4-neon-2026-12-10": "wrong",
+      "openai-gpt-6-2026-12-10": "ok",
+      "note": "Gemini: wrong; GPT-6: ok blind (supported adding the link after comparison). This run: missing (blind). All three now agree in substance that CSFA-2-SEVERE-PERMANENT-DISABILITY should be linked; the grading differs."
+    },
+    {
+      "rule": "CSFA-9.2-2",
+      "field": "overrides",
+      "thisRun": "ok",
+      "google-gemini-4-neon-2026-12-10": "wrong",
+      "openai-gpt-6-2026-12-10": "ok",
+      "note": "Gemini: wrong (gate has no edge to 9.2(1)); GPT-6: ok blind, later called it a graph-representation question. This run: ok. Subsection 9.2(2) has no override words ('subject to', 'only if', 'despite'), so there is nothing to anchor an edge on. The tie to 9.2(1) is carried by 'The forgiveness' in the statement. If the project wants every gate joined to its gated rule regardless of wording, that is a convention change for docs/rule-shape.md, not a text defect."
+    }
+  ],
+  "notChecked": [
+    "French version: covered for every encoded provision (full text, both languages); the 6 s. 2(2) terms not encoded in this block were compared only as list entries.",
+    "case law: outside the packet by design; no escalation needed it.",
+    "guidance divergence: no ESDC or CSFA program guidance consulted.",
+    "provisions outside the closure: the Canada Student Financial Assistance Regulations, ss. 2(3), 3(1), 5, 6.1 and 15(1)(j), the Bank Act, the Canada Student Loans Act and provincial age-of-majority law (gap calls G1 to G7).",
+    "versions after the pinned date: partly. The block's provisions are unchanged through snapshot 37bd482 (2026-12-11); amendments not yet consolidated were not checked.",
+    "Golden fact patterns (Layer 2): the block has none.",
+    "Statement hash stmt-08596f14: not recomputed."
+  ]
+}
