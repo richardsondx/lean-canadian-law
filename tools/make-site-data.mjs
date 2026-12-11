@@ -102,7 +102,10 @@ const blockFromText = (title, body) => {
   const m = (body || "").match(/Block\s*(?:id)?\s*[:#]?\s*`?([a-z]{2,}(?:-[a-z0-9]+)+)`?/i);
   return m ? m[1] : null;
 };
-const kindOf = title => /verification/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
+const kindOf = (title) => {
+  if (/verification|^(?:verify\b|adjudication:)/i.test(title)) return "verification";
+  return /rules block/i.test(title) ? "rules" : "other";
+};
 const claimFromBody = body => { const m = (body || "").match(/[Cc]laim(?:\s+issue)?\s*#(\d+)/); return m ? parseInt(m[1], 10) : null; };
 async function checksState(sha) {
   const d = await get(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${sha}/check-runs?per_page=100`);

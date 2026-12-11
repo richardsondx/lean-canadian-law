@@ -15,6 +15,20 @@ Each entry: what the pattern is, one real instance with its
 citation, and the mechanical check that catches it where one
 exists.
 
+## Contributor credit patterns
+
+### Verification work dropped by a title classifier
+
+The site assigns verification credit from pull-request titles.
+A classifier that recognized `Verification` missed merged records
+with titles beginning `Verify` or `Adjudication:`. The affected
+rows appeared as `other` and were omitted from contributor check
+counts. Instance: [finding #602](https://github.com/richardsondx/lean-canadian-law/issues/602)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/602#issuecomment-7627540732).
+Check: replay actual merged verification rows with each supported
+title form and confirm that their blocks appear in `checksRun`.
+Use a rules-block title and an infrastructure title as controls.
+
 ## Structural layer patterns (from CORRECTIONS.md and the model audit)
 
 ### 1. Reprint blocks charged to the host Act
