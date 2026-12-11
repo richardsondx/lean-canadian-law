@@ -1396,10 +1396,10 @@ DATA = [
     ),
     rule(
         "OAS-15-6.1", "15(6.1)", "15", "definition", "the Act",
-        "For a payment period commencing after June 30, 1999, where an applicant (a) did not have a spouse/common-law partner immediately before a particular month but has one at the end of that month, (b) ceases to meet involuntary-separation conditions under paragraph 15(3)(b), or (c) ceases to be separated under subsection 15(4.1), the supplement shall be calculated, for any month after the month in which the person began to have a spouse or common-law partner, as though they had a spouse or common-law partner on the last day of the previous payment period. (Note: s. 15(6) is repealed; the statutory text in both EN and FR omits separate trigger-month wording for paras. (b) and (c).)",
+        "For a payment period commencing after June 30, 1999, where an applicant (a) did not have a spouse/common-law partner immediately before a particular month but has one at the end of that month, (b) is a person in respect of whom a direction is made under subsection 15(3) based on paragraph 15(3)(b) who no longer meets the conditions set out in that paragraph, or (c) ceases to be separated under subsection 15(4.1), the supplement shall be calculated, for any month after the month in which the person began to have a spouse or common-law partner, as though they had a spouse or common-law partner on the last day of the previous payment period. (Note: s. 15(6) is repealed; the statutory text in both EN and FR omits separate trigger-month wording for paras. (b) and (c).)",
         conditions=[
             "payment period commences after June 30, 1999",
-            "(a) did not have a spouse or common-law partner immediately before a particular month in the payment period but has one at the end of that month, OR (b) no longer meets s. 15(3)(b) conditions, OR (c) ceases to be separated from their spouse under s. 15(4.1)",
+            "(a) did not have a spouse or common-law partner immediately before a particular month in the payment period but has one at the end of that month, OR (b) a direction is made under subsection 15(3) based on paragraph 15(3)(b) in respect of the person and the person no longer meets the conditions set out in that paragraph, OR (c) ceases to be separated from their spouse under s. 15(4.1)",
             "applies to any month after the month in which the person began to have a spouse or common-law partner",
         ],
         overrides=[
