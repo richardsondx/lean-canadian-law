@@ -440,8 +440,8 @@ DATA = [
     ),
     rule(
         "ETA-123-SERVICE", "123(1)", "123", "definition", "the Act",
-        "In section 121, Part IX and Schedules V to X, “service” means anything other than (a) property, (b) money, and (c) anything supplied to an employer by a person who is or agrees to become an employee in the course of or in relation to the office or employment ('money', 'employee', 'employer', and 'office' are outside this block).",
-        conditions=["excludes (a) property, (b) money, and (c) employee services supplied to an employer in relation to office or employment"],
+        "In section 121, Part IX and Schedules V to X, “service” means anything other than (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person ('money', 'employee', 'employer', and 'office' are outside this block).",
+        conditions=["excludes (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person"],
         quote="service means anything other than (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person;",
         def_links=["ETA-123-PROPERTY", "ETA-123-SUPPLY", "ETA-123-PERSON"],
     ),
