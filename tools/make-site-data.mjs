@@ -297,7 +297,7 @@ finishedEvents.sort((a, b) => (a.date === b.date ? 0 : a.date ? (b.date ? (a.dat
 
 // --- contributors: landed work from merged PRs, in-flight work from
 // open PRs and claim issues, one entry per person ---
-const allClosed = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`) || [];
+const allClosed = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`);
 const allMerged = allClosed.filter(p => p.merged_at);
 const rulesByBlock = new Map(blocks.map(b => [b.id, b.rules]));
 const people = new Map();
