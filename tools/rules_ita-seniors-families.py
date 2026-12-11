@@ -967,6 +967,12 @@ DATA = [
             "(c) for a qualifying individual age 65+ before year-end, claimed s. 118(1)(b) or s. 118(1)(d) for a listed relative (EN followed over FR 'particulier déterminé' anomaly), OR could have claimed under cumulative assumptions (A) zero income AND (B) unmarried/not in CLP for (b) AND (C) infirm for s. 118(6) dependant under (d)",
         ],
         overrides=[
+            edge("exception", "118.3(1)",
+                 "or would be if no amount was claimed for the year by the qualifying individual under subsection 118.3(1) or by the qualifying individual’s spouse or common-law partner under section 118.8",
+                 "counterfactual disregard of the qualifying individual's s. 118.3(1) disability tax credit claim (outside this block) when testing s. 118.3(2) entitlement under para. (b)"),
+            edge("exception", "118.8",
+                 "or would be if no amount was claimed for the year by the qualifying individual under subsection 118.3(1) or by the qualifying individual’s spouse or common-law partner under section 118.8",
+                 "counterfactual disregard of the spouse/common-law partner's s. 118.8 unused-credit transfer claim (SF-118.8) when testing s. 118.3(2) entitlement under para. (b)"),
             edge("exception", "118(1)(b)",
                  "could have claimed for the year a deduction referred to in subparagraph (i) in respect of the qualifying individual if",
                  "counterfactual modification of s. 118(1)(b) income and marital-status conditions under (c)(ii)(A)-(B)"),
@@ -1229,6 +1235,7 @@ COMBOS = [
     ("SF-118.041-6", "118.041(5)(b)", "deeming"),
     ("SF-118.041-6", "118.041(5)(c)", "deeming"),
     ("SF-118.041-7", "118.041(1)", "deeming"),
+    ("SF-118.041-1-EI", "118.8", "exception"),
 ]
 
 EVALUATOR = r'''
