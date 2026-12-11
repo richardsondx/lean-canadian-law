@@ -1,0 +1,3087 @@
+{
+  "block": "ita-sred",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-92c024c0",
+  "layer": "second-reading",
+  "layerNote": "independent blind bilingual judge (Anthropic Claude Fable 5.2 via Claude Code CLI); cross-contributor and cross-family check on @richardsondx's published ita-sred block",
+  "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+  "model": "claude-fable-5-2",
+  "date": "2026-12-11",
+  "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act, I-3.3, EN and FR; lims:pit-date 2026-06-18)",
+  "scope": "60 of 60 rules, 480 of 480 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 60,
+    "rulesAllOk": 34,
+    "fieldsTotal": 480,
+    "countsByVerdict": {
+      "ok": 437,
+      "wrong": 8,
+      "missing": 7,
+      "contestable": 28
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "actor": {
+        "ok": 59,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 49,
+        "wrong": 4,
+        "missing": 0,
+        "contestable": 7
+      },
+      "conditions": {
+        "ok": 53,
+        "wrong": 2,
+        "missing": 5,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "formula": {
+        "ok": 58,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "defLinks": {
+        "ok": 47,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 11
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 38,
+      "diverge-shared-meaning": 19,
+      "diverge-escalate": 3
+    },
+    "escalationsTotal": 3
+  },
+  "notChecked": [
+    "External Income Tax Act sections outside ss. 37, 127, and 127.1 and Income Tax Regulations Part XXIX.",
+    "Lean 4 property proofs and boundary suites (verified separately by the Lean kernel).",
+    "Rules were not modified by this verification run."
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-37-1",
+      "provision": "37(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR chapeau says 'peut déduire ... un montant qui ne dépasse pas l’excédent éventuel' and has no express counterpart to 'such amount as the taxpayer claims'. FR f.1)(ii) says 'montant déduit' where EN says 'amount claimed'. The supplied FR e)(i) is truncated ('à un montant de remplacement visé par'). The operative meaning is the same in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "anchor": "an amount equal to twice the amount claimed under subparagraph 194(2)(a)(ii)",
+          "reason": "Paragraph (g) carries a numeric multiplier (twice) that the statement mentions but amounts leaves out. Sibling rules record comparable factors (25%, 50%, 1/4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "all amounts added because of subsection 127(27), (29) or (34)",
+          "reason": "Paragraphs (c.2) and (c.3) depend on the encoded rules ITA-127-27, ITA-127-29, ITA-127-34 and ITA-127-30. Those rules say they feed 37(1), but this rule does not link to them."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-1",
+      "provision": "37(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'shall be considered to be related' matches 'sont considérées comme étant exercées en rapport'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "Notwithstanding paragraph 37(8)(c)",
+          "reason": "targetEncoded is false although paragraph 37(8)(c) is carried in encoded rule ITA-37-8 (other edges to 37(8) are marked true). The note also paraphrases 37(8)(c) loosely: it says prosecution of SR&ED is not itself a business to which SR&ED is related."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-2",
+      "provision": "37(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'available for use' matches 'prêt à être mis en service'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-3",
+      "provision": "37(1.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'for the prosecution of' and 'dans le cadre d’activités ... menées' carry the same meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-4",
+      "provision": "37(1.4)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-5",
+      "provision": "37(1.5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR chapeau omits 'determined under this subsection'; no change in meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "if this Act were read without reference to subsection (1.4)",
+          "reason": "Paragraph (b) depends on subsection 37(1.4) (encoded ITA-37-1-4), and paragraph 37(9)(b) qualifies paragraph (a), yet defLinks is empty."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-2",
+      "provision": "37(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'may be deducted' matches 'Sont déductibles'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "where the references occur in subsection 37(2), include only",
+          "reason": "The statement defers to the 37(8) rule for the subsection (2) reading rules, but ITA-37-8 is not linked."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-3",
+      "provision": "37(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN describes agencies 'carrying on activities in the field of scientific research'; FR says 'qui se livre à des activités de recherche scientifique et de développement expérimental'. EN 'Defence Research Board' is rendered 'Conseil national de recherches pour la défense'. The power to seek advice is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-4",
+      "provision": "37(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-5",
+      "provision": "37(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-6",
+      "provision": "37(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'an amount claimed under subsection (1)' against FR 'la somme déduite en application du paragraphe (1)'. An amount claimed under 37(1) is the amount deducted, so the meaning is shared."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-6-1",
+      "provision": "37(6.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR restructures the nested excesses with the same operands."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-7-APPR",
+      "provision": "37(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-8",
+      "provision": "37(8)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Paragraph (b): EN 'extension of that business' against FR 'croissance de cette entreprise'. EN 'include only' against FR 'se limitent'. Both read as SR&ED that may lead to or facilitate the business expanding."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "an expenditure described in subclause (A)(III), other than an expenditure in respect of general purpose office equipment or furniture",
+          "reason": "Statement calls the clause (a)(ii)(B) items 'the listed current expenditures', but subclause (B)(III) brings in the capital expenditure of (A)(III), and (B)(II) (contract SR&ED) is not mentioned."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "despite paragraph (a), references to expenditures on or in respect of scientific research and experimental development must not include",
+          "reason": "'despite' is the modern form of 'notwithstanding', and the block records 'Notwithstanding' words as kind notwithstanding elsewhere (37(1.1), 127(10.21)). Kind 'exception' is inconsistent here."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "anchor": "where a taxpayer has elected in prescribed form and in accordance with subsection 37(10) for a taxation year",
+          "reason": "The proxy election depends on subsection 37(10), encoded as ITA-37-10, which is not linked."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9",
+      "provision": "37(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'reasonably believes' against FR 'a des motifs raisonnables de croire'. Shared meaning: a belief held on reasonable grounds."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "anchor": "includes, for the purpose of paragraph (1.5)(a), an amount paid in respect of an expense incurred for salary or wages paid to an employee",
+          "reason": "Actor is limited to a taxpayer paying a specified employee, but paragraph (b) applies to salary or wages of any employee for 37(1.5)(a)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "by a government of that other country",
+          "reason": "Statement reproduces all of paragraph (b) and then says only its head is encoded; the self-description contradicts the content."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed",
+          "reason": "The paragraph (b) reasonable-belief condition is not listed in conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-1",
+      "provision": "37(9.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-2",
+      "provision": "37(9.2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN condition (a) requires that the corporation 'employs an individual who is a specified employee'; FR says only 'le particulier est l’employé déterminé de la société'. A specified employee is necessarily an employee, so the meaning is shared."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-3",
+      "provision": "37(9.3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'all of the members' and 'may be claimed' against FR 'les membres' and 'peut être déduit'. The allocation cap is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-4",
+      "provision": "37(9.4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'is deemed not to have been filed' against FR 'n’est considérée comme présentée au ministre que si'. Deeming and 'considered' have the same effect here."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9-5",
+      "provision": "37(9.5)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-10",
+      "provision": "37(10)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-11",
+      "provision": "37(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-11-1",
+      "provision": "37(11.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "is not contained in the form referred to in subsection (11)",
+          "reason": "The rule depends on the subsection 37(11) form (encoded ITA-37-11), but defLinks is empty; sibling rules link their referenced subsections."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-12",
+      "provision": "37(12)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "in accordance with subsection 37(11)",
+          "reason": "The rule depends on subsection 37(11) (encoded ITA-37-11), but defLinks is empty."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-13",
+      "provision": "37(13)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-GA",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR says 'Aide reçue d’un gouvernement' (received) where EN says 'assistance from a government'. FR says 'autre administration' where EN says 'other public authority'. The scope and the exclusions are the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-NGA",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match, including the carve-out for amounts received directly from a public authority and the reading without subparagraphs 12(1)(x)(v) to (vii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-CP",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR paragraph b) lists 'le gouvernement fédéral, un gouvernement provincial, une municipalité ou une autre administration canadienne' where EN says 'a Canadian government or municipality or other Canadian public authority'. FR adds 'à la fois' to make (i) and (ii) cumulative. The meaning is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "from tax under this Part on all or part of the person’s taxable income",
+          "reason": "The statement drops 'on all or part of the person's taxable income'. Without it, paragraph (b) can be read as covering only fully exempt persons, but the text also covers partly exempt ones."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-TS",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "No EN/FR divergence was observed. The definition of 'taxable supplier' / 'fournisseur imposable' is absent from the supplied XML in both languages, so no bilingual reading was possible. Escalated so the source text can be supplied."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "by a taxable supplier in respect of the amount",
+          "reason": "The definition's own text is not in the supplied EN or FR XML; the term appears only where other definitions use it. The statement and quote, including whether (i) and (ii) attach only to paragraph (b), could not be checked against the source. It matches my recollection of the provision, but that is not verification."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-QE",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR g) says 'ou pour le compte d’une telle personne' where EN says 'to or for the benefit of'. FR h) says 'aux termes des paragraphes (18) à (20)' where EN says 'any of subsections 127(18) to 127(20)'. The supplied FR c) is garbled ('une dépense prévue par r contribuable a engagée'). The meaning is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm’s length",
+          "reason": "The paragraph (f) paraphrase tests arm's length against the performer ('another person or partnership with which the taxpayer does not deal at arm's length'). The text tests it between the taxpayer and the payee, and only 'to the extent' the work is performed by another person 'at a time when' that relationship exists. Both limits are dropped."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "an expenditure described in subparagraph 37(1)(a)(i)",
+          "reason": "The definition is built on the expenditure classes in paragraphs 37(1)(a) and (b), which are encoded as ITA-37-1, but there is no link to that rule."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-POOL",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "A + B - C and the 12-month filing condition on B ('au plus tard douze mois après la date d’échéance de production') match in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "anchor": "by the day that is 12 months after the taxpayer’s filing-due date for the year",
+          "reason": "The 12-month filing period is a numeric limit that amounts does not record. ITA-127-13 records its 180-day deadline as an amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-SAB",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "No EN/FR divergence was observed. The FR definition 'avantage relatif à la superdéduction' is absent from the supplied FR XML; the term appears only inside other provisions. The second reading was done on EN alone. Escalated so the FR text can be supplied."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "C is (a) where the corporation’s expenditure limit for the particular year is nil",
+          "reason": "The closing sentence says variable B has a 'two-branch computation (including the 0.1 factor in the paragraph (b) branch)'. B has no branches, and no 0.1 factor appears anywhere in the definition. The two branches, paragraphs (a) and (b), belong to variable C."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "anchor": "its taxable income for the year were less than $200,000",
+          "reason": "The value is right, but the label attributes it to a 'subsection 127(11.1) rate computation'. The $200,000 assumption sits in subparagraph (b)(ii) of variable C in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-ITC",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR uses 'dépense' alone for 'outlay, expense or expenditure' and 'des 10 années d’imposition précédentes' without 'immediately'. FR l) says 'le revenu, en tout ou en partie' where EN says 'any of the income'. The structure (excédent éventuel, paragraphs a) to k), the closing exception with l) and m)) is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "an apprenticeship expenditure of the taxpayer for the taxation year in respect of an eligible apprentice",
+          "reason": "The statement calls paragraphs (a.2) to (a.4) 'flow-through amounts'. Only (a.2) and (a.21) are flow-through mining amounts; (a.3) is pre-production mining expenditure and (a.4) is apprenticeship expenditure. It also attaches the paragraph (l) and (m) limits to the consuming side, but they restrict the earning-side inclusions."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "if (l) any of the income is exempt income or is exempt from tax under this Part",
+          "reason": "The first condition states the exclusion for outlays determined without subsections 127(26) and 78(4) as unconditional. In the text that exclusion applies only if paragraph (l) or (m) is met, the same as the paragraph (b) limb."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "an amount required by subsection 127(10.1) to be added in computing the taxpayer’s investment tax credit",
+          "reason": "Paragraph (e) depends on subsection 127(10.1), encoded as ITA-127-10-1. That rule links here, but this rule does not link back."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-ITC-A1",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'amount by which ... exceeds' and FR '15 % de l’excédent ... sur le total' match. The FR 'excédent' supports reading the amount as never negative."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "15% of the amount by which the taxpayer’s SR&ED qualified expenditure pool at the end of the year exceeds",
+          "reason": "The statement infers from the missing 'if any' that the amount can be negative. An 'amount by which X exceeds Y' (FR 'excédent') exists only when X exceeds Y, so the usual reading is nil otherwise."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "wrong",
+          "anchor": "15% of the amount by which the taxpayer’s SR&ED qualified expenditure pool at the end of the year exceeds",
+          "reason": "A plain subtraction gives a negative paragraph (a.1) amount when the super-allowance total exceeds the pool, which would reduce the other earning amounts. The text describes an excess, which is nil when there is none, so the operator should be excess(pool, super)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-ECPC",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The four cumulative tests in a) and the eligible-subsidiary branch in b) match. The FR 'b) est une filiale admissible' is a drafting slip in grammar only."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-5",
+      "provision": "127(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'minimum amount' matches 'impôt minimum qui lui est applicable'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-6",
+      "provision": "127(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "the amount deducted under subsection 127(5) from its tax otherwise payable under this Part for the immediately preceding taxation year",
+          "reason": "Paragraph (b) depends on subsection 127(5), encoded as ITA-127-5, which is not linked."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-7",
+      "provision": "127(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'designate' matches 'attribuer'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-1",
+      "provision": "127(10.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "20% of the least of the claim, the pool excess and the expenditure limit matches in both versions. FR b) uses 'l’excédent'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "there shall be added in computing the corporation’s investment tax credit at the end of the year",
+          "reason": "The subsection is a mandatory computation rule ('there shall be added'), not a definition of a term."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "wrong",
+          "anchor": "the amount by which the corporation’s SR&ED qualified expenditure pool at the end of the year exceeds",
+          "reason": "Paragraph (b) is an excess (FR 'l’excédent'), which is nil when the pool does not exceed the super-allowance total. With a plain subtraction a negative component becomes the least of the three and produces a negative addition. It should be excess(pool, super)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-2",
+      "provision": "127(10.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The formula, the $15 million threshold, the $60 million ceiling and both taxable-capital branches match. FR says 'année d’imposition précédente' where EN says 'immediately preceding taxation year', with no change in meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "For the purpose of subsection (10.1), a particular Canadian-controlled private corporation’s expenditure limit",
+          "reason": "The limit exists only for subsection 127(10.1), encoded as ITA-127-10-1, but defLinks is empty."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-21",
+      "provision": "127(10.21)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'Notwithstanding subsection (10.2)' / 'Malgré le paragraphe (10.2)' and 'except as otherwise provided in this section' / 'sauf disposition contraire du présent article' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-22",
+      "provision": "127(10.22)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR compresses the second shareholder alternative to 'ou inversement'. The three conditions and the deeming are the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "the particular corporation is deemed not to be associated with the other corporation",
+          "reason": "The subsection is a deeming rule, not a definition. The deeming is captured only in overrides."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "the particular corporation has issued shares to one or more persons who have been issued shares by the other corporation",
+          "reason": "The common-shareholder requirement is one of the three cumulative conditions. It is in the statement but not in the conditions list."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-3",
+      "provision": "127(10.3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR says 'le montant qui lui est ainsi attribué' (allocated to it), which is more explicit than EN 'the amount so allocated'. FR 'si le total des montants ne dépasse pas' drops 'so allocated'. The meaning is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-10-6",
+      "provision": "127(10.6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR uses 'revenu annuel' for EN 'annual revenue'; 'revenu' can also mean income, but the reference to financial statements gives the same sense. FR says 'se terminant immédiatement avant' where EN says 'ending before'. The formula and thresholds are identical."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "For the purpose of subsection (10.1), a particular eligible Canadian public corporation’s expenditure limit",
+          "reason": "The limit exists only for subsection 127(10.1), encoded as ITA-127-10-1, which is not linked."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-13",
+      "provision": "127(13)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR defines both 'cédant' and 'cessionnaire' for subsections (13), (15) and (16); EN limits 'transferee' to (13) and (15). FR (iii)(A)(I) says 'est engagée' where EN says 'would be incurred'. The least-of test, both deemings and the nil rule match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "is deemed to be (d) an amount determined in respect of the transferor",
+          "reason": "The subsection is a deeming rule that moves pool amounts between taxpayers, not a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "an amount added because of this subsection to the transferor’s SR&ED qualified expenditure pool at the end of the particular year",
+          "reason": "The paragraph (c) paraphrase gives only branch (iii)(A). It omits the alternative branch (iii)(B), the requirement in (A)(II) that the transferor pay the expenditure within 180 days, and the reading without subsections 127(26) and 78(4)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "is paid by the transferor on or before the day that is 180 days after the end of the particular year",
+          "reason": "The conditions give the transferee's 180-day payment and the non-arm's-length timing, but not the transferor's own 180-day payment requirement in (iii)(A)(II)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-27",
+      "provision": "127(27)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR is restructured ('Un montant est ajouté ... si les conditions suivantes sont réunies') and uses the present tense 'acquiert'. FR c) says 'a été inclus, selon ce qu’il est raisonnable de considérer' where EN says 'can reasonably be considered to be included'. The lesser-of and the 25% and 50% bases match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "the cost, or a portion of the cost, of the particular property was a qualified expenditure",
+          "reason": "Paragraphs (a) to (d) are cumulative. The conditions list covers only (a) and (d), and omits (b) (cost was a qualified expenditure) and (c) (cost included in an amount that earned investment tax credit)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-29",
+      "provision": "127(29)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Conditions a) to d), the lesser-of, the formula A × B - C and the 'if any' / 'éventuel' on C match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "the cost of the particular property was a qualified expenditure to the taxpayer",
+          "reason": "The conditions list covers only (c) and (d). It omits (a) (acquired in the year or any of the 10 preceding years) and (b) (cost was a qualified expenditure to the taxpayer)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "anchor": "added to the taxpayer’s tax payable under subsection (27) in respect of the particular property",
+          "reason": "Variable C is the amount added under subsection 127(27), encoded as ITA-127-27, which is not linked."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-30",
+      "provision": "127(30)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'the amount, if any, by which'; FR says 'l’excédent de la somme visée à l’alinéa a) sur la somme visée à l’alinéa b)' without 'éventuel'. Both describe a non-negative excess."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-34",
+      "provision": "127(34)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The purchaser exclusion, the non-arm's-length original user, the 10-year window, and the lesser of c) and d) match in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-1",
+      "provision": "127.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR states the lesser-of as 'ou, s’il est inférieur'; same result."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-EC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (iii) 'any combination of persons each of whom is a person referred to in subparagraph (i) or (ii)' against FR 'par des personnes visées aux sous-alinéas (i) et (ii)'. Shared meaning: control by any mix of the listed persons."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-QC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "For the purpose of the definition of qualifying corporation in subsection (2)",
+          "reason": "The statement relies on the subsection 127.1(4) short-year gross-up, encoded as ITA-127.1-4, but does not link it."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-QIL",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR writes 60 000 000 $ and 15 000 000 $ in full; same values."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-RITC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR letters the four totals a) to d) where EN uses (d) to (g), so EN 'paragraph (f)' corresponds to FR 'alinéa c)'. FR c)(i) says 'le montant à ajouter' where EN says 'the portion of the amount'. The computation is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-01",
+      "provision": "127.1(2.01)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN A(a) is 'other than expenditures of a current nature' (capital expenditures). FR A a) is 'sauf une dépense en capital' (non-capital), identical to FR C a). The two versions cover opposite classes, so there is no shared meaning. The FR reading makes A and C the same, which points to a FR drafting error, but that needs a purposive (step two) resolution."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "au titre d’une dépense admissible (sauf une dépense en capital) engagée par la société au cours de l’année",
+          "reason": "Statement follows EN: A covers expenditures 'other than expenditures of a current nature' (capital). FR element A reads 'sauf une dépense en capital', the same words as element C, which makes A non-capital. The rule adopts the EN reading without recording the conflict."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-1",
+      "provision": "127.1(2.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-2",
+      "provision": "127.1(2.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR compresses the two-sided shareholder test to 'ou inversement'; same meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-3",
+      "provision": "127.1(2.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "the existence of one or more shareholders of the particular corporation who is not a shareholder of the other corporation",
+          "reason": "Statement says the Minister must be satisfied about 'the cross-shareholding'. Paragraph (b) is about the existence of a shareholder of one corporation who is not a shareholder of the other, which is the opposite of shared or cross shareholding."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "the existence of one or more shareholders of the particular corporation who is not a shareholder of the other corporation",
+          "reason": "The second condition repeats 'cross-shareholding'; the text refers to the non-common shareholder."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "Subsection (2.2) applies to the particular corporation and the other corporation referred to in that subsection only if the Minister is satisfied that",
+          "reason": "The edge reads as 127.1(2.3) being subject to 127.1(2.2). The text makes (2.2) conditional on (2.3), so the direction is inverted."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-3",
+      "provision": "127.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-4",
+      "provision": "127.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": ""
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    }
+  ]
+}
