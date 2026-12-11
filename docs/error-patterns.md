@@ -368,3 +368,92 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Operative statutory prerequisites, extent limits, or carve-out bounds dropped or widened in `conditions` while preserved in `statement`
+
+The structural mirror of Pattern 23: a rule's `statement` (or `quote`)
+preserves an operative statutory prerequisite, extent limit, conjunctive
+limb, or carve-out bound, but `conditions` drops or over-broadens that
+requirement when compressing the provision into checklist strings,
+leaving `conditions` materially more permissive than both `statement`
+and the official English and French texts. Instances (all in
+`ita-seniors-families`, Income Tax Act `I-3.3.xml`,
+`lims:pit-date="2026-06-18"`): `SF-118-4-B` and `SF-118-4-B1`
+(`ss. 118(4)(b)` and `118(4)(b.1)`, Finding #615, PR #616), where
+`statement` and `quote` carry the mandatory disagreement trigger
+(`"fail to agree as to the individual by whom the deduction may be
+made"` / `"ne s’entendent pas sur celui d’entre eux qui la fait"`)
+while `conditions` omits it; `SF-60.03-1-EPI` (`s. 60.03(1)`
+`"eligible pension income"`, Finding #612, PR #614), where
+`conditions[1]` drops conjunctive clause `(b)(i)(B)` (`"in respect of
+a life annuity that is attributable to periods of employment for which
+benefits are also provided to the individual under the registered
+pension plan"` / `"relativement à une rente viagère qui est attribuable
+à des périodes d’emploi pour lesquelles des prestations lui sont
+également assurées en vertu du régime de pension agréé"`) while
+`statement` retains it; `SF-118-1-B-CARE` (`s. 118(1)(b)`, Finding
+#610, PR #611), where `conditions[1]` omits subparagraph `118(1)(b)(ii)`
+clauses `(A)` Canadian residency (except a child) and `(D)` under age
+18 or mental/physical infirmity (except a parent or grandparent) while
+`statement` preserves them; `SF-118.041-1-QE` (`s. 118.041(1)`
+`"qualifying expenditure"`, Finding #617, PR #618), where
+`conditions[0]` drops `"and that is the cost of goods acquired or
+services received during the year"` (`"et qui représente le coût de
+marchandises acquises ou de services reçus au cours de l’année"`) and
+`conditions[1]` widens paragraph `(j)`'s carve-out `"otherwise than as
+assistance from the federal or a provincial government"` (`"autrement
+qu’au titre d’une aide du gouvernement fédéral ou d’un gouvernement
+provincial"`) to `"(non-government)"` while `statement` preserves both;
+and `SF-118.041-2A` (`s. 118.041(2)(a)`, Finding #608, PR #609), which
+omits the statutory extent limit (`"to the extent of the share of that
+outlay or expense that is reasonably attributable to the eligible
+dwelling"` / `"jusqu’à concurrence de la part de cette dépense qu’il
+est raisonnable d’attribuer au logement admissible"`) from `conditions`.
+Check: no complete mechanical form; trigger, number, and comparator
+checks pass because `statement`, `quote`, `overrides`, and `amounts`
+are intact. Second-reading and cross-family checks must audit
+`conditions` independently against both `statement` and official English
+and French XML—never assuming `conditions` mirrors `statement`—and
+verify every `"to the extent"` / `"jusqu’à concurrence"` bound,
+conjunctive limb, and carve-out qualifier in `conditions`.
+
+### 29. A cross-provision test substituted for the enacted criterion, or an alternative statutory actor dropped across `statement` and `conditions`
+
+A rule substitutes a legal test imported from an adjacent definition or
+subsection in place of the provision's own enacted criterion, or
+compresses a statutory disjunction of qualifying actors or recipients to
+the primary actor alone across both `statement` and `conditions`,
+fabricating an ungrounded requirement or silently excluding an
+alternative statutory path. Instances (all in `ita-seniors-families`,
+Income Tax Act `I-3.3.xml`, `lims:pit-date="2026-06-18"`):
+`SF-118.041-2B` (`s. 118.041(2)(b)`, Finding #606, PR #607), which
+replaced paragraph `(2)(b)`'s enacted allocation criterion (`"having
+regard to the amount of the outlays or expenses made or incurred in
+respect of the eligible dwelling (including, for this purpose, common
+areas relevant to more than one eligible dwelling)"` / `"compte tenu du
+montant des dépenses engagées ou effectuées relativement au logement
+admissible (y compris, à cette fin, les aires communes de plus d’un
+logement admissible)"`) with an ungrounded `"gaining access to, or
+being mobile or functional within, common areas or reducing risk of
+harm in common areas"` test borrowed from the `s. 118.041(1)`
+`"qualifying renovation"` definition, and dropped subparagraph `(ii)`'s
+alternative written-notice recipient (`"or, if the particular individual
+is an eligible individual in respect of a qualifying individual, the
+qualifying individual"` / `"soit, si celui-ci est un particulier
+admissible relativement à un particulier déterminé, le particulier
+déterminé"`); `SF-118.041-2A` (`s. 118.041(2)(a)`, Finding #608, PR
+#609), which replaced `"to the extent of the share of that outlay or
+expense that is reasonably attributable to the eligible dwelling"` with
+`"the particular individual's share"` in `statement` and dropped the
+same subparagraph `(ii)` alternative written-notice recipient (`"the
+qualifying individual"`) from both `statement` and `conditions`; and
+`SF-118-1-B-CARE` (`s. 118(1)(b)(ii)(B)`, Finding #610, PR #611), which
+dropped the joint-dependency alternative `"or the individual and the
+other person or persons, as the case may be"` (`"soit du particulier et
+d’une ou de plusieurs de ces autres personnes"`) from both `statement`
+and `conditions`. Check: no mechanical form; `quote` anchoring checks
+only the opening snippet, and internal agreement between `statement`
+and `conditions` masks the statutory drift. Second-reading checks must
+verify every operative allocation criterion and every actor or recipient
+disjunction (`"either A or B"`, `"A, or A and B"`) in both `statement`
+and `conditions` verbatim against official English and French XML.
