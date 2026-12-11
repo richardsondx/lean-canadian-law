@@ -629,16 +629,16 @@ Full lists, all generated, none hand-written:
   [results/f2-remains-verdicts.json](results/f2-remains-verdicts.json):
   the hand-read sample of 40 surviving family-scope faults
 - [results/f3-external-classified.csv](results/f3-external-classified.csv):
-  the 25,641 external fault rows of the pool F3 classified,
+  one classified row for each current kernel external fault,
   with their finer F3 class, the rule that fired, the citation
   text, and its context (executable layer, unit F3)
 - [results/f3-summary.json](results/f3-summary.json):
   F3 counts per class and per language, the unclassified
-  remainder before and after, and the sample measurement
+  remainder before and after, and the historical sample measurement
 - [results/f3-sample.csv](results/f3-sample.csv)
   and
   [results/f3-sample-verdicts.json](results/f3-sample-verdicts.json):
-  the hand-read stratified sample of 145 classified rows
+  the historical hand-read stratified sample of 145 classified rows
   (the first run's verdicts are in
   results/f3-sample-verdicts-run1.json)
 - [results/f5-amendments.csv](results/f5-amendments.csv):

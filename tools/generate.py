@@ -252,7 +252,8 @@ def _ctxtxt(e):
     rec(e)
     return " ".join(" ".join(parts).split())
 
-def parse_file(path, lang=None):
+def parse_file(path, lang=None, *, on_external=None):
+    """Parse an instrument and optionally report its live external XML nodes."""
     root = ET.parse(path).getroot()
     chapter = ""
     for tag in ("ConsolidatedNumber", "InstrumentNumber"):
@@ -268,6 +269,7 @@ def parse_file(path, lang=None):
             break
     sections, defs = [], []
     internal, external, defrefs = [], [], []
+    external_nodes = []
     url_refs = []
     block_sections, block_refs = [], []
     table_refs = []
@@ -496,6 +498,8 @@ def parse_file(path, lang=None):
                     quoted_refs.append(["external", cur_site, link, quoted["tag"]])
                 else:
                     external.append([cur_site, link, "", where])
+                    if on_external is not None:
+                        external_nodes.append(e)
         elif e.tag == "DefinitionRef":
             if in_block:
                 block_refs.append(["defref", cur_site, txt(e),
@@ -536,6 +540,8 @@ def parse_file(path, lang=None):
     _SETASIDE = ("RelatedOrNotInForce", "ConventionAgreementTreaty",
                  "ReadAsText", "AmendedText", "QuotedText")
     _parent = {c: p for p in root.iter() for c in p}
+    for node in external_nodes:
+        on_external(node, _parent)
     _primary = "DefinedTermFr" if lang == "fr" else "DefinedTermEn"
     _seen = set(defs)
     for e in root.iter():

@@ -2,36 +2,18 @@
 """F3: finer classification of the kernel-proved external faults
 (executable check).
 
-The kernel-proved external check (Gen/ theorems, by decide) lists
-30,537 external references that do not resolve to the federal
-chapter index, in four classes (results/faults-external.csv):
+The kernel-proved external check lists unresolved references
+in results/faults-external.csv. The kernel distinguishes missing
+links, links outside the federal chapter index, and links to the
+Canada Gazette or constitutional documents. F3 assigns a finer
+classification to the first two groups and passes through the
+Gazette and constitutional designations.
 
-- missingLink 25,439: the XRefExternal tag carries no `link`
-  attribute at all. A tagging gap, not a proved dangling reference.
-- gazette 4,354: the link is the literal `gazette` (Canada Gazette,
-  outside the statute index by design).
-- const 542: the link is the literal `const` (a constitutional
-  reference, outside the statute index by design).
-- notInIndex 202: the link names a chapter that is not in the
-  federal index of the same language.
-
-This tool classifies the rows that can still be classified: the
-25,439 missingLink rows and the 202 notInIndex rows (the classified
-pool, 25,641 rows). The gazette and const rows pass through
-unchanged as gazetteDesign and constDesign. Every one of the
-30,537 rows is written to results/f3-external-classified.csv with
-its finer class and the id of the rule that fired.
-
-This is an executable check, not a proof. No Lean shards are
-generated for this layer, for the same reason none are generated
-for duplicates, divergences, F1, or F2. The kernel-proved layer is
-not touched: this tool recomputes the external fault rows from the
-parse cache with the generator's own canon() and asserts they
-equal results/faults-external.csv exactly before it reports
-anything, and it asserts that the (site, link) sequence it walks
-in each instrument's XML equals the cache's externalRefs for that
-instrument, so every citation text is aligned to its fault row by
-construction, not by fuzzy matching.
+This is an executable check over the kernel-proved rows. The
+tool recomputes the external fault rows from the generator cache
+and checks them against results/faults-external.csv. It uses the
+generator's XML walker for site and link selection and reads the
+citation text and context from the corresponding XML nodes.
 
 Evidence for a missingLink row is the citation TEXT of the
 XRefExternal element (the words the tag wraps: an instrument name
@@ -194,7 +176,7 @@ per row):
   and is not in the table stays unclassified.
 
 Outputs:
-- results/f3-external-classified.csv: all 30,537 kernel fault
+- results/f3-external-classified.csv: all kernel fault
   rows with kernel class, finer class, citation text,
   reference-type, and the rule that fired.
 - results/f3-summary.json: counts per class (overall and per
@@ -203,7 +185,7 @@ Outputs:
   results/f3-sample-verdicts.json exists) the hand-judged sample
   accuracy.
 - results/f3-sample.csv: a seeded stratified sample of
-  classified rows with source context, for hand judging.
+  classified rows with context. A judged sample is preserved.
 
 Run: python3 tools/classify-external.py
 """
@@ -216,6 +198,9 @@ import re
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
+from collections import Counter
+
+from generate import canon, chapter_alias, parse_file
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "src-data", "cache.json")
@@ -244,11 +229,6 @@ def txt(e):
         return ""
     return " ".join("".join(e.itertext()).split())
 
-
-def canon(ch):
-    """The generator's canonicalisation (tools/generate.py)."""
-    c = ch.replace("_", " ").replace("\u2013", "-").strip()
-    return re.sub(r"^(SOR|DORS|SI|TR)-", r"\1/", c)
 
 
 def norm(s):
@@ -738,45 +718,33 @@ def classify(row, titles, titles_stripped, tops, chpos):
     return "unclassified", "no-rule"
 
 
-# ---------------- XML walk (generator-identical sites) ----------------
+# ---------------- citation evidence ----------------
 
-def walk_refs(path):
-    root = ET.parse(path).getroot()
-    out = []
-    sched = [0]
+def citation_details(node, parents):
+    text = txt(node)
+    ancestors = []
+    while node in parents:
+        node = parents[node]
+        ancestors.append(node)
+    for tags, margin in ((CTX_TAGS, 10), (None, 30)):
+        for ancestor in ancestors:
+            if tags is None or ancestor.tag in tags:
+                context = txt(ancestor)
+                if len(context) > len(text) + margin:
+                    return text, context[:600].rstrip()
+    return text, ""
 
-    def walk(e, ctx, cur_site, stack):
-        if e.tag == "Schedule":
-            sched[0] += 1
-            ctx = f"sch{sched[0]}"
-        if e.tag == "Section":
-            lab = ""
-            for c in e:
-                if c.tag == "Label":
-                    lab = txt(c)
-                    break
-            cur_site = f"{ctx}:{lab}"
-        if e.tag == "XRefExternal":
-            context = ""
-            for anc in reversed(stack):
-                if anc.tag in CTX_TAGS:
-                    t = txt(anc)
-                    if len(t) > len(txt(e)) + 10:
-                        context = t
-                        break
-            if not context:
-                for anc in reversed(stack):
-                    t = txt(anc)
-                    if len(t) > len(txt(e)) + 30:
-                        context = t
-                        break
-            out.append([cur_site, e.get("link") or "", txt(e),
-                        e.get("reference-type") or "", context[:600]])
-        for c in e:
-            walk(c, ctx, cur_site, stack + [e])
 
-    walk(root, "body", "frontmatter", [])
-    return out
+def record_citations(path, lang):
+    details = []
+
+    def capture(node, parents):
+        text, context = citation_details(node, parents)
+        details.append({"text": text, "reftype": node.get("reference-type") or "",
+                        "context": context})
+
+    record = parse_file(path, lang=lang, on_external=capture)
+    return record["externalRefs"], details
 
 
 def kernel_class(target):
@@ -788,9 +756,9 @@ def kernel_class(target):
 
 
 def main():
-    with open(CACHE) as f:
+    with open(CACHE, encoding="utf-8") as f:
         cache = json.load(f)
-    with open(FAULTS_CSV, newline="") as f:
+    with open(FAULTS_CSV, encoding="utf-8", newline="") as f:
         fault_rows = list(csv.DictReader(f))
 
     # Index titles per language, from the cache.
@@ -804,8 +772,11 @@ def main():
                 ts.setdefault(strip_year(norm(r["title"])), r["chapter"])
                 ch.append(r["chapter"])
         titles[lang], titles_stripped[lang], chapters[lang] = t, ts, ch
-    chpos = {lang: {canon(c): i for i, c in enumerate(chapters[lang])}
-             for lang in ("en", "fr")}
+    chpos = {}
+    for lang, names in chapters.items():
+        canonical = {canon(chapter) for chapter in names}
+        aliases = {chapter_alias(chapter) for chapter in canonical}
+        chpos[lang] = canonical | (aliases - {None, ""})
     # Every former-name entry that claims a current title must
     # find that title in the index for its language.
     for name, lang, cls, cur, _ev in FORMER_NAMES:
@@ -819,38 +790,35 @@ def main():
     tops = {lang: tops_titles(lang, set(titles[lang]) | set(titles_stripped[lang]))
             for lang in ("en", "fr")}
 
-    # Assert the kernel fault file recomputes exactly from the cache.
+    # Recompute faults in generator order and keep the reference
+    # position for each row. Compare the whole kernel row, including
+    # its context kind, before attaching the XML citation evidence.
     recomputed = []
-    for gname in ("en-acts", "en-regs", "fr-acts", "fr-regs"):
-        lang = gname[:2]
-        for rec in cache[gname]:
-            for site, link in rec["externalRefs"]:
+    by_instrument = {}
+    for group in ("en-acts", "en-regs", "fr-acts", "fr-regs"):
+        lang = group[:2]
+        for record in cache[group]:
+            for position, (site, link, _, where) in enumerate(record["externalRefs"]):
                 if canon(link) not in chpos[lang]:
-                    recomputed.append({"group": gname, "chapter": rec["chapter"],
-                                       "site": site, "target": link})
-    assert recomputed == fault_rows, \
-        "recomputed external faults do not match faults-external.csv"
-    print("recomputed faults-external.csv from cache: exact match",
-          file=sys.stderr)
+                    key = (group, record["file"])
+                    by_instrument.setdefault(key, (record, []))[1].append(
+                        (len(recomputed), position))
+                    recomputed.append({"group": group, "chapter": record["chapter"],
+                                       "site": site, "target": link, "context": where})
+    if recomputed != fault_rows:
+        raise ValueError("recomputed external faults do not match faults-external.csv")
+    print("recomputed faults-external.csv from cache: exact match", file=sys.stderr)
 
-    # Align citation text: walk the XML of every instrument that has
-    # a fault row; assert the (site, link) sequence equals the cache.
-    by_inst = {}
-    for i, r in enumerate(fault_rows):
-        by_inst.setdefault((r["group"], r["chapter"]), []).append(i)
     aligned = {}
-    for (gname, chapter), idxs in by_inst.items():
-        rec = next(r for r in cache[gname] if r["chapter"] == chapter)
-        refs = walk_refs(os.path.join(XMLROOT, SUBDIR[gname], rec["file"]))
-        assert [r[:2] for r in refs] == [[s, l] for s, l in rec["externalRefs"]], \
-            f"XML walk does not match cache externalRefs for {gname} {chapter}"
-        lang = gname[:2]
-        faults = [r for r in refs if canon(r[1]) not in chpos[lang]]
-        assert len(faults) == len(idxs), f"fault count mismatch {gname} {chapter}"
-        for i, fr in zip(idxs, faults):
-            aligned[i] = {"text": fr[2], "reftype": fr[3], "context": fr[4]}
+    for (group, filename), (record, positions) in by_instrument.items():
+        path = os.path.join(XMLROOT, SUBDIR[group], filename)
+        refs, details = record_citations(path, group[:2])
+        if refs != record["externalRefs"]:
+            raise ValueError(f"XML walk does not match cached references for {group} {filename}")
+        for row_index, position in positions:
+            aligned[row_index] = details[position]
     print(f"aligned citation text for {len(aligned)} fault rows "
-          f"across {len(by_inst)} instruments", file=sys.stderr)
+          f"across {len(by_instrument)} instruments", file=sys.stderr)
 
     # Classify every row.
     out_rows = []
@@ -864,7 +832,7 @@ def main():
                          "f3_class": cls, "rule": rule,
                          "reftype": a["reftype"], "text": a["text"],
                          "context": a["context"]})
-    with open(CLASSIFIED_CSV, "w", newline="") as f:
+    with open(CLASSIFIED_CSV, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["group", "chapter", "site", "target",
                                           "kernel_class", "f3_class", "rule",
                                           "reftype", "text", "context"])
@@ -872,34 +840,22 @@ def main():
         for r in out_rows:
             w.writerow({k: r[k] for k in w.fieldnames})
 
-    # Seeded stratified sample for hand judging. Once a sample
-    # has been hand-judged (the verdicts file exists), its rows
-    # are frozen: a later fix cycle refreshes each judged row's
-    # current class and rule in place instead of redrawing, so
-    # the verdicts keep referring to the same rows. (Fix cycle 2
-    # redrew the sample before this freeze was added; no judged
-    # row had changed class or rule in that cycle, checked row
-    # by row, and the judged draw was restored.)
+    # Published verdicts are keyed to a historical draw. Keep every
+    # row and ID in that draw, even when the kernel corpus changes.
     pool = [r for r in out_rows if r["kernel_class"] in ("missingLink", "notInIndex")]
-    sample = None
-    if os.path.exists(VERDICTS) and os.path.exists(SAMPLE_CSV):
-        with open(SAMPLE_CSV, newline="") as f:
-            frozen = list(csv.DictReader(f))
-        def row_key(r):
-            return (r["group"], r["chapter"], r["site"], r["target"],
-                    r["kernel_class"], r["reftype"], r["text"],
-                    r["context"])
-        current = {}
-        for r in out_rows:
-            current.setdefault(row_key(r), r)
-        sample = []
-        for fr in frozen:
-            cur = current.get(row_key(fr))
-            if cur is not None:
-                sample.append(cur)
-        if len(sample) != len(frozen):
-            sample = None
-    if sample is None:
+    frozen = os.path.exists(VERDICTS)
+    current_sample_rows = None
+    if frozen:
+        with open(SAMPLE_CSV, encoding="utf-8", newline="") as f:
+            sample = list(csv.DictReader(f))
+
+        def row_key(row):
+            fields = ("group", "chapter", "site", "target", "kernel_class", "reftype", "text")
+            return tuple(row[key] for key in fields) + (row["context"].rstrip(),)
+
+        overlap = Counter(map(row_key, sample)) & Counter(map(row_key, out_rows))
+        current_sample_rows = sum(overlap.values())
+    else:
         rng = random.Random(SAMPLE_SEED)
         by_class = {}
         for r in pool:
@@ -909,15 +865,15 @@ def main():
         for cls, rs in sorted(by_class.items()):
             k = min(len(rs), max(12, round(160 * len(rs) / len(pool))))
             sample += rng.sample(rs, k)
-    with open(SAMPLE_CSV, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["sample_id", "group", "chapter", "site",
-                                          "target", "kernel_class", "f3_class",
-                                          "rule", "reftype", "text", "context"])
-        w.writeheader()
-        for j, r in enumerate(sorted(sample, key=lambda r: r["f3_class"]), 1):
-            w.writerow({"sample_id": f"F3-S{j:03d}", **{k: r[k] for k in
-                        ("group", "chapter", "site", "target", "kernel_class",
-                         "f3_class", "rule", "reftype", "text", "context")}})
+        with open(SAMPLE_CSV, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["sample_id", "group", "chapter", "site",
+                                              "target", "kernel_class", "f3_class",
+                                              "rule", "reftype", "text", "context"])
+            w.writeheader()
+            for j, r in enumerate(sorted(sample, key=lambda r: r["f3_class"]), 1):
+                w.writerow({"sample_id": f"F3-S{j:03d}", **{k: r[k] for k in
+                            ("group", "chapter", "site", "target", "kernel_class",
+                             "f3_class", "rule", "reftype", "text", "context")}})
 
     # Summary.
     def counts(rs, key):
@@ -963,15 +919,17 @@ def main():
                     "at run time."},
         "unclassified_remainder": {"before": before, "after": after},
         "unclassified_top_texts": [
-            [t, c] for t, c in __import__("collections").Counter(
+            [t, c] for t, c in Counter(
                 r["text"] for r in pool if r["f3_class"] == "unclassified"
             ).most_common(20)],
         "sample": {"seed": SAMPLE_SEED, "size": len(sample),
                    "file": "results/f3-sample.csv",
                    "by_class": counts(sample, "f3_class")},
     }
-    if os.path.exists(VERDICTS):
-        with open(VERDICTS) as f:
+    if frozen:
+        summary["sample"]["historical"] = True
+        summary["sample"]["rows_present_in_current_corpus"] = current_sample_rows
+        with open(VERDICTS, encoding="utf-8") as f:
             v = json.load(f)
         judged = v.get("judged", [])
         if judged:
@@ -988,7 +946,7 @@ def main():
             summary["sample"]["accuracy"] = right / len(judged)
             summary["sample"]["per_class"] = per
             summary["sample"]["verdicts_file"] = "results/f3-sample-verdicts.json"
-    with open(SUMMARY, "w") as f:
+    with open(SUMMARY, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1, ensure_ascii=False)
     print(json.dumps({"by_class": summary["by_class"],
                       "unclassified": {"before": before, "after": after},
