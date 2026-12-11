@@ -434,7 +434,7 @@ def rule_OAS_11_2 : Rule :=
     kind := .prohibition,
     actor := "the Crown",
     statement := "No supplement may be paid to a pensioner for a month in any payment period unless the pensioner has applied for payment of a supplement and payment for months in that year has been approved under Part II, subject to waivers under subsections 11(3.1) and 11(4).",
-    conditions := ["an application for payment of a supplement has been made by the pensioner", "payment of the supplement for months in that year has been approved under Part II"],
+    conditions := ["no application for payment of a supplement has been made by the pensioner (unless waived under s. 11(3.1) or s. 11(4)), OR payment of the supplement for months in that year has not been approved under Part II"],
     overrides := [
       { kind := .subjectTo, target := "11(3.1)", targetEncoded := true, words := "Subject to subsections (3.1) and (4)", note := "yields to age-65 auto-enrolment waiver under s. 11(3.1) and renewal waiver under s. 11(4)" },
       { kind := .subjectTo, target := "11(4)", targetEncoded := true, words := "Subject to subsections (3.1) and (4)", note := "" },
