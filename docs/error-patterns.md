@@ -283,6 +283,21 @@ comparator accounting pass because the rule's edges, links, and
 `conditions` already match the statute; only a second reading
 comparing `statement` against both `conditions` and the bilingual
 enacted text catches the paraphrase narrowing.
+## Definition scope in accounting
+
+### A definition linked outside its statutory scope
+
+The accounting tool can suggest a D1 definition link because a word
+matches a definition expressly limited to a different section. For
+example, the section 112(1) reference to corporate income does not
+import the definitions limited to section 129 by subsection 129(4).
+[Finding #139](https://github.com/richardsondx/lean-canadian-law/issues/139)
+was independently reproduced with 42 such warnings in a sample of
+500 rules. Check the scope wording in the official XML, including the
+introductory text of the enclosing subsection or section. Preserve
+an explicit import, such as the selected definitions that subsection
+207.01(1) applies throughout Part XI.01 of the Income Tax Act.
+
 ## Rules layer patterns (from bilingual judging and the finding protocol)
 
 ### 24. Silent single-language encoding of a disjoint bilingual divergence
