@@ -935,20 +935,74 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
-      "id": "cc-offences-person",
-      "landedOn": null,
-      "notes": "Criminal Code phase. Mental elements that live in case law are marked as gaps, never as satisfied rules.",
-      "scope": "Part VIII offence families beyond the pilot slice (the pilot covered ss. 235, 264, 380's neighbours in part): homicide, assault, sexual offences, and their penalty tiers and defences",
-      "status": "unclaimed",
-      "title": "Offences against the person",
-      "updated": "2026-12-09",
-      "verifications": [],
+      "boundary": "not-applicable",
+      "claimIssue": 181,
+      "claimedOn": "2026-12-10",
+      "comparators": "not-applicable",
       "dependsOn": [
         "pilot-cc"
-      ]
+      ],
+      "holder": "richardsondx",
+      "id": "cc-assaults",
+      "landedOn": "2026-12-10",
+      "notes": "32 rules (12 definitions, 10 prohibitions, 9 penalties, 1 duty) in CaLaw/Rules/CcAssaults.lean (data file tools/rules_cc-assaults.py; results in results/cc-assaults-rules.json): ss. 265-270.03 (assault defined, common assault, assault with a weapon or causing bodily harm, aggravated assault, unlawfully causing bodily harm, torture, assaulting a peace officer, and the consecutive-sentence rule), closed over 8 encoded definitions (s. 2: bodily harm, complainant, peace officer, public officer, weapon, Canadian Forces; s. 269.1(2): official, torture). 5 override edges (3 resolved inside the block, 2 marked unencoded: the s. 265(3) deeming edge on consent, and the s. 268(4) edge to s. 265 as a whole), 27 defLinks, 2 combination theorems, 3 golden theorems (edge and kind facts evaluated by decide; the block computes no amounts, so it carries no typed formulas and no evaluated amount fact patterns). Definition closure: 11 terms traced, 8 encoded, 3 named gaps (law enforcement officer under s. 445.01(4); the ordinary meaning of wounds, maims and disfigures outside s. 268(3); consent for sexual offences under s. 273.1, which sits in cc-sexual-offences). The general summary conviction measure (s. 787) is also outside the block and is named in CC-266. Prose conditions and prose penalty tiers are marked debt per docs/rule-shape.md; comparators, boundary and properties are not-applicable because the block carries no typed formulas. Second reading (separate run, Muse Spark, English only; the French version was not checked): 32 rules, 256 fields judged: 248 ok, 1 wrong, 1 missing, 6 contestable; 25 of 32 rules right on every field. The fix cycle applied 7 field corrections (actor 2, statement 3, overrides 1, defLinks 1); 2 contestable verdicts were not sustained and are escalated to Steward in the pull request (the kind of CC-270.03, penalty or duty; the actor of CC-269.1-4). This block is the first sub-block of the former cc-offences-person, split at the claim under docs/block-sizing.md (claim issue 181); the remainder stands as the unclaimed sub-blocks cc-homicide, cc-sexual-offences and cc-person-remainder. Statement hash: stmt-fc509f1b, from claim issue 181.",
+      "properties": "not-applicable",
+      "scope": "ss. 265-270.03: assault defined (s. 265, including the s. 265(3) consent-vitiation rule and the s. 265(4) jury instruction), common assault (s. 266), assault with a weapon or causing bodily harm (s. 267), aggravated assault (s. 268, including the s. 268(3) excision extension and the s. 268(4) consent bar), unlawfully causing bodily harm (s. 269), torture (s. 269.1, including its local definitions), and assaults on peace officers and others (ss. 270, 270.01, 270.02, 270.03), with their penalty tiers; closed over the s. 2 definitions used (bodily harm, complainant, peace officer, public officer, weapon, Canadian Forces)",
+      "status": "done",
+      "title": "Assault and assault on peace officers",
+      "updated": "2026-12-10",
+      "verifications": []
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "holder": null,
+      "id": "cc-homicide",
+      "landedOn": null,
+      "notes": "Split from cc-offences-person at the claim (issue 181, docs/block-sizing.md). Criminal Code phase. Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "s. 214 and ss. 229-248: homicide definitions and classification, infanticide, manslaughter, attempts, and accessories after the fact to murder (s. 235's penalty is already in pilot-cc and is extended, not redone)",
+      "status": "unclaimed",
+      "title": "Homicide",
+      "updated": "2026-12-10",
+      "verifications": []
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "holder": null,
+      "id": "cc-sexual-offences",
+      "landedOn": null,
+      "notes": "Split from cc-offences-person at the claim (issue 181, docs/block-sizing.md). Criminal Code phase. Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "ss. 271-278: sexual assault, sexual assault with a weapon or causing bodily harm, aggravated sexual assault, and the Part VIII consent and procedure provisions (ss. 273.1, 273.2, 274-278)",
+      "status": "unclaimed",
+      "title": "Sexual offences (Part VIII)",
+      "updated": "2026-12-10",
+      "verifications": []
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "holder": null,
+      "id": "cc-person-remainder",
+      "landedOn": null,
+      "notes": "Split from cc-offences-person at the claim (issue 181, docs/block-sizing.md). Criminal Code phase. Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "The rest of Part VIII: ss. 215-228 (duties tending to the preservation of life, criminal negligence), ss. 249-264.1 (dangerous operation and the neighbours of s. 264, which is already in pilot-cc), and ss. 279-320 (kidnapping, hostage taking, abduction, uttering threats, defamatory libel, and the remaining Part VIII families)",
+      "status": "unclaimed",
+      "title": "Offences against the person: remainder of Part VIII",
+      "updated": "2026-12-10",
+      "verifications": []
     },
     {
       "act": "Criminal Code (C-46)",
