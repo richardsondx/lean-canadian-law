@@ -65,3 +65,5 @@ import CaLaw.Rules.EiRegularBenefits
 import CaLaw.Rules.EiRegularBenefitsProperties
 import CaLaw.Rules.CppDisability
 import CaLaw.Rules.CppDisabilityProperties
+import CaLaw.Rules.EtaRebates
+import CaLaw.Rules.EtaRebatesProperties
