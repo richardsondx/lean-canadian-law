@@ -694,13 +694,13 @@ the table is updated as each jurisdiction lands.
 | Ontario | [lean-ontario-law](https://github.com/richardsondx/lean-ontario-law) | Done |
 | Alberta | [lean-alberta-law](https://github.com/richardsondx/lean-alberta-law) | Done |
 | British Columbia | [lean-british-columbia-law](https://github.com/richardsondx/lean-british-columbia-law) | Done |
-| Quebec | [lean-quebec-law](https://github.com/richardsondx/lean-quebec-law) | Skipped |
+| Quebec | lean-quebec-law | Permission needed |
 | Manitoba | [lean-manitoba-law](https://github.com/richardsondx/lean-manitoba-law) | Done |
 | Saskatchewan | [lean-saskatchewan-law](https://github.com/richardsondx/lean-saskatchewan-law) | In progress |
 | Nova Scotia | lean-nova-scotia-law | Not started |
 | New Brunswick | lean-new-brunswick-law | Not started |
-| Newfoundland and Labrador | lean-newfoundland-law | Not started |
-| Prince Edward Island | lean-pei-law | Not started |
+| Newfoundland and Labrador | lean-newfoundland-law | Permission needed |
+| Prince Edward Island | lean-pei-law | Permission needed |
 | Yukon | lean-yukon-law | Not started |
 | Northwest Territories | lean-northwest-territories-law | Not started |
 | Nunavut | lean-nunavut-law | Not started |

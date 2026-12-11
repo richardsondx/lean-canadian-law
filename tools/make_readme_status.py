@@ -6,9 +6,9 @@ Two marked sections, nothing else is touched:
   the rules block counts, from docs/rules-blocks.json.
 - Between <!-- provinces:start --> and <!-- provinces:end -->:
   the provinces and territories table, from
-  docs/jurisdictions-status.json. A row links when its repo exists
-  on GitHub is not checked here; a row links when its status is
-  not "Not started", matching the README's own rule.
+  docs/jurisdictions-status.json. Rows with status "Not started" or
+  "Permission needed" show a plain repo name. Other rows link to their
+  repositories.
 
 Run by .github/workflows/readme-status.yml on changes to either
 source file, daily, and on demand. Idempotent: running it on an
@@ -44,7 +44,7 @@ jur = json.load(open(os.path.join(ROOT, "docs/jurisdictions-status.json")))["jur
 rows = ["| Jurisdiction | Repo | Status |", "|---|---|---|"]
 for j in jur:
     repo = j["repo"]
-    if j["status"] == "Not started":
+    if j["status"] in {"Not started", "Permission needed"}:
         cell = repo
     else:
         cell = f"[{repo}](https://github.com/richardsondx/{repo})"
