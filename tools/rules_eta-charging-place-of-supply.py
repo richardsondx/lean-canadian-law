@@ -944,10 +944,10 @@ DATA = [
     ),
     rule(
         "ETA-SCH9-P6-2", "Sch. IX, Part VI(2)", "Sch. IX, Part VI", "definition", "the Act",
-        "Passenger transportation service in a continuous journey: made in a province if (a) the ticket/voucher for the first passenger transportation service specifies the origin, that origin is in the province, and the termination and all stopovers are in Canada, or (b) in any other case, the place of negotiation is in the province.",
+        "Passenger transportation service in a continuous journey: made in a province if (a) where the ticket or voucher issued in respect of the first passenger transportation service included in the continuous journey specifies the origin of the continuous journey, the origin is a place in the province and the termination and all stopovers are in Canada; and (b) in any other case (where that first ticket or voucher does not specify the origin), the place of negotiation of the supply is in the province.",
         conditions=[
-            "(a) first ticket/voucher specifies origin in the province AND termination and all stopovers are in Canada",
-            "(b) otherwise -> place of negotiation is in the province",
+            "(a) where the ticket/voucher for the first passenger transportation service specifies the origin of the continuous journey: that origin is a place in the province AND the termination and all stopovers are in Canada",
+            "(b) in any other case (first ticket/voucher does not specify the origin): the place of negotiation of the supply is in the province",
         ],
         quote="A supply of a passenger transportation service that is part of a continuous journey is made in a province if, (a) where the ticket or voucher issued in respect of the passenger transportation service included in the continuous journey that is provided first specifies the origin of the continuous journey, the origin is a place in the province and the termination, and all stopovers, in respect of the continuous journey are in Canada; and (b) in any other case, the place of negotiation of the supply is in the province.",
         def_links=["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-123-2-CANADA", "ETA-SCH9-P6-1-CJ", "ETA-SCH9-P6-1-ORIGIN", "ETA-SCH9-P6-1-TERM", "ETA-SCH9-P6-1-STOPOVER", "ETA-SCH9-P1-1-PON"],
