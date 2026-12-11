@@ -156,6 +156,20 @@ deeming was found on second reading. Check: trigger accounting
 counts deeming occurrences in the provision text against
 deeming edges (Layer 1, T1 family).
 
+## Accounting source selection
+
+### A nested label shadows the requested direct provision
+
+A document-order lookup selects a nested clause with the same
+label before the requested direct paragraph. In Income Tax Act
+section 39, the nested clause (B) under paragraph 39(1)(a) can
+shadow paragraph 39(1)(b). Instance: [finding #132](https://github.com/richardsondx/lean-canadian-law/issues/132)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/132#issuecomment-7607343380).
+Check: compare the selected element's full path with the rule's
+locator. Include an earlier nested match and a real unlabelled
+wrapper, such as the XML wrapper for the paragraphs of Employment Insurance Act
+section 77.1.
+
 ## Rules layer patterns (from stage 1, Canada Workers Benefit)
 
 ### 16. The dropped formula floor

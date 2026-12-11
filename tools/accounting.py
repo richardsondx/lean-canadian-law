@@ -125,8 +125,10 @@ def label_of(el):
 
 
 def find_labelled(scope, component):
-    """First element in document order inside scope whose own Label
-    matches the provision path component (e.g. '1.3' or 'a')."""
+    """Prefer a direct labelled child before searching wrapped descendants."""
+    for child in scope:
+        if label_of(child) == component:
+            return child
     for el in scope.iter():
         if el is scope:
             continue
