@@ -1839,7 +1839,7 @@ DATA = [
         def_links=["ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAXABLE-SUPPLY", "ETA-123-EMISSION-ALLOWANCE", "ETA-123-TAX", "ETA-123-RECIPIENT", "ETA-123-SUPPLY"],
     ),
     rule(
-        "ETA-221-3", "221(3)", "221", "exemption", "a carrier supplying a freight transportation service for export",
+        "ETA-221-3", "221(3)", "221", "exemption", "a carrier making a particular taxable supply of a service of transporting tangible personal property",
         "Carrier export-declaration collection exception: a carrier supplying a TPP transportation service (and incidental supplies) is not required to collect tax where (a) provided a Schedule VI Part VII s. 7 shipper declaration, and (b) at or before tax becomes payable the carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion of the property to a final destination in Canada. Schedule VI Part VII is outside this block.",
         conditions=[
             "(a) shipper provides a Schedule VI Part VII s. 7 declaration",
