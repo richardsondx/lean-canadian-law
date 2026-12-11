@@ -755,7 +755,7 @@ def rule_SF_118_4_B : Rule :=
     kind := .prohibition,
     actor := "individuals claiming s. 118(1)(b)",
     statement := "One claimant per dependant or domestic establishment under s. 118(1)(b): not more than one individual is entitled to a deduction under s. 118(1)(b) for a taxation year in respect of the same person or the same domestic establishment; if two or more otherwise-entitled individuals fail to agree who claims, no deduction is allowed to any of them.",
-    conditions := ["two or more individuals would otherwise qualify under s. 118(1)(b) for the same person or same domestic establishment"],
+    conditions := ["two or more individuals would otherwise qualify under s. 118(1)(b) for the same person or same domestic establishment", "for total disallowance of all claimants: those otherwise-entitled individuals fail to agree as to the individual by whom the deduction may be made"],
     overrides := [
       { kind := .exception, target := "118(1)(b)", targetEncoded := true, words := "not more than one individual is entitled to a deduction under subsection (1) because of paragraph (b) of the description of B in that subsection for a taxation year in respect of the same person or the same domestic establishment", note := "bars duplicate s. 118(1)(b) claims and denies all claimants on disagreement" },
     ],
@@ -771,7 +771,7 @@ def rule_SF_118_4_B1 : Rule :=
     kind := .prohibition,
     actor := "individuals claiming s. 118(1)(b.1)",
     statement := "One claimant per infirm child under s. 118(1)(b.1): not more than one individual is entitled to a deduction under s. 118(1)(b.1) for a taxation year in respect of the same child; if two or more otherwise-entitled individuals fail to agree who claims, no deduction is allowed to any of them.",
-    conditions := ["two or more individuals would otherwise qualify under s. 118(1)(b.1) for the same child"],
+    conditions := ["two or more individuals would otherwise qualify under s. 118(1)(b.1) for the same child", "for total disallowance of all claimants: those otherwise-entitled individuals fail to agree as to the individual by whom the deduction may be made"],
     overrides := [
       { kind := .exception, target := "118(1)(b.1)", targetEncoded := true, words := "not more than one individual is entitled to a deduction under subsection (1) because of paragraph (b.1) of the description of B in that subsection for a taxation year in respect of the same child", note := "bars duplicate s. 118(1)(b.1) claims and denies all claimants on disagreement" },
     ],
