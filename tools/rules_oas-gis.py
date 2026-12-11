@@ -1275,14 +1275,15 @@ DATA = [
     ),
     rule(
         "OAS-15-3.1B", "15(3.1)", "15", "power", "the Minister",
-        "After any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction continued under subsection 15(3.1).",
+        "After any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction made under subsection 15(3) (which subsection 15(3.1) otherwise deems to apply to every subsequent payment period).",
         conditions=[
+            "a direction has been made under subsection 15(3)",
             "after any investigation of the circumstances that the Minister considers necessary",
         ],
         overrides=[
             edge("exception", "15(3.1)",
                  "but the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
-                 "allows the Minister to terminate the automatic continuation of a s. 15(3) direction"),
+                 "allows the Minister to cancel a subsection 15(3) direction (and its automatic continuation under subsection 15(3.1))"),
         ],
         quote="but the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
         def_links=["OAS-2-MINISTER"],
@@ -1313,14 +1314,15 @@ DATA = [
     ),
     rule(
         "OAS-15-3.3B", "15(3.3)", "15", "power", "the Minister",
-        "However, after any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction continued under subsection 15(3.3).",
+        "However, after any investigation of the circumstances that the Minister considers necessary, the Minister may cancel a direction made under subsection 15(3.2) (which subsection 15(3.3) otherwise continues to every subsequent month until the month before the month in which the spouse or common-law partner is released).",
         conditions=[
+            "a direction has been made under subsection 15(3.2)",
             "after any investigation of the circumstances that the Minister considers necessary",
         ],
         overrides=[
             edge("exception", "15(3.3)",
                  "However, the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
-                 "allows the Minister to terminate the automatic monthly continuation of a s. 15(3.2) incarceration direction"),
+                 "allows the Minister to cancel a subsection 15(3.2) incarceration direction (and its automatic monthly continuation under subsection 15(3.3))"),
         ],
         quote="However, the Minister may, after any investigation of the circumstances that the Minister considers necessary, cancel the direction.",
         def_links=["OAS-2-MINISTER"],
