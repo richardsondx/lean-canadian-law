@@ -368,3 +368,38 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Enumerated-paragraph conditional deeming rules leaving `conditions` empty after a chapeau `quote`
+
+A rule classified as `kind = definition` carrying a statutory deeming
+(`overrides` containing a `deeming` edge) quotes only the opening
+chapeau ending at `"if"` (`"dans les cas suivants :"`) and summarizes the
+enumerated paragraphs in `statement`, while leaving `conditions` empty
+(`[]`) and omitting the provision's scope restriction and cumulative
+anti-avoidance prerequisites. Because `statement` narrates the
+paragraphs in prose and `quote` and `overrides.words` match the chapeau
+verbatim, Layer 0 quote/override checks and Layer 1 trigger, definition,
+and number accounting pass with zero flags (and typed-formula
+comparator accounting does not run on formula-less deeming rules) even
+though `conditions` omits every statutory trigger. Instance: Income Tax
+Act `s. 125(5.2)` (`ITA-125-5.2` in `ita-corp-basics`, Finding #727, Fix
+`fix-ita-125-5-2-conditions`), where `ITA-125-5.2` carried
+`conditions = []` and quoted only `"A particular corporation and
+another corporation are deemed to be associated with each other at a
+particular time for the purposes of paragraph (5.1)(b) if"`, omitting
+the `"for the purposes of paragraph (5.1)(b)"` scope limit and
+cumulative paragraphs `(a)` (direct or indirect loan or transfer of
+property), `(b)` (other corporation related at the particular time but
+not associated), and `(c)` (`"one of the reasons"` — `"l’une des
+raisons"` — being to reduce element `E` in `125(5.1)(b)`) in EN
+`I-3.3.xml` (`fid="300061"`) and FR `I-3.3.xml` (`fid="292542"`,
+`lims:pit-date="2026-06-18"`). Check: no complete mechanical form;
+Layer 0 checks and Layer 1 accounting (`tools/accounting.py`) do not
+inspect whether a conditional `definition`/deeming rule whose chapeau
+ends in `"if"` or `"dans les cas suivants :"` populates `conditions`.
+Second-reading checks inspect every conditional `definition` and
+deeming rule against both official English and French XML to verify
+that all scope limits, cumulative or disjunctive paragraph triggers,
+and purpose thresholds (preserving statutory distinctions such as `"one
+of the reasons"` vs. `"one of the main reasons"`) appear explicitly in
+`conditions`.
