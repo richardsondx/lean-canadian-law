@@ -559,8 +559,8 @@ DATA = [
                 "restricted interest and financing expense or farm loss for a "
                 "taxation year that ended before that time is deductible by "
                 "the taxpayer for a taxation year that ends after that time",
-                "Restricts non-capital, RIFE, and farm loss carryovers "
-                "across a loss restriction event.",
+                "Paragraph 111(5)(a): restricts pre-LRE non-capital, RIFE, "
+                "and farm loss carryforwards across a loss restriction event.",
             ),
             E(
                 "exception",
@@ -577,6 +577,24 @@ DATA = [
                 "restricted interest and financing expense or farm loss for a "
                 "taxation year that ended before that time is deductible by "
                 "the taxpayer for a taxation year that ends after that time",
+            ),
+            E(
+                "exception",
+                "111(1)(a)",
+                "no amount in respect of the taxpayer’s non-capital loss or "
+                "farm loss for a taxation year that ends after that time is "
+                "deductible by the taxpayer for a taxation year that ended "
+                "before that time",
+                "Paragraph 111(5)(b): restricts post-LRE non-capital and farm "
+                "loss carrybacks (excluding RIFE) to pre-LRE years.",
+            ),
+            E(
+                "exception",
+                "111(1)(d)",
+                "no amount in respect of the taxpayer’s non-capital loss or "
+                "farm loss for a taxation year that ends after that time is "
+                "deductible by the taxpayer for a taxation year that ended "
+                "before that time",
             ),
         ],
         defLinks=["ITA-111-8-NONCL", "ITA-111-8-FL", "ITA-251.2-2"],
@@ -1317,6 +1335,7 @@ COMBOS = [
     ("ITA-111-5-3", "111(5.5)", "subjectTo"),
     ("ITA-111-5-5", "111(4)", "exception"),
     ("ITA-251.2-3", "251.2(2)", "exception"),
+    ("ITA-111-5", "111(1)(d)", "exception"),
 ]
 
 

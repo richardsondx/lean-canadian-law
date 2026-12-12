@@ -368,3 +368,31 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Second-direction exception override edges omitted in a paired carryforward/carryback rule
+
+A single prohibition rule encoding paired directional paragraphs —
+carryforward restrictions in the first paragraph and carryback
+restrictions in the second — populates `overrides` with `exception`
+edges quoting only the first paragraph's prohibition words while
+omitting the second paragraph's separate carryback override edges and
+distinct target set. Because the first paragraph's edges already point
+to shared encoded deduction targets, `edgeExists` combo checks and
+section-level trigger scans pass even though the second paragraph's
+override words and asymmetric scope are absent from `overrides`.
+Instance: Income Tax Act s. 111(5) (`ITA-111-5` in `ita-losses`,
+Finding #731, Fix `fix-ita-111-5-carryback-edges`), whose `overrides`
+initially carried three `exception` edges targeting `111(1)(a)`,
+`111(1)(a.1)`, and `111(1)(d)` from paragraph `111(5)(a)`'s
+carryforward bar while omitting both `111(5)(b)` carryback
+`exception` edges targeting `111(1)(a)` and `111(1)(d)` (and excluding
+`111(1)(a.1)`, since restricted interest and financing expenses are
+carried forward only). Check: no complete mechanical form; Layer 1
+trigger accounting (`tools/accounting.py`) does not flag
+`"no amount ... is deductible"` prohibitions or distinguish which
+paragraph's words populate existing `exception` edges, and
+`edgeExists` proves only `(rule, target, kind)` existence. Second-reading
+checks inspect every paragraph of a multi-paragraph override rule
+individually against both official English and French texts to verify
+that each directional bar has its own verbatim `overrides` edges and
+exact target list.
