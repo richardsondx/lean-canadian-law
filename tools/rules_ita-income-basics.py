@@ -760,7 +760,13 @@ DATA = [
     ),
     rule(
         "ITA-56-2", "56(2)", "56", "definition", "the Act",
-        "A payment or transfer of property made pursuant to the direction of, or with the concurrence of, a taxpayer to another person for the benefit of the taxpayer, or as a benefit that the taxpayer desired to have conferred on the other person, shall be included in computing the taxpayer's income for a taxation year to the extent it would have been included if the payment or transfer had been made to the taxpayer, The subsection's one stated exclusion is a payment or transfer made by an assignment of any portion of a retirement pension under section 65.1 of the Canada Pension Plan or a comparable provision of a provincial pension plan as defined in section 3 of that Act.",
+        "A payment or transfer of property made pursuant to the direction of, or with the concurrence of, a taxpayer to another person for the benefit of the taxpayer, or as a benefit that the taxpayer desired to have conferred on the other person, shall be included in computing the taxpayer's income for a taxation year to the extent it would have been included if the payment or transfer had been made to the taxpayer. The subsection's one stated exclusion is a payment or transfer made by an assignment of any portion of a retirement pension under section 65.1 of the Canada Pension Plan or a comparable provision of a provincial pension plan as defined in section 3 of that Act.",
+        conditions=[
+            "a payment or transfer of property is made pursuant to the direction of, or with the concurrence of, the taxpayer to another person",
+            "the payment or transfer is made for the benefit of the taxpayer or as a benefit that the taxpayer desired to have conferred on the other person",
+            "excluded: an assignment of any portion of a retirement pension under s. 65.1 of the Canada Pension Plan or a comparable provision of a provincial pension plan as defined in s. 3 of that Act",
+            "included only to the extent that the payment or transfer would be included in computing the taxpayer's income if it had been made to the taxpayer",
+        ],
         quote="A payment or transfer of property made pursuant to the direction of, or with the concurrence of, a taxpayer to another person for the benefit of the taxpayer or as a benefit that the taxpayer desired to have conferred on the other person",
     ),
     rule(
