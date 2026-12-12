@@ -2994,7 +2994,9 @@ def rule_DIV_129_2_2B : Rule :=
     actor := "Minister",
     statement := "Where an amount payable arises under paragraph 129(2.2)(a), the Minister may at any time assess the corporation in respect of the amount payable, and Divisions I and J apply with necessary modifications as though the assessment had been made under section 152.",
     conditions := [],
-    overrides := [],
+    overrides := [
+      { kind := .deeming, target := "section 152 assessment fiction for Divisions I and J", targetEncoded := false, words := "as though it had been made under section 152.", note := "Divisions I and J apply with necessary modifications to a s. 129(2.2)(c) assessment as though made under s. 152." },
+    ],
     quote := "the Minister may at any time assess the corporation in respect of the amount payable",
     formula := none,
     amounts := [],
