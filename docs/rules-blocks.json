@@ -1226,13 +1226,206 @@
       "claimIssue": 180,
       "claimedOn": "2026-12-11",
       "holder": "IntoTheDerk",
-      "id": "cc-offences-person",
+      "id": "cc-homicide-causation",
       "landedOn": null,
-      "notes": "Criminal Code phase. Mental elements that live in case law are marked as gaps, never as satisfied rules.",
-      "scope": "Part VIII offence families beyond the pilot slice (the pilot covered ss. 235, 264, 380's neighbours in part): homicide, assault, sexual offences, and their penalty tiers and defences",
-      "status": "claimed",
-      "title": "Offences against the person",
-      "updated": "2026-12-09",
+      "notes": "19 rules (14 definition, 4 exemption, 1 applicationGate) in CaLaw/Rules/HomicideCausation.lean (data in tools/rules_cc-homicide-causation.py, rendered results in results/cc-homicide-causation-rules.json): ss. 222 to 228 (homicide, culpable and non-culpable homicide, when a child becomes a human being and pre-birth/birth injury, causation rules ss. 224-226, MAID exemptions and s. 14 gate, and killing by influence on the mind), split from cc-offences-person per Steward's decision on claim issue #180 (docs/block-sizing.md); remainder registered as 11 unclaimed sub-blocks. 10 override edges (6 resolved inside the block, 4 marked unencoded), 31 definition links, 7 combination edge theorems, and 4 golden theorems in the slice, all by decide. No numeric amounts or typed formulas (comparators, boundary, properties: not-applicable). Design Plan v2: 17 prose conditions across 14 conditional rules kept as marked debt (5 unconditional rules carry none). Definition closure: 13 terms (6 encoded in-block: homicide s. 222(1), culpable homicide ss. 222(4)-(5), human being s. 223(1), and s. 227(5) cross-refs medical assistance in dying / medical practitioner / nurse practitioner -> s. 241.1; 7 named gaps: person/every one/Act/offence/act or omission in s. 2 & ordinary meaning in cc-foundations, repealed s. 214 child, s. 219 criminal negligence in cc-duties-negligence, s. 14 consent to death in cc-foundations, ss. 241.1/241.2 MAID definitions and eligibility in cc-maid-suicide-organs, ss. 229/233/234 murder/manslaughter/infanticide in cc-murder-manslaughter, bodily injury in ss. 225-226, and case-law doctrines for causation thresholds, unlawful act dangerousness, dangerous nature, good faith, and reasonable but mistaken belief). Uses pilot-cc s. 21 ('party to') by reference. Independent blind bilingual second reading (Layer 3, Google Gemini Pro, same family as drafter Google Gemini 4 Hydrogen High; no cross-family judge yet) against C-46.xml EN/FR (lims:pit-date 2026-07-18, lims:current-date 2026-07-21): initial 19 rules / 152 fields -> 17/19 rules all ok (149 ok, 0 wrong, 0 missing, 3 contestable: CC-222-6.statement, CC-222-6.conditions, CC-228.overrides; bilingual 18 agree, 1 diverge-escalate; plus Gap #1 Design Plan v2 prose-conditions debt). Fixes applied: added CC-228 -> 222(5) saving exception edge and combo theorem, marked Design Plan v2 prose-conditions debt in statements of all 14 conditional rules, and kept CC-222-6 as a marked R. v. Daoust contestable point (EN 'by false evidence' provisionally encoded vs FR 'par de faux témoignages' narrower Step 1 shared meaning pending Layer 6 adjudication). Re-judgement: round 1 (15 modified rules) -> 13/15 all ok, 117 ok, 1 wrong (CC-227-5-MAID.statement spurious debt marker), 2 contestable (CC-222-6); round 2 (2 modified rules after removing spurious marker on CC-227-5-MAID and unverified parenthetical on CC-222-6) -> CC-227-5-MAID 8/8 ok, CC-222-6 6/8 ok + 2 contestable solely for the marked R. v. Daoust end-state point. Mental elements that live in case law are marked as gaps, never as satisfied rules. Statement hash: stmt-fc509f1b, from claim issue 180.",
+      "scope": "Part VIII, ss. 222 to 228 (homicide, culpable and non-culpable homicide, when a child becomes a human being and injury before or during birth, causation rules, medical assistance in dying exemptions and s. 14 gate, and killing by influence on the mind). Split from cc-offences-person per Steward's decision on claim issue #180 (docs/block-sizing.md)",
+      "status": "done",
+      "title": "Homicide and causation",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-murder-manslaughter",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 229 to 240 (extending pilot-cc's s. 235(1) via s. 235(2) without duplicating 235(1); s. 230 repealed). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Homicide: murder, manslaughter and infanticide",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-homicide-causation"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-duties-negligence",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 214 to 221 (Part VIII interpretation, duties tending to preservation of life, criminal negligence). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Part VIII interpretation, duties tending to preservation of life and criminal negligence",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-maid-suicide-organs",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 240.1 to 243 (trafficking in human organs, suicide, medical assistance in dying definitions and safeguards, neglect in childbirth and concealing dead body). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Trafficking in human organs, suicide, MAID, neglect in childbirth and dead bodies",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-homicide-causation"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-bodily-harm-threats",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 244 to 264 (extending pilot-cc's ss. 264(1),(3),(6) via ss. 264(2),(4),(5) without duplicating them; ss. 249 to 261 repealed). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Bodily harm, conveyances/vessels/aircraft offences and criminal harassment",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-assaults-sexual",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 264.1 to 275 (uttering threats, assault, torture, assaulting peace officer, sexual assault, consent and abrogated rules; may split at claim time). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Uttering threats, assault and sexual offences",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-sexual-evidence-records",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 276 to 278.98 (admissibility of sexual activity and reputation evidence, spouse compellability, production and admissibility of third-party and prosecutor records; ss. 276.2-276.5 and 278.4-278.97 repealed; may split at claim time). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Sexual offences evidence, spouse compellability and third-party records",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc",
+        "cc-assaults-sexual"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-kidnapping-trafficking-abduction",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 279 to 286 (kidnapping, trafficking in persons, hostage taking, abduction and defences). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Kidnapping, trafficking in persons, hostage taking and abduction",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-sexual-commodification",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 286.1 to 286.5 (commodification of sexual activity). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Commodification of sexual activity",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-conjugal-marriage",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 287 to 295 (bigamy, polygamy, forced or underage marriage, unlawful solemnization; ss. 287 to 289 repealed). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Offences against conjugal rights and marriage",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-defamatory-libel",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 296 to 317 (defamatory libel, defences, and verdicts; s. 296 repealed). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Defamatory libel",
+      "updated": "2026-12-12",
+      "verifications": [],
+      "dependsOn": [
+        "pilot-cc"
+      ]
+    },
+    {
+      "act": "Criminal Code (C-46)",
+      "claimIssue": null,
+      "claimedOn": null,
+      "holder": null,
+      "id": "cc-hate-conversion-therapy",
+      "landedOn": null,
+      "notes": "Criminal Code phase. Sub-block of the remainder of former block cc-offences-person, split at landing of cc-homicide-causation per Steward's decision on claim issue #180 (docs/block-sizing.md). Mental elements that live in case law are marked as gaps, never as satisfied rules.",
+      "scope": "Part VIII, ss. 318 to 320.104 (hate propaganda, hate crime, conversion therapy). Split from cc-offences-person per Steward's decision on claim issue #180",
+      "status": "unclaimed",
+      "title": "Hate propaganda, hate crime and conversion therapy",
+      "updated": "2026-12-12",
       "verifications": [],
       "dependsOn": [
         "pilot-cc"
@@ -2552,6 +2745,6 @@
     "in-review",
     "done"
   ],
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "version": 1
 }
