@@ -159,6 +159,10 @@ def critical_points(formula):
                 if isinstance(other, dict) and set(other) == {"rate"}:
                     r = parse_frac(other["rate"][0])
                     inner = other["rate"][1]
+                    # A direct rate times a variable crosses a literal cap at C/r.
+                    if isinstance(inner, dict) and set(inner) == {"var"} and r > 0:
+                        crossing = c / r
+                        add(inner["var"], [crossing - 1, crossing, crossing + 1])
                     if isinstance(inner, dict) and set(inner) == {"excess"}:
                         t = lit_value(inner["excess"][1])
                         if t is not None and r > 0:
@@ -373,7 +377,7 @@ def main():
         "",
     ]
     with open(args.out, "w") as fh:
-        fh.write("\n".join(header + body) + "\n")
+        fh.write("\n".join(header + body).rstrip("\n") + "\n")
     if args.report:
         json.dump(report, open(args.report, "w"), indent=1)
     print(f"boundary suite: {report['theorems']} theorems over "
