@@ -54,26 +54,33 @@
   ],
   "quote": "basic tax content , at a particular time, of property of a person means (a) except where paragraph (b) applies, the amount determined by the formula (A - B) × C",
   "formula": {
-   "mul": [
+   "excess": [
     {
-     "sub": [
+     "mul": [
       {
-       "var": "btcTaxTotalA"
+       "sub": [
+        {
+         "var": "btcTaxTotalA"
+        },
+        {
+         "var": "btcRecoverableB"
+        }
+       ]
       },
       {
-       "var": "btcRecoverableB"
+       "lesser": [
+        {
+         "lit": "1"
+        },
+        {
+         "var": "fmvToCostRatio"
+        }
+       ]
       }
      ]
     },
     {
-     "lesser": [
-      {
-       "lit": "1"
-      },
-      {
-       "var": "fmvToCostRatio"
-      }
-     ]
+     "lit": "0"
     }
    ]
   },
@@ -391,26 +398,33 @@
   "overrides": [],
   "quote": "if the person brought the property into a participating province from another province for consumption, use or supply in the participating province in circumstances in which the person was required to pay tax in respect of the property under section 220.05",
   "formula": {
-   "mul": [
+   "excess": [
     {
-     "sub": [
+     "mul": [
       {
-       "var": "btcProvTotalJ"
+       "sub": [
+        {
+         "var": "btcProvTotalJ"
+        },
+        {
+         "var": "btcProvRecoverableK"
+        }
+       ]
       },
       {
-       "var": "btcProvRecoverableK"
+       "lesser": [
+        {
+         "lit": "1"
+        },
+        {
+         "var": "fmvToValueRatio"
+        }
+       ]
       }
      ]
     },
     {
-     "lesser": [
-      {
-       "lit": "1"
-      },
-      {
-       "var": "fmvToValueRatio"
-      }
-     ]
+     "lit": "0"
     }
    ]
   },
@@ -8306,7 +8320,7 @@
      "var": "actualVehicleTax"
     },
     {
-     "sub": [
+     "excess": [
       {
        "mul": [
         {

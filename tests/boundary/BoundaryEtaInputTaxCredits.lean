@@ -6,20 +6,31 @@ open CaLaw.Rules
 set_option maxRecDepth 8192
 set_option maxHeartbeats 0
 
--- ITC-123-BTC-A (123(1)): 13 cases
+-- ITC-123-BTC-A (123(1)): 24 cases
 theorem boundary_ITC_123_BTC_A_0 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITC_123_BTC_A_1 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_2 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_3 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_4 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_5 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_6 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-100010, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_7 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_8 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_9 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_10 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-100010, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_11 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_A_12 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_2 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_3 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_4 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_5 : amountEq (evalExpr [("btcTaxTotalA", ⟨1, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_6 : amountEq (evalExpr [("btcTaxTotalA", ⟨1, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_7 : amountEq (evalExpr [("btcTaxTotalA", ⟨1, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_8 : amountEq (evalExpr [("btcTaxTotalA", ⟨1, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_9 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_10 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_11 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨1, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_12 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨1, 1⟩), ("fmvToCostRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_13 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨1, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_14 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨1, 1⟩), ("fmvToCostRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100009, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_15 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_16 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_17 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_18 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_19 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_20 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_21 : amountEq (evalExpr [("btcTaxTotalA", ⟨0, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_22 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨0, 1⟩), ("fmvToCostRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_A_23 : amountEq (evalExpr [("btcTaxTotalA", ⟨100010, 1⟩), ("btcRecoverableB", ⟨100010, 1⟩), ("fmvToCostRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITC-123-BTC-SLFI-5 (123(1)): 2 cases
 theorem boundary_ITC_123_BTC_SLFI_5_0 : amountEq (evalExpr [("slfiBaseTaxD", ⟨0, 1⟩), ("slfiProvPctE", ⟨0, 1⟩), ("slfiProvRateF", ⟨0, 1⟩)] (rule_ITC_123_BTC_SLFI_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -33,20 +44,31 @@ theorem boundary_ITC_123_BTC_SLFI_6_1 : amountEq (evalExpr [("slfiBaseTaxD", ⟨
 theorem boundary_ITC_123_BTC_SLFI_7_0 : amountEq (evalExpr [("slfiBaseTaxD", ⟨0, 1⟩), ("slfiProvPctE", ⟨0, 1⟩), ("slfiProvRateF", ⟨0, 1⟩)] (rule_ITC_123_BTC_SLFI_7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITC_123_BTC_SLFI_7_1 : amountEq (evalExpr [("slfiBaseTaxD", ⟨100000, 1⟩), ("slfiProvPctE", ⟨100000, 1⟩), ("slfiProvRateF", ⟨100000, 1⟩)] (rule_ITC_123_BTC_SLFI_7.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100000000000000000, 7⟩ = true := by decide
 
--- ITC-123-BTC-B (123(1)): 13 cases
+-- ITC-123-BTC-B (123(1)): 24 cases
 theorem boundary_ITC_123_BTC_B_0 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITC_123_BTC_B_1 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_2 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_3 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_4 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_5 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_6 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-100010, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_7 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_8 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_9 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_10 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-100010, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_11 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
-theorem boundary_ITC_123_BTC_B_12 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_2 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_3 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_4 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_5 : amountEq (evalExpr [("btcProvTotalJ", ⟨1, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_6 : amountEq (evalExpr [("btcProvTotalJ", ⟨1, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨1, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_7 : amountEq (evalExpr [("btcProvTotalJ", ⟨1, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_8 : amountEq (evalExpr [("btcProvTotalJ", ⟨1, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_9 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_10 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_11 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨1, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_12 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨1, 1⟩), ("fmvToValueRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_13 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨1, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_14 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨1, 1⟩), ("fmvToValueRatio", ⟨100010, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100009, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_15 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨0, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_16 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_17 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_18 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_19 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨1, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_20 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_21 : amountEq (evalExpr [("btcProvTotalJ", ⟨0, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_22 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨0, 1⟩), ("fmvToValueRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
+theorem boundary_ITC_123_BTC_B_23 : amountEq (evalExpr [("btcProvTotalJ", ⟨100010, 1⟩), ("btcProvRecoverableK", ⟨100010, 1⟩), ("fmvToValueRatio", ⟨2, 1⟩)] (rule_ITC_123_BTC_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITC-169-1 (169(1)): 2 cases
 theorem boundary_ITC_169_1_0 : amountEq (evalExpr [("taxPayableOrPaid", ⟨0, 1⟩), ("commercialUsePct", ⟨0, 1⟩)] (rule_ITC_169_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

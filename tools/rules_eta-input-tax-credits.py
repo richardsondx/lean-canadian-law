@@ -180,7 +180,7 @@ DATA = [
             edge("exception", "123(1)", "except where paragraph (b) applies", "Paragraph (a) yields to paragraph (b) when property was brought into a participating province under s. 220.05."),
         ],
         quote="basic tax content , at a particular time, of property of a person means (a) except where paragraph (b) applies, the amount determined by the formula (A - B) × C",
-        formula=mul(sub(var("btcTaxTotalA"), var("btcRecoverableB")), lesser(lit(1), var("fmvToCostRatio"))),
+        formula=excess(mul(sub(var("btcTaxTotalA"), var("btcRecoverableB")), lesser(lit(1), var("fmvToCostRatio"))), lit(0)),
         amounts=[("depreciation factor cap", 1, 1)],
         def_links=["ITC-123-PROPERTY", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION", "ITC-123-SUPPLY"],
     ),
@@ -233,7 +233,7 @@ DATA = [
             "L = lesser(1, Q/R) where Q = FMV at particular time and R = s. 220.05(1)/220.06(1)/220.07(3) value plus post-entry improvements",
         ],
         quote="if the person brought the property into a participating province from another province for consumption, use or supply in the participating province in circumstances in which the person was required to pay tax in respect of the property under section 220.05",
-        formula=mul(sub(var("btcProvTotalJ"), var("btcProvRecoverableK")), lesser(lit(1), var("fmvToValueRatio"))),
+        formula=excess(mul(sub(var("btcProvTotalJ"), var("btcProvRecoverableK")), lesser(lit(1), var("fmvToValueRatio"))), lit(0)),
         amounts=[("depreciation factor cap", 1, 1)],
         def_links=["ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROVINCE", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-AMOUNT", "ITC-123-BTC-A", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION"],
     ),
@@ -2069,7 +2069,7 @@ DATA = [
             edge("deeming", "passenger-vehicle ITC tax capped at capital-cost ceiling", "the tax payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle is deemed to be the lesser of", "Caps ITC-eligible tax on passenger vehicles at the ITA s. 13(7)(g)-(i) capital cost ceiling."),
         ],
         quote="the tax payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle is deemed to be the lesser of (a) the tax that was payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle; and (b) the amount determined by the formula (A × B) - C",
-        formula=lesser(var("actualVehicleTax"), sub(mul(var("ceilingTaxA"), var("netRebateFactorB")), var("priorVehicleItcsC"))),
+        formula=lesser(var("actualVehicleTax"), excess(mul(var("ceilingTaxA"), var("netRebateFactorB")), var("priorVehicleItcsC"))),
         amounts=[("default B factor", 100, 100)],
         def_links=["ITC-199-3", "ITC-123-REGISTRANT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-PROVINCE", "ITC-123-CONSIDERATION", "ITC-123-IMPROVEMENT"],
     ),
@@ -2579,6 +2579,9 @@ GOLDEN = [
     # FP5: s. 123(1) basic tax content (a) — appreciated property (FMV/Cost = 140%, capped at 1): ($1,300 - $300) * 1 = $1,000
     ("golden_btc_a_appreciated_capped",
      "amountEq (basicTaxContentA (d 1300) (d 300) (pct 140)) (d 1000) = true"),
+    # FP5b: s. 123(1) + s. 125 — recoverable B ($500) exceeds A ($200) -> deemed nil ($0)
+    ("golden_btc_a_excess_recoverable_nil",
+     "amountEq (basicTaxContentA (d 200) (d 500) (pct 100)) (d 0) = true"),
     # FP6: s. 173(1)(d)(vi)(B)(II) non-participating taxable benefit — $2,000 benefit + $600 reimb = $2,600; 4/104 * $2,600 = $100
     ("golden_s173_nonpart_benefit_tax",
      "amountEq (benefitTaxNonPart (d 2000) (d 600)) (d 100) = true"),
@@ -2609,6 +2612,9 @@ GOLDEN = [
     # FP15: s. 201 passenger vehicle below ceiling — actual $3,250 vs ceiling $4,810 -> $3,250
     ("golden_s201_vehicle_below_cap",
      "amountEq (passengerVehicleTaxCap (d 3250) (d 4810) (pct 100) (d 0)) (d 3250) = true"),
+    # FP15b: s. 201 + s. 125 — prior ITCs C ($3,000) exceed A*B ($4,800 * 50% = $2,400) -> (b) deemed nil ($0)
+    ("golden_s201_vehicle_prior_itcs_exceed_ceiling_nil",
+     "amountEq (passengerVehicleTaxCap (d 5000) (d 4800) (pct 50) (d 3000)) (d 0) = true"),
     # FP16: s. 202(1) improvement excess — $42,000 total cost vs $37,000 ceiling -> $5,000 excess disallowed
     ("golden_s202_1_improvement_excess",
      "amountEq (vehicleImprovementExcess (d 42000) (d 37000)) (d 5000) = true"),

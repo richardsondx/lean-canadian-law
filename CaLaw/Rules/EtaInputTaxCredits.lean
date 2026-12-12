@@ -54,7 +54,7 @@ def rule_ITC_123_BTC_A : Rule :=
       { kind := .exception, target := "123(1)", targetEncoded := true, words := "except where paragraph (b) applies", note := "Paragraph (a) yields to paragraph (b) when property was brought into a participating province under s. 220.05." },
     ],
     quote := "basic tax content , at a particular time, of property of a person means (a) except where paragraph (b) applies, the amount determined by the formula (A - B) × C",
-    formula := some (Expr.mul (Expr.sub (Expr.var "btcTaxTotalA") (Expr.var "btcRecoverableB")) (Expr.lesser (Expr.lit ⟨1, 1⟩) (Expr.var "fmvToCostRatio"))),
+    formula := some (Expr.excess (Expr.mul (Expr.sub (Expr.var "btcTaxTotalA") (Expr.var "btcRecoverableB")) (Expr.lesser (Expr.lit ⟨1, 1⟩) (Expr.var "fmvToCostRatio"))) (Expr.lit ⟨0, 1⟩)),
     amounts := [("depreciation factor cap", ⟨1, 1⟩)],
     defLinks := ["ITC-123-PROPERTY", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION", "ITC-123-SUPPLY"],
     etaItcCond := some (.and (.fact .computingBasicTaxContentOfProperty) (.not (.fact .propertyBroughtIntoParticipatingProvinceUnderS220_05))) }
@@ -114,7 +114,7 @@ def rule_ITC_123_BTC_B : Rule :=
     conditions := ["applies if property was brought into a participating province from another province where s. 220.05 tax was payable (or would have been absent exclusive commercial use or statutory exemption)", "J includes prior paragraph (a) basic tax content plus s. 220.05 tax, post-entry improvement tax, notional tax, and SLFI M × N × O / P amounts", "K = exempt tax, SLFI s. 165(2)/212.1 tax, and recoverable non-ITC rebates/refunds/remissions", "L = lesser(1, Q/R) where Q = FMV at particular time and R = s. 220.05(1)/220.06(1)/220.07(3) value plus post-entry improvements"],
     overrides := [],
     quote := "if the person brought the property into a participating province from another province for consumption, use or supply in the participating province in circumstances in which the person was required to pay tax in respect of the property under section 220.05",
-    formula := some (Expr.mul (Expr.sub (Expr.var "btcProvTotalJ") (Expr.var "btcProvRecoverableK")) (Expr.lesser (Expr.lit ⟨1, 1⟩) (Expr.var "fmvToValueRatio"))),
+    formula := some (Expr.excess (Expr.mul (Expr.sub (Expr.var "btcProvTotalJ") (Expr.var "btcProvRecoverableK")) (Expr.lesser (Expr.lit ⟨1, 1⟩) (Expr.var "fmvToValueRatio"))) (Expr.lit ⟨0, 1⟩)),
     amounts := [("depreciation factor cap", ⟨1, 1⟩)],
     defLinks := ["ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROVINCE", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-AMOUNT", "ITC-123-BTC-A", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION"],
     etaItcCond := some (.and (.fact .computingBasicTaxContentOfProperty) (.fact .propertyBroughtIntoParticipatingProvinceUnderS220_05)) }
@@ -2866,7 +2866,7 @@ def rule_ITC_201 : Rule :=
       { kind := .deeming, target := "passenger-vehicle ITC tax capped at capital-cost ceiling", targetEncoded := false, words := "the tax payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle is deemed to be the lesser of", note := "Caps ITC-eligible tax on passenger vehicles at the ITA s. 13(7)(g)-(i) capital cost ceiling." },
     ],
     quote := "the tax payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle is deemed to be the lesser of (a) the tax that was payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle; and (b) the amount determined by the formula (A × B) - C",
-    formula := some (Expr.lesser (Expr.var "actualVehicleTax") (Expr.sub (Expr.mul (Expr.var "ceilingTaxA") (Expr.var "netRebateFactorB")) (Expr.var "priorVehicleItcsC"))),
+    formula := some (Expr.lesser (Expr.var "actualVehicleTax") (Expr.excess (Expr.mul (Expr.var "ceilingTaxA") (Expr.var "netRebateFactorB")) (Expr.var "priorVehicleItcsC"))),
     amounts := [("default B factor", ⟨100, 100⟩)],
     defLinks := ["ITC-199-3", "ITC-123-REGISTRANT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-PROVINCE", "ITC-123-CONSIDERATION", "ITC-123-IMPROVEMENT"],
     etaItcCond := some (.and (.fact .isRegistrant) (.fact .passengerVehicleAcqImpOrBroughtInAsCapitalPropInCommercial)) }
@@ -3471,6 +3471,7 @@ theorem golden_s169_1_1_improvement_part : amountEq (improvementTaxPart (d 2000)
 theorem golden_s169_1_1_non_improvement_part : amountEq (nonImprovementTaxPart (d 2000) (pct 40)) (d 1200) = true := by decide
 theorem golden_btc_a_depreciated : amountEq (basicTaxContentA (d 1300) (d 300) (pct 60)) (d 600) = true := by decide
 theorem golden_btc_a_appreciated_capped : amountEq (basicTaxContentA (d 1300) (d 300) (pct 140)) (d 1000) = true := by decide
+theorem golden_btc_a_excess_recoverable_nil : amountEq (basicTaxContentA (d 200) (d 500) (pct 100)) (d 0) = true := by decide
 theorem golden_s173_nonpart_benefit_tax : amountEq (benefitTaxNonPart (d 2000) (d 600)) (d 100) = true := by decide
 theorem golden_s174_allowance_gst : amountEq (allowanceTaxGst (d 2100)) (d 100) = true := by decide
 theorem golden_s175_reimbursement_commercial_binds : amountEq (reimbursementTax (d 500) (pct 80) (pct 60)) (d 300) = true := by decide
@@ -3481,6 +3482,7 @@ theorem golden_s177_1_3_levy_exclusion : amountEq (collectiveSocietyConsideratio
 theorem golden_s178_8_4b_additional_consid : amountEq (importAgreementConsideration (d 10000) (d 800)) (d 10800) = true := by decide
 theorem golden_s201_vehicle_cap_binds : amountEq (passengerVehicleTaxCap (d 6500) (d 4810) (pct 100) (d 0)) (d 4810) = true := by decide
 theorem golden_s201_vehicle_below_cap : amountEq (passengerVehicleTaxCap (d 3250) (d 4810) (pct 100) (d 0)) (d 3250) = true := by decide
+theorem golden_s201_vehicle_prior_itcs_exceed_ceiling_nil : amountEq (passengerVehicleTaxCap (d 5000) (d 4800) (pct 50) (d 3000)) (d 0) = true := by decide
 theorem golden_s202_1_improvement_excess : amountEq (vehicleImprovementExcess (d 42000) (d 37000)) (d 5000) = true := by decide
 theorem golden_s202_4_cca_gst : amountEq (nonExclusiveVehicleTaxGst (d 4200)) (d 200) = true := by decide
 theorem golden_s225_1_2_charity_net_tax : amountEq (charityNetTax (d 10000) (d 0) (d 0) (d 0) (d 0) (d 1500) (d 0) (d 0) (d 0) (d 0) (d 0)) (d 4500) = true := by decide
