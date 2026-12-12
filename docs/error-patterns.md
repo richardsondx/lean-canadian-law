@@ -368,3 +368,30 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. A counterfactual reading out one definition broadened to the whole subsection
+
+A rule's `statement` paraphrases a statutory counterfactual that reads
+a section without reference to a single named definition in a
+multi-definition subsection (`"if section X were read without reference
+to the definition '<term>' in subsection X(n)"` / `"compte non tenu de
+la définition de '<terme>' au paragraphe X(n)"`) as reading out the
+entire subsection (`"reading s. X without s. X(n)"`), silently
+stripping all sibling definitions in that subsection from the test.
+Instance: Income Tax Act `s. 69(11)(a)` (`ITA-69-11` in
+`ita-anti-avoidance`, Finding `#254`, `fix-ita-69-11`, PR `#262`),
+where `statement` originally wrote `"(reading s. 251.1 without
+s. 251.1(3))"` when EN (`"if section 251.1 were read without reference
+to the definition controlled in subsection 251.1(3)"`) and FR
+(`"compte non tenu de la définition de contrôlé au paragraphe
+251.1(3)"`) disregard only `controlled` while leaving the other six
+definitions in `s. 251.1(3)` (`affiliated group of persons`,
+`beneficiary`, `contributor`, `majority-interest beneficiary`,
+`majority-interest group of beneficiaries`, `majority-interest group
+of partners`) intact. Check: no mechanical form. Layer 0–2 quote and
+section-existence checks pass because the `quote` sits on the deeming
+clause and prose `statement` citations are not checked at
+definition-level granularity; the second reading must verify every
+`"without ..."` / `"compte non tenu de ..."` counterfactual in prose
+`statement` and `conditions` against both official English and French
+texts.
