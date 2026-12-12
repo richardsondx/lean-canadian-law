@@ -1502,6 +1502,7 @@ DATA += [
         overrides=[
             ov("exception", "112(1)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(1) deduction to financial institutions on mark-to-market shares"),
             ov("exception", "112(2)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(2) deduction to financial institutions on mark-to-market shares"),
+            ov("exception", "138(6)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 138(6) insurer deduction to financial institutions on mark-to-market shares"),
         ],
         defLinks=["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-112-6C"],
     ),
@@ -1547,6 +1548,7 @@ DATA += [
         overrides=[
             ov("exception", "112(1)", "No deduction may be made under subsection (1), (2) or 138(6)", "denies s. 112(1) deduction on SFI-guaranteed shares"),
             ov("exception", "112(2)", "No deduction may be made under subsection (1), (2) or 138(6)", "denies s. 112(2) deduction on SFI-guaranteed shares"),
+            ov("exception", "138(6)", "No deduction may be made under subsection (1), (2) or 138(6)", "denies s. 138(6) insurer deduction on SFI-guaranteed shares"),
         ],
         defLinks=["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-PERSON", "DIV-248-SFI", "DIV-248-INDIVIDUAL", "DIV-248-TRUST", "DIV-248-PROPERTY"],
     ),
@@ -1576,6 +1578,7 @@ DATA += [
         overrides=[
             ov("exception", "112(1)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(1) deduction on dividend rental arrangement shares"),
             ov("exception", "112(2)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(2) deduction on dividend rental arrangement shares"),
+            ov("exception", "138(6)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 138(6) insurer deduction on dividend rental arrangement shares"),
         ],
         defLinks=["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-DRA", "DIV-248-TRUST"],
     ),

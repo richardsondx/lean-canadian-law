@@ -1995,6 +1995,7 @@ def rule_DIV_112_2_01 : Rule :=
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(1) deduction to financial institutions on mark-to-market shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(2) deduction to financial institutions on mark-to-market shares" },
+      { kind := .exception, target := "138(6)", targetEncoded := false, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 138(6) insurer deduction to financial institutions on mark-to-market shares" },
     ],
     quote := "No deduction may be made under subsection (1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if",
     formula := none,
@@ -2063,6 +2064,7 @@ def rule_DIV_112_2_2 : Rule :=
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1), (2) or 138(6)", note := "denies s. 112(1) deduction on SFI-guaranteed shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1), (2) or 138(6)", note := "denies s. 112(2) deduction on SFI-guaranteed shares" },
+      { kind := .exception, target := "138(6)", targetEncoded := false, words := "No deduction may be made under subsection (1), (2) or 138(6)", note := "denies s. 138(6) insurer deduction on SFI-guaranteed shares" },
     ],
     quote := "No deduction may be made under subsection (1), (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share of the capital stock of a corporation that was issued after 8:00 p.m. Eastern Daylight Saving Time, June 18, 1987 where",
     formula := none,
@@ -2112,6 +2114,7 @@ def rule_DIV_112_2_3 : Rule :=
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(1) deduction on dividend rental arrangement shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(2) deduction on dividend rental arrangement shares" },
+      { kind := .exception, target := "138(6)", targetEncoded := false, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 138(6) insurer deduction on dividend rental arrangement shares" },
     ],
     quote := "No deduction may be made under subsection (1) or (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement",
     formula := none,
