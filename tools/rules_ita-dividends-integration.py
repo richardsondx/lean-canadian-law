@@ -2330,6 +2330,11 @@ DATA += [
         "DIV-129-5A-I", "129", "129(5)(a)(i)", "definition", "the Act",
         "2019 transitional RDTOH split for a corporation that was a CCPC throughout its first taxation year to which ERDTOH applies (and preceding year, without a s. 89(11) election): its preceding-year-end ERDTOH is deemed to be the lesser of (A) prior RDTOH minus prior dividend refund, and (B) 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
         "the corporation’s eligible refundable dividend tax on hand at the end of its preceding taxation year is deemed to be the amount, if any, that is the lesser of",
+        conditions=[
+            "applies to the corporation's first taxation year in respect of which the definition 'eligible refundable dividend tax on hand' in s. 129(4) applies, for the purpose of applying paragraph (b) of that definition",
+            "corporation is a Canadian-controlled private corporation throughout the taxation year and its preceding taxation year",
+            "no election under subsection 89(11) applies to the corporation for the taxation year or the preceding taxation year",
+        ],
         overrides=[
             ov("deeming", "129(4)", "is deemed to be the amount, if any, that is the lesser of", "sets opening 2019 transitional ERDTOH balance for CCPCs"),
         ],
