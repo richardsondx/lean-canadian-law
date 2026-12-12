@@ -2127,6 +2127,7 @@ def rule_DIV_112_2_22 : Rule :=
     conditions := [],
     overrides := [
       { kind := .deeming, target := "112(2.2)", targetEncoded := false, words := "the share is deemed to have been issued at the particular time", note := "brings post-June 18, 1987 guarantees on existing shares within s. 112(2.2)" },
+      { kind := .deeming, target := "112(2.2)", targetEncoded := false, words := "the guarantee agreement is deemed to have been given as part of a series of transactions that included the issuance of the share", note := "deems a post-June 18, 1987 guarantee agreement to form part of the share-issuance series for s. 112(2.2)" },
     ],
     quote := "the share is deemed to have been issued at the particular time and the guarantee agreement is deemed to have been given as part of a series of transactions that included the issuance of the share;",
     formula := none,

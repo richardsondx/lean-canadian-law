@@ -1566,6 +1566,7 @@ DATA += [
         "the share is deemed to have been issued at the particular time and the guarantee agreement is deemed to have been given as part of a series of transactions that included the issuance of the share;",
         overrides=[
             ov("deeming", "112(2.2)", "the share is deemed to have been issued at the particular time", "brings post-June 18, 1987 guarantees on existing shares within s. 112(2.2)"),
+            ov("deeming", "112(2.2)", "the guarantee agreement is deemed to have been given as part of a series of transactions that included the issuance of the share", "deems a post-June 18, 1987 guarantee agreement to form part of the share-issuance series for s. 112(2.2)"),
         ],
         defLinks=["DIV-248-SHARE"],
     ),
