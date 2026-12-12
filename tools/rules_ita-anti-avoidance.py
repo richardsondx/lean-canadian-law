@@ -1329,7 +1329,11 @@ DATA = [
       "exceeds the total of (e) actual interest received on the transfer/loan, "
       "(f) taxable dividends included under s. 82(1) or 90(1) (other than "
       "s. 84 deemed dividends) on excluded-consideration shares, and (g) "
-      "taxable dividends included in the designated person's split income. "
+      "where the designated person is a specified individual in relation to "
+      "the year, taxable dividends received by the designated person that "
+      "(i) can reasonably be considered to be part of the benefit sought to "
+      "be conferred and (ii) are included in the designated person's split "
+      "income for any taxation year. "
       "The typed formula computes excess(prescribedInterest, interestReceived "
       "+ dividendsIncluded + splitIncomeDividends). 'One of the main "
       "purposes' is a judgment call; 'specified shareholder', 'small business "
@@ -1339,7 +1343,11 @@ DATA = [
        "the individual's income and benefiting a designated person",
        "Throughout the period: the designated person is a modified specified "
        "shareholder, the individual is resident in Canada, and the "
-       "corporation is not a small business corporation"],
+       "corporation is not a small business corporation",
+       "Paragraph (g) splitIncomeDividends offset applies only where the "
+       "designated person is a specified individual in relation to the year "
+       "and the taxable dividends can reasonably be considered to be part of "
+       "the benefit sought to be conferred"],
       "the individual shall be deemed to have received as interest in the "
       "year the amount, if any, by which",
       overrides=[
