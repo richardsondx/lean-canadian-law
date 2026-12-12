@@ -2458,7 +2458,10 @@ def rule_RF_246_3 : Rule :=
     actor := "the Act",
     statement := "Duration of fiscal-month election: a s. 246 election remains in effect until the earlier of (a) the beginning of the day a s. 247 or s. 248 election takes effect, and (b) the day a s. 246(4) revocation becomes effective.",
     conditions := [],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "246(1)", targetEncoded := true, words := "An election made under this section by a person is to remain in effect until the earlier of", note := "gates duration of fiscal-month elections made under s. 246(1) and s. 246(2)" },
+      { kind := .subjectTo, target := "246(2)", targetEncoded := true, words := "An election made under this section by a person is to remain in effect until the earlier of", note := "" },
+    ],
     quote := "An election made under this section by a person is to remain in effect until the earlier of (a) the beginning of the day on which an election by the person under section 247 or 248 takes effect, and (b) the day on which a revocation of the election by the person under subsection (4) becomes effective.",
     formula := none,
     amounts := [],
@@ -2501,7 +2504,9 @@ def rule_RF_247_2 : Rule :=
     actor := "the Act",
     statement := "Duration of fiscal-quarter election: a s. 247 election remains in effect until the earliest of (a) the beginning of the day a s. 246 or s. 248 election takes effect, (b) for a non-charity, the beginning of the first fiscal quarter for which (FR: 'au cours duquel') its s. 249(2) threshold amount exceeds $6,000,000, (c) for a non-charity, the beginning of the first fiscal year for which (FR: 'au cours duquel') its s. 249(1) threshold amount exceeds $6,000,000, and (d) the day a s. 247(3) revocation becomes effective.",
     conditions := [],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "247(1)", targetEncoded := true, words := "An election made under this section by a person shall remain in effect until the earliest of", note := "gates duration of fiscal-quarter elections made under s. 247(1)" },
+    ],
     quote := "An election made under this section by a person shall remain in effect until the earliest of",
     formula := none,
     amounts := [("quarterly_election_threshold_dollars", ⟨6000000, 1⟩)],
@@ -2544,7 +2549,9 @@ def rule_RF_248_2 : Rule :=
     actor := "the Act",
     statement := "Duration of fiscal-year election: a s. 248 election remains in effect until the earliest of (a) the beginning of the day a s. 246 or s. 247 election takes effect, (b) for a non-charity whose s. 249(2) threshold amount for the second or third fiscal quarter in a fiscal year exceeds $1,500,000, the beginning of the first fiscal quarter for which (FR: 'au cours duquel') it exceeds $1,500,000, and (c) for a non-charity whose s. 249(1) threshold amount for a fiscal year exceeds $1,500,000, the beginning of that fiscal year.",
     conditions := [],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "248(1)", targetEncoded := true, words := "An election made under this section by a person shall remain in effect until the earliest of", note := "gates duration of fiscal-year elections made under s. 248(1)" },
+    ],
     quote := "An election made under this section by a person shall remain in effect until the earliest of",
     formula := none,
     amounts := [("annual_election_threshold_dollars", ⟨1500000, 1⟩)],
@@ -2705,6 +2712,10 @@ theorem combo_edge_46 : edgeExists rules "RF-245-1" "251(2)" .subjectTo = true :
 theorem combo_edge_47 : edgeExists rules "RF-245-2" "248(3)" .subjectTo = true := by decide
 theorem combo_edge_48 : edgeExists rules "RF-245-2" "251(1)" .subjectTo = true := by decide
 theorem combo_edge_49 : edgeExists rules "RF-245-2" "251(2)" .subjectTo = true := by decide
+theorem combo_edge_50 : edgeExists rules "RF-246-3" "246(1)" .subjectTo = true := by decide
+theorem combo_edge_51 : edgeExists rules "RF-246-3" "246(2)" .subjectTo = true := by decide
+theorem combo_edge_52 : edgeExists rules "RF-247-2" "247(1)" .subjectTo = true := by decide
+theorem combo_edge_53 : edgeExists rules "RF-248-2" "248(1)" .subjectTo = true := by decide
 
 /-- Whole dollars as an amount, for golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
