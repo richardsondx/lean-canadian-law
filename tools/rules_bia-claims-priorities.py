@@ -340,7 +340,12 @@ DATA += [
       amounts=[("days to apply to the court", 10, 1)]),
     R("BIA-110-1", "110(1)", "110", "prohibition", "a person",
       "No one may vote on a claim acquired after the date of the "
-      "bankruptcy unless the entire claim is acquired.",
+      "bankruptcy unless the entire claim is acquired. Bilingual "
+      "divergence: EN triggers the cutoff 'after the date of "
+      "bankruptcy' (date de la faillite, s. 2), whereas FR ('après "
+      "l’ouverture de la faillite') uses the s. 2 defined French term for "
+      "'date of the initial bankruptcy event', reaching back to an "
+      "earlier NOI, proposal, or first bankruptcy application.",
       ["The claim was acquired after the date of the bankruptcy",
        "Only part of the claim was acquired"],
       "No person is entitled to vote on a claim acquired after the date of "
