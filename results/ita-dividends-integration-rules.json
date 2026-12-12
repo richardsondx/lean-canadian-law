@@ -3237,8 +3237,11 @@
   "provision": "82(1.1)",
   "kind": "applicationGate",
   "actor": "the Act",
-  "statement": "An amount is included in paragraph 82(1)(c) in respect of a taxable dividend received as part of a dividend rental arrangement only if the dividend was received on a share acquired before that time and after April, 1989.",
-  "conditions": [],
+  "statement": "An amount is included in paragraph 82(1)(c) in respect of a taxable dividend received at any time as part of a dividend rental arrangement only if the dividend was received on a share acquired before that time and after April, 1989.",
+  "conditions": [
+   "taxable dividend received at any time as part of a dividend rental arrangement",
+   "share on which the dividend was received was acquired before that time and after April, 1989"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -4620,8 +4623,11 @@
   "provision": "112(2.1)",
   "kind": "prohibition",
   "actor": "specified financial institution",
-  "statement": "No deduction may be made under subsection 112(1) or (2) in computing the taxable income of a specified financial institution for a dividend received on a term preferred share (unless acquired outside the ordinary course of business); if a restricted financial institution receives a dividend from a mutual fund or investment corporation after it elected under s. 131(10), the share is deemed a term preferred share acquired in the ordinary course of business.",
-  "conditions": [],
+  "statement": "No deduction may be made under subsection 112(1) or (2) in computing the taxable income of a specified financial institution in respect of a dividend received by it on a share that was, at the time the dividend was received, a term preferred share (other than a dividend on a share of the capital stock of a corporation not acquired in the ordinary course of the business carried on by the institution).",
+  "conditions": [
+   "share was a term preferred share at the time the dividend was received",
+   "carve-out: excludes a dividend on a share of a corporation's capital stock that was not acquired in the ordinary course of the business carried on by the institution"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -4636,13 +4642,6 @@
     "words": "No deduction may be made under subsection (1) or (2)",
     "note": "denies s. 112(2) deduction to SFIs on ordinary-course term preferred shares",
     "targetEncoded": true
-   },
-   {
-    "kind": "deeming",
-    "target": "112(2.1)",
-    "words": "the share is deemed to be a term preferred share acquired in the ordinary course of business.",
-    "note": "deems MFC/IC shares post-s. 131(10) election to be ordinary-course term preferred shares for RFIs",
-    "targetEncoded": false
    }
   ],
   "quote": "No deduction may be made under subsection (1) or (2) in computing the taxable income of a specified financial institution in respect of a dividend received by it on a share that was, at the time the dividend was received, a term preferred share,",
@@ -4654,10 +4653,40 @@
    "DIV-248-DIVIDEND",
    "DIV-248-SHARE",
    "DIV-248-CORPORATION",
-   "DIV-248-BUSINESS",
+   "DIV-248-BUSINESS"
+  ]
+ },
+ {
+  "id": "DIV-112-2.1-DEEM",
+  "section": "112",
+  "provision": "112(2.1)",
+  "kind": "definition",
+  "actor": "the Act",
+  "statement": "For subsection 112(2.1), if a restricted financial institution receives a dividend on a share of the capital stock of a mutual fund corporation or an investment corporation at any time after the mutual fund or investment corporation elected under subsection 131(10) not to be a restricted financial institution, the share is deemed to be a term preferred share acquired in the ordinary course of business.",
+  "conditions": [
+   "recipient is a restricted financial institution",
+   "dividend received on a share of a mutual fund corporation or investment corporation at any time after the mutual fund or investment corporation elected under subsection 131(10) not to be a restricted financial institution"
+  ],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "share of MFC or IC received by RFI after s. 131(10) election, deemed an ordinary-course term preferred share for s. 112(2.1)",
+    "words": "the share is deemed to be a term preferred share acquired in the ordinary course of business.",
+    "note": "deems post-s. 131(10) MFC/IC shares held by an RFI to be ordinary-course term preferred shares for s. 112(2.1)",
+    "targetEncoded": false
+   }
+  ],
+  "quote": "for the purposes of this subsection, if a restricted financial institution received the dividend on a share of the capital stock of a mutual fund corporation or an investment corporation at any time after the mutual fund or investment corporation has elected under subsection 131(10) not to be a restricted financial institution, the share is deemed to be a term preferred share acquired in the ordinary course of business.",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
    "DIV-248-RFI",
+   "DIV-248-DIVIDEND",
+   "DIV-248-SHARE",
+   "DIV-248-CORPORATION",
    "DIV-248-MFC",
-   "DIV-248-INV-CORP"
+   "DIV-248-INV-CORP",
+   "DIV-248-BUSINESS"
   ]
  },
  {
@@ -6021,7 +6050,10 @@
   "kind": "exemption",
   "actor": "taxpayer disposing of MTM share",
   "statement": "A dividend (other than a s. 84(3) deemed dividend) is excluded from subparagraph (b)(ii) of B in subsection 112(5.2) unless (a) received while holding >5% (with non-arm's-length persons) of any class, or (b) the share was not held throughout the preceding 365-day period.",
-  "conditions": [],
+  "conditions": [
+   "carve-out: does not apply to a dividend received under subsection 84(3)",
+   "unless (a) received when taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer corporation's capital stock, or (b) share was not held by taxpayer throughout the 365-day period ending immediately before the disposition"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -6889,7 +6921,11 @@
   "kind": "prohibition",
   "actor": "private corporation computing dividend refund",
   "statement": "In determining a corporation's dividend refund for a post-1977 taxation year, no amount may be included under clause 129(1)(a)(i)(A), subclause (1)(a)(ii)(A)(I) or sub-subclause (1)(a)(ii)(B)(I)1 for a taxable dividend paid to a shareholder that was (a) a corporation controlling the payer (within s. 186(2)) when paid and (b) bankrupt at any time during the payer's taxation year.",
-  "conditions": [],
+  "conditions": [
+   "taxation year of the particular corporation ends after 1977",
+   "(a) shareholder was a corporation that controlled (within s. 186(2)) the particular corporation at the time the dividend was paid",
+   "(b) shareholder was a bankrupt at any time during that taxation year of the particular corporation"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -8192,8 +8228,11 @@
   "provision": "186.1",
   "kind": "exemption",
   "actor": "exempt corporation",
-  "statement": "No tax is payable under Part IV for a taxation year by a corporation (a) that was a bankrupt at any time in the year, or (b) that was throughout the year a bank, trustee corporation, insurance corporation, prescribed LSVCC, prescribed investment contract corporation, NRO investment corporation, or registered securities dealer member/participating organization of a Canadian designated stock exchange.",
-  "conditions": [],
+  "statement": "No tax is payable under Part IV for a taxation year by a corporation (a) that was a bankrupt at any time in the year, or (b) that was throughout the year a bank, a corporation licensed or otherwise authorized under Canadian or provincial law to carry on in Canada the business of offering to the public its services as a trustee, an insurance corporation, a prescribed LSVCC, a prescribed investment contract corporation, an NRO investment corporation, or a registered securities dealer member/participating organization of a Canadian designated stock exchange.",
+  "conditions": [
+   "(a) corporation was a bankrupt at any time in the taxation year, OR",
+   "(b) corporation was throughout the taxation year (i) a bank, (ii) a corporation licensed or otherwise authorized under Canadian or provincial law to carry on in Canada the business of offering to the public its services as a trustee, (iii) an insurance corporation, (iv) a prescribed LSVCC, (v) a prescribed investment contract corporation, (vi) an NRO investment corporation, or (vii) a registered securities dealer that was throughout the year a member or participating organization of a designated stock exchange in Canada"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -8209,6 +8248,7 @@
   "defLinks": [
    "DIV-248-CORPORATION",
    "DIV-248-BANKRUPT",
+   "DIV-248-BUSINESS",
    "DIV-248-INS-CORP",
    "DIV-248-PRESCRIBED",
    "DIV-248-NRO",

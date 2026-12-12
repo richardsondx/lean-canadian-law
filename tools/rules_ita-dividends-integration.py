@@ -1121,8 +1121,12 @@ DATA += [
     ),
     rule(
         "DIV-82-1.1", "82", "82(1.1)", "applicationGate", "the Act",
-        "An amount is included in paragraph 82(1)(c) in respect of a taxable dividend received as part of a dividend rental arrangement only if the dividend was received on a share acquired before that time and after April, 1989.",
+        "An amount is included in paragraph 82(1)(c) in respect of a taxable dividend received at any time as part of a dividend rental arrangement only if the dividend was received on a share acquired before that time and after April, 1989.",
         "An amount shall be included in the amounts described in paragraph (1)(c) in respect of a taxable dividend received at any time as part of a dividend rental arrangement only if that dividend was received on a share acquired before that time and after April, 1989.",
+        conditions=[
+            "taxable dividend received at any time as part of a dividend rental arrangement",
+            "share on which the dividend was received was acquired before that time and after April, 1989",
+        ],
         overrides=[
             ov("exception", "82(1)(c)", "only if that dividend was received on a share acquired before that time and after April, 1989.", "gates paragraph 82(1)(c) to shares acquired after April 1989"),
         ],
@@ -1526,14 +1530,30 @@ DATA += [
     ),
     rule(
         "DIV-112-2.1", "112", "112(2.1)", "prohibition", "specified financial institution",
-        "No deduction may be made under subsection 112(1) or (2) in computing the taxable income of a specified financial institution for a dividend received on a term preferred share (unless acquired outside the ordinary course of business); if a restricted financial institution receives a dividend from a mutual fund or investment corporation after it elected under s. 131(10), the share is deemed a term preferred share acquired in the ordinary course of business.",
+        "No deduction may be made under subsection 112(1) or (2) in computing the taxable income of a specified financial institution in respect of a dividend received by it on a share that was, at the time the dividend was received, a term preferred share (other than a dividend on a share of the capital stock of a corporation not acquired in the ordinary course of the business carried on by the institution).",
         "No deduction may be made under subsection (1) or (2) in computing the taxable income of a specified financial institution in respect of a dividend received by it on a share that was, at the time the dividend was received, a term preferred share,",
+        conditions=[
+            "share was a term preferred share at the time the dividend was received",
+            "carve-out: excludes a dividend on a share of a corporation's capital stock that was not acquired in the ordinary course of the business carried on by the institution",
+        ],
         overrides=[
             ov("exception", "112(1)", "No deduction may be made under subsection (1) or (2)", "denies s. 112(1) deduction to SFIs on ordinary-course term preferred shares"),
             ov("exception", "112(2)", "No deduction may be made under subsection (1) or (2)", "denies s. 112(2) deduction to SFIs on ordinary-course term preferred shares"),
-            ov("deeming", "112(2.1)", "the share is deemed to be a term preferred share acquired in the ordinary course of business.", "deems MFC/IC shares post-s. 131(10) election to be ordinary-course term preferred shares for RFIs"),
         ],
-        defLinks=["DIV-248-TAXABLE-INC", "DIV-248-SFI", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-BUSINESS", "DIV-248-RFI", "DIV-248-MFC", "DIV-248-INV-CORP"],
+        defLinks=["DIV-248-TAXABLE-INC", "DIV-248-SFI", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-BUSINESS"],
+    ),
+    rule(
+        "DIV-112-2.1-DEEM", "112", "112(2.1)", "definition", "the Act",
+        "For subsection 112(2.1), if a restricted financial institution receives a dividend on a share of the capital stock of a mutual fund corporation or an investment corporation at any time after the mutual fund or investment corporation elected under subsection 131(10) not to be a restricted financial institution, the share is deemed to be a term preferred share acquired in the ordinary course of business.",
+        "for the purposes of this subsection, if a restricted financial institution received the dividend on a share of the capital stock of a mutual fund corporation or an investment corporation at any time after the mutual fund or investment corporation has elected under subsection 131(10) not to be a restricted financial institution, the share is deemed to be a term preferred share acquired in the ordinary course of business.",
+        conditions=[
+            "recipient is a restricted financial institution",
+            "dividend received on a share of a mutual fund corporation or investment corporation at any time after the mutual fund or investment corporation elected under subsection 131(10) not to be a restricted financial institution",
+        ],
+        overrides=[
+            ov("deeming", "share of MFC or IC received by RFI after s. 131(10) election, deemed an ordinary-course term preferred share for s. 112(2.1)", "the share is deemed to be a term preferred share acquired in the ordinary course of business.", "deems post-s. 131(10) MFC/IC shares held by an RFI to be ordinary-course term preferred shares for s. 112(2.1)"),
+        ],
+        defLinks=["DIV-248-RFI", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-MFC", "DIV-248-INV-CORP", "DIV-248-BUSINESS"],
     ),
     rule(
         "DIV-112-2.2", "112", "112(2.2)", "prohibition", "corporation receiving dividend on guaranteed share",
@@ -1890,6 +1910,10 @@ DATA += [
         "DIV-112-5.21", "112", "112(5.21)", "exemption", "taxpayer disposing of MTM share",
         "A dividend (other than a s. 84(3) deemed dividend) is excluded from subparagraph (b)(ii) of B in subsection 112(5.2) unless (a) received while holding >5% (with non-arm's-length persons) of any class, or (b) the share was not held throughout the preceding 365-day period.",
         "A dividend, other than a dividend received under subsection 84(3), shall not be included in the total determined under subparagraph (b)(ii) of the description of B in subsection (5.2) unless",
+        conditions=[
+            "carve-out: does not apply to a dividend received under subsection 84(3)",
+            "unless (a) received when taxpayer and non-arm's-length persons held in total more than 5% of the issued shares of any class of the payer corporation's capital stock, or (b) share was not held by taxpayer throughout the 365-day period ending immediately before the disposition",
+        ],
         overrides=[
             ov("exception", "112(5.2)", "shall not be included in the total determined under subparagraph (b)(ii) of the description of B in subsection (5.2) unless", "excludes non-84(3) dividends meeting <=5% and 365-day holding from s. 112(5.2)"),
         ],
@@ -2117,6 +2141,11 @@ DATA += [
         "DIV-129-1.1", "129", "129(1.1)", "prohibition", "private corporation computing dividend refund",
         "In determining a corporation's dividend refund for a post-1977 taxation year, no amount may be included under clause 129(1)(a)(i)(A), subclause (1)(a)(ii)(A)(I) or sub-subclause (1)(a)(ii)(B)(I)1 for a taxable dividend paid to a shareholder that was (a) a corporation controlling the payer (within s. 186(2)) when paid and (b) bankrupt at any time during the payer's taxation year.",
         "no amount may be included under clause (1)(a)(i)(A), subclause (1)(a)(ii)(A)(I) or sub-subclause (1)(a)(ii)(B)(I)1 in respect of a taxable dividend paid to a shareholder that",
+        conditions=[
+            "taxation year of the particular corporation ends after 1977",
+            "(a) shareholder was a corporation that controlled (within s. 186(2)) the particular corporation at the time the dividend was paid",
+            "(b) shareholder was a bankrupt at any time during that taxation year of the particular corporation",
+        ],
         overrides=[
             ov("exception", "129(1)(a)", "no amount may be included under clause (1)(a)(i)(A), subclause (1)(a)(ii)(A)(I) or sub-subclause (1)(a)(ii)(B)(I)1", "excludes dividends paid to a bankrupt controlling corporation from generating a dividend refund"),
         ],
@@ -2514,12 +2543,16 @@ DATA += [
     ),
     rule(
         "DIV-186.1-EXEMPT", "186.1", "186.1", "exemption", "exempt corporation",
-        "No tax is payable under Part IV for a taxation year by a corporation (a) that was a bankrupt at any time in the year, or (b) that was throughout the year a bank, trustee corporation, insurance corporation, prescribed LSVCC, prescribed investment contract corporation, NRO investment corporation, or registered securities dealer member/participating organization of a Canadian designated stock exchange.",
+        "No tax is payable under Part IV for a taxation year by a corporation (a) that was a bankrupt at any time in the year, or (b) that was throughout the year a bank, a corporation licensed or otherwise authorized under Canadian or provincial law to carry on in Canada the business of offering to the public its services as a trustee, an insurance corporation, a prescribed LSVCC, a prescribed investment contract corporation, an NRO investment corporation, or a registered securities dealer member/participating organization of a Canadian designated stock exchange.",
         "No tax is payable under this Part for a taxation year by a corporation",
+        conditions=[
+            "(a) corporation was a bankrupt at any time in the taxation year, OR",
+            "(b) corporation was throughout the taxation year (i) a bank, (ii) a corporation licensed or otherwise authorized under Canadian or provincial law to carry on in Canada the business of offering to the public its services as a trustee, (iii) an insurance corporation, (iv) a prescribed LSVCC, (v) a prescribed investment contract corporation, (vi) an NRO investment corporation, or (vii) a registered securities dealer that was throughout the year a member or participating organization of a designated stock exchange in Canada",
+        ],
         overrides=[
             ov("exception", "186(1)", "No tax is payable under this Part for a taxation year by a corporation", "exempts bankrupts and enumerated financial/prescribed corporations from Part IV tax"),
         ],
-        defLinks=["DIV-248-CORPORATION", "DIV-248-BANKRUPT", "DIV-248-INS-CORP", "DIV-248-PRESCRIBED", "DIV-248-NRO", "DIV-248-DSE"],
+        defLinks=["DIV-248-CORPORATION", "DIV-248-BANKRUPT", "DIV-248-BUSINESS", "DIV-248-INS-CORP", "DIV-248-PRESCRIBED", "DIV-248-NRO", "DIV-248-DSE"],
     ),
     rule(
         "DIV-186.2-EXEMPT", "186.2", "186.2", "definition", "the Act",
