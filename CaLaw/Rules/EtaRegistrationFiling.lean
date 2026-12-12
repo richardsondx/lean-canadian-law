@@ -1474,7 +1474,7 @@ def rule_RF_229_2 : Rule :=
     kind := .prohibition,
     actor := "the Minister",
     statement := "Return-compliance restriction on net tax refund: a net tax refund shall not be paid under s. 229(1) at any time unless all returns of which the Minister has knowledge required to be filed at or before that time by the person under the Excise Tax Act, Income Tax Act, Air Travellers Security Charge Act, Excise Act, 2001, Underused Housing Tax Act, Select Luxury Items Tax Act, and Global Minimum Tax Act have been filed with the Minister (those external Acts are outside this block).",
-    conditions := ["all returns known to the Minister required at or before that time under the seven listed Acts have been filed"],
+    conditions := ["any return of which the Minister has knowledge that is required to be filed at or before that time by the person under the Excise Tax Act, Income Tax Act, Air Travellers Security Charge Act, Excise Act, 2001, Underused Housing Tax Act, Select Luxury Items Tax Act, or Global Minimum Tax Act has not been filed with the Minister"],
     overrides := [
       { kind := .exception, target := "229(1)", targetEncoded := true, words := "A net tax refund for a reporting period of a person shall not be paid to the person under subsection (1) at any time unless all returns of which the Minister has knowledge", note := "holds back payment of a net tax refund while any known return under the seven listed federal tax Acts is unfiled" },
     ],
