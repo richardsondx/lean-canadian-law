@@ -2107,8 +2107,8 @@ def rule_DIV_112_2_3 : Rule :=
     sectionLabel := "112",
     kind := .prohibition,
     actor := "corporation under dividend rental arrangement",
-    statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a corporation's taxable income in respect of a dividend received on a share where there is a dividend rental arrangement of the corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
-    conditions := [],
+    statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a particular corporation's taxable income in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary.",
+    conditions := ["dividend is received on a share of the capital stock of a corporation", "there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary"],
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(1) deduction on dividend rental arrangement shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(2) deduction on dividend rental arrangement shares" },

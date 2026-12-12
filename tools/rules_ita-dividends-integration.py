@@ -1571,8 +1571,12 @@ DATA += [
     ),
     rule(
         "DIV-112-2.3", "112", "112(2.3)", "prohibition", "corporation under dividend rental arrangement",
-        "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a corporation's taxable income in respect of a dividend received on a share where there is a dividend rental arrangement of the corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
+        "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a particular corporation's taxable income in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary.",
         "No deduction may be made under subsection (1) or (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement",
+        conditions=[
+            "dividend is received on a share of the capital stock of a corporation",
+            "there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary",
+        ],
         overrides=[
             ov("exception", "112(1)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(1) deduction on dividend rental arrangement shares"),
             ov("exception", "112(2)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(2) deduction on dividend rental arrangement shares"),

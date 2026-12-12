@@ -368,3 +368,36 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
+
+A conditional rule (`prohibition`, `applicationGate`, or conditional
+`definition`/deeming) carries `conditions = []` and narrates or
+paraphrases its statutory prerequisites only inside `statement`, often
+dropping limiting qualifiers such as a share-specific nexus (`"in
+respect of the share"` / `"relativement à l’action"`), corporate
+capital-stock qualifiers (`"of the capital stock of a corporation"` /
+`"du capital-actions d’une société"`), or cumulative paragraph triggers
+after a chapeau ending in `"where"` or `"if"`. Because `quote` and
+`overrides.words` match the statutory opening text or chapeau verbatim
+and prose-only rules have no typed formulas, Layer 0 quote/override checks, Layer 1
+accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combo checks pass with zero flags even though
+`conditions` omits every prerequisite that triggers the norm. Instance:
+Income Tax Act `s. 112(2.3)` (`DIV-112-2.3` in
+`ita-dividends-integration`, Finding `#724`, Fix
+`fix-div-112-2-3-conditions`; sibling conditional empty-`conditions`
+findings `#726`, `#727`, and `#728` exemplify the same class across
+`applicationGate` and `definition` rules), where `DIV-112-2.3` left
+`conditions = []` and compressed `statement` to omit `"of the capital
+stock of a corporation"` (`"du capital-actions d’une société"`) and
+`"in respect of the share"` (`"relativement à l’action"`) from EN
+`I-3.3.xml` (`fid="297135"`) and FR `I-3.3.xml` (`fid="289699"`,
+`lims:pit-date="2026-06-18"`). Check: no complete mechanical form;
+Layer 0 and Layer 1 checks do not inspect whether a conditional
+non-definition rule or conditional `"where"`/`"if"` rule populates
+`conditions`. Second-reading checks compare every conditional rule
+whose enacted text introduces prerequisites with `"where"`, `"if"`,
+`"unless"`, `"s’il"`, or `"lorsque"` against both English and French
+XML to verify that every trigger, nexus qualifier, and scope limit
+appears explicitly in `conditions` as well as `statement`.
