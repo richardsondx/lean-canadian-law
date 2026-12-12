@@ -900,7 +900,7 @@ def rule_ITA_125_1_5 : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "Interpretation: for the purpose of the description of A in subsection (2) and for the purpose of applying the Income Tax Regulations (other than section 5201 of those Regulations) to that subsection other than the description of B, (a) electrical energy and steam are deemed to be goods, and (b) the generation of electrical energy for sale, and the production of steam for sale, are deemed to be, subject to paragraph (l) of the definition manufacturing or processing in subsection (3), manufacturing or processing. The provision deems twice; each deeming carries its own edge.",
-    conditions := [],
+    conditions := ["Bilingual divergence (EN vs FR): EN restricts applying the Income Tax Regulations to subsection (2) 'other than the description of B', whereas FR ('à ce paragraphe') omits the exclusion of element B; encoding follows the narrower English text under R. v. Daoust."],
     overrides := [
       { kind := .deeming, target := "electrical energy and steam as goods", targetEncoded := false, words := "electrical energy and steam are deemed to be goods", note := "First deeming in the provision." },
       { kind := .deeming, target := "the generation of electrical energy and the production of steam as manufacturing or processing", targetEncoded := false, words := "the generation of electrical energy for sale, and the production of steam for sale, are deemed to be, subject to paragraph (l) of the definition manufacturing or processing in subsection (3), manufacturing or processing", note := "" },
