@@ -924,8 +924,13 @@
   "section": "125",
   "kind": "power",
   "actor": "the Minister",
-  "statement": "If any of the Canadian-controlled private corporations that are associated with each other in a taxation year has failed to file with the Minister an agreement as contemplated by subsection (3) within 30 days after notice in writing by the Minister has been forwarded to any of them that such an agreement is required for the purpose of any assessment of tax under Part I, the Minister shall, for the purpose of section 125, allocate an amount to one or more of them for the taxation year; the total amount so allocated must equal the least of the amounts that would, if none of the corporations were associated with any other corporation during the year and if the Act were read without reference to subsections (5) and (5.1), be the business limits of the corporations for the year.",
-  "conditions": [],
+  "statement": "If any of the Canadian-controlled private corporations that are associated with each other in a taxation year has failed to file with the Minister an agreement as contemplated by subsection (3) within 30 days after notice in writing by the Minister has been forwarded to any of them that such an agreement is required for the purpose of any assessment of tax under Part I, the Minister shall, for the purpose of section 125, allocate an amount to one or more of them for the taxation year; the total amount so allocated must equal the least of the amounts that would, if none of the corporations were associated with any other corporation during the year and if the Act were read without reference to subsections (5) and (5.1), be the business limits of the corporations for the year. The allocation bound is carried in prose because an arbitrary-arity vector allocation cannot be expressed in the Expr type.",
+  "conditions": [
+   "Canadian-controlled private corporations are associated with each other in the taxation year",
+   "The Minister has forwarded notice in writing to any of the associated corporations that a subsection 125(3) agreement is required for a Part I tax assessment",
+   "Any of the associated corporations has failed to file the subsection 125(3) agreement with the Minister within 30 days after the notice was forwarded",
+   "The total amount allocated by the Minister must equal the least of the amounts that would be the corporations' business limits for the year if none were associated and subsections 125(5) and (5.1) did not apply"
+  ],
   "overrides": [],
   "quote": "the Minister shall, for the purpose of this section, allocate an amount to one or more of them for the taxation year",
   "formula": null,
