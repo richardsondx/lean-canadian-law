@@ -164,7 +164,7 @@ def rule_BIA_168_1_3 : Rule :=
     statement := "The Act's provisions on discharge apply to a first-time individual bankrupt, whether or not the bankrupt applies for a discharge, to the extent they are not inconsistent with section 168.1.",
     conditions := ["The bankrupt is an individual who has never before been bankrupt under the laws of Canada or of any prescribed jurisdiction", "To the extent the provisions are not inconsistent with section 168.1", "Whether or not the bankrupt applies for a discharge under subsection 168.1(2)"],
     overrides := [
-      { kind := .subjectTo, target := "the provisions of this Act concerning the discharge of bankrupts", targetEncoded := false, words := "to the extent that those provisions are not inconsistent with this section", note := "Priority clause: the general discharge provisions yield to section 168.1 where they are inconsistent with it." },
+      { kind := .exception, target := "the provisions of this Act concerning the discharge of bankrupts", targetEncoded := false, words := "to the extent that those provisions are not inconsistent with this section", note := "Priority clause: the general discharge provisions yield to (do not apply where inconsistent with) section 168.1." },
     ],
     quote := "The provisions of this Act concerning the discharge of bankrupts apply in respect of an individual bankrupt who has never before been bankrupt under the laws of Canada or of any prescribed jurisdiction, to the extent that those provisions are not inconsistent with this section,",
     formula := none,

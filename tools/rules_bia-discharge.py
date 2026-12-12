@@ -219,12 +219,12 @@ DATA = [
       "bankrupt under the laws of Canada or of any prescribed jurisdiction, "
       "to the extent that those provisions are not inconsistent with this "
       "section,",
-      [E("subjectTo", "the provisions of this Act concerning the discharge "
+      [E("exception", "the provisions of this Act concerning the discharge "
          "of bankrupts",
          "to the extent that those provisions are not inconsistent with this "
          "section",
-         "Priority clause: the general discharge provisions yield to section "
-         "168.1 where they are inconsistent with it.")]),
+         "Priority clause: the general discharge provisions yield to (do not "
+         "apply where inconsistent with) section 168.1.")]),
     R("BIA-168.1-4", "168.1(4)", "168.1", "duty", "the trustee",
       "At least 15 days before a bankrupt's automatic discharge, the trustee "
       "must give notice of the impending discharge, in the prescribed form, "
