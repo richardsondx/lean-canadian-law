@@ -1418,6 +1418,10 @@ DATA = [
     rule(
         "RF-241-1", "241(1)", "241", "power", "the Minister",
         "Registration by Minister: the Minister may register any applicant and, upon doing so, must assign a registration number and notify the person in writing of the registration number and effective date.",
+        conditions=[
+            "person applies to the Minister for registration",
+            "the Minister registers the applicant (for registration number assignment and written notice)",
+        ],
         quote="The Minister may register any person that applies for registration and, upon doing so, must assign a registration number to the person and notify the person in writing of the registration number and the effective date of the registration.",
         def_links=["RF-123-MINISTER", "RF-123-PERSON"],
     ),
