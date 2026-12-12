@@ -1850,7 +1850,8 @@ def rule_BIA_146 : Rule :=
     statement := "Subject to the s. 136 ranking, s. 73(4) and s. 84.1, lessors' rights are determined by the law of the province where the leased premises are. Provincial law is outside the encoding.",
     conditions := [],
     overrides := [
-      { kind := .subjectTo, target := "136(1)(f)", targetEncoded := true, words := "Subject to priority of ranking as provided by section 136", note := "The lessor's priority class." },
+      { kind := .subjectTo, target := "136(1)", targetEncoded := true, words := "Subject to priority of ranking as provided by section 136", note := "Priority ranking under s. 136(1) governs all classes (136(1)(a) to (j)) ahead of lessors' rights." },
+      { kind := .subjectTo, target := "136(1)(f)", targetEncoded := true, words := "Subject to priority of ranking as provided by section 136", note := "" },
       { kind := .subjectTo, target := "73(4)", targetEncoded := false, words := "subject to subsection 73(4) and section 84.1", note := "Encoded by block bia-property-exemptions." },
       { kind := .subjectTo, target := "84.1(1)", targetEncoded := false, words := "subject to subsection 73(4) and section 84.1", note := "Encoded by block bia-property-exemptions." },
     ],
@@ -2440,14 +2441,15 @@ theorem combo_edge_3 : edgeExists rules "BIA-141" "136(1)" .subjectTo = true := 
 theorem combo_edge_4 : edgeExists rules "BIA-141" "137(1)" .subjectTo = true := by decide
 theorem combo_edge_5 : edgeExists rules "BIA-141" "140.1" .subjectTo = true := by decide
 theorem combo_edge_6 : edgeExists rules "BIA-137-1" "141" .exception = true := by decide
-theorem combo_edge_7 : edgeExists rules "BIA-146" "136(1)(f)" .subjectTo = true := by decide
-theorem combo_edge_8 : edgeExists rules "BIA-149-3" "149(2)" .notwithstanding = true := by decide
-theorem combo_edge_9 : edgeExists rules "BIA-130" "128(3)" .notwithstanding = true := by decide
-theorem combo_edge_10 : edgeExists rules "BIA-134" "130" .subjectTo = true := by decide
-theorem combo_edge_11 : edgeExists rules "BIA-135-1.1" "135(4)" .subjectTo = true := by decide
-theorem combo_edge_12 : edgeExists rules "BIA-110-2" "110(1)" .exception = true := by decide
-theorem combo_edge_13 : edgeExists rules "BIA-155-c" "102(4)" .exception = true := by decide
-theorem combo_edge_14 : edgeExists rules "BIA-157" "155" .exception = true := by decide
+theorem combo_edge_7 : edgeExists rules "BIA-146" "136(1)" .subjectTo = true := by decide
+theorem combo_edge_8 : edgeExists rules "BIA-146" "136(1)(f)" .subjectTo = true := by decide
+theorem combo_edge_9 : edgeExists rules "BIA-149-3" "149(2)" .notwithstanding = true := by decide
+theorem combo_edge_10 : edgeExists rules "BIA-130" "128(3)" .notwithstanding = true := by decide
+theorem combo_edge_11 : edgeExists rules "BIA-134" "130" .subjectTo = true := by decide
+theorem combo_edge_12 : edgeExists rules "BIA-135-1.1" "135(4)" .subjectTo = true := by decide
+theorem combo_edge_13 : edgeExists rules "BIA-110-2" "110(1)" .exception = true := by decide
+theorem combo_edge_14 : edgeExists rules "BIA-155-c" "102(4)" .exception = true := by decide
+theorem combo_edge_15 : edgeExists rules "BIA-157" "155" .exception = true := by decide
 
 /-- Whole dollars as an amount, for the worked fact patterns. -/
 def d (n : Int) : Amount := Amount.ofInt n

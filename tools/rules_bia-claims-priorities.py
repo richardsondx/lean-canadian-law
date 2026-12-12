@@ -1232,8 +1232,11 @@ DATA += [
       [],
       "the rights of lessors are to be determined according to the law of "
       "the province in which the leased premises are situated",
-      [E("subjectTo", "136(1)(f)", "Subject to priority of ranking as "
-         "provided by section 136", "The lessor's priority class."),
+      [E("subjectTo", "136(1)", "Subject to priority of ranking as "
+         "provided by section 136", "Priority ranking under s. 136(1) "
+         "governs all classes (136(1)(a) to (j)) ahead of lessors' rights."),
+       E("subjectTo", "136(1)(f)", "Subject to priority of ranking as "
+         "provided by section 136"),
        E("subjectTo", "73(4)", "subject to subsection 73(4) and section "
          "84.1", "Encoded by block bia-property-exemptions."),
        E("subjectTo", "84.1(1)", "subject to subsection 73(4) and section "
@@ -1625,6 +1628,7 @@ COMBOS = [
     ("BIA-141", "137(1)", "subjectTo"),
     ("BIA-141", "140.1", "subjectTo"),
     ("BIA-137-1", "141", "exception"),
+    ("BIA-146", "136(1)", "subjectTo"),
     ("BIA-146", "136(1)(f)", "subjectTo"),
     ("BIA-149-3", "149(2)", "notwithstanding"),
     ("BIA-130", "128(3)", "notwithstanding"),
