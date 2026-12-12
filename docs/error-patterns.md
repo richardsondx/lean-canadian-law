@@ -368,3 +368,30 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Extent limits, accessory amounts, and conjunctive external-Act predicates dropped in prose paraphrase
+
+A prose `statement` and `conditions` compress a multi-clause
+provision by dropping `"to the extent that"` (`"dans la mesure où"`)
+extent limits, accessory-amount clauses (`"and of any related
+interest, penalties or other amounts"`), relational actor/payment
+qualifiers, or conjunctive external-Act predicates—widening or
+distorting the rule's scope even when the `quote` and override
+edges pass Layer 0–1 checks—and may reuse shared gap-boilerplate
+constants citing external Acts not invoked by that paragraph.
+Instance: Bankruptcy and Insolvency Act `s. 69(1)(d)` (`BIA-69-1-d`
+in `bia-property-exemptions`, Finding #279, PR #285), which dropped
+`"to the extent that it provides for the collection of a sum"`
+(`"dans la mesure où elle prévoit la perception d’une somme"`),
+`"and of any related interest, penalties or other amounts"`
+(`"et des intérêts, pénalités ou autres montants y afférents"`),
+`"by a person from a payment to another person"`, `"on individuals"`
+in `conditions`, and the twin `Canada Pension Plan` `s. 3(1)`
+predicates (`"providing a comprehensive pension plan"` and
+`"establishes a provincial pension plan"`), while reusing the
+sibling `CROWN` boilerplate citing EI Act collection provisions.
+Check: no complete mechanical form. Second reading against both
+official texts must verify every extent limit (`docs/rule-shape.md`),
+accessory-amount clause, relational qualifier, conjunctive
+external-Act predicate, and shared gap-note reference in both
+`statement` and `conditions`.

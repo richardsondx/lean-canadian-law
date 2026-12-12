@@ -364,18 +364,48 @@ DATA += [
        "referring CPP or EI Act provision"],
       "Her Majesty in right of Canada may not exercise Her rights under"),
     R("BIA-69-1-d", "69(1)(d)", "69", "prohibition", "Her Majesty in right of a province",
-      "Her Majesty in right of a province may not exercise her rights under "
-      "a provincial provision similar in purpose to ITA 224(1.2), or "
-      "referring to it, to collect a sum withheld or deducted in respect of "
-      "a tax similar to the federal income tax on individuals, or a sum of "
-      "the same nature as a CPP contribution in a province providing a "
-      "comprehensive pension plan. " + NOI + CROWN,
-      ["The insolvent person is a debtor under the provincial legislation",
-       "The provincial provision has a similar purpose to ITA 224(1.2) or "
-       "refers to it",
-       "The sum is a withheld or deducted income-tax-like amount, or is of "
-       "the same nature as a CPP contribution under a provincial pension "
-       "plan (either)"],
+      "Subject to the section 69(1) gate and overrides, Her Majesty in right "
+      "of a province may not exercise her rights under any provision of "
+      "provincial legislation in respect of an insolvent person who is a "
+      "debtor under the provincial legislation, where the provision has a "
+      "similar purpose to subsection 224(1.2) of the Income Tax Act or "
+      "refers to that subsection, to the extent that it provides for the "
+      "collection of a sum, and of any related interest, penalties or other "
+      "amounts, where the sum (i) has been withheld or deducted by a person "
+      "from a payment to another person and is in respect of a tax similar "
+      "in nature to the income tax imposed on individuals under the Income "
+      "Tax Act, or (ii) is of the same nature as a contribution under the "
+      "Canada Pension Plan if the province is a province providing a "
+      "comprehensive pension plan as defined in subsection 3(1) of the Canada "
+      "Pension Plan and the provincial legislation establishes a provincial "
+      "pension plan as defined in that subsection. The stay runs from the "
+      "filing of a notice of intention under section 50.4 by the insolvent "
+      "person until the filing of a proposal under subsection 62(1) in "
+      "respect of the insolvent person or the bankruptcy of the insolvent "
+      "person. Subsection 224(1.2) and individual income tax provisions of "
+      "the Income Tax Act, the Canada Pension Plan (including subsection "
+      "3(1)), the referenced provincial legislation, and section 2 "
+      "definitions (including insolvent person, proposal, and bankrupt) are "
+      "outside the block or Act and not encoded.",
+      ["The stay applies from the filing of a notice of intention under "
+       "section 50.4 by the insolvent person until the filing of a proposal "
+       "under subsection 62(1) in respect of the insolvent person or the "
+       "bankruptcy of the insolvent person (subject to the section 69(1) "
+       "gate and overrides)",
+       "The insolvent person is a debtor under the provincial legislation",
+       "The provincial provision has a similar purpose to subsection 224(1.2) "
+       "of the Income Tax Act or refers to that subsection",
+       "Applies only to the extent that the provision provides for the "
+       "collection of a sum, and of any related interest, penalties or other "
+       "amounts",
+       "The sum either (i) has been withheld or deducted by a person from a "
+       "payment to another person and is in respect of a tax similar in "
+       "nature to the income tax imposed on individuals under the Income Tax "
+       "Act, or (ii) is of the same nature as a contribution under the Canada "
+       "Pension Plan if the province is a province providing a comprehensive "
+       "pension plan as defined in subsection 3(1) of the Canada Pension Plan "
+       "and the provincial legislation establishes a provincial pension plan "
+       "as defined in that subsection"],
       "Her Majesty in right of a province may not exercise her rights under "
       "any provision of provincial legislation in respect of the insolvent "
       "person"),
