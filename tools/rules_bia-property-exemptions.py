@@ -568,12 +568,19 @@ DATA += [
     R("BIA-69.1-3", "69.1(3)", "69.1", "applicationGate", "the Act",
       "The Crown stays in 69.1(1)(c) and (d) do not apply, or end, for Her "
       "Majesty in right of Canada and every province on (a) a post-filing "
-      "default on an amount that could be subject to a 224(1.2)-type "
-      "demand, or (b) another creditor becoming entitled to realize a "
-      "security on property Her Majesty could claim." + CROWN,
-      ["Either (a) a default on an amount due to Her Majesty after the "
-       "filing of the proposal, or (b) another creditor entitled to realize "
-       "a security on property Her Majesty could claim"],
+      "default on an amount that becomes due after the filing of the "
+      "proposal and could be subject to a 224(1.2)-type demand, or (b) "
+      "another creditor being or becoming entitled to realize a security "
+      "on property Her Majesty could claim under ITA 224(1.2) or a "
+      "referring or similar federal or provincial provision (including "
+      "equivalent provincial withholding or pension-plan collection "
+      "legislation)." + CROWN,
+      ["Either (a) a post-filing default on an amount due to Her Majesty "
+       "after the filing of the proposal that could be subject to a demand "
+       "under ITA 224(1.2) or a referring or similar federal or "
+       "provincial provision, or (b) another creditor is or becomes "
+       "entitled to realize a security on property Her Majesty could "
+       "claim under those provisions"],
       "does not apply, or terminates, in respect of Her Majesty in right of "
       "Canada and every province if (a) the insolvent person defaults on "
       "payment of any amount that becomes due to Her Majesty after the "

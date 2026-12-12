@@ -535,8 +535,8 @@ def rule_BIA_69_1_3 : Rule :=
     sectionLabel := "69.1",
     kind := .applicationGate,
     actor := "the Act",
-    statement := "The Crown stays in 69.1(1)(c) and (d) do not apply, or end, for Her Majesty in right of Canada and every province on (a) a post-filing default on an amount that could be subject to a 224(1.2)-type demand, or (b) another creditor becoming entitled to realize a security on property Her Majesty could claim. ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
-    conditions := ["Either (a) a default on an amount due to Her Majesty after the filing of the proposal, or (b) another creditor entitled to realize a security on property Her Majesty could claim"],
+    statement := "The Crown stays in 69.1(1)(c) and (d) do not apply, or end, for Her Majesty in right of Canada and every province on (a) a post-filing default on an amount that becomes due after the filing of the proposal and could be subject to a 224(1.2)-type demand, or (b) another creditor being or becoming entitled to realize a security on property Her Majesty could claim under ITA 224(1.2) or a referring or similar federal or provincial provision (including equivalent provincial withholding or pension-plan collection legislation). ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
+    conditions := ["Either (a) a post-filing default on an amount due to Her Majesty after the filing of the proposal that could be subject to a demand under ITA 224(1.2) or a referring or similar federal or provincial provision, or (b) another creditor is or becomes entitled to realize a security on property Her Majesty could claim under those provisions"],
     overrides := [
       { kind := .exception, target := "69.1(1)(c)", targetEncoded := true, words := "A stay provided by paragraph (1)(c) or (d) does not apply, or terminates,", note := "As in 69(3)." },
       { kind := .exception, target := "69.1(1)(d)", targetEncoded := true, words := "A stay provided by paragraph (1)(c) or (d) does not apply, or terminates,", note := "" },
