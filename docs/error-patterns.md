@@ -368,3 +368,26 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. An exclusion's object dropped from the statement
+
+A rule's `statement` shortens a statutory exclusion of the form
+`"X, other than X by it"` to `"X, other than by it"` by dropping the
+repeated noun phrase, leaving the exclusion free to attach to the
+wrong antecedent (such as the activity verb rather than the excluded
+goods) and reversing or distorting the statutory carve-out. Instance:
+Income Tax Act `s. 125.1(3)(l)(ii)` (`ITA-125.1-3-MP` in
+`ita-corp-basics`, Finding #253, `fix-ita-125-1-3-mp`, PR #261), where
+`statement` dropped subparagraph labels `(i)` and `(ii)` and shortened
+`"the manufacturing or processing in Canada of goods for sale or
+lease, other than goods for sale or lease by it"` (`"sauf des
+marchandises qu’elle devait vendre ou louer elle-même"`) to `"the
+manufacturing or processing in Canada of goods for sale or lease,
+other than by it"`, which could be read to exclude M&P performed by
+the corporation itself rather than goods for sale or lease by it.
+Check: screen exclusion phrases (`"other than"`, `"except"`,
+`"unless"`) together with their following words against the English
+section text and verify the object of every carve-out against both
+English and French statutory texts on second reading (Layer 0 quote
+checks miss defects in `statement` when `quote` stops earlier in the
+definition).
