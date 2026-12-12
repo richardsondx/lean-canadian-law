@@ -368,3 +368,31 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Extent limits and branch-specific triggers compressed in an enumerated cross-reference list
+
+When a provision lists multiple external statutes or cross-referenced
+branches, summarizing a qualified branch with a generic category label
+drops `"to the extent that"` statutory bounds and branch-specific
+triggers or actors, silently widening the rule's reach in both
+`statement` and `conditions` and misstating when the trigger runs.
+Instance: Bankruptcy and Insolvency Act s. 149(3) (`BIA-149-3` in
+`bia-claims-priorities`, Finding #259, fixed in PR #267). The original
+encoding compressed paragraph 149(3)(c) to `"similar provincial
+legislation"` and the trigger to `"the minister's attention"`, omitting
+both the `"to the extent that"` bounds restricting paragraph (c) to
+collecting sums (and related interest, penalties, or other amounts)
+either (i) withheld or deducted from a payment for a tax similar to
+individual income tax under the Income Tax Act or (ii) of the same
+nature as a CPP contribution under a provincial pension plan in a CPP
+s. 3(1) comprehensive-plan province, and the branch-specific trigger
+(`"the minister in that province responsible for the legislation"` /
+`"le ministre provincial chargé de l’application du texte en cause"`).
+Check: no complete mechanical form; Layer 0 (`quote`, `overrides.words`)
+and Layer 1 (`accounting.py`) pass because the chapeau quote is
+verbatim and external Acts are marked gaps. Second-reading checks inspect
+every item of an enumerated statutory list individually against both
+official English and French texts for `"to the extent that"` bounds,
+parenthetical qualifiers, and branch-specific actors or triggers, and
+ensure `(i)`/`(ii)` disjunctions keep limb-specific qualifiers (such as
+withholding) attached only to their own limb.

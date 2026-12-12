@@ -1334,20 +1334,65 @@ DATA += [
          "Targets the exclusion rule BIA-149-2: carves the taxing authority "
          "out of it.")],
       amounts=[("months to file", 3, 1)]),
-    R("BIA-149-3", "149(3)", "149", "exemption", "the Crown",
-      "Despite 149(2), a claim under the Income Tax Act, the listed CPP "
-      "and EI Act provisions, similar provincial legislation, the Excise "
-      "Tax Act, the Excise Act, 2001, the Customs Act, the Air Travellers "
-      "Security Charge Act, the Underused Housing Tax Act, the Select "
-      "Luxury Items Tax Act or the Global Minimum Tax Act may be filed "
-      "within the 149(2) time or within three months after the return or "
-      "other evidence is filed or comes to the minister's attention. Those "
-      "Acts are outside the encoding.",
-      ["The amount is payable under an Act or provision listed in 149(3)"],
+    R("BIA-149-3", "149(3)", "149", "exemption",
+      "the federal or provincial Crown, or a provincial pension-plan or taxing authority claiming under 149(3)(a)-(k)",
+      "Despite 149(2), a claim for an amount payable under (a) the Income "
+      "Tax Act, (b) any provision of the Canada Pension Plan (CPP) or "
+      "Employment Insurance Act (EIA) referring to the Income Tax Act that "
+      "provides for collecting a CPP-defined contribution, an EIA-defined "
+      "employee's or employer's premium, or an EIA Part VII.1 premium (and "
+      "related interest, penalties or other amounts), (c) provincial "
+      "legislation with a similar purpose to or referring to the Income Tax "
+      "Act — to the extent it provides for collecting a sum (and related "
+      "interest, penalties or other amounts) that either (i) was withheld or "
+      "deducted by a person from a payment to another person in respect of "
+      "a tax similar in nature to the income tax imposed on individuals "
+      "under the Income Tax Act or (ii) is of the same nature as a CPP "
+      "contribution where the province is a 'province providing a "
+      "comprehensive pension plan' and the provincial legislation "
+      "establishes a 'provincial pension plan', both as defined in CPP "
+      "s. 3(1) — (d) the Excise Tax Act, (e) the Excise Act, 2001, (f) the "
+      "Customs Act, (g) the Air Travellers Security Charge Act, (h) the "
+      "Underused Housing Tax Act, (i) the Select Luxury Items Tax Act or "
+      "(k) the Global Minimum Tax Act (paragraph (j) is repealed) may be "
+      "filed within a 149(2) time limit or within three months after the "
+      "return of income or other evidence of the facts on which the claim "
+      "is based is filed with or comes to the attention of the Minister of "
+      "National Revenue (or, for an amount payable under paragraph (c) "
+      "legislation, the minister in that province responsible for the "
+      "legislation). The provision is in the passive; those external Acts, "
+      "provisions, definitions and provincial legislation are outside the "
+      "encoding.",
+      ["The claim is for an amount payable under an Act or provision in "
+       "149(3)(a)-(i) or (k) (paragraph (j) is repealed); for paragraph (b), "
+       "the CPP or Employment Insurance Act provision refers to the Income "
+       "Tax Act and provides for collecting a CPP-defined contribution, an "
+       "EIA-defined employee's or employer's premium, or an EIA Part VII.1 "
+       "premium (and related interest, penalties or other amounts)",
+       "For paragraph (c), the provincial legislation has a similar purpose "
+       "to or refers to the Income Tax Act, and paragraph (c) applies only "
+       "to the extent the legislation provides for collecting a sum (and "
+       "related interest, penalties or other amounts) that either (i) was "
+       "withheld or deducted by a person from a payment to another person in "
+       "respect of a tax similar in nature to the income tax imposed on "
+       "individuals under the Income Tax Act or (ii) is of the same nature "
+       "as a CPP contribution where the province is a 'province providing "
+       "a comprehensive pension plan' and the provincial legislation "
+       "establishes a 'provincial pension plan' (both as defined in CPP "
+       "s. 3(1))",
+       "Filed within a 149(2) time limit, or within three months after the "
+       "return of income or other evidence of the facts on which the claim "
+       "is based is filed with or comes to the attention of the Minister of "
+       "National Revenue (or, for paragraph (c), the minister in that "
+       "province responsible for the legislation)"],
       "a claim may be filed for an amount payable under the following Acts "
       "or provisions within the time limit referred to in subsection (2)",
-      [E("notwithstanding", "149(2)", "Despite subsection (2)")],
-      amounts=[("months after the return or evidence", 3, 1)]),
+      [E("notwithstanding", "149(2)", "Despite subsection (2)",
+         "Targets the exclusion rule BIA-149-2: allows qualifying claims to "
+         "be filed within a 149(2) time limit or within three months after "
+         "the return of income or factual evidence is filed or comes to the "
+         "relevant minister's attention.")],
+      amounts=[("months after return of income or evidence of claim facts", 3, 1)]),
     R("BIA-149-4", "149(4)", "149", "prohibition", "the trustee",
       "Unless it keeps enough for claims that may be filed under 149(3), "
       "the trustee may not declare a dividend until three months after "
