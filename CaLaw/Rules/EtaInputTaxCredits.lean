@@ -1279,10 +1279,7 @@ def rule_ITC_141_01_7 : Rule :=
     statement := "Where a provision of Part IX deems consideration for a supply not to be consideration, a supply to be made for no consideration, or a supply not to have been made by a person, that deeming does not apply for the purposes of any of subsections 141.01(1) to (4).",
     conditions := [],
     overrides := [
-      { kind := .exception, target := "141.01(1)", targetEncoded := true, words := "shall not apply for the purposes of any of subsections (1) to (4)", note := "Neutralizes other Part IX no-consideration/no-supply deemings inside s. 141.01(1)-(4)." },
-      { kind := .exception, target := "141.01(2)", targetEncoded := true, words := "shall not apply for the purposes of any of subsections (1) to (4)", note := "Neutralizes other Part IX no-consideration/no-supply deemings inside s. 141.01(2)." },
-      { kind := .exception, target := "141.01(3)", targetEncoded := true, words := "shall not apply for the purposes of any of subsections (1) to (4)", note := "Neutralizes other Part IX no-consideration/no-supply deemings inside s. 141.01(3)." },
-      { kind := .exception, target := "141.01(4)", targetEncoded := true, words := "shall not apply for the purposes of any of subsections (1) to (4)", note := "Neutralizes other Part IX no-consideration/no-supply deemings inside s. 141.01(4)." },
+      { kind := .exception, target := "Part IX provisions deeming consideration not to be consideration, a supply for no consideration, or a supply not made", targetEncoded := false, words := "that deeming shall not apply for the purposes of any of subsections (1) to (4)", note := "Disapplies external Part IX no-consideration/no-supply deeming rules for the purposes of ss. 141.01(1)-(4)." },
     ],
     quote := "Where a provision of this Part deems the consideration for a supply not to be consideration for the supply, a supply to be made for no consideration or a supply not to have been made by a person, that deeming shall not apply for the purposes of any of subsections (1) to (4).",
     formula := none,
@@ -3350,7 +3347,7 @@ theorem def_links_resolve : defLinksResolve definitionIds rules = true := by dec
 
 theorem combo_edge_1 : edgeExists rules "ITC-141-5" "141(1)" .exception = true := by decide
 theorem combo_edge_2 : edgeExists rules "ITC-141.01-6" "141.01(2)" .notwithstanding = true := by decide
-theorem combo_edge_3 : edgeExists rules "ITC-141.01-7" "141.01(2)" .exception = true := by decide
+theorem combo_edge_3 : edgeExists rules "ITC-141.01-7" "Part IX provisions deeming consideration not to be consideration, a supply for no consideration, or a supply not made" .exception = true := by decide
 theorem combo_edge_4 : edgeExists rules "ITC-169-1" "170(1)" .subjectTo = true := by decide
 theorem combo_edge_5 : edgeExists rules "ITC-169-1" "170(2)" .subjectTo = true := by decide
 theorem combo_edge_6 : edgeExists rules "ITC-169-1" "169(3)" .subjectTo = true := by decide

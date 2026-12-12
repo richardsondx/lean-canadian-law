@@ -830,10 +830,7 @@ DATA = [
         "ITC-141.01-7", "141.01(7)", "141.01", "applicationGate", "the Act",
         "Where a provision of Part IX deems consideration for a supply not to be consideration, a supply to be made for no consideration, or a supply not to have been made by a person, that deeming does not apply for the purposes of any of subsections 141.01(1) to (4).",
         overrides=[
-            edge("exception", "141.01(1)", "shall not apply for the purposes of any of subsections (1) to (4)", "Neutralizes other Part IX no-consideration/no-supply deemings inside s. 141.01(1)-(4)."),
-            edge("exception", "141.01(2)", "shall not apply for the purposes of any of subsections (1) to (4)", "Neutralizes other Part IX no-consideration/no-supply deemings inside s. 141.01(2)."),
-            edge("exception", "141.01(3)", "shall not apply for the purposes of any of subsections (1) to (4)", "Neutralizes other Part IX no-consideration/no-supply deemings inside s. 141.01(3)."),
-            edge("exception", "141.01(4)", "shall not apply for the purposes of any of subsections (1) to (4)", "Neutralizes other Part IX no-consideration/no-supply deemings inside s. 141.01(4)."),
+            edge("exception", "Part IX provisions deeming consideration not to be consideration, a supply for no consideration, or a supply not made", "that deeming shall not apply for the purposes of any of subsections (1) to (4)", "Disapplies external Part IX no-consideration/no-supply deeming rules for the purposes of ss. 141.01(1)-(4)."),
         ],
         quote="Where a provision of this Part deems the consideration for a supply not to be consideration for the supply, a supply to be made for no consideration or a supply not to have been made by a person, that deeming shall not apply for the purposes of any of subsections (1) to (4).",
         def_links=["ITC-123-CONSIDERATION", "ITC-123-SUPPLY", "ITC-123-PERSON"],
@@ -2442,7 +2439,7 @@ DATA = [
 COMBOS = [
     ("ITC-141-5", "141(1)", "exception"),
     ("ITC-141.01-6", "141.01(2)", "notwithstanding"),
-    ("ITC-141.01-7", "141.01(2)", "exception"),
+    ("ITC-141.01-7", "Part IX provisions deeming consideration not to be consideration, a supply for no consideration, or a supply not made", "exception"),
     ("ITC-169-1", "170(1)", "subjectTo"),
     ("ITC-169-1", "170(2)", "subjectTo"),
     ("ITC-169-1", "169(3)", "subjectTo"),
