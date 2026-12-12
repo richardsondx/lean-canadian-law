@@ -1928,6 +1928,7 @@ def rule_DIV_185_1_2 : Rule :=
     overrides := [
       { kind := .exception, target := "185.1(1)", targetEncoded := true, words := "if this Act were read without reference to this subsection, be required to pay a tax under subsection (1),", note := "eliminates Part III.1 20% tax (not available for para (1)(b) 30% anti-avoidance designations)" },
       { kind := .notwithstanding, target := "89(1)", targetEncoded := true, words := "notwithstanding the definition eligible dividend in subsection 89(1),", note := "overrides eligible dividend amount to split off excess" },
+      { kind := .deeming, target := "89(1)", targetEncoded := false, words := "the amount of the original dividend paid by the corporation is deemed to be the amount, if any, by which", note := "paragraph (a) deems original eligible dividend reduced to excess over claimed non-eligible split amount" },
       { kind := .deeming, target := "89(1)", targetEncoded := false, words := "is deemed to be a separate taxable dividend (other than an eligible dividend) that was paid by the corporation immediately before the particular time;", note := "recharacterizes claimed excess as ordinary non-eligible taxable dividend" },
       { kind := .deeming, target := "82(1)(a.1)", targetEncoded := false, words := "is deemed (i) not to have received the original dividend, and (ii) to have received at the particular time", note := "paragraph (c) shareholder pro-rata receipt deeming" },
     ],

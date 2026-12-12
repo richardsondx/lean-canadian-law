@@ -1432,6 +1432,7 @@ DATA += [
         overrides=[
             ov("exception", "185.1(1)", "if this Act were read without reference to this subsection, be required to pay a tax under subsection (1),", "eliminates Part III.1 20% tax (not available for para (1)(b) 30% anti-avoidance designations)"),
             ov("notwithstanding", "89(1)", "notwithstanding the definition eligible dividend in subsection 89(1),", "overrides eligible dividend amount to split off excess"),
+            ov("deeming", "89(1)", "the amount of the original dividend paid by the corporation is deemed to be the amount, if any, by which", "paragraph (a) deems original eligible dividend reduced to excess over claimed non-eligible split amount"),
             ov("deeming", "89(1)", "is deemed to be a separate taxable dividend (other than an eligible dividend) that was paid by the corporation immediately before the particular time;", "recharacterizes claimed excess as ordinary non-eligible taxable dividend"),
             ov("deeming", "82(1)(a.1)", "is deemed (i) not to have received the original dividend, and (ii) to have received at the particular time", "paragraph (c) shareholder pro-rata receipt deeming"),
         ],
