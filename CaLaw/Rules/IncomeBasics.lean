@@ -729,7 +729,7 @@ def rule_ITA_8_2 : Rule :=
     statement := "Except as permitted by s. 8, no deductions shall be made in computing a taxpayer's income for a taxation year from an office or employment. Paragraphs of s. 8(1) not encoded in this slice or in pilot-ita: (d), (e), (g), (l.1), (l.2) and (o) to (r); they are named gaps of this block.",
     conditions := [],
     overrides := [
-      { kind := .exception, target := "this section", targetEncoded := false, words := "Except as permitted by this section,", note := "the exception aims at s. 8 as a whole; the pilot slice encodes the s. 8(1) chapeau and this slice encodes its paragraphs, so the target text is the section's own words." },
+      { kind := .subjectTo, target := "this section", targetEncoded := false, words := "Except as permitted by this section,", note := "s. 8(2) is the residual general prohibition that yields to the deductions permitted by s. 8; the pilot slice encodes the s. 8(1) chapeau and this slice encodes its paragraphs, so the target text is the section's own words." },
     ],
     quote := "Except as permitted by this section, no deductions shall be made in computing a taxpayer’s income for a taxation year from an office or employment.",
     formula := none,

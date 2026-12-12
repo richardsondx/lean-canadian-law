@@ -614,8 +614,8 @@ DATA = [
         "ITA-8-2", "8(2)", "8", "prohibition", TAXPAYER_EMP,
         "Except as permitted by s. 8, no deductions shall be made in computing a taxpayer's income for a taxation year from an office or employment. Paragraphs of s. 8(1) not encoded in this slice or in pilot-ita: (d), (e), (g), (l.1), (l.2) and (o) to (r); they are named gaps of this block.",
         overrides=[
-            edge("exception", "this section", "Except as permitted by this section,",
-                 "the exception aims at s. 8 as a whole; the pilot slice encodes the s. 8(1) chapeau and this slice encodes its paragraphs, so the target text is the section's own words."),
+            edge("subjectTo", "this section", "Except as permitted by this section,",
+                 "s. 8(2) is the residual general prohibition that yields to the deductions permitted by s. 8; the pilot slice encodes the s. 8(1) chapeau and this slice encodes its paragraphs, so the target text is the section's own words."),
         ],
         quote="Except as permitted by this section, no deductions shall be made in computing a taxpayer’s income for a taxation year from an office or employment.",
         def_links=["ITA-248-EMPL", "ITA-248-OFFICE"],
