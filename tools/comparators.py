@@ -220,29 +220,57 @@ def text_amounts(text, amount_re):
 
 # ---------------------------------------------------------------- packets
 
-def packet_element_fr(section_el, parent, rule):
+def packet_element_fr(section_el, parent, rule, en_term=None,
+                      allow_quote_fallback=True):
     """French packet selection: directed navigation by provision
-    path (the rule's quote is English, so the quote-anchored
-    Definition selection of the English path cannot run). Falls
-    back to the whole section element."""
+    path, then `<Definition>` matching via `<DefinedTermEn>` when
+    the path stops at a definitions subsection/section."""
     provision = rule.get("provision") or ""
     section = rule.get("section") or ""
     rest = provision[len(section):] if provision.startswith(section) else ""
     path = re.findall(r"\(([\w.]+)\)", rest)
-    if not path:
-        return section_el
     cur = section_el
     for comp in path:
         nxt = acc.find_labelled(cur, comp)
         if nxt is None:
-            return section_el
+            cur = section_el
+            break
         cur = nxt
+
+    # Narrow to the specific <Definition> element using <DefinedTermEn>.
+    # When the English pass already ran (allow_quote_fallback=False),
+    # ordinary provisions carry no en_term and must stay at `cur`
+    # instead of risking a quote-prefix match to a sibling <Definition>.
+    defs = cur.findall(".//Definition")
+    if defs:
+        if en_term is not None:
+            target = acc.norm(en_term)
+            if target:
+                for d in defs:
+                    te = d.find(".//DefinedTermEn")
+                    if te is not None and acc.elem_text(te) == target:
+                        return d
+            return cur
+        if allow_quote_fallback and rule.get("kind") in (None, "definition"):
+            quote_norm = acc.norm(rule.get("quote") or "").lower()
+            if quote_norm:
+                best = None
+                best_len = 0
+                for d in defs:
+                    te = d.find(".//DefinedTermEn")
+                    if te is not None:
+                        t = acc.elem_text(te)
+                        if t and quote_norm.startswith(t) and len(t) > best_len:
+                            best = d
+                            best_len = len(t)
+                if best is not None:
+                    return best
     return cur
 
 
 # ---------------------------------------------------------------- main
 
-def run(rules, xml_path, lang):
+def run(rules, xml_path, lang, en_terms=None):
     if lang == "en":
         patterns, render, floor_re = EN_PATTERNS, en_amount, EN_FLOOR
         amount_re = EN_AMOUNTS
@@ -260,8 +288,15 @@ def run(rules, xml_path, lang):
     for r in rules:
         if lang == "en":
             el = acc.packet_element(sections[r["section"]], parent, r)
+            if en_terms is not None and el is not None and el.tag == "Definition":
+                te = el.find(".//DefinedTermEn")
+                if te is not None:
+                    en_terms[r["id"]] = acc.elem_text(te)
         else:
-            el = packet_element_fr(sections[r["section"]], parent, r)
+            term = en_terms.get(r["id"]) if en_terms is not None else None
+            el = packet_element_fr(
+                sections[r["section"]], parent, r,
+                en_term=term, allow_quote_fallback=(en_terms is None))
         packets[r["id"]] = el
         texts[r["id"]] = acc.elem_text(el) if el is not None else None
 
@@ -361,15 +396,18 @@ def main():
     rules = data["rules"] if isinstance(data, dict) else data
 
     all_flags = []
-    langs = [("en", args.xml_en)]
+    en_terms = {}
+    en_flags, en_err = run(rules, args.xml_en, "en", en_terms=en_terms)
+    if en_err:
+        print(en_err, file=sys.stderr)
+        return 2
+    all_flags.extend(en_flags)
     if args.xml_fr:
-        langs.append(("fr", args.xml_fr))
-    for lang, path in langs:
-        flags, err = run(rules, path, lang)
-        if err:
-            print(err, file=sys.stderr)
+        fr_flags, fr_err = run(rules, args.xml_fr, "fr", en_terms=en_terms)
+        if fr_err:
+            print(fr_err, file=sys.stderr)
             return 2
-        all_flags.extend(flags)
+        all_flags.extend(fr_flags)
 
     n_formula = len([r for r in rules if r.get("formula") is not None])
     report = {
