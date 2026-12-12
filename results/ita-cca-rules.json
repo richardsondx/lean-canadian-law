@@ -711,24 +711,41 @@
   "provision": "13(29)",
   "section": "13",
   "kind": "permission",
-  "actor": "a taxpayer electing on long-term project depreciable property",
-  "statement": "Where depreciable property is acquired as part of a long-term project and has not otherwise become available for use at the end of an inclusion year, the taxpayer may elect in prescribed form to treat a portion of the property's capital cost (up to the excess of eligible pre-357-day project costs over prior elected amounts, excluding rental buildings) as available for use in the inclusion year.",
+  "actor": "a taxpayer electing on project property",
+  "statement": "For the purposes of subsection 13(26), where a taxpayer acquires property (other than a building used or to be used by the taxpayer principally for the purpose of gaining or producing gross revenue that is rent) in the 'particular year' (the taxpayer's first taxation year beginning more than 357 days after the end of the taxation year in which the taxpayer first acquired property after 1989 that is part of a project of the taxpayer) or a subsequent taxation year, and at the end of any taxation year (the 'inclusion year') of the taxpayer the property can reasonably be considered to be part of the project and has not otherwise become available for use, the taxpayer may elect in prescribed form filed with the taxpayer's Part I return of income for the particular year; if the taxpayer so elects, that particular portion of the property whose capital cost does not exceed the excess (if any, computed in prose because Expr cannot express filtered summations or taxation-year day-count cutoffs, and not checked in ccaCond; in ccaCond, not propertyAvailableForUse represents paragraph (b) (EN)'s non-13(29) availability) of (c) [(a) FR] the total of the capital costs to the taxpayer of project depreciable property (other than a building used or to be used by the taxpayer principally for the purpose of gaining or producing gross revenue that is rent) acquired by the taxpayer after 1989 and before the end of the taxpayer's last taxation year ending more than 357 days before the beginning of the inclusion year and that has not become available for use at or before the end of the inclusion year (except where it first became available for use before the end of the inclusion year because of s. 13(29), 13(27)(b), or 13(28)(c)) over (d) [(b) FR] the total of the capital costs to the taxpayer of project depreciable property (other than that particular portion) to the extent considered under s. 13(29) to have become available for use before the end of the inclusion year is deemed to have become available for use immediately before the end of the inclusion year.",
   "conditions": [
-   "The property can reasonably be considered part of the project and has not otherwise become available for use",
-   "Taxpayer files an election in prescribed form with the return for the particular year"
+   "Taxpayer acquires property (other than a building used or to be used by the taxpayer principally for the purpose of gaining or producing gross revenue that is rent) in the 'particular year' (the taxpayer's first taxation year beginning more than 357 days after the end of the taxation year in which the taxpayer first acquired property after 1989 that is part of a project of the taxpayer) or a subsequent taxation year",
+   "At the end of any taxation year (the 'inclusion year') of the taxpayer, the property can reasonably be considered to be part of the project and has not otherwise become available for use",
+   "Taxpayer elects in prescribed form filed with the taxpayer's return of income under Part I for the particular year",
+   "Limited to that particular portion of the property whose capital cost does not exceed the excess (if any) of (c) [(a) FR] the total of the capital costs to the taxpayer of project depreciable property (other than a building used or to be used by the taxpayer principally for the purpose of gaining or producing gross revenue that is rent) acquired by the taxpayer after 1989 and before the end of the taxpayer's last taxation year ending more than 357 days before the beginning of the inclusion year and that has not become available for use at or before the end of the inclusion year (except where it first became available for use before the end of the inclusion year because of s. 13(29), 13(27)(b), or 13(28)(c)) over (d) [(b) FR] the total of the capital costs to the taxpayer of project depreciable property (other than that particular portion) to the extent considered under s. 13(29) to have become available for use before the end of the inclusion year"
   ],
-  "overrides": [],
+  "overrides": [
+   {
+    "kind": "deeming",
+    "target": "particular portion of project property, as available for use immediately before end of inclusion year",
+    "targetEncoded": false,
+    "words": "shall be considered to have become available for use immediately before the end of the inclusion year",
+    "note": "Subsection 13(29) deems the elected particular portion available for use immediately before the end of the inclusion year for subsection 13(26)."
+   }
+  ],
   "quote": "if the taxpayer so elects in prescribed form filed with the taxpayer’s return of income under this Part for the particular year, that particular portion of the property the capital cost of which does not exceed the amount, if any, by which",
   "formula": null,
   "amounts": [
    [
-    "357 days before beginning of inclusion year",
+    "More than 357 days after end of first post-1989 project-acquisition year for particular year",
+    357,
+    1
+   ],
+   [
+    "More than 357 days before beginning of inclusion year (last taxation year cutoff)",
     357,
     1
    ]
   ],
   "defLinks": [
-   "ITA-13-21-DP"
+   "ITA-13-21-DP",
+   "ITA-13-27",
+   "ITA-13-28"
   ],
   "ccaCond": {
    "and": [
