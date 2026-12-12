@@ -1709,6 +1709,11 @@ DATA = [
     rule(
         "RF-246-4", "246(4)", "246", "permission", "a listed financial institution",
         "Revocation of fiscal-month election by LFI: a listed financial institution that elected under s. 246 may revoke the election, effective on the first day of a fiscal year, by filing a prescribed notice of revocation with the Minister not later than the effective date (or any later day the Minister allows).",
+        conditions=[
+            "the listed financial institution has made an election under section 246",
+            "revocation is effective on the first day of a fiscal year of the financial institution",
+            "a notice of revocation in prescribed form containing prescribed information is filed in prescribed manner with the Minister not later than the effective date or any later day the Minister may allow",
+        ],
         quote="A listed financial institution that has made an election under this section may revoke the election, effective on the first day of a fiscal year of the financial institution, by filing in prescribed manner with the Minister a notice of revocation in prescribed form containing prescribed information not later than the day on which the revocation is to become effective or any later day that the Minister may allow.",
         def_links=["RF-123-LFI", "RF-123-FISCAL-YEAR", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PRESCRIBED", "RF-123-MINISTER"],
     ),
@@ -1730,6 +1735,11 @@ DATA = [
     rule(
         "RF-247-3", "247(3)", "247", "permission", "a listed financial institution",
         "Revocation of fiscal-quarter election by LFI: a listed financial institution that elected under s. 247 may revoke the election, effective on the first day of a fiscal year, by filing a prescribed notice of revocation with the Minister not later than the effective date (or any later day the Minister allows).",
+        conditions=[
+            "the listed financial institution has made an election under section 247",
+            "revocation is effective on the first day of a fiscal year of the financial institution",
+            "a notice of revocation in prescribed form containing prescribed information is filed in prescribed manner with the Minister not later than the effective date or any later day the Minister may allow",
+        ],
         quote="A listed financial institution that has made an election under this section may revoke the election, effective on the first day of a fiscal year of the financial institution, by filing in prescribed manner with the Minister a notice of revocation in prescribed form containing prescribed information not later than the day on which the revocation is to become effective or any later day that the Minister may allow.",
         def_links=["RF-123-LFI", "RF-123-FISCAL-YEAR", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PRESCRIBED", "RF-123-MINISTER"],
     ),
