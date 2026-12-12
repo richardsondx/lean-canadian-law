@@ -1179,13 +1179,17 @@ DATA = [
       "statement or with respect to his earnings, income, after-acquired "
       "property or dealings."),
     R("BIA-176-2", "176(2)", "176", "power", "the court",
-      "If the bankrupt fails to give information, file a statement, attend "
-      "for examination, or answer fully and accurately as required, the "
-      "court may, on the application of the trustee or a creditor, revoke "
-      "the order of discharge.",
-      ["The bankrupt fails to give information or file a statement under "
-       "subsection 176(1), to attend for examination, or to answer all "
-       "questions fully and accurately",
+      "Where the bankrupt fails to give information or to file a statement "
+      "as required by subsection 176(1), to attend for examination when "
+      "required to do so, or to answer all questions fully and accurately "
+      "with respect to the bankrupt's earnings, income, after-acquired "
+      "property or dealings, the court may, on the application of the "
+      "trustee or a creditor, revoke the order of discharge.",
+      ["The bankrupt fails to give information or to file a statement as "
+       "required by subsection 176(1), to attend for examination when "
+       "required to do so, or to answer all questions fully and "
+       "accurately with respect to the bankrupt's earnings, income, "
+       "after-acquired property or dealings",
        "On the application of the trustee or of any creditor"],
       "the court may on the application of the trustee or of any creditor "
       "revoke the order of discharge."),
