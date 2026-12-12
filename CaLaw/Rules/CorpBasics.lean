@@ -904,6 +904,7 @@ def rule_ITA_125_1_5 : Rule :=
     overrides := [
       { kind := .deeming, target := "electrical energy and steam as goods", targetEncoded := false, words := "electrical energy and steam are deemed to be goods", note := "First deeming in the provision." },
       { kind := .deeming, target := "the generation of electrical energy and the production of steam as manufacturing or processing", targetEncoded := false, words := "the generation of electrical energy for sale, and the production of steam for sale, are deemed to be, subject to paragraph (l) of the definition manufacturing or processing in subsection (3), manufacturing or processing", note := "" },
+      { kind := .subjectTo, target := "125.1(3)", targetEncoded := true, words := "subject to paragraph (l) of the definition manufacturing or processing in subsection (3)", note := "Deemed manufacturing or processing for electricity or steam remains subject to the 10% gross revenue threshold in s. 125.1(3)(l)." },
     ],
     quote := "For the purpose of the description of A in subsection (2) and for the purpose of applying the Income Tax Regulations (other than section 5201 of those Regulations) to that subsection other than the description of B, (a) electrical energy and steam are deemed to be goods",
     formula := none,
