@@ -1003,7 +1003,7 @@ def rule_RF_225_3_1 : Rule :=
     kind := .prohibition,
     actor := "a person calculating net tax",
     statement := "No inclusion in B for credited or recovered amounts: an amount shall not be included in total B in s. 225(1) for a reporting period to the extent that, before the end of the period, the amount (a) is included in an adjustment, refund, or credit for which a s. 232(3) credit note was received or debit note was issued by the person, or (b) was otherwise rebated, refunded, remitted, or recovered under the ETA or any other Act of Parliament.",
-    conditions := [],
+    conditions := ["applies to the extent that, before the end of the reporting period, the amount was (a) included in an adjustment, refund, or credit for which a s. 232(3) credit note was received or debit note was issued by the person, OR (b) otherwise rebated, refunded, remitted, or recovered under the ETA or any other Act of Parliament"],
     overrides := [
       { kind := .exception, target := "225(1)", targetEncoded := true, words := "An amount shall not be included in the total for B in the formula set out in subsection (1) for a reporting period of a person to the extent that, before the end of the period, the amount", note := "bars claiming ITCs/deductions in B for amounts already reversed by credit/debit note or otherwise recovered" },
     ],
