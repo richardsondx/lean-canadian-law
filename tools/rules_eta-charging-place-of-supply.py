@@ -536,6 +536,28 @@ DATA = [
     rule(
         "ETA-123-4-SCHEDULES", "123(4)", "123", "applicationGate", "the Act",
         "Application of Part IX provisions to Schedules V to X: any provision of Part IX that applies for the purposes of Part IX also applies for the purposes of Schedules V to X (carrying Part IX deeming and interpretive provisions into Schedules VIII and IX).",
+        overrides=[
+            edge("subjectTo", p,
+                 "(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
+                 "applies Part IX provisions to the 35 encoded Schedule VIII and Schedule IX provisions in this slice (full note on this first edge)"
+                 if p == "Sch. VIII" else "")
+            for p in (
+                "Sch. VIII",
+                "Sch. IX, Part I(1)", "Sch. IX, Part I(2)", "Sch. IX, Part I(3)", "Sch. IX, Part I(4)", "Sch. IX, Part I(5)",
+                "Sch. IX, Part II(1)", "Sch. IX, Part II(2)", "Sch. IX, Part II(3)", "Sch. IX, Part II(4)",
+                "Sch. IX, Part III(1)", "Sch. IX, Part III(2)", "Sch. IX, Part III(3)",
+                "Sch. IX, Part IV(1)", "Sch. IX, Part IV(2)", "Sch. IX, Part IV(3)",
+                "Sch. IX, Part V(1)", "Sch. IX, Part V(2)", "Sch. IX, Part V(3)",
+                "Sch. IX, Part VI(1)", "Sch. IX, Part VI(2)", "Sch. IX, Part VI(3)", "Sch. IX, Part VI(4)", "Sch. IX, Part VI(4.1)", "Sch. IX, Part VI(5)",
+                "Sch. IX, Part VII(1)", "Sch. IX, Part VII(2)", "Sch. IX, Part VII(3)", "Sch. IX, Part VII(4)",
+                "Sch. IX, Part VIII(1)", "Sch. IX, Part VIII(2)", "Sch. IX, Part VIII(3)",
+                "Sch. IX, Part IX(1)", "Sch. IX, Part IX(2)", "Sch. IX, Part IX(3)",
+            )
+        ] + [
+            edge("subjectTo", "Schedules V, VI, VII, and X",
+                 "(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
+                 "Schedules V, VI, VII, and X are outside this slice"),
+        ],
         quote="(4) Any provision of this Part that applies for the purposes of this Part also applies for the purposes of Schedules V to X.",
     ),
     rule(

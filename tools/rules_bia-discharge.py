@@ -754,13 +754,13 @@ DATA = [
       "of a bankrupt may be exercised concurrently."),
 
     # ---------------- s. 172.1 ----------------
-    R("BIA-172.1-1", "172.1(1)", "172.1", "applicationGate", "the Act",
-      "Section 172.1 governs the discharge of a bankrupt who has $200,000 or "
-      "more of personal income tax debt that is 75% or more of the "
-      "bankrupt's total unsecured proven claims: the discharge hearing may "
-      "not be held before the periods in paragraphs (a) to (c). Both "
-      "thresholds are inclusive; they are tests, not computations, and are "
-      "carried in conditions and amounts.",
+    R("BIA-172.1-1", "172.1(1)", "172.1", "prohibition", "the court",
+      "For a bankrupt who has $200,000 or more of personal income tax debt "
+      "that is 75% or more of the bankrupt's total unsecured proven claims, "
+      "the hearing of an application for a discharge may not be held before "
+      "the expiry of the periods in paragraphs (a) to (c). Both thresholds "
+      "are inclusive; they are tests, not computations, and are carried in "
+      "conditions and amounts.",
       ["Personal income tax debt of $200,000 or more",
        "Personal income tax debt of 75% or more of the bankrupt's total "
        "unsecured proven claims",

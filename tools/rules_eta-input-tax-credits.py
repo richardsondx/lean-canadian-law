@@ -2239,7 +2239,8 @@ DATA = [
         "ITC-225.1-4", "225.1(4)", "225.1", "prohibition", "charity",
         "An amount must not be included in total B under subsection 225.1(2) for a charity's reporting period to the extent it was already claimed/included as an ITC or deduction in a preceding reporting period, unless (a) the charity was disentitled earlier solely for failing s. 169(4) documentary requirements before filing, and (b) if not disallowed by assessment, the charity reports the error in writing to the Minister at or before filing, and if reported less than three months before the s. 298(1) assessment limitation expires, pays the amount and interest to the Receiver General at or before filing.",
         conditions=[
-            "exception requires both (a) prior disentitlement solely under s. 169(4), and (b) written error report (plus payment with interest if within 3 months of s. 298(1) limitation expiry)",
+            "to the extent that the amount was claimed or included as an input tax credit or deduction in determining net tax for a preceding reporting period of the charity",
+            "disallowed unless (a) the charity was disentitled earlier solely for not satisfying s. 169(4) before the return for that preceding period was filed, AND (b) where claiming the amount in a return for the particular period and the Minister has not disallowed the amount as an ITC in assessing net tax for that preceding period, (i) written error report to the Minister at or before filing, and (ii) if not reported at least 3 months before the s. 298(1) assessment limitation expires (i.e., reported less than 3 months before expiry), payment of the amount and applicable interest to the Receiver General at or before filing",
         ],
         overrides=[
             edge("exception", "225.1(2)", "An amount shall not be included in the total for B in the formula set out in subsection (2)", "Prevents double-claiming ITCs/deductions in charity net-tax total B."),
