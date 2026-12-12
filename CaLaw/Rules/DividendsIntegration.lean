@@ -2652,8 +2652,8 @@ def rule_DIV_112_5_4 : Rule :=
     sectionLabel := "112",
     kind := .definition,
     actor := "the Act",
-    statement := "On a share disposition: (a) subsections 112(5) and (5.1) apply without regard to prior deemed dispositions/reacquisitions, and (b) total amounts under s. 112(5.2) are determined from actual acquisition.",
-    conditions := [],
+    statement := "On a share disposition: (a) for the purpose of determining whether subsection 112(5.2) applies to the disposition, the conditions in subsections 112(5) and (5.1) apply without regard to prior deemed dispositions/reacquisitions, and (b) total amounts under s. 112(5.2) in respect of the disposition are determined from the time the taxpayer actually acquired the share.",
+    conditions := ["(a) applies only for the purpose of determining whether subsection 112(5.2) applies to the disposition"],
     overrides := [
       { kind := .exception, target := "112(5)", targetEncoded := true, words := "without regard to a deemed disposition and reacquisition of the share before that time", note := "counterfactual disregarding prior deemed dispositions/reacquisitions for s. 112(5)" },
       { kind := .exception, target := "112(5.1)", targetEncoded := true, words := "without regard to a deemed disposition and reacquisition of the share before that time", note := "counterfactual disregarding prior deemed dispositions/reacquisitions for s. 112(5.1)" },
