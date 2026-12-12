@@ -3319,6 +3319,10 @@ def rule_ITC_225_2_7 : Rule :=
     conditions := [],
     overrides := [
       { kind := .deeming, target := "s. 225.2(2) element F treated as ITC for ss. 169(4)-(5) and 223(2)", targetEncoded := false, words := "apply with respect to any amount that is included in the description of F in subsection (2) as if that amount were an input tax credit.", note := "Extends s. 169(4)-(5) documentary requirements to provincial HST claimed in F of the SLFI SAM formula." },
+      { kind := .subjectTo, target := "169(4)", targetEncoded := true, words := "subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2)", note := "Gates SLFI element F recovery on s. 169(4) ITC documentary evidence requirements." },
+      { kind := .subjectTo, target := "169(5)", targetEncoded := true, words := "subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2)", note := "" },
+      { kind := .subjectTo, target := "225.2(2)", targetEncoded := true, words := "subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2)", note := "" },
+      { kind := .subjectTo, target := "223(2)", targetEncoded := false, words := "subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2)", note := "" },
     ],
     quote := "For the purposes of this section, subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2) as if that amount were an input tax credit.",
     formula := none,
@@ -3391,6 +3395,9 @@ theorem combo_edge_40 : edgeExists rules "ITC-225.1-4" "225.1(2)" .exception = t
 theorem combo_edge_41 : edgeExists rules "ITC-225.1-6" "225.1(2)" .exception = true := by decide
 theorem combo_edge_42 : edgeExists rules "ITC-225.1-11" "225.1(2)" .exception = true := by decide
 theorem combo_edge_43 : edgeExists rules "ITC-225.2-3" "225.2(2)" .exception = true := by decide
+theorem combo_edge_44 : edgeExists rules "ITC-225.2-7" "169(4)" .subjectTo = true := by decide
+theorem combo_edge_45 : edgeExists rules "ITC-225.2-7" "169(5)" .subjectTo = true := by decide
+theorem combo_edge_46 : edgeExists rules "ITC-225.2-7" "225.2(2)" .subjectTo = true := by decide
 
 -- Worked evaluation helpers and golden fact patterns (Layer 2)
 def d (n : Int) : Amount := Amount.ofInt n
