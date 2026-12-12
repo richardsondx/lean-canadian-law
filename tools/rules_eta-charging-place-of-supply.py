@@ -1839,16 +1839,16 @@ DATA = [
         def_links=["ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAXABLE-SUPPLY", "ETA-123-EMISSION-ALLOWANCE", "ETA-123-TAX", "ETA-123-RECIPIENT", "ETA-123-SUPPLY"],
     ),
     rule(
-        "ETA-221-3", "221(3)", "221", "exemption", "a carrier supplying a freight transportation service for export",
-        "Carrier export-declaration collection exception: a carrier supplying a TPP transportation service (and incidental supplies) is not required to collect tax where (a) provided a Schedule VI Part VII s. 7 shipper declaration, and (b) at or before tax becomes payable the carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion of the property to a final destination in Canada. Schedule VI Part VII is outside this block.",
+        "ETA-221-3", "221(3)", "221", "exemption", "a carrier making a particular taxable supply of a service of transporting tangible personal property",
+        "Carrier export-declaration collection exception: a carrier making a particular taxable supply of a TPP transportation service is not required to collect tax in respect of the particular supply (or any incidental supply) where (a) provided a Schedule VI Part VII s. 7 shipper declaration, and (b) at or before the time the tax in respect of the particular supply becomes payable the carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion of the property to a final destination in Canada. Schedule VI Part VII is outside this block.",
         conditions=[
             "(a) shipper provides a Schedule VI Part VII s. 7 declaration",
-            "(b) at or before tax becomes payable, carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion to a final destination in Canada",
+            "(b) at or before the time the tax in respect of the particular supply becomes payable, carrier did not know and could not reasonably be expected to know that the property was not shipped for export, the transportation by the carrier was not part of a continuous outbound freight movement in respect of the property, or there had been or was to be any diversion to a final destination in Canada",
         ],
         overrides=[
             edge("exception", "221(1)",
                  "the carrier is not required to collect tax in respect of the particular supply or any supply that is incidental to the particular supply",
-                 "protects good-faith export carriers from collection liability on shipper declarations"),
+                 "protects carriers relying in good faith on the specified shipper declaration from collection liability"),
         ],
         quote="Where a carrier who makes a particular taxable supply of a service of transporting tangible personal property (a) is provided with a declaration referred to in section 7 of Part VII of Schedule VI by the shipper,",
         def_links=["ETA-123-CARRIER", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-TAX", "ETA-123-2-CANADA", "ETA-221-4-COFM", "ETA-221-4-SHIPPER", "ETA-123-PROPERTY", "ETA-123-SUPPLY"],
