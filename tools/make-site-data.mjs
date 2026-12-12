@@ -215,8 +215,8 @@ const federalPicture = {
       // are 0 until the first M3 run lands.
       crossRegimeProofs: proofCount("m3-cross-regime"),
       bilingualProofs: proofCount("bilingual-m3"),
-      // A finding enters this list when it carries a found-by label
-      // (plan rule 5). No finding in the source files carries one yet.
+      // Populated from live finding issues with a method recorded in
+      // the finding template (plan rule 5).
       findings: [],
     },
   },
@@ -383,7 +383,11 @@ const contributors = [...people.values()].sort((a, b) => a.login.localeCompare(b
 // --- findings, from the Finding issues: open waits for validation,
 // closed with a merged fix pull request naming the same code is fixed ---
 const closedIssues = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=closed&per_page=100`) || [];
-const sectionOf = (body, name) => { const m = (body || "").split(new RegExp(`^## ${name}\\s*$`, "m")); if (m.length < 2) return ""; return m[1].split(/^## /m)[0].trim(); };
+const sectionOf = (body, name) => {
+  const heading = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const parts = (body || "").split(new RegExp(`^## ${heading}\\s*$`, "m"));
+  return parts[1]?.split(/^## /m)[0].trim() ?? "";
+};
 const bulletsOf = txt => txt.split("\n").filter(l => l.startsWith("- ")).map(l => l.slice(2).trim());
 const JUR_BY_REPO = { "lean-canadian-law": "Federal", "lean-ontario-law": "Ontario", "lean-alberta-law": "Alberta", "lean-british-columbia-law": "British Columbia", "lean-quebec-law": "Quebec", "lean-manitoba-law": "Manitoba", "lean-saskatchewan-law": "Saskatchewan", "lean-nova-scotia-law": "Nova Scotia", "lean-new-brunswick-law": "New Brunswick", "lean-newfoundland-law": "Newfoundland and Labrador", "lean-pei-law": "Prince Edward Island", "lean-yukon-law": "Yukon", "lean-northwest-territories-law": "Northwest Territories", "lean-nunavut-law": "Nunavut" };
 const findings = [];
@@ -406,6 +410,12 @@ for (const i of [...(issues || []), ...closedIssues]) {
     const fix = allMerged.find(pr => new RegExp(`\\b${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(pr.title || ""));
     if (fix) { status = "fixed"; fixedBy = fix.user.login; fixDate = fix.merged_at.slice(0, 10); fixUrl = fix.html_url; }
     else status = "confirmed";
+  }
+  const foundByLine = bulletsOf(sectionOf(i.body, "How it was found (Design Plan v2, rule 5)"))
+    .find(line => /^Found by:/i.test(line));
+  const foundBy = foundByLine?.match(/^Found by:\s*`?(lean-decide|m2|m3|audit)`?(?:\s|$)/i)?.[1].toLowerCase();
+  if (i.state === "open" && foundBy) {
+    federalPicture.layers.coherence.findings.push({ title: i.title, foundBy, href: i.html_url });
   }
   findings.push({ id, claim: { en: claimTxt, fr: claimTxt }, repo, repoUrl: `https://github.com/${repoFull}`, jurisdiction: JUR_BY_REPO[repo] || "Federal", reporterGithub: i.user.login, sampleSize: sizeM ? Number(sizeM[1]) : null, sample: { en: sampleBullets.join(" "), fr: sampleBullets.join(" ") }, status, filedOn: i.created_at.slice(0, 10), issueUrl: i.html_url, source: { en: sourceTxt, fr: sourceTxt }, fixedBy, fixDate, fixUrl, determinationBy: null });
 }

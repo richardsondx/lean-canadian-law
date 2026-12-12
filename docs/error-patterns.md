@@ -126,6 +126,18 @@ Instance: 1,232 of the first publication's divergence rows were
 this pattern. Check: tagging gaps are filed separately
 (results/tagging-gaps.csv) and never counted as divergences.
 
+## Federal picture patterns
+
+### Live issue records omitted from a generated view
+
+The federal picture published an empty findings array while the
+same generator had already fetched open issues with discovery
+methods in the finding template. Instance: [finding #594](https://github.com/richardsondx/lean-canadian-law/issues/594)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/594#issuecomment-7627988782).
+Check: run the generator with a live finding carrying a supported
+method and check that Layer 4 contains its title, method and URL.
+Use blank and unknown methods and a closed issue as controls.
+
 ## Rules layer patterns (from the F6 pilot)
 
 ### 13. A gate encoded as an exemption
