@@ -862,14 +862,19 @@ DATA = [
         "111",
         "definition",
         "the Act",
-        "In section 111, 'exchange rate' at any time means the Bank of "
-        "Canada quoted rate on that day (or immediately preceding business "
-        "day) or a rate acceptable to the Minister.",
+        "In section 111, 'exchange rate' at any time in respect of a "
+        "currency of a country other than Canada means the rate of exchange "
+        "between that currency and Canadian currency quoted by the Bank of "
+        "Canada on the day that includes that time (or, if that day is not a "
+        "business day, on the day that immediately precedes that day), or a "
+        "rate of exchange acceptable to the Minister.",
         [],
         "exchange rate , at any time in respect of a currency of a country "
         "other than Canada, means the rate of exchange between that currency "
         "and Canadian currency quoted by the Bank of Canada on the day that "
-        "includes that time",
+        "includes that time or, if that day is not a business day, on the day "
+        "that immediately precedes that day, or a rate of exchange acceptable "
+        "to the Minister;",
     ),
     R(
         "ITA-111-9",
