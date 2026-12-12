@@ -270,10 +270,13 @@ DATA = [
       "computes (A + B) x 25% - C directly as written; section 257 (negative "
       "formula amounts deemed nil) is a named gap.",
       ["Subsection 245(2) applies to determine the person's tax consequences "
-       "for the taxation year",
+       "for the taxation year in respect of a transaction",
        "The transaction was not disclosed by the person to the Minister in "
        "accordance with section 237.3 or 237.4",
-       "Subsection 245(5.2) reasonable-reliance exception does not apply"],
+       "C is any subsection 163(2) penalty payable by the person, to the "
+       "extent that it is in respect of the transaction or a series that "
+       "includes the transaction and did not reduce the subsection 245(5.1) "
+       "penalty payable by the person in a preceding taxation year"],
       "the person is liable to a penalty for the taxation year equal to the "
       "amount determined by the formula (A + B) × 25% − C",
       formula={"sub": [
