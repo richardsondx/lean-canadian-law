@@ -368,3 +368,28 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Two deontic modalities (discretionary power and mandatory duty) bundled into one rule
+
+A single rule bundles two distinct operative statements with
+different deontic modalities—such as a discretionary `"may"`
+(`"peut"`) authorization (`power` or `permission`) and a mandatory
+`"shall"` (`"doit"`) obligation (`duty`)—under a single `kind`,
+violating `docs/rule-shape.md`'s one-operative-statement-per-rule
+rule. Instance: Income Tax Act s. 164(1) (`ITA-164-1` in
+`ita-administration`, Finding #372, fixed in PR #382): paragraph
+`164(1)(a)` confers a discretionary refund `power` (`"the Minister
+(a) may, ... refund"` / `"le ministre : a) peut ... rembourser"`),
+whereas paragraph `164(1)(b)` imposes a mandatory refund `duty`
+(`"and (b) shall, with all due dispatch, make the refund"` /
+`"b) doit effectuer le remboursement ... avec diligence"`), yet
+both were collapsed into one `kind: duty` rule (`ITA-164-1`)
+before being split into `ITA-164-1A` (`164(1)(a)`, `kind: power`)
+and `ITA-164-1B` (`164(1)(b)`, `kind: duty`). Check: no complete
+mechanical form; `tools/rules_*.py` checks `kind` validity and
+verbatim quotes rather than whether a provision mixes `"may"` /
+`"peut"` and `"shall"` / `"doit"` across paragraphs. Second-reading
+checks inspect each paragraph's operative verb in both official
+texts against `kind` and split mixed-modality subsections into
+suffixed rules (`A`, `B`, ...).
+

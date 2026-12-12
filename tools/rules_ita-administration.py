@@ -633,29 +633,55 @@ DATA = [
     # SECTION 164: REFUNDS
     # =========================================================================
     R(
-        "ITA-164-1",
-        "164(1)",
+        "ITA-164-1A",
+        "164(1)(a)",
+        "164",
+        "power",
+        "the Minister",
+        "If a taxpayer's return of income for a taxation year is filed "
+        "within 3 years from the end of the year, the Minister may "
+        "(discretionary power) refund qualifying pre-assessment refundable "
+        "credits (ss. 127.1, 125.4–125.6) under subparagraphs (i)–(ii) and, "
+        "on or after sending the notice of assessment under subparagraph "
+        "(iii), refund any remaining overpayment. Unencoded overpayment and "
+        "credit definitions (ss. 164(7), 127.1, 125.4–125.6) are named gaps.",
+        [
+            "Return of income for the taxation year is filed within 3 years "
+            "from the end of the year",
+        ],
+        "If the return of a taxpayer’s income for a taxation year has been "
+        "made within 3 years from the end of the year, the Minister (a) may,",
+        amounts=[
+            ["3 years from year-end filing deadline for refunds", 3, 1]
+        ],
+    ),
+    R(
+        "ITA-164-1B",
+        "164(1)(b)",
         "164",
         "duty",
         "the Minister",
         "If a taxpayer's return of income for a taxation year is filed "
-        "within 3 years from the end of the year, the Minister (a) may "
-        "(discretionary power) refund qualifying pre-assessment refundable "
-        "credits (ss. 127.1, 125.4–125.6) and on or after assessment refund "
-        "any remaining overpayment, and (b) shall (mandatory duty) with all "
-        "due dispatch make the post-assessment overpayment refund if the "
-        "taxpayer applies in writing within the Minister's subsection 152(4) "
-        "assessment period (reading s. 152(4) without paragraph 152(4)(a)). "
-        "'With all due dispatch' and unencoded overpayment/credit definitions "
-        "(ss. 164(7), 127.1, 125.4-125.6) are named gaps.",
+        "within 3 years from the end of the year, the Minister shall, with "
+        "all due dispatch, make the subparagraph 164(1)(a)(iii) "
+        "post-assessment overpayment refund if the taxpayer applies in "
+        "writing within the Minister's subsection 152(4) assessment period "
+        "(reading s. 152(4) without paragraph 152(4)(a)). 'With all due "
+        "dispatch' and unencoded overpayment definitions (s. 164(7)) are "
+        "named gaps.",
         [
             "Return of income for the taxation year is filed within 3 years "
             "from the end of the year",
-            "Mandatory refund under para (b) requires written application "
-            "within the s. 152(4) period (excluding para (4)(a))",
+            "Written application for the refund is made by the taxpayer "
+            "within the s. 152(4) period (read without paragraph 152(4)(a))",
         ],
-        "If the return of a taxpayer’s income for a taxation year has been "
-        "made within 3 years from the end of the year, the Minister",
+        "shall, with all due dispatch, make the refund referred to in "
+        "subparagraph (a)(iii) after sending the notice of assessment if "
+        "application for it is made in writing by the taxpayer within the "
+        "period within which the Minister would be allowed under subsection "
+        "152(4) to assess tax payable under this Part by the taxpayer for "
+        "the year if that subsection were read without reference to "
+        "paragraph 152(4)(a).",
         overrides=[
             E(
                 "exception",
