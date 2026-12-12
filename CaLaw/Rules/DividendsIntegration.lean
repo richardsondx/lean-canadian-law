@@ -3160,6 +3160,7 @@ def rule_DIV_129_4_1 : Rule :=
     statement := "Subsection 129(4.2) applies to a corporation's taxation year if (a) it has Part IV tax payable, (b) it claimed non-capital or farm losses under paragraph 186(1)(c) or (d), and (c) absent those loss claims it would have positive additions to both ERDTOH paragraph (a) and NERDTOH paragraph (b).",
     conditions := [],
     overrides := [
+      { kind := .subjectTo, target := "129(4.2)", targetEncoded := true, words := "Subsection (4.2) applies in respect of a particular taxation year of a particular corporation", note := "triggers s. 129(4.2) ERDTOH/NERDTOH Part IV loss-ordering deeming rule" },
       { kind := .exception, target := "186(1)", targetEncoded := true, words := "in the absence of paragraphs 186(1)(c) and (d),", note := "counterfactual test disregarding s. 186(1)(c)-(d) loss claims to detect mixed ERDTOH/NERDTOH Part IV tax" },
     ],
     quote := "Subsection (4.2) applies in respect of a particular taxation year of a particular corporation if the following conditions are met:",
@@ -3581,13 +3582,14 @@ theorem combo_edge_46 : edgeExists rules "DIV-112-5.6" "112(3.01)" .exception = 
 theorem combo_edge_47 : edgeExists rules "DIV-112-9" "112(8)" .exception = true := by decide
 theorem combo_edge_48 : edgeExists rules "DIV-129-1.1" "129(1)(a)" .exception = true := by decide
 theorem combo_edge_49 : edgeExists rules "DIV-129-2" "129(1)(a)" .exception = true := by decide
-theorem combo_edge_50 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
-theorem combo_edge_51 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
-theorem combo_edge_52 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
-theorem combo_edge_53 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
-theorem combo_edge_54 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
-theorem combo_edge_55 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
-theorem combo_edge_56 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
+theorem combo_edge_50 : edgeExists rules "DIV-129-4.1" "129(4.2)" .subjectTo = true := by decide
+theorem combo_edge_51 : edgeExists rules "DIV-129-4-FII" "129(4)" .exception = true := by decide
+theorem combo_edge_52 : edgeExists rules "DIV-129-6A" "129(4)" .exception = true := by decide
+theorem combo_edge_53 : edgeExists rules "DIV-129-7" "89(1)" .exception = true := by decide
+theorem combo_edge_54 : edgeExists rules "DIV-186-1.1" "186(1)" .notwithstanding = true := by decide
+theorem combo_edge_55 : edgeExists rules "DIV-186-5" "129(4)" .exception = true := by decide
+theorem combo_edge_56 : edgeExists rules "DIV-186-7" "186(4)" .forGreaterCertainty = true := by decide
+theorem combo_edge_57 : edgeExists rules "DIV-186.1-EXEMPT" "186(1)" .exception = true := by decide
 
 /-- Whole dollars as an amount, for golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n

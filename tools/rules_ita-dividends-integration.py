@@ -2301,6 +2301,7 @@ DATA += [
         "Subsection 129(4.2) applies to a corporation's taxation year if (a) it has Part IV tax payable, (b) it claimed non-capital or farm losses under paragraph 186(1)(c) or (d), and (c) absent those loss claims it would have positive additions to both ERDTOH paragraph (a) and NERDTOH paragraph (b).",
         "Subsection (4.2) applies in respect of a particular taxation year of a particular corporation if the following conditions are met:",
         overrides=[
+            ov("subjectTo", "129(4.2)", "Subsection (4.2) applies in respect of a particular taxation year of a particular corporation", "triggers s. 129(4.2) ERDTOH/NERDTOH Part IV loss-ordering deeming rule"),
             ov("exception", "186(1)", "in the absence of paragraphs 186(1)(c) and (d),", "counterfactual test disregarding s. 186(1)(c)-(d) loss claims to detect mixed ERDTOH/NERDTOH Part IV tax"),
         ],
         defLinks=["DIV-248-CORPORATION", "DIV-129-4-ERDTOH", "DIV-129-4-NERDTOH"],
@@ -2601,6 +2602,7 @@ COMBOS = [
     ("DIV-112-9", "112(8)", "exception"),
     ("DIV-129-1.1", "129(1)(a)", "exception"),
     ("DIV-129-2", "129(1)(a)", "exception"),
+    ("DIV-129-4.1", "129(4.2)", "subjectTo"),
     ("DIV-129-4-FII", "129(4)", "exception"),
     ("DIV-129-6A", "129(4)", "exception"),
     ("DIV-129-7", "89(1)", "exception"),
