@@ -291,15 +291,15 @@ def rule_ITA_124_3 : Rule :=
     sectionLabel := "124",
     kind := .prohibition,
     actor := "a corporation",
-    statement := "Notwithstanding subsection 124(1), no deduction may be made under section 124 from the tax otherwise payable under Part I for a taxation year by a corporation in respect of any taxable income of the corporation for the year that is not, because of an Act of Parliament, subject to tax under Part I, or by a prescribed federal Crown corporation that is an agent of Her Majesty.",
-    conditions := [],
+    statement := "Notwithstanding subsection 124(1), no deduction may be made under section 124 from the tax otherwise payable under Part I for a taxation year by a corporation in respect of any taxable income of the corporation for the year that is not, because of an Act of Parliament, subject to tax under Part I, or by a prescribed federal Crown corporation that is an agent of Her Majesty (prescribed federal Crown corporations in the Income Tax Regulations are outside this slice: a named gap).",
+    conditions := ["Alternative (1): in respect of taxable income of the corporation for the year that is not, because of an Act of Parliament, subject to tax under Part I", "Alternative (2): by a prescribed federal Crown corporation that is an agent of Her Majesty"],
     overrides := [
       { kind := .notwithstanding, target := "124(1)", targetEncoded := true, words := "Notwithstanding subsection 124(1)", note := "" },
     ],
     quote := "Notwithstanding subsection 124(1), no deduction may be made under this section from the tax otherwise payable under this Part for a taxation year by a corporation in respect of any taxable income of the corporation for the year that is not, because of an Act of Parliament, subject to tax under this Part or by a prescribed federal Crown corporation that is an agent of Her Majesty",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["ITA-2-2"] }
 
 def rule_ITA_124_4_PROV : Rule :=
   { id := "ITA-124-4-PROV",
