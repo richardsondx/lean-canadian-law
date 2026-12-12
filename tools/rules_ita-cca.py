@@ -614,15 +614,17 @@ DATA = [
         "terminal losses and Class 14.1 adjustments, F is lesser of proceeds "
         "of disposition and capital cost on each disposition before that "
         "time, and G–K are replacement-property, ITC, assistance, and "
-        "countervailing-duty refunds. The typed formula computes totalAD1 − "
-        "totalEK directly as written; negative balances trigger recapture "
-        "under s. 13(1).",
-        [],
+        "countervailing-duty refunds. Floored at nil by s. 257 (subsection "
+        "13(1) recapture compares totalEK directly against totalAD1).",
+        [
+            "Negative balance is deemed nil under section 257 (subsection "
+            "13(1) recapture compares E to K directly against A to D.1)"
+        ],
         "undepreciated capital cost to a taxpayer of depreciable property of "
         "a prescribed class as of any time means the amount determined by the "
         "formula (A + B + C + D + D.1) − (E + E.1 + E.2 + F + G + H + I + J "
         "+ K)",
-        formula={"sub": [{"var": "totalAD1"}, {"var": "totalEK"}]},
+        formula={"excess": [{"var": "totalAD1"}, {"var": "totalEK"}]},
         defLinks=["ITA-13-21-DP", "ITA-13-21-PD"],
     ),
     R(
