@@ -2802,21 +2802,25 @@
   "provision": "89(13)",
   "kind": "applicationGate",
   "actor": "Minister and corporation",
-  "statement": "If a corporation has revoked an election under subsection 89(12), any subsequent election under subsection 89(11) or subsequent revocation under subsection 89(12) is invalid unless (a) the Minister consents in writing and (b) the corporation complies with any conditions imposed by the Minister.",
-  "conditions": [],
+  "statement": "If a corporation has, under subsection 89(12), revoked an election, any subsequent election under subsection 89(11) or subsequent revocation under subsection 89(12) is invalid unless (a) the Minister consents in writing to the subsequent election or subsequent revocation, as the case may be, and (b) the corporation complies with any conditions imposed by the Minister.",
+  "conditions": [
+   "The corporation has, under subsection 89(12), revoked an election",
+   "(a) the Minister consents in writing to the subsequent election or the subsequent revocation, as the case may be",
+   "(b) the corporation complies with any conditions imposed by the Minister"
+  ],
   "overrides": [
    {
     "kind": "exception",
     "target": "89(11)",
     "words": "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless",
-    "note": "gates repeat non-CCPC elections behind Ministerial written consent",
+    "note": "gates repeat non-CCPC elections and revocations behind Ministerial written consent and compliance with any Ministerial conditions",
     "targetEncoded": true
    },
    {
     "kind": "exception",
     "target": "89(12)",
     "words": "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless",
-    "note": "gates repeat revocations behind Ministerial written consent",
+    "note": "",
     "targetEncoded": true
    }
   ],
@@ -3485,13 +3489,16 @@
   ]
  },
  {
-  "id": "DIV-83-1",
+  "id": "DIV-83-1A",
   "section": "83",
-  "provision": "83(1)",
+  "provision": "83(1)(a)",
   "kind": "exemption",
   "actor": "shareholder of public corporation",
-  "statement": "Where a public corporation pays a qualifying dividend on a series of tax-deferred preferred shares outstanding on March 31, 1977: (a) no part is included in any shareholder's income under Subdivision h, and (b) in computing the adjusted cost base of any tax-deferred preferred share owned by the shareholder, there shall be deducted an amount as provided by subparagraph 53(2)(a)(i).",
-  "conditions": [],
+  "statement": "Where a public corporation pays a qualifying dividend to shareholders of a series of tax-deferred preferred shares of a class of its capital stock outstanding on March 31, 1977, no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation under Subdivision h.",
+  "conditions": [
+   "a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation",
+   "the series was outstanding on March 31, 1977"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -3501,7 +3508,30 @@
     "targetEncoded": true
    }
   ],
-  "quote": "Where a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation that were outstanding on March 31, 1977, the following rules apply:",
+  "quote": "no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation by virtue of this Subdivision;",
+  "formula": null,
+  "amounts": [],
+  "defLinks": [
+   "DIV-83-6",
+   "DIV-89-1-PUB-CORP",
+   "DIV-248-SHAREHOLDER",
+   "DIV-248-SHARE"
+  ]
+ },
+ {
+  "id": "DIV-83-1B",
+  "section": "83",
+  "provision": "83(1)(b)",
+  "kind": "duty",
+  "actor": "shareholder of public corporation",
+  "statement": "Where a public corporation pays a qualifying dividend on a series of tax-deferred preferred shares of a class of its capital stock outstanding on March 31, 1977, in computing the adjusted cost base to any shareholder of the corporation of any tax-deferred preferred share of the corporation owned by the shareholder, there shall be deducted in respect of the qualifying dividend an amount as provided by subparagraph 53(2)(a)(i) (outside this block: a named gap).",
+  "conditions": [
+   "a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation",
+   "the series was outstanding on March 31, 1977",
+   "the tax-deferred preferred share of the corporation is owned by the shareholder"
+  ],
+  "overrides": [],
+  "quote": "in computing the adjusted cost base to any shareholder of the corporation of any tax-deferred preferred share of the corporation owned by the shareholder, there shall be deducted in respect of the qualifying dividend an amount as provided by subparagraph 53(2)(a)(i).",
   "formula": null,
   "amounts": [],
   "defLinks": [
@@ -3671,14 +3701,17 @@
   "provision": "83(2.3)",
   "kind": "applicationGate",
   "actor": "the Act",
-  "statement": "Subsection 83(2.1) does not apply to a s. 83(2) dividend where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount included in the corporation's CDA under paragraph (d) (life insurance proceeds).",
-  "conditions": [],
+  "statement": "Subsection 83(2.1) does not apply in respect of a dividend, in respect of which an election is made under subsection 83(2), paid on a share of the capital stock of a corporation where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account under paragraph (d) of the definition 'capital dividend account' in subsection 89(1).",
+  "conditions": [
+   "dividend paid on a share of the capital stock of a corporation in respect of which an election is made under subsection 83(2)",
+   "it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account by reason of paragraph (d) of the definition 'capital dividend account' in subsection 89(1)"
+  ],
   "overrides": [
    {
     "kind": "exception",
     "target": "83(2.1)",
     "words": "Subsection 83(2.1) does not apply",
-    "note": "carves out life-insurance CDA distributions from s. 83(2.1)",
+    "note": "carves out distributions of amounts received by the corporation and included in CDA under paragraph (d) from s. 83(2.1)",
     "targetEncoded": true
    }
   ],
@@ -3751,7 +3784,7 @@
     "target": "83(1)",
     "words": "would have applied to the dividend except that the election referred to therein was not made",
     "note": "counterfactual condition referencing s. 83(1) late elections",
-    "targetEncoded": true
+    "targetEncoded": false
    },
    {
     "kind": "exception",
@@ -4524,8 +4557,11 @@
   "provision": "112(2.01)",
   "kind": "prohibition",
   "actor": "financial institution",
-  "statement": "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if (a) the corporation is a financial institution at any time in the year and (b) the share is (or would if held by the corporation be) a mark-to-market property of the corporation for the year.",
-  "conditions": [],
+  "statement": "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if (a) the corporation is a financial institution at any time in the year and (b) the share is (or would if held by the corporation at any time in the year be) a mark-to-market property of the corporation for the year.",
+  "conditions": [
+   "(a) the corporation is a financial institution at any time in the taxation year",
+   "(b) the share is a mark-to-market property of the corporation for the year, or would be a mark-to-market property of the corporation for the year if the share was held at any time in the year by the corporation"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -4592,8 +4628,12 @@
   "provision": "112(2.03)",
   "kind": "applicationGate",
   "actor": "insurance corporation",
-  "statement": "Subsection 112(2.01) does not apply to a dividend received by an insurance corporation if (a) received on a non-tracking share (or designated under s. 104(19) on a mutual fund trust unit) held in connection with an insurance contract entered into, issued or acquired in the ordinary course of its insurance business, and (b) identified in its Part I return for the year.",
-  "conditions": [],
+  "statement": "Subsection 112(2.01) does not apply to a dividend received by an insurance corporation in a taxation year if (a)(i) received on a share (other than a share described in subparagraph 112(2.02)(a)(i), not encoded) held in connection with an insurance contract entered into, issued or acquired in the ordinary course of an insurance business of the corporation, or (a)(ii) deemed to be received by the corporation as a result of a designation by a mutual fund trust under subsection 104(19) (not encoded) in respect of a unit so held, and (b) identified in its Part I return for the year.",
+  "conditions": [
+   "dividend is received by an insurance corporation in a taxation year",
+   "(a)(i) received on a share (other than a share described in subparagraph 112(2.02)(a)(i)) held by the corporation in connection with an insurance contract entered into, issued or acquired in the ordinary course of an insurance business of the corporation, or (a)(ii) deemed to be received by the corporation as a result of a designation by a mutual fund trust under subsection 104(19) in respect of a unit of the trust held in connection with such an insurance contract",
+   "(b) identified in the corporation's return of income under Part I for the year"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -4786,8 +4826,11 @@
   "provision": "112(2.3)",
   "kind": "prohibition",
   "actor": "corporation under dividend rental arrangement",
-  "statement": "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a corporation's taxable income in respect of a dividend received on a share where there is a dividend rental arrangement of the corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
-  "conditions": [],
+  "statement": "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a particular corporation's taxable income in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
+  "conditions": [
+   "dividend is received on a share of the capital stock of a corporation",
+   "there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary"
+  ],
   "overrides": [
    {
     "kind": "exception",
@@ -4889,11 +4932,15 @@
   "provision": "112(2.5)",
   "kind": "applicationGate",
   "actor": "the Act",
-  "statement": "Subsection 112(2.4) applies only where the share was issued or acquired as part of a transaction or series that enabled any corporation to earn investment income (or substituted income) at lower total tax than if that investment income were its only income across all years with no ss. 127(5)/127.2(1) deductions.",
-  "conditions": [],
+  "statement": "Subsection 112(2.4) applies only in respect of a dividend received on a share (EN: 'dividend on a share'; FR: 'dividende reçu sur une action') where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction, event, or series that enabled any corporation to earn investment income (or substituted income) and, as a result, its taxes payable under the Act for a taxation year are less than they would be for the year if that investment income were its only income for the year and all other taxation years with no deductions under subsections 127(5) and 127.2(1).",
+  "conditions": [
+   "dividend received (EN: 'dividend on a share'; FR: 'dividende reçu sur une action') on a share",
+   "having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events enabling any corporation to earn investment income (or any income substituted therefor)",
+   "as a result, the corporation's taxes payable under the Act for a taxation year are less than they would be for the year if that investment income were its only income for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1)"
+  ],
   "overrides": [
    {
-    "kind": "exception",
+    "kind": "subjectTo",
     "target": "112(2.4)",
     "words": "Subsection 112(2.4) applies only in respect of a dividend on a share where,",
     "note": "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions",

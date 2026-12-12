@@ -1310,11 +1310,11 @@ def rule_DIV_89_13 : Rule :=
     sectionLabel := "89",
     kind := .applicationGate,
     actor := "Minister and corporation",
-    statement := "If a corporation has revoked an election under subsection 89(12), any subsequent election under subsection 89(11) or subsequent revocation under subsection 89(12) is invalid unless (a) the Minister consents in writing and (b) the corporation complies with any conditions imposed by the Minister.",
-    conditions := [],
+    statement := "If a corporation has, under subsection 89(12), revoked an election, any subsequent election under subsection 89(11) or subsequent revocation under subsection 89(12) is invalid unless (a) the Minister consents in writing to the subsequent election or subsequent revocation, as the case may be, and (b) the corporation complies with any conditions imposed by the Minister.",
+    conditions := ["The corporation has, under subsection 89(12), revoked an election", "(a) the Minister consents in writing to the subsequent election or the subsequent revocation, as the case may be", "(b) the corporation complies with any conditions imposed by the Minister"],
     overrides := [
-      { kind := .exception, target := "89(11)", targetEncoded := true, words := "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", note := "gates repeat non-CCPC elections behind Ministerial written consent" },
-      { kind := .exception, target := "89(12)", targetEncoded := true, words := "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", note := "gates repeat revocations behind Ministerial written consent" },
+      { kind := .exception, target := "89(11)", targetEncoded := true, words := "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", note := "gates repeat non-CCPC elections and revocations behind Ministerial written consent and compliance with any Ministerial conditions" },
+      { kind := .exception, target := "89(12)", targetEncoded := true, words := "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", note := "" },
     ],
     quote := "If a corporation has, under subsection (12), revoked an election, any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless",
     formula := none,
@@ -1572,18 +1572,32 @@ def rule_DIV_121_B : Rule :=
     defLinks := ["DIV-248-INDIVIDUAL"],
     itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .taxpayerIsIndividual) (ItaDivCond.fact .hasS82_1bIiEligibleGrossUp)) (ItaDivCond.yearGe 2009)) }
 
-def rule_DIV_83_1 : Rule :=
-  { id := "DIV-83-1",
-    provision := "83(1)",
+def rule_DIV_83_1A : Rule :=
+  { id := "DIV-83-1A",
+    provision := "83(1)(a)",
     sectionLabel := "83",
     kind := .exemption,
     actor := "shareholder of public corporation",
-    statement := "Where a public corporation pays a qualifying dividend on a series of tax-deferred preferred shares outstanding on March 31, 1977: (a) no part is included in any shareholder's income under Subdivision h, and (b) in computing the adjusted cost base of any tax-deferred preferred share owned by the shareholder, there shall be deducted an amount as provided by subparagraph 53(2)(a)(i).",
-    conditions := [],
+    statement := "Where a public corporation pays a qualifying dividend to shareholders of a series of tax-deferred preferred shares of a class of its capital stock outstanding on March 31, 1977, no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation under Subdivision h.",
+    conditions := ["a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation", "the series was outstanding on March 31, 1977"],
     overrides := [
       { kind := .exception, target := "82(1)(a)", targetEncoded := true, words := "no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation by virtue of this Subdivision;", note := "excludes grandfathered tax-deferred preferred share qualifying dividends from Subdivision h income inclusion" },
     ],
-    quote := "Where a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation that were outstanding on March 31, 1977, the following rules apply:",
+    quote := "no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation by virtue of this Subdivision;",
+    formula := none,
+    amounts := [],
+    defLinks := ["DIV-83-6", "DIV-89-1-PUB-CORP", "DIV-248-SHAREHOLDER", "DIV-248-SHARE"] }
+
+def rule_DIV_83_1B : Rule :=
+  { id := "DIV-83-1B",
+    provision := "83(1)(b)",
+    sectionLabel := "83",
+    kind := .duty,
+    actor := "shareholder of public corporation",
+    statement := "Where a public corporation pays a qualifying dividend on a series of tax-deferred preferred shares of a class of its capital stock outstanding on March 31, 1977, in computing the adjusted cost base to any shareholder of the corporation of any tax-deferred preferred share of the corporation owned by the shareholder, there shall be deducted in respect of the qualifying dividend an amount as provided by subparagraph 53(2)(a)(i) (outside this block: a named gap).",
+    conditions := ["a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation", "the series was outstanding on March 31, 1977", "the tax-deferred preferred share of the corporation is owned by the shareholder"],
+    overrides := [],
+    quote := "in computing the adjusted cost base to any shareholder of the corporation of any tax-deferred preferred share of the corporation owned by the shareholder, there shall be deducted in respect of the qualifying dividend an amount as provided by subparagraph 53(2)(a)(i).",
     formula := none,
     amounts := [],
     defLinks := ["DIV-83-6", "DIV-89-1-PUB-CORP", "DIV-248-SHAREHOLDER", "DIV-248-SHARE", "DIV-248-ACB"] }
@@ -1662,10 +1676,10 @@ def rule_DIV_83_2_3 : Rule :=
     sectionLabel := "83",
     kind := .applicationGate,
     actor := "the Act",
-    statement := "Subsection 83(2.1) does not apply to a s. 83(2) dividend where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount included in the corporation's CDA under paragraph (d) (life insurance proceeds).",
-    conditions := [],
+    statement := "Subsection 83(2.1) does not apply in respect of a dividend, in respect of which an election is made under subsection 83(2), paid on a share of the capital stock of a corporation where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account under paragraph (d) of the definition 'capital dividend account' in subsection 89(1).",
+    conditions := ["dividend paid on a share of the capital stock of a corporation in respect of which an election is made under subsection 83(2)", "it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account by reason of paragraph (d) of the definition 'capital dividend account' in subsection 89(1)"],
     overrides := [
-      { kind := .exception, target := "83(2.1)", targetEncoded := true, words := "Subsection 83(2.1) does not apply", note := "carves out life-insurance CDA distributions from s. 83(2.1)" },
+      { kind := .exception, target := "83(2.1)", targetEncoded := true, words := "Subsection 83(2.1) does not apply", note := "carves out distributions of amounts received by the corporation and included in CDA under paragraph (d) from s. 83(2.1)" },
     ],
     quote := "Subsection 83(2.1) does not apply in respect of a dividend, in respect of which an election is made under subsection 83(2), paid on a share of the capital stock of a corporation where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account by reason of paragraph (d) of the definition capital dividend account in subsection 89(1).",
     formula := none,
@@ -1698,7 +1712,7 @@ def rule_DIV_83_3 : Rule :=
     statement := "Where after 1974 a dividend became payable and s. 83(1) or (2) would have applied except that the election was not filed on time, the election is deemed made on time (at the earlier of the payable time or first payment day) if (a) made in prescribed manner and form, (b) an estimate of the s. 83(4) penalty is paid when making the election, and (c) the directors or legally entitled administrators authorized the election beforehand.",
     conditions := [],
     overrides := [
-      { kind := .exception, target := "83(1)", targetEncoded := true, words := "would have applied to the dividend except that the election referred to therein was not made", note := "counterfactual condition referencing s. 83(1) late elections" },
+      { kind := .exception, target := "83(1)", targetEncoded := false, words := "would have applied to the dividend except that the election referred to therein was not made", note := "counterfactual condition referencing s. 83(1) late elections" },
       { kind := .exception, target := "83(2)(a)", targetEncoded := true, words := "would have applied to the dividend except that the election referred to therein was not made", note := "counterfactual condition referencing s. 83(2) late elections" },
       { kind := .deeming, target := "83(1)", targetEncoded := false, words := "the election shall be deemed to have been made at the particular time or on the first day on which any part of the dividend was paid, whichever is the earlier,", note := "retroactively validates late-filed s. 83(1) election" },
       { kind := .deeming, target := "83(2)(a)", targetEncoded := false, words := "the election shall be deemed to have been made at the particular time or on the first day on which any part of the dividend was paid, whichever is the earlier,", note := "retroactively validates late-filed s. 83(2) election upon penalty payment and director authorization" },
@@ -2021,8 +2035,8 @@ def rule_DIV_112_2_01 : Rule :=
     sectionLabel := "112",
     kind := .prohibition,
     actor := "financial institution",
-    statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if (a) the corporation is a financial institution at any time in the year and (b) the share is (or would if held by the corporation be) a mark-to-market property of the corporation for the year.",
-    conditions := [],
+    statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if (a) the corporation is a financial institution at any time in the year and (b) the share is (or would if held by the corporation at any time in the year be) a mark-to-market property of the corporation for the year.",
+    conditions := ["(a) the corporation is a financial institution at any time in the taxation year", "(b) the share is a mark-to-market property of the corporation for the year, or would be a mark-to-market property of the corporation for the year if the share was held at any time in the year by the corporation"],
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(1) deduction to financial institutions on mark-to-market shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(2) deduction to financial institutions on mark-to-market shares" },
@@ -2055,8 +2069,8 @@ def rule_DIV_112_2_03 : Rule :=
     sectionLabel := "112",
     kind := .applicationGate,
     actor := "insurance corporation",
-    statement := "Subsection 112(2.01) does not apply to a dividend received by an insurance corporation if (a) received on a non-tracking share (or designated under s. 104(19) on a mutual fund trust unit) held in connection with an insurance contract entered into, issued or acquired in the ordinary course of its insurance business, and (b) identified in its Part I return for the year.",
-    conditions := [],
+    statement := "Subsection 112(2.01) does not apply to a dividend received by an insurance corporation in a taxation year if (a)(i) received on a share (other than a share described in subparagraph 112(2.02)(a)(i), not encoded) held in connection with an insurance contract entered into, issued or acquired in the ordinary course of an insurance business of the corporation, or (a)(ii) deemed to be received by the corporation as a result of a designation by a mutual fund trust under subsection 104(19) (not encoded) in respect of a unit so held, and (b) identified in its Part I return for the year.",
+    conditions := ["dividend is received by an insurance corporation in a taxation year", "(a)(i) received on a share (other than a share described in subparagraph 112(2.02)(a)(i)) held by the corporation in connection with an insurance contract entered into, issued or acquired in the ordinary course of an insurance business of the corporation, or (a)(ii) deemed to be received by the corporation as a result of a designation by a mutual fund trust under subsection 104(19) in respect of a unit of the trust held in connection with such an insurance contract", "(b) identified in the corporation's return of income under Part I for the year"],
     overrides := [
       { kind := .exception, target := "112(2.01)", targetEncoded := true, words := "Subsection (2.01) does not apply to a dividend received by an insurance corporation", note := "exempts identified ordinary-course insurance-contract shares from s. 112(2.01)" },
     ],
@@ -2139,8 +2153,8 @@ def rule_DIV_112_2_3 : Rule :=
     sectionLabel := "112",
     kind := .prohibition,
     actor := "corporation under dividend rental arrangement",
-    statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a corporation's taxable income in respect of a dividend received on a share where there is a dividend rental arrangement of the corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
-    conditions := [],
+    statement := "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a particular corporation's taxable income in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
+    conditions := ["dividend is received on a share of the capital stock of a corporation", "there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary"],
     overrides := [
       { kind := .exception, target := "112(1)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(1) deduction on dividend rental arrangement shares" },
       { kind := .exception, target := "112(2)", targetEncoded := true, words := "No deduction may be made under subsection (1) or (2) or 138(6)", note := "denies s. 112(2) deduction on dividend rental arrangement shares" },
@@ -2175,10 +2189,10 @@ def rule_DIV_112_2_5 : Rule :=
     sectionLabel := "112",
     kind := .applicationGate,
     actor := "the Act",
-    statement := "Subsection 112(2.4) applies only where the share was issued or acquired as part of a transaction or series that enabled any corporation to earn investment income (or substituted income) at lower total tax than if that investment income were its only income across all years with no ss. 127(5)/127.2(1) deductions.",
-    conditions := [],
+    statement := "Subsection 112(2.4) applies only in respect of a dividend received on a share (EN: 'dividend on a share'; FR: 'dividende reçu sur une action') where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction, event, or series that enabled any corporation to earn investment income (or substituted income) and, as a result, its taxes payable under the Act for a taxation year are less than they would be for the year if that investment income were its only income for the year and all other taxation years with no deductions under subsections 127(5) and 127.2(1).",
+    conditions := ["dividend received (EN: 'dividend on a share'; FR: 'dividende reçu sur une action') on a share", "having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events enabling any corporation to earn investment income (or any income substituted therefor)", "as a result, the corporation's taxes payable under the Act for a taxation year are less than they would be for the year if that investment income were its only income for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1)"],
     overrides := [
-      { kind := .exception, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions" },
+      { kind := .subjectTo, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions" },
     ],
     quote := "Subsection 112(2.4) applies only in respect of a dividend on a share where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income,",
     formula := none,
@@ -3523,7 +3537,7 @@ def rule_DIV_187_3 : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rules : List Rule := [rule_DIV_248_ACTIVE_BUS, rule_DIV_248_ACB, rule_DIV_248_AII, rule_DIV_248_ACL, rule_DIV_248_AMOUNT, rule_DIV_248_ASSESSMENT, rule_DIV_248_BAL_DUE, rule_DIV_248_BANKRUPT, rule_DIV_248_BUSINESS, rule_DIV_248_CCPC, rule_DIV_248_CAP_DIV, rule_DIV_248_CAP_GAIN, rule_DIV_248_CAP_LOSS, rule_DIV_248_CAP_PROP, rule_DIV_248_CLP, rule_DIV_248_CORPORATION, rule_DIV_248_DSE, rule_DIV_248_DIVIDEND, rule_DIV_248_DRA, rule_DIV_248_FARM_LOSS, rule_DIV_248_FILING_DUE, rule_DIV_248_FA, rule_DIV_248_INDIVIDUAL, rule_DIV_248_INS_CORP, rule_DIV_248_INV_CORP, rule_DIV_248_LICD, rule_DIV_248_LIP, rule_DIV_248_MINISTER, rule_DIV_248_MIC, rule_DIV_248_MFC, rule_DIV_248_MFT, rule_DIV_248_NCL, rule_DIV_248_NONRES, rule_DIV_248_NRO, rule_DIV_248_PERSON, rule_DIV_248_PREF_SHARE, rule_DIV_248_PRESCRIBED, rule_DIV_248_PROPERTY, rule_DIV_248_REGULATION, rule_DIV_248_RFI, rule_DIV_248_SHARE, rule_DIV_248_SHAREHOLDER, rule_DIV_248_SFI, rule_DIV_248_SFTC, rule_DIV_248_SCCPC, rule_DIV_248_SDA, rule_DIV_248_SDP, rule_DIV_248_TCG, rule_DIV_248_TAXABLE_INC, rule_DIV_248_TIEC, rule_DIV_248_TAXPAYER, rule_DIV_248_TRUST, rule_DIV_89_1_ATI, rule_DIV_89_1_CAN_CORP, rule_DIV_89_1_CDA, rule_DIV_89_1_DESIG_PROP, rule_DIV_89_1_ELIG_DIV, rule_DIV_89_1_EEDD_A, rule_DIV_89_1_EEDD_B, rule_DIV_89_1_EEDD_C, rule_DIV_89_1_GRF, rule_DIV_89_1_GRIP, rule_DIV_89_1_LRIP, rule_DIV_89_1_PUC, rule_DIV_89_1_PRIV_CORP, rule_DIV_89_1_PUB_CORP, rule_DIV_89_1_TCC, rule_DIV_89_1_TAXABLE_DIV, rule_DIV_89_1_01, rule_DIV_89_1_1, rule_DIV_89_1_2, rule_DIV_89_2A, rule_DIV_89_2B, rule_DIV_89_3, rule_DIV_89_4, rule_DIV_89_5A, rule_DIV_89_5B, rule_DIV_89_6A, rule_DIV_89_6B, rule_DIV_89_7, rule_DIV_89_8, rule_DIV_89_9A, rule_DIV_89_9B, rule_DIV_89_10A, rule_DIV_89_10B, rule_DIV_89_11, rule_DIV_89_12, rule_DIV_89_13, rule_DIV_89_14, rule_DIV_89_14_1, rule_DIV_89_14_2, rule_DIV_89_15, rule_DIV_82_1A, rule_DIV_82_1A1, rule_DIV_82_1B_I, rule_DIV_82_1B_II, rule_DIV_82_1C, rule_DIV_82_1D, rule_DIV_82_1E, rule_DIV_82_1_1, rule_DIV_82_2, rule_DIV_82_3, rule_DIV_121_A, rule_DIV_121_B, rule_DIV_83_1, rule_DIV_83_2A, rule_DIV_83_2B, rule_DIV_83_2_1, rule_DIV_83_2_2, rule_DIV_83_2_3, rule_DIV_83_2_4, rule_DIV_83_3, rule_DIV_83_3_1A, rule_DIV_83_3_1B, rule_DIV_83_4, rule_DIV_83_5A, rule_DIV_83_5B, rule_DIV_83_6, rule_DIV_83_7, rule_DIV_184_2, rule_DIV_184_3, rule_DIV_184_4, rule_DIV_184_4B, rule_DIV_184_5, rule_DIV_185_1_1, rule_DIV_185_1_2, rule_DIV_185_1_3, rule_DIV_185_1_3B, rule_DIV_185_1_4, rule_DIV_112_1, rule_DIV_112_2, rule_DIV_112_2_01, rule_DIV_112_2_02, rule_DIV_112_2_03, rule_DIV_112_2_1, rule_DIV_112_2_2, rule_DIV_112_2_21, rule_DIV_112_2_22, rule_DIV_112_2_3, rule_DIV_112_2_4, rule_DIV_112_2_5, rule_DIV_112_2_6_EXEMPT, rule_DIV_112_2_6_INVESTOR, rule_DIV_112_2_6_ISSUER, rule_DIV_112_2_7, rule_DIV_112_2_8, rule_DIV_112_2_9, rule_DIV_112_3A, rule_DIV_112_3B, rule_DIV_112_3_01, rule_DIV_112_3_1, rule_DIV_112_3_11, rule_DIV_112_3_12, rule_DIV_112_3_2, rule_DIV_112_3_3, rule_DIV_112_3_31, rule_DIV_112_3_32, rule_DIV_112_4, rule_DIV_112_4_01, rule_DIV_112_4_1, rule_DIV_112_4_11, rule_DIV_112_4_2, rule_DIV_112_4_21, rule_DIV_112_4_22, rule_DIV_112_5, rule_DIV_112_5_1, rule_DIV_112_5_2, rule_DIV_112_5_21, rule_DIV_112_5_3, rule_DIV_112_5_4, rule_DIV_112_5_5, rule_DIV_112_5_6, rule_DIV_112_6A, rule_DIV_112_6B, rule_DIV_112_6C, rule_DIV_112_6_1, rule_DIV_112_7, rule_DIV_112_8, rule_DIV_112_9, rule_DIV_112_9_1, rule_DIV_112_10, rule_DIV_112_11, rule_DIV_112_12, rule_DIV_112_13, rule_DIV_129_1A, rule_DIV_129_1B, rule_DIV_129_1_1, rule_DIV_129_1_2, rule_DIV_129_2, rule_DIV_129_2_1, rule_DIV_129_2_2A, rule_DIV_129_2_2B, rule_DIV_129_3_1, rule_DIV_129_4_AII, rule_DIV_129_4_ELIG_PORTION, rule_DIV_129_4_ERDTOH, rule_DIV_129_4_FII, rule_DIV_129_4_INCOME_LOSS, rule_DIV_129_4_NERDTOH, rule_DIV_129_4_1, rule_DIV_129_4_2, rule_DIV_129_5A_I, rule_DIV_129_5A_II, rule_DIV_129_5B, rule_DIV_129_5_1, rule_DIV_129_6A, rule_DIV_129_6B, rule_DIV_129_7, rule_DIV_129_8, rule_DIV_186_1, rule_DIV_186_1_1, rule_DIV_186_2, rule_DIV_186_3_ASSESSABLE, rule_DIV_186_3_SUBJECT, rule_DIV_186_4, rule_DIV_186_5, rule_DIV_186_6, rule_DIV_186_7, rule_DIV_186_1_EXEMPT, rule_DIV_186_2_EXEMPT, rule_DIV_187_1, rule_DIV_187_2, rule_DIV_187_3]
+def rules : List Rule := [rule_DIV_248_ACTIVE_BUS, rule_DIV_248_ACB, rule_DIV_248_AII, rule_DIV_248_ACL, rule_DIV_248_AMOUNT, rule_DIV_248_ASSESSMENT, rule_DIV_248_BAL_DUE, rule_DIV_248_BANKRUPT, rule_DIV_248_BUSINESS, rule_DIV_248_CCPC, rule_DIV_248_CAP_DIV, rule_DIV_248_CAP_GAIN, rule_DIV_248_CAP_LOSS, rule_DIV_248_CAP_PROP, rule_DIV_248_CLP, rule_DIV_248_CORPORATION, rule_DIV_248_DSE, rule_DIV_248_DIVIDEND, rule_DIV_248_DRA, rule_DIV_248_FARM_LOSS, rule_DIV_248_FILING_DUE, rule_DIV_248_FA, rule_DIV_248_INDIVIDUAL, rule_DIV_248_INS_CORP, rule_DIV_248_INV_CORP, rule_DIV_248_LICD, rule_DIV_248_LIP, rule_DIV_248_MINISTER, rule_DIV_248_MIC, rule_DIV_248_MFC, rule_DIV_248_MFT, rule_DIV_248_NCL, rule_DIV_248_NONRES, rule_DIV_248_NRO, rule_DIV_248_PERSON, rule_DIV_248_PREF_SHARE, rule_DIV_248_PRESCRIBED, rule_DIV_248_PROPERTY, rule_DIV_248_REGULATION, rule_DIV_248_RFI, rule_DIV_248_SHARE, rule_DIV_248_SHAREHOLDER, rule_DIV_248_SFI, rule_DIV_248_SFTC, rule_DIV_248_SCCPC, rule_DIV_248_SDA, rule_DIV_248_SDP, rule_DIV_248_TCG, rule_DIV_248_TAXABLE_INC, rule_DIV_248_TIEC, rule_DIV_248_TAXPAYER, rule_DIV_248_TRUST, rule_DIV_89_1_ATI, rule_DIV_89_1_CAN_CORP, rule_DIV_89_1_CDA, rule_DIV_89_1_DESIG_PROP, rule_DIV_89_1_ELIG_DIV, rule_DIV_89_1_EEDD_A, rule_DIV_89_1_EEDD_B, rule_DIV_89_1_EEDD_C, rule_DIV_89_1_GRF, rule_DIV_89_1_GRIP, rule_DIV_89_1_LRIP, rule_DIV_89_1_PUC, rule_DIV_89_1_PRIV_CORP, rule_DIV_89_1_PUB_CORP, rule_DIV_89_1_TCC, rule_DIV_89_1_TAXABLE_DIV, rule_DIV_89_1_01, rule_DIV_89_1_1, rule_DIV_89_1_2, rule_DIV_89_2A, rule_DIV_89_2B, rule_DIV_89_3, rule_DIV_89_4, rule_DIV_89_5A, rule_DIV_89_5B, rule_DIV_89_6A, rule_DIV_89_6B, rule_DIV_89_7, rule_DIV_89_8, rule_DIV_89_9A, rule_DIV_89_9B, rule_DIV_89_10A, rule_DIV_89_10B, rule_DIV_89_11, rule_DIV_89_12, rule_DIV_89_13, rule_DIV_89_14, rule_DIV_89_14_1, rule_DIV_89_14_2, rule_DIV_89_15, rule_DIV_82_1A, rule_DIV_82_1A1, rule_DIV_82_1B_I, rule_DIV_82_1B_II, rule_DIV_82_1C, rule_DIV_82_1D, rule_DIV_82_1E, rule_DIV_82_1_1, rule_DIV_82_2, rule_DIV_82_3, rule_DIV_121_A, rule_DIV_121_B, rule_DIV_83_1A, rule_DIV_83_1B, rule_DIV_83_2A, rule_DIV_83_2B, rule_DIV_83_2_1, rule_DIV_83_2_2, rule_DIV_83_2_3, rule_DIV_83_2_4, rule_DIV_83_3, rule_DIV_83_3_1A, rule_DIV_83_3_1B, rule_DIV_83_4, rule_DIV_83_5A, rule_DIV_83_5B, rule_DIV_83_6, rule_DIV_83_7, rule_DIV_184_2, rule_DIV_184_3, rule_DIV_184_4, rule_DIV_184_4B, rule_DIV_184_5, rule_DIV_185_1_1, rule_DIV_185_1_2, rule_DIV_185_1_3, rule_DIV_185_1_3B, rule_DIV_185_1_4, rule_DIV_112_1, rule_DIV_112_2, rule_DIV_112_2_01, rule_DIV_112_2_02, rule_DIV_112_2_03, rule_DIV_112_2_1, rule_DIV_112_2_2, rule_DIV_112_2_21, rule_DIV_112_2_22, rule_DIV_112_2_3, rule_DIV_112_2_4, rule_DIV_112_2_5, rule_DIV_112_2_6_EXEMPT, rule_DIV_112_2_6_INVESTOR, rule_DIV_112_2_6_ISSUER, rule_DIV_112_2_7, rule_DIV_112_2_8, rule_DIV_112_2_9, rule_DIV_112_3A, rule_DIV_112_3B, rule_DIV_112_3_01, rule_DIV_112_3_1, rule_DIV_112_3_11, rule_DIV_112_3_12, rule_DIV_112_3_2, rule_DIV_112_3_3, rule_DIV_112_3_31, rule_DIV_112_3_32, rule_DIV_112_4, rule_DIV_112_4_01, rule_DIV_112_4_1, rule_DIV_112_4_11, rule_DIV_112_4_2, rule_DIV_112_4_21, rule_DIV_112_4_22, rule_DIV_112_5, rule_DIV_112_5_1, rule_DIV_112_5_2, rule_DIV_112_5_21, rule_DIV_112_5_3, rule_DIV_112_5_4, rule_DIV_112_5_5, rule_DIV_112_5_6, rule_DIV_112_6A, rule_DIV_112_6B, rule_DIV_112_6C, rule_DIV_112_6_1, rule_DIV_112_7, rule_DIV_112_8, rule_DIV_112_9, rule_DIV_112_9_1, rule_DIV_112_10, rule_DIV_112_11, rule_DIV_112_12, rule_DIV_112_13, rule_DIV_129_1A, rule_DIV_129_1B, rule_DIV_129_1_1, rule_DIV_129_1_2, rule_DIV_129_2, rule_DIV_129_2_1, rule_DIV_129_2_2A, rule_DIV_129_2_2B, rule_DIV_129_3_1, rule_DIV_129_4_AII, rule_DIV_129_4_ELIG_PORTION, rule_DIV_129_4_ERDTOH, rule_DIV_129_4_FII, rule_DIV_129_4_INCOME_LOSS, rule_DIV_129_4_NERDTOH, rule_DIV_129_4_1, rule_DIV_129_4_2, rule_DIV_129_5A_I, rule_DIV_129_5A_II, rule_DIV_129_5B, rule_DIV_129_5_1, rule_DIV_129_6A, rule_DIV_129_6B, rule_DIV_129_7, rule_DIV_129_8, rule_DIV_186_1, rule_DIV_186_1_1, rule_DIV_186_2, rule_DIV_186_3_ASSESSABLE, rule_DIV_186_3_SUBJECT, rule_DIV_186_4, rule_DIV_186_5, rule_DIV_186_6, rule_DIV_186_7, rule_DIV_186_1_EXEMPT, rule_DIV_186_2_EXEMPT, rule_DIV_187_1, rule_DIV_187_2, rule_DIV_187_3]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -3542,7 +3556,7 @@ theorem combo_edge_7 : edgeExists rules "DIV-89-12" "89(11)" .exception = true :
 theorem combo_edge_8 : edgeExists rules "DIV-89-13" "89(11)" .exception = true := by decide
 theorem combo_edge_9 : edgeExists rules "DIV-89-13" "89(12)" .exception = true := by decide
 theorem combo_edge_10 : edgeExists rules "DIV-82-1.1" "82(1)(c)" .exception = true := by decide
-theorem combo_edge_11 : edgeExists rules "DIV-83-1" "82(1)(a)" .exception = true := by decide
+theorem combo_edge_11 : edgeExists rules "DIV-83-1A" "82(1)(a)" .exception = true := by decide
 theorem combo_edge_12 : edgeExists rules "DIV-83-2B" "82(1)(a)" .exception = true := by decide
 theorem combo_edge_13 : edgeExists rules "DIV-83-2.1" "83(2)(a)" .notwithstanding = true := by decide
 theorem combo_edge_14 : edgeExists rules "DIV-83-2.1" "83(2)(b)" .exception = true := by decide
@@ -3567,7 +3581,7 @@ theorem combo_edge_32 : edgeExists rules "DIV-112-2.2" "112(1)" .exception = tru
 theorem combo_edge_33 : edgeExists rules "DIV-112-2.21" "112(2.2)" .exception = true := by decide
 theorem combo_edge_34 : edgeExists rules "DIV-112-2.3" "112(1)" .exception = true := by decide
 theorem combo_edge_35 : edgeExists rules "DIV-112-2.4" "112(1)" .exception = true := by decide
-theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .exception = true := by decide
+theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .subjectTo = true := by decide
 theorem combo_edge_37 : edgeExists rules "DIV-112-3A" "112(5.5)" .subjectTo = true := by decide
 theorem combo_edge_38 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = true := by decide
 theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide

@@ -574,7 +574,12 @@ DATA = [
       "The provisions of Part VI on discharge applications to the court "
       "apply, with any modifications the circumstances require, to an "
       "application under subsection 170.1(3).",
-      ["With any modifications that the circumstances require"],
+      ["An application to the court is made under subsection 170.1(3) because "
+       "the issues submitted to mediation are not resolved (FR: en cas "
+       "d'échec de la médiation) or the bankrupt failed to comply with "
+       "conditions established as a result of the mediation (FR narrower: "
+       "conditions prévues par l'entente consécutive à la médiation)",
+       "With any modifications that the circumstances require"],
       "the provisions of this Part relating to applications to the court in "
       "relation to the discharge of a bankrupt apply, with any modifications "
       "that the circumstances require, in respect of an application to the "

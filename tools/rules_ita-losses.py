@@ -531,20 +531,42 @@ DATA = [
         "If a taxpayer is subject to a loss restriction event: (a) pre-LRE "
         "non-capital losses, RIFE, and farm losses are not deductible after "
         "the LRE, except that the portion reasonably regarded as from "
-        "carrying on a business (plus para 110(1)(k) portion) is deductible "
-        "(i) only if that business is carried on for profit or with a "
-        "reasonable expectation of profit throughout the post-LRE year, and "
-        "(ii) only up to income from that business or a business "
-        "substantially all of whose income is from similar properties or "
-        "services; and (b) symmetric carryback restrictions apply to "
-        "post-LRE business losses carried back to pre-LRE years. 'Reasonable "
+        "carrying on a business (plus, if a business was carried on in that "
+        "year, the para. 110(1)(k) portion of a non-capital loss; para. "
+        "110(1)(k) and RIFE outside this block) is deductible (i) only if "
+        "that business was carried on for profit or with a reasonable "
+        "expectation of profit throughout the particular post-LRE year, and "
+        "(ii) only up to income for that year from that business or "
+        "(if properties were sold, leased, rented or developed or services "
+        "rendered in carrying on that business before the LRE) another "
+        "business substantially all of whose income derives from similar "
+        "properties or services; and (b) post-LRE non-capital and farm "
+        "losses (excluding RIFE) are not deductible in pre-LRE years, "
+        "except for the business-loss portion (plus, if a business was "
+        "carried on in that year, the para. 110(1)(k) portion of a "
+        "non-capital loss), deductible (i) only if that business was carried "
+        "on for profit or with a reasonable expectation of profit throughout "
+        "the post-LRE loss taxation year AND in the pre-LRE particular year, "
+        "and (ii) up to income for the particular year from that business or "
+        "a pre-LRE-activity similar-properties/services business. 'Reasonable "
         "expectation of profit' and 'similar properties or services' are "
         "case-law judgment calls (named gaps).",
         [
             "Taxpayer is subject to a loss restriction event under "
             "subsection 251.2(2)",
-            "Non-business losses expire completely; business losses survive "
-            "only under the same-or-similar business continuity test",
+            "(5)(a) bars pre-LRE non-capital, RIFE, and farm loss carryforwards "
+            "unless from carrying on a business (plus para. 110(1)(k) if a "
+            "business was carried on in that year), carried on for profit/REOP "
+            "throughout the post-LRE year, and only to the extent of income "
+            "from that business or a similar-properties/services business (where "
+            "transacted before that time)",
+            "(5)(b) bars post-LRE non-capital and farm loss carrybacks "
+            "(excluding RIFE) unless from carrying on a business (plus para. "
+            "110(1)(k) if a business was carried on in that year), carried on "
+            "for profit/REOP throughout both the post-LRE loss taxation year "
+            "and the pre-LRE particular year, and only to the extent of income "
+            "from that business or a similar-properties/services business "
+            "(where transacted before that time)",
         ],
         "If at any time a taxpayer is subject to a loss restriction event, "
         "(a) no amount in respect of the taxpayer’s non-capital loss, "
@@ -559,7 +581,7 @@ DATA = [
                 "restricted interest and financing expense or farm loss for a "
                 "taxation year that ended before that time is deductible by "
                 "the taxpayer for a taxation year that ends after that time",
-                "Restricts non-capital, RIFE, and farm loss carryovers "
+                "Restricts non-capital, RIFE, and farm loss carryforwards "
                 "across a loss restriction event.",
             ),
             E(
@@ -577,6 +599,24 @@ DATA = [
                 "restricted interest and financing expense or farm loss for a "
                 "taxation year that ended before that time is deductible by "
                 "the taxpayer for a taxation year that ends after that time",
+            ),
+            E(
+                "exception",
+                "111(1)(a)",
+                "no amount in respect of the taxpayer’s non-capital loss or "
+                "farm loss for a taxation year that ends after that time is "
+                "deductible by the taxpayer for a taxation year that ended "
+                "before that time",
+                "Restricts post-LRE non-capital and farm loss carrybacks "
+                "(excluding RIFE) to pre-LRE years.",
+            ),
+            E(
+                "exception",
+                "111(1)(d)",
+                "no amount in respect of the taxpayer’s non-capital loss or "
+                "farm loss for a taxation year that ends after that time is "
+                "deductible by the taxpayer for a taxation year that ended "
+                "before that time",
             ),
         ],
         defLinks=["ITA-111-8-NONCL", "ITA-111-8-FL", "ITA-251.2-2"],

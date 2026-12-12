@@ -997,11 +997,16 @@ DATA = [
     ),
     rule(
         "DIV-89-13", "89", "89(13)", "applicationGate", "Minister and corporation",
-        "If a corporation has revoked an election under subsection 89(12), any subsequent election under subsection 89(11) or subsequent revocation under subsection 89(12) is invalid unless (a) the Minister consents in writing and (b) the corporation complies with any conditions imposed by the Minister.",
+        "If a corporation has, under subsection 89(12), revoked an election, any subsequent election under subsection 89(11) or subsequent revocation under subsection 89(12) is invalid unless (a) the Minister consents in writing to the subsequent election or subsequent revocation, as the case may be, and (b) the corporation complies with any conditions imposed by the Minister.",
         "If a corporation has, under subsection (12), revoked an election, any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless",
+        conditions=[
+            "The corporation has, under subsection 89(12), revoked an election",
+            "(a) the Minister consents in writing to the subsequent election or the subsequent revocation, as the case may be",
+            "(b) the corporation complies with any conditions imposed by the Minister",
+        ],
         overrides=[
-            ov("exception", "89(11)", "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", "gates repeat non-CCPC elections behind Ministerial written consent"),
-            ov("exception", "89(12)", "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", "gates repeat revocations behind Ministerial written consent"),
+            ov("exception", "89(11)", "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", "gates repeat non-CCPC elections and revocations behind Ministerial written consent and compliance with any Ministerial conditions"),
+            ov("exception", "89(12)", "any subsequent election under subsection (11) or subsequent revocation under subsection (12) is invalid unless", ""),
         ],
         defLinks=["DIV-248-CORPORATION", "DIV-248-MINISTER"],
     ),
@@ -1193,11 +1198,26 @@ DATA += [
 
 DATA += [
     rule(
-        "DIV-83-1", "83", "83(1)", "exemption", "shareholder of public corporation",
-        "Where a public corporation pays a qualifying dividend on a series of tax-deferred preferred shares outstanding on March 31, 1977: (a) no part is included in any shareholder's income under Subdivision h, and (b) in computing the adjusted cost base of any tax-deferred preferred share owned by the shareholder, there shall be deducted an amount as provided by subparagraph 53(2)(a)(i).",
-        "Where a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation that were outstanding on March 31, 1977, the following rules apply:",
+        "DIV-83-1A", "83", "83(1)(a)", "exemption", "shareholder of public corporation",
+        "Where a public corporation pays a qualifying dividend to shareholders of a series of tax-deferred preferred shares of a class of its capital stock outstanding on March 31, 1977, no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation under Subdivision h.",
+        "no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation by virtue of this Subdivision;",
+        conditions=[
+            "a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation",
+            "the series was outstanding on March 31, 1977",
+        ],
         overrides=[
             ov("exception", "82(1)(a)", "no part of the qualifying dividend shall be included in computing the income of any shareholder of the corporation by virtue of this Subdivision;", "excludes grandfathered tax-deferred preferred share qualifying dividends from Subdivision h income inclusion"),
+        ],
+        defLinks=["DIV-83-6", "DIV-89-1-PUB-CORP", "DIV-248-SHAREHOLDER", "DIV-248-SHARE"],
+    ),
+    rule(
+        "DIV-83-1B", "83", "83(1)(b)", "duty", "shareholder of public corporation",
+        "Where a public corporation pays a qualifying dividend on a series of tax-deferred preferred shares of a class of its capital stock outstanding on March 31, 1977, in computing the adjusted cost base to any shareholder of the corporation of any tax-deferred preferred share of the corporation owned by the shareholder, there shall be deducted in respect of the qualifying dividend an amount as provided by subparagraph 53(2)(a)(i) (outside this block: a named gap).",
+        "in computing the adjusted cost base to any shareholder of the corporation of any tax-deferred preferred share of the corporation owned by the shareholder, there shall be deducted in respect of the qualifying dividend an amount as provided by subparagraph 53(2)(a)(i).",
+        conditions=[
+            "a qualifying dividend has been paid by a public corporation to shareholders of a series of tax-deferred preferred shares of a class of the capital stock of the corporation",
+            "the series was outstanding on March 31, 1977",
+            "the tax-deferred preferred share of the corporation is owned by the shareholder",
         ],
         defLinks=["DIV-83-6", "DIV-89-1-PUB-CORP", "DIV-248-SHAREHOLDER", "DIV-248-SHARE", "DIV-248-ACB"],
     ),
@@ -1249,10 +1269,14 @@ DATA += [
     ),
     rule(
         "DIV-83-2.3", "83", "83(2.3)", "applicationGate", "the Act",
-        "Subsection 83(2.1) does not apply to a s. 83(2) dividend where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount included in the corporation's CDA under paragraph (d) (life insurance proceeds).",
+        "Subsection 83(2.1) does not apply in respect of a dividend, in respect of which an election is made under subsection 83(2), paid on a share of the capital stock of a corporation where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account under paragraph (d) of the definition 'capital dividend account' in subsection 89(1).",
         "Subsection 83(2.1) does not apply in respect of a dividend, in respect of which an election is made under subsection 83(2), paid on a share of the capital stock of a corporation where it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account by reason of paragraph (d) of the definition capital dividend account in subsection 89(1).",
+        conditions=[
+            "dividend paid on a share of the capital stock of a corporation in respect of which an election is made under subsection 83(2)",
+            "it is reasonable to consider that the purpose of paying the dividend was to distribute an amount that was received by the corporation and included in computing its capital dividend account by reason of paragraph (d) of the definition 'capital dividend account' in subsection 89(1)",
+        ],
         overrides=[
-            ov("exception", "83(2.1)", "Subsection 83(2.1) does not apply", "carves out life-insurance CDA distributions from s. 83(2.1)"),
+            ov("exception", "83(2.1)", "Subsection 83(2.1) does not apply", "carves out distributions of amounts received by the corporation and included in CDA under paragraph (d) from s. 83(2.1)"),
         ],
         defLinks=["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-89-1-CDA"],
     ),
@@ -1497,8 +1521,12 @@ DATA += [
     ),
     rule(
         "DIV-112-2.01", "112", "112(2.01)", "prohibition", "financial institution",
-        "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if (a) the corporation is a financial institution at any time in the year and (b) the share is (or would if held by the corporation be) a mark-to-market property of the corporation for the year.",
+        "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if (a) the corporation is a financial institution at any time in the year and (b) the share is (or would if held by the corporation at any time in the year be) a mark-to-market property of the corporation for the year.",
         "No deduction may be made under subsection (1) or (2) or 138(6) in computing the taxable income of a corporation for a taxation year in respect of a dividend received on a share if",
+        conditions=[
+            "(a) the corporation is a financial institution at any time in the taxation year",
+            "(b) the share is a mark-to-market property of the corporation for the year, or would be a mark-to-market property of the corporation for the year if the share was held at any time in the year by the corporation",
+        ],
         overrides=[
             ov("exception", "112(1)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(1) deduction to financial institutions on mark-to-market shares"),
             ov("exception", "112(2)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(2) deduction to financial institutions on mark-to-market shares"),
@@ -1517,8 +1545,13 @@ DATA += [
     ),
     rule(
         "DIV-112-2.03", "112", "112(2.03)", "applicationGate", "insurance corporation",
-        "Subsection 112(2.01) does not apply to a dividend received by an insurance corporation if (a) received on a non-tracking share (or designated under s. 104(19) on a mutual fund trust unit) held in connection with an insurance contract entered into, issued or acquired in the ordinary course of its insurance business, and (b) identified in its Part I return for the year.",
+        "Subsection 112(2.01) does not apply to a dividend received by an insurance corporation in a taxation year if (a)(i) received on a share (other than a share described in subparagraph 112(2.02)(a)(i), not encoded) held in connection with an insurance contract entered into, issued or acquired in the ordinary course of an insurance business of the corporation, or (a)(ii) deemed to be received by the corporation as a result of a designation by a mutual fund trust under subsection 104(19) (not encoded) in respect of a unit so held, and (b) identified in its Part I return for the year.",
         "Subsection (2.01) does not apply to a dividend received by an insurance corporation in a taxation year that is",
+        conditions=[
+            "dividend is received by an insurance corporation in a taxation year",
+            "(a)(i) received on a share (other than a share described in subparagraph 112(2.02)(a)(i)) held by the corporation in connection with an insurance contract entered into, issued or acquired in the ordinary course of an insurance business of the corporation, or (a)(ii) deemed to be received by the corporation as a result of a designation by a mutual fund trust under subsection 104(19) in respect of a unit of the trust held in connection with such an insurance contract",
+            "(b) identified in the corporation's return of income under Part I for the year",
+        ],
         overrides=[
             ov("exception", "112(2.01)", "Subsection (2.01) does not apply to a dividend received by an insurance corporation", "exempts identified ordinary-course insurance-contract shares from s. 112(2.01)"),
         ],
@@ -1571,8 +1604,12 @@ DATA += [
     ),
     rule(
         "DIV-112-2.3", "112", "112(2.3)", "prohibition", "corporation under dividend rental arrangement",
-        "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a corporation's taxable income in respect of a dividend received on a share where there is a dividend rental arrangement of the corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
+        "No deduction may be made under subsection 112(1) or (2) or 138(6) in computing a particular corporation's taxable income in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which it is directly or indirectly a member, or a trust under which it is a beneficiary.",
         "No deduction may be made under subsection (1) or (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share of the capital stock of a corporation where there is, in respect of the share, a dividend rental arrangement",
+        conditions=[
+            "dividend is received on a share of the capital stock of a corporation",
+            "there is, in respect of the share, a dividend rental arrangement of the particular corporation, a partnership of which the particular corporation is directly or indirectly a member, or a trust under which the particular corporation is a beneficiary",
+        ],
         overrides=[
             ov("exception", "112(1)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(1) deduction on dividend rental arrangement shares"),
             ov("exception", "112(2)", "No deduction may be made under subsection (1) or (2) or 138(6)", "denies s. 112(2) deduction on dividend rental arrangement shares"),
@@ -1596,10 +1633,15 @@ DATA += [
     ),
     rule(
         "DIV-112-2.5", "112", "112(2.5)", "applicationGate", "the Act",
-        "Subsection 112(2.4) applies only where the share was issued or acquired as part of a transaction or series that enabled any corporation to earn investment income (or substituted income) at lower total tax than if that investment income were its only income across all years with no ss. 127(5)/127.2(1) deductions.",
+        "Subsection 112(2.4) applies only in respect of a dividend received on a share (EN: 'dividend on a share'; FR: 'dividende reçu sur une action') where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction, event, or series that enabled any corporation to earn investment income (or substituted income) and, as a result, its taxes payable under the Act for a taxation year are less than they would be for the year if that investment income were its only income for the year and all other taxation years with no deductions under subsections 127(5) and 127.2(1).",
         "Subsection 112(2.4) applies only in respect of a dividend on a share where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income,",
+        conditions=[
+            "dividend received (EN: 'dividend on a share'; FR: 'dividende reçu sur une action') on a share",
+            "having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events enabling any corporation to earn investment income (or any income substituted therefor)",
+            "as a result, the corporation's taxes payable under the Act for a taxation year are less than they would be for the year if that investment income were its only income for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1)",
+        ],
         overrides=[
-            ov("exception", "112(2.4)", "Subsection 112(2.4) applies only in respect of a dividend on a share where,", "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions"),
+            ov("subjectTo", "112(2.4)", "Subsection 112(2.4) applies only in respect of a dividend on a share where,", "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions"),
         ],
         defLinks=["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION"],
     ),
@@ -2562,7 +2604,7 @@ COMBOS = [
     ("DIV-89-13", "89(11)", "exception"),
     ("DIV-89-13", "89(12)", "exception"),
     ("DIV-82-1.1", "82(1)(c)", "exception"),
-    ("DIV-83-1", "82(1)(a)", "exception"),
+    ("DIV-83-1A", "82(1)(a)", "exception"),
     ("DIV-83-2B", "82(1)(a)", "exception"),
     ("DIV-83-2.1", "83(2)(a)", "notwithstanding"),
     ("DIV-83-2.1", "83(2)(b)", "exception"),
@@ -2587,7 +2629,7 @@ COMBOS = [
     ("DIV-112-2.21", "112(2.2)", "exception"),
     ("DIV-112-2.3", "112(1)", "exception"),
     ("DIV-112-2.4", "112(1)", "exception"),
-    ("DIV-112-2.5", "112(2.4)", "exception"),
+    ("DIV-112-2.5", "112(2.4)", "subjectTo"),
     ("DIV-112-3A", "112(5.5)", "subjectTo"),
     ("DIV-112-3B", "112(5.5)", "subjectTo"),
     ("DIV-112-3.01", "112(3)(a)", "exception"),

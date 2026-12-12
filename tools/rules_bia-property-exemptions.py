@@ -3240,9 +3240,20 @@ DATA += [
       "Sections 95 to 101 apply, with any modifications that the "
       "circumstances require, to a proposal made under Division I of Part "
       "III unless the proposal provides otherwise.",
-      [E("subjectTo", "sections 95 to 101", "Sections 95 to 101 apply",
-         "The gate carries the provisions it extends to proposals; the "
-         "range is named as one target.")]),
+      [E("subjectTo", p, "Sections 95 to 101 apply",
+         "The gate extends ss. 95 to 101 to Division I proposals, with any "
+         "modifications the circumstances require, unless the proposal "
+         "provides otherwise." if idx == 0 else "")
+       for idx, p in enumerate([
+           "95(1)(a)", "95(1)(b)", "95(2)", "95(2.1)", "95(3)",
+           "96(1)", "96(1)(a)", "96(1)(b)", "96(2)", "96(3)",
+           "97(1)", "97(2)", "97(3)",
+           "98(1)", "98(2)", "98(3)", "98(4)",
+           "98.1(1)", "98.1(2)", "98.1(3)", "98.1(4)",
+           "99(1)", "99(2)",
+           "101(1)", "101(2)", "101(2.01)", "101(2.1)", "101(2.2)",
+           "101(3)", "101(3.1)", "101(4)", "101(5)", "101(5.1)", "101(6)",
+       ])]),
     R("BIA-101.1-2", "101.1(2)", "101.1", "definition", "the Act",
       "For 101.1(1), in sections 95 to 101 (a) date of the bankruptcy reads "
       "as the day a notice of intention is filed or, if none, the day the "

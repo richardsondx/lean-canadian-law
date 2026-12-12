@@ -1464,7 +1464,16 @@ DATA += [
       "estates.",
       ["The estate is under summary administration"],
       "The following provisions apply to the summary administration of "
-      "estates under this Act"),
+      "estates under this Act",
+      [E("subjectTo", p,
+         "The following provisions apply to the summary administration of "
+         "estates under this Act",
+         "Gates s. 155 summary-administration paragraphs to estates under "
+         "summary administration." if idx == 0 else "")
+       for idx, p in enumerate([
+           "155(a)", "155(b)", "155(c)", "155(d)", "155(d.1)", "155(e)",
+           "155(f)", "155(g)", "155(h)", "155(i)", "155(j)", "155(k)",
+       ])]),
     R("BIA-155-a", "155(a)", "155", "duty", "the trustee",
       SUMM + "proceedings are titled \"Summary Administration\".",
       ["Summary administration"],
