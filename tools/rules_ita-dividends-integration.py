@@ -2135,6 +2135,9 @@ DATA += [
         "DIV-129-2", "129", "129(2)", "power", "Minister",
         "Instead of making a subsection 129(1) dividend refund, where the corporation is liable or about to become liable to make any payment under the Act, the Minister may apply the refundable amount to that other liability and notify the corporation.",
         "Instead of making a refund that might otherwise be made under subsection 129(1), the Minister may, where the corporation is liable or about to become liable to make any payment under this Act, apply the amount that would otherwise be refundable to that other liability and notify the corporation of that action.",
+        conditions=[
+            "the corporation is liable or about to become liable to make any payment under the Act",
+        ],
         overrides=[
             ov("exception", "129(1)(a)", "Instead of making a refund that might otherwise be made under subsection 129(1),", "permits Ministerial set-off of dividend refund against other ITA liabilities"),
             ov("exception", "129(1)(b)", "Instead of making a refund that might otherwise be made under subsection 129(1),", "permits Ministerial set-off in lieu of direct refund"),

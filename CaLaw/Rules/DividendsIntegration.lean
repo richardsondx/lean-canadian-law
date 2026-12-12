@@ -2946,7 +2946,7 @@ def rule_DIV_129_2 : Rule :=
     kind := .power,
     actor := "Minister",
     statement := "Instead of making a subsection 129(1) dividend refund, where the corporation is liable or about to become liable to make any payment under the Act, the Minister may apply the refundable amount to that other liability and notify the corporation.",
-    conditions := [],
+    conditions := ["the corporation is liable or about to become liable to make any payment under the Act"],
     overrides := [
       { kind := .exception, target := "129(1)(a)", targetEncoded := true, words := "Instead of making a refund that might otherwise be made under subsection 129(1),", note := "permits Ministerial set-off of dividend refund against other ITA liabilities" },
       { kind := .exception, target := "129(1)(b)", targetEncoded := true, words := "Instead of making a refund that might otherwise be made under subsection 129(1),", note := "permits Ministerial set-off in lieu of direct refund" },
