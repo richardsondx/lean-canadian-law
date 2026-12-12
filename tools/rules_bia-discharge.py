@@ -1173,7 +1173,9 @@ DATA = [
       "The trustee or any creditor may require the bankrupt to attend for "
       "examination under oath on the statement or on the bankrupt's "
       "earnings, income, after-acquired property or dealings.",
-      ["The bankrupt is subject to a conditional order of discharge"],
+      ["The order was granted on terms or conditions or on the bankrupt "
+       "consenting to judgment",
+       "Until the terms, conditions or judgment is satisfied"],
       "the trustee or any creditor may require the bankrupt to attend for "
       "examination under oath with respect to the facts contained in the "
       "statement or with respect to his earnings, income, after-acquired "
