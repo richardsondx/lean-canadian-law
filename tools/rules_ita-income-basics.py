@@ -932,7 +932,7 @@ DATA = [
     ),
     rule(
         "ITA-63-4", "63(4)", "63", "definition", "a person residing in Canada near the Canada-United States boundary",
-        "Where in a taxation year a person resides in Canada near the boundary between Canada and the United States and, while so resident, incurs expenses for child care services that would be child care expenses if the definition in s. 248(1) were read without the words “in Canada” and with “person” for “resident of Canada” in its para. (b), those expenses (other than expenses for a child's attendance at a boarding school or camp outside Canada) are deemed to be child care expenses for the purpose of this section if the services are provided at a place closer to the person's principal place of residence by a reasonably accessible route than any place in Canada where such services are available; and for those expenses s. 63(1) is read without the Social Insurance Number receipt words. The s. 248(1) definition of “child care expense” on which this subsection operates is not encoded in this block; it is a named gap, distinct from the s. 63(3) definition encoded in this slice.",
+        "Where in a taxation year a person resides in Canada near the boundary between Canada and the United States and, while so resident, incurs expenses for child care services that would be child care expenses if the definition in s. 248(1) were read without the words “in Canada” and with “person” for “resident of Canada” in its para. (b), those expenses (other than expenses for a child's attendance at a boarding school or camp outside Canada) are deemed to be child care expenses for the purpose of this section if the services are provided at a place closer to the person's principal place of residence by a reasonably accessible route than any place in Canada where such services are available; and for those expenses s. 63(1) is read without the Social Insurance Number receipt words. Bilingual note (s. 63(4)): EN cites subsection 248(1) in both paragraphs, which has no matching child care expense definition in the English source snapshot; equally authoritative FR cites la définition de frais de garde d’enfants au paragraphe (3) (s. 63(3), where the definition is found and encoded as ITA-63-3-CCE).",
         conditions=[
             "the person resides in Canada near the Canada-United States boundary",
             "the services are provided at a place closer to the person's principal residence by a reasonably accessible route than any place in Canada where they are available",
@@ -942,6 +942,9 @@ DATA = [
             edge("deeming", "child care expenses",
                  "shall be deemed to be child care expenses for the purpose of this section",
                  "the deeming target is the defined term, a subject matter, not a provision."),
+            edge("exception", "63(1)",
+                 "subsection 63(1) shall be read without reference to the words",
+                 "disapplies the s. 63(1) Social Insurance Number receipt requirement for qualifying cross-border child care expenses."),
         ],
         quote="those expenses (other than expenses paid for a child’s attendance at a boarding school or camp outside Canada) shall be deemed to be child care expenses for the purpose of this section if the child care services are provided at a place that is closer to the person’s principal place of residence by a reasonably accessible route, having regard to the circumstances, than any place in Canada where such child care services are available",
         def_links=["ITA-63-3-CCE"],
