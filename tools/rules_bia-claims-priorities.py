@@ -380,7 +380,8 @@ DATA += [
       "A trustee who is proxyholder for a creditor may vote as a creditor.",
       ["The trustee is a proxyholder for a creditor"],
       "the trustee may vote as a creditor at any meeting of creditors"),
-    R("BIA-113-2", "113(2)", "113", "prohibition", "the trustee",
+    R("BIA-113-2", "113(2)", "113", "prohibition",
+      "the trustee, or the partner, clerk or legal counsel of the trustee, or the clerk of the legal counsel of the trustee",
       "The vote of the trustee, or of its partner, clerk or legal counsel "
       "or the counsel's clerk, as proxyholder, is not counted on a "
       "resolution affecting the trustee's remuneration or conduct.",
