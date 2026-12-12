@@ -744,12 +744,12 @@ def rule_ITA_125_7_SPBL : Rule :=
     sectionLabel := "125",
     kind := .definition,
     actor := "the Act",
-    statement := "Specified partnership business limit, of a person for a taxation year, at any particular time, means the amount determined by the formula (K/L) × M − T, where K is the person's share of the income (determined in accordance with Subdivision J of Division B, the ita-income-basics gap) of partnerships of which the person was a member, for fiscal periods ending in the year, from active businesses carried on in Canada, L is the partnerships' income for those fiscal periods from such businesses, M is the lesser of the $500,000 business limit for an unassociated corporation and the product (Q/R) × S over the fiscal periods ending in the year (Q the amount in paragraph (a) of the description of M, R 365, S the total days in those fiscal periods), and T is the total of the amounts the person assigns under subsection (8). The formula divides by the variable L, which the Expr type cannot state, so it is carried in prose: a marked gap of the second kind.",
+    statement := "Specified partnership business limit, of a person for a taxation year, at any particular time, means the amount determined by the formula (K/L) × M − T, where K is the person's share of the income (determined in accordance with Subdivision J of Division B, the ita-income-basics gap) of partnerships of which the person was a member, for fiscal periods ending in the year, from active businesses carried on in Canada, L is the partnerships' income for those fiscal periods from such businesses, M is the lesser of (a) the subsection 125(2) business limit for a Canadian-controlled private corporation not associated in the taxation year with one or more other Canadian-controlled private corporations and (b) the product (Q/R) × S over the fiscal periods ending in the year (Q the amount in paragraph (a) of the description of M, R 365, S the total days in those fiscal periods), and T is the total of the amounts the person assigns under subsection (8). The formula divides by the variable L, which the Expr type cannot state, so it is carried in prose: a marked gap of the second kind.",
     conditions := [],
     overrides := [],
     quote := "specified partnership business limit, of a person for a taxation year, at any particular time, means the amount determined by the formula (K/L) × M – T where K is",
     formula := none,
-    amounts := [("business limit in the description of M", ⟨500000, 1⟩), ("days in the description of M", ⟨365, 1⟩)],
+    amounts := [("days in the description of M", ⟨365, 1⟩)],
     defLinks := ["ITA-125-7-AB", "ITA-125-2"] }
 
 def rule_ITA_125_7_SPI : Rule :=
