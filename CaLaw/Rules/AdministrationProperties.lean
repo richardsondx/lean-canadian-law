@@ -23,8 +23,11 @@ with positive denominators), with no sampling and kernel-checked proofs only.
    - Monotone in `days` (`infoReturnPenalty_monotone_days`).
 
 4. **s. 163(1.1) repeated failure to report income penalty (`repeatedOmissionPenalty`)**:
+   - Floored at zero whenever `unreported >= 0` (`repeatedOmissionPenalty_nonneg`)
+     via s. 257 (`Expr.excess` on `0.5 × (A − B)`).
    - Always at most `10% x unreported` (`repeatedOmissionPenalty_le_10pct`).
-   - Always at most `50% x (understatedTax - withheldTax)` (`repeatedOmissionPenalty_le_half_diff`).
+   - Always at most `50% x excess(understatedTax, withheldTax)`
+     (`repeatedOmissionPenalty_le_half_diff`).
    - Monotone in `unreported` (`repeatedOmissionPenalty_monotone_unreported`),
      monotone in `understatedTax` (`repeatedOmissionPenalty_monotone_understated`),
      and antitone in `withheldTax` (`repeatedOmissionPenalty_antitone_withheld`).
@@ -121,6 +124,15 @@ theorem infoReturnPenalty_monotone_days {d1 d2 : Amount}
 
 /-! ## 4. s. 163(1.1) Repeated Failure to Report Income Penalty -/
 
+theorem repeatedOmissionPenalty_nonneg {u a b : Amount}
+    (hu : ale (Amount.ofInt 0) u) :
+    ale (Amount.ofInt 0) (repeatedOmissionPenalty u a b) := by
+  unfold repeatedOmissionPenalty ruleFormula rule_ITA_163_1_1
+  simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
+    reduceIte, beq_iff_eq]
+  exact min_nonneg (mul_nonneg rate10_nonneg hu)
+    (mul_nonneg rate50_nonneg excess_nonneg)
+
 theorem repeatedOmissionPenalty_le_10pct (u a b : Amount) :
     ale (repeatedOmissionPenalty u a b) (amountMul ⟨10, 100⟩ u) := by
   unfold repeatedOmissionPenalty ruleFormula rule_ITA_163_1_1
@@ -129,7 +141,7 @@ theorem repeatedOmissionPenalty_le_10pct (u a b : Amount) :
   exact min_le_left
 
 theorem repeatedOmissionPenalty_le_half_diff (u a b : Amount) :
-    ale (repeatedOmissionPenalty u a b) (amountMul ⟨5, 10⟩ (amountSub a b)) := by
+    ale (repeatedOmissionPenalty u a b) (amountMul ⟨5, 10⟩ (amountExcess a b)) := by
   unfold repeatedOmissionPenalty ruleFormula rule_ITA_163_1_1
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
@@ -145,21 +157,21 @@ theorem repeatedOmissionPenalty_monotone_unreported {u1 u2 a b : Amount}
     (mul_mono_right rate10_nonneg h)
 
 theorem repeatedOmissionPenalty_monotone_understated {u a1 a2 b : Amount}
-    (ha1 : Pos a1) (hb : Pos b) (h : ale a1 a2) :
+    (ha1 : Pos a1) (ha2 : Pos a2) (hb : Pos b) (h : ale a1 a2) :
     ale (repeatedOmissionPenalty u a1 b) (repeatedOmissionPenalty u a2 b) := by
   unfold repeatedOmissionPenalty ruleFormula rule_ITA_163_1_1
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
-  exact min_mono_right (pos_mul (by show 0 < 10; decide) (pos_sub ha1 hb))
-    (mul_mono_right rate50_nonneg (sub_mono_left h))
+  exact min_mono_right (pos_mul (by show 0 < 10; decide) (pos_excess ha1 hb))
+    (mul_mono_right rate50_nonneg (excess_mono_left ha2 hb h))
 
 theorem repeatedOmissionPenalty_antitone_withheld {u a b1 b2 : Amount}
-    (ha : Pos a) (hb2 : Pos b2) (h : ale b1 b2) :
+    (ha : Pos a) (hb1 : Pos b1) (hb2 : Pos b2) (h : ale b1 b2) :
     ale (repeatedOmissionPenalty u a b2) (repeatedOmissionPenalty u a b1) := by
   unfold repeatedOmissionPenalty ruleFormula rule_ITA_163_1_1
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
-  exact min_mono_right (pos_mul (by show 0 < 10; decide) (pos_sub ha hb2))
-    (mul_mono_right rate50_nonneg (sub_anti_right h))
+  exact min_mono_right (pos_mul (by show 0 < 10; decide) (pos_excess ha hb2))
+    (mul_mono_right rate50_nonneg (excess_anti_right ha hb1 h))
 
 end CaLaw.Rules.Administration

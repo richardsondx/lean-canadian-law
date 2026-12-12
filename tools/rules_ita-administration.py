@@ -601,9 +601,11 @@ DATA = [
         "and B is any amount deducted or withheld under subsection 153(1) "
         "(pilot-ita) that may reasonably be considered to be in respect of "
         "the unreported amount. The typed formula computes lesser(10% x "
-        "unreported, 50% x (understatedTax − withheldTax)) directly as "
-        "written; the s. 257 nil floor, 'may reasonably be considered to be', "
-        "and paras 163(2)(a)-(g) computation of A are named gaps.",
+        "unreported, 50% x excess(understatedTax, withheldTax)), flooring (b) "
+        "at zero via excess to reflect section 257 (negative algebraic formula "
+        "amounts deemed nil), where understatedTax is A and withheldTax is B; "
+        "'may reasonably be considered to be' and paras 163(2)(a)-(g) "
+        "computation of A are named gaps.",
         ["Person is liable to a penalty under subsection 163(1) (pilot-ita)"],
         "The amount of the penalty to which the person is liable under "
         "subsection (1) is equal to the lesser of (a) 10% of the unreported "
@@ -615,7 +617,7 @@ DATA = [
                     "rate": [
                         "5/10",
                         {
-                            "sub": [
+                            "excess": [
                                 {"var": "understatedTax"},
                                 {"var": "withheldTax"},
                             ]
