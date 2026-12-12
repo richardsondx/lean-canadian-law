@@ -470,7 +470,7 @@ def rule_ITA_125_5A : Rule :=
     kind := .definition,
     actor := "the Act",
     statement := "Special rules for business limit, paragraph (a): notwithstanding subsections (2), (3) and (4), where a Canadian-controlled private corporation has more than one taxation year ending in the same calendar year and it is associated in two or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to paragraph (b), an amount equal to the lesser of (i) its business limit determined under subsection (3) or (4) for the first such taxation year and (ii) its business limit determined under subsection (3) or (4) for the particular taxation year. The typed formula carries the lesser.",
-    conditions := [],
+    conditions := ["The corporation is a CCPC that has more than one taxation year ending in the same calendar year", "The corporation is associated in 2 or more of those taxation years with another CCPC that has a taxation year ending in that calendar year", "Applies to each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year", "Subject to paragraph 125(5)(b)"],
     overrides := [
       { kind := .notwithstanding, target := "125(2)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "One quoted phrase carries the three edges to subsections (2), (3) and (4); the full note sits on this first edge." },
       { kind := .notwithstanding, target := "125(3)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "" },
@@ -479,7 +479,7 @@ def rule_ITA_125_5A : Rule :=
     ],
     quote := "where a Canadian-controlled private corporation (in this paragraph referred to as the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in 2 or more of those taxation years with another Canadian-controlled private corporation that has a taxation year ending in that calendar year, the business limit of the first corporation for each taxation year ending in the calendar year in which it is associated with the other corporation that ends after the first such taxation year ending in that calendar year is, subject to the application of paragraph 125(5)(b), an amount equal to the lesser of",
     formula := some (Expr.lesser (Expr.var "blFirst") (Expr.var "blPart")),
-    amounts := [],
+    amounts := [("minimum associated taxation years in calendar year", ⟨2, 1⟩)],
     defLinks := ["ITA-125-7-CCPC", "ITA-125-2"] }
 
 def rule_ITA_125_5B : Rule :=
