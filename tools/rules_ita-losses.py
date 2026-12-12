@@ -1227,22 +1227,39 @@ DATA = [
         "warrant, conversion right) in respect of a share and one of the "
         "main purposes can reasonably be concluded to be avoiding any loss-"
         "deductibility limit, LRE rule (ss. 111(4), (5.1), (5.3), "
-        "251.2(2)), or listed anti-avoidance provision, the taxpayer is "
-        "deemed to be in the same position as if the right were immediate "
-        "and absolute and exercised at that time for determining whether "
-        "control was acquired. 'One of the main purposes' is a judgment "
-        "call (named gap).",
+        "251.2(2)), or listed anti-avoidance provision in paras (a)-(e), "
+        "the taxpayer is deemed to be in the same position as if the right "
+        "were immediate and absolute and exercised at that time both (1) for "
+        "determining whether control was acquired under the listed "
+        "acquisition-of-control rules (including ss. 111, 127, 249(4), "
+        "251.2(2)(a)), and (2) for determining whether a corporation is "
+        "controlled by any other person or group of persons for s. 251.1, "
+        "para (b) of 'investment fund' in s. 251.2(1), paras 251.2(3)(c) "
+        "and (d), and (EN) para 256(7)(i). 'One of the main purposes' is a "
+        "judgment call (named gap). Bilingual divergence: EN includes "
+        "'and 256(7)(i)' in the second branch whereas FR omits 256(7)(i).",
         [
             "Taxpayer acquires a paragraph 251(5)(b) right in respect of a "
             "share",
             "One of the main purposes is avoiding a loss-restriction or "
             "listed anti-avoidance provision",
+            "Bilingual divergence: EN second branch includes paragraph "
+            "256(7)(i) whereas FR omits 256(7)(i)",
         ],
         "the taxpayer is deemed to be in the same position in relation to "
         "the control of the corporation as if the right were immediate and "
         "absolute and as if the taxpayer had exercised the right at that "
         "time for the purpose of determining whether control of a "
-        "corporation has been acquired",
+        "corporation has been acquired for the purposes of subsections "
+        "10(10) and 13(24), section 37, subsections 55(2), 66(11), (11.4) "
+        "and (11.5), 66.5(3), 66.7(10) and (11), section 80, paragraph "
+        "80.04(4)(h), subparagraph 88(1)(c)(vi), paragraph 88(1)(c.3), "
+        "subsections 88(1.1) and (1.2), sections 111 and 127, subsections "
+        "181.1(7), 190.1(6) and 249(4) and paragraph 251.2(2)(a) and in "
+        "determining for the purposes of section 251.1, paragraph (b) of "
+        "the definition investment fund in subsection 251.2(1) and "
+        "paragraphs 251.2(3)(c) and (d) and 256(7)(i) whether a "
+        "corporation is controlled by any other person or group of persons.",
         overrides=[
             E(
                 "deeming",
@@ -1255,7 +1272,22 @@ DATA = [
                 "exercised the right at that time",
                 "Anti-avoidance rule preventing deferred options from "
                 "postponing an acquisition of control under s. 251.2(2)(a).",
-            )
+            ),
+            E(
+                "deeming",
+                "holder of a tax-motivated paragraph 251(5)(b) share right, "
+                "as having exercised the right for control-status tests "
+                "under s. 251.1, s. 251.2(1) 'investment fund' para (b), "
+                "s. 251.2(3)(c)-(d), and EN s. 256(7)(i)",
+                "in determining for the purposes of section 251.1, paragraph "
+                "(b) of the definition investment fund in subsection "
+                "251.2(1) and paragraphs 251.2(3)(c) and (d) and 256(7)(i) "
+                "whether a corporation is controlled by any other person or "
+                "group of persons",
+                "Second branch applies deemed option exercise to ongoing "
+                "control-status determinations (including encoded ITA-251.2-3 "
+                "and EN ITA-256-7; FR omits 256(7)(i)).",
+            ),
         ],
         defLinks=["ITA-111-8-NONCL", "ITA-111-8-NCL", "ITA-111-8-FL"],
     ),
