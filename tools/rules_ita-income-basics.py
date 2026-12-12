@@ -415,7 +415,11 @@ DATA = [
     ),
     rule(
         "ITA-6-16", "6(16)", "6", "exemption", "an individual with employment income",
-        "Notwithstanding s. 6(1), in computing an individual's income for a taxation year from an office or employment, there shall not be included any amount received or enjoyed by the individual in respect of, in the course of or because of the individual's office or employment that is the value of a benefit relating to, or an allowance (not in excess of a reasonable amount) in respect of expenses incurred by the individual for, the disability-related purposes the subsection lists, beginning with the transportation of the individual. Only the exclusion rule is encoded; the subsection's full list is in the provision and in the s. 6(17) definitions, which are not encoded.",
+        "Notwithstanding s. 6(1), in computing an individual's income for a taxation year from an office or employment, there shall not be included any amount received or enjoyed by the individual in respect of, in the course of or because of the individual's office or employment that is the value of a benefit relating to, or an allowance (not in excess of a reasonable amount) in respect of expenses incurred by the individual for, (a) transportation between the individual's ordinary place of residence and work location (including parking near that location) where blind or mobility-impaired under s. 118.3 (or would be but for para. 118.3(1)(c)), or (b) an attendant to assist in performing the individual's duties where eligible under s. 118.3 (or would be but for para. 118.3(1)(c)). Only the exclusion rule is encoded; s. 118.3 is outside this block and not encoded.",
+        conditions=[
+            "if an allowance, the amount does not exceed a reasonable amount",
+            "either (a) transportation between ordinary residence and work location (including parking near that location) where blind or eligible under s. 118.3 (or but for para. 118.3(1)(c)) because of mobility impairment, or (b) an attendant assisting in performing duties where eligible under s. 118.3 (or but for para. 118.3(1)(c))",
+        ],
         overrides=[
             edge("notwithstanding", "6(1)", "Notwithstanding subsection 6(1),",
                  "the edge aims at s. 6(1) as a whole; this slice encodes s. 6(1) paragraph by paragraph, so the target is marked unencoded."),
