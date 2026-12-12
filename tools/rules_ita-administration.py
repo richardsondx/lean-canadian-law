@@ -656,17 +656,6 @@ DATA = [
         ],
         "If the return of a taxpayer’s income for a taxation year has been "
         "made within 3 years from the end of the year, the Minister",
-        overrides=[
-            E(
-                "exception",
-                "152(4)",
-                "if that subsection were read without reference to paragraph "
-                "152(4)(a)",
-                "Modifies the s. 152(4) assessment period for refund "
-                "applications by excluding paragraph 152(4)(a) "
-                "(misrepresentation, fraud, or waiver).",
-            )
-        ],
         amounts=[
             ["3 years from year-end filing deadline for refunds", 3, 1]
         ],

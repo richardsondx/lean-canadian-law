@@ -247,9 +247,7 @@ def rule_ITA_164_1 : Rule :=
     actor := "the Minister",
     statement := "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister (a) may (discretionary power) refund qualifying pre-assessment refundable credits (ss. 127.1, 125.4–125.6) and on or after assessment refund any remaining overpayment, and (b) shall (mandatory duty) with all due dispatch make the post-assessment overpayment refund if the taxpayer applies in writing within the Minister's subsection 152(4) assessment period (reading s. 152(4) without paragraph 152(4)(a)). 'With all due dispatch' and unencoded overpayment/credit definitions (ss. 164(7), 127.1, 125.4-125.6) are named gaps.",
     conditions := ["Return of income for the taxation year is filed within 3 years from the end of the year", "Mandatory refund under para (b) requires written application within the s. 152(4) period (excluding para (4)(a))"],
-    overrides := [
-      { kind := .exception, target := "152(4)", targetEncoded := true, words := "if that subsection were read without reference to paragraph 152(4)(a)", note := "Modifies the s. 152(4) assessment period for refund applications by excluding paragraph 152(4)(a) (misrepresentation, fraud, or waiver)." },
-    ],
+    overrides := [],
     quote := "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister",
     formula := none,
     amounts := [("3 years from year-end filing deadline for refunds", ⟨3, 1⟩)],
