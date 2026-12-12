@@ -1605,7 +1605,7 @@ DATA += [
     ),
     rule(
         "DIV-112-2.6-EXEMPT", "112", "112(2.6)", "definition", "the Act",
-        "For subsections 112(2.6) and 112(2.4), 'exempt share' means (a) a prescribed share, (b) a share issued before 5:00 p.m. EST November 27, 1986 (other than issuer-held or pre-committed subscription shares), or (c) a financial-difficulty share in paragraph (e) of 'term preferred share' during its applicable period.",
+        "For subsections 112(2.6) and 112(2.4), 'exempt share' means (a) a prescribed share, (b) a share issued before 5:00 p.m. EST November 27, 1986, other than a share held at that time (i) by the issuer or (ii) by any person or partnership where the issuer may become entitled to receive any amount after that time by way of subscription proceeds or contribution of capital with respect to that share pursuant to an agreement made before that time, or (c) a financial-difficulty share in paragraph (e) of 'term preferred share' during its applicable period.",
         "exempt share means (a) a prescribed share,",
         defLinks=["DIV-248-PRESCRIBED", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-112-2.6-ISSUER", "DIV-248-PERSON", "DIV-248-DIVIDEND"],
     ),
