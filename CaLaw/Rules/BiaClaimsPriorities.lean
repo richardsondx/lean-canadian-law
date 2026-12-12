@@ -553,8 +553,8 @@ def rule_BIA_113_2 : Rule :=
     sectionLabel := "113",
     kind := .prohibition,
     actor := "the trustee",
-    statement := "The vote of the trustee, or of its partner, clerk or legal counsel or the counsel's clerk, as proxyholder, is not counted on a resolution affecting the trustee's remuneration or conduct.",
-    conditions := ["The resolution affects the remuneration or conduct of the trustee"],
+    statement := "The vote of the trustee, or of its partner, clerk or legal counsel or the counsel's clerk, as proxyholder for a creditor, is not counted on a resolution affecting the trustee's remuneration or conduct.",
+    conditions := ["The vote is cast as proxyholder for a creditor", "The resolution affects the remuneration or conduct of the trustee"],
     overrides := [
       { kind := .exception, target := "113(1)", targetEncoded := true, words := "shall not be counted in respect of any resolution affecting the remuneration or conduct of the trustee", note := "" },
     ],

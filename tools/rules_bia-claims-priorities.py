@@ -382,9 +382,11 @@ DATA += [
       "the trustee may vote as a creditor at any meeting of creditors"),
     R("BIA-113-2", "113(2)", "113", "prohibition", "the trustee",
       "The vote of the trustee, or of its partner, clerk or legal counsel "
-      "or the counsel's clerk, as proxyholder, is not counted on a "
-      "resolution affecting the trustee's remuneration or conduct.",
-      ["The resolution affects the remuneration or conduct of the "
+      "or the counsel's clerk, as proxyholder for a creditor, is not "
+      "counted on a resolution affecting the trustee's remuneration or "
+      "conduct.",
+      ["The vote is cast as proxyholder for a creditor",
+       "The resolution affects the remuneration or conduct of the "
        "trustee"],
       "shall not be counted in respect of any resolution affecting the "
       "remuneration or conduct of the trustee",
