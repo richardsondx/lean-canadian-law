@@ -1562,15 +1562,19 @@ DATA = [
       "an individual engaging in a back-to-back loan or transfer through a "
       "third party",
       "Where an individual lends or transfers property to another person and "
-      "that property (or substituted property) is lent or transferred by a "
-      "third party to or for a specified person (or the original transfer/loan "
-      "was on condition of such a third-party loan/transfer): (c) for "
-      "sections 74.1 to 74.4, the third party's loan or transfer is deemed "
-      "made by the individual to or for the specified person; and (d) for "
-      "subsection 74.5(1), consideration received by the third party is "
-      "deemed received by the individual.",
+      "(a) that property (or substituted property) is lent or transferred by "
+      "a third party to or for a specified person, or (b) the original "
+      "transfer/loan was on condition that property (EN: 'property'; FR: 'ce "
+      "bien', that same property — bilingual divergence recorded in "
+      "conditions) be lent or transferred by a third party to or for a "
+      "specified person: (c) for sections 74.1 to 74.4, the third party's "
+      "loan or transfer is deemed made by the individual to or for the "
+      "specified person; and (d) for subsection 74.5(1), consideration "
+      "received by the third party is deemed received by the individual.",
       ["Back-to-back or conditional loan/transfer via a third party to or "
-       "for a specified person"],
+       "for a specified person",
+       "Bilingual divergence in paragraph 74.5(6)(b): EN reaches 'property' "
+       "(any property), whereas FR reads 'ce bien' (that same property only)"],
       "Where an individual has lent or transferred property (a) to another "
       "person and that property, or property substituted therefor, is lent or "
       "transferred by any person (in this subsection referred to as a “third "
