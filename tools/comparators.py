@@ -61,6 +61,14 @@ Scope limits, stated plainly:
     branch rules sharing one text are the known shape. On the
     Canada Workers Benefit block the reverse check is clean
     (see results/seeded-defects-2026-12-09.json).
+  - C2 groups formulas by the selected XML packet, so when a
+    standalone cap provision (e.g., EI ss. 96(8.9), 96(8.93),
+    96(8.96), whose formula is the literal 1000) caps a
+    companion calculation encoded in a separate subsection
+    (EI-96-8-7, EI-96-8-91, EI-96-8-94, which compute the
+    lesser of 1000 and the premium difference), C2 cannot see
+    the companion lesser across packets and emits a `cap`
+    warning on the standalone cap subsection.
 
 Usage:
   python3 tools/comparators.py --rules results/stage1-cwb-rules.json \
@@ -157,10 +165,11 @@ EN_PATTERNS = [
     ("cap", r"lesser of \${A}\b"),
     ("cap", r"lesser of (?:(?!\$)[^.;]){0,90}\${A}\b"),
     ("cap", r"not exceeding \${A}\b"),
+    ("cap", r"\bnot (?:to )?exceed \${A}\b"),
     ("cap", r"not more than \${A}\b"),
     ("cap", r"maximum of \${A}\b"),
     ("excess-base", r"exceeds \${A}\b"),
-    ("excess-base", r"exceed \${A}\b"),
+    ("excess-base", r"(?<!\bnot )(?<!\bnot to )exceed \${A}\b"),
     ("excess-base", r"in excess of \${A}\b"),
     ("excess-base", r"excess over \${A}\b"),
     ("floor-value", r"greater of \${A}\b"),
