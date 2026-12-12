@@ -128,6 +128,8 @@ a single rule, in this order:
    Forty-eight hours with no progress event releases the claim,
    and the block reopens. Post progress on the claim issue as
    you work, so the record shows it.
+6. One person may hold at most two live block claims at a
+   time. A third claim filed while two are live is declined.
 
 ## 4. Count the definition closure, and size the block
 
@@ -224,7 +226,17 @@ actor, statement, conditions, overrides, quote), against the
 full provision, and returns a verdict list: for each field,
 right or wrong, and for each wrong field, what the source says
 instead. It also checks the draft against the golden cases from
-step 5. Apply every correction it sustains, re-render, and have
+step 5. It works through docs/error-patterns.md as a checklist,
+in this order: rule kinds first (a gate is not an exemption, a
+saving is not a condition), definition links in both directions
+(a used term unlinked, and a link no rule uses), override
+edges, formula floors (the local amount-if-any words and the
+Act's general nil-floor section), comparators and the formula's
+own literals against the text, a statement that narrows its own
+conditions, a bilingual divergence recorded instead of silently
+encoded from one language, every cited subsection verified
+against the text, and repeated carve-outs checked in every
+parallel branch. Apply every correction it sustains, re-render, and have
 the corrected rules re-judged by the same separate reader.
 Count the corrections by field; the pull request reports them.
 Derive every number from the verdict list itself: count the
@@ -308,4 +320,25 @@ request:
    waitlist or to a competing pull request. Pull requests are
    reviewed first in, first out once they pass the mechanical
    gate (CI green, claim ID named, statement hash matching).
+
+## 10. Pre-flight, before you open the pull request
+
+Check each line. If any line fails, fix it and re-run the
+checks in step 8 before opening the pull request.
+
+1. The statement hash is identical in the claim, the pull
+   request body, and the end of the block's registry note.
+2. Every field of the pull request template is filled. A blank
+   field is a review comment waiting to happen.
+3. Every tally is counted from the verdict list and the
+   results file, never written from memory, and the sustained,
+   applied, and not sustained lists add up and agree with each
+   other and with the registry note.
+4. The registry entry is set from the scan outputs pasted in
+   the pull request: status, holder, date, counts, and the
+   comparators, boundary, and properties fields.
+5. The rendered slice ends with its closing section, built
+   into the generator, never appended to the rendered file.
+6. The branch starts from current main and does not build on
+   another unmerged pull request.
 ```
