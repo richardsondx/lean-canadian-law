@@ -481,22 +481,22 @@ DATA = [
         ],
     ),
     R(
-        "ITA-215-6",
+        "ITA-215-6A",
         "215(6)",
         "215",
         "duty",
-        "a payer who failed to deduct or withhold Part XIII tax as required by "
+        "a person who failed to deduct or withhold an amount required by "
         "section 215",
-        "Where a person has failed to deduct or withhold any amount required "
-        "by section 215 from an amount paid or credited (or deemed paid or "
-        "credited) to a non-resident, that person is liable to pay as Part "
-        "XIII tax on behalf of the non-resident the whole unwithheld amount, "
-        "and is entitled (permission) to deduct, withhold from future "
-        "payments, or otherwise recover that tax from the non-resident (prose "
+        "Where a person has failed to deduct or withhold any amount as "
+        "required by section 215 from an amount paid or credited (or deemed "
+        "paid or credited) to a non-resident person, that person is liable to "
+        "pay as Part XIII tax on behalf of the non-resident person the whole "
+        "of the amount that should have been deducted or withheld (prose "
         "conditions marked debt).",
         [
             "Person failed to deduct or withhold an amount required by "
-            "section 215"
+            "section 215 from an amount paid or credited (or deemed paid or "
+            "credited) to a non-resident person"
         ],
         "Where a person has failed to deduct or withhold any amount as "
         "required by this section from an amount paid or credited or deemed to "
@@ -504,6 +504,31 @@ DATA = [
         "liable to pay as tax under this Part on behalf of the non-resident "
         "person the whole of the amount that should have been deducted or "
         "withheld,",
+    ),
+    R(
+        "ITA-215-6B",
+        "215(6)",
+        "215",
+        "permission",
+        "a person who failed to deduct or withhold under section 215 and paid "
+        "Part XIII tax on behalf of the non-resident person",
+        "Where a person liable under subsection 215(6) has paid Part XIII "
+        "tax on behalf of the non-resident person, that person is entitled "
+        "to deduct or withhold from any amount paid or credited by that "
+        "person to the non-resident person, or otherwise recover from the "
+        "non-resident person, any amount paid by that person as Part XIII "
+        "tax on behalf thereof (prose conditions marked debt).",
+        [
+            "Person failed to deduct or withhold an amount required by "
+            "section 215 from an amount paid or credited (or deemed paid or "
+            "credited) to a non-resident person",
+            "Recovery is limited to any amount paid by that person as Part XIII "
+            "tax on behalf of the non-resident person",
+        ],
+        "and is entitled to deduct or withhold from any amount paid or "
+        "credited by that person to the non-resident person or otherwise "
+        "recover from the non-resident person any amount paid by that person "
+        "as tax under this Part on behalf thereof.",
     ),
     R(
         "ITA-216-1",

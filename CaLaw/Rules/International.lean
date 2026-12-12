@@ -221,18 +221,33 @@ def rule_ITA_215_1 : Rule := {
   quote := "the person shall, notwithstanding any agreement or law to the contrary, deduct or withhold from it the amount of the tax and forthwith remit that amount to the Receiver General on behalf of the non-resident person on account of the tax and shall submit with the remittance a statement in prescribed form."
 }
 
-def rule_ITA_215_6 : Rule := {
-  id := "ITA-215-6"
+def rule_ITA_215_6A : Rule := {
+  id := "ITA-215-6A"
   provision := "215(6)"
   sectionLabel := "215"
   kind := .duty
-  actor := "a payer who failed to deduct or withhold Part XIII tax as required by section 215"
-  statement := "Where a person has failed to deduct or withhold any amount required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident, that person is liable to pay as Part XIII tax on behalf of the non-resident the whole unwithheld amount, and is entitled (permission) to deduct, withhold from future payments, or otherwise recover that tax from the non-resident (prose conditions marked debt)."
+  actor := "a person who failed to deduct or withhold an amount required by section 215"
+  statement := "Where a person has failed to deduct or withhold any amount as required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident person, that person is liable to pay as Part XIII tax on behalf of the non-resident person the whole of the amount that should have been deducted or withheld (prose conditions marked debt)."
   conditions := [
-    "Person failed to deduct or withhold an amount required by section 215",
+    "Person failed to deduct or withhold an amount required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident person",
   ]
   overrides := []
   quote := "Where a person has failed to deduct or withhold any amount as required by this section from an amount paid or credited or deemed to have been paid or credited to a non-resident person, that person is liable to pay as tax under this Part on behalf of the non-resident person the whole of the amount that should have been deducted or withheld,"
+}
+
+def rule_ITA_215_6B : Rule := {
+  id := "ITA-215-6B"
+  provision := "215(6)"
+  sectionLabel := "215"
+  kind := .permission
+  actor := "a person who failed to deduct or withhold under section 215 and paid Part XIII tax on behalf of the non-resident person"
+  statement := "Where a person liable under subsection 215(6) has paid Part XIII tax on behalf of the non-resident person, that person is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person, or otherwise recover from the non-resident person, any amount paid by that person as Part XIII tax on behalf thereof (prose conditions marked debt)."
+  conditions := [
+    "Person failed to deduct or withhold an amount required by section 215 from an amount paid or credited (or deemed paid or credited) to a non-resident person",
+    "Recovery is limited to any amount paid by that person as Part XIII tax on behalf of the non-resident person",
+  ]
+  overrides := []
+  quote := "and is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person or otherwise recover from the non-resident person any amount paid by that person as tax under this Part on behalf thereof."
 }
 
 def rule_ITA_216_1 : Rule := {
@@ -586,7 +601,7 @@ def rule_ITA_113_1_C : Rule := {
   defLinks := ["ITA-95-1-FA", "ITA-95-1-RTF"]
 }
 
-def rules : List Rule := [rule_ITA_212_1, rule_ITA_212_2, rule_ITA_212_5, rule_ITA_212_5_1, rule_ITA_212_13_1, rule_ITA_212_13_2, rule_ITA_212_1_1, rule_ITA_212_1_1_1, rule_ITA_214_1, rule_ITA_214_3, rule_ITA_215_1, rule_ITA_215_6, rule_ITA_216_1, rule_ITA_217_2, rule_ITA_218_3_2, rule_ITA_90_1, rule_ITA_90_6, rule_ITA_91_1, rule_ITA_91_4, rule_ITA_91_5, rule_ITA_92_1, rule_ITA_93_1, rule_ITA_95_1_FA, rule_ITA_95_1_CFA, rule_ITA_95_1_RTF, rule_ITA_95_1_FAPI, rule_ITA_95_4_DEP, rule_ITA_95_4_EP, rule_ITA_113_1_AD, rule_ITA_113_1_A1, rule_ITA_113_1_B, rule_ITA_113_1_C]
+def rules : List Rule := [rule_ITA_212_1, rule_ITA_212_2, rule_ITA_212_5, rule_ITA_212_5_1, rule_ITA_212_13_1, rule_ITA_212_13_2, rule_ITA_212_1_1, rule_ITA_212_1_1_1, rule_ITA_214_1, rule_ITA_214_3, rule_ITA_215_1, rule_ITA_215_6A, rule_ITA_215_6B, rule_ITA_216_1, rule_ITA_217_2, rule_ITA_218_3_2, rule_ITA_90_1, rule_ITA_90_6, rule_ITA_91_1, rule_ITA_91_4, rule_ITA_91_5, rule_ITA_92_1, rule_ITA_93_1, rule_ITA_95_1_FA, rule_ITA_95_1_CFA, rule_ITA_95_1_RTF, rule_ITA_95_1_FAPI, rule_ITA_95_4_DEP, rule_ITA_95_4_EP, rule_ITA_113_1_AD, rule_ITA_113_1_A1, rule_ITA_113_1_B, rule_ITA_113_1_C]
 
 def internationalRules : List Rule := rules
 
