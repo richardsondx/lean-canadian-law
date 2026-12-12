@@ -776,11 +776,13 @@ DATA = [
     ),
     rule(
         "ITA-56-6", "56(6)", "56", "definition", TAXPAYER,
-        "There shall be included in computing a taxpayer's income for a taxation year the total of all amounts each of which is a benefit paid under s. 4 of the Universal Child Care Benefit Act that is received in the taxation year by the taxpayer, or by the taxpayer's cohabiting spouse or common-law partner (within the meaning assigned by s. 122.6) in the attribution case the paragraph describes. The s. 56(6.1) designation, which lets a taxpayer without a cohabiting spouse or common-law partner designate the total to a dependant, is not encoded. The Universal Child Care Benefit Act is repealed for current benefits; the inclusion stands in the consolidated Act for amounts still received under it.",
+        "There shall be included in computing a taxpayer's income for a taxation year the total of all amounts each of which is a benefit paid under s. 4 of the Universal Child Care Benefit Act that is received in the taxation year by (a) the taxpayer (if the taxpayer has no cohabiting spouse or common-law partner under s. 122.6 at year-end and makes no s. 56(6.1) designation, or if the cohabiting spouse or common-law partner's income for the year is equal to or greater than the taxpayer's income), (b) the taxpayer's cohabiting spouse or common-law partner at year-end (if that person's income for the year is greater than the taxpayer's income), or (c) an individual who makes a s. 56(6.1) designation in respect of the taxpayer for the year. Section 56(6.1) itself is not encoded. The Universal Child Care Benefit Act is repealed for current benefits; the inclusion stands in the consolidated Act for amounts still received under it.",
         conditions=[
-            "the benefit is paid under s. 4 of the Universal Child Care Benefit Act and received in the year",
-            "branch (a)(ii): the taxpayer's cohabiting spouse or common-law partner received the amount and that person's income for the year is equal to or greater than the taxpayer's income for the year",
-            "branch (b): the taxpayer's cohabiting spouse or common-law partner at the end of the taxation year received the amount and that person's income for the taxation year is greater than the taxpayer's income for the taxation year",
+            "the benefit is paid under s. 4 of the Universal Child Care Benefit Act and received in the taxation year",
+            "branch (a)(i): received by the taxpayer, who does not have a cohabiting spouse or common-law partner (within the meaning of s. 122.6) at the end of the year and does not make a designation under s. 56(6.1) for the year",
+            "branch (a)(ii): received by the taxpayer, and the income for the year of the taxpayer's cohabiting spouse or common-law partner at the end of the year is equal to or greater than the taxpayer's income for the year",
+            "branch (b): received by the taxpayer's cohabiting spouse or common-law partner at the end of the taxation year, whose income for the year is greater than the taxpayer's income for the year",
+            "branch (c): received by an individual who makes a designation under s. 56(6.1) in respect of the taxpayer for the taxation year",
         ],
         quote="There shall be included in computing the income of a taxpayer for a taxation year the total of all amounts each of which is a benefit paid under section 4 of the Universal Child Care Benefit Act that is received in the taxation year by",
     ),
