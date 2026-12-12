@@ -802,10 +802,10 @@ DATA = [
     ),
     rule(
         "ETA-SCH9-P3-3", "Sch. IX, Part III(3)", "Sch. IX, Part III", "definition", "the Act",
-        "Participating-province greatest-proportion fallback for intangible personal property: subject to Part III s. 2, where the Canadian real property, TPP, services, or Canadian rights are primarily in the participating provinces — and if place of negotiation is outside Canada, (a)-(c) all or substantially all of the real property/TPP/services are in Canada, or (d)(ii) the property cannot be used otherwise than exclusively in Canada — the supply is made in the participating province with the greatest proportion.",
+        "Participating-province greatest-proportion fallback for intangible personal property: subject to Part III s. 2, where (a)-(c) the real property situated in Canada, TPP ordinarily located in Canada, or services to be performed in Canada are primarily in the participating provinces, or (d)(i) the Canadian rights in respect of the IPP cannot be used otherwise than primarily in the participating provinces — and if place of negotiation is outside Canada, (a)-(c) all or substantially all of the real property/TPP/services are in Canada, or (d)(ii) the property cannot be used otherwise than exclusively in Canada — the supply is made in the participating province with the greatest proportion of the real property situated in the participating provinces, TPP ordinarily located in the participating provinces, services to be performed in the participating provinces (bilingual divergence: FR reads 'des services à exécuter au Canada'), or Canadian rights that can be used only in the participating provinces.",
         conditions=[
             "subject to Schedule IX Part III s. 2",
-            "Canadian real property, TPP, services, or Canadian rights are primarily in participating provinces",
+            "(a)-(c) Canadian real property/TPP/services are primarily in participating provinces, or (d)(i) Canadian rights cannot be used otherwise than primarily in participating provinces",
             "if place of negotiation is outside Canada: for (a)-(c) all or substantially all real property/TPP/services are in Canada; for (d)(ii) the property cannot be used otherwise than exclusively in Canada",
         ],
         overrides=[
