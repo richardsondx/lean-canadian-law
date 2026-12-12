@@ -2854,12 +2854,18 @@ DATA += [
       "or order a party to it or any person privy to it, or all of them, to "
       "pay the estate the difference between the value of the consideration "
       "received by the debtor and the value of the consideration given by "
-      "the debtor, if paragraph (a) or (b) is met. The payment measure is "
-      "typed as given minus received, with no floor: the rule applies only "
-      "to a transfer at undervalue, where the consideration given exceeds "
-      "the consideration received, so the difference is positive and the "
-      "text carries no floor words; the text names the two values in the "
-      "other order. Transfer at undervalue (s. 2) is not encoded.",
+      "the debtor, if paragraph (a) or (b) is met. Bilingual divergence: EN "
+      "authorizes ordering a party or privy ('or all of those persons', "
+      "omitting the debtor) to pay, whereas FR ('ordonner que le débiteur "
+      "verse à l'actif, seul ou avec l'ensemble ou certaines des parties ou "
+      "personnes intéressées par l'opération') orders the debtor to pay "
+      "alone or together with all or some of the parties or privy persons. "
+      "The payment measure is typed as given minus received, with no floor: "
+      "the rule applies only to a transfer at undervalue, where the "
+      "consideration given exceeds the consideration received, so the "
+      "difference is positive and the text carries no floor words; the text "
+      "names the two values in the other order. Transfer at undervalue "
+      "(s. 2) is not encoded.",
       ["Application by the trustee",
        "The transaction is a transfer at undervalue",
        "Paragraph (a) or (b) is met"],
