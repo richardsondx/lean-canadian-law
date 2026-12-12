@@ -368,3 +368,29 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause
+
+A rule's `statement` summarizes an enumerated multi-subclause branch
+under a narrower umbrella phrase generalized from adjacent limbs,
+while dropping subclauses whose character differs—especially when a
+subclause pulls in its substance by cross-referencing an earlier
+clause rather than repeating the words inline. Instance: Income Tax
+Act s. 37(8)(a)(ii)(B) (`ITA-37-8` in `ita-sred`, Finding #374,
+PR #384), where `statement` described the proxy-method branch as
+`"the listed current expenditures, including"` salary or wages,
+materials, and 1/2 of certain lease expenditures—labeling the whole
+branch as `"current"` and omitting both subclause `37(8)(a)(ii)(B)(III)`
+(`"an expenditure described in subclause (A)(III)"` / `"une dépense
+visée à la subdivision (A)(III)"`, which incorporates capital
+expenditures for premises, facilities or equipment other than general
+purpose office equipment or furniture) and subclause
+`37(8)(a)(ii)(B)(II)` (directly undertaken Canadian SR&ED contract
+expenditures, also not limited to current nature). Check: no
+complete mechanical form. Trigger and number accounting check only
+whether the `1/2` fraction and deeming words appear, not whether an
+umbrella label in `statement` mischaracterizes mixed current and
+capital subclauses; second reading must dereference every
+cross-referenced subclause (`"described in subclause ..."` /
+`"visée à la subdivision ..."`) and verify every limb `(I)`–`(N)`
+individually against both official texts.
