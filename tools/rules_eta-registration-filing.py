@@ -774,6 +774,11 @@ DATA = [
     rule(
         "RF-225-5", "225(5)", "225", "prohibition", "a registrant making an exempt sale of a residential complex",
         "No post-transfer ITC on exempt sale of residential complex: where a registrant makes an exempt supply by way of sale of a residential complex, the registrant shall not claim an ITC in respect of (a) the last acquisition of the complex or (b) an improvement acquired, imported, or brought into a participating province after last acquisition, in a return filed on or after the day the registrant transfers ownership or possession of the complex to the recipient.",
+        conditions=[
+            "registrant makes an exempt supply by way of sale of a residential complex",
+            "ITC relates to (a) the last acquisition of the complex or (b) an improvement to the complex acquired, imported, or brought into a participating province after last acquisition",
+            "claimed in a return filed on or after the day the registrant transfers ownership or possession of the complex to the recipient",
+        ],
         overrides=[
             edge("exception", "225(1)", "the registrant shall not claim an input tax credit in respect of",
                  "bars post-transfer ITC claims in B relating to an exempt sale of a residential complex"),
