@@ -1771,7 +1771,7 @@ DATA += [
     ),
     rule(
         "DIV-112-3.32", "112", "112(3.32)", "exemption", "trust",
-        "A qualified taxable dividend designated under s. 104(19) by a trust to a corporate, partnership or trust beneficiary is excluded from paragraph 112(3.2)(b) or (3.3)(b) if the trust establishes it was received by an individual (other than a trust) OR met the <=5% ownership and 365-day holding conditions.",
+        "A qualified taxable dividend designated under s. 104(19) by a trust to a corporate, partnership or trust beneficiary is excluded from paragraph 112(3.2)(b) or (3.3)(b) if the trust establishes that the dividend was received by an individual (other than a trust) OR that (a) it was received when the trust, the beneficiary, and persons with whom the beneficiary was not dealing at arm's length did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the trust owned throughout the 365-day period ending immediately before the disposition.",
         "A qualified dividend that is a taxable dividend received on the share and that is designated under subsection 104(19) by the trust in respect of a beneficiary that was a corporation, partnership or trust, shall not be included under paragraph (3.2)(b) or (3.3)(b) if the trust establishes",
         overrides=[
             ov("exception", "112(3.2)", "shall not be included under paragraph (3.2)(b) or (3.3)(b)", "individual look-through and 5%/365-day safe harbour for s. 112(3.2)(b)"),
@@ -1796,7 +1796,7 @@ DATA += [
     ),
     rule(
         "DIV-112-4.01", "112", "112(4.01)", "exemption", "taxpayer disposing of non-capital-property share",
-        "A qualified dividend is excluded from paragraph 112(4)(a), (b) or (c) if the taxpayer establishes <=5% aggregate ownership when received and continuous 365-day ownership ending immediately before disposition.",
+        "A qualified dividend is excluded from paragraph 112(4)(a), (b) or (c) if the taxpayer establishes that (a) it was received when the taxpayer and persons with whom the taxpayer was not dealing at arm's length did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the taxpayer owned throughout the 365-day period ending immediately before the disposition.",
         "A qualified dividend shall not be included in the total determined under paragraph (4)(a), (b) or (c) if the taxpayer establishes that",
         overrides=[
             ov("exception", "112(4)", "shall not be included in the total determined under paragraph (4)(a), (b) or (c)", "5%/365-day safe harbour for s. 112(4) non-capital share stop-loss"),
@@ -1815,7 +1815,7 @@ DATA += [
     ),
     rule(
         "DIV-112-4.11", "112", "112(4.11)", "exemption", "shareholder holding shares as inventory",
-        "A qualified dividend is excluded from paragraph 112(4.1)(a), (b) or (c) if the shareholder establishes <=5% aggregate ownership when received and continuous 365-day holding ending at the valuation time.",
+        "A qualified dividend is excluded from paragraph 112(4.1)(a), (b) or (c) if the shareholder establishes that (a) it was received while the shareholder and persons with whom the shareholder was not dealing at arm's length did not hold in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) it was received on a share that the shareholder held throughout the 365-day period ending at the time referred to in subsection 112(4.1).",
         "A qualified dividend shall not be included in the total determined under paragraph (4.1)(a), (b) or (c) if the shareholder establishes that",
         overrides=[
             ov("exception", "112(4.1)", "shall not be included in the total determined under paragraph (4.1)(a), (b) or (c)", "5%/365-day safe harbour for inventory FMV dividend add-back"),
