@@ -3208,8 +3208,11 @@ DATA += [
          "A saving.")]),
     R("BIA-101-5", "101(5)", "101", "definition", "the Act",
       "For 101(2), the directors bear the onus of proving (a) the "
-      "corporation was not insolvent and not rendered insolvent, or (b) "
-      "they had reasonable grounds to believe so.",
+      "corporation was not insolvent at the time the transaction "
+      "occurred and the transaction did not render it insolvent, or (b) "
+      "they had reasonable grounds to believe that the transaction was "
+      "occurring when the corporation was not insolvent or that it would "
+      "not render the corporation insolvent.",
       ["The proceeding is under 101(2)"],
       "lies on the directors."),
     R("BIA-101-5.1", "101(5.1)", "101", "definition", "the Act",

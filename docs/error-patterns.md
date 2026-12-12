@@ -368,3 +368,26 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+### 28. Anaphoric shorthand flips a statutory connective across parallel limbs
+
+A rule's `statement` replaces a later paragraph's spelled-out limbs
+with an anaphoric shorthand (`"believe so"`, `"otherwise"`, `"the
+contrary"`) whose antecedent in an earlier paragraph uses a
+different boolean connective (`and` vs. `or`), silently inverting the
+second limb's logic and narrowing a statutory condition or defence
+beyond the enacted text (a connective-inversion counterpart to
+Pattern 23). Instance: Bankruptcy and Insolvency Act `s. 101(5)`
+(`BIA-101-5` in `bia-property-exemptions`, Finding #511, fixed in
+PR #519). Paragraph `(a)` requires directors to prove the corporation
+`"was not insolvent ... and ... did not render the corporation
+insolvent"` (`"n’était pas insolvable ... et ... ne la rendait pas
+insolvable"`), whereas paragraph `(b)` requires reasonable grounds to
+believe it `"was not insolvent or ... would not render the
+corporation insolvent"` (`"n’était pas insolvable ou ne la rendait
+pas insolvable"`). Summarizing `(b)` as `"or (b) they had reasonable
+grounds to believe so"` made `"believe so"` inherit `(a)`'s
+conjunction instead of `(b)`'s disjunction. Check: no mechanical
+form; quote and trigger accounting pass on prose rules. The second
+reading must resolve every anaphoric shorthand (`"so"`,
+`"otherwise"`, `"the contrary"`) against each limb's `and`/`or`
+(`et`/`ou`) connective in both English and French statutory texts.
