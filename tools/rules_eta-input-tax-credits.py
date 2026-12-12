@@ -169,7 +169,7 @@ DATA = [
     ),
     rule(
         "ITC-123-BTC-A", "123(1)", "123", "definition", "the Act",
-        "In section 121, Part IX and Schedules V to X, “basic tax content” at a particular time of property of a person means, under paragraph (a) (except where paragraph (b) applies for property brought into a participating province), (A - B) × C, where A is the total of (i) tax payable on last acquisition/importation, (ii) tax payable on subsequent improvements, (iii) notional s. 165 tax absent s. 153(4)/167/167.11/exclusive commercial use, (iv) notional ss. 218/218.1/Div. IV.1 tax absent exclusive commercial use, and (v) SLFI D × E × F / G adjustments; B is the total of exempt tax, SLFI provincial tax under s. 165(2)/212.1, and non-ITC rebates/refunds/remissions recoverable (or that would have been recoverable if acquired exclusively for non-commercial activities); and C is the lesser of 1 and the ratio H/I (FMV at the particular time divided by total original consideration/s. 215 value plus subsequent improvement consideration/value). Note: the ratio H/I is passed as variable fmvToCostRatio because Expr does not divide by a variable.",
+        "In section 121, Part IX and Schedules V to X, “basic tax content” at a particular time of property of a person means, under paragraph (a) (except where paragraph (b) applies for property brought into a participating province), (A - B) × C (floored at nil by section 125), where A is the total of (i) tax payable on last acquisition/importation, (ii) tax payable on subsequent improvements, (iii) notional s. 165 tax absent s. 153(4)/167/167.11/exclusive commercial use, (iv) notional ss. 218/218.1/Div. IV.1 tax absent exclusive commercial use, and (v) SLFI D × E × F / G adjustments; B is the total of exempt tax, SLFI provincial tax under s. 165(2)/212.1, and non-ITC rebates/refunds/remissions recoverable (or that would have been recoverable if acquired exclusively for non-commercial activities); and C is the lesser of 1 and the ratio H/I (FMV at the particular time divided by total original consideration/s. 215 value plus subsequent improvement consideration/value). Note: the ratio H/I is passed as variable fmvToCostRatio because Expr does not divide by a variable.",
         conditions=[
             "except where paragraph (b) applies (property brought into a participating province under s. 220.05)",
             "A = sum of (i)-(v): actual tax on last acquisition/importation and improvements, notional s. 165 and ss. 218/218.1/Div. IV.1 tax, plus SLFI D × E × F / G amounts",
@@ -180,7 +180,7 @@ DATA = [
             edge("exception", "123(1)", "except where paragraph (b) applies", "Paragraph (a) yields to paragraph (b) when property was brought into a participating province under s. 220.05."),
         ],
         quote="basic tax content , at a particular time, of property of a person means (a) except where paragraph (b) applies, the amount determined by the formula (A - B) × C",
-        formula=mul(sub(var("btcTaxTotalA"), var("btcRecoverableB")), lesser(lit(1), var("fmvToCostRatio"))),
+        formula=greater(lit(0), mul(sub(var("btcTaxTotalA"), var("btcRecoverableB")), lesser(lit(1), var("fmvToCostRatio")))),
         amounts=[("depreciation factor cap", 1, 1)],
         def_links=["ITC-123-PROPERTY", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION", "ITC-123-SUPPLY"],
     ),
@@ -225,7 +225,7 @@ DATA = [
     ),
     rule(
         "ITC-123-BTC-B", "123(1)", "123", "definition", "the Act",
-        "In section 121, Part IX and Schedules V to X, under paragraph (b) of “basic tax content”, if the person brought the property into a participating province from another province in circumstances where s. 220.05 tax was payable (or would have been payable absent exclusive commercial use or statutory exemption), the basic tax content is (J - K) × L, where J is the total of (i) basic tax content under paragraph (a) immediately before bringing in, (ii) s. 220.05 tax on bringing in, (iii) tax on post-bringing-in improvements, (iv)-(v) notional s. 165/220.05/218/218.1/Div. IV.1 tax on the property or improvements, and (vi) SLFI M × N × O / P amounts; K is the total of exempt tax, SLFI s. 165(2)/212.1 tax, and recoverable non-ITC rebates/refunds/remissions; and L is lesser(1, Q/R) (FMV divided by s. 220.05/220.06/220.07 value plus post-bringing-in improvements). Note: Q/R is passed as variable fmvToValueRatio because Expr does not divide by a variable.",
+        "In section 121, Part IX and Schedules V to X, under paragraph (b) of “basic tax content”, if the person brought the property into a participating province from another province in circumstances where s. 220.05 tax was payable (or would have been payable absent exclusive commercial use or statutory exemption), the basic tax content is (J - K) × L (floored at nil by section 125), where J is the total of (i) basic tax content under paragraph (a) immediately before bringing in, (ii) s. 220.05 tax on bringing in, (iii) tax on post-bringing-in improvements, (iv)-(v) notional s. 165/220.05/218/218.1/Div. IV.1 tax on the property or improvements, and (vi) SLFI M × N × O / P amounts; K is the total of exempt tax, SLFI s. 165(2)/212.1 tax, and recoverable non-ITC rebates/refunds/remissions; and L is lesser(1, Q/R) (FMV divided by s. 220.05/220.06/220.07 value plus post-bringing-in improvements). Note: Q/R is passed as variable fmvToValueRatio because Expr does not divide by a variable.",
         conditions=[
             "applies if property was brought into a participating province from another province where s. 220.05 tax was payable (or would have been absent exclusive commercial use or statutory exemption)",
             "J includes prior paragraph (a) basic tax content plus s. 220.05 tax, post-entry improvement tax, notional tax, and SLFI M × N × O / P amounts",
@@ -233,7 +233,7 @@ DATA = [
             "L = lesser(1, Q/R) where Q = FMV at particular time and R = s. 220.05(1)/220.06(1)/220.07(3) value plus post-entry improvements",
         ],
         quote="if the person brought the property into a participating province from another province for consumption, use or supply in the participating province in circumstances in which the person was required to pay tax in respect of the property under section 220.05",
-        formula=mul(sub(var("btcProvTotalJ"), var("btcProvRecoverableK")), lesser(lit(1), var("fmvToValueRatio"))),
+        formula=greater(lit(0), mul(sub(var("btcProvTotalJ"), var("btcProvRecoverableK")), lesser(lit(1), var("fmvToValueRatio")))),
         amounts=[("depreciation factor cap", 1, 1)],
         def_links=["ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROVINCE", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-AMOUNT", "ITC-123-BTC-A", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION"],
     ),
@@ -1721,7 +1721,7 @@ DATA = [
     ),
     rule(
         "ITC-177.1-LEVY", "177.1(3)", "177.1", "definition", "the Act",
-        "If a collecting body or collective society makes a taxable supply to an eligible author, eligible maker, eligible performer, or collective society that includes collecting or distributing the Copyright Act s. 82 private-copying levy, the consideration value for determining tax payable is deemed equal to A - B, where A is the consideration otherwise determined and B is the part exclusively attributable to the levy collection/distribution service.",
+        "If a collecting body or collective society makes a taxable supply to an eligible author, eligible maker, eligible performer, or collective society that includes collecting or distributing the Copyright Act s. 82 private-copying levy, the consideration value for determining tax payable is deemed equal to A - B (floored at nil by section 125), where A is the consideration otherwise determined and B is the part exclusively attributable to the levy collection/distribution service.",
         conditions=[
             "supplier is a collecting body or collective society making a taxable supply to an eligible author/maker/performer or collective society",
             "supply includes collecting or distributing the Copyright Act s. 82 levy",
@@ -1730,7 +1730,7 @@ DATA = [
             edge("deeming", "collective-society consideration reduced by levy service", "deemed to be equal to the amount determined by the formula: A – B", "Excludes the s. 82 Copyright Act levy collection/distribution fee from taxable consideration."),
         ],
         quote="the value of the consideration for the supply is, for the purpose of determining tax payable in respect of the supply, deemed to be equal to the amount determined by the formula: A – B",
-        formula=sub(var("totalConsideration"), var("levyServiceConsideration")),
+        formula=excess(var("totalConsideration"), var("levyServiceConsideration")),
         def_links=["ITC-177.1-SOC", "ITC-177.1-COPY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PERSON", "ITC-123-SUPPLY", "ITC-123-SERVICE", "ITC-123-CONSIDERATION", "ITC-123-TAX", "ITC-123-AMOUNT"],
     ),
     rule(
@@ -2058,7 +2058,7 @@ DATA = [
     ),
     rule(
         "ITC-201", "201", "201", "definition", "the Act",
-        "For determining a registrant's ITC on a passenger vehicle acquired, imported, or brought into a participating province as capital property in commercial activities, the tax payable is deemed to be the lesser of (a) actual tax payable and (b) (A × B) - C, where A is the tax that would be payable if the registrant acquired the vehicle at that time — (i) in that participating province (where bringing the vehicle into a participating province) or (ii) in Canada (in any other case) — for consideration equal to the applicable ITA s. 13(7)(g)-(i) capital cost ceiling (Reg. 7307(1)(b)/(1.1) read without description of B); B is (i) 100% minus the s. 259 specified percentage if deemed acquired under s. 199(3)/206(2)/(3) or brought into a participating province and the registrant was previously entitled to claim a s. 259 rebate in respect of the vehicle or any improvement to it, or (ii) 100% otherwise; and C is (i) prior vehicle/improvement ITCs when bringing into a participating province, or (ii) zero otherwise.",
+        "For determining a registrant's ITC on a passenger vehicle acquired, imported, or brought into a participating province as capital property in commercial activities, the tax payable is deemed to be the lesser of (a) actual tax payable and (b) (A × B) - C (floored at nil by section 125), where A is the tax that would be payable if the registrant acquired the vehicle at that time — (i) in that participating province (where bringing the vehicle into a participating province) or (ii) in Canada (in any other case) — for consideration equal to the applicable ITA s. 13(7)(g)-(i) capital cost ceiling (Reg. 7307(1)(b)/(1.1) read without description of B); B is (i) 100% minus the s. 259 specified percentage if deemed acquired under s. 199(3)/206(2)/(3) or brought into a participating province and the registrant was previously entitled to claim a s. 259 rebate in respect of the vehicle or any improvement to it, or (ii) 100% otherwise; and C is (i) prior vehicle/improvement ITCs when bringing into a participating province, or (ii) zero otherwise.",
         conditions=[
             "passenger vehicle acquired, imported, or brought into a participating province as capital property in commercial activities",
             "A is hypothetical tax on the ITA s. 13(7)(g)-(i) ceiling acquired (i) in that participating province (if bringing in) or (ii) in Canada (otherwise)",
@@ -2069,7 +2069,7 @@ DATA = [
             edge("deeming", "passenger-vehicle ITC tax capped at capital-cost ceiling", "the tax payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle is deemed to be the lesser of", "Caps ITC-eligible tax on passenger vehicles at the ITA s. 13(7)(g)-(i) capital cost ceiling."),
         ],
         quote="the tax payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle is deemed to be the lesser of (a) the tax that was payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle; and (b) the amount determined by the formula (A × B) - C",
-        formula=lesser(var("actualVehicleTax"), sub(mul(var("ceilingTaxA"), var("netRebateFactorB")), var("priorVehicleItcsC"))),
+        formula=lesser(var("actualVehicleTax"), excess(mul(var("ceilingTaxA"), var("netRebateFactorB")), var("priorVehicleItcsC"))),
         amounts=[("default B factor", 100, 100)],
         def_links=["ITC-199-3", "ITC-123-REGISTRANT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-PROVINCE", "ITC-123-CONSIDERATION", "ITC-123-IMPROVEMENT"],
     ),

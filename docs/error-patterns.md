@@ -242,7 +242,7 @@ sibling rule carrying the correct number masks the corrupted
 one. A number check that never reads the formula is not a
 check of the computation.
 
-### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257)
+### 22. Algebraic formulas missing the general statutory nil floor (ITA s. 257 / ETA s. 125)
 
 An algebraic formula lacking an express `"positive or negative"`
 (`"positif ou négatif"`) carve-out was encoded with unfloored
@@ -253,13 +253,18 @@ Unlike Pattern 16, these provisions write `"the amount determined
 by the formula ..."` without `"the amount, if any"` in the local
 subsection, so Layer 1 floor accounting (`T4` in
 `tools/accounting.py`) and checks that look only for local
-floor phrases miss them. Instance: eight formula rules in
+floor phrases miss them. Instances: (1) eight formula rules in
 `ita-registered-plans` (`ITA-146-8.92`, `ITA-146.3-6.3`,
 `ITA-146.2-9-C`, `ITA-146.6-5`, `ITA-146.6-12`, `ITA-204.2-1.2`,
 `ITA-207.01-1-EFA-A` outer and inner `D(ii)`, and
 `ITA-207.01-1-TPIB`; finding #223), where `ITA-207.01-1-EFA-A`
 evaluated to `-8,000` at all-zero inputs in
-`tests/boundary/BoundaryRegisteredPlans.lean`. Check: audit all
+`tests/boundary/BoundaryRegisteredPlans.lean`; (2) four formula
+rules in `eta-input-tax-credits` under Excise Tax Act s. 125
+(`ITC-123-BTC-A`, `ITC-123-BTC-B`, `ITC-177.1-LEVY`, and
+`ITC-201`; finding #238, fixed in PR #243), where
+`ITC-123-BTC-A` and `ITC-123-BTC-B` evaluated to `-100,010` in
+`tests/boundary/BoundaryEtaInputTaxCredits.lean`. Check: audit all
 `Expr.sub` nodes in typed formulas against the Act's general nil
 floor section and verify at zero/small inputs in the boundary
 suite (`tools/boundary.py`).

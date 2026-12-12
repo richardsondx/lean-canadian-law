@@ -259,42 +259,56 @@ theorem nonImprovementTaxPart_nonneg (total p : Amount)
   sub_nonneg_of_le (mul_le_left_of_le_one ht hp1)
 
 -- =====================================================================
--- 3. Basic Tax Content (s. 123(1) para. (a)): (A - B) × lesser(1, fmv/cost)
+-- 3. Basic Tax Content (s. 123(1) para. (a)): max(0, (A - B) × lesser(1, fmv/cost))
 -- =====================================================================
 
-theorem basicTaxContentA_nonneg (a b r : Amount)
-    (hba : ale b a) (hr : ale (Amount.ofInt 0) r) :
+theorem basicTaxContentA_nonneg (a b r : Amount) :
     ale (Amount.ofInt 0) (basicTaxContentA a b r) := by
-  have hsub : ale (Amount.ofInt 0) (amountSub a b) := sub_nonneg_of_le hba
-  have hmin : ale (Amount.ofInt 0) (amountMin (Amount.ofInt 1) r) := by
-    unfold amountMin
-    split
-    · exact ale_zero_lit (by omega)
-    · exact hr
-  exact mul_nonneg hsub hmin
+  change ale (Amount.ofInt 0) (amountMax (Amount.ofInt 0) (amountMul (amountSub a b) (amountMin (Amount.ofInt 1) r)))
+  unfold amountMax
+  split
+  · next h => exact (le_iff _ _).mp h
+  · exact ale_refl (Amount.ofInt 0)
 
 theorem basicTaxContentA_le_net_tax (a b r : Amount)
     (hba : ale b a) :
-    ale (basicTaxContentA a b r) (amountSub a b) :=
-  mul_le_left_of_le_one (sub_nonneg_of_le hba) (min_le_left (Amount.ofInt 1) r)
+    ale (basicTaxContentA a b r) (amountSub a b) := by
+  change ale (amountMax (Amount.ofInt 0) (amountMul (amountSub a b) (amountMin (Amount.ofInt 1) r))) (amountSub a b)
+  unfold amountMax
+  split
+  · exact mul_le_left_of_le_one (sub_nonneg_of_le hba) (min_le_left (Amount.ofInt 1) r)
+  · exact sub_nonneg_of_le hba
 
 theorem basicTaxContentA_appreciated_eq_net_tax (a b r : Amount)
-    (hr : ale (Amount.ofInt 1) r) :
+    (hba : ale b a) (hr : ale (Amount.ofInt 1) r) :
     amountEq (basicTaxContentA a b r) (amountSub a b) = true := by
-  change amountEq (amountMul (amountSub a b) (amountMin (Amount.ofInt 1) r)) (amountSub a b) = true
+  change amountEq (amountMax (Amount.ofInt 0) (amountMul (amountSub a b) (amountMin (Amount.ofInt 1) r))) (amountSub a b) = true
   have hle : amountLe (Amount.ofInt 1) r = true := amountLe_eq_true_of_ale hr
   have hmin : amountMin (Amount.ofInt 1) r = Amount.ofInt 1 := by
     unfold amountMin
     simp [hle]
   rw [hmin]
+  have hsub_nn : ale (Amount.ofInt 0) (amountSub a b) := sub_nonneg_of_le hba
+  have hmul_nn : ale (Amount.ofInt 0) (amountMul (amountSub a b) (Amount.ofInt 1)) :=
+    mul_nonneg hsub_nn (ale_zero_lit (by omega))
+  have hmax : amountMax (Amount.ofInt 0) (amountMul (amountSub a b) (Amount.ofInt 1)) =
+      amountMul (amountSub a b) (Amount.ofInt 1) := by
+    unfold amountMax
+    simp [amountLe_eq_true_of_ale hmul_nn]
+  rw [hmax]
   exact mul_one_right_eq (amountSub a b)
 
 theorem basicTaxContentA_zero_when_fmv_zero (a b : Amount) :
     amountEq (basicTaxContentA a b (Amount.ofInt 0)) (Amount.ofInt 0) = true := by
-  change amountEq (amountMul (amountSub a b) (amountMin (Amount.ofInt 1) (Amount.ofInt 0))) (Amount.ofInt 0) = true
+  change amountEq (amountMax (Amount.ofInt 0) (amountMul (amountSub a b) (amountMin (Amount.ofInt 1) (Amount.ofInt 0)))) (Amount.ofInt 0) = true
   have hmin : amountMin (Amount.ofInt 1) (Amount.ofInt 0) = Amount.ofInt 0 := by decide
   rw [hmin]
-  exact mul_zero_right_eq (amountSub a b)
+  have hmul : amountEq (amountMul (amountSub a b) (Amount.ofInt 0)) (Amount.ofInt 0) = true :=
+    mul_zero_right_eq (amountSub a b)
+  unfold amountMax
+  split
+  · exact hmul
+  · decide
 
 -- =====================================================================
 -- 4. Non-Participating Taxable Benefit Tax (s. 173(1)(d)(vi)(B)(II)): 4/104 = 1/26
@@ -411,12 +425,21 @@ theorem nonArmsLengthCap_le_fmv (c f : Amount) :
 
 theorem passengerVehicleTaxCap_le_actual (actual ceilA facB priorC : Amount) :
     ale (passengerVehicleTaxCap actual ceilA facB priorC) actual :=
-  min_le_left actual (amountSub (amountMul ceilA facB) priorC)
+  min_le_left actual (amountExcess (amountMul ceilA facB) priorC)
 
 theorem passengerVehicleTaxCap_le_ceiling_expr (actual ceilA facB priorC : Amount) :
     ale (passengerVehicleTaxCap actual ceilA facB priorC)
-        (amountSub (amountMul ceilA facB) priorC) :=
-  min_le_right actual (amountSub (amountMul ceilA facB) priorC)
+        (amountExcess (amountMul ceilA facB) priorC) :=
+  min_le_right actual (amountExcess (amountMul ceilA facB) priorC)
+
+theorem passengerVehicleTaxCap_nonneg (actual ceilA facB priorC : Amount)
+    (ha : ale (Amount.ofInt 0) actual) :
+    ale (Amount.ofInt 0) (passengerVehicleTaxCap actual ceilA facB priorC) := by
+  change ale (Amount.ofInt 0) (amountMin actual (amountExcess (amountMul ceilA facB) priorC))
+  unfold amountMin
+  split
+  · exact ha
+  · exact excess_nonneg (amountMul ceilA facB) priorC
 
 theorem vehicleImprovementExcess_nonneg (cost ceil : Amount) :
     ale (Amount.ofInt 0) (vehicleImprovementExcess cost ceil) :=
