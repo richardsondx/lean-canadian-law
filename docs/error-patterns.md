@@ -368,3 +368,40 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+### 28. Floor-check phrase mismatch silently passes unfloored subtractions in comparator accounting
+
+A mechanical floor check (`C3` in `tools/comparators.py`) tested
+unfloored `sub` formulas only against two narrow exact strings
+(`"amount, if any, determined by the formula"` and `"somme positive
+obtenue par la formule"`), omitted common statutory nil-floor phrasings
+— including `"amount, if any, by which"` and `"excédent"` (which the
+pre-fix `excess` branch already checked via a separate one-off regex) as
+well as `"amount by which ... exceeds"`, `"exceeds ... the/that excess"`,
+`"amount, if any, remaining when"`, `"somme positive"`, and `"somme qui
+reste/resterait"` — and ignored general statutory nil-floor rules for
+algebraic formulas lacking an express `"positive or negative"`
+(`"positif ou négatif"`) opt-out (Income Tax Act s. 257 and Excise Tax
+Act Part IX s. 125). In French definitions subsections, `packet_element_fr`
+also fell back to the whole `<Subsection>`, allowing a sibling
+definition's `"positif ou négatif"` to mask an unfloored `sub` rule.
+Consequently, unfloored `sub` encodings silently passed `C3` while valid
+`excess` rules using omitted statutory phrasings drew false-positive `C3`
+flags. Instance: nine sampled Income Tax Act s. 122.5 GST/HST credit
+rules (of 12 across ss. `122.5(3.001)`–`(3.004)`) when unfloored under
+s. 257 (Finding #224 Gate 3 confirmation, `fix-gh-224-c3-formula-floors`),
+`ITA-123.4-1A` and `ITA-123.4-1B` (`"the amount by which ... exceeds"` /
+`"l’excédent de ... sur"`), `ITA-146-1-RDL` (FR `146(1)` sibling
+definition bleed), and `ITA-146-7` / `ITA-146-8.92` / `RF-228-2.3D-i` /
+`ITC-202-1` (`excess` false positives). Check: `tools/comparators.py`
+check `C3` uses symmetric bilingual floor patterns (`EN_FLOOR`,
+`FR_FLOOR`), `<Definition>` isolation in `packet_element_fr` via
+`<DefinedTermEn>`, XML-backed general nil-floor section detection
+(`general_floor_sections`) gated against express signed-amount opt-outs
+(`EN_SIGNED`, `FR_SIGNED`) evaluated on provision text outside
+`<FormulaGroup>` subtrees (`outer_formula_text`, so inner-component
+floor or signed phrases cannot mask the outer formula, flagging both
+unfloored `sub` on floored provisions and floored `excess` on expressly
+signed provisions such as `DIV-89-1-GRIP` while preserving controls such
+as `DIV-89-8`), and structural subtrahend-cap preservation
+(`is_bounded_sub`, preserving controls such as `ITA-41-2`), verified by
+`tests/test_comparators_c3.py`.
