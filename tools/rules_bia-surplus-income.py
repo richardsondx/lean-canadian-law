@@ -204,14 +204,21 @@ DATA = [
                      "whenever the trustee becomes aware of a material "
                      "change in the bankrupt's financial situation and "
                      "whenever the trustee must prepare a report under "
-                     "subsection 170(1).",
+                     "subsection 170(1). Bilingual note (s. 68(3)): EN directs "
+                     "the trustee to act having regard to the applicable "
+                     "standards and lists two re-determination triggers "
+                     "(whenever); FR directs the trustee to act conformément "
+                     "aux normes applicables (in accordance with the applicable "
+                     "standards) and introduces the triggers illustratively "
+                     "(notamment).",
         "conditions": [
-            "Having regard to the applicable standards and to the personal "
-            "and family situation of the bankrupt",
-            "Again whenever the trustee becomes aware of a material change "
-            "in the bankrupt's financial situation",
-            "Again whenever the trustee is required to prepare a report "
-            "referred to in subsection 170(1)",
+            "EN: having regard to the applicable standards (FR: conformément "
+            "aux normes applicables) and to the personal and family situation "
+            "of the bankrupt",
+            "Again whenever (FR: notamment lorsqu'il) the trustee becomes "
+            "aware of a material change in the bankrupt's financial situation",
+            "Again whenever (FR: notamment lorsqu'il) the trustee is required "
+            "to prepare a report referred to in subsection 170(1)",
         ],
         "overrides": [],
         "quote": "The trustee shall, having regard to the applicable "
@@ -229,12 +236,18 @@ DATA = [
                      "applicable standards, the amount the bankrupt is "
                      "required to pay to the estate. How the amount is "
                      "computed from surplus income is set by the directive, "
-                     "not the Act, and is not encoded.",
+                     "not the Act, and is not encoded. Bilingual note "
+                     "(s. 68(4)(a)(i)): EN reads having regard to the "
+                     "applicable standards; FR reads conformément aux normes "
+                     "applicables (in accordance with the applicable "
+                     "standards).",
         "conditions": [
             "The trustee is required to determine whether the bankrupt has "
             "surplus income",
             "The trustee determines that there is surplus income",
-            "Having regard to the applicable standards",
+            "EN: having regard to the applicable standards; FR: conformément "
+            "aux normes applicables (in accordance with the applicable "
+            "standards)",
         ],
         "overrides": [],
         "quote": "fix, having regard to the applicable standards, the "
@@ -338,11 +351,16 @@ DATA = [
         "statement": "On receiving the official receiver's recommendation, "
                      "the trustee may fix, having regard to the applicable "
                      "standards, another amount as the amount the bankrupt "
-                     "is required to pay to the estate.",
+                     "is required to pay to the estate. Bilingual note "
+                     "(s. 68(5.1)): EN reads having regard to the applicable "
+                     "standards; FR reads conformément aux normes applicables "
+                     "(in accordance with the applicable standards).",
         "conditions": [
             "The trustee has received the official receiver's "
             "recommendation under subsection 68(5)",
-            "Having regard to the applicable standards",
+            "EN: having regard to the applicable standards; FR: conformément "
+            "aux normes applicables (in accordance with the applicable "
+            "standards)",
         ],
         "overrides": [],
         "quote": "On receipt of the official receiver’s recommendation, the "
@@ -477,7 +495,11 @@ DATA = [
                      "official receiver's recommendation under subsection "
                      "68(5), if mediation has not resolved the matter, or if "
                      "the bankrupt has failed to comply with the requirement "
-                     "to pay.",
+                     "to pay. Bilingual note (s. 68(10)): inverting ss. 68(3), "
+                     "(4)(a)(i) and (5.1), EN reads in accordance with the "
+                     "applicable standards while FR reads compte tenu des normes "
+                     "fixées par le surintendant (having regard to the "
+                     "standards fixed by the Superintendent).",
         "conditions": [
             "(a) the trustee has not implemented a recommendation of the "
             "official receiver under subsection 68(5); or",
@@ -485,9 +507,10 @@ DATA = [
             "the mediation; or",
             "(c) the bankrupt has failed to comply with the requirement to "
             "pay as determined under section 68",
-            "The court fixes the amount in accordance with the applicable "
-            "standards and having regard to the personal and family "
-            "situation of the bankrupt",
+            "The court fixes the amount EN: in accordance with the applicable "
+            "standards (FR: compte tenu des normes fixées par le surintendant) "
+            "and having regard to the personal and family situation of the "
+            "bankrupt",
         ],
         "overrides": [],
         "quote": "apply to the court to fix, by order, in accordance with "
