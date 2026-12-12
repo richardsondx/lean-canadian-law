@@ -368,3 +368,27 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. False indeterminacy asserted when the other official language resolves syntactic scope
+
+A rule's `statement` or `conditions` asserts that the statutory text
+does not settle a syntactic scope or modifier-attachment ambiguity
+visible in one official language, overlooking that the equally
+authoritative text in the other official language resolves the ambiguity
+unambiguously under Canada's bilingual shared-meaning rule (*R. v.
+Daoust*). Instance: Bankruptcy and Insolvency Act `s. 68(11)`
+(`BIA-68-11` in `bia-surplus-income`, Finding #378, PR #388), where
+English `s. 68(11)` places `"where the person is related to the
+bankrupt"` after `(a) ... for a person employing the bankrupt, or (b)
+... for a person`, leaving attachment to paragraph `(a)` syntactically
+ambiguous in English alone, and the initial encoding asserted in both
+`statement` and `conditions[1]` that `"the text does not settle"`
+whether the condition governs the employment branch (attributing
+both-branch coverage only to the non-enacted marginal note), whereas
+the enacted French text explicitly covers both with the plural `"à un
+employeur ou à titre de paiement ou de commission pour services rendus à
+un tiers si ces personnes sont liées au failli"`. Check: no mechanical
+form. Step 7 of `docs/lawyer-agent.md` (*R. v. Daoust* bilingual pass)
+requires checking the other enacted language version whenever syntactic
+scope, antecedent attachment, or branch coverage appears ambiguous in
+one language before recording an indeterminacy note.
