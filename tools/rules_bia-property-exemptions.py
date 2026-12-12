@@ -513,14 +513,22 @@ DATA += [
       amounts=[("months after court approval of the proposal", 6, 1)]),
     R("BIA-69.1-1-d", "69.1(1)(d)", "69.1", "prohibition", "Her Majesty in right of a province",
       "Her Majesty in right of a province may not exercise her rights under "
-      "a provincial provision similar to or referring to ITA 224(1.2) to "
-      "collect withheld income-tax-like sums or CPP-like contributions from "
-      "an insolvent person who is a debtor under it, until the trustee is "
-      "discharged, six months have elapsed after court approval, or the "
-      "insolvent person becomes bankrupt." + CROWN,
+      "a provincial provision similar to or referring to ITA 224(1.2) "
+      "against an insolvent person who is a debtor under it, to the extent "
+      "that it provides for the collection of a sum (and any related "
+      "interest, penalties or other amounts) that is withheld/deducted "
+      "income-tax-like amounts or CPP-like contributions where the province "
+      "provides a comprehensive pension plan and establishes a provincial "
+      "pension plan under CPP 3(1), until the trustee is discharged, six "
+      "months have elapsed after court approval, or the insolvent person "
+      "becomes bankrupt." + CROWN,
       ["The insolvent person is a debtor under the provincial legislation",
-       "The sum is a withheld income-tax-like amount or a CPP-like "
-       "contribution (either)",
+       "To the extent the provision provides for collecting a sum and "
+       "related interest, penalties or other amounts",
+       "The sum is withheld/deducted individual income-tax-like tax, OR a "
+       "CPP-like contribution where the province provides a comprehensive "
+       "pension plan and establishes a provincial pension plan under CPP "
+       "3(1)",
        "Ends at the earliest of: trustee discharged; six months after court "
        "approval; bankruptcy"],
       "Her Majesty in right of a province may not exercise Her rights under "
