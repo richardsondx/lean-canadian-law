@@ -2108,9 +2108,6 @@ DATA += [
         "DIV-129-1B", "129", "129(1)(b)", "duty", "Minister",
         "Where a corporation's Part I return is filed within 3 years after year-end, the Minister shall with all due dispatch make the dividend refund after sending the notice of assessment if the corporation applies in writing within the period within which the Minister would be allowed (i) under subsection 152(4) (read without reference to paragraph 152(4)(a)) to assess Part I tax for the year, or (ii) under subsection 152(4.31) to assess Part IV tax for the year if the Minister has assessed the corporation's Part IV tax for the year under subsection 152(4.31).",
         "shall, with all due dispatch, make the dividend refund after sending the notice of assessment if an application for it has been made in writing by the corporation within the period within which the Minister would be allowed",
-        overrides=[
-            ov("exception", "152(4)", "if that subsection were read without reference to paragraph 152(4)(a)", "counterfactual reading s. 152(4) without para (a) to include all non-para-(a) assessment periods"),
-        ],
         defLinks=["DIV-248-MINISTER", "DIV-248-ASSESSMENT", "DIV-248-CORPORATION"],
     ),
     rule(
