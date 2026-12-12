@@ -828,14 +828,28 @@ def rule_ITA_125_1_1 : Rule :=
     provision := "125.1(1)",
     sectionLabel := "125.1",
     kind := .permission,
-    actor := "a corporation",
-    statement := "There may be deducted from the tax otherwise payable under Part I by a corporation for a taxation year an amount equal to the corporation's general rate reduction percentage for the taxation year (within the meaning assigned by subsection 123.4(1)) multiplied by the lesser of (a) the amount, if any, by which the corporation's Canadian manufacturing and processing profits for the year exceed, where the corporation was a Canadian-controlled private corporation throughout the year, the least of the amounts determined under paragraphs 125(1)(a) to (c) in respect of the corporation for the year, and (b) the amount, if any, by which the corporation's taxable income for the year exceeds the total of (i) where the corporation was a Canadian-controlled private corporation throughout the year, that least amount, (ii) the total of the amounts that would be deductible under subsection 126(2), determined without reference to section 123.4, multiplied by the relevant factor for the year, and (iii) where the corporation was a Canadian-controlled private corporation throughout the year, its aggregate investment income for the year (within the meaning assigned by subsection 129(4), a named gap). The typed formula carries the computation with the least amount, the section 126(2) product and the aggregate investment income as inputs; for a corporation that is not a Canadian-controlled private corporation throughout the year the two CCPC-only subtractions take nil inputs.",
-    conditions := [],
+    actor := "a corporation that was a Canadian-controlled private corporation throughout the taxation year",
+    statement := "CCPC-throughout-year branch of the manufacturing and processing profits deduction (see ITA-125.1-1B for corporations not CCPC throughout the year): such a corporation may deduct from Part I tax otherwise payable an amount equal to its general rate reduction percentage (subsection 123.4(1)) multiplied by the lesser of (a) the amount, if any, by which its Canadian manufacturing and processing profits exceed the least of paragraphs 125(1)(a) to (c), and (b) the amount, if any, by which its taxable income exceeds the total of (i) that least amount, (ii) the amounts deductible under subsection 126(2), determined without reference to section 123.4, multiplied by the relevant factor for the year (s. 248(1)), and (iii) its aggregate investment income (subsection 129(4)). Subsection 126(2), the relevant factor (s. 248(1)), and subsection 129(4) aggregate investment income are outside this slice (named gaps) and are passed as inputs.",
+    conditions := ["The corporation was a Canadian-controlled private corporation throughout the taxation year (for corporations not CCPC throughout the year, apply ITA-125.1-1B without least or aii subtractions)", "In paragraph (b)(ii), amounts deductible under subsection 126(2) are determined without reference to section 123.4"],
     overrides := [],
     quote := "There may be deducted from the tax otherwise payable under this Part by a corporation for a taxation year an amount equal to the corporation’s general rate reduction percentage for the taxation year (within the meaning assigned by subsection 123.4(1)) multiplied by the lesser of",
     formula := some (Expr.mul (Expr.var "grrp") (Expr.lesser (Expr.excess (Expr.var "cmpp") (Expr.var "least")) (Expr.excess (Expr.var "ti") (Expr.add (Expr.var "least") (Expr.add (Expr.mul (Expr.var "ftc2") (Expr.var "relFactor")) (Expr.var "aii")))))),
     amounts := [],
     defLinks := ["ITA-123.4-1G", "ITA-125.1-3-CMPP", "ITA-125-1A", "ITA-125-1B", "ITA-2-2", "ITA-125-7-CCPC", "ITA-125-2"] }
+
+def rule_ITA_125_1_1B : Rule :=
+  { id := "ITA-125.1-1B",
+    provision := "125.1(1)",
+    sectionLabel := "125.1",
+    kind := .permission,
+    actor := "a corporation that was not a Canadian-controlled private corporation throughout the taxation year",
+    statement := "Non-CCPC branch of the manufacturing and processing profits deduction (see ITA-125.1-1 for CCPCs throughout the year): such a corporation may deduct from Part I tax otherwise payable an amount equal to its general rate reduction percentage (subsection 123.4(1)) multiplied by the lesser of (a) its Canadian manufacturing and processing profits (if any), and (b) the amount, if any, by which its taxable income exceeds the total of the amounts deductible under subsection 126(2), determined without reference to section 123.4, multiplied by the relevant factor for the year (s. 248(1)). Neither the paragraphs 125(1)(a)-(c) least amount nor subsection 129(4) aggregate investment income is subtracted because the corporation was not a CCPC throughout the year. Subsection 126(2) and the relevant factor (s. 248(1)) are outside this slice (named gaps) and are passed as inputs.",
+    conditions := ["The corporation was not a Canadian-controlled private corporation throughout the taxation year (para. (a), subpara. (b)(i), and subpara. (b)(iii) subtractions do not apply)", "In paragraph (b)(ii), amounts deductible under subsection 126(2) are determined without reference to section 123.4"],
+    overrides := [],
+    quote := "There may be deducted from the tax otherwise payable under this Part by a corporation for a taxation year an amount equal to the corporation’s general rate reduction percentage for the taxation year (within the meaning assigned by subsection 123.4(1)) multiplied by the lesser of",
+    formula := some (Expr.mul (Expr.var "grrp") (Expr.lesser (Expr.var "cmpp") (Expr.excess (Expr.var "ti") (Expr.mul (Expr.var "ftc2") (Expr.var "relFactor"))))),
+    amounts := [],
+    defLinks := ["ITA-123.4-1G", "ITA-125.1-3-CMPP", "ITA-2-2", "ITA-125-7-CCPC"] }
 
 def rule_ITA_125_1_2 : Rule :=
   { id := "ITA-125.1-2",
@@ -910,7 +924,7 @@ def rule_ITA_125_1_5 : Rule :=
     amounts := [],
     defLinks := ["ITA-125.1-3-MP"] }
 
-def rules : List Rule := [rule_ITA_2_2, rule_ITA_248_CORP, rule_ITA_248_TAXPAYER, rule_ITA_248_BUSINESS, rule_ITA_248_CCPC, rule_ITA_248_CANCORP, rule_ITA_248_PRIVCORP, rule_ITA_248_SCCPC, rule_ITA_248_BUSLIMIT, rule_ITA_123_1, rule_ITA_123_1_SURTAX, rule_ITA_123_3, rule_ITA_123_4_1A, rule_ITA_123_4_1B, rule_ITA_123_4_1C, rule_ITA_123_4_1G, rule_ITA_123_4_2, rule_ITA_123_5, rule_ITA_124_1, rule_ITA_124_3, rule_ITA_124_4_PROV, rule_ITA_124_4_TIEP, rule_ITA_125_1A, rule_ITA_125_1B, rule_ITA_125_1, rule_ITA_125_1_1_RATE, rule_ITA_125_2, rule_ITA_125_3, rule_ITA_125_3_1, rule_ITA_125_3_2, rule_ITA_125_4, rule_ITA_125_5A, rule_ITA_125_5B, rule_ITA_125_5_1, rule_ITA_125_5_2, rule_ITA_125_6, rule_ITA_125_6_1, rule_ITA_125_6_2, rule_ITA_125_6_3, rule_ITA_125_7_AA, rule_ITA_125_7_AB, rule_ITA_125_7_AAII, rule_ITA_125_7_CCPC, rule_ITA_125_7_DM, rule_ITA_125_7_IAB, rule_ITA_125_7_PSB, rule_ITA_125_7_SCI, rule_ITA_125_7_SFFI, rule_ITA_125_7_SIB, rule_ITA_125_7_SPBL, rule_ITA_125_7_SPI, rule_ITA_125_7_SPL, rule_ITA_125_8, rule_ITA_125_9, rule_ITA_125_10, rule_ITA_125_1_1, rule_ITA_125_1_2, rule_ITA_125_1_3_CMPP, rule_ITA_125_1_3_MP, rule_ITA_125_1_4, rule_ITA_125_1_5]
+def rules : List Rule := [rule_ITA_2_2, rule_ITA_248_CORP, rule_ITA_248_TAXPAYER, rule_ITA_248_BUSINESS, rule_ITA_248_CCPC, rule_ITA_248_CANCORP, rule_ITA_248_PRIVCORP, rule_ITA_248_SCCPC, rule_ITA_248_BUSLIMIT, rule_ITA_123_1, rule_ITA_123_1_SURTAX, rule_ITA_123_3, rule_ITA_123_4_1A, rule_ITA_123_4_1B, rule_ITA_123_4_1C, rule_ITA_123_4_1G, rule_ITA_123_4_2, rule_ITA_123_5, rule_ITA_124_1, rule_ITA_124_3, rule_ITA_124_4_PROV, rule_ITA_124_4_TIEP, rule_ITA_125_1A, rule_ITA_125_1B, rule_ITA_125_1, rule_ITA_125_1_1_RATE, rule_ITA_125_2, rule_ITA_125_3, rule_ITA_125_3_1, rule_ITA_125_3_2, rule_ITA_125_4, rule_ITA_125_5A, rule_ITA_125_5B, rule_ITA_125_5_1, rule_ITA_125_5_2, rule_ITA_125_6, rule_ITA_125_6_1, rule_ITA_125_6_2, rule_ITA_125_6_3, rule_ITA_125_7_AA, rule_ITA_125_7_AB, rule_ITA_125_7_AAII, rule_ITA_125_7_CCPC, rule_ITA_125_7_DM, rule_ITA_125_7_IAB, rule_ITA_125_7_PSB, rule_ITA_125_7_SCI, rule_ITA_125_7_SFFI, rule_ITA_125_7_SIB, rule_ITA_125_7_SPBL, rule_ITA_125_7_SPI, rule_ITA_125_7_SPL, rule_ITA_125_8, rule_ITA_125_9, rule_ITA_125_10, rule_ITA_125_1_1, rule_ITA_125_1_1B, rule_ITA_125_1_2, rule_ITA_125_1_3_CMPP, rule_ITA_125_1_3_MP, rule_ITA_125_1_4, rule_ITA_125_1_5]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -1221,5 +1235,5 @@ theorem cond_125_8_no_person_form : corpCondHolds rule_ITA_125_8 case_125_8_no_p
 end CaLaw.Rules.CorpBasics
 
 namespace CaLaw.Rules
-export CaLaw.Rules.CorpBasics (rule_ITA_123_1 rule_ITA_123_1_SURTAX rule_ITA_123_3 rule_ITA_123_4_1A rule_ITA_123_4_1B rule_ITA_123_4_1C rule_ITA_123_4_2 rule_ITA_123_5 rule_ITA_124_1 rule_ITA_125_1A rule_ITA_125_1B rule_ITA_125_1 rule_ITA_125_3 rule_ITA_125_3_1 rule_ITA_125_3_2 rule_ITA_125_5A rule_ITA_125_5B rule_ITA_125_5_1 rule_ITA_125_1_1 rule_ITA_125_1_2)
+export CaLaw.Rules.CorpBasics (rule_ITA_123_1 rule_ITA_123_1_SURTAX rule_ITA_123_3 rule_ITA_123_4_1A rule_ITA_123_4_1B rule_ITA_123_4_1C rule_ITA_123_4_2 rule_ITA_123_5 rule_ITA_124_1 rule_ITA_125_1A rule_ITA_125_1B rule_ITA_125_1 rule_ITA_125_3 rule_ITA_125_3_1 rule_ITA_125_3_2 rule_ITA_125_5A rule_ITA_125_5B rule_ITA_125_5_1 rule_ITA_125_1_1 rule_ITA_125_1_1B rule_ITA_125_1_2)
 end CaLaw.Rules

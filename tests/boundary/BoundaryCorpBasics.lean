@@ -105,6 +105,10 @@ theorem boundary_ITA_125_5_1_25 : amountEq (evalExpr [("busLimit", ⟨100100000,
 theorem boundary_ITA_125_1_1_0 : amountEq (evalExpr [("grrp", ⟨0, 1⟩), ("cmpp", ⟨0, 1⟩), ("least", ⟨0, 1⟩), ("ti", ⟨0, 1⟩), ("ftc2", ⟨0, 1⟩), ("relFactor", ⟨0, 1⟩), ("aii", ⟨0, 1⟩)] (rule_ITA_125_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_125_1_1_1 : amountEq (evalExpr [("grrp", ⟨100000, 1⟩), ("cmpp", ⟨100000, 1⟩), ("least", ⟨100000, 1⟩), ("ti", ⟨100000, 1⟩), ("ftc2", ⟨100000, 1⟩), ("relFactor", ⟨100000, 1⟩), ("aii", ⟨100000, 1⟩)] (rule_ITA_125_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
+-- ITA-125.1-1B (125.1(1)): 2 cases
+theorem boundary_ITA_125_1_1B_0 : amountEq (evalExpr [("grrp", ⟨0, 1⟩), ("cmpp", ⟨0, 1⟩), ("ti", ⟨0, 1⟩), ("ftc2", ⟨0, 1⟩), ("relFactor", ⟨0, 1⟩)] (rule_ITA_125_1_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_125_1_1B_1 : amountEq (evalExpr [("grrp", ⟨100000, 1⟩), ("cmpp", ⟨100000, 1⟩), ("ti", ⟨100000, 1⟩), ("ftc2", ⟨100000, 1⟩), ("relFactor", ⟨100000, 1⟩)] (rule_ITA_125_1_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+
 -- ITA-125.1-2 (125.1(2)): 2 cases
 theorem boundary_ITA_125_1_2_0 : amountEq (evalExpr [("grrp", ⟨0, 1⟩), ("amtA", ⟨0, 1⟩), ("amtB", ⟨0, 1⟩)] (rule_ITA_125_1_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_125_1_2_1 : amountEq (evalExpr [("grrp", ⟨100000, 1⟩), ("amtA", ⟨100000, 1⟩), ("amtB", ⟨100000, 1⟩)] (rule_ITA_125_1_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
