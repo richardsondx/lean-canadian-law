@@ -73,3 +73,5 @@ import CaLaw.Rules.BiaProposals
 import CaLaw.Rules.BiaProposalsProperties
 import CaLaw.Rules.PartnershipsTrusts
 import CaLaw.Rules.PartnershipsTrustsProperties
+import CaLaw.Rules.OasPensionEligibilityAmount
+import CaLaw.Rules.OasPensionEligibilityAmountProperties

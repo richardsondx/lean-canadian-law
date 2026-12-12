@@ -1,0 +1,69 @@
+{
+ "rules": 48,
+ "terms": {
+  "allowance": [
+   "OASP-2-ALLOWANCE"
+  ],
+  "applicant": [
+   "OASP-2-APPLICANT"
+  ],
+  "application": [
+   "OASP-2-APPLICATION"
+  ],
+  "benefit": [
+   "OASP-2-BENEFIT"
+  ],
+  "consumer price index": [
+   "OASP-2-CPI"
+  ],
+  "first adjustment quarter": [
+   "OASP-2-FIRST-ADJ-Q"
+  ],
+  "minister": [
+   "OASP-2-MINISTER"
+  ],
+  "payment period": [
+   "OASP-2-PAYMENT-PERIOD"
+  ],
+  "payment quarter": [
+   "OASP-2-PAYMENT-QUARTER"
+  ],
+  "pension": [
+   "OASP-2-PENSION"
+  ],
+  "pensioner": [
+   "OASP-2-PENSIONER"
+  ],
+  "prescribed": [
+   "OASP-2-PRESCRIBED"
+  ],
+  "second adjustment quarter": [
+   "OASP-2-SECOND-ADJ-Q"
+  ],
+  "supplement": [
+   "OASP-2-SUPPLEMENT"
+  ]
+ },
+ "flags": [
+  {
+   "rule": "OASP-2-APPLICANT",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...applicant means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application..."
+  },
+  {
+   "rule": "OASP-3-5",
+   "field": "defLinks",
+   "check": "D1",
+   "evidence": "defined term 'pensioner' is used in the provision text but its definition (OASP-2-PENSIONER) is not linked",
+   "target": "OASP-2-PENSIONER"
+  },
+  {
+   "rule": "OASP-5-3",
+   "field": "overrides",
+   "check": "T1",
+   "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...sive of the first month of that period - to a person who is subject to a sentence of imprisonment (a) that is to be served in a penitentiary..."
+  }
+ ],
+ "unaccounted": 3
+}
