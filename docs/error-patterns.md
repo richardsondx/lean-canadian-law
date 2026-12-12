@@ -368,3 +368,25 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+### 28. A closing proviso truncated before its gating "if" clauses
+
+A rule condition captures the opening prohibitory limb of a long
+statutory `"except that ..."` (`"Toutefois ..."`) closing proviso
+and stops before the shared trailing `"if ..."` (`"si, selon le
+cas : ..."`) trigger, converting a conditional bar into an
+unconditional exclusion. Instance: Income Tax Act s. 127(9)
+`"investment tax credit"` (`ITA-127-9-ITC` in `ita-sred`, Finding
+#256, fixed in PR #264), whose `conditions[0]` originally stopped
+after `"without reference to subsections 127(26) and 78(4)"` while
+omitting the governing `"if (l) any of the income is exempt income
+or is exempt from tax under this Part, (m) the taxpayer does not
+file with the Minister a prescribed form... on or before the day
+that is one year after the taxpayer’s filing-due date"` (`"si,
+selon le cas : l) le revenu... est un revenu exonéré... m) le
+contribuable ne présente pas..."`) trigger that sibling
+`conditions[1]` retained. Check: no complete mechanical form; prose
+`conditions` strings are not parsed for trailing conditionals.
+Second-reading checks verify that every limb of an `"except that"`
+/ `"Toutefois"` proviso preserves its governing `"if"` / `"si"` /
+`"unless"` trigger in full against both official texts.
+
