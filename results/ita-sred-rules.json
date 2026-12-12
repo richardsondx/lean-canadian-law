@@ -1357,7 +1357,7 @@
   "section": "127",
   "kind": "definition",
   "actor": "a taxpayer with an SR&ED qualified expenditure pool",
-  "statement": "Paragraph (a.1) of the definition 'investment tax credit' in subsection 127(9): the amount included in a taxpayer's investment tax credit for a year on the SR&ED side is 15% of the amount by which the taxpayer's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province. The paragraph states no 'amount, if any' floor, so the typed formula uses a plain subtraction; the floor in the definition sits in its chapeau ('the amount, if any, by which the total exceeds the total'), typed on the companion rule ITA-127-9-ITC.",
+  "statement": "Paragraph (a.1) of the definition 'investment tax credit' in subsection 127(9): the amount included in a taxpayer's investment tax credit for a year on the SR&ED side is 15% of the amount by which the taxpayer's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province (zero-floored excess).",
   "conditions": [],
   "overrides": [],
   "quote": "15% of the amount by which the taxpayer’s SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province",
@@ -1365,7 +1365,7 @@
    "rate": [
     "15/100",
     {
-     "sub": [
+     "excess": [
       {
        "var": "pool"
       },
@@ -1547,7 +1547,7 @@
   "section": "127",
   "kind": "definition",
   "actor": "a corporation that was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation",
-  "statement": "For the purposes of paragraph (e) of the definition 'investment tax credit' in subsection 127(9), if a corporation was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation, there shall be added in computing the corporation's investment tax credit at the end of the year the amount that is 20% of the least of (a) such amount as the corporation claims, (b) the amount by which the corporation's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the corporation in respect of a province, and (c) the corporation's expenditure limit for the year. 'Canadian-controlled private corporation' is defined in subsection 125(7), which is not encoded in this block (named gap); the expenditure limit is computed under subsection 127(10.2) for a CCPC and subsection 127(10.6) for an eligible Canadian public corporation. The paragraph (b) component states no 'amount, if any' floor for the pool over the super-allowance total, so the typed formula uses a plain subtraction for that component.",
+  "statement": "For the purposes of paragraph (e) of the definition 'investment tax credit' in subsection 127(9), if a corporation was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation, there shall be added in computing the corporation's investment tax credit at the end of the year the amount that is 20% of the least of (a) such amount as the corporation claims, (b) the amount by which the corporation's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the corporation in respect of a province (zero-floored excess), and (c) the corporation's expenditure limit for the year. 'Canadian-controlled private corporation' is defined in subsection 125(7), which is not encoded in this block (named gap); the expenditure limit is computed under subsection 127(10.2) for a CCPC and subsection 127(10.6) for an eligible Canadian public corporation.",
   "conditions": [
    "The corporation was throughout the year a Canadian-controlled private corporation or an eligible Canadian public corporation",
    "The addition is computed for the purposes of paragraph (e) of the subsection 127(9) definition"
@@ -1565,7 +1565,7 @@
          "var": "claim"
         },
         {
-         "sub": [
+         "excess": [
           {
            "var": "pool"
           },

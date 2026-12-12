@@ -537,11 +537,11 @@ def rule_ITA_127_9_ITC_A1 : Rule :=
     sectionLabel := "127",
     kind := .definition,
     actor := "a taxpayer with an SR&ED qualified expenditure pool",
-    statement := "Paragraph (a.1) of the definition 'investment tax credit' in subsection 127(9): the amount included in a taxpayer's investment tax credit for a year on the SR&ED side is 15% of the amount by which the taxpayer's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province. The paragraph states no 'amount, if any' floor, so the typed formula uses a plain subtraction; the floor in the definition sits in its chapeau ('the amount, if any, by which the total exceeds the total'), typed on the companion rule ITA-127-9-ITC.",
+    statement := "Paragraph (a.1) of the definition 'investment tax credit' in subsection 127(9): the amount included in a taxpayer's investment tax credit for a year on the SR&ED side is 15% of the amount by which the taxpayer's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province (zero-floored excess).",
     conditions := [],
     overrides := [],
     quote := "15% of the amount by which the taxpayer’s SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the taxpayer in respect of a province",
-    formula := some (Expr.rate ⟨15, 100⟩ (Expr.sub (Expr.var "pool") (Expr.var "super"))),
+    formula := some (Expr.rate ⟨15, 100⟩ (Expr.excess (Expr.var "pool") (Expr.var "super"))),
     amounts := [("15% of the amount by which the pool exceeds the super-allowance benefit amounts", ⟨15, 100⟩)],
     defLinks := ["ITA-127-9-POOL", "ITA-127-9-SAB"] }
 
@@ -612,11 +612,11 @@ def rule_ITA_127_10_1 : Rule :=
     sectionLabel := "127",
     kind := .definition,
     actor := "a corporation that was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation",
-    statement := "For the purposes of paragraph (e) of the definition 'investment tax credit' in subsection 127(9), if a corporation was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation, there shall be added in computing the corporation's investment tax credit at the end of the year the amount that is 20% of the least of (a) such amount as the corporation claims, (b) the amount by which the corporation's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the corporation in respect of a province, and (c) the corporation's expenditure limit for the year. 'Canadian-controlled private corporation' is defined in subsection 125(7), which is not encoded in this block (named gap); the expenditure limit is computed under subsection 127(10.2) for a CCPC and subsection 127(10.6) for an eligible Canadian public corporation. The paragraph (b) component states no 'amount, if any' floor for the pool over the super-allowance total, so the typed formula uses a plain subtraction for that component.",
+    statement := "For the purposes of paragraph (e) of the definition 'investment tax credit' in subsection 127(9), if a corporation was throughout a taxation year a Canadian-controlled private corporation or an eligible Canadian public corporation, there shall be added in computing the corporation's investment tax credit at the end of the year the amount that is 20% of the least of (a) such amount as the corporation claims, (b) the amount by which the corporation's SR&ED qualified expenditure pool at the end of the year exceeds the total of all amounts each of which is the super-allowance benefit amount for the year in respect of the corporation in respect of a province (zero-floored excess), and (c) the corporation's expenditure limit for the year. 'Canadian-controlled private corporation' is defined in subsection 125(7), which is not encoded in this block (named gap); the expenditure limit is computed under subsection 127(10.2) for a CCPC and subsection 127(10.6) for an eligible Canadian public corporation.",
     conditions := ["The corporation was throughout the year a Canadian-controlled private corporation or an eligible Canadian public corporation", "The addition is computed for the purposes of paragraph (e) of the subsection 127(9) definition"],
     overrides := [],
     quote := "there shall be added in computing the corporation’s investment tax credit at the end of the year the amount that is 20% of the least of",
-    formula := some (Expr.rate ⟨20, 100⟩ (Expr.lesser (Expr.lesser (Expr.var "claim") (Expr.sub (Expr.var "pool") (Expr.var "super"))) (Expr.var "limit"))),
+    formula := some (Expr.rate ⟨20, 100⟩ (Expr.lesser (Expr.lesser (Expr.var "claim") (Expr.excess (Expr.var "pool") (Expr.var "super"))) (Expr.var "limit"))),
     amounts := [("20% of the least of the claim, the pool excess and the expenditure limit", ⟨20, 100⟩)],
     defLinks := ["ITA-127-9-POOL", "ITA-127-9-SAB", "ITA-127-10-2", "ITA-127-10-6", "ITA-127-9-ECPC", "ITA-127-9-ITC"],
     sredCond := some (.hasFact .ccpcOrEcpcThroughoutYear) }
@@ -1106,8 +1106,10 @@ def deemedPaid (ritc desig : Amount) : Amount :=
 
 theorem golden_pool : amountEq (poolAmount (d 1000000) (d 50000) (d 20000)) (d 1030000) = true := by decide
 theorem golden_a1 : amountEq (itcA1 (d 1030000) (d 30000)) (d 150000) = true := by decide
+theorem golden_a1_floored : amountEq (itcA1 (d 1000) (d 100000)) (d 0) = true := by decide
 theorem golden_101_claim_binds : amountEq (addition101 (d 250000) (d 1030000) (d 30000) (d 300000)) (d 50000) = true := by decide
 theorem golden_101_limit_binds : amountEq (addition101 (d 400000) (d 1030000) (d 30000) (d 300000)) (d 60000) = true := by decide
+theorem golden_101_floored : amountEq (addition101 (d 1) (d 10) (d 1000) (d 1000)) (d 0) = true := by decide
 theorem golden_limit_10m : amountEq (limitCCPC (d 10000000)) (d 6000000) = true := by decide
 theorem golden_limit_15m : amountEq (limitCCPC (d 15000000)) (d 6000000) = true := by decide
 theorem golden_limit_30m : amountEq (limitCCPC (d 30000000)) (d 4500000) = true := by decide

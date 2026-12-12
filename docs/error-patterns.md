@@ -368,3 +368,27 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Statutory excess phrase (`"amount by which ... exceeds ..."`) encoded as unfloored `Expr.sub`
+
+A sub-component whose statute writes `"the amount by which [A]
+exceeds [B]"` (`"l’excédent de [A] sur [B]"`) without repeating
+`"if any"` (`"éventuel"`) was encoded as unfloored `Expr.sub`
+instead of zero-floored `Expr.excess` on the assumption that an
+outer `"amount, if any"` excess protects it. Unlike Pattern 16
+(`"the amount, if any"`) and Pattern 22 (algebraic formulas relying
+on ITA s. 257), the excess semantics lie directly in the
+English/French `"exceeds"` / `"excédent"` wording, and the outer
+floor fails whenever the component feeds an intermediate sum or
+addition before the outer floor applies. Instance: Income Tax Act
+s. 127(9) `"investment tax credit"` paragraph `(a.1)`
+(`ITA-127-9-ITC-A1`) and s. 127(10.1)(b) (`ITA-127-10-1`) in
+`ita-sred` (Finding #236, fixed in PR #241), where transferring
+`pool` down under s. 127(13) while `super > pool` drove `(a.1)`
+and `(10.1)` negative (`-14,850` and `-198` in the Gate 3 Lean 4
+counterexamples), eroding other positive ITC paragraphs inside
+`earnTotal`. Check: audit every `Expr.sub` node whose English or
+French text writes `"the amount by which ... exceeds ..."` /
+`"l’excédent de ... sur ..."` regardless of whether `"if any"` or
+an outer `Expr.excess` appears, and test `B > A` inputs in the
+golden and boundary suites (`tools/boundary.py`).

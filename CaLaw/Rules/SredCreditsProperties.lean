@@ -13,21 +13,17 @@ proved here is the evidence of record for those claims.
 
 The claims, and their status:
 
-1. Floors. The s. 127(9) investment tax credit itself and
-   the s. 127.1(2) refundable credit are never negative
-   (floor_itcTotal, floor_ritcAmount), and the s. 37(6.1)
+1. Floors. The s. 127(9) investment tax credit itself, its
+   paragraph (a.1) SR&ED component, and the s. 127.1(2)
+   refundable credit are never negative (floor_itcTotal,
+   floor_itcA1, floor_ritcAmount), the s. 127(10.1) addition
+   is never negative when the claim and expenditure limit
+   are nonnegative (floor_addition101), and the s. 37(6.1)
    loss restriction event amount is floored by its excess
-   shape (floor_lreAmount). No floor is claimed for the
-   paragraph 127(9) "(a.1)" amount, for the s. 127(9)
-   pool or for the s. 127.1(2.01) amount: the statute
-   writes plain subtractions in (a.1) and in (2.01) and
-   A + B - C for the pool, with no "amount, if any" floor
-   in those provisions, and the encodings keep the plain
-   subtractions. The floor for the (a.1) amount sits in
-   the definition's chapeau ("the amount, if any, by
-   which the total exceeds the total"), which is the
-   excess typed on the definition itself and floored by
-   floor_itcTotal.
+   shape (floor_lreAmount). No floor is claimed here for the
+   s. 127(9) pool or for the s. 127.1(2.01) amount (note
+   that ITA s. 257 nil-floor omissions on those algebraic
+   formulas are tracked separately in #237).
 2. Caps. The s. 37(1) deduction is at most the amount
    claimed and at most the pool excess (ded37_le_claim,
    ded37_le_excess). The s. 37(1.5) amount is at most the
@@ -42,7 +38,7 @@ The claims, and their status:
    (deemedPaid_le_credit, deemedPaid_le_designated).
 3. The s. 127(10.1) addition never exceeds 20 percent of
    the amount by which the pool exceeds the
-   super-allowance amounts (addition101_le_rate_of_sub).
+   super-allowance amounts (addition101_le_rate_of_excess).
 4. The expenditure limits (ss. 127(10.2), (10.6)) and the
    qualifying income limit (s. 127.1(2)) sit between zero
    and their unground maxima ($6,000,000 and $500,000), and
@@ -177,12 +173,12 @@ theorem sabAmount_eq (a b c : Amount) :
 
 theorem itcA1_eq (pool super : Amount) :
     itcA1 pool super =
-      amountMul ⟨15, 100⟩ (amountSub pool super) := rfl
+      amountMul ⟨15, 100⟩ (amountExcess pool super) := rfl
 
 theorem addition101_eq (claim pool super limit : Amount) :
     addition101 claim pool super limit =
       amountMul ⟨20, 100⟩
-        (amountMin (amountMin claim (amountSub pool super))
+        (amountMin (amountMin claim (amountExcess pool super))
           limit) := rfl
 
 theorem limitCCPC_eq (tcec : Amount) :
@@ -227,14 +223,31 @@ theorem deemedPaid_eq (ritc desig : Amount) :
 
 /-- The investment tax credit is an excess of the earning
     total over the consuming total, so it is never
-    negative. No floor is proved for the paragraph (a.1)
-    amount on its own: the paragraph states a plain
-    subtraction, and its floor is this one, in the
-    definition's chapeau. -/
+    negative. -/
 theorem floor_itcTotal (earnTotal consumeTotal : Amount) :
     ale (Amount.ofInt 0) (itcTotal earnTotal consumeTotal) := by
   rw [itcTotal_eq]
   exact excess_nonneg
+
+/-- The paragraph 127(9)(a.1) SR&ED component is 15% of
+    the zero-floored excess of the pool over the
+    super-allowance amounts, so it is never negative. -/
+theorem floor_itcA1 (pool super : Amount) :
+    ale (Amount.ofInt 0) (itcA1 pool super) := by
+  rw [itcA1_eq]
+  exact mul_nonneg (sred_ale_zero_lit (by omega)) excess_nonneg
+
+/-- The s. 127(10.1) addition is 20% of the least of the
+    amount claimed, the zero-floored pool excess, and the
+    expenditure limit, so it is never negative when the
+    claim and expenditure limit are nonnegative. -/
+theorem floor_addition101 (claim pool super limit : Amount)
+    (hc : ale (Amount.ofInt 0) claim)
+    (hl : ale (Amount.ofInt 0) limit) :
+    ale (Amount.ofInt 0) (addition101 claim pool super limit) := by
+  rw [addition101_eq]
+  exact mul_nonneg (sred_ale_zero_lit (by omega))
+    (min_nonneg (min_nonneg hc excess_nonneg) hl)
 
 /-- The s. 127(6) cooperative-corporation cap is an
     excess, so it is never negative. -/
@@ -353,14 +366,14 @@ theorem add29_le_e (e29 a29 b29 c29 : Amount) :
     amounts, one of which is the amount by which the pool
     exceeds the super-allowance amounts, so it never
     exceeds 20 percent of that amount. -/
-theorem addition101_le_rate_of_sub
+theorem addition101_le_rate_of_excess
     (claim pool super limit : Amount)
     (hc : Pos claim) (hp : Pos pool) (hs : Pos super) :
     ale (addition101 claim pool super limit)
-      (amountMul ⟨20, 100⟩ (amountSub pool super)) := by
+      (amountMul ⟨20, 100⟩ (amountExcess pool super)) := by
   rw [addition101_eq]
   exact mul_mono_right (sred_ale_zero_lit (by omega))
-    (ale_trans (pos_min hc (pos_sub hp hs))
+    (ale_trans (pos_min hc (pos_excess hp hs))
       min_le_left min_le_right)
 
 /-! ## The grind formulas: bounds and antitonicity
