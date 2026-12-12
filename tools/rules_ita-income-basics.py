@@ -394,9 +394,10 @@ DATA = [
     ),
     rule(
         "ITA-6-4", "6(4)", "6", "definition", TAXPAYER_EMP,
-        "Where at any time in a taxation year a taxpayer's life is insured under a group term life insurance policy, there shall be included in computing the taxpayer's income for the year from an office or employment the amount, if any, prescribed for the year in respect of the insurance.",
+        "Where at any time in a taxation year a taxpayer's life is insured under a group term life insurance policy, there shall be included in computing the taxpayer's income for the year from an office or employment the amount, if any, prescribed for the year in respect of the insurance. The prescribed amount is set in the Income Tax Regulations (outside this block).",
         conditions=[
-            "the prescribed amount lives in the Regulations, outside this block",
+            "at any time in the taxation year, the taxpayer's life is insured under a group term life insurance policy",
+            "an amount, if any, is prescribed for the year in respect of the insurance (prescribed computation in the Regulations, outside this block)",
         ],
         quote="Where at any time in a taxation year a taxpayer’s life is insured under a group term life insurance policy, there shall be included in computing the taxpayer’s income for the year from an office or employment the amount, if any, prescribed",
     ),
