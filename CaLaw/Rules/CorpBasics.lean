@@ -490,7 +490,11 @@ def rule_ITA_125_5B : Rule :=
     actor := "the Act",
     statement := "Special rules for business limit, paragraph (b): where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365. The typed formula carries the proportion over the constant 365.",
     conditions := ["The taxation year is less than 51 weeks"],
-    overrides := [],
+    overrides := [
+      { kind := .notwithstanding, target := "125(2)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "One quoted phrase carries the three edges to subsections (2), (3) and (4) from the shared s. 125(5) chapeau; the full note sits on this first edge." },
+      { kind := .notwithstanding, target := "125(3)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "" },
+      { kind := .notwithstanding, target := "125(4)", targetEncoded := true, words := "Notwithstanding subsections (2), (3) and (4)", note := "" },
+    ],
     quote := "where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, its business limit for the year is that proportion of its business limit for the year determined without reference to this paragraph that the number of days in the year is of 365",
     formula := some (Expr.mul (Expr.var "busLimit") (Expr.rate ⟨1, 365⟩ (Expr.var "days"))),
     amounts := [("days in a full year", ⟨365, 1⟩)],
@@ -923,9 +927,12 @@ theorem combo_edge_2 : edgeExists rules "ITA-125-3" "125(2)" .notwithstanding = 
 theorem combo_edge_3 : edgeExists rules "ITA-125-5A" "125(2)" .notwithstanding = true := by decide
 theorem combo_edge_4 : edgeExists rules "ITA-125-5A" "125(3)" .notwithstanding = true := by decide
 theorem combo_edge_5 : edgeExists rules "ITA-125-5A" "125(4)" .notwithstanding = true := by decide
-theorem combo_edge_6 : edgeExists rules "ITA-125-5.1" "125(2)" .notwithstanding = true := by decide
-theorem combo_edge_7 : edgeExists rules "ITA-125-5.1" "125(5)" .notwithstanding = true := by decide
-theorem combo_edge_8 : edgeExists rules "ITA-125-6.2" "this section" .notwithstanding = true := by decide
+theorem combo_edge_6 : edgeExists rules "ITA-125-5B" "125(2)" .notwithstanding = true := by decide
+theorem combo_edge_7 : edgeExists rules "ITA-125-5B" "125(3)" .notwithstanding = true := by decide
+theorem combo_edge_8 : edgeExists rules "ITA-125-5B" "125(4)" .notwithstanding = true := by decide
+theorem combo_edge_9 : edgeExists rules "ITA-125-5.1" "125(2)" .notwithstanding = true := by decide
+theorem combo_edge_10 : edgeExists rules "ITA-125-5.1" "125(5)" .notwithstanding = true := by decide
+theorem combo_edge_11 : edgeExists rules "ITA-125-6.2" "this section" .notwithstanding = true := by decide
 
 /-- Whole dollars as an amount, for the golden cases. -/
 def d (n : Int) : Amount := Amount.ofInt n
