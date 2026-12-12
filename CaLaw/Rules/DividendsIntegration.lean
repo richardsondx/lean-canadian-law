@@ -2779,6 +2779,7 @@ def rule_DIV_112_7 : Rule :=
       { kind := .deeming, target := "112(3.1)", targetEncoded := false, words := "the new share is deemed to be the same share as the old share,", note := "carries partnership stop-loss dividend history across share exchanges (s. 112(3.1))" },
       { kind := .deeming, target := "112(3.2)", targetEncoded := false, words := "the new share is deemed to be the same share as the old share,", note := "carries trust stop-loss dividend history across share exchanges (s. 112(3.2))" },
       { kind := .deeming, target := "112(3.3)", targetEncoded := false, words := "the new share is deemed to be the same share as the old share,", note := "carries post-s. 104(4) trust stop-loss dividend history across share exchanges (s. 112(3.3))" },
+      { kind := .deeming, target := "112(3) to 112(3.32)", targetEncoded := false, words := "any dividend received on the old share is deemed for those purposes to have been received on the new share only to the extent of", note := "second deeming in para (a): apportions old-share dividends pro-rata by post-exchange ACB across the new shares" },
     ],
     quote := "for the purposes of the application of any of subsections 112(3) to 112(3.32) in respect of a disposition of the new share, the new share is deemed to be the same share as the old share, except that",
     formula := none,

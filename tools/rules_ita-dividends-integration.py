@@ -1981,6 +1981,7 @@ DATA += [
             ov("deeming", "112(3.1)", "the new share is deemed to be the same share as the old share,", "carries partnership stop-loss dividend history across share exchanges (s. 112(3.1))"),
             ov("deeming", "112(3.2)", "the new share is deemed to be the same share as the old share,", "carries trust stop-loss dividend history across share exchanges (s. 112(3.2))"),
             ov("deeming", "112(3.3)", "the new share is deemed to be the same share as the old share,", "carries post-s. 104(4) trust stop-loss dividend history across share exchanges (s. 112(3.3))"),
+            ov("deeming", "112(3) to 112(3.32)", "any dividend received on the old share is deemed for those purposes to have been received on the new share only to the extent of", "second deeming in para (a): apportions old-share dividends pro-rata by post-exchange ACB across the new shares"),
         ],
         defLinks=["DIV-248-SHARE", "DIV-248-DIVIDEND", "DIV-248-SHAREHOLDER", "DIV-248-ACB"],
     ),
