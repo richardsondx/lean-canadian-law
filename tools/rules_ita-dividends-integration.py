@@ -789,7 +789,7 @@ DATA = [
     ),
     rule(
         "DIV-89-1.1", "89", "89(1.1)", "duty", "corporation becoming a CCPC",
-        "Where after March 31, 1977 a corporation that was previously a private corporation controlled directly or indirectly by non-resident persons becomes a CCPC (other than by a change in shareholder residence), its capital dividend account immediately before that time shall be deducted in computing its capital dividend account at and after that time.",
+        "Where after March 31, 1977 a corporation that was previously a private corporation controlled directly or indirectly in any manner whatever by one or more non-resident persons becomes a CCPC (other than by a change in shareholder residence), its capital dividend account immediately before that time shall be deducted in computing its capital dividend account at and after that time.",
         "in computing the corporation’s capital dividend account at and after the particular time there shall be deducted the amount of the corporation’s capital dividend account immediately before the particular time.",
         overrides=[
             ov("exception", "89(1)", "there shall be deducted the amount of the corporation’s capital dividend account immediately before the particular time", "grinds pre-existing CDA to nil upon non-resident-controlled private corporation becoming a CCPC"),

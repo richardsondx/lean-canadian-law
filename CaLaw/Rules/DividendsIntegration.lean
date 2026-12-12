@@ -1030,7 +1030,7 @@ def rule_DIV_89_1_1 : Rule :=
     sectionLabel := "89",
     kind := .duty,
     actor := "corporation becoming a CCPC",
-    statement := "Where after March 31, 1977 a corporation that was previously a private corporation controlled directly or indirectly by non-resident persons becomes a CCPC (other than by a change in shareholder residence), its capital dividend account immediately before that time shall be deducted in computing its capital dividend account at and after that time.",
+    statement := "Where after March 31, 1977 a corporation that was previously a private corporation controlled directly or indirectly in any manner whatever by one or more non-resident persons becomes a CCPC (other than by a change in shareholder residence), its capital dividend account immediately before that time shall be deducted in computing its capital dividend account at and after that time.",
     conditions := [],
     overrides := [
       { kind := .exception, target := "89(1)", targetEncoded := true, words := "there shall be deducted the amount of the corporation’s capital dividend account immediately before the particular time", note := "grinds pre-existing CDA to nil upon non-resident-controlled private corporation becoming a CCPC" },
