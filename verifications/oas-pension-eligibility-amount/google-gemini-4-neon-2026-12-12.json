@@ -1,0 +1,2980 @@
+{
+  "block": "oas-pension-eligibility-amount",
+  "act": "Old Age Security Act (O-9)",
+  "scope": "Part I in part (ss. 3–7.1: ss. 3, 4, 4.1, 5, 5.1, 6, 7, 7.1), closed over live s. 2 (14 terms) and s. 2.1(1) definitions (s. 2.2 repealed); 48 rules, 384 fields",
+  "statementHash": "stmt-cbe338fd",
+  "claimIssue": 756,
+  "date": "2026-12-12",
+  "layer": "second-reading",
+  "layerNote": "Independent blind bilingual (EN + FR) Layer 3 second reading run by two isolated read-only shard judges (p3-judge-1 on rules 0..23; p3-judge-2 on rules 24..47) with strict packet-only authority and post-fix re-judgment of all 4 changed rules. Filed as second-reading (same model family Google Gemini as drafter; Layer 4 cross-family verification remains open for a distinct model family).",
+  "who": "Independent blind bilingual second-reading judges (two isolated read-only shard runs: Shard 1 rules 0..23, Shard 2 rules 24..47 + post-fix re-judgment of 4 changed rules), Google Gemini (Gemini 4 Neon / Antigravity)",
+  "sourceVersion": "Old Age Security Act (O-9), Justice Canada laws-lois-xml (eng/acts/O-9.xml and fra/lois/O-9.xml, lims:pit-date 2025-10-01, lims:lastAmendedDate 2025-10-01, lims:current-date 2025-10-14), English and French",
+  "notChecked": [
+    "case law (outside the statutory packet by design)",
+    "guidance divergence (ESDC / Service Canada administrative guidance was not consulted)",
+    "provisions outside the closure (OAS Part I remainder ss. 8–9.3 in sibling sub-block oas-pension-payment, Parts II–IV in oas-gis/oas-allowance/oas-general-recovery, repealed s. 2.2, OAS Regulations C.R.C. c. 1246, and external statutes: Statistics Act, Citizenship Act, IRPA, CCRA, Prisons and Reformatories Act, DESDA, Interpretation Act)",
+    "versions after the pinned date (lims:pit-date 2025-10-01)",
+    "cross-family model independence (drafter and blind second-reading judges share the Google Gemini model family; Layer 4 cross-family audit open)"
+  ],
+  "round1InitialSummary": {
+    "rulesTotal": 48,
+    "rulesPresent": 48,
+    "rulesAllOk": 44,
+    "fieldsTotal": 384,
+    "countsByVerdict": {
+      "ok": 379,
+      "wrong": 3,
+      "missing": 0,
+      "contestable": 2
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 45,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 47,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "amounts": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 47,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "bilingualCounts": {
+      "agree": 35,
+      "diverge-shared-meaning": 12,
+      "diverge-escalate": 1
+    },
+    "anchorFailures": 0
+  },
+  "fixCycle": {
+    "round1NonOkFields": 5,
+    "round1AffectedRules": [
+      "OASP-4.1",
+      "OASP-5-1B",
+      "OASP-5-4",
+      "OASP-6"
+    ],
+    "sustainedAndApplied": [
+      {
+        "rule": "OASP-4.1",
+        "field": "statement",
+        "round1Verdict": "wrong",
+        "round2Verdict": "ok",
+        "fixApplied": "Broadened para. (a) paraphrase from 'residence-duration requirements' to full residence requirements of subpara. 3(1)(b)(iii)/(c)(iii) and para. 3(2)(b) (including 3-for-1 presence/prior-year and day-before-approval limbs), restored 'in respect of a person' / 'with respect to that person', and aligned overrides[0].note."
+      },
+      {
+        "rule": "OASP-5-1B",
+        "field": "overrides",
+        "round1Verdict": "wrong",
+        "round2Verdict": "ok",
+        "fixApplied": "Updated overrides[0].note to cite s. 28.1 (incapacity backdating) alongside ss. 8(1)-(2) as statutory retroactivity exceptions and accurately distinguish s. 26.1 (waiver-day deeming + 11-month payment cap)."
+      },
+      {
+        "rule": "OASP-5-4",
+        "field": "statement",
+        "round1Verdict": "contestable",
+        "round2Verdict": "contestable",
+        "fixApplied": "Revised operative sentence to reflect the narrower R. v. Daoust Step 1 conjunctive intersection (both waiver execution and Ministerial satisfaction on the 65th birthday) and documented the EN vs FR timing conflict explicitly as a Layer 6 escalation; irreducible bilingual divergence remains honestly recorded as contestable / diverge-escalate."
+      },
+      {
+        "rule": "OASP-5-4",
+        "field": "conditions",
+        "round1Verdict": "contestable",
+        "round2Verdict": "contestable",
+        "fixApplied": "Replaced ambiguous slash in conditions[0] with two clear conjunctive conditions expressing the narrower Daoust Step 1 intersection; irreducible bilingual timing question remains recorded as contestable / Layer 6 escalation."
+      },
+      {
+        "rule": "OASP-6",
+        "field": "statement",
+        "round1Verdict": "wrong",
+        "round2Verdict": "ok",
+        "fixApplied": "Corrected embedded R. v. Daoust bilingual note to resolve to the narrower EN 'contained in the returns of any census' (rather than broader FR 'recueillis lors de recensements') and documented the two additional EN-narrowing divergences ('applicant for a pension' vs FR 'd’un demandeur', and 'date of the request' vs FR 'date de la demande')."
+      }
+    ],
+    "notSustained": [],
+    "rejudgedCleanAfterFix": true
+  },
+  "summary": {
+    "rulesTotal": 48,
+    "rulesPresent": 48,
+    "rulesAllOk": 47,
+    "fieldsTotal": 384,
+    "countsByVerdict": {
+      "ok": 382,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 2
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 47,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 47,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "amounts": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 48,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "bilingualCounts": {
+      "agree": 35,
+      "diverge-shared-meaning": 12,
+      "diverge-escalate": 1
+    },
+    "anchorFailures": 0
+  },
+  "verdicts": [
+    {
+      "rule": "OASP-2-ALLOWANCE",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('authorized to be paid under Part III') and FR ('payable sous le régime de la partie III') agree substantively, both defining 'allowance'/'allocation' as the statutory benefit established under Part III (ss. 19–26)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "allowance means the allowance authorized to be paid under Part III;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully restates the s. 2 definition and accurately marks Part III (ss. 19–26, confirmed in O-9.xml; ss. 26.01–26.02 are Amendments Not in Force) as outside this block.",
+          "anchor": "allowance means the allowance authorized to be paid under Part III;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional statutory cross-reference definition; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition overrides nothing (docs/rule-shape.md); empty overrides list is exact.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no other s. 2 defined terms in its body.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Part III allowance eligibility and amount rules (ss. 19–26, block oas-allowance)",
+          "whereItLives": "Old Age Security Act (O-9), Part III, ss. 19–26",
+          "affectedFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-APPLICANT",
+      "provision": "2",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN refers to a person who 'is deemed to have applied', whereas FR ('Y est assimilée la personne dont la demande de prestation est réputée reçue') refers to a person whose application is deemed received. Under R. v. Daoust, the shared meaning captures all persons covered by statutory application-deeming provisions (such as ss. 5(2), 26.1, 28.1, and 34(e)); this divergence is already recorded in the rule's statement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "applicant means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application for a benefit has been waived;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all three limbs (applied, deemed to have applied, application waived), accurately notes the EN/FR divergence, and accurately cites ss. 5(2) and 26.1 as examples of statutory application-deeming provisions.",
+          "anchor": "applicant means a person who has applied, or is deemed to have applied, for a benefit, or with respect to whom an application for a benefit has been waived;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Single-sentence disjunctive statutory definition fully stated in statement; empty conditions list is acceptable.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Does not itself enact a deeming fiction (it refers to persons deemed elsewhere; FR 'Y est assimilée' is standard French definitional extension syntax equivalent to EN 'means ... or ...'); empty overrides list is exact.",
+          "anchor": "Y est assimilée la personne dont la demande de prestation est réputée reçue"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-BENEFIT ('benefit'/'prestation') and OASP-2-APPLICATION ('application'/'demande'); both are used in the enacted text and no defined term is omitted.",
+          "anchor": "for a benefit, or with respect to whom an application for a benefit has been waived;"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "External application-deeming provisions outside Part I ss. 3–7.1 (e.g., s. 26.1 waiver deeming, s. 28.1 incapacity deeming, s. 34(e) pre-1952 deeming)",
+          "whereItLives": "Old Age Security Act (O-9), Part IV, ss. 26.1, 28.1, 34(e)",
+          "affectedFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-APPLICATION",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "Explicitly designated '( Version anglaise seulement )' in s. 2; French has no separate s. 2 entry and spells out 'demande de prestation' or 'demande de pension' directly in operative provisions with identical substantive effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "application means an application for a benefit;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates the definition and explicitly records the statutory English-only drafting convention.",
+          "anchor": "application means an application for a benefit;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional statutory definition; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in the definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-BENEFIT for 'benefit'; no other defined term appears.",
+          "anchor": "application means an application for a benefit;"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-BENEFIT",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('pension, supplement or allowance') and FR ('Pension, supplément ou allocation') correspond identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "benefit means a pension, supplement or allowance;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exact restatement of both EN and FR definitions.",
+          "anchor": "benefit means a pension, supplement or allowance;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional statutory definition; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in the definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all three constituent defined terms: OASP-2-PENSION, OASP-2-SUPPLEMENT, and OASP-2-ALLOWANCE.",
+          "anchor": "benefit means a pension, supplement or allowance;"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-CPI",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR correspond identically in defining the quarterly average of the monthly Consumer Price Index for Canada published by Statistics Canada under the Statistics Act."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "Consumer Price Index , with respect to any adjustment quarter, means the average for that adjustment quarter"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the full definition and properly marks the Statistics Act publication machinery and s. 34(b) averaging/rounding regulations (verified in O-9.xml s. 34(b)) as outside this block.",
+          "anchor": "as published by Statistics Canada under the authority of the Statistics Act , for each month in that adjustment quarter;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition of a statistical measure; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in this definition (the 3-month quarter length is defined in first/second adjustment quarter).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Monthly averaging and rounding manner are prescribed by regulations under s. 34(b) outside this block; formula=null is exact.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in s. 2's CPI definition (Part IV s. 27 base-year/content-basis rebasing sits in its own section outside this block).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'adjustment quarter' is not itself a standalone defined term in s. 2 (only 'first adjustment quarter' and 'second adjustment quarter' are defined); empty defLinks is exact.",
+          "anchor": "with respect to any adjustment quarter"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "CPI publication under the Statistics Act, averaging/rounding rules under s. 34(b) regulations, and CPI time/content rebasing rule under Part IV s. 27",
+          "whereItLives": "Statistics Act; Old Age Security Act (O-9) ss. 27 and 34(b); Old Age Security Regulations (C.R.C., c. 1246)",
+          "affectedFields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-FIRST-ADJ-Q",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN repeats 'in a payment period' in paragraphs (a)–(d) while FR omits it ('Pour le trimestre de paiement commençant le 1er avril...'); because every calendar quarter commencing Apr 1, Jul 1, Oct 1, or Jan 1 falls within a payment period, both versions identify the exact same four 3-month adjustment quarters (Nov–Jan, Feb–Apr, May–Jul, Aug–Oct)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "first adjustment quarter , in relation to a payment quarter, means,"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately maps all four payment-quarter start dates (Apr 1, Jul 1, Oct 1, Jan 1) to the immediately preceding 3-month periods commencing Nov 1, Feb 1, May 1, and Aug 1 respectively.",
+          "anchor": "commencing on the first day of November immediately before that first day of April,"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All four branches (a)–(d) accurately match the EN and FR calendar mappings and the 3-month length.",
+          "anchor": "the period of three months commencing on the first day of August immediately before that first day of January;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records adjustment_quarter_months = 3/1 ('three months'/'trois mois'); calendar start dates are dates rather than quantities per CaLaw/Rules.lean.",
+          "anchor": "the period of three months"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Calendar quarter lookup table is not an arithmetic Expr; formula=null is exact.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both OASP-2-PAYMENT-QUARTER ('payment quarter') and OASP-2-PAYMENT-PERIOD ('payment period'), both used in the EN enacted text.",
+          "anchor": "in relation to a payment quarter"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-MINISTER",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('Minister of Employment and Social Development') and FR ('ministre de l’Emploi et du Développement social') agree identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "Minister means the Minister of Employment and Social Development;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exact restatement of the statutory definition.",
+          "anchor": "Minister means the Minister of Employment and Social Development;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional statutory definition; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no other defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-PAYMENT-PERIOD",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree identically across all three temporal regimes (a) pre-April 1998 fiscal year ('exercice'), (b) April 1, 1998–June 30, 1999 transitional period, and (c) post-June 30, 1999 July 1–June 30 period."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "payment period , in relation to a month, means"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates all three branches (a)–(c) and properly marks the external definition of 'fiscal year' in the Interpretation Act (I-21, s. 35(1)) as outside this block.",
+          "anchor": "the period after June 30, 1999 that begins on July 1 of one year and ends on June 30 of the next year, where that period includes the month;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three temporal regime branches (a)–(c) match the statutory boundary dates (before April 1998, April 1, 1998 to June 30, 1999, after June 30, 1999) cleanly.",
+          "anchor": "the period that begins on April 1, 1998 and ends on June 30, 1999, where that period includes the month,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Statutory text contains calendar dates only ('one year' in 'July 1 of one year' is an indefinite determiner, absent in FR); empty amounts list is exact per CaLaw/Rules.lean.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Calendar period definition; formula=null is exact.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no other O-9 defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "External statutory definition of 'fiscal year' / 'exercice' for pre-April 1998 payment periods",
+          "whereItLives": "Interpretation Act (I-21), s. 35(1)",
+          "affectedFields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-PAYMENT-QUARTER",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN includes 'in a payment period' while FR omits it ('Période de trois mois commençant le 1er avril, le 1er juillet, le 1er octobre ou le 1er janvier.'); because every calendar month falls within a payment period, both versions define the exact same four 3-month quarters."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "payment quarter means a period of three months commencing on the first day of April, July, October or January in a payment period;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates the 3-month quarter length and all four commencement dates in a payment period.",
+          "anchor": "payment quarter means a period of three months commencing on the first day of April, July, October or January in a payment period;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional calendar definition fully captured in statement; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records payment_quarter_months = 3/1 ('three months'/'trois mois'); start dates are not quantities.",
+          "anchor": "a period of three months"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation; formula=null is exact.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-PAYMENT-PERIOD for 'payment period' in the EN enacted text.",
+          "anchor": "in a payment period;"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-PENSION",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('monthly pension authorized to be paid under Part I') and FR ('Pension mensuelle dont le paiement est autorisé sous le régime de la partie I') agree identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "pension means a monthly pension authorized to be paid under Part I;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates the definition and accurately delineates Part I (verified in O-9.xml as ss. 3–9.3, with ss. 8–9.3 outside this block).",
+          "anchor": "pension means a monthly pension authorized to be paid under Part I;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional cross-reference definition; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition overrides nothing; empty overrides list is exact.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no other defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Part I payment lifecycle rules (commencement, suspension, cessation, resumption, cancellation) in sibling sub-block oas-pension-payment",
+          "whereItLives": "Old Age Security Act (O-9), Part I, ss. 8–9.3",
+          "affectedFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-PENSIONER",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('a person whose application for a pension has been approved') and FR ('Personne dont la demande de pension a été agréée') agree identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "pensioner means a person whose application for a pension has been approved;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exact restatement of both EN and FR definitions.",
+          "anchor": "pensioner means a person whose application for a pension has been approved;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional single-clause definition fully carried in statement; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both OASP-2-APPLICATION ('application') and OASP-2-PENSION ('pension'); both are used and none omitted.",
+          "anchor": "whose application for a pension has been approved;"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-PRESCRIBED",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "Explicitly designated '( Version anglaise seulement )' in s. 2; French has no separate s. 2 entry and expresses 'prévus par règlement' or 'réglementaires' directly in operative provisions with identical substantive effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "prescribed means prescribed by the regulations;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates the definition, records the English-only convention, and marks the Old Age Security Regulations (C.R.C., c. 1246) as outside this block.",
+          "anchor": "prescribed means prescribed by the regulations;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional statutory definition; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no other defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Substantive rules prescribed by regulation (including residence, legal residence, CPI averaging/rounding, and application procedures)",
+          "whereItLives": "Old Age Security Regulations (C.R.C., c. 1246)",
+          "affectedFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-SECOND-ADJ-Q",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN repeats 'in a payment period' in paragraphs (a)–(d) while FR omits it; because every calendar quarter commencing Apr 1, Jul 1, Oct 1, or Jan 1 lies within a payment period, both versions identify the exact same four 3-month second adjustment quarters (Aug–Oct, Nov–Jan, Feb–Apr, May–Jul)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "second adjustment quarter , in relation to a payment quarter, means,"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately maps all four payment-quarter start dates (Apr 1, Jul 1, Oct 1, Jan 1) to the immediately preceding 3-month periods commencing Aug 1, Nov 1, Feb 1, and May 1 respectively.",
+          "anchor": "commencing on the first day of August immediately before that first day of April,"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All four branches (a)–(d) accurately match the EN and FR calendar mappings and the 3-month duration.",
+          "anchor": "the period of three months commencing on the first day of May immediately before that first day of January;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records adjustment_quarter_months = 3/1 ('three months'/'trois mois'); start dates are dates rather than quantities.",
+          "anchor": "the period of three months"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Calendar quarter lookup table is not an arithmetic Expr; formula=null is exact.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in s. 2's definition (s. 7(4)(b)'s CPI-reduction deeming sits on s. 7(4), where its words appear).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both OASP-2-PAYMENT-QUARTER and OASP-2-PAYMENT-PERIOD, both used in the EN enacted text.",
+          "anchor": "in relation to a payment quarter"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2-SUPPLEMENT",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('a monthly guaranteed income supplement authorized to be paid under Part II') and FR ('Le supplément de revenu mensuel garanti prévu dans le cadre de la partie II') agree substantively, both naming the Part II GIS benefit (ss. 10–18.2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition in s. 2 ('means'); correctly encoded as definition.",
+          "anchor": "supplement means a monthly guaranteed income supplement authorized to be paid under Part II;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates the definition and marks Part II (verified in O-9.xml as ss. 10–18.2, block oas-gis) as outside this block.",
+          "anchor": "supplement means a monthly guaranteed income supplement authorized to be paid under Part II;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional cross-reference definition; empty conditions list is exact.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in the definition text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation is performed by this definition.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition overrides nothing; empty overrides list is exact.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no other defined terms ('income' appears only inside the proper benefit name 'guaranteed income supplement', not as the s. 2 defined term for calendar-year income).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Part II Guaranteed Income Supplement eligibility and amount rules (ss. 10–18.2, block oas-gis)",
+          "whereItLives": "Old Age Security Act (O-9), Part II, ss. 10–18.2",
+          "affectedFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-2.1-1",
+      "provision": "2.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('a reference to the amount of a full monthly pension means the amount of a full monthly pension, as it is calculated in accordance with section 7, that has not been increased under subsection 7.1(1) or (2)') and FR ('le montant de la pleine pension s’entend du montant de la pleine pension calculé conformément à l’article 7, mais non majoré au titre des paragraphes 7.1(1) ou (2)') agree identically (FR omits 'monthly', consistent with s. 2 'pension')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory interpretive definition ('means' / 's’entend de'); correctly encoded as definition.",
+          "anchor": "a reference to the amount of a full monthly pension means the amount of a full monthly pension"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "In this Act,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates s. 2.1(1) and correctly notes that 'section 7' includes the s. 7(5) age-75 10% enhancement where applicable (corroborated by s. 7.1(2)'s express carve-out 'without regard to subsection 7(5)') while excluding voluntary deferral increases under s. 7.1(1) or (2).",
+          "anchor": "as it is calculated in accordance with section 7, that has not been increased under subsection 7.1(1) or (2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states both definitional qualifiers: calculated under s. 7 and excluding s. 7.1(1)/(2) voluntary deferral increases.",
+          "anchor": "that has not been increased under subsection 7.1(1) or (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in s. 2.1(1) itself (10% in statement is only a parenthetical gloss on s. 7(5)).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Cross-reference interpretive rule delegating computation to s. 7; formula=null is exact.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Definitional exclusion ('that has not been increased under subsection 7.1(1) or (2)') defines the statutory base phrase without displacing s. 7.1(1) or (2) where those govern deferred payouts under s. 7.1(3); empty overrides list is exact per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-PENSION and the four s. 7 definition rules present in referenced_def_texts (OASP-7-1, OASP-7-2, OASP-7-3, OASP-7-5), while rightly not linking excluded s. 7.1(1)/(2) (which would also be circular with s. 3(3)). Note: s. 7(4) is outside Shard 1; under CaLaw.Rules.defLinksResolve it is linkable only if encoded as kind definition.",
+          "anchor": "as it is calculated in accordance with section 7"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Cross-shard check on whether s. 7(4) (CPI-reduction freeze and second-adjustment-quarter deeming) has any definition-kind rule in Shard 2 that s. 2.1(1) should link",
+          "whereItLives": "Old Age Security Act (O-9), s. 7(4) (Shard 2)",
+          "affectedFields": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-3-1A",
+      "provision": "3(1)(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses permissive/authorizing phrasing ('a full monthly pension may be paid'), whereas FR uses entitlement/payability phrasing ('la pleine pension est payable'). Under R. v. Daoust (read with s. 5(1) approval, s. 7.1(3) 'shall ... receive', and s. 8(1) 'shall commence'), the shared meaning confers full-pension eligibility/payability subject to the rest of the Act and regulations; already noted in statement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'may be paid' under docs/rule-shape.md's convention for statutory payment/deduction authorizations ('may be...') where mandatory commencement sits in s. 8(1) and s. 7.1(3).",
+          "anchor": "a full monthly pension may be paid to"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Crown' accurately names the payer of Part I pensions (consistent with s. 45 CRF authorization and sibling Part I payment rules).",
+          "anchor": "a full monthly pension may be paid to"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates s. 3(1)(a), explicitly documents the EN 'may be paid' vs FR 'est payable' shared meaning, and marks prose-conditions debt.",
+          "anchor": "every person who was a pensioner on July 1, 1977;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exact prose condition matching s. 3(1)(a); prose conditions are permitted for non-ITA Acts under Design Plan v2.",
+          "anchor": "every person who was a pensioner on July 1, 1977;"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "July 1, 1977 is a date rather than a quantity per CaLaw/Rules.lean; empty amounts list is exact.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Eligibility/payment-authorization rule; pension amount is computed under s. 7.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two subjectTo edges ('this Act', 'the regulations', both targetEncoded=false) sit on s. 3(1)(a) with verbatim chapeau words and full note on edge 1 only per docs/rule-shape.md; note rightly omits s. 4(1) since July 1, 1977 pensioners are carved out of s. 4(1).",
+          "anchor": "Subject to this Act and the regulations"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-PENSION and OASP-2-PENSIONER, matching s. 3(1)(a)'s enacted text and rightly excluding OASP-2-APPLICATION (which appears only in (b) and (c)).",
+          "anchor": "a full monthly pension may be paid to (a) every person who was a pensioner on July 1, 1977;"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Old Age Security Regulations and unencoded Act constraints (Part I ss. 8–9.3, Part IV) incorporated by 'Subject to this Act and the regulations'",
+          "whereItLives": "Old Age Security Act (O-9), ss. 8–9.3 and Part IV; Old Age Security Regulations (C.R.C., c. 1246)",
+          "affectedFields": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-3-1B",
+      "provision": "3(1)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Chapeau EN 'may be paid' vs FR 'est payable' shares the entitlement/payability meaning subject to the Act and regulations (already noted in statement). In subparagraphs (i) and (iii), EN writes explicit conditional negations ('or, if that person did not reside in Canada', 'or, if that person has not so resided') whereas FR writes direct disjunctions ('ou'), which are logically equivalent."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches chapeau EN 'may be paid' consistently with OASP-3-1A, OASP-3-1C, and OASP-3-2.",
+          "anchor": "Subject to this Act and the regulations, a full monthly pension may be paid to"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Crown' accurately names the payer under Part I.",
+          "anchor": "a full monthly pension may be paid to"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures all three subparagraphs (i)–(iii), including the July 1, 1977 age-25 cohort three-way alternative, age-65 requirement, 10-year residence rule, and 3-for-1 presence-after-18 plus 1-year-residence alternative, plus bilingual and external-regulation gap notes (s. 34(h) verified in O-9.xml).",
+          "anchor": "been present in Canada prior to those ten years for an aggregate period at least equal to three times the aggregate periods of absence from Canada during those ten years, and has resided in Canada for at least one year immediately preceding the day on which that person’s application is approved;"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Faithfully preserves every threshold, temporal anchor, residence-vs-presence distinction, and boolean conjunction/disjunction across (i)–(iii).",
+          "anchor": "on July 1, 1977 was not a pensioner but had attained twenty-five years of age and resided in Canada"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures all six numerical quantities in s. 3(1)(b) as exact rationals: 25, 18, 65, 10, 3, and 1 (July 1, 1977 is a date).",
+          "anchor": "had attained twenty-five years of age"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Eligibility rule (3x presence-to-absence test is a qualification condition, not a computed pension dollar amount); formula=null is exact.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two subjectTo edges ('this Act', 'the regulations', targetEncoded=false) carry verbatim chapeau words with full note on edge 1 only per docs/rule-shape.md, accurately listing s. 4(1), s. 5(1), s. 5(3), ss. 8–9.3, and Part IV.",
+          "anchor": "Subject to this Act and the regulations"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-PENSION, OASP-2-PENSIONER, and OASP-2-APPLICATION; all three defined terms appear in s. 3(1)(b) and none is omitted or surplus.",
+          "anchor": "the day on which that person’s application is approved"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Regulatory definitions of 'resided in Canada', 'present in Canada', and deemed-uninterrupted intervals of absence; immigration-law meaning of 'valid immigration visa'; unencoded Act provisions (ss. 8–9.3, Part IV)",
+          "whereItLives": "Old Age Security Act (O-9) s. 34(h), ss. 8–9.3, Part IV; Old Age Security Regulations (C.R.C., c. 1246) s. 21; federal immigration legislation",
+          "affectedFields": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-3-1C",
+      "provision": "3(1)(c)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Chapeau EN 'may be paid' vs FR 'est payable' shares the entitlement/payability meaning subject to the Act and regulations (already noted in statement); subparagraphs (i)–(iii) agree identically in both languages."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches chapeau EN 'may be paid' consistently with OASP-3-1A, OASP-3-1B, and OASP-3-2.",
+          "anchor": "Subject to this Act and the regulations, a full monthly pension may be paid to"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Crown' accurately names the payer under Part I.",
+          "anchor": "a full monthly pension may be paid to"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates all three subparagraphs (i)–(iii) for 40-year full-pension eligibility, plus chapeau bilingual note, s. 34(h)/OAS Regs s. 21 gap, and prose-conditions debt.",
+          "anchor": "has resided in Canada after attaining eighteen years of age and prior to the day on which that person’s application is approved for an aggregate period of at least forty years."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures (i) not a pensioner on July 1, 1977, (ii) attained age 65, and (iii) at least 40 aggregate years of Canadian residence after age 18 and prior to approval day.",
+          "anchor": "was not a pensioner on July 1, 1977, (ii) has attained sixty-five years of age,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures all three numerical quantities as exact rationals: 65, 18, and 40 (July 1, 1977 is a date).",
+          "anchor": "for an aggregate period of at least forty years."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Eligibility rule; pension amount is computed under s. 7.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two subjectTo edges ('this Act', 'the regulations', targetEncoded=false) carry verbatim chapeau words with full note on edge 1 only per docs/rule-shape.md.",
+          "anchor": "Subject to this Act and the regulations"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-PENSION, OASP-2-PENSIONER, and OASP-2-APPLICATION; all three appear in s. 3(1)(c) and none is missing or surplus.",
+          "anchor": "the day on which that person’s application is approved"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Regulatory definition of 'resided in Canada' and unencoded Act provisions (ss. 8–9.3, Part IV including s. 40 international totalization agreements)",
+          "whereItLives": "Old Age Security Act (O-9) ss. 8–9.3, 34(h), 40; Old Age Security Regulations (C.R.C., c. 1246) s. 21",
+          "affectedFields": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-3-2",
+      "provision": "3(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN states 'may be paid for any month in a payment quarter' and expressly cites 'under subsection (1)', whereas FR states 'une pension partielle est payable' without repeating 'payment quarter' or the subsection citation. Under R. v. Daoust, the shared meaning confers monthly partial-pension eligibility in any payment quarter for persons ineligible for a full pension under s. 3(1); already noted in statement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'may be paid' consistently with s. 3(1) payment-authorization rules.",
+          "anchor": "a partial monthly pension may be paid for any month in a payment quarter"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Crown' accurately names the payer under Part I.",
+          "anchor": "a partial monthly pension may be paid"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures ineligibility for full pension under s. 3(1), age 65, 10-to-<40 years of residence after age 18 prior to approval, and the <20 years preceding-day residence requirement, plus bilingual note and prose-conditions debt.",
+          "anchor": "for an aggregate period of at least ten years but less than forty years and, where that aggregate period is less than twenty years, was resident in Canada on the day preceding the day on which that person’s application is approved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states all four conditions with exact boundary comparators ('at least 10 years', 'strictly less than 40 years', 'strictly less than 20 years' for day-preceding-approval residence).",
+          "anchor": "who is not eligible for a full monthly pension under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures all five numerical quantities as exact rationals: 65, 18, 10, 20, and 40.",
+          "anchor": "at least ten years but less than forty years and, where that aggregate period is less than twenty years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Eligibility rule; partial pension amount formula is encoded separately on OASP-3-3.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two subjectTo edges ('this Act', 'the regulations', targetEncoded=false) carry verbatim words with full note on edge 1 only; 'not eligible for a full monthly pension under subsection (1)' is a substantive eligibility condition, not an override trigger.",
+          "anchor": "Subject to this Act and the regulations"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-PENSION, OASP-2-PAYMENT-QUARTER, and OASP-2-APPLICATION; all three appear in s. 3(2) and neither 'pensioner' nor 'applicant' appears in s. 3(2).",
+          "anchor": "for any month in a payment quarter"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Regulatory definition of 'resided in Canada' / 'resident in Canada' (OAS Regs s. 21 under s. 34(h)), s. 40 international social security totalization agreements, and Part I ss. 8–9.3",
+          "whereItLives": "Old Age Security Act (O-9) ss. 8–9.3, 34(h), 40; Old Age Security Regulations (C.R.C., c. 1246) s. 21",
+          "affectedFields": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-3-3",
+      "provision": "3(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN states a verbal proportion, names 'the applicant', and writes 'before the day on which the application is approved' (excluding the approval day), whereas FR states the explicit algebraic ratio 'n/40' and writes 'jusqu’à la date d’agrément de la demande' (which could be read inclusively) without repeating 'demandeur'. Under R. v. Daoust, read with s. 3(2)(b) (where both EN 'prior to' and FR 'avant' exclude the approval day), the shared meaning excludes the approval day and equals (n/40) * fullMonthlyPension; already noted in statement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision fixing the partial monthly pension amount; correctly encoded as definition per docs/rule-shape.md.",
+          "anchor": "the amount of a partial monthly pension, for any month, shall bear the same relation"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/computation rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "the amount of a partial monthly pension"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the (n/40) * fullMonthlyPension computation, s. 7.1(3) subordination, s. 2.1(1) / s. 7(5) full-pension linkage, s. 3(4) rounding, the EN/FR approval-day shared meaning, and the Expr integer-floor limitation.",
+          "anchor": "determined in accordance with subsection (4), bears to 40 years."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately specifies both formula inputs (yearsResidedRounded after age 18 and before approval day per s. 3(4), and fullMonthlyPension per s. 7 and s. 2.1(1) excluding s. 7.1(1)/(2) deferrals).",
+          "anchor": "after attaining 18 years of age and before the day on which the application is approved, determined in accordance with subsection (4)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures all quantities as exact rationals: min_residence_age_years=18/1, partial_pension_denominator_years=40/1, and partial_pension_unit_fraction=1/40 (matching formula rate and FR 'n/40').",
+          "anchor": "correspond aux n/40 du montant de la pleine pension"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr mul(rate(1/40, var('yearsResidedRounded')), var('fullMonthlyPension')) equals (n/40)*fullMonthlyPension exactly across all boundaries (0, 10, 19, 20, 39, 40) and goldens; no subtraction or floor phrase exists, and integer-floor rounding stays in prose per docs/rule-shape.md.",
+          "anchor": "correspond aux n/40 du montant de la pleine pension"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single subjectTo edge targeting '7.1(3)' (targetEncoded=true, resolving to OASP-7.1-3) sits on s. 3(3) with verbatim words and accurate note explaining s. 7.1(3) greatest-of deferral selection.",
+          "anchor": "Subject to subsection 7.1(3)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all five definitions/computations used by s. 3(3): OASP-2-PENSION, OASP-2.1-1 ('amount of the full monthly pension'), OASP-2-APPLICANT ('applicant'), OASP-2-APPLICATION ('application'), and OASP-3-4 ('determined in accordance with subsection (4)'). None omitted or surplus.",
+          "anchor": "the amount of the full monthly pension for that month as the aggregate period that the applicant has resided in Canada"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Regulatory definition of 'resided in Canada' (OAS Regs s. 21 under s. 34(h)); integer-floor rounding cannot be expressed directly inside CaLaw.Rules.Expr and is supplied via yearsResidedRounded",
+          "whereItLives": "Old Age Security Act (O-9) s. 34(h); Old Age Security Regulations (C.R.C., c. 1246) s. 21; CaLaw/Rules.lean Expr type",
+          "affectedFields": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-3-4",
+      "provision": "3(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN explicitly scopes rounding 'For the purpose of calculating the amount of a partial monthly pension under subsection (3)' and specifies 'rounded to the lower multiple of a year when it is not a multiple of a year', whereas FR states concisely 'Le nombre total d’années de résidence au Canada est arrondi au chiffre inférieur' (relying on subsection context after s. 3(3)). Under R. v. Daoust, the shared meaning is integer-floor truncation (exact whole-year counts unchanged) for s. 3(3) partial-pension calculation; core floor divergence is noted in statement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation/rounding specification for s. 3(3); correctly encoded as definition per docs/rule-shape.md so OASP-3-3 can link it.",
+          "anchor": "For the purpose of calculating the amount of a partial monthly pension under subsection (3),"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/computation rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": "the aggregate period described in that subsection shall be rounded"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately scopes the rounding rule to s. 3(3), specifies integer-floor truncation leaving exact whole years unchanged, notes the EN/FR phrasing difference, and properly marks Expr's lack of a floor operator.",
+          "anchor": "shall be rounded to the lower multiple of a year when it is not a multiple of a year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states both the s. 3(3) purpose scope and the non-whole-year trigger (exact whole years unchanged).",
+          "anchor": "when it is not a multiple of a year."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical constants appear in s. 3(4) ('a year' is the rounding unit, not a count).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Integer floor truncation is not expressible in CaLaw.Rules.Expr; keeping formula=null and noting the limitation in statement conforms to docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words in s. 3(4); s. 3(3) incorporates s. 3(4) via defLinks.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-PENSION ('partial monthly pension'); rightly avoids a circular link back to OASP-3-3.",
+          "anchor": "calculating the amount of a partial monthly pension under subsection (3)"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Integer-floor operator in CaLaw.Rules.Expr to express s. 3(4) as a typed formula",
+          "whereItLives": "CaLaw/Rules.lean Expr type",
+          "affectedFields": [
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-3-5",
+      "provision": "3(5)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN prohibits increasing 'the amount of monthly pension payable to that person under this Part' on the basis of 'subsequent periods of residence in Canada', whereas FR states 'Les années de résidence postérieures à l’agrément d’une demande de pension partielle ne peuvent influer sur le montant de celle-ci' (using 'années' vs 'periods', 'ne peuvent influer' [affect] vs 'may not be increased', and 'celle-ci' [partial pension] vs 'under this Part'). Under R. v. Daoust, the shared meaning bars any post-approval Canadian residence period from increasing an approved partial pension under Part I; already noted in statement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Express statutory prohibition ('may not be increased' / 'ne peuvent influer'); correctly encoded as prohibition.",
+          "anchor": "may not be increased on the basis of subsequent periods of residence in Canada."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Crown' accurately names the payer bound not to increase the approved partial pension.",
+          "anchor": "the amount of monthly pension payable to that person under this Part may not be increased"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the prohibition with correct polarity, records the EN/FR nuances, explicitly notes why marginal-note 'pensioner' is excluded (Interpretation Act s. 14), and marks prose-conditions debt.",
+          "anchor": "Once a person’s application for a partial monthly pension has been approved, the amount of monthly pension payable to that person under this Part may not be increased on the basis of subsequent periods of residence in Canada."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both trigger conditions (approved partial-pension application and proposed increase based on post-approval Canadian residence) without inverting prohibition polarity.",
+          "anchor": "Once a person’s application for a partial monthly pension has been approved,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in s. 3(5).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prohibition rule; no computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override trigger words in EN or FR text; standalone prohibition (s. 9.3 cancellation deeming sits in sibling sub-block oas-pension-payment).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-APPLICATION and OASP-2-PENSION; rightly excludes OASP-2-PENSIONER because 'pensioner' appears only in the EN marginal note (not enacted text per Interpretation Act s. 14 / error pattern 10).",
+          "anchor": "Once a person’s application for a partial monthly pension has been approved,"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Interaction with pension cancellation under s. 9.3 (where timely cancellation and repayment deem the application never to have been made)",
+          "whereItLives": "Old Age Security Act (O-9), Part I, s. 9.3 (sibling sub-block oas-pension-payment)",
+          "affectedFields": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-4-1",
+      "provision": "4(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN embeds the July 1, 1977 carve-out in the subject ('A person who was not a pensioner on July 1, 1977 is eligible for a pension under this Part only if') and writes 'legally resident in Canada', while FR opens with an exception clause ('Sauf en ce qui concerne les personnes qui avaient la qualité de pensionné au 1er juillet 1977, il faut, pour bénéficier de la pension :') and writes 'résident légal du Canada'. Both express the identical legal gate and identical paragraphs (a) and (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Eligibility gate ('is eligible for a pension under this Part only if'); correctly encoded as applicationGate (not exemption, respecting error pattern 13).",
+          "anchor": "A person who was not a pensioner on July 1, 1977 is eligible for a pension under this Part only if"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names the gated class: a person who was not a pensioner on July 1, 1977 claiming a pension under Part I.",
+          "anchor": "A person who was not a pensioner on July 1, 1977 is eligible for a pension under this Part"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the July 1, 1977 carve-out, both disjunctive paragraphs (a) and (b) with exact preceding-day timing, the application-gate scope on ss. 3(1)(b), 3(1)(c), and 3(2), bilingual structure note, external gaps (Citizenship Act, OAS Regs s. 22), and prose-conditions debt.",
+          "anchor": "on the day preceding the day on which that person’s application is approved that person is a Canadian citizen or, if not, is legally resident in Canada; or (b) on the day preceding the day that person ceased to reside in Canada that person was a Canadian citizen or, if not, was legally resident in Canada."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately encodes the July 1, 1977 non-pensioner scope and the (a) OR (b) citizenship/legal-residence alternatives with exact preceding-day anchors.",
+          "anchor": "on the day preceding the day that person ceased to reside in Canada that person was a Canadian citizen or, if not, was legally resident in Canada."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "July 1, 1977 is a date rather than a quantity; empty amounts list is exact.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Eligibility gate; no computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three subjectTo gate edges sitting on OASP-4-1 targeting 3(1)(b), 3(1)(c), and 3(2) (all targetEncoded=true) with verbatim gating words and full note on edge 1 only, rightly excluding 3(1)(a) (July 1, 1977 pensioners) per docs/rule-shape.md.",
+          "anchor": "A person who was not a pensioner on July 1, 1977 is eligible for a pension under this Part only if"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links OASP-2-PENSIONER, OASP-2-PENSION, and OASP-2-APPLICATION; all three defined terms appear in s. 4(1) and none is missing or surplus.",
+          "anchor": "A person who was not a pensioner on July 1, 1977 is eligible for a pension under this Part"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Statutory meaning of 'Canadian citizen' and regulatory meaning of 'legal residence' / 'résident légal'",
+          "whereItLives": "Citizenship Act (C-29); Old Age Security Regulations (C.R.C., c. 1246) s. 22 (made under s. 4(2))",
+          "affectedFields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-4-2",
+      "provision": "4(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN authorizes regulations 'respecting the meaning of legal residence' (slightly broader phrasing using noun 'legal residence'), whereas FR specifically authorizes 'définir par règlement résident légal' (matching FR s. 4(1)). Under R. v. Daoust, the shared meaning confers regulatory authority on the Governor in Council to define legal residence / legally resident status for s. 4(1); already noted in statement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory regulation-making authority ('may make regulations' / 'peut ... définir par règlement'); correctly encoded as power.",
+          "anchor": "The Governor in Council may make regulations respecting the meaning of legal residence for the purposes of subsection (1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the Governor in Council' and FR 'Le gouverneur en conseil' verbatim.",
+          "anchor": "The Governor in Council may make regulations"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately restates the regulation-making power for s. 4(1), notes the EN/FR wording difference, and marks OAS Regulations s. 22 as outside this block.",
+          "anchor": "respecting the meaning of legal residence for the purposes of subsection (1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the statutory purpose restriction ('for the purposes of subsection (1)').",
+          "anchor": "for the purposes of subsection (1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical quantities appear in s. 4(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Regulation-making power; no computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override language in s. 4(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no s. 2 defined terms (says 'make regulations' / 'par règlement', not 'prescribed').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Substantive regulation defining 'legal residence' / 'résident légal' enacted pursuant to s. 4(2)",
+          "whereItLives": "Old Age Security Regulations (C.R.C., c. 1246), s. 22",
+          "affectedFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-4.1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree substantively on the trigger, rebuttable presumption ('in the absence of evidence to the contrary' / 'sauf preuve contraire'), and cited paragraphs 3(1)(b)(iii), 3(1)(c)(iii), 3(2)(b), and 4(1)(a) or (b); FR uses 'prévus par règlement' for EN-only defined term 'prescribed' and standard legislative 'soit ... soit ...' for 'or'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 4.1 creates a rebuttable statutory presumption (deeming-style evidentiary rule), which under docs/rule-shape.md is carried as kind 'definition' with deeming override edges.",
+          "anchor": "the person is presumed, in the absence of evidence to the contrary, to have met the requirements of"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/presumption rules carry actor 'the Act' per docs/rule-shape.md.",
+          "anchor": "the person is presumed, in the absence of evidence to the contrary, to have met the requirements of"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Post-fix verified: now faithfully captures 'in respect of a person', 'with respect to that person', and all requirements of subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b) (explicitly covering s. 3(1)(b)(iii) 3-for-1 presence/prior-year limbs and s. 3(2)(b) day-before-approval residence for 10–19 year residents) as well as paragraph 4(1)(a) or (b), plus the OAS Regulations gap.",
+          "anchor": "the person is presumed, in the absence of evidence to the contrary, to have met the requirements of (a) subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three statutory triggers—intent to waive under s. 5(4) in respect of the person, Ministerial information under the Act with respect to that person including prescribed information, and absence of contrary evidence—are accurately stated.",
+          "anchor": "If the Minister intends to waive the requirement for an application in respect of a person under subsection 5(4) and the information available to the Minister under this Act with respect to that person includes the prescribed information"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Section 4.1 contains no numeric quantities (only provision designations), so an empty amounts list is accurate.",
+          "anchor": "subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b); or (b) paragraph 4(1)(a) or (b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational evidentiary presumption; formula is properly null.",
+          "anchor": "the person is presumed, in the absence of evidence to the contrary, to have met the requirements of"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Post-fix verified: carries both paragraphs (a) and (b) as separate 'deeming' edges (Pattern 15 checked) with targetEncoded=false per docs/rule-shape.md L148, verbatim shared words, full note on edge 1 aligned to 'the residence requirements of subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b)', and empty note on edge 2 per L143–144.",
+          "anchor": "the person is presumed, in the absence of evidence to the contrary, to have met the requirements of"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all three s. 2 defined terms used in s. 4.1 ('Minister', 'application', 'prescribed'), with no missing or surplus links.",
+          "anchor": "If the Minister intends to waive the requirement for an application in respect of a person under subsection 5(4) and the information available to the Minister under this Act with respect to that person includes the prescribed information"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "What constitutes 'prescribed information' triggering the s. 4.1(a) and (b) presumptions",
+          "whereItLives": "Old Age Security Regulations (C.R.C., c. 1246), outside this statutory block",
+          "ruleFieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-1A",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN frames s. 5(1) cl. 1 as a passive payment prohibition ('No pension may be paid to any person unless...'), while FR frames it as an affirmative recipient prerequisite ('Pour toucher la pension, la personne qui y a droit aux termes du paragraphe 3(1) ou (2) doit faire agréer la demande qu’elle présente ou qui est présentée en son nom.'); both impose the identical three cumulative prerequisites (qualification under s. 3(1) or (2), application made by or on behalf of the person, and approval)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN expressly states a payment prohibition ('No pension may be paid to any person unless...'), and statement records the stylistic FR affirmative-prerequisite framing.",
+          "anchor": "No pension may be paid to any person unless that person is qualified under subsection 3(1) or (2), an application therefor has been made by or on behalf of that person and the application has been approved,"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prohibition restricts payment of the federal pension by the Crown.",
+          "anchor": "No pension may be paid to any person unless"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures all three cumulative prerequisites (qualification under s. 3(1) or (2), application made by or on behalf of the person, and approval), notes s. 5(2)/5(4) interactions, and documents the EN/FR framing difference.",
+          "anchor": "No pension may be paid to any person unless that person is qualified under subsection 3(1) or (2), an application therefor has been made by or on behalf of that person and the application has been approved,"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Correctly encodes prohibition negation polarity via De Morgan's law (triggers if any of the three cumulative prerequisites fails: not qualified OR no application made/deemed/waived OR not approved; note s. 5(2) deems approval as well as making, which already satisfies 'approved').",
+          "anchor": "unless that person is qualified under subsection 3(1) or (2), an application therefor has been made by or on behalf of that person and the application has been approved"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in the first clause of s. 5(1).",
+          "anchor": "No pension may be paid to any person unless that person is qualified under subsection 3(1) or (2)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational payment prohibition; formula is properly null.",
+          "anchor": "No pension may be paid to any person unless"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The first clause of s. 5(1) contains no override words ('except as provided in this Act' sits in the second clause, OASP-5-1B; s. 3(1)/(2) yield via 'Subject to this Act', and s. 5(4) targets 5(1) via an incoming exception edge).",
+          "anchor": "No pension may be paid to any person unless that person is qualified under subsection 3(1) or (2), an application therefor has been made by or on behalf of that person and the application has been approved,"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both s. 2 defined terms used in clause 1 ('pension' and 'application'), with no missing or surplus links.",
+          "anchor": "No pension may be paid to any person unless that person is qualified under subsection 3(1) or (2), an application therefor has been made by or on behalf of that person and the application has been approved,"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-1B",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN explicitly anchors non-retroactivity to 'any period prior to the day on which that person’s application is approved', whereas FR states concisely 'Le paiement de la pension n’est rétroactif que dans la mesure prévue par la présente loi' without naming the benchmark date. Under R. v. Daoust, the clearer/more specific EN benchmark (day of application approval), reinforced by ss. 8(1)–(2), supplies the shared meaning, which the rule's statement accurately records."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition barring retroactive pension payment for any period prior to application approval except as provided in the Act.",
+          "anchor": "except as provided in this Act, no pension may be paid to any person in respect of any period prior to the day on which that person’s application is approved."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive statutory bar on pension payment binds the Crown.",
+          "anchor": "no pension may be paid to any person in respect of any period prior to the day on which that person’s application is approved."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the non-retroactivity prohibition, marks the statutory exception ('Except as provided in the Act', citing ss. 8(1)–(2) in sibling block oas-pension-payment), and properly documents the R. v. Daoust shared-meaning resolution of EN vs FR.",
+          "anchor": "except as provided in this Act, no pension may be paid to any person in respect of any period prior to the day on which that person’s application is approved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states both trigger conditions for the prohibition (period prior to approval day AND no statutory exception in the Act authorizes payment).",
+          "anchor": "except as provided in this Act, no pension may be paid to any person in respect of any period prior to the day on which that person’s application is approved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in the second clause of s. 5(1).",
+          "anchor": "in respect of any period prior to the day on which that person’s application is approved."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational prohibition; formula is properly null.",
+          "anchor": "no pension may be paid to any person in respect of any period prior to the day on which that person’s application is approved."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Post-fix verified: carries kind='exception', target='this Act', targetEncoded=false, and verbatim words 'except as provided in this Act' per docs/rule-shape.md L129, and overrides[0].note now accurately cites ss. 8(1)–(2) and s. 28.1 (incapacity backdating) as statutory retroactivity exceptions while correctly distinguishing s. 26.1 as a waived-application deeming rule and 11-month payment cap.",
+          "anchor": "except as provided in this Act"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both s. 2 defined terms used in clause 2 ('pension' and 'application'), with no missing or surplus links.",
+          "anchor": "no pension may be paid to any person in respect of any period prior to the day on which that person’s application is approved."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Statutory exceptions authorizing retroactive effective approval or earlier deemed application dates (ss. 8(1)–(2), s. 28.1, and prescribed effective-date regulations)",
+          "whereItLives": "Sibling sub-block oas-pension-payment (ss. 8(1)–(2)), block oas-general-recovery (s. 28.1), and Old Age Security Regulations",
+          "ruleFieldsLimited": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('Where an allowance ceases to be payable to a person by reason of that person having reached sixty-five years of age, the Minister may deem...') and FR ('Dans le cas où le droit d’une personne à l’allocation expire parce qu’elle a atteint l’âge de soixante-cinq ans, le ministre peut réputer...') convey the exact same discretionary deeming power and trigger."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary ministerial authority ('the Minister may deem' / 'le ministre peut réputer') is properly kind 'power'.",
+          "anchor": "the Minister may deem an application under subsection (1) to have been made by that person and approved, on the day on which the person reached that age."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statutory power is vested in 'the Minister'.",
+          "anchor": "the Minister may deem an application under subsection (1)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the trigger (Part III allowance ceasing to be payable because the person reached age 65), actor (the Minister), discretion ('may'), and dual deeming effect (application under s. 5(1) deemed made and approved on the day age 65 was reached).",
+          "anchor": "Where an allowance ceases to be payable to a person by reason of that person having reached sixty-five years of age, the Minister may deem an application under subsection (1) to have been made by that person and approved, on the day on which the person reached that age."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both statutory conditions (a Part III allowance ceases to be payable; cessation is by reason of reaching age 65) are faithfully stated.",
+          "anchor": "Where an allowance ceases to be payable to a person by reason of that person having reached sixty-five years of age,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries qualifying_age_years = 65/1 matching 'sixty-five years of age' / 'soixante-cinq ans'.",
+          "anchor": "having reached sixty-five years of age"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational deeming power; formula is properly null.",
+          "anchor": "the Minister may deem an application under subsection (1)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly encodes both deemings—making of the s. 5(1) application AND approval of that application on the 65th birthday (Pattern 15 checked)—as separate 'deeming' edges with targetEncoded=false per docs/rule-shape.md L148, verbatim shared words, and full note on edge 1 with empty note on edge 2 per L143–144.",
+          "anchor": "deem an application under subsection (1) to have been made by that person and approved, on the day on which the person reached that age"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all three s. 2 defined terms appearing in s. 5(2) ('allowance', 'Minister', 'application'); properly omits 'pension' since that word does not appear in s. 5(2).",
+          "anchor": "Where an allowance ceases to be payable to a person by reason of that person having reached sixty-five years of age, the Minister may deem an application under subsection (1)"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Part III allowance entitlement and cessation-at-age-65 provisions",
+          "whereItLives": "Part III of the Old Age Security Act (ss. 19–26, block oas-allowance)",
+          "ruleFieldsLimited": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-3",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across every operative element: payment prohibition during incarceration exclusive of the first month ('exclusive of the first month of that period' / 'exclusion faite du premier mois'), federal penitentiary sentences under (a), and prison sentences strictly exceeding 90 days ('exceeds 90 days' / 'de plus de quatre-vingt-dix jours') under (b) where a DESDA s. 41 provincial agreement exists."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Express statutory prohibition ('No pension may be paid...' / 'Il ne peut être versé de pension...').",
+          "anchor": "No pension may be paid in respect of a period of incarceration — exclusive of the first month of that period —"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive prohibition against payment of a pension binds the Crown.",
+          "anchor": "No pension may be paid in respect of a period of incarceration"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the incarceration bar, first-month exclusion, both limbs (a) and (b), non-override character of 'subject to a sentence of imprisonment', and external gaps (minor editorial gloss 'federal'/'provincial' is qualified by the explicit PRA s. 2(1) reference and conditions uses exact statutory 'province', which covers territories under Interpretation Act s. 35).",
+          "anchor": "No pension may be paid in respect of a period of incarceration — exclusive of the first month of that period — to a person who is subject to a sentence of imprisonment"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately expresses prohibition trigger polarity: payment for a period of incarceration excluding the first month AND either limb (a) or limb (b) with strict '> 90 days' comparator ('strictly exceeding 90 days') and DESDA s. 41 agreement condition.",
+          "anchor": "(b) that exceeds 90 days and is to be served in a prison, as defined in subsection 2(1) of the Prisons and Reformatories Act , if the government of the province in which the prison is located has entered into an agreement under section 41 of the Department of Employment and Social Development Act ."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries both statutory constants accurately as exact rationals: 1/1 for 'the first month' and 90/1 for '90 days' (the key label 'provincial_prison_min_days' is slightly loose for a strict '> 90' threshold, but conditions explicitly states 'strictly exceeding 90 days').",
+          "anchor": "exclusive of the first month of that period"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational payment prohibition; formula is properly null.",
+          "anchor": "No pension may be paid in respect of a period of incarceration"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly empty: 'subject to a sentence of imprisonment' (FR 'assujettie à l’une des peines') is a factual status condition rather than a statutory override, and 'exclusive of the first month of that period' is an internal duration carve-out properly carried in conditions.",
+          "anchor": "to a person who is subject to a sentence of imprisonment"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the sole s. 2 defined term appearing in s. 5(3) ('pension'); s. 2 'release' is used in ss. 8(2.1) and 9.2 rather than s. 5(3).",
+          "anchor": "No pension may be paid in respect of a period of incarceration"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "External definitions of 'penitentiary' and 'prison', provincial/territorial DESDA s. 41 agreements, and post-incarceration commencement/resumption rules (ss. 8(2.1) and 9.2)",
+          "whereItLives": "Corrections and Conditional Release Act, Prisons and Reformatories Act s. 2(1), DESDA s. 41 agreements, and sibling sub-block oas-pension-payment (ss. 8(2.1), 9.2)",
+          "ruleFieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-4",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN attaches 'on the day on which a person attains 65 years of age' to the Minister's act of waiving ('The Minister may, on the day on which a person attains 65 years of age, waive... if the Minister is satisfied'), whereas FR places the age-65 date inside the condition on Ministerial satisfaction ('Le ministre peut dispenser ... si, le jour où la personne atteint l’âge de soixante-cinq ans, il est convaincu', paralleling EN and FR s. 11(3.1) for GIS). Under R. v. Daoust, it is contestable whether the Minister is barred from exercising the waiver on any day other than the 65th birthday (which also sets the deemed application date under s. 26.1) or may waive at another time so long as satisfaction holds on the 65th birthday; escalated for Layer 6 adjudication."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary ministerial authority ('The Minister may ... waive' / 'Le ministre peut dispenser') is properly kind 'power'.",
+          "anchor": "The Minister may, on the day on which a person attains 65 years of age, waive the requirement referred to in subsection (1) for an application"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The waiver power belongs to 'the Minister'.",
+          "anchor": "The Minister may, on the day on which a person attains 65 years of age, waive"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Post-fix verified (Round 1 drafting flaw resolved; published contestable point): operative sentence now faithfully encodes the narrower R. v. Daoust Step 1 intersection (both waiver execution and Ministerial satisfaction on the 65th birthday), and the bilingual note transparently quotes both EN and FR and marks the pre-/post-65 waiver validity question as a Layer 6 escalation. Remains 'contestable' as a clean end-state contestable point pending Layer 6 cross-family adjudication per docs/lawyer-agent.md L198–200.",
+          "anchor": "The Minister may, on the day on which a person attains 65 years of age, waive the requirement referred to in subsection (1) for an application"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Post-fix verified (Round 1 slash ambiguity resolved; published contestable point): cleanly separates both conjunctive conditions of the narrower R. v. Daoust Step 1 intersection (waiver exercised on the 65th birthday AND Ministerial satisfaction on the 65th birthday). Remains 'contestable' because Reading B (FR s. 5(4) + parallel EN/FR s. 11(3.1)) would not require condition[0] (waiver exercise on the 65th birthday itself); escalated for Layer 6 adjudication.",
+          "anchor": "si, le jour où la personne atteint l’âge de soixante-cinq ans, il est convaincu"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries qualifying_age_years = 65/1 matching '65 years of age' / 'soixante-cinq ans'.",
+          "anchor": "attains 65 years of age"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational administrative waiver power; formula is properly null.",
+          "anchor": "waive the requirement referred to in subsection (1) for an application"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly carries an 'exception' edge targeting '5(1)' (targetEncoded=true) with verbatim displacement words ('waive the requirement referred to in subsection (1) for an application') and accurate s. 26.1 cross-reference note.",
+          "anchor": "waive the requirement referred to in subsection (1) for an application"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all three s. 2 defined terms in s. 5(4) ('Minister', 'application', 'pension'), with no missing or surplus links.",
+          "anchor": "The Minister may, on the day on which a person attains 65 years of age, waive the requirement referred to in subsection (1) for an application if the Minister is satisfied, based on information that is available to him or her under this Act, that the person is qualified under subsection 3(1) or (2) for the payment of a pension."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Deemed application date and 11-month retroactivity cap when a waiver is granted under s. 5(4)",
+          "whereItLives": "Section 26.1 of the Old Age Security Act (block oas-general-recovery)",
+          "ruleFieldsLimited": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under s. 5(4), must the Minister exercise the waiver power on the day the person attains 65 years of age (in addition to being satisfied then), or does the age-65 date govern only when the Minister must be satisfied, permitting waiver execution on another day?",
+          "readingA": "The Minister may exercise the waiver only on the day the person attains age 65 (and must be satisfied then — the narrower R. v. Daoust Step 1 intersection), harmonizing with pre-65 notice/correction/decline/cancellation in ss. 5(5)–(8) and ensuring s. 26.1 deems the application made on the 65th birthday.",
+          "basisA": "EN s. 5(4): 'The Minister may, on the day on which a person attains 65 years of age, waive the requirement referred to in subsection (1) for an application if the Minister is satisfied...'; s. 26.1: 'the application is deemed to have been made by the applicant on the day on which the requirement is waived'; ss. 5(6)–(8) all impose deadlines 'before the day on which [the person] attain[s] 65 years of age'.",
+          "readingB": "The age-65 temporal anchor applies only to the Minister's satisfaction, permitting the Minister to grant the waiver before or after the 65th birthday so long as the Minister is satisfied on the 65th birthday.",
+          "basisB": "FR s. 5(4): 'Le ministre peut dispenser une personne de l’obligation de présenter la demande visée au paragraphe (1) si, le jour où la personne atteint l’âge de soixante-cinq ans, il est convaincu...'; parallel GIS provision EN s. 11(3.1): 'The Minister may, in respect of a person, waive ... if, on the day on which the person attains 65 years of age, the Minister is satisfied...'.",
+          "whatTurnsOnIt": "Validity of an automatic-enrolment waiver executed before or after the 65th birthday (e.g., administrative delay after age 65) and the resulting deemed application date under s. 26.1 (affecting commencement under s. 8 and voluntary deferral under s. 7.1)."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-5",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('shall notify the person in writing of that intention and provide them with the information on which the Minister intends to rely to approve the payment of a pension') and FR ('l’en avise par écrit et lui fournit les renseignements sur lesquels il entend se fonder pour agréer le versement de la pension') agree in full."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory statutory obligation ('the Minister shall notify ... and provide' / French indicative present) is properly kind 'duty'.",
+          "anchor": "the Minister shall notify the person in writing of that intention and provide them with the information"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The notification and disclosure duty falls on 'the Minister'.",
+          "anchor": "the Minister shall notify the person in writing"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the trigger (Minister intends to waive the application requirement) and both mandatory obligations (written notice of intention and providing the relied-upon information for approval).",
+          "anchor": "If the Minister intends to waive the requirement for an application in respect of a person, the Minister shall notify the person in writing of that intention and provide them with the information on which the Minister intends to rely to approve the payment of a pension."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the sole trigger condition (Minister intends to waive the application requirement in respect of the person under s. 5(4)).",
+          "anchor": "If the Minister intends to waive the requirement for an application in respect of a person,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 5(5).",
+          "anchor": "If the Minister intends to waive the requirement for an application in respect of a person,"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational procedural notice duty; formula is properly null.",
+          "anchor": "the Minister shall notify the person in writing of that intention"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 5(5) contains no override or deeming words; empty list is accurate.",
+          "anchor": "If the Minister intends to waive the requirement for an application in respect of a person, the Minister shall notify the person in writing of that intention"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all three s. 2 defined terms used in s. 5(5) ('Minister', 'application', 'pension'), with no missing or surplus links.",
+          "anchor": "If the Minister intends to waive the requirement for an application in respect of a person, the Minister shall notify the person in writing of that intention and provide them with the information on which the Minister intends to rely to approve the payment of a pension."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-6",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('The person shall, before the day on which they attain 65 years of age, file with the Minister a statement in which the person corrects any inaccuracies...') and FR ('La personne doit, avant le jour où elle atteint l’âge de soixante-cinq ans, produire auprès du ministre une déclaration pour corriger toute inexactitude...') agree completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory obligation ('The person shall ... file' / 'La personne doit ... produire') is properly kind 'duty'.",
+          "anchor": "The person shall, before the day on which they attain 65 years of age, file with the Minister a statement"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The person' refers directly to the person provided information by the Minister under s. 5(5).",
+          "anchor": "The person shall, before the day on which they attain 65 years of age, file with the Minister a statement in which the person corrects any inaccuracies in the information provided by the Minister under subsection (5)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures the actor, strict pre-65 deadline ('before the day on which they attain age 65'), filing recipient (the Minister), and subject matter (correcting any inaccuracies in s. 5(5) information).",
+          "anchor": "The person shall, before the day on which they attain 65 years of age, file with the Minister a statement in which the person corrects any inaccuracies in the information provided by the Minister under subsection (5)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the strict pre-65 deadline and the implicit trigger that inaccuracies exist in the s. 5(5) information.",
+          "anchor": "before the day on which they attain 65 years of age, file with the Minister a statement in which the person corrects any inaccuracies in the information provided by the Minister under subsection (5)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries qualifying_age_years = 65/1 matching '65 years of age' / 'soixante-cinq ans'.",
+          "anchor": "attain 65 years of age"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational filing duty; formula is properly null.",
+          "anchor": "file with the Minister a statement in which the person corrects any inaccuracies"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 5(6).",
+          "anchor": "The person shall, before the day on which they attain 65 years of age, file with the Minister a statement"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the sole s. 2 defined term in s. 5(6) ('Minister'); 'application' and 'pension' do not appear in s. 5(6).",
+          "anchor": "file with the Minister a statement in which the person corrects any inaccuracies in the information provided by the Minister under subsection (5)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-7",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('The person may, before the day on which they attain 65 years of age, decline a waiver ... by notifying the Minister in writing of their decision to do so') and FR ('Elle peut, avant le jour où elle atteint l’âge de soixante-cinq ans, refuser d’être dispensée ... auquel cas elle en avise le ministre par écrit') express the identical opt-out permission and written-notice requirement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Individual statutory option ('The person may ... decline' / 'Elle peut ... refuser') is properly kind 'permission'.",
+          "anchor": "The person may, before the day on which they attain 65 years of age, decline a waiver of the requirement for an application"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The person' (FR 'Elle') continues the reference chain from s. 5(5)–(6) to a person notified of an intended waiver under s. 5(5).",
+          "anchor": "The person may, before the day on which they attain 65 years of age, decline a waiver"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the pre-65 deadline, right to decline a waiver of the application requirement, and requirement of written notice to the Minister.",
+          "anchor": "The person may, before the day on which they attain 65 years of age, decline a waiver of the requirement for an application by notifying the Minister in writing of their decision to do so."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both conditions: before the day the person attains age 65 and notifying the Minister in writing of the decision to decline.",
+          "anchor": "before the day on which they attain 65 years of age, decline a waiver of the requirement for an application by notifying the Minister in writing of their decision to do so."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries qualifying_age_years = 65/1 matching '65 years of age' / 'soixante-cinq ans'.",
+          "anchor": "attain 65 years of age"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational opt-out permission; formula is properly null.",
+          "anchor": "decline a waiver of the requirement for an application"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 5(7) contains no statutory override or deeming words and does not expressly cite s. 5(4); empty overrides list is appropriate.",
+          "anchor": "The person may, before the day on which they attain 65 years of age, decline a waiver of the requirement for an application by notifying the Minister in writing of their decision to do so."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both s. 2 defined terms appearing in s. 5(7) ('application' and 'Minister'), with no missing or surplus links.",
+          "anchor": "decline a waiver of the requirement for an application by notifying the Minister in writing"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5-8",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('Even if the requirement for an application is intended to be waived in respect of a person under subsection (4), the Minister may, before the day on which the person attains 65 years of age, require...') and FR ('Le fait que le ministre entend accorder la dispense prévue au paragraphe (4) ne l’empêche pas d’exiger de la personne visée, avant le jour où elle atteint l’âge de soixante-cinq ans...') express the same ministerial power and accompanying written-notice duty."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Primary operative norm is the Minister's discretionary authority ('the Minister may ... require') to cancel an intended waiver and require an application, properly kind 'power' (with the contingent written-notice duty preserved in statement and conditions).",
+          "anchor": "the Minister may, before the day on which the person attains 65 years of age, require that the person make an application for payment of a pension"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both the power to require an application and the contingent duty to notify in writing belong to 'the Minister'.",
+          "anchor": "the Minister may, before the day on which the person attains 65 years of age, require that the person make an application for payment of a pension and, in that case, the Minister shall notify the person in writing of that requirement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the concessive override of an intended s. 5(4) waiver, pre-65 deadline, ministerial power to require a pension application, and mandatory written notice if exercised.",
+          "anchor": "Even if the requirement for an application is intended to be waived in respect of a person under subsection (4), the Minister may, before the day on which the person attains 65 years of age, require that the person make an application for payment of a pension and, in that case, the Minister shall notify the person in writing of that requirement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the pre-65 temporal limit and the contingent mandatory written-notice requirement when the power is exercised.",
+          "anchor": "before the day on which the person attains 65 years of age, require that the person make an application for payment of a pension and, in that case, the Minister shall notify the person in writing of that requirement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries qualifying_age_years = 65/1 matching '65 years of age' / 'soixante-cinq ans'.",
+          "anchor": "attains 65 years of age"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational ministerial power; formula is properly null.",
+          "anchor": "require that the person make an application for payment of a pension"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly sits on s. 5(8) with kind 'notwithstanding', target '5(4)' (targetEncoded=true), and verbatim concessive override words ('Even if the requirement for an application is intended to be waived in respect of a person under subsection (4)').",
+          "anchor": "Even if the requirement for an application is intended to be waived in respect of a person under subsection (4)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all three s. 2 defined terms appearing in s. 5(8) ('application', 'Minister', 'pension'), with no missing or surplus links.",
+          "anchor": "Even if the requirement for an application is intended to be waived in respect of a person under subsection (4), the Minister may, before the day on which the person attains 65 years of age, require that the person make an application for payment of a pension"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5.1-1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('An applicant may withdraw an application for a pension by giving a written notice of their withdrawal to the Minister at any time before payment of the pension commences') and FR ('Le demandeur peut retirer la demande de pension en avisant le ministre par écrit avant le début du paiement de la pension') agree completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Individual statutory right/option ('An applicant may withdraw' / 'Le demandeur peut retirer') is properly kind 'permission'.",
+          "anchor": "An applicant may withdraw an application for a pension"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches statutory actor 'an applicant' ('Le demandeur').",
+          "anchor": "An applicant may withdraw an application for a pension"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures withdrawal right, written notice to the Minister, timing limit ('at any time before payment of the pension commences'), and cross-references to s. 8 (commencement) and s. 9.3 (post-commencement cancellation) in oas-pension-payment.",
+          "anchor": "An applicant may withdraw an application for a pension by giving a written notice of their withdrawal to the Minister at any time before payment of the pension commences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records both conditions: written notice of withdrawal given to the Minister, and given before payment of the pension commences.",
+          "anchor": "by giving a written notice of their withdrawal to the Minister at any time before payment of the pension commences."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 5.1(1).",
+          "anchor": "at any time before payment of the pension commences."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational withdrawal permission; formula is properly null.",
+          "anchor": "An applicant may withdraw an application for a pension"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 5.1(1).",
+          "anchor": "An applicant may withdraw an application for a pension by giving a written notice of their withdrawal to the Minister at any time before payment of the pension commences."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all four s. 2 defined terms used in s. 5.1(1) ('applicant', 'application', 'pension', 'Minister'); no contrary intention in s. 5.1(1) narrows the s. 2 definition of 'applicant' (which includes deemed and waived applicants).",
+          "anchor": "An applicant may withdraw an application for a pension by giving a written notice of their withdrawal to the Minister at any time before payment of the pension commences."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Rules fixing when payment of a pension commences (s. 8) and post-commencement cancellation rules (s. 9.3)",
+          "whereItLives": "Sibling sub-block oas-pension-payment (ss. 8 and 9.3)",
+          "ruleFieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-5.1-2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension') and FR ('ne peut, par la suite, servir à déterminer l’admissibilité du demandeur à une pension') agree completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Express prohibition ('shall not after that time be used' / 'ne peut, par la suite, servir').",
+          "anchor": "the withdrawn application shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive prohibition barring subsequent administrative/adjudicative use of a withdrawn application properly binds 'the Crown'.",
+          "anchor": "the withdrawn application shall not after that time be used"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully reproduces the trigger (withdrawal under s. 5.1(1)), temporal bound ('after that time'), and prohibited purpose (determining the applicant's eligibility for a pension).",
+          "anchor": "If an application for a pension is withdrawn under subsection (1), the withdrawn application shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states all three trigger conditions for the prohibition (withdrawn under s. 5.1(1), time is after withdrawal, proposed use is determining pension eligibility).",
+          "anchor": "If an application for a pension is withdrawn under subsection (1), the withdrawn application shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 5.1(2).",
+          "anchor": "If an application for a pension is withdrawn under subsection (1),"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational evidentiary/administrative prohibition; formula is properly null.",
+          "anchor": "shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 5.1(2).",
+          "anchor": "the withdrawn application shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all three s. 2 defined terms used in s. 5.1(2) ('application', 'pension', 'applicant'), with no missing or surplus links.",
+          "anchor": "If an application for a pension is withdrawn under subsection (1), the withdrawn application shall not after that time be used for the purpose of determining the applicant’s eligibility for a pension."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-6",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Three EN/FR divergences exist in s. 6, all resolved to the narrower/clearer EN text under R. v. Daoust: (1) EN limits scope to 'any applicant for a pension' (confirmed by Part III s. 26(1) separately extending s. 6 to allowances), whereas FR uses unqualified 'd’un demandeur' (any benefit applicant under s. 2); (2) EN limits records to 'information respecting the age ... contained in the returns of any census', whereas FR says 'tous les renseignements pertinents recueillis lors de recensements' (broader, omitting 'returns'); (3) EN unambiguously anchors the 30-year cutoff to 'the date of the request' (Minister's request to Statistics Canada), whereas FR 'la date de la demande' is ambiguous between the Minister's request and a benefit application."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory entitlement of a public official ('the Minister is entitled ... to obtain from Statistics Canada, on request') is properly kind 'power'.",
+          "anchor": "the Minister is entitled, for the purpose of ascertaining the age of any pensioner or any applicant for a pension, to obtain from Statistics Canada, on request,"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches statutory actor 'the Minister'.",
+          "anchor": "the Minister is entitled, for the purpose of ascertaining the age"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Post-fix verified: operative sentence accurately captures the narrower EN scope and the embedded R. v. Daoust bilingual note now accurately states all three EN/FR divergences resolving to the narrower/clearer EN text ('contained in the returns of any census' vs FR 'recueillis lors de recensements'; 'any applicant for a pension' confirmed by s. 26(1) vs unqualified FR 'd’un demandeur'; and 'date of the request' vs ambiguous FR 'date de la demande').",
+          "anchor": "any information respecting the age of a pensioner or applicant that is contained in the returns of any census taken more than thirty years before the date of the request."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures all three conditions: age-ascertainment purpose for a pensioner or pension applicant, census returns from a census taken strictly more than 30 years before the date of the request, and regulatory conditions satisfied.",
+          "anchor": "Subject to the conditions specified in the regulations, the Minister is entitled, for the purpose of ascertaining the age of any pensioner or any applicant for a pension, to obtain from Statistics Canada, on request, any information respecting the age of a pensioner or applicant that is contained in the returns of any census taken more than thirty years before the date of the request."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries min_census_age_years = 30/1 matching 'thirty years' / 'trente ans' (key prefix 'min_' is slightly loose for a strict '> 30' boundary, which conditions accurately specifies as 'strictly more than 30 years').",
+          "anchor": "more than thirty years before the date of the request."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational administrative information-access power; formula is properly null.",
+          "anchor": "to obtain from Statistics Canada, on request, any information respecting the age"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly sits on s. 6 with kind 'subjectTo', target 'the conditions specified in the regulations' (targetEncoded=false), and exact verbatim words.",
+          "anchor": "Subject to the conditions specified in the regulations"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all four s. 2 defined terms used in EN s. 6 ('Minister', 'pensioner', 'applicant', 'pension'); properly omits 'prescribed' because EN uses 'specified in the regulations' rather than the EN-only defined term 'prescribed'.",
+          "anchor": "the Minister is entitled, for the purpose of ascertaining the age of any pensioner or any applicant for a pension"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Regulatory conditions on census requests, Statistics Act census return framework, and Part III extension of s. 6 to allowances under s. 26(1)",
+          "whereItLives": "Old Age Security Regulations, Statistics Act, and Part III s. 26(1) (block oas-allowance)",
+          "ruleFieldsLimited": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7-1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('two hundred and seventy-three dollars and eighty cents' for a month in the payment quarter commencing on January 1, 1985) and FR ('deux cent soixante-treize dollars et quatre-vingts cents' pour le trimestre de paiement commençant le 1er janvier 1985) agree identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the statutory baseline amount of the full monthly pension; properly kind 'definition' per docs/rule-shape.md.",
+          "anchor": "The amount of the full monthly pension that may be paid to any person for a month in the payment quarter commencing on January 1, 1985 is two hundred and seventy-three dollars and eighty cents."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/computation rules carry actor 'the Act'.",
+          "anchor": "The amount of the full monthly pension"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the base full monthly pension ($273.80 = 27380/100 = 1369/5) and its scope (a month in the payment quarter commencing January 1, 1985).",
+          "anchor": "The amount of the full monthly pension that may be paid to any person for a month in the payment quarter commencing on January 1, 1985 is two hundred and seventy-three dollars and eighty cents."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states the single temporal scope condition (month in the payment quarter commencing January 1, 1985).",
+          "anchor": "for a month in the payment quarter commencing on January 1, 1985"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Exact rational 27380/100 (= $273.80) matches both EN and FR statutory text.",
+          "anchor": "two hundred and seventy-three dollars and eighty cents."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Literal 27380/100 equals 1369/5 = $273.80 exactly, confirmed by golden_fp2a_basic_1985_base and boundary_OASP_7_1_0.",
+          "anchor": "is two hundred and seventy-three dollars and eighty cents."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 7(1).",
+          "anchor": "The amount of the full monthly pension that may be paid to any person for a month in the payment quarter commencing on January 1, 1985 is two hundred and seventy-three dollars and eighty cents."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both s. 2 defined terms used in s. 7(1) ('pension' and 'payment quarter'), with no missing or surplus links.",
+          "anchor": "The amount of the full monthly pension that may be paid to any person for a month in the payment quarter commencing on January 1, 1985"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7-2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN frames per person ('Where a full monthly pension has been authorized to be paid to a person') and writes 'three month period immediately before that payment quarter', while FR frames at the regime level ('Le montant de la pleine pension est rajusté trimestriellement') and writes 'trimestre de paiement précédent'; read with EN 'might have been paid' and s. 2 'payment quarter' (a 3-month period), both produce the identical quarterly CPI multiplication."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision defining quarterly CPI adjustment of the full monthly pension is properly kind 'definition' per docs/rule-shape.md.",
+          "anchor": "is the amount obtained by multiplying"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Computation definition rules carry actor 'the Act'.",
+          "anchor": "the amount of the pension shall be adjusted quarterly"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately describes the post-March 31, 1985 quarterly CPI adjustment, documents the EN/FR stylistic difference, and properly marks the Expr division gap (cpiRatio input) and outside regulatory rounding (s. 34(b) CPI-average rounding).",
+          "anchor": "for a month in any payment quarter commencing after March 31, 1985 is the amount obtained by multiplying"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the post-March 31, 1985 temporal scope, regulatory adjustment manner, and cpiRatio input semantics (subject to s. 7(4) freeze and baseline deeming).",
+          "anchor": "in such manner as may be prescribed by regulation, so that the amount that may be paid to that person for a month in any payment quarter commencing after March 31, 1985"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries preceding_period_months = 3/1 matching EN 'three month period'.",
+          "anchor": "in the three month period immediately before that payment quarter"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Encodes prevFullPension * cpiRatio cleanly; since CaLaw.Rules.Expr lacks variable-denominator division, precomputing cpiRatio = CPI_1 / CPI_2 is properly documented as a marked gap, and goldens confirm exact rational evaluation.",
+          "anchor": "the amount obtained by multiplying (a) the amount of the pension that might have been paid to that person for a month in the three month period immediately before that payment quarter by (b) the ratio that the Consumer Price Index for the first adjustment quarter that relates to that payment quarter bears to the Consumer Price Index for the second adjustment quarter that relates to that payment quarter."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 7(2) contains no outgoing override words; ss. 7(3) and 7(4) carry incoming notwithstanding and exception edges targeting 7(2).",
+          "anchor": "the amount of the pension shall be adjusted quarterly, in such manner as may be prescribed by regulation,"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all six s. 2 defined terms used in s. 7(2) ('pension', 'prescribed', 'payment quarter', 'Consumer Price Index', 'first adjustment quarter', 'second adjustment quarter') plus OASP-7-1 (base amount seeding the quarterly recurrence), with no missing or surplus links.",
+          "anchor": "the ratio that the Consumer Price Index for the first adjustment quarter that relates to that payment quarter bears to the Consumer Price Index for the second adjustment quarter that relates to that payment quarter."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "CPI averaging/rounding regulations (s. 34(b)), regulatory manner of quarterly pension adjustment (ss. 7(2), 34(q)), Statistics Canada CPI publication, and variable-denominator division in CaLaw.Rules.Expr",
+          "whereItLives": "Old Age Security Regulations, Statistics Act, s. 34(b)/(q) of the OAS Act, and CaLaw.Rules.Expr",
+          "ruleFieldsLimited": [
+            "formula",
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7-3",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN frames s. 7(3) as a 'Notwithstanding subsection (2)' downward-ratchet floor ('shall be not less than...'), while FR frames it as conditional non-application of s. 7(2) ('Le paragraphe (2) ne s’applique pas dans les cas où le rajustement entraînerait une diminution...'); both produce the identical mathematical outcome max(indexedFullPension, prevFullPension)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Carries the statutory downward-ratchet floor formula on the full monthly pension amount as kind 'definition' per docs/rule-shape.md.",
+          "anchor": "the amount of a full monthly pension that may be paid to a pensioner for any month in a payment quarter shall be not less than"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Computation definition rules carry actor 'the Act'.",
+          "anchor": "the amount of a full monthly pension that may be paid to a pensioner"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the downward-ratchet floor ('shall not be less than'), the formula greater(indexedFullPension, prevFullPension), and the EN/FR drafting comparison.",
+          "anchor": "Notwithstanding subsection (2), the amount of a full monthly pension that may be paid to a pensioner for any month in a payment quarter shall be not less than the amount of the full monthly pension that was or may be paid to a pensioner for any month in the three month period immediately before that payment quarter."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate because the floor max(indexedFullPension, prevFullPension) applies unconditionally in every payment quarter.",
+          "anchor": "for any month in a payment quarter shall be not less than"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries preceding_period_months = 3/1 matching EN 'three month period'.",
+          "anchor": "in the three month period immediately before that payment quarter."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "greater(indexedFullPension, prevFullPension) has the exact comparator direction for 'shall be not less than' (Pattern 20 checked) and passes boundary checks at 1 cent below, equal to, and 1 cent above prevFullPension.",
+          "anchor": "shall be not less than the amount of the full monthly pension that was or may be paid to a pensioner for any month in the three month period immediately before that payment quarter."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly sits on s. 7(3) with kind 'notwithstanding', target '7(2)' (targetEncoded=true), verbatim words 'Notwithstanding subsection (2)', and an accurate note documenting FR's non-application phrasing.",
+          "anchor": "Notwithstanding subsection (2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all three s. 2 defined terms used in s. 7(3) ('pension', 'pensioner', 'payment quarter') plus OASP-7-2 (which produces indexedFullPension), with no missing or surplus links.",
+          "anchor": "the amount of a full monthly pension that may be paid to a pensioner for any month in a payment quarter"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7-4",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree substantively on the CPI-drop trigger ('lower than' / 'inférieur à'), suspension for that quarter and subsequent quarters until first-adjustment-quarter CPI is strictly higher ('higher than' / 'supérieur à') than the pre-drop second-adjustment-quarter CPI, and deeming that pre-drop second adjustment quarter as the recovery quarter's baseline."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Gating provision fixing when s. 7(2) quarterly CPI adjustment does and does not apply is properly kind 'applicationGate'.",
+          "anchor": "(a) no pension adjustment shall be made pursuant to subsection (2) in respect of that payment quarter; and (b) no pension adjustment shall be made pursuant to that subsection in respect of any subsequent payment quarter until"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Application gate rules carry actor 'the Act'.",
+          "anchor": "Where, in relation to any payment quarter, the Consumer Price Index for the first adjustment quarter is lower than the Consumer Price Index for the second adjustment quarter,"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures both strict inequalities ('strictly lower than', 'strictly higher than'), suspension under (a) and (b), and the baseline-quarter deeming when indexation resumes.",
+          "anchor": "the second adjustment quarter that relates to the payment quarter referred to in that paragraph shall be deemed to be the second adjustment quarter that relates to that subsequent payment quarter."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Faithfully states the CPI drop condition, suspension scope across quarter A and subsequent quarters, recovery threshold ('strictly higher than'), and baseline deeming trigger.",
+          "anchor": "Where, in relation to any payment quarter, the Consumer Price Index for the first adjustment quarter is lower than the Consumer Price Index for the second adjustment quarter,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantity constants appear in s. 7(4) (only ordinal term names 'first'/'second adjustment quarter' and subsection citation '(2)').",
+          "anchor": "the Consumer Price Index for the first adjustment quarter is lower than the Consumer Price Index for the second adjustment quarter,"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Stateful multi-quarter CPI high-water-mark suspension/baseline-carryforward cannot be expressed in CaLaw.Rules.Expr; formula is properly null.",
+          "anchor": "no pension adjustment shall be made pursuant to that subsection in respect of any subsequent payment quarter until"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries both s. 7(2) suspension edges (paragraphs (a) and (b), kind 'exception', target='7(2)', targetEncoded=true, distinct verbatim words) plus the paragraph (b) baseline 'deeming' edge (targetEncoded=false per docs/rule-shape.md L148).",
+          "anchor": "shall be deemed to be the second adjustment quarter that relates to that subsequent payment quarter"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all five s. 2 defined terms used in s. 7(4) ('payment quarter', 'Consumer Price Index', 'first adjustment quarter', 'second adjustment quarter', 'pension'); s. 7(2) is targeted via override edges rather than consumed as a formula input.",
+          "anchor": "Where, in relation to any payment quarter, the Consumer Price Index for the first adjustment quarter is lower than the Consumer Price Index for the second adjustment quarter,"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7-5",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%') and FR ('À compter du trimestre de paiement commençant le 1er juillet 2022, le montant de la pleine pension à verser mensuellement, calculé conformément aux paragraphes (1) à (4), est majoré de dix pour cent pour la période commençant le mois suivant celui où la personne atteint l’âge de soixante-quinze ans') agree completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision increasing the full monthly pension amount by 10% for age 75+ is properly kind 'definition'.",
+          "anchor": "the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Computation definition rules carry actor 'the Act'.",
+          "anchor": "the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures effective quarter (July 1, 2022), age-75 timing ('month after the month in which a person attains age 75'), base ('subsections 7(1) to (4)'), and 10% increase (11/10 of base).",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Faithfully states both temporal conditions (July 1, 2022 quarter or later; month after turning 75) and the fullPensionBase input definition (ss. 7(1)–(4)).",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries both statutory constants accurately: age_75_threshold_years = 75/1 and age_75_increase_rate = 10/100.",
+          "anchor": "attains 75 years of age, the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4), is increased by 10%."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(fullPensionBase, rate(10/100, fullPensionBase)) computes 110% of fullPensionBase exactly ($700 -> $770, $0 -> $0), with no comparator or floor defect.",
+          "anchor": "is increased by 10%."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 7(5) composes on top of ss. 7(1)–(4) with no outgoing override words; s. 7.1(2) carries an incoming exception edge targeting 7(5).",
+          "anchor": "as it is calculated in accordance with subsections (1) to (4), is increased by 10%."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 2 defined terms ('payment quarter', 'pension') and the definition-kind computation chain OASP-7-1, OASP-7-2, OASP-7-3 (OASP-7-4 has kind applicationGate and cannot be a defLink under defLinksResolve).",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is calculated in accordance with subsections (1) to (4),"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7.1-1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree completely on the deferral trigger (applying after becoming qualified for a full monthly pension), base (ss. 7(1)–(4)), rate (0.6% / 0,6 pour cent per month), and period (month after qualification month through month of application approval)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision defining the voluntarily deferred full monthly pension is properly kind 'definition'.",
+          "anchor": "the amount of that pension, as it is calculated in accordance with subsections 7(1) to (4), is increased by 0.6% for each month"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Computation definition rules carry actor 'the Act'.",
+          "anchor": "the amount of that pension, as it is calculated in accordance with subsections 7(1) to (4), is increased by 0.6%"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the post-qualification application trigger, ss. 7(1)–(4) base (excluding s. 7(5)), linear 0.6%/month increase, period bounds, and s. 7.1(4) exclusions via deferralMonths.",
+          "anchor": "If a person applies for their pension after they become qualified to receive a full monthly pension, the amount of that pension, as it is calculated in accordance with subsections 7(1) to (4), is increased by 0.6% for each month in the period that begins in the month after the month in which the person becomes qualified for that pension and that ends in the month in which the person’s application is approved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the post-qualification application condition, fullPensionBase input (ss. 7(1)–(4)), and countable deferralMonths definition incorporating s. 7.1(4) exclusions.",
+          "anchor": "begins in the month after the month in which the person becomes qualified for that pension and that ends in the month in which the person’s application is approved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries monthly_deferral_rate = 6/1000 matching '0.6%' / '0,6 pour cent'.",
+          "anchor": "is increased by 0.6% for each month"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(fullPensionBase, mul(rate(6/1000, fullPensionBase), deferralMonths)) accurately encodes the linear 0.6%/month increase (properly leaving age-70/pre-2013/incarceration exclusions to s. 7.1(4) rather than hard-coding a 60-month cap, since qualification may occur after age 65); goldens verify 0, 1, 24, 48, and 60 months.",
+          "anchor": "is increased by 0.6% for each month in the period"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 7.1(1) contains no outgoing override words; s. 7.1(4) carries an incoming notwithstanding edge targeting 7.1(1).",
+          "anchor": "as it is calculated in accordance with subsections 7(1) to (4), is increased by 0.6%"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 2 defined terms ('pension', 'application') and the definition-kind ss. 7(1)–(3) computation chain (OASP-7-1, OASP-7-2, OASP-7-3); OASP-7-4 is an applicationGate and cannot be a defLink.",
+          "anchor": "If a person applies for their pension after they become qualified to receive a full monthly pension, the amount of that pension, as it is calculated in accordance with subsections 7(1) to (4), is increased by 0.6% for each month in the period that begins in the month after the month in which the person becomes qualified for that pension and that ends in the month in which the person’s application is approved."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Interaction between s. 8(2) retroactive effective approval dates and 'the month in which the person's application is approved' for counting deferral months",
+          "whereItLives": "Sibling sub-block oas-pension-payment (s. 8(2)) and Old Age Security Regulations",
+          "ruleFieldsLimited": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7.1-2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('without regard to subsection 7(5)') and FR ('compte non tenu de la majoration prévue au paragraphe 7(5)') agree completely, with FR explicitly naming the s. 7(5) increase; all other deferral elements match identically."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision defining the voluntarily deferred partial monthly pension is properly kind 'definition'.",
+          "anchor": "the amount of that pension, as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5), at the time that they become qualified for that pension, is increased by 0.6% for each month"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Computation definition rules carry actor 'the Act'.",
+          "anchor": "the amount of that pension, as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures post-qualification application trigger, s. 3(3) base without regard to s. 7(5) anchored at qualification time, 0.6%/month increase, period bounds, and s. 7.1(6) interaction.",
+          "anchor": "If a person applies for their pension after they become qualified to receive a partial monthly pension, the amount of that pension, as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5), at the time that they become qualified for that pension, is increased by 0.6% for each month in the period that begins in the month after that time and that ends in the month in which the person’s application is approved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states post-qualification trigger, partialPensionAtQual semantics (s. 3(3) without s. 7(5) at qualification time), and deferralMonths after s. 7.1(4) exclusions.",
+          "anchor": "as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5), at the time that they become qualified for that pension,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries monthly_deferral_rate = 6/1000 matching '0.6%' / '0,6 pour cent'.",
+          "anchor": "is increased by 0.6% for each month"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(partialPensionAtQual, mul(rate(6/1000, partialPensionAtQual), deferralMonths)) accurately encodes the linear 0.6%/month deferral increase on the qualification-time partial pension; verified by 10yr, 20yr, and 37yr goldens.",
+          "anchor": "is increased by 0.6% for each month in the period"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly sits on s. 7.1(2) with kind 'exception', target '7(5)' (targetEncoded=true), verbatim words 'without regard to subsection 7(5)', and clear explanation of avoiding double-counting with s. 7.1(6).",
+          "anchor": "without regard to subsection 7(5)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 2 defined terms ('pension', 'application') and OASP-3-3 (the base partial-pension computation); properly omits OASP-7-5 since s. 7(5) is excluded via override edge rather than consumed (avoiding Pattern 19 surplus link).",
+          "anchor": "as it is calculated in accordance with subsection 3(3) without regard to subsection 7(5),"
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Interaction between s. 8(2) retroactive effective approval dates and 'the month in which the person's application is approved' for counting deferral months",
+          "whereItLives": "Sibling sub-block oas-pension-payment (s. 8(2)) and Old Age Security Regulations",
+          "ruleFieldsLimited": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7.1-3",
+      "bilingual": {
+        "status": "agree",
+        "note": "Enacted body text in EN and FR agrees completely across the chapeau ('shall, unless they decide otherwise, receive the greatest of' / 'reçoit, à moins qu’elle en décide autrement, le plus élevé des montants suivants') and paragraphs (a), (b), and (c) (FR uses 'approuvée' in (c) with the same meaning as 'agréée'). The narrower FR marginal note ('Montant — pension partielle' vs EN 'Greatest amount of pension') is not part of the enacted text under Interpretation Act s. 14."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory statutory entitlement with an applicant opt-out ('shall, unless they decide otherwise, receive') corresponds to a payment duty on the Crown, properly kind 'duty'.",
+          "anchor": "A person who is qualified to receive a monthly pension shall, unless they decide otherwise, receive the greatest of the following amounts:"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The correlative obligation to pay the greatest eligible pension amount rests on 'the Crown'.",
+          "anchor": "A person who is qualified to receive a monthly pension shall, unless they decide otherwise, receive the greatest of the following amounts:"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the applicant opt-out, all three branches (a), (b), and (c) including the full-qualification guard on (a), and the non-enacted FR marginal note / 'approuvée' bilingual note.",
+          "anchor": "A person who is qualified to receive a monthly pension shall, unless they decide otherwise, receive the greatest of the following amounts: (a) the amount of the full monthly pension as it is increased under subsection (1), if the person is qualified to receive a full monthly pension, (b) the amount of the partial monthly pension as it is increased under subsection (2), and (c) the amount of the partial monthly pension as it is calculated under subsection 3(3) at the time that the person’s application is approved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records pension qualification, absence of an opt-out decision, and the statutory full-qualification guard on branch (a) (0 when not full-qualified).",
+          "anchor": "unless they decide otherwise, receive the greatest of the following amounts: (a) the amount of the full monthly pension as it is increased under subsection (1), if the person is qualified to receive a full monthly pension,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantity constants appear in s. 7.1(3) (only subsection citations).",
+          "anchor": "under subsection (1), if the person is qualified to receive a full monthly pension,"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "greater(deferredFull, greater(deferredPartial, approvalPartial)) accurately encodes 'the greatest of' (Pattern 20 checked) across all three branches, confirmed by crossover and mid-deferral goldens.",
+          "anchor": "receive the greatest of the following amounts:"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 7.1(3) contains no outgoing override words ('unless they decide otherwise' is an internal opt-out condition, and s. 3(3) carries the incoming 'Subject to subsection 7.1(3)' edge).",
+          "anchor": "shall, unless they decide otherwise, receive the greatest of the following amounts:"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 2 defined terms ('pension', 'application') and all three referenced computation rules (OASP-7.1-1, OASP-7.1-2, OASP-3-3), with no missing or surplus links.",
+          "anchor": "(a) the amount of the full monthly pension as it is increased under subsection (1), if the person is qualified to receive a full monthly pension, (b) the amount of the partial monthly pension as it is increased under subsection (2), and (c) the amount of the partial monthly pension as it is calculated under subsection 3(3) at the time that the person’s application is approved."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7.1-4",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In paragraph (c), EN explicitly states a counterfactual ('if the person were a pensioner'), whereas FR writes 'dans le cas d’un pensionné, au cours desquels la pension ne serait pas versée ... ou ... serait suspendu', which could literally read as limited to an existing pensioner. Under R. v. Daoust, EN's unambiguous counterfactual harmonizes with FR's conditional mood ('ne serait pas versée' / 'serait suspendu') and statutory purpose (deferring applicants are not yet pensioners); statement accurately documents this resolution."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Provision gating which months are excluded from voluntary deferral increases under ss. 7.1(1) and (2) is properly kind 'applicationGate'.",
+          "anchor": "Despite subsections (1) and (2), the amount of a pension is not increased for any month"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Application gate rules carry actor 'the Act'.",
+          "anchor": "the amount of a pension is not increased for any month"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures all three exclusions—(a) before July 2013, (b) after the month attaining age 70, and (c) counterfactual s. 5(3) incarceration or s. 9(1)/(3) suspension—plus the R. v. Daoust bilingual note and sibling-block gap for ss. 9(1) and (3).",
+          "anchor": "Despite subsections (1) and (2), the amount of a pension is not increased for any month (a) before July 2013; (b) after the month in which the person attains 70 years of age; or (c) in which the person’s pension would not be paid by virtue of subsection 5(3), or would be suspended under subsection 9(1) or (3), if the person were a pensioner."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Faithfully lists the disjunctive exclusion triggers (a), (b), and (c) with accurate boundary wording ('before July 2013', 'after the month in which the person attains 70 years of age', counterfactual pensioner test).",
+          "anchor": "(a) before July 2013; (b) after the month in which the person attains 70 years of age; or (c) in which the person’s pension would not be paid by virtue of subsection 5(3), or would be suspended under subsection 9(1) or (3), if the person were a pensioner."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries deferral_max_age_years = 70/1 matching '70 years of age' / 'soixante-dix ans' (calendar date 'July 2013' properly lives in conditions per CaLaw/Rules.lean L411).",
+          "anchor": "attains 70 years of age"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Month-level eligibility gate (dates, age, hypothetical incarceration/suspension); formula is properly null.",
+          "anchor": "the amount of a pension is not increased for any month"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly carries two 'notwithstanding' edges targeting '7.1(1)' and '7.1(2)' (both targetEncoded=true), with verbatim shared words 'Despite subsections (1) and (2)', full note on edge 1, and empty note on edge 2 per docs/rule-shape.md L143–144.",
+          "anchor": "Despite subsections (1) and (2)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both s. 2 defined terms appearing in s. 7.1(4) ('pension' and 'pensioner'), with no missing or surplus links; ss. 7.1(1) and (2) are targeted via override edges.",
+          "anchor": "the amount of a pension is not increased for any month (a) before July 2013; (b) after the month in which the person attains 70 years of age; or (c) in which the person’s pension would not be paid by virtue of subsection 5(3), or would be suspended under subsection 9(1) or (3), if the person were a pensioner."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Suspension rules for absence from or non-residence in Canada (ss. 9(1) and 9(3)) and their 20-year residence non-suspension exceptions (ss. 9(2) and 9(4)) needed to evaluate counterfactual suspension months under s. 7.1(4)(c)",
+          "whereItLives": "Sibling sub-block oas-pension-payment (ss. 9(1)–(4))",
+          "ruleFieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7.1-5",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree identically on the July 1, 2022 payment-quarter start, post-age-75-month timing, base (full monthly pension as increased under s. 7.1(1)), and 10% ('dix pour cent') increase."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision increasing the deferred full monthly pension by 10% at age 75+ is properly kind 'definition'.",
+          "anchor": "the amount of the full monthly pension, as it is increased under subsection (1), is increased by 10%."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Computation definition rules carry actor 'the Act'.",
+          "anchor": "the amount of the full monthly pension, as it is increased under subsection (1), is increased by 10%."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures effective date (July 1, 2022 quarter), month-after-age-75 timing, s. 7.1(1) base, 10% increase, and multiplicative compounding up to 1.36 * 1.10 = 1.496x base.",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is increased under subsection (1), is increased by 10%."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records July 1, 2022 quarter or later, month after turning 75, and deferredFull input (as increased under s. 7.1(1)).",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries age_75_threshold_years = 75/1 and age_75_increase_rate = 10/100 accurately.",
+          "anchor": "attains 75 years of age, the amount of the full monthly pension, as it is increased under subsection (1), is increased by 10%."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(deferredFull, rate(10/100, deferredFull)) computes 110% of deferredFull accurately ($952 -> $1047.20 = 5236/5), confirming multiplicative compounding with deferral.",
+          "anchor": "is increased by 10%."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 7.1(5).",
+          "anchor": "as it is increased under subsection (1), is increased by 10%."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 2 defined terms ('payment quarter', 'pension') and OASP-7.1-1 (producing deferredFull), with no missing or surplus links.",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the full monthly pension, as it is increased under subsection (1),"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "OASP-7.1-6",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree identically on the July 1, 2022 payment-quarter start, post-age-75-month timing, base (partial monthly pension as increased under s. 7.1(2)), and 10% ('dix pour cent') increase."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision increasing the deferred partial monthly pension by 10% at age 75+ is properly kind 'definition'.",
+          "anchor": "the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Computation definition rules carry actor 'the Act'.",
+          "anchor": "the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures effective date (July 1, 2022 quarter), month-after-age-75 timing, s. 7.1(2) base, 10% increase, and multiplicative compounding with deferral.",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records July 1, 2022 quarter or later, month after turning 75, and deferredPartial input (as increased under s. 7.1(2)).",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries age_75_threshold_years = 75/1 and age_75_increase_rate = 10/100 accurately.",
+          "anchor": "attains 75 years of age, the amount of the partial monthly pension, as it is increased under subsection (2), is increased by 10%."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(deferredPartial, rate(10/100, deferredPartial)) computes 110% of deferredPartial accurately ($476 -> $523.60 = 2618/5), confirmed by golden_fp5a_age75_deferred_partial.",
+          "anchor": "is increased by 10%."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 7.1(6).",
+          "anchor": "as it is increased under subsection (2), is increased by 10%."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 2 defined terms ('payment quarter', 'pension') and OASP-7.1-2 (producing deferredPartial), with no missing or surplus links.",
+          "anchor": "Beginning in the payment quarter commencing on July 1, 2022, for the period that begins in the month after the month in which a person attains 75 years of age, the amount of the partial monthly pension, as it is increased under subsection (2),"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ]
+}

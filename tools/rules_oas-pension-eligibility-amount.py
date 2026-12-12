@@ -445,7 +445,7 @@ DATA = [
     # =====================================================================
     rule(
         'OASP-4.1', '4.1', '4.1', 'definition', 'the Act',
-        'Where the Minister intends to waive the application requirement under subsection 5(4) and information available to the Minister under the Act includes the prescribed information, the person is presumed, in the absence of evidence to the contrary, to have met (a) the residence-duration requirements of subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b), or (b) the citizenship or legal-residence requirements of paragraph 4(1)(a) or (b). The prescribed information rules in the OAS Regulations are outside this block. Prose conditions remain Design Plan v2 marked debt.',
+        'Where the Minister intends to waive the application requirement in respect of a person under subsection 5(4) and information available to the Minister under the Act with respect to that person includes the prescribed information, the person is presumed, in the absence of evidence to the contrary, to have met (a) the requirements of subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b) (the residence requirements in subsection 3(1) or (2), including s. 3(1)(b)(iii) 3-for-1 presence/prior-year limbs and s. 3(2)(b) day-before-approval residence for 10–19 year residents), or (b) the citizenship or legal-residence requirements of paragraph 4(1)(a) or (b). The prescribed information rules in the OAS Regulations are outside this block. Prose conditions remain Design Plan v2 marked debt.',
         conditions=[
             'the Minister intends to waive the requirement for an application in respect of the person under subsection 5(4)',
             'the information available to the Minister under the Act with respect to that person includes the prescribed information',
@@ -456,7 +456,7 @@ DATA = [
                 'deeming',
                 'the person having met the residence requirements of subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b)',
                 'the person is presumed, in the absence of evidence to the contrary, to have met the requirements of',
-                'Rebuttable statutory presumption for automatic-enrolment waivers under s. 5(4) when the Minister holds prescribed information; paragraph (a) covers residence duration and paragraph (b) covers citizenship or legal residence.',
+                'Rebuttable statutory presumption for automatic-enrolment waivers under s. 5(4) when the Minister holds prescribed information with respect to the person; paragraph (a) covers the residence requirements of subparagraph 3(1)(b)(iii) or (c)(iii) or paragraph 3(2)(b) and paragraph (b) covers the citizenship or legal-residence requirements of paragraph 4(1)(a) or (b).',
             ),
             edge(
                 'deeming',
@@ -491,7 +491,7 @@ DATA = [
                 'exception',
                 'this Act',
                 'except as provided in this Act',
-                'Yields to statutory retroactivity exceptions elsewhere in the Act, notably s. 8(1) and s. 8(2) retroactive approval (in sibling sub-block oas-pension-payment) and s. 26.1 (in oas-general-recovery).',
+                "Yields to statutory retroactivity exceptions elsewhere in the Act, notably s. 8(1) and s. 8(2) retroactive approval (in sibling sub-block oas-pension-payment) and s. 28.1 incapacity backdating (in oas-general-recovery); by contrast, s. 26.1 deems a waived application made on the waiver day and confirms an 11-month payment cap rather than authorizing pre-approval payment.",
             ),
         ],
         quote='except as provided in this Act, no pension may be paid to any person in respect of any period prior to the day on which that person’s application is approved.',
@@ -535,10 +535,10 @@ DATA = [
     ),
     rule(
         'OASP-5-4', '5(4)', '5', 'power', 'the Minister',
-        "The Minister may waive the subsection 5(1) requirement for an application if, on the day the person attains age 65, the Minister is satisfied from information available under the Act that the person is qualified under subsection 3(1) or (2) for payment of a pension. Bilingual note (R. v. Daoust): EN attaches the age-65 date to the act of waiving ('may, on the day on which a person attains 65 years of age, waive... if the Minister is satisfied'), whereas FR attaches the age-65 date to the Minister's satisfaction ('peut dispenser ... si, le jour où la personne atteint l’âge de soixante-cinq ans, il est convaincu', paralleling EN s. 11(3.1) for GIS); read alongside ss. 5(5)–(8) (pre-65 notice/decline/cancellation) and s. 26.1 (deeming application made on waiver day), both versions anchor operative waiver eligibility to the person's 65th birthday. Prose conditions remain Design Plan v2 marked debt.",
+        "On the day on which a person attains age 65, the Minister may waive the subsection 5(1) requirement for an application if the Minister is satisfied on that day, based on information available under the Act, that the person is qualified under subsection 3(1) or (2) for payment of a pension. Bilingual note (R. v. Daoust, Layer 6 escalation): EN attaches the age-65 date to the act of waiving ('The Minister may, on the day on which a person attains 65 years of age, waive... if the Minister is satisfied'), whereas FR attaches the age-65 date to the Minister's satisfaction ('Le ministre peut dispenser ... si, le jour où la personne atteint l’âge de soixante-cinq ans, il est convaincu', paralleling EN and FR s. 11(3.1) for GIS). Under R. v. Daoust Step 1, the narrower shared intersection requires both waiver execution and Ministerial satisfaction on the person's 65th birthday (aligning with pre-65 deadlines in ss. 5(6)–(8) and the deemed waiver-day application date in s. 26.1); whether a waiver executed before or after the 65th birthday is valid where satisfaction held on the 65th birthday is escalated for Layer 6 adjudication. Prose conditions remain Design Plan v2 marked debt.",
         conditions=[
-            'timing anchored to the day on which the person attains 65 years of age (time of waiver / Ministerial satisfaction)',
-            'the Minister is satisfied, based on information available to the Minister under the Act, that the person is qualified under subsection 3(1) or (2) for payment of a pension',
+            'the waiver is exercised on the day on which the person attains 65 years of age',
+            'on the day on which the person attains 65 years of age, the Minister is satisfied, based on information available to the Minister under the Act, that the person is qualified under subsection 3(1) or (2) for payment of a pension',
         ],
         overrides=[
             edge(
@@ -631,7 +631,7 @@ DATA = [
     # =====================================================================
     rule(
         'OASP-6', '6', '6', 'power', 'the Minister',
-        "Subject to conditions specified in the regulations, the Minister is entitled, for ascertaining the age of any pensioner or applicant for a pension, to obtain from Statistics Canada on request any age information contained in the returns of any census taken more than 30 years before the date of the request. Bilingual note: EN specifies 'information respecting the age ... contained in the returns of any census' whereas FR says 'tous les renseignements pertinents recueillis lors de recensements' (omitting 'returns' explicitly); shared meaning covers relevant age-verification records from censuses taken strictly more than 30 years earlier. Regulatory conditions and the Statistics Act are outside this block. Prose conditions remain Design Plan v2 marked debt.",
+        "Subject to conditions specified in the regulations, the Minister is entitled, for ascertaining the age of any pensioner or applicant for a pension, to obtain from Statistics Canada on request any age information contained in the returns of any census taken more than 30 years before the date of the request. Bilingual note (R. v. Daoust): three EN/FR divergences resolve to the narrower and clearer EN text — (1) EN restricts records to age information 'contained in the returns of any census' rather than broader FR 'tous les renseignements pertinents recueillis lors de recensements'; (2) EN limits scope to 'any applicant for a pension' (confirmed by Part III s. 26(1) separately extending s. 6 to allowances) rather than unqualified FR 'd’un demandeur'; and (3) EN anchors the 30-year cutoff unambiguously to 'the date of the request' (Minister's request to Statistics Canada) rather than ambiguous FR 'la date de la demande'. Regulatory conditions and the Statistics Act are outside this block. Prose conditions remain Design Plan v2 marked debt.",
         conditions=[
             'the request is made for the purpose of ascertaining the age of a pensioner or an applicant for a pension',
             'the census returns are from a census taken strictly more than 30 years before the date of the request',
