@@ -183,8 +183,7 @@ const closedLiftClaims = (closedIssuesForLifts || []).filter(i => !i.pull_reques
   return { number: i.number, block: m ? m[1] : null, closedAt: i.closed_at };
 }).filter(c => c.block && knownBlocks.has(c.block));
 // Merged pull requests, for resolving which PR closed a lift claim.
-// The contributors section below fetches its own capped list; this
-// derivation needs every merged PR, so it paginates with getAll.
+// Reuse the complete list for claim history, contributor credit and finding fixes.
 const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`)).filter(p => p.merged_at);
 // The PR that closed a lift claim: a merged PR whose body closes,
 // fixes, or resolves the issue, or whose claim reference names it
@@ -406,8 +405,7 @@ const submissions = { counts: { open: open.length, unreviewed: open.filter(p => 
 // block is parsed with the same title match the open claims use,
 // and claims for names outside the registry (the jurisdiction
 // claims, like "Claim: lean-yukon-law") never enter. The merged
-// pull request list is mergedPrsForLifts, the same paginated list;
-// the capped contributors list further down stays untouched.
+// pull request list is shared with the contributor rollup.
 const stewardClaimMarks = ["I'm Steward.", "I am Steward."];
 const duplicateRulings = [/closed as (?:the |a )?duplicate/i, /is the duplicate/i, /duplicate of #\d+/i, /this claim cannot stand/i];
 const releaseRulings = [/this claim is released/i, /releasing this claim/i, /claim releases on/i, /release the claims that have no code/i, /released under the 48/i];
@@ -599,8 +597,7 @@ finishedEvents.sort((a, b) => (a.date === b.date ? 0 : a.date ? (b.date ? (a.dat
 
 // --- contributors: landed work from merged PRs, in-flight work from
 // open PRs and claim issues, one entry per person ---
-const allClosed = await get(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`) || [];
-const allMerged = allClosed.filter(p => p.merged_at);
+const allMerged = mergedPrsForLifts;
 const rulesByBlock = new Map(blocks.map(b => [b.id, b.rules]));
 const people = new Map();
 const person = (login, avatar) => {
