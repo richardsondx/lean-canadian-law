@@ -2504,7 +2504,7 @@ def rule_DIV_112_4_21 : Rule :=
     sectionLabel := "112",
     kind := .exemption,
     actor := "trust",
-    statement := "A qualified dividend is excluded from paragraph 112(4.2)(a) if the taxpayer establishes <=5% trust/non-arm's-length ownership when received and continuous 365-day trust ownership ending immediately before disposition.",
+    statement := "A qualified dividend is excluded from paragraph 112(4.2)(a) if the taxpayer establishes that (a) it was received when the trust and non-arm's-length persons did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) the trust owned the share throughout the 365-day period ending immediately before disposition.",
     conditions := [],
     overrides := [
       { kind := .exception, target := "112(4.2)", targetEncoded := true, words := "shall not be included in the total determined under paragraph (4.2)(a)", note := "5%/365-day safe harbour for s. 112(4.2)(a)" },
@@ -2520,7 +2520,7 @@ def rule_DIV_112_4_22 : Rule :=
     sectionLabel := "112",
     kind := .exemption,
     actor := "trust",
-    statement := "A qualified dividend is excluded from paragraph 112(4.2)(b) if the taxpayer establishes <=5% trust/beneficiary/non-arm's-length ownership when received and continuous 365-day trust ownership ending immediately before disposition.",
+    statement := "A qualified dividend is excluded from paragraph 112(4.2)(b) if the taxpayer establishes that (a) it was received when the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) the trust owned the share throughout the 365-day period ending immediately before disposition.",
     conditions := [],
     overrides := [
       { kind := .exception, target := "112(4.2)", targetEncoded := true, words := "shall not be included in the total determined under paragraph (4.2)(b)", note := "5%/365-day safe harbour for s. 112(4.2)(b)" },

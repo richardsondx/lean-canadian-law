@@ -1836,7 +1836,7 @@ DATA += [
     ),
     rule(
         "DIV-112-4.21", "112", "112(4.21)", "exemption", "trust",
-        "A qualified dividend is excluded from paragraph 112(4.2)(a) if the taxpayer establishes <=5% trust/non-arm's-length ownership when received and continuous 365-day trust ownership ending immediately before disposition.",
+        "A qualified dividend is excluded from paragraph 112(4.2)(a) if the taxpayer establishes that (a) it was received when the trust and non-arm's-length persons did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) the trust owned the share throughout the 365-day period ending immediately before disposition.",
         "A qualified dividend shall not be included in the total determined under paragraph (4.2)(a) if the taxpayer establishes that",
         overrides=[
             ov("exception", "112(4.2)", "shall not be included in the total determined under paragraph (4.2)(a)", "5%/365-day safe harbour for s. 112(4.2)(a)"),
@@ -1846,7 +1846,7 @@ DATA += [
     ),
     rule(
         "DIV-112-4.22", "112", "112(4.22)", "exemption", "trust",
-        "A qualified dividend is excluded from paragraph 112(4.2)(b) if the taxpayer establishes <=5% trust/beneficiary/non-arm's-length ownership when received and continuous 365-day trust ownership ending immediately before disposition.",
+        "A qualified dividend is excluded from paragraph 112(4.2)(b) if the taxpayer establishes that (a) it was received when the trust, the beneficiary, and persons not dealing at arm's length with the beneficiary did not own in total more than 5% of the issued shares of any class of the capital stock of the payer corporation, and (b) the trust owned the share throughout the 365-day period ending immediately before disposition.",
         "A qualified dividend shall not be included in the total determined under paragraph (4.2)(b) if the taxpayer establishes that",
         overrides=[
             ov("exception", "112(4.2)", "shall not be included in the total determined under paragraph (4.2)(b)", "5%/365-day safe harbour for s. 112(4.2)(b)"),
