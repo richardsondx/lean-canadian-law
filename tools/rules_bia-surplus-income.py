@@ -605,7 +605,13 @@ DATA = [
         "statement": "If the person served fails to comply with the order, "
                      "the court may, on the trustee's application, order the "
                      "person to pay the trustee the amount the estate would "
-                     "have received had the person complied.",
+                     "have received had the person complied. Bilingual note "
+                     "(s. 68(13)(b)): EN specifies the counterfactual estate-"
+                     "loss quantum (the amount of money that the estate of the "
+                     "bankrupt would have received had the person complied with "
+                     "the terms of the order); FR reads lui ordonner de verser "
+                     "la somme au syndic (FR uses 'la somme' after introducing the debt to the "
+                     "bankrupt and requiring compliance with the order).",
         "conditions": [
             "The person served has failed to comply with the terms of the "
             "order",
