@@ -2091,7 +2091,7 @@ def rule_BIA_81_4_7 : Rule :=
     sectionLabel := "81.4",
     kind := .prohibition,
     actor := "non-arm's length claimant",
-    statement := "A person not dealing at arm's length with the person subject to a receivership in a transaction is not entitled to a security under section 81.4 for a claim from it, unless the receiver considers it reasonable to conclude they would have entered into a substantially similar transaction at arm's length. Arm's length (s. 4) is not encoded.",
+    statement := "A person not dealing at arm's length with the person subject to a receivership in a transaction is not entitled to a security under section 81.4 for a claim from it, unless the receiver considers it reasonable to conclude they would have entered into a substantially similar transaction at arm's length. Bilingual divergence: EN places that reasonableness opinion with 'the receiver' (defined in s. 81.4(9) / 'séquestre'), whereas FR ('le syndic peut raisonnablement conclure') assigns it to 'le syndic' (trustee, s. 2). Arm's length (s. 4) is not encoded.",
     conditions := ["Not dealing at arm's length in respect of the transaction", "The receiver is not of the opinion that a substantially similar transaction would have been entered into at arm's length"],
     overrides := [
       { kind := .exception, target := "81.4(1)", targetEncoded := true, words := "is not entitled to have a claim arising from that transaction secured by this section", note := "Takes non-arm's length claims out of both securities, unless the receiver's opinion saves them." },

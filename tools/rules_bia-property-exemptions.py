@@ -2008,7 +2008,10 @@ DATA += [
       "receivership in a transaction is not entitled to a security under "
       "section 81.4 for a claim from it, unless the receiver considers it "
       "reasonable to conclude they would have entered into a substantially "
-      "similar transaction at arm's length." + ARM,
+      "similar transaction at arm's length. Bilingual divergence: EN places "
+      "that reasonableness opinion with 'the receiver' (defined in s. "
+      "81.4(9) / 'séquestre'), whereas FR ('le syndic peut raisonnablement "
+      "conclure') assigns it to 'le syndic' (trustee, s. 2)." + ARM,
       ["Not dealing at arm's length in respect of the transaction",
        "The receiver is not of the opinion that a substantially similar "
        "transaction would have been entered into at arm's length"],
