@@ -368,3 +368,25 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Proportional "to the extent that" limit omitted from an exclusion
+
+An exclusion or rule omits the statutory extent qualifier `"to the
+extent that"` (`"dans la mesure où"` / `"jusqu’à concurrence de"`),
+converting a pro tanto apportionment into an all-or-nothing bar on the
+entire expenditure or amount. Instance: Income Tax Act s. 127(9)
+`"qualified expenditure"` (`ITA-127-9-QE` in `ita-sred`, Finding #375,
+fixed in PR #385), where paragraph `(f)` excludes an expenditure only
+`"to the extent that it is performed by another person or partnership at
+a time when the taxpayer and the person or partnership to which the
+expenditure is paid or payable do not deal with each other at arm’s
+length"` (`"dans la mesure où ces activités sont exercées par une autre
+personne ou société de personnes à un moment où le contribuable et la
+personne ou la société de personnes à qui la dépense est payée ou
+payable ont entre eux un lien de dépendance"`), while `statement` and
+`conditions` omitted `"to the extent that"` (even as paragraph `(h)` in
+the same rule kept `"to the extent of"`). Check: no complete mechanical
+form; phrase-level accounting (`docs/lawyer-agent.md` step 4) and
+`docs/rule-shape.md` require every extent limit in the official English
+and French texts to be recorded explicitly in both `statement` and
+`conditions`.
