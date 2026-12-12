@@ -809,7 +809,9 @@ def rule_ITA_125_10 : Rule :=
     actor := "the Act",
     statement := "Computational rule: for the purpose of determining an amount for a taxation year in respect of a corporation under clause (1)(a)(i)(B) or subparagraph (1)(a)(ii.1), an amount of income is to be excluded if the amount is (a) income from an active business of the corporation for the year from the provision of services or property to another corporation with which the corporation is associated, and (b) not deductible by the associated corporation for its taxation year in respect of an amount included in the income of the associated corporation that is (i) referred to in any of clauses (1)(a)(i)(A) to (C), or (ii) reasonable to consider as being attributable to or derived from an amount referred to in clause (1)(a)(i)(C).",
     conditions := [],
-    overrides := [],
+    overrides := [
+      { kind := .exception, target := "125(1)", targetEncoded := true, words := "an amount of income is to be excluded", note := "Carves excluded associated-corporation active-business income out of clause 125(1)(a)(i)(B) and subparagraph 125(1)(a)(ii.1) in ITA-125-1A." },
+    ],
     quote := "an amount of income is to be excluded if the amount is (a) income from an active business of the corporation for the year from the provision of services or property to another corporation with which the corporation is associated (in this subsection referred to as the associated corporation ); and (b) not deductible by the associated corporation for its taxation year in respect of an amount included in the income of the associated corporation that is",
     formula := none,
     amounts := [],
