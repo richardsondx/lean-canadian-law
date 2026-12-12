@@ -26,7 +26,8 @@ def rule_ITA_37_1 : Rule :=
     quote := "there may be deducted in computing the taxpayer’s income from the business for the year such amount as the taxpayer claims not exceeding the amount, if any, by which the total of",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.excess (Expr.var "incl") (Expr.var "red"))),
     amounts := [],
-    defLinks := ["ITA-127-9-GA", "ITA-127-9-NGA", "ITA-127-9-SAB", "ITA-127-9-POOL", "ITA-37-7-APPR", "ITA-127-9-QE"] }
+    defLinks := ["ITA-127-9-GA", "ITA-127-9-NGA", "ITA-127-9-SAB", "ITA-127-9-POOL", "ITA-37-7-APPR", "ITA-127-9-QE"],
+    sredCond := some (.hasFact .carriedOnBusinessInCanadaInYear) }
 
 def rule_ITA_37_1_1 : Rule :=
   { id := "ITA-37-1-1",
@@ -43,7 +44,8 @@ def rule_ITA_37_1_1 : Rule :=
     quote := "for the purposes of subsection 37(1), where a taxpayer is a corporation, scientific research and experimental development, related to a business carried on by another corporation to which the taxpayer is related",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-37-8"] }
+    defLinks := ["ITA-37-8"],
+    sredCond := some (.and (.and (.hasFact .taxpayerIsCorporation) (.hasFact .relatedToOtherCorpIgnoringS251_5_b)) (.hasFact .otherCorpActivelyEngagedInBusinessAtExpenditureTime)) }
 
 def rule_ITA_37_1_2 : Rule :=
   { id := "ITA-37-1-2",
@@ -59,7 +61,8 @@ def rule_ITA_37_1_2 : Rule :=
     quote := "For the purposes of paragraph 37(1)(b), an expenditure made by a taxpayer in respect of property shall be deemed not to have been made before the property is considered to have become available for use by the taxpayer.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.hasFact .forPara37_1_bPurposes) (.hasFact .expenditureInRespectOfProperty)) }
 
 def rule_ITA_37_1_3 : Rule :=
   { id := "ITA-37-1-3",
@@ -75,7 +78,8 @@ def rule_ITA_37_1_3 : Rule :=
     quote := "an expenditure is deemed to have been made by a taxpayer in Canada if the expenditure is (a) made by the taxpayer in the course of a business carried on by the taxpayer in Canada",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.hasFact .expenditureInCourseOfCanadianBusiness) (.hasFact .forSredInExclusiveEconomicZoneAirspaceOrSeabed)) }
 
 def rule_ITA_37_1_4 : Rule :=
   { id := "ITA-37-1-4",
@@ -91,7 +95,8 @@ def rule_ITA_37_1_4 : Rule :=
     quote := "the amount of a taxpayer’s expenditure for a taxation year determined under subsection (1.5) is deemed to be made in the taxation year in respect of scientific research and experimental development carried on in Canada by the taxpayer.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-37-1-5"] }
+    defLinks := ["ITA-37-1-5"],
+    sredCond := some (.hasFact .hasS37_1_5DeterminedAmount) }
 
 def rule_ITA_37_1_5 : Rule :=
   { id := "ITA-37-1-5",
@@ -105,7 +110,8 @@ def rule_ITA_37_1_5 : Rule :=
     quote := "The amount of a taxpayer’s expenditure for a taxation year determined under this subsection is the lesser of",
     formula := some (Expr.lesser (Expr.var "salaryOut") (Expr.rate ⟨10, 100⟩ (Expr.var "salaryCan"))),
     amounts := [("10 per cent of the total of Canadian salary or wages expenditures (paragraph (b))", ⟨10, 100⟩)],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.and (.and (.dateAfter 20080225) (.hasFact .employeeResidentInCanadaWhenExpenseIncurred)) (.hasFact .outsideCanadaSredDirectlyUndertakenRelatedToBusiness)) (.hasFact .solelyInSupportOfCanadianSred)) }
 
 def rule_ITA_37_2 : Rule :=
   { id := "ITA-37-2",
@@ -119,7 +125,8 @@ def rule_ITA_37_2 : Rule :=
     quote := "there may be deducted expenditures of a current nature made by the taxpayer in the year (a) on scientific research and experimental development carried on outside Canada, directly undertaken by or on behalf of the taxpayer, and related to the business",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-37-7-APPR", "ITA-37-1-4"] }
+    defLinks := ["ITA-37-7-APPR", "ITA-37-1-4"],
+    sredCond := some (.and (.and (.hasFact .currentNatureExpenditureInYear) (.hasFact .outsideCanadaSredRelatedToBusiness)) (.or (.and (.hasFact .directlyUndertakenByOrOnBehalfOfTaxpayer) (.not (.hasFact .deemedMadeInCanadaByS37_1_4))) (.and (.hasFact .paidToApprovedOutsideCanadaInstitution) (.hasFact .entitledToExploitSredResults)))) }
 
 def rule_ITA_37_3 : Rule :=
   { id := "ITA-37-3",
@@ -147,7 +154,8 @@ def rule_ITA_37_4 : Rule :=
     quote := "No deduction may be made under this section in respect of an expenditure made to acquire rights in, or arising out of, scientific research and experimental development.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.hasFact .expenditureToAcquireRightsInOrArisingOutOfSred) }
 
 def rule_ITA_37_5 : Rule :=
   { id := "ITA-37-5",
@@ -163,7 +171,8 @@ def rule_ITA_37_5 : Rule :=
     quote := "Where, in respect of an expenditure on scientific research and experimental development made by a taxpayer in a taxation year, an amount is otherwise deductible under this section and under section 110.1 or 118.1, no deduction may be made in respect of the expenditure under section 110.1 or 118.1",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.hasFact .otherwiseDeductibleUnderS37) (.hasFact .otherwiseDeductibleUnderS110_1Or118_1)) }
 
 def rule_ITA_37_6 : Rule :=
   { id := "ITA-37-6",
@@ -179,7 +188,8 @@ def rule_ITA_37_6 : Rule :=
     quote := "an amount claimed under subsection (1) that may reasonably be considered to be in respect of a property described in paragraph (1)(b) is deemed to be an amount allowed to the taxpayer in respect of the property under regulations made under paragraph 20(1)(a), and for that purpose the property is deemed to be of a separate prescribed class.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.hasFact .amountClaimedUnderS37_1) (.hasFact .reasonablyAttributableToPara37_1_bProperty)) }
 
 def rule_ITA_37_6_1 : Rule :=
   { id := "ITA-37-6-1",
@@ -193,7 +203,8 @@ def rule_ITA_37_6_1 : Rule :=
     quote := "the amount determined for the purposes of paragraph (1)(h) for the year with respect to the taxpayer in respect of a business is the amount, if any, by which",
     formula := some (Expr.excess (Expr.excess (Expr.var "i1") (Expr.var "i2")) (Expr.var "b")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.hasFact .subjectToLossRestrictionEventBeforeYearEnd) (.hasFact .determinedInRespectOfBusiness)) }
 
 def rule_ITA_37_7_APPR : Rule :=
   { id := "ITA-37-7-APPR",
@@ -225,7 +236,8 @@ def rule_ITA_37_8 : Rule :=
     quote := "references to expenditures on or in respect of scientific research and experimental development (i) where the references occur in subsection 37(2), include only",
     formula := none,
     amounts := [("1/2 of any other current-nature lease expenditure under clause (a)(ii)(B)(VI)", ⟨1, 2⟩)],
-    defLinks := ["ITA-37-7-APPR"] }
+    defLinks := ["ITA-37-7-APPR"],
+    sredCond := some (.and (.not (.hasFact .excludedBuildingExpenditureUnderS37_8_e)) (.or (.or (.hasFact .forS37_2OutsideCanada) (.hasFact .usesTraditionalMethodUnderS37_8_a_ii_A)) (.hasFact .electedProxyMethodInPrescribedFormUnderS37_10))) }
 
 def rule_ITA_37_9 : Rule :=
   { id := "ITA-37-9",
@@ -239,7 +251,8 @@ def rule_ITA_37_9 : Rule :=
     quote := "An expenditure of a taxpayer (a) does not include, for the purposes of clauses (8)(a)(ii)(A) and (B), remuneration based on profits or a bonus, where the remuneration or bonus, as the case may be, is in respect of a specified employee of the taxpayer",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-37-1-5"] }
+    defLinks := ["ITA-37-1-5"],
+    sredCond := some (.or (.and (.hasFact .forClauses37_8_a_ii_AOrB) (.hasFact .profitBasedRemunerationOrBonusForSpecifiedEmployee)) (.and (.hasFact .forPara37_1_5_a) (.not (.hasFact .reasonablyBelievesNotSubjectToForeignIncomeOrProfitsTax)))) }
 
 def rule_ITA_37_9_1 : Rule :=
   { id := "ITA-37-9-1",
@@ -253,7 +266,8 @@ def rule_ITA_37_9_1 : Rule :=
     quote := "expenditures incurred by a taxpayer in a taxation year do not include expenses incurred in the year in respect of salary or wages of a specified employee of the taxpayer to the extent that those expenses exceed the amount determined by the formula A × B/365 where A is 5 times the Year’s Maximum Pensionable Earnings (as determined under section 18 of the Canada Pension Plan )",
     formula := some (Expr.mul (Expr.rate ⟨5, 1⟩ (Expr.var "ympe")) (Expr.rate ⟨1, 365⟩ (Expr.var "days"))),
     amounts := [("5 times the Year’s Maximum Pensionable Earnings (variable A)", ⟨5, 1⟩), ("divisor of 365 days (in the formula A × B/365)", ⟨365, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.hasFact .forClauses37_8_a_ii_AOrB) (.hasFact .specifiedEmployeeSalaryExceeds5xYmpeProRata)) }
 
 def rule_ITA_37_9_2 : Rule :=
   { id := "ITA-37-9-2",
@@ -267,7 +281,8 @@ def rule_ITA_37_9_2 : Rule :=
     quote := "the expenditures incurred by the corporation in its taxation year or years that end in the calendar year and by each associated corporation in its taxation year or years that end in the calendar year do not include expenses incurred in those taxation years in respect of salary or wages of the specified employee unless the corporation and all of the associated corporations have filed with the Minister an agreement referred to in subsection 37(9.3) in respect of those years",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-37-9-1", "ITA-37-9-3"] }
+    defLinks := ["ITA-37-9-1", "ITA-37-9-3"],
+    sredCond := some (.and (.and (.and (.and (.hasFact .taxpayerIsCorporation) (.hasFact .employsSpecifiedEmployeeInCalendarYear)) (.hasFact .associatedWithAnotherCorpInSameCalendarYear)) (.hasFact .individualAlsoSpecifiedEmployeeOfAssociatedCorp)) (.not (.hasFact .allAssociatedCorpsFiledS37_9_3Agreement))) }
 
 def rule_ITA_37_9_3 : Rule :=
   { id := "ITA-37-9-3",
@@ -281,7 +296,8 @@ def rule_ITA_37_9_3 : Rule :=
     quote := "Where all of the members of a group of associated corporations of which an individual is a specified employee file, in respect of their taxation years that end in a particular calendar year, an agreement with the Minister in which they allocate an amount in respect of the individual to one or more of them for those years",
     formula := some (Expr.mul (Expr.rate ⟨5, 1⟩ (Expr.var "ympe")) (Expr.rate ⟨1, 365⟩ (Expr.lesser (Expr.lit ⟨365, 1⟩) (Expr.var "days")))),
     amounts := [("5 times the Year's Maximum Pensionable Earnings (variable A)", ⟨5, 1⟩), ("365 days (the cap on variable B, and the divisor in A × B/365)", ⟨365, 1⟩)],
-    defLinks := ["ITA-37-9-1", "ITA-37-9-4"] }
+    defLinks := ["ITA-37-9-1", "ITA-37-9-4"],
+    sredCond := some (.and (.and (.hasFact .allAssociatedGroupMembersFiledS37_9_3Agreement) (.hasFact .satisfiesS37_9_4FilingRules)) (.hasFact .allocatedTotalWithin5xYmpeProRataCap)) }
 
 def rule_ITA_37_9_4 : Rule :=
   { id := "ITA-37-9-4",
@@ -297,7 +313,8 @@ def rule_ITA_37_9_4 : Rule :=
     quote := "An agreement referred to in subsection 37(9.3) is deemed not to have been filed by a taxpayer unless (a) it is in prescribed form; and (b) where the taxpayer is a corporation, it is accompanied by",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-37-9-3"] }
+    defLinks := ["ITA-37-9-3"],
+    sredCond := some (.and (.hasFact .agreementInPrescribedForm) (.or (.not (.hasFact .taxpayerIsCorporation)) (.hasFact .accompaniedByCertifiedAuthorizingResolutionOrDocument))) }
 
 def rule_ITA_37_9_5 : Rule :=
   { id := "ITA-37-9-5",
@@ -313,7 +330,8 @@ def rule_ITA_37_9_5 : Rule :=
     quote := "each (a) individual related to a particular corporation, (b) partnership of which a majority-interest partner is (i) an individual related to a particular corporation, or (ii) a corporation associated with a particular corporation, and (c) limited partnership of which a member whose liability as a member is not limited is (i) an individual related to a particular corporation, or (ii) a corporation associated with a particular corporation, is deemed to be a corporation associated with the particularcorporation",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-37-9-2", "ITA-37-9-3"] }
+    defLinks := ["ITA-37-9-2", "ITA-37-9-3"],
+    sredCond := some (.and (.hasFact .forS37_9_2_Or_9_3_Or_9_5Purposes) (.or (.or (.hasFact .individualRelatedToParticularCorp) (.hasFact .partnershipWithRelatedOrAssociatedMajorityPartner)) (.hasFact .limitedPartnershipWithRelatedOrAssociatedGeneralPartner))) }
 
 def rule_ITA_37_10 : Rule :=
   { id := "ITA-37-10",
@@ -327,7 +345,8 @@ def rule_ITA_37_10 : Rule :=
     quote := "Any election made under clause (8)(a)(ii)(B) for a taxation year by a taxpayer shall be filed by the taxpayer on the day on which the taxpayer first files a prescribed form referred to in subsection 37(11) for the year.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-37-8"] }
+    defLinks := ["ITA-37-8"],
+    sredCond := some (.and (.hasFact .electedProxyMethodUnderS37_8_a_ii_B) (.hasFact .filedOnFirstS37_11FormFilingDay)) }
 
 def rule_ITA_37_11 : Rule :=
   { id := "ITA-37-11",
@@ -341,7 +360,8 @@ def rule_ITA_37_11 : Rule :=
     quote := "A prescribed form must be filed by a taxpayer with the Minister in respect of any expenditure, that would be incurred by the taxpayer in a taxation year that begins after 1995 if this Act were read without reference to subsection 78(4), that is claimed by the taxpayer for the year as a deduction under this section, on or before the day that is 12 months after the taxpayer’s filing-due date for the taxation year",
     formula := none,
     amounts := [("12 months after the filing-due date (the filing deadline)", ⟨12, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.and (.and (.hasFact .expenditureClaimedUnderS37InPost1995Year) (.monthsAfterFilingDueDateAtMost 12)) (.hasFact .formContainsPrescribedExpenditureInfo)) (.hasFact .formContainsClaimPreparerInfo)) }
 
 def rule_ITA_37_11_1 : Rule :=
   { id := "ITA-37-11-1",
@@ -358,7 +378,8 @@ def rule_ITA_37_11_1 : Rule :=
     quote := "if the prescribed information in respect of an expenditure referred to in paragraph (11)(a) is not contained in the form referred to in subsection (11), no amount in respect of the expenditure may be deducted under subsection (1).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.not (.hasFact .formContainsPrescribedExpenditureInfo)) }
 
 def rule_ITA_37_12 : Rule :=
   { id := "ITA-37-12",
@@ -374,7 +395,8 @@ def rule_ITA_37_12 : Rule :=
     quote := "If a taxpayer has not filed a prescribed form in respect of an expenditure in accordance with subsection 37(11), for the purposes of this Act, the expenditure is deemed not to be an expenditure on or in respect of scientific research and experimental development.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.not (.hasFact .filedPrescribedFormInAccordanceWithS37_11)) }
 
 def rule_ITA_37_13 : Rule :=
   { id := "ITA-37-13",
@@ -390,7 +412,8 @@ def rule_ITA_37_13 : Rule :=
     quote := "where (a) work is performed by a taxpayer for a person or partnership at a time when the person or partnership does not deal at arm’s length with the taxpayer, and (b) the work would be scientific research and experimental development if it were performed by the person or partnership, the work is deemed to be scientific research and experimental development.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.and (.hasFact .workPerformedForNonArmsLengthPersonOrPartnership) (.hasFact .workWouldBeSredIfPerformedByRecipient)) }
 
 def rule_ITA_127_9_GA : Rule :=
   { id := "ITA-127-9-GA",
@@ -460,7 +483,8 @@ def rule_ITA_127_9_QE : Rule :=
     quote := "qualified expenditure incurred by a taxpayer in a taxation year means (a) an amount that is an expenditure incurred in the year by the taxpayer in respect of scientific research and experimental development and is (i) an expenditure described in subparagraph 37(1)(a)(i), (ii) 80% of an expenditure described in any of subparagraphs 37(1)(a)(i.01) to (iii)",
     formula := none,
     amounts := [("80% of an expenditure described in subparagraphs 37(1)(a)(i.01) to (iii)", ⟨80, 100⟩)],
-    defLinks := ["ITA-127-9-TS"] }
+    defLinks := ["ITA-127-9-TS"],
+    sredCond := some (.and (.and (.and (.or (.hasFact .isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount) (.hasFact .isS37_1_a_i01ToIiiContractExpenditure)) (.not (.hasFact .isPrescribedExpenditure))) (.not (.hasFact .isNonArmsLengthPerformedNonSalaryExpenditure))) (.not (.hasFact .isPaidToNonTaxableSupplierNonDirect))) }
 
 def rule_ITA_127_9_POOL : Rule :=
   { id := "ITA-127-9-POOL",
@@ -474,7 +498,8 @@ def rule_ITA_127_9_POOL : Rule :=
     quote := "SR&ED qualified expenditure pool of a taxpayer at the end of a taxation year means the amount determined by the formula A + B - C where A is the total of all amounts each of which is a qualified expenditure incurred by the taxpayer in the year",
     formula := some (Expr.sub (Expr.add (Expr.var "a") (Expr.var "b")) (Expr.var "c")),
     amounts := [],
-    defLinks := ["ITA-127-9-QE", "ITA-127-13"] }
+    defLinks := ["ITA-127-9-QE", "ITA-127-13"],
+    sredCond := some (.or (.hasFact .hasQualifiedExpenditureOrS127_13_d_Adjustment) (.and (.and (.hasFact .hasS127_13_eTransferIn) (.hasFact .filedPrescribedFormForS127_13_e)) (.monthsAfterFilingDueDateAtMost 12))) }
 
 def rule_ITA_127_9_SAB : Rule :=
   { id := "ITA-127-9-SAB",
@@ -488,7 +513,8 @@ def rule_ITA_127_9_SAB : Rule :=
     quote := "super-allowance benefit amount for a particular taxation year in respect of a corporation in respect of a province means the amount determined by the formula (A - B) × C where A is the total of all amounts each of which is an amount that is or may become deductible by the corporation",
     formula := some (Expr.mul (Expr.sub (Expr.var "a") (Expr.var "b")) (Expr.var "c")),
     amounts := [("$200,000 (the taxable income assumption in the subsection 127(11.1) rate computation for variable C)", ⟨200000, 1⟩)],
-    defLinks := ["ITA-127-10-2", "ITA-127-10-6", "ITA-127-9-QE", "ITA-127-9-GA", "ITA-127-9-NGA"] }
+    defLinks := ["ITA-127-10-2", "ITA-127-10-6", "ITA-127-9-QE", "ITA-127-9-GA", "ITA-127-9-NGA"],
+    sredCond := some (.and (.hasFact .taxpayerIsCorporation) (.hasFact .hasProvincialSredDeduction)) }
 
 def rule_ITA_127_9_ITC : Rule :=
   { id := "ITA-127-9-ITC",
@@ -502,7 +528,8 @@ def rule_ITA_127_9_ITC : Rule :=
     quote := "investment tax credit of a taxpayer at the end of a taxation year means the amount, if any, by which the total of",
     formula := some (Expr.excess (Expr.var "earnTotal") (Expr.var "consumeTotal")),
     amounts := [("15% of flow-through mining expenditures (paragraph (a.2))", ⟨15, 100⟩), ("30% of flow-through critical mineral mining expenditures (paragraph (a.21))", ⟨30, 100⟩), ("the specified percentage of 1/4 of a repayment (paragraph (e.2))", ⟨1, 4⟩)],
-    defLinks := ["ITA-127-9-ITC-A1", "ITA-127-9-POOL", "ITA-127-9-SAB", "ITA-127-9-GA", "ITA-127-9-NGA", "ITA-127-9-CP", "ITA-127-9-QE"] }
+    defLinks := ["ITA-127-9-ITC-A1", "ITA-127-9-POOL", "ITA-127-9-SAB", "ITA-127-9-GA", "ITA-127-9-NGA", "ITA-127-9-CP", "ITA-127-9-QE"],
+    sredCond := some (.and (.not (.hasFact .incomeIsExemptUnderPartI)) (.hasFact .filedPrescribedItcFormWithin12Months)) }
 
 def rule_ITA_127_9_ITC_A1 : Rule :=
   { id := "ITA-127-9-ITC-A1",
@@ -544,7 +571,8 @@ def rule_ITA_127_5 : Rule :=
     quote := "There may be deducted from the tax otherwise payable by a taxpayer under this Part for a taxation year an amount not exceeding the lesser of",
     formula := some (Expr.lesser (Expr.var "a5") (Expr.var "b5")),
     amounts := [],
-    defLinks := ["ITA-127-9-ITC", "ITA-127-9-POOL"] }
+    defLinks := ["ITA-127-9-ITC", "ITA-127-9-POOL"],
+    sredCond := some (.and (.hasFact .hasTaxOtherwisePayableUnderPartI) (.hasFact .hasEligibleItcForYearOrCarryover)) }
 
 def rule_ITA_127_6 : Rule :=
   { id := "ITA-127-6",
@@ -560,7 +588,8 @@ def rule_ITA_127_6 : Rule :=
     quote := "the taxpayer may deduct from the amount otherwise required by that subsection to be remitted to the Receiver General, an amount, not exceeding the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "credit") (Expr.add (Expr.var "dedB") (Expr.var "dedC"))),
     amounts := [],
-    defLinks := ["ITA-127-9-ITC"] }
+    defLinks := ["ITA-127-9-ITC"],
+    sredCond := some (.and (.hasFact .isCooperativeCorpUnderS136_2) (.hasFact .withheldPatronageAmountUnderS135_3)) }
 
 def rule_ITA_127_7 : Rule :=
   { id := "ITA-127-7",
@@ -574,7 +603,8 @@ def rule_ITA_127_7 : Rule :=
     quote := "the trust may, in its return of income for its taxation year that ends in that particular taxation year, designate the portion of that amount that can, having regard to all the circumstances including the terms and conditions of the trust, reasonably be considered to be attributable to the taxpayer",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-127-9-ITC", "ITA-127-9-ITC-A1"] }
+    defLinks := ["ITA-127-9-ITC", "ITA-127-9-ITC-A1"],
+    sredCond := some (.and (.and (.or (.hasFact .trustIsGraduatedRateEstate) (.hasFact .trustDeemedByS143)) (.hasFact .portionReasonablyAttributableToBeneficiary)) (.not (.hasFact .portionDesignatedToOtherBeneficiary))) }
 
 def rule_ITA_127_10_1 : Rule :=
   { id := "ITA-127-10-1",
@@ -588,7 +618,8 @@ def rule_ITA_127_10_1 : Rule :=
     quote := "there shall be added in computing the corporation’s investment tax credit at the end of the year the amount that is 20% of the least of",
     formula := some (Expr.rate ⟨20, 100⟩ (Expr.lesser (Expr.lesser (Expr.var "claim") (Expr.sub (Expr.var "pool") (Expr.var "super"))) (Expr.var "limit"))),
     amounts := [("20% of the least of the claim, the pool excess and the expenditure limit", ⟨20, 100⟩)],
-    defLinks := ["ITA-127-9-POOL", "ITA-127-9-SAB", "ITA-127-10-2", "ITA-127-10-6", "ITA-127-9-ECPC", "ITA-127-9-ITC"] }
+    defLinks := ["ITA-127-9-POOL", "ITA-127-9-SAB", "ITA-127-10-2", "ITA-127-10-6", "ITA-127-9-ECPC", "ITA-127-9-ITC"],
+    sredCond := some (.hasFact .ccpcOrEcpcThroughoutYear) }
 
 def rule_ITA_127_10_2 : Rule :=
   { id := "ITA-127-10-2",
@@ -602,7 +633,8 @@ def rule_ITA_127_10_2 : Rule :=
     quote := "a particular Canadian-controlled private corporation’s expenditure limit for a particular taxation year is the amount determined by the formula $6 million × [($60 million − A) ÷ $60 million] where A is",
     formula := some (Expr.rate ⟨1, 10⟩ (Expr.sub (Expr.lit ⟨60000000, 1⟩) (Expr.lesser (Expr.lit ⟨60000000, 1⟩) (Expr.excess (Expr.var "tcec") (Expr.lit ⟨15000000, 1⟩))))),
     amounts := [("$6 million (the unground limit)", ⟨6000000, 1⟩), ("$60 million (the grind ceiling)", ⟨60000000, 1⟩), ("$15 million (the grind threshold)", ⟨15000000, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.hasFact .isCcpcInParticularYear) }
 
 def rule_ITA_127_10_21 : Rule :=
   { id := "ITA-127-10-21",
@@ -618,7 +650,8 @@ def rule_ITA_127_10_21 : Rule :=
     quote := "Notwithstanding subsection (10.2), the expenditure limit for a taxation year of a corporation that is associated in the taxation year with one or more other Canadian-controlled private corporations is, except as otherwise provided in this section, nil.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-127-10-2", "ITA-127-10-3"] }
+    defLinks := ["ITA-127-10-2", "ITA-127-10-3"],
+    sredCond := some (.and (.hasFact .associatedWithOtherCcpcInYear) (.not (.hasFact .otherwiseProvidedInS127))) }
 
 def rule_ITA_127_10_22 : Rule :=
   { id := "ITA-127-10-22",
@@ -634,7 +667,8 @@ def rule_ITA_127_10_22 : Rule :=
     quote := "the particular corporation is deemed not to be associated with the other corporation for the purpose of determining the particular corporation’s expenditure limit under subsection (10.2).",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-127-10-2"] }
+    defLinks := ["ITA-127-10-2"],
+    sredCond := some (.and (.and (.and (.hasFact .associatedOnlyDueToPara256_1_2_a) (.hasFact .hasCommonShareholder)) (.hasFact .hasNonCommonShareholderOnEitherSide)) (.hasFact .ministerSatisfiedS127_10_23)) }
 
 def rule_ITA_127_10_3 : Rule :=
   { id := "ITA-127-10-3",
@@ -648,7 +682,8 @@ def rule_ITA_127_10_3 : Rule :=
     quote := "the expenditure limit for the year of each of the corporations is the amount so allocated if the total of the amounts so allocated does not exceed",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-127-10-2", "ITA-127-10-21"] }
+    defLinks := ["ITA-127-10-2", "ITA-127-10-21"],
+    sredCond := some (.and (.hasFact .allAssociatedCcpcsFiledPrescribedAgreement) (.hasFact .allocatedExpenditureLimitWithinCap)) }
 
 def rule_ITA_127_10_6 : Rule :=
   { id := "ITA-127-10-6",
@@ -662,7 +697,8 @@ def rule_ITA_127_10_6 : Rule :=
     quote := "a particular eligible Canadian public corporation’s expenditure limit for a particular taxation year is the amount determined by the formula $6 million × [($60 million − A) ÷ $60 million] where A is",
     formula := some (Expr.rate ⟨1, 10⟩ (Expr.sub (Expr.lit ⟨60000000, 1⟩) (Expr.lesser (Expr.lit ⟨60000000, 1⟩) (Expr.excess (Expr.var "avgrev") (Expr.lit ⟨15000000, 1⟩))))),
     amounts := [("$6 million (the unground limit)", ⟨6000000, 1⟩), ("$60 million (the grind ceiling)", ⟨60000000, 1⟩), ("$15 million (the grind threshold)", ⟨15000000, 1⟩)],
-    defLinks := ["ITA-127-9-ECPC"] }
+    defLinks := ["ITA-127-9-ECPC"],
+    sredCond := some (.hasFact .isEligibleCanadianPublicCorpInYear) }
 
 def rule_ITA_127_13 : Rule :=
   { id := "ITA-127-13",
@@ -680,7 +716,8 @@ def rule_ITA_127_13 : Rule :=
     quote := "the least of (a) the amount specified in the agreement for the purpose of this subsection, (b) the amount that but for the agreement would be the transferor’s SR&ED qualified expenditure pool at the end of the particular year",
     formula := some (Expr.lesser (Expr.lesser (Expr.var "spec") (Expr.var "pool")) (Expr.var "contracts")),
     amounts := [("180 days after the end of the particular year (the paragraph (c) payment deadline)", ⟨180, 1⟩)],
-    defLinks := ["ITA-127-9-POOL", "ITA-127-9-CP", "ITA-127-9-QE"] }
+    defLinks := ["ITA-127-9-POOL", "ITA-127-9-CP", "ITA-127-9-QE"],
+    sredCond := some (.and (.and (.hasFact .transferorAndTransfereeFiledS127_13Agreement) (.or (.hasFact .sredPerformedWhileNonArmsLength) (.hasFact .transferredAmountAddedUnderS127_13))) (.daysAfterYearEndAtMost 180)) }
 
 def rule_ITA_127_27 : Rule :=
   { id := "ITA-127-27",
@@ -694,7 +731,8 @@ def rule_ITA_127_27 : Rule :=
     quote := "there shall be added to the taxpayer’s tax otherwise payable under this Part for the year the lesser of",
     formula := some (Expr.lesser (Expr.var "e27") (Expr.var "f27")),
     amounts := [("25% of proceeds or fair market value for first term shared-use equipment", ⟨25, 100⟩), ("50% of proceeds or fair market value for second term shared-use equipment", ⟨50, 100⟩)],
-    defLinks := ["ITA-127-9-QE", "ITA-127-9-ITC"] }
+    defLinks := ["ITA-127-9-QE", "ITA-127-9-ITC"],
+    sredCond := some (.and (.and (.and (.acquisitionYearsAgoAtMost 10) (.hasFact .costWasQualifiedExpenditureInItc)) (.hasFact .convertedOrDisposedWithoutPriorCommercialUse)) (.dateAfter 19980223)) }
 
 def rule_ITA_127_29 : Rule :=
   { id := "ITA-127-29",
@@ -708,7 +746,8 @@ def rule_ITA_127_29 : Rule :=
     quote := "there shall be added to the taxpayer’s tax otherwise payable under this Part for the year the lesser of (e) the amount",
     formula := some (Expr.lesser (Expr.var "e29") (Expr.sub (Expr.mul (Expr.var "a29") (Expr.var "b29")) (Expr.var "c29"))),
     amounts := [],
-    defLinks := ["ITA-127-9-QE", "ITA-127-13", "ITA-127-9-ITC"] }
+    defLinks := ["ITA-127-9-QE", "ITA-127-13", "ITA-127-9-ITC"],
+    sredCond := some (.and (.and (.and (.acquisitionYearsAgoAtMost 10) (.hasFact .qualifiedExpenditureSubjectToS127_13Agreement)) (.hasFact .convertedOrDisposedWithoutPriorCommercialUse)) (.dateAfter 19980223)) }
 
 def rule_ITA_127_30 : Rule :=
   { id := "ITA-127-30",
@@ -722,7 +761,8 @@ def rule_ITA_127_30 : Rule :=
     quote := "there shall be added to the taxpayer’s tax otherwise payable under this Part for the taxpayer’s taxation year in which that fiscal period ends the amount that can reasonably be considered to be the taxpayer’s share of the amount, if any, by which",
     formula := some (Expr.mul (Expr.var "share") (Expr.excess (Expr.var "a30") (Expr.var "b30"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.hasFact .memberOfPartnershipAtFiscalPeriodEnd) }
 
 def rule_ITA_127_34 : Rule :=
   { id := "ITA-127-34",
@@ -736,7 +776,8 @@ def rule_ITA_127_34 : Rule :=
     quote := "there shall be added to the purchaser’s tax otherwise payable under this Part for the year the lesser of (c) the amount (i) included, in respect of the property, in the investment tax credit of the original user",
     formula := some (Expr.lesser (Expr.var "c34") (Expr.var "d34")),
     amounts := [],
-    defLinks := ["ITA-127-9-ITC"] }
+    defLinks := ["ITA-127-9-ITC"],
+    sredCond := some (.and (.and (.and (.and (.and (.not (.hasFact .purchaserIsPartnership)) (.dateAfter 19980223)) (.hasFact .convertedOrDisposedWithoutPriorCommercialUse)) (.hasFact .acquiredInS127_33Circumstances)) (.hasFact .purchaserNonArmsLengthWithOriginalUser)) (.acquisitionYearsAgoAtMost 10)) }
 
 def rule_ITA_127_1_1 : Rule :=
   { id := "ITA-127.1-1",
@@ -752,7 +793,8 @@ def rule_ITA_127_1_1 : Rule :=
     quote := "the taxpayer is deemed to have paid on the taxpayer’s balance-due day for the year an amount on account of the taxpayer’s tax payable under this Part for the year equal to the lesser of (c) the taxpayer’s refundable investment tax credit for the year, and (d) the amount designated by the taxpayer in the prescribed form.",
     formula := some (Expr.lesser (Expr.var "ritc") (Expr.var "desig")),
     amounts := [],
-    defLinks := ["ITA-127.1-2-RITC"] }
+    defLinks := ["ITA-127.1-2-RITC"],
+    sredCond := some (.and (.not (.hasFact .exemptUnderS149)) (.hasFact .filedS127_1PrescribedFormWithQualifyingOrAmendedReturn)) }
 
 def rule_ITA_127_1_2_EC : Rule :=
   { id := "ITA-127.1-2-EC",
@@ -780,7 +822,8 @@ def rule_ITA_127_1_2_QC : Rule :=
     quote := "qualifying corporation , for a particular taxation year that ends in a calendar year, means a particular corporation that is a Canadian-controlled private corporation in the particular taxation year the taxable income of which for its immediately preceding taxation year",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-127.1-2-QIL"] }
+    defLinks := ["ITA-127.1-2-QIL"],
+    sredCond := some (.and (.hasFact .isCcpcInParticularYear) (.hasFact .priorYearCombinedTaxableIncomeWithinQil)) }
 
 def rule_ITA_127_1_2_QIL : Rule :=
   { id := "ITA-127.1-2-QIL",
@@ -794,7 +837,8 @@ def rule_ITA_127_1_2_QIL : Rule :=
     quote := "qualifying income limit of a corporation for a particular taxation year is the amount determined by the formula $500,000 × [($60 million − A) ÷ $60 million] where A is",
     formula := some (Expr.rate ⟨1, 120⟩ (Expr.sub (Expr.lit ⟨60000000, 1⟩) (Expr.lesser (Expr.lit ⟨60000000, 1⟩) (Expr.excess (Expr.var "tcap") (Expr.lit ⟨15000000, 1⟩))))),
     amounts := [("$500,000 (the unground limit)", ⟨500000, 1⟩), ("$60 million (the grind ceiling)", ⟨60000000, 1⟩), ("$15 million (the grind threshold)", ⟨15000000, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    sredCond := some (.hasFact .taxpayerIsCorporation) }
 
 def rule_ITA_127_1_2_RITC : Rule :=
   { id := "ITA-127.1-2-RITC",
@@ -808,7 +852,8 @@ def rule_ITA_127_1_2_RITC : Rule :=
     quote := "refundable investment tax credit of a taxpayer for a taxation year means, in the case of a taxpayer who is (a) a qualifying corporation for the year, (b) an individual other than a trust, or (c) a trust each beneficiary of which is a person referred to in paragraph (a) or (b), an amount equal to 40% of the amount, if any, by which",
     formula := some (Expr.add (Expr.rate ⟨40, 100⟩ (Expr.excess (Expr.var "d") (Expr.var "e"))) (Expr.excess (Expr.var "f") (Expr.var "g"))),
     amounts := [("40% of the excess of the paragraph (d) total over the paragraph (e) total", ⟨40, 100⟩)],
-    defLinks := ["ITA-127.1-2-QC", "ITA-127.1-2-EC", "ITA-127-9-ITC", "ITA-127-10-1", "ITA-127-9-ITC-A1", "ITA-127-9-QE"] }
+    defLinks := ["ITA-127.1-2-QC", "ITA-127.1-2-EC", "ITA-127-9-ITC", "ITA-127-10-1", "ITA-127-9-ITC-A1", "ITA-127-9-QE"],
+    sredCond := some (.or (.or (.hasFact .isQualifyingCorporation) (.hasFact .isIndividualOtherThanTrust)) (.hasFact .isTrustAllBeneficiariesQualifyingOrIndividual)) }
 
 def rule_ITA_127_1_2_01 : Rule :=
   { id := "ITA-127.1-2-01",
@@ -822,7 +867,8 @@ def rule_ITA_127_1_2_01 : Rule :=
     quote := "the refundable investment tax credit of the taxpayer for a taxation year is the amount determined by the formula (40% × (A − B)) + (C − D) where A is the total of",
     formula := some (Expr.add (Expr.rate ⟨40, 100⟩ (Expr.sub (Expr.var "a") (Expr.var "b"))) (Expr.sub (Expr.var "c") (Expr.var "d"))),
     amounts := [("40% of (A − B), the capital-expenditure branch", ⟨40, 100⟩)],
-    defLinks := ["ITA-127.1-2-EC", "ITA-127.1-2-QC", "ITA-127-10-1", "ITA-127-9-ITC-A1", "ITA-127-9-QE", "ITA-127.1-2-RITC"] }
+    defLinks := ["ITA-127.1-2-EC", "ITA-127.1-2-QC", "ITA-127-10-1", "ITA-127-9-ITC-A1", "ITA-127-9-QE", "ITA-127.1-2-RITC"],
+    sredCond := some (.and (.and (.or (.hasFact .isCcpcInParticularYear) (.hasFact .isEligibleCanadianPublicCorpInYear)) (.not (.hasFact .isQualifyingCorporation))) (.not (.hasFact .isExcludedCorporation))) }
 
 def rule_ITA_127_1_2_1 : Rule :=
   { id := "ITA-127.1-2-1",
@@ -850,7 +896,8 @@ def rule_ITA_127_1_2_2 : Rule :=
     quote := "the particular corporation is not associated with the other corporation for the purpose of calculating that portion of the particular corporation’s refundable investment tax credit that is in respect of qualified expenditures.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-127-9-QE", "ITA-127.1-2-RITC"] }
+    defLinks := ["ITA-127-9-QE", "ITA-127.1-2-RITC"],
+    sredCond := some (.and (.and (.and (.and (.hasFact .associatedOnlyDueToPara256_1_2_a) (.hasFact .hasCommonShareholder)) (.hasFact .hasNonCommonShareholderOnEitherSide)) (.hasFact .ministerSatisfiedNotOtherwiseAssociated)) (.hasFact .ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22)) }
 
 def rule_ITA_127_1_2_3 : Rule :=
   { id := "ITA-127.1-2-3",
@@ -866,7 +913,8 @@ def rule_ITA_127_1_2_3 : Rule :=
     quote := "Subsection (2.2) applies to the particular corporation and the other corporation referred to in that subsection only if the Minister is satisfied that (a) the particular corporation and the other corporation are not otherwise associated under this Act",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-127.1-2-2"] }
+    defLinks := ["ITA-127.1-2-2"],
+    sredCond := some (.and (.hasFact .ministerSatisfiedNotOtherwiseAssociated) (.hasFact .ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22)) }
 
 def rule_ITA_127_1_3 : Rule :=
   { id := "ITA-127.1-3",
@@ -896,7 +944,8 @@ def rule_ITA_127_1_4 : Rule :=
     quote := "where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks, the taxable income of the corporation for the year shall be determined by multiplying that amount by the ratio that 365 is of the number of days in that year.",
     formula := none,
     amounts := [("51 weeks (the short-year threshold)", ⟨51, 1⟩), ("365 (the numerator of the gross-up ratio)", ⟨365, 1⟩)],
-    defLinks := ["ITA-127.1-2-QC", "ITA-127.1-2-QIL"] }
+    defLinks := ["ITA-127.1-2-QC", "ITA-127.1-2-QIL"],
+    sredCond := some (.and (.hasFact .isCcpcInParticularYear) (.taxationYearWeeksBelow 51)) }
 
 def rules : List Rule := [rule_ITA_37_1, rule_ITA_37_1_1, rule_ITA_37_1_2, rule_ITA_37_1_3, rule_ITA_37_1_4, rule_ITA_37_1_5, rule_ITA_37_2, rule_ITA_37_3, rule_ITA_37_4, rule_ITA_37_5, rule_ITA_37_6, rule_ITA_37_6_1, rule_ITA_37_7_APPR, rule_ITA_37_8, rule_ITA_37_9, rule_ITA_37_9_1, rule_ITA_37_9_2, rule_ITA_37_9_3, rule_ITA_37_9_4, rule_ITA_37_9_5, rule_ITA_37_10, rule_ITA_37_11, rule_ITA_37_11_1, rule_ITA_37_12, rule_ITA_37_13, rule_ITA_127_9_GA, rule_ITA_127_9_NGA, rule_ITA_127_9_CP, rule_ITA_127_9_TS, rule_ITA_127_9_QE, rule_ITA_127_9_POOL, rule_ITA_127_9_SAB, rule_ITA_127_9_ITC, rule_ITA_127_9_ITC_A1, rule_ITA_127_9_ECPC, rule_ITA_127_5, rule_ITA_127_6, rule_ITA_127_7, rule_ITA_127_10_1, rule_ITA_127_10_2, rule_ITA_127_10_21, rule_ITA_127_10_22, rule_ITA_127_10_3, rule_ITA_127_10_6, rule_ITA_127_13, rule_ITA_127_27, rule_ITA_127_29, rule_ITA_127_30, rule_ITA_127_34, rule_ITA_127_1_1, rule_ITA_127_1_2_EC, rule_ITA_127_1_2_QC, rule_ITA_127_1_2_QIL, rule_ITA_127_1_2_RITC, rule_ITA_127_1_2_01, rule_ITA_127_1_2_1, rule_ITA_127_1_2_2, rule_ITA_127_1_2_3, rule_ITA_127_1_3, rule_ITA_127_1_4]
 
@@ -1105,6 +1154,393 @@ theorem fp1_total_is_35_percent : amountEq (amountAdd (itcA1 (d 860000) (d 0)) (
 theorem fp2_a1 : amountEq (itcA1 (d 200000) (d 0)) (d 30000) = true := by decide
 theorem fp2_ritc : amountEq (ritcAmount (d 30000) (d 0) (d 0) (d 0)) (d 12000) = true := by decide
 theorem fp2_paid : amountEq (deemedPaid (ritcAmount (d 30000) (d 0) (d 0) (d 0)) (d 12000)) (d 12000) = true := by decide
+
+
+/-! ## Typed condition evaluation theorems (kernel-checked by decide) -/
+
+private def evalRuleSredCond (r : Rule) (c : SredCase) : Bool :=
+  match r.sredCond with
+  | some cond => evalSredCond c cond
+  | none => false
+
+/-- Every rule in `ita-sred` with non-empty prose `conditions` carries
+    a typed `SredCond` predicate (`0` conditional rules remaining as prose debt). -/
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.sredCond.isSome) = true := by
+  decide
+
+theorem cond_sred_37_1_applies :
+    evalRuleSredCond rule_ITA_37_1 { facts := [.carriedOnBusinessInCanadaInYear] } = true := by decide
+theorem cond_sred_37_1_no_canadian_business_fails :
+    evalRuleSredCond rule_ITA_37_1 { facts := [] } = false := by decide
+theorem cond_sred_37_1_1_applies :
+    evalRuleSredCond rule_ITA_37_1_1 { facts := [.taxpayerIsCorporation, .relatedToOtherCorpIgnoringS251_5_b, .otherCorpActivelyEngagedInBusinessAtExpenditureTime] } = true := by decide
+theorem cond_sred_37_1_1_not_corp_fails :
+    evalRuleSredCond rule_ITA_37_1_1 { facts := [.relatedToOtherCorpIgnoringS251_5_b, .otherCorpActivelyEngagedInBusinessAtExpenditureTime] } = false := by decide
+theorem cond_sred_37_1_1_not_related_fails :
+    evalRuleSredCond rule_ITA_37_1_1 { facts := [.taxpayerIsCorporation, .otherCorpActivelyEngagedInBusinessAtExpenditureTime] } = false := by decide
+theorem cond_sred_37_1_1_not_actively_engaged_fails :
+    evalRuleSredCond rule_ITA_37_1_1 { facts := [.taxpayerIsCorporation, .relatedToOtherCorpIgnoringS251_5_b] } = false := by decide
+theorem cond_sred_37_1_2_applies :
+    evalRuleSredCond rule_ITA_37_1_2 { facts := [.forPara37_1_bPurposes, .expenditureInRespectOfProperty] } = true := by decide
+theorem cond_sred_37_1_2_not_para_b_fails :
+    evalRuleSredCond rule_ITA_37_1_2 { facts := [.expenditureInRespectOfProperty] } = false := by decide
+theorem cond_sred_37_1_2_not_property_fails :
+    evalRuleSredCond rule_ITA_37_1_2 { facts := [.forPara37_1_bPurposes] } = false := by decide
+theorem cond_sred_37_1_3_applies :
+    evalRuleSredCond rule_ITA_37_1_3 { facts := [.expenditureInCourseOfCanadianBusiness, .forSredInExclusiveEconomicZoneAirspaceOrSeabed] } = true := by decide
+theorem cond_sred_37_1_3_not_canadian_business_fails :
+    evalRuleSredCond rule_ITA_37_1_3 { facts := [.forSredInExclusiveEconomicZoneAirspaceOrSeabed] } = false := by decide
+theorem cond_sred_37_1_3_not_eez_fails :
+    evalRuleSredCond rule_ITA_37_1_3 { facts := [.expenditureInCourseOfCanadianBusiness] } = false := by decide
+theorem cond_sred_37_1_4_applies :
+    evalRuleSredCond rule_ITA_37_1_4 { facts := [.hasS37_1_5DeterminedAmount] } = true := by decide
+theorem cond_sred_37_1_4_no_amount_fails :
+    evalRuleSredCond rule_ITA_37_1_4 { facts := [] } = false := by decide
+theorem cond_sred_37_1_5_after_20080225_applies :
+    evalRuleSredCond rule_ITA_37_1_5 { yyyymmdd := 20080226, facts := [.employeeResidentInCanadaWhenExpenseIncurred, .outsideCanadaSredDirectlyUndertakenRelatedToBusiness, .solelyInSupportOfCanadianSred] } = true := by decide
+theorem cond_sred_37_1_5_on_20080225_fails :
+    evalRuleSredCond rule_ITA_37_1_5 { yyyymmdd := 20080225, facts := [.employeeResidentInCanadaWhenExpenseIncurred, .outsideCanadaSredDirectlyUndertakenRelatedToBusiness, .solelyInSupportOfCanadianSred] } = false := by decide
+theorem cond_sred_37_1_5_nonresident_employee_fails :
+    evalRuleSredCond rule_ITA_37_1_5 { yyyymmdd := 20080226, facts := [.outsideCanadaSredDirectlyUndertakenRelatedToBusiness, .solelyInSupportOfCanadianSred] } = false := by decide
+theorem cond_sred_37_1_5_not_directly_undertaken_fails :
+    evalRuleSredCond rule_ITA_37_1_5 { yyyymmdd := 20080226, facts := [.employeeResidentInCanadaWhenExpenseIncurred, .solelyInSupportOfCanadianSred] } = false := by decide
+theorem cond_sred_37_1_5_not_solely_in_support_fails :
+    evalRuleSredCond rule_ITA_37_1_5 { yyyymmdd := 20080226, facts := [.employeeResidentInCanadaWhenExpenseIncurred, .outsideCanadaSredDirectlyUndertakenRelatedToBusiness] } = false := by decide
+theorem cond_sred_37_2_para_a_applies :
+    evalRuleSredCond rule_ITA_37_2 { facts := [.currentNatureExpenditureInYear, .outsideCanadaSredRelatedToBusiness, .directlyUndertakenByOrOnBehalfOfTaxpayer] } = true := by decide
+theorem cond_sred_37_2_para_b_applies :
+    evalRuleSredCond rule_ITA_37_2 { facts := [.currentNatureExpenditureInYear, .outsideCanadaSredRelatedToBusiness, .paidToApprovedOutsideCanadaInstitution, .entitledToExploitSredResults] } = true := by decide
+theorem cond_sred_37_2_not_current_fails :
+    evalRuleSredCond rule_ITA_37_2 { facts := [.outsideCanadaSredRelatedToBusiness, .directlyUndertakenByOrOnBehalfOfTaxpayer] } = false := by decide
+theorem cond_sred_37_2_not_outside_canada_fails :
+    evalRuleSredCond rule_ITA_37_2 { facts := [.currentNatureExpenditureInYear, .directlyUndertakenByOrOnBehalfOfTaxpayer] } = false := by decide
+theorem cond_sred_37_2_deemed_in_canada_s37_1_4_fails :
+    evalRuleSredCond rule_ITA_37_2 { facts := [.currentNatureExpenditureInYear, .outsideCanadaSredRelatedToBusiness, .directlyUndertakenByOrOnBehalfOfTaxpayer, .deemedMadeInCanadaByS37_1_4] } = false := by decide
+theorem cond_sred_37_2_para_b_no_exploit_right_fails :
+    evalRuleSredCond rule_ITA_37_2 { facts := [.currentNatureExpenditureInYear, .outsideCanadaSredRelatedToBusiness, .paidToApprovedOutsideCanadaInstitution] } = false := by decide
+theorem cond_sred_37_2_para_b_not_approved_inst_fails :
+    evalRuleSredCond rule_ITA_37_2 { facts := [.currentNatureExpenditureInYear, .outsideCanadaSredRelatedToBusiness, .entitledToExploitSredResults] } = false := by decide
+theorem cond_sred_37_2_neither_a_nor_b_fails :
+    evalRuleSredCond rule_ITA_37_2 { facts := [.currentNatureExpenditureInYear, .outsideCanadaSredRelatedToBusiness] } = false := by decide
+theorem cond_sred_37_4_applies :
+    evalRuleSredCond rule_ITA_37_4 { facts := [.expenditureToAcquireRightsInOrArisingOutOfSred] } = true := by decide
+theorem cond_sred_37_4_not_rights_fails :
+    evalRuleSredCond rule_ITA_37_4 { facts := [] } = false := by decide
+theorem cond_sred_37_5_applies :
+    evalRuleSredCond rule_ITA_37_5 { facts := [.otherwiseDeductibleUnderS37, .otherwiseDeductibleUnderS110_1Or118_1] } = true := by decide
+theorem cond_sred_37_5_not_s37_fails :
+    evalRuleSredCond rule_ITA_37_5 { facts := [.otherwiseDeductibleUnderS110_1Or118_1] } = false := by decide
+theorem cond_sred_37_5_not_gift_fails :
+    evalRuleSredCond rule_ITA_37_5 { facts := [.otherwiseDeductibleUnderS37] } = false := by decide
+theorem cond_sred_37_6_applies :
+    evalRuleSredCond rule_ITA_37_6 { facts := [.amountClaimedUnderS37_1, .reasonablyAttributableToPara37_1_bProperty] } = true := by decide
+theorem cond_sred_37_6_not_claimed_fails :
+    evalRuleSredCond rule_ITA_37_6 { facts := [.reasonablyAttributableToPara37_1_bProperty] } = false := by decide
+theorem cond_sred_37_6_not_para_b_prop_fails :
+    evalRuleSredCond rule_ITA_37_6 { facts := [.amountClaimedUnderS37_1] } = false := by decide
+theorem cond_sred_37_6_1_applies :
+    evalRuleSredCond rule_ITA_37_6_1 { facts := [.subjectToLossRestrictionEventBeforeYearEnd, .determinedInRespectOfBusiness] } = true := by decide
+theorem cond_sred_37_6_1_no_lre_fails :
+    evalRuleSredCond rule_ITA_37_6_1 { facts := [.determinedInRespectOfBusiness] } = false := by decide
+theorem cond_sred_37_6_1_not_business_fails :
+    evalRuleSredCond rule_ITA_37_6_1 { facts := [.subjectToLossRestrictionEventBeforeYearEnd] } = false := by decide
+theorem cond_sred_37_8_s37_2_applies :
+    evalRuleSredCond rule_ITA_37_8 { facts := [.forS37_2OutsideCanada] } = true := by decide
+theorem cond_sred_37_8_traditional_applies :
+    evalRuleSredCond rule_ITA_37_8 { facts := [.usesTraditionalMethodUnderS37_8_a_ii_A] } = true := by decide
+theorem cond_sred_37_8_proxy_applies :
+    evalRuleSredCond rule_ITA_37_8 { facts := [.electedProxyMethodInPrescribedFormUnderS37_10] } = true := by decide
+theorem cond_sred_37_8_building_excluded :
+    evalRuleSredCond rule_ITA_37_8 { facts := [.excludedBuildingExpenditureUnderS37_8_e, .usesTraditionalMethodUnderS37_8_a_ii_A] } = false := by decide
+theorem cond_sred_37_8_no_branch_fails :
+    evalRuleSredCond rule_ITA_37_8 { facts := [] } = false := by decide
+theorem cond_sred_37_9_para_a_applies :
+    evalRuleSredCond rule_ITA_37_9 { facts := [.forClauses37_8_a_ii_AOrB, .profitBasedRemunerationOrBonusForSpecifiedEmployee] } = true := by decide
+theorem cond_sred_37_9_para_b_missing_belief_applies :
+    evalRuleSredCond rule_ITA_37_9 { facts := [.forPara37_1_5_a] } = true := by decide
+theorem cond_sred_37_9_para_a_missing_context_fails :
+    evalRuleSredCond rule_ITA_37_9 { facts := [.profitBasedRemunerationOrBonusForSpecifiedEmployee] } = false := by decide
+theorem cond_sred_37_9_para_a_missing_bonus_fails :
+    evalRuleSredCond rule_ITA_37_9 { facts := [.forClauses37_8_a_ii_AOrB] } = false := by decide
+theorem cond_sred_37_9_para_b_missing_context_fails :
+    evalRuleSredCond rule_ITA_37_9 { facts := [] } = false := by decide
+theorem cond_sred_37_9_para_b_with_belief_fails :
+    evalRuleSredCond rule_ITA_37_9 { facts := [.forPara37_1_5_a, .reasonablyBelievesNotSubjectToForeignIncomeOrProfitsTax] } = false := by decide
+theorem cond_sred_37_9_1_applies :
+    evalRuleSredCond rule_ITA_37_9_1 { facts := [.forClauses37_8_a_ii_AOrB, .specifiedEmployeeSalaryExceeds5xYmpeProRata] } = true := by decide
+theorem cond_sred_37_9_1_wrong_context_fails :
+    evalRuleSredCond rule_ITA_37_9_1 { facts := [.specifiedEmployeeSalaryExceeds5xYmpeProRata] } = false := by decide
+theorem cond_sred_37_9_1_within_cap_fails :
+    evalRuleSredCond rule_ITA_37_9_1 { facts := [.forClauses37_8_a_ii_AOrB] } = false := by decide
+theorem cond_sred_37_9_2_applies :
+    evalRuleSredCond rule_ITA_37_9_2 { facts := [.taxpayerIsCorporation, .employsSpecifiedEmployeeInCalendarYear, .associatedWithAnotherCorpInSameCalendarYear, .individualAlsoSpecifiedEmployeeOfAssociatedCorp] } = true := by decide
+theorem cond_sred_37_9_2_not_corp_fails :
+    evalRuleSredCond rule_ITA_37_9_2 { facts := [.employsSpecifiedEmployeeInCalendarYear, .associatedWithAnotherCorpInSameCalendarYear, .individualAlsoSpecifiedEmployeeOfAssociatedCorp] } = false := by decide
+theorem cond_sred_37_9_2_not_specified_emp_fails :
+    evalRuleSredCond rule_ITA_37_9_2 { facts := [.taxpayerIsCorporation, .associatedWithAnotherCorpInSameCalendarYear, .individualAlsoSpecifiedEmployeeOfAssociatedCorp] } = false := by decide
+theorem cond_sred_37_9_2_not_associated_fails :
+    evalRuleSredCond rule_ITA_37_9_2 { facts := [.taxpayerIsCorporation, .employsSpecifiedEmployeeInCalendarYear, .individualAlsoSpecifiedEmployeeOfAssociatedCorp] } = false := by decide
+theorem cond_sred_37_9_2_not_assoc_specified_emp_fails :
+    evalRuleSredCond rule_ITA_37_9_2 { facts := [.taxpayerIsCorporation, .employsSpecifiedEmployeeInCalendarYear, .associatedWithAnotherCorpInSameCalendarYear] } = false := by decide
+theorem cond_sred_37_9_2_agreement_filed_carveout :
+    evalRuleSredCond rule_ITA_37_9_2 { facts := [.taxpayerIsCorporation, .employsSpecifiedEmployeeInCalendarYear, .associatedWithAnotherCorpInSameCalendarYear, .individualAlsoSpecifiedEmployeeOfAssociatedCorp, .allAssociatedCorpsFiledS37_9_3Agreement] } = false := by decide
+theorem cond_sred_37_9_3_applies :
+    evalRuleSredCond rule_ITA_37_9_3 { facts := [.allAssociatedGroupMembersFiledS37_9_3Agreement, .satisfiesS37_9_4FilingRules, .allocatedTotalWithin5xYmpeProRataCap] } = true := by decide
+theorem cond_sred_37_9_3_not_all_filed_fails :
+    evalRuleSredCond rule_ITA_37_9_3 { facts := [.satisfiesS37_9_4FilingRules, .allocatedTotalWithin5xYmpeProRataCap] } = false := by decide
+theorem cond_sred_37_9_3_fails_9_4_fails :
+    evalRuleSredCond rule_ITA_37_9_3 { facts := [.allAssociatedGroupMembersFiledS37_9_3Agreement, .allocatedTotalWithin5xYmpeProRataCap] } = false := by decide
+theorem cond_sred_37_9_3_exceeds_cap_fails :
+    evalRuleSredCond rule_ITA_37_9_3 { facts := [.allAssociatedGroupMembersFiledS37_9_3Agreement, .satisfiesS37_9_4FilingRules] } = false := by decide
+theorem cond_sred_37_9_4_noncorp_applies :
+    evalRuleSredCond rule_ITA_37_9_4 { facts := [.agreementInPrescribedForm] } = true := by decide
+theorem cond_sred_37_9_4_corp_with_resolution_applies :
+    evalRuleSredCond rule_ITA_37_9_4 { facts := [.agreementInPrescribedForm, .taxpayerIsCorporation, .accompaniedByCertifiedAuthorizingResolutionOrDocument] } = true := by decide
+theorem cond_sred_37_9_4_not_prescribed_form_fails :
+    evalRuleSredCond rule_ITA_37_9_4 { facts := [.accompaniedByCertifiedAuthorizingResolutionOrDocument] } = false := by decide
+theorem cond_sred_37_9_4_corp_missing_resolution_fails :
+    evalRuleSredCond rule_ITA_37_9_4 { facts := [.agreementInPrescribedForm, .taxpayerIsCorporation] } = false := by decide
+theorem cond_sred_37_9_5_individual_applies :
+    evalRuleSredCond rule_ITA_37_9_5 { facts := [.forS37_9_2_Or_9_3_Or_9_5Purposes, .individualRelatedToParticularCorp] } = true := by decide
+theorem cond_sred_37_9_5_partnership_applies :
+    evalRuleSredCond rule_ITA_37_9_5 { facts := [.forS37_9_2_Or_9_3_Or_9_5Purposes, .partnershipWithRelatedOrAssociatedMajorityPartner] } = true := by decide
+theorem cond_sred_37_9_5_limited_partnership_applies :
+    evalRuleSredCond rule_ITA_37_9_5 { facts := [.forS37_9_2_Or_9_3_Or_9_5Purposes, .limitedPartnershipWithRelatedOrAssociatedGeneralPartner] } = true := by decide
+theorem cond_sred_37_9_5_wrong_purpose_fails :
+    evalRuleSredCond rule_ITA_37_9_5 { facts := [.individualRelatedToParticularCorp] } = false := by decide
+theorem cond_sred_37_9_5_no_entity_match_fails :
+    evalRuleSredCond rule_ITA_37_9_5 { facts := [.forS37_9_2_Or_9_3_Or_9_5Purposes] } = false := by decide
+theorem cond_sred_37_10_applies :
+    evalRuleSredCond rule_ITA_37_10 { facts := [.electedProxyMethodUnderS37_8_a_ii_B, .filedOnFirstS37_11FormFilingDay] } = true := by decide
+theorem cond_sred_37_10_no_proxy_election_fails :
+    evalRuleSredCond rule_ITA_37_10 { facts := [.filedOnFirstS37_11FormFilingDay] } = false := by decide
+theorem cond_sred_37_10_wrong_day_fails :
+    evalRuleSredCond rule_ITA_37_10 { facts := [.electedProxyMethodUnderS37_8_a_ii_B] } = false := by decide
+theorem cond_sred_37_11_at_12m_applies :
+    evalRuleSredCond rule_ITA_37_11 { monthsAfterFilingDueDate := 12, facts := [.expenditureClaimedUnderS37InPost1995Year, .formContainsPrescribedExpenditureInfo, .formContainsClaimPreparerInfo] } = true := by decide
+theorem cond_sred_37_11_at_13m_fails :
+    evalRuleSredCond rule_ITA_37_11 { monthsAfterFilingDueDate := 13, facts := [.expenditureClaimedUnderS37InPost1995Year, .formContainsPrescribedExpenditureInfo, .formContainsClaimPreparerInfo] } = false := by decide
+theorem cond_sred_37_11_not_claimed_post1995_fails :
+    evalRuleSredCond rule_ITA_37_11 { monthsAfterFilingDueDate := 12, facts := [.formContainsPrescribedExpenditureInfo, .formContainsClaimPreparerInfo] } = false := by decide
+theorem cond_sred_37_11_missing_exp_info_fails :
+    evalRuleSredCond rule_ITA_37_11 { monthsAfterFilingDueDate := 12, facts := [.expenditureClaimedUnderS37InPost1995Year, .formContainsClaimPreparerInfo] } = false := by decide
+theorem cond_sred_37_11_missing_preparer_info_fails :
+    evalRuleSredCond rule_ITA_37_11 { monthsAfterFilingDueDate := 12, facts := [.expenditureClaimedUnderS37InPost1995Year, .formContainsPrescribedExpenditureInfo] } = false := by decide
+theorem cond_sred_37_11_1_missing_info_prohibits :
+    evalRuleSredCond rule_ITA_37_11_1 { facts := [] } = true := by decide
+theorem cond_sred_37_11_1_info_present_allows :
+    evalRuleSredCond rule_ITA_37_11_1 { facts := [.formContainsPrescribedExpenditureInfo] } = false := by decide
+theorem cond_sred_37_12_not_filed_deems_non_sred :
+    evalRuleSredCond rule_ITA_37_12 { facts := [] } = true := by decide
+theorem cond_sred_37_12_filed_in_accordance_not_deemed :
+    evalRuleSredCond rule_ITA_37_12 { facts := [.filedPrescribedFormInAccordanceWithS37_11] } = false := by decide
+theorem cond_sred_37_13_applies :
+    evalRuleSredCond rule_ITA_37_13 { facts := [.workPerformedForNonArmsLengthPersonOrPartnership, .workWouldBeSredIfPerformedByRecipient] } = true := by decide
+theorem cond_sred_37_13_arms_length_fails :
+    evalRuleSredCond rule_ITA_37_13 { facts := [.workWouldBeSredIfPerformedByRecipient] } = false := by decide
+theorem cond_sred_37_13_not_sred_fails :
+    evalRuleSredCond rule_ITA_37_13 { facts := [.workPerformedForNonArmsLengthPersonOrPartnership] } = false := by decide
+theorem cond_sred_127_9_qe_direct_applies :
+    evalRuleSredCond rule_ITA_127_9_QE { facts := [.isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount] } = true := by decide
+theorem cond_sred_127_9_qe_contract_80pct_applies :
+    evalRuleSredCond rule_ITA_127_9_QE { facts := [.isS37_1_a_i01ToIiiContractExpenditure] } = true := by decide
+theorem cond_sred_127_9_qe_neither_kind_fails :
+    evalRuleSredCond rule_ITA_127_9_QE { facts := [] } = false := by decide
+theorem cond_sred_127_9_qe_prescribed_excluded :
+    evalRuleSredCond rule_ITA_127_9_QE { facts := [.isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount, .isPrescribedExpenditure] } = false := by decide
+theorem cond_sred_127_9_qe_non_arms_length_excluded :
+    evalRuleSredCond rule_ITA_127_9_QE { facts := [.isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount, .isNonArmsLengthPerformedNonSalaryExpenditure] } = false := by decide
+theorem cond_sred_127_9_qe_non_taxable_supplier_excluded :
+    evalRuleSredCond rule_ITA_127_9_QE { facts := [.isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount, .isPaidToNonTaxableSupplierNonDirect] } = false := by decide
+theorem cond_sred_127_9_pool_qe_applies :
+    evalRuleSredCond rule_ITA_127_9_POOL { monthsAfterFilingDueDate := 99, facts := [.hasQualifiedExpenditureOrS127_13_d_Adjustment] } = true := by decide
+theorem cond_sred_127_9_pool_transfer_12m_applies :
+    evalRuleSredCond rule_ITA_127_9_POOL { monthsAfterFilingDueDate := 12, facts := [.hasS127_13_eTransferIn, .filedPrescribedFormForS127_13_e] } = true := by decide
+theorem cond_sred_127_9_pool_transfer_no_transfer_fails :
+    evalRuleSredCond rule_ITA_127_9_POOL { monthsAfterFilingDueDate := 6, facts := [.filedPrescribedFormForS127_13_e] } = false := by decide
+theorem cond_sred_127_9_pool_transfer_no_form_fails :
+    evalRuleSredCond rule_ITA_127_9_POOL { monthsAfterFilingDueDate := 6, facts := [.hasS127_13_eTransferIn] } = false := by decide
+theorem cond_sred_127_9_pool_transfer_13m_fails :
+    evalRuleSredCond rule_ITA_127_9_POOL { monthsAfterFilingDueDate := 13, facts := [.hasS127_13_eTransferIn, .filedPrescribedFormForS127_13_e] } = false := by decide
+theorem cond_sred_127_9_sab_applies :
+    evalRuleSredCond rule_ITA_127_9_SAB { facts := [.taxpayerIsCorporation, .hasProvincialSredDeduction] } = true := by decide
+theorem cond_sred_127_9_sab_not_corp_fails :
+    evalRuleSredCond rule_ITA_127_9_SAB { facts := [.hasProvincialSredDeduction] } = false := by decide
+theorem cond_sred_127_9_sab_no_prov_ded_fails :
+    evalRuleSredCond rule_ITA_127_9_SAB { facts := [.taxpayerIsCorporation] } = false := by decide
+theorem cond_sred_127_9_itc_applies :
+    evalRuleSredCond rule_ITA_127_9_ITC { facts := [.filedPrescribedItcFormWithin12Months] } = true := by decide
+theorem cond_sred_127_9_itc_exempt_income_fails :
+    evalRuleSredCond rule_ITA_127_9_ITC { facts := [.incomeIsExemptUnderPartI, .filedPrescribedItcFormWithin12Months] } = false := by decide
+theorem cond_sred_127_9_itc_no_form_fails :
+    evalRuleSredCond rule_ITA_127_9_ITC { facts := [] } = false := by decide
+theorem cond_sred_127_5_applies :
+    evalRuleSredCond rule_ITA_127_5 { facts := [.hasTaxOtherwisePayableUnderPartI, .hasEligibleItcForYearOrCarryover] } = true := by decide
+theorem cond_sred_127_5_no_tax_fails :
+    evalRuleSredCond rule_ITA_127_5 { facts := [.hasEligibleItcForYearOrCarryover] } = false := by decide
+theorem cond_sred_127_5_no_itc_fails :
+    evalRuleSredCond rule_ITA_127_5 { facts := [.hasTaxOtherwisePayableUnderPartI] } = false := by decide
+theorem cond_sred_127_6_applies :
+    evalRuleSredCond rule_ITA_127_6 { facts := [.isCooperativeCorpUnderS136_2, .withheldPatronageAmountUnderS135_3] } = true := by decide
+theorem cond_sred_127_6_not_coop_fails :
+    evalRuleSredCond rule_ITA_127_6 { facts := [.withheldPatronageAmountUnderS135_3] } = false := by decide
+theorem cond_sred_127_6_no_withholding_fails :
+    evalRuleSredCond rule_ITA_127_6 { facts := [.isCooperativeCorpUnderS136_2] } = false := by decide
+theorem cond_sred_127_7_gre_applies :
+    evalRuleSredCond rule_ITA_127_7 { facts := [.trustIsGraduatedRateEstate, .portionReasonablyAttributableToBeneficiary] } = true := by decide
+theorem cond_sred_127_7_s143_applies :
+    evalRuleSredCond rule_ITA_127_7 { facts := [.trustDeemedByS143, .portionReasonablyAttributableToBeneficiary] } = true := by decide
+theorem cond_sred_127_7_wrong_trust_fails :
+    evalRuleSredCond rule_ITA_127_7 { facts := [.portionReasonablyAttributableToBeneficiary] } = false := by decide
+theorem cond_sred_127_7_not_attributable_fails :
+    evalRuleSredCond rule_ITA_127_7 { facts := [.trustIsGraduatedRateEstate] } = false := by decide
+theorem cond_sred_127_7_designated_other_fails :
+    evalRuleSredCond rule_ITA_127_7 { facts := [.trustIsGraduatedRateEstate, .portionReasonablyAttributableToBeneficiary, .portionDesignatedToOtherBeneficiary] } = false := by decide
+theorem cond_sred_127_10_1_applies :
+    evalRuleSredCond rule_ITA_127_10_1 { facts := [.ccpcOrEcpcThroughoutYear] } = true := by decide
+theorem cond_sred_127_10_1_not_ccpc_ecpc_fails :
+    evalRuleSredCond rule_ITA_127_10_1 { facts := [] } = false := by decide
+theorem cond_sred_127_10_2_applies :
+    evalRuleSredCond rule_ITA_127_10_2 { facts := [.isCcpcInParticularYear] } = true := by decide
+theorem cond_sred_127_10_2_not_ccpc_fails :
+    evalRuleSredCond rule_ITA_127_10_2 { facts := [] } = false := by decide
+theorem cond_sred_127_10_21_applies :
+    evalRuleSredCond rule_ITA_127_10_21 { facts := [.associatedWithOtherCcpcInYear] } = true := by decide
+theorem cond_sred_127_10_21_not_associated_fails :
+    evalRuleSredCond rule_ITA_127_10_21 { facts := [] } = false := by decide
+theorem cond_sred_127_10_21_otherwise_provided_fails :
+    evalRuleSredCond rule_ITA_127_10_21 { facts := [.associatedWithOtherCcpcInYear, .otherwiseProvidedInS127] } = false := by decide
+theorem cond_sred_127_10_22_applies :
+    evalRuleSredCond rule_ITA_127_10_22 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasCommonShareholder, .hasNonCommonShareholderOnEitherSide, .ministerSatisfiedS127_10_23] } = true := by decide
+theorem cond_sred_127_10_22_not_only_256_1_2_a_fails :
+    evalRuleSredCond rule_ITA_127_10_22 { facts := [.hasCommonShareholder, .hasNonCommonShareholderOnEitherSide, .ministerSatisfiedS127_10_23] } = false := by decide
+theorem cond_sred_127_10_22_no_common_sh_fails :
+    evalRuleSredCond rule_ITA_127_10_22 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasNonCommonShareholderOnEitherSide, .ministerSatisfiedS127_10_23] } = false := by decide
+theorem cond_sred_127_10_22_no_non_common_sh_fails :
+    evalRuleSredCond rule_ITA_127_10_22 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasCommonShareholder, .ministerSatisfiedS127_10_23] } = false := by decide
+theorem cond_sred_127_10_22_minister_not_satisfied_fails :
+    evalRuleSredCond rule_ITA_127_10_22 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasCommonShareholder, .hasNonCommonShareholderOnEitherSide] } = false := by decide
+theorem cond_sred_127_10_3_applies :
+    evalRuleSredCond rule_ITA_127_10_3 { facts := [.allAssociatedCcpcsFiledPrescribedAgreement, .allocatedExpenditureLimitWithinCap] } = true := by decide
+theorem cond_sred_127_10_3_not_all_filed_fails :
+    evalRuleSredCond rule_ITA_127_10_3 { facts := [.allocatedExpenditureLimitWithinCap] } = false := by decide
+theorem cond_sred_127_10_3_exceeds_cap_fails :
+    evalRuleSredCond rule_ITA_127_10_3 { facts := [.allAssociatedCcpcsFiledPrescribedAgreement] } = false := by decide
+theorem cond_sred_127_10_6_applies :
+    evalRuleSredCond rule_ITA_127_10_6 { facts := [.isEligibleCanadianPublicCorpInYear] } = true := by decide
+theorem cond_sred_127_10_6_not_ecpc_fails :
+    evalRuleSredCond rule_ITA_127_10_6 { facts := [] } = false := by decide
+theorem cond_sred_127_13_at_180d_applies :
+    evalRuleSredCond rule_ITA_127_13 { daysAfterYearEnd := 180, facts := [.transferorAndTransfereeFiledS127_13Agreement, .sredPerformedWhileNonArmsLength] } = true := by decide
+theorem cond_sred_127_13_chain_transfer_applies :
+    evalRuleSredCond rule_ITA_127_13 { daysAfterYearEnd := 180, facts := [.transferorAndTransfereeFiledS127_13Agreement, .transferredAmountAddedUnderS127_13] } = true := by decide
+theorem cond_sred_127_13_no_agreement_fails :
+    evalRuleSredCond rule_ITA_127_13 { daysAfterYearEnd := 180, facts := [.sredPerformedWhileNonArmsLength] } = false := by decide
+theorem cond_sred_127_13_neither_path_fails :
+    evalRuleSredCond rule_ITA_127_13 { daysAfterYearEnd := 180, facts := [.transferorAndTransfereeFiledS127_13Agreement] } = false := by decide
+theorem cond_sred_127_13_at_181d_fails :
+    evalRuleSredCond rule_ITA_127_13 { daysAfterYearEnd := 181, facts := [.transferorAndTransfereeFiledS127_13Agreement, .sredPerformedWhileNonArmsLength] } = false := by decide
+theorem cond_sred_127_27_10y_after_19980223_applies :
+    evalRuleSredCond rule_ITA_127_27 { yyyymmdd := 19980224, acquisitionYearsAgo := 10, facts := [.costWasQualifiedExpenditureInItc, .convertedOrDisposedWithoutPriorCommercialUse] } = true := by decide
+theorem cond_sred_127_27_11y_fails :
+    evalRuleSredCond rule_ITA_127_27 { yyyymmdd := 19980224, acquisitionYearsAgo := 11, facts := [.costWasQualifiedExpenditureInItc, .convertedOrDisposedWithoutPriorCommercialUse] } = false := by decide
+theorem cond_sred_127_27_not_qe_fails :
+    evalRuleSredCond rule_ITA_127_27 { yyyymmdd := 19980224, acquisitionYearsAgo := 5, facts := [.convertedOrDisposedWithoutPriorCommercialUse] } = false := by decide
+theorem cond_sred_127_27_no_conversion_fails :
+    evalRuleSredCond rule_ITA_127_27 { yyyymmdd := 19980224, acquisitionYearsAgo := 5, facts := [.costWasQualifiedExpenditureInItc] } = false := by decide
+theorem cond_sred_127_27_on_19980223_fails :
+    evalRuleSredCond rule_ITA_127_27 { yyyymmdd := 19980223, acquisitionYearsAgo := 5, facts := [.costWasQualifiedExpenditureInItc, .convertedOrDisposedWithoutPriorCommercialUse] } = false := by decide
+theorem cond_sred_127_29_10y_after_19980223_applies :
+    evalRuleSredCond rule_ITA_127_29 { yyyymmdd := 19980224, acquisitionYearsAgo := 10, facts := [.qualifiedExpenditureSubjectToS127_13Agreement, .convertedOrDisposedWithoutPriorCommercialUse] } = true := by decide
+theorem cond_sred_127_29_11y_fails :
+    evalRuleSredCond rule_ITA_127_29 { yyyymmdd := 19980224, acquisitionYearsAgo := 11, facts := [.qualifiedExpenditureSubjectToS127_13Agreement, .convertedOrDisposedWithoutPriorCommercialUse] } = false := by decide
+theorem cond_sred_127_29_no_s127_13_agreement_fails :
+    evalRuleSredCond rule_ITA_127_29 { yyyymmdd := 19980224, acquisitionYearsAgo := 5, facts := [.convertedOrDisposedWithoutPriorCommercialUse] } = false := by decide
+theorem cond_sred_127_29_no_conversion_fails :
+    evalRuleSredCond rule_ITA_127_29 { yyyymmdd := 19980224, acquisitionYearsAgo := 5, facts := [.qualifiedExpenditureSubjectToS127_13Agreement] } = false := by decide
+theorem cond_sred_127_29_on_19980223_fails :
+    evalRuleSredCond rule_ITA_127_29 { yyyymmdd := 19980223, acquisitionYearsAgo := 5, facts := [.qualifiedExpenditureSubjectToS127_13Agreement, .convertedOrDisposedWithoutPriorCommercialUse] } = false := by decide
+theorem cond_sred_127_30_applies :
+    evalRuleSredCond rule_ITA_127_30 { facts := [.memberOfPartnershipAtFiscalPeriodEnd] } = true := by decide
+theorem cond_sred_127_30_not_member_fails :
+    evalRuleSredCond rule_ITA_127_30 { facts := [] } = false := by decide
+theorem cond_sred_127_34_10y_after_19980223_applies :
+    evalRuleSredCond rule_ITA_127_34 { yyyymmdd := 19980224, acquisitionYearsAgo := 10, facts := [.convertedOrDisposedWithoutPriorCommercialUse, .acquiredInS127_33Circumstances, .purchaserNonArmsLengthWithOriginalUser] } = true := by decide
+theorem cond_sred_127_34_partnership_purchaser_excluded :
+    evalRuleSredCond rule_ITA_127_34 { yyyymmdd := 19980224, acquisitionYearsAgo := 5, facts := [.purchaserIsPartnership, .convertedOrDisposedWithoutPriorCommercialUse, .acquiredInS127_33Circumstances, .purchaserNonArmsLengthWithOriginalUser] } = false := by decide
+theorem cond_sred_127_34_on_19980223_fails :
+    evalRuleSredCond rule_ITA_127_34 { yyyymmdd := 19980223, acquisitionYearsAgo := 5, facts := [.convertedOrDisposedWithoutPriorCommercialUse, .acquiredInS127_33Circumstances, .purchaserNonArmsLengthWithOriginalUser] } = false := by decide
+theorem cond_sred_127_34_11y_fails :
+    evalRuleSredCond rule_ITA_127_34 { yyyymmdd := 19980224, acquisitionYearsAgo := 11, facts := [.convertedOrDisposedWithoutPriorCommercialUse, .acquiredInS127_33Circumstances, .purchaserNonArmsLengthWithOriginalUser] } = false := by decide
+theorem cond_sred_127_34_no_conversion_fails :
+    evalRuleSredCond rule_ITA_127_34 { yyyymmdd := 19980224, acquisitionYearsAgo := 5, facts := [.acquiredInS127_33Circumstances, .purchaserNonArmsLengthWithOriginalUser] } = false := by decide
+theorem cond_sred_127_34_not_s127_33_fails :
+    evalRuleSredCond rule_ITA_127_34 { yyyymmdd := 19980224, acquisitionYearsAgo := 5, facts := [.convertedOrDisposedWithoutPriorCommercialUse, .purchaserNonArmsLengthWithOriginalUser] } = false := by decide
+theorem cond_sred_127_34_arms_length_orig_user_fails :
+    evalRuleSredCond rule_ITA_127_34 { yyyymmdd := 19980224, acquisitionYearsAgo := 5, facts := [.convertedOrDisposedWithoutPriorCommercialUse, .acquiredInS127_33Circumstances] } = false := by decide
+theorem cond_sred_127_1_1_applies :
+    evalRuleSredCond rule_ITA_127_1_1 { facts := [.filedS127_1PrescribedFormWithQualifyingOrAmendedReturn] } = true := by decide
+theorem cond_sred_127_1_1_s149_exempt_fails :
+    evalRuleSredCond rule_ITA_127_1_1 { facts := [.exemptUnderS149, .filedS127_1PrescribedFormWithQualifyingOrAmendedReturn] } = false := by decide
+theorem cond_sred_127_1_1_no_form_fails :
+    evalRuleSredCond rule_ITA_127_1_1 { facts := [] } = false := by decide
+theorem cond_sred_127_1_2_qc_applies :
+    evalRuleSredCond rule_ITA_127_1_2_QC { facts := [.isCcpcInParticularYear, .priorYearCombinedTaxableIncomeWithinQil] } = true := by decide
+theorem cond_sred_127_1_2_qc_not_ccpc_fails :
+    evalRuleSredCond rule_ITA_127_1_2_QC { facts := [.priorYearCombinedTaxableIncomeWithinQil] } = false := by decide
+theorem cond_sred_127_1_2_qc_exceeds_qil_fails :
+    evalRuleSredCond rule_ITA_127_1_2_QC { facts := [.isCcpcInParticularYear] } = false := by decide
+theorem cond_sred_127_1_2_qil_applies :
+    evalRuleSredCond rule_ITA_127_1_2_QIL { facts := [.taxpayerIsCorporation] } = true := by decide
+theorem cond_sred_127_1_2_qil_not_corp_fails :
+    evalRuleSredCond rule_ITA_127_1_2_QIL { facts := [] } = false := by decide
+theorem cond_sred_127_1_2_ritc_qualifying_corp_applies :
+    evalRuleSredCond rule_ITA_127_1_2_RITC { facts := [.isQualifyingCorporation] } = true := by decide
+theorem cond_sred_127_1_2_ritc_individual_applies :
+    evalRuleSredCond rule_ITA_127_1_2_RITC { facts := [.isIndividualOtherThanTrust] } = true := by decide
+theorem cond_sred_127_1_2_ritc_qualifying_trust_applies :
+    evalRuleSredCond rule_ITA_127_1_2_RITC { facts := [.isTrustAllBeneficiariesQualifyingOrIndividual] } = true := by decide
+theorem cond_sred_127_1_2_ritc_ineligible_fails :
+    evalRuleSredCond rule_ITA_127_1_2_RITC { facts := [] } = false := by decide
+theorem cond_sred_127_1_2_01_ccpc_applies :
+    evalRuleSredCond rule_ITA_127_1_2_01 { facts := [.isCcpcInParticularYear] } = true := by decide
+theorem cond_sred_127_1_2_01_ecpc_applies :
+    evalRuleSredCond rule_ITA_127_1_2_01 { facts := [.isEligibleCanadianPublicCorpInYear] } = true := by decide
+theorem cond_sred_127_1_2_01_neither_ccpc_nor_ecpc_fails :
+    evalRuleSredCond rule_ITA_127_1_2_01 { facts := [] } = false := by decide
+theorem cond_sred_127_1_2_01_qualifying_corp_excluded :
+    evalRuleSredCond rule_ITA_127_1_2_01 { facts := [.isCcpcInParticularYear, .isQualifyingCorporation] } = false := by decide
+theorem cond_sred_127_1_2_01_excluded_corp_excluded :
+    evalRuleSredCond rule_ITA_127_1_2_01 { facts := [.isCcpcInParticularYear, .isExcludedCorporation] } = false := by decide
+theorem cond_sred_127_1_2_2_applies :
+    evalRuleSredCond rule_ITA_127_1_2_2 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasCommonShareholder, .hasNonCommonShareholderOnEitherSide, .ministerSatisfiedNotOtherwiseAssociated, .ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22] } = true := by decide
+theorem cond_sred_127_1_2_2_not_only_256_1_2_a_fails :
+    evalRuleSredCond rule_ITA_127_1_2_2 { facts := [.hasCommonShareholder, .hasNonCommonShareholderOnEitherSide, .ministerSatisfiedNotOtherwiseAssociated, .ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22] } = false := by decide
+theorem cond_sred_127_1_2_2_no_common_sh_fails :
+    evalRuleSredCond rule_ITA_127_1_2_2 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasNonCommonShareholderOnEitherSide, .ministerSatisfiedNotOtherwiseAssociated, .ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22] } = false := by decide
+theorem cond_sred_127_1_2_2_no_non_common_sh_fails :
+    evalRuleSredCond rule_ITA_127_1_2_2 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasCommonShareholder, .ministerSatisfiedNotOtherwiseAssociated, .ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22] } = false := by decide
+theorem cond_sred_127_1_2_2_otherwise_associated_fails :
+    evalRuleSredCond rule_ITA_127_1_2_2 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasCommonShareholder, .hasNonCommonShareholderOnEitherSide, .ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22] } = false := by decide
+theorem cond_sred_127_1_2_2_purpose_fails_fails :
+    evalRuleSredCond rule_ITA_127_1_2_2 { facts := [.associatedOnlyDueToPara256_1_2_a, .hasCommonShareholder, .hasNonCommonShareholderOnEitherSide, .ministerSatisfiedNotOtherwiseAssociated] } = false := by decide
+theorem cond_sred_127_1_2_3_applies :
+    evalRuleSredCond rule_ITA_127_1_2_3 { facts := [.ministerSatisfiedNotOtherwiseAssociated, .ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22] } = true := by decide
+theorem cond_sred_127_1_2_3_otherwise_associated_fails :
+    evalRuleSredCond rule_ITA_127_1_2_3 { facts := [.ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22] } = false := by decide
+theorem cond_sred_127_1_2_3_purpose_fails :
+    evalRuleSredCond rule_ITA_127_1_2_3 { facts := [.ministerSatisfiedNotOtherwiseAssociated] } = false := by decide
+theorem cond_sred_127_1_4_1w_applies :
+    evalRuleSredCond rule_ITA_127_1_4 { taxationYearWeeks := 1, facts := [.isCcpcInParticularYear] } = true := by decide
+theorem cond_sred_127_1_4_50w_applies :
+    evalRuleSredCond rule_ITA_127_1_4 { taxationYearWeeks := 50, facts := [.isCcpcInParticularYear] } = true := by decide
+theorem cond_sred_127_1_4_not_ccpc_fails :
+    evalRuleSredCond rule_ITA_127_1_4 { taxationYearWeeks := 40, facts := [] } = false := by decide
+theorem cond_sred_127_1_4_0w_zero_guard_fails :
+    evalRuleSredCond rule_ITA_127_1_4 { taxationYearWeeks := 0, facts := [.isCcpcInParticularYear] } = false := by decide
+theorem cond_sred_127_1_4_51w_fails :
+    evalRuleSredCond rule_ITA_127_1_4 { taxationYearWeeks := 51, facts := [.isCcpcInParticularYear] } = false := by decide
 
 end CaLaw.Rules.SredCredits
 

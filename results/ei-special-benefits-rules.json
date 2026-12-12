@@ -124,7 +124,17 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "fact": "partIParentalClaimForSameChild"
+        },
+        {
+          "fact": "partVII1ParentalClaimForSameChild"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-12-4-1",
@@ -182,7 +192,31 @@
     "quote": "A minor attachment claimant who ceases work because of illness, injury or quarantine is not entitled to receive benefits while unable to work for that reason.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "fact": "qualifiesToReceiveBenefits"
+                },
+                {
+                  "insurableHoursBelow": 600
+                }
+              ]
+            },
+            {
+              "fact": "ceasedWorkForIllnessInjuryOrQuarantine"
+            }
+          ]
+        },
+        {
+          "fact": "unableToWorkForThatReason"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-21-2",
@@ -199,7 +233,17 @@
     "quote": "If benefits are payable to a claimant as a result of illness, injury or quarantine and any allowances, money or other benefits are payable to the claimant for that illness, injury or quarantine under a provincial law, the benefits payable to the claimant under this Act shall be reduced or eliminated as prescribed.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "fact": "sicknessBenefitsPayableUnderAct"
+        },
+        {
+          "fact": "provincialSicknessBenefitsPayable"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-21-3",
@@ -224,7 +268,17 @@
     "quote": "Subject to subsection 19(3), if, as a result of illness, injury or quarantine, benefits are payable to a claimant for a week of unemployment, there shall be deducted from those benefits any allowances, money or other benefits payable to the claimant for that week under a plan that covers insured persons employed by an employer and in respect of which the employer’s premium has been reduced in accordance with regulations made under subsection 69(1).",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "fact": "sicknessBenefitsPayableForWeek"
+        },
+        {
+          "fact": "employerReducedPremiumPlanPayableForWeek"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-22-1",
@@ -277,7 +331,24 @@
     "quote": "Despite section 18, but subject to this section, benefits are payable to a major attachment claimant who proves her pregnancy.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "qualifiesToReceiveBenefits"
+            },
+            {
+              "insurableHoursAtLeast": 600
+            }
+          ]
+        },
+        {
+          "fact": "provesPregnancy"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-22-2",
@@ -334,7 +405,17 @@
     "quote": "When benefits are payable to a claimant for unemployment caused by pregnancy and any allowances, money or other benefits are payable to the claimant for that pregnancy under a provincial law, the benefits payable to the claimant under this Act shall be reduced or eliminated as prescribed.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "fact": "maternityBenefitsPayableUnderAct"
+        },
+        {
+          "fact": "provincialPregnancyBenefitsPayable"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-22-5",
@@ -359,7 +440,31 @@
     "quote": "Subject to subsection 19(3), if benefits are payable under this section to a major attachment claimant for a week of unemployment, there shall be deducted from those benefits any allowances, money or other benefits payable to the claimant for that week under a plan that covers insured persons employed by an employer and in respect of which the employer’s premium has been reduced in accordance with regulations made under subsection 69(1).",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "fact": "qualifiesToReceiveBenefits"
+                },
+                {
+                  "insurableHoursAtLeast": 600
+                }
+              ]
+            },
+            {
+              "fact": "maternityBenefitsPayableForWeek"
+            }
+          ]
+        },
+        {
+          "fact": "employerReducedPremiumPlanPayableForWeek"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-22-6",
@@ -375,7 +480,10 @@
     "quote": "If a child who is born of the claimant’s pregnancy is hospitalized, the period during which benefits are payable under subsection (2) shall be extended by the number of weeks during which the child is hospitalized.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "fact": "childBornOfPregnancyHospitalized"
+    }
   },
   {
     "id": "EIA-23-1",
@@ -435,7 +543,31 @@
     "quote": "Despite section 18, but subject to this section, benefits are payable to a major attachment claimant to care for one or more new-born children of the claimant or one or more children placed with the claimant for the purpose of adoption under the laws governing adoption in the province in which the claimant resides.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "qualifiesToReceiveBenefits"
+            },
+            {
+              "insurableHoursAtLeast": 600
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "fact": "caringForNewbornChild"
+            },
+            {
+              "fact": "caringForChildPlacedForAdoption"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23-ELECT",
@@ -451,7 +583,10 @@
     "quote": "In a claim for benefits made under this section, a claimant shall elect the maximum number of weeks referred to in either subparagraph 12(3)(b)(i) or (ii) for which benefits may be paid.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "fact": "makesParentalClaimUnderS23"
+    }
   },
   {
     "id": "EIA-23-IRREV",
@@ -467,7 +602,17 @@
     "quote": "The election is irrevocable once benefits are paid under this section or under section 152.05 in respect of the same child or children.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "or": [
+        {
+          "fact": "parentalBenefitsPaidUnderS23ForSameChild"
+        },
+        {
+          "fact": "parentalBenefitsPaidUnderS152_05ForSameChild"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23-FIRST",
@@ -483,7 +628,24 @@
     "quote": "the election made under subsection (1.1) or 152.05(1.1) by the first claimant or individual, as the case may be, to make a claim for benefits under this section or under section 152.05 is binding on both claimants or on the claimant and the individual.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "or": [
+        {
+          "fact": "twoMajorAttachmentClaimantsUnderS23ForSameChild"
+        },
+        {
+          "and": [
+            {
+              "fact": "majorAttachmentClaimantUnderS23ForSameChild"
+            },
+            {
+              "fact": "individualClaimUnderS152_05ForSameChild"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23-2",
@@ -582,7 +744,31 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "or": [
+            {
+              "fact": "twoMajorAttachmentClaimantsUnderS23ForSameChild"
+            },
+            {
+              "and": [
+                {
+                  "fact": "majorAttachmentClaimantUnderS23ForSameChild"
+                },
+                {
+                  "fact": "individualClaimUnderS152_05ForSameChild"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "parentalElectionIs": "standard"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23-4-EXT",
@@ -639,7 +825,31 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "or": [
+            {
+              "fact": "twoMajorAttachmentClaimantsUnderS23ForSameChild"
+            },
+            {
+              "and": [
+                {
+                  "fact": "majorAttachmentClaimantUnderS23ForSameChild"
+                },
+                {
+                  "fact": "individualClaimUnderS152_05ForSameChild"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "parentalElectionIs": "extended"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23.1-2",
@@ -691,7 +901,38 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "fact": "qualifiesToReceiveBenefits"
+                    },
+                    {
+                      "insurableHoursAtLeast": 600
+                    }
+                  ]
+                },
+                {
+                  "certIssuedByDoctorOrNP": true
+                }
+              ]
+            },
+            {
+              "fact": "certifiesSignificantRiskOfDeathWithin26Weeks"
+            }
+          ]
+        },
+        {
+          "fact": "certifiesFamilyCareOrSupportRequired"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23.1-4",
@@ -757,7 +998,10 @@
     "quote": "If a shorter period is prescribed for the purposes of this section, (a) the certificate referred to in subsection (2) must state that the family member has a serious medical condition with a significant risk of death within that period; and (b) that period applies for the purposes of subparagraph (4)(b)(iii).",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "fact": "shorterCompassionateCarePeriodPrescribed"
+    }
   },
   {
     "id": "EIA-23.1-8",
@@ -795,7 +1039,24 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "fact": "claimsCompassionateCareUnderS23_1"
+        },
+        {
+          "or": [
+            {
+              "fact": "otherClaimsCompassionateCareUnderS23_1ForSameMember"
+            },
+            {
+              "fact": "otherClaimsCompassionateCareUnderS152_06ForSameMember"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23.2-1",
@@ -848,7 +1109,52 @@
     "quote": "Despite section 18, but subject to this section, benefits are payable to a major attachment claimant who is a family member of a critically ill child in order to care for or support that child, if a medical doctor or nurse practitioner has issued a certificate that",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "and": [
+                        {
+                          "and": [
+                            {
+                              "fact": "qualifiesToReceiveBenefits"
+                            },
+                            {
+                              "insurableHoursAtLeast": 600
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "isFamilyMemberOfCriticallyIllChild"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "toCareOrSupportCriticallyIllChild"
+                    }
+                  ]
+                },
+                {
+                  "certIssuedByDoctorOrNP": true
+                }
+              ]
+            },
+            {
+              "fact": "certifiesChildCriticallyIllAndNeedsCare"
+            }
+          ]
+        },
+        {
+          "fact": "certSetsOutRequiredCarePeriod"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23.2-2",
@@ -864,7 +1170,10 @@
     "quote": "In the circumstances set out in the regulations, the certificate referred to in subsection (1) may be issued by a member of a prescribed class of medical practitioners.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "fact": "prescribedCircumstancesForChildCert"
+    }
   },
   {
     "id": "EIA-23.2-3",
@@ -916,7 +1225,31 @@
     "quote": "A claimant who makes a claim for benefits under this section may have their waiting period deferred until they make another claim for benefits in the same benefit period if",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "fact": "claimsCriticallyIllChildUnderS23_2"
+        },
+        {
+          "or": [
+            {
+              "or": [
+                {
+                  "fact": "otherChildClaimantServedOrServingWaitingPeriod"
+                },
+                {
+                  "fact": "concurrentChildClaimantElectsWaitingPeriod"
+                }
+              ]
+            },
+            {
+              "fact": "childClaimantMeetsPrescribedWaitingDeferral"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23.2-8",
@@ -954,7 +1287,24 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "fact": "claimsCriticallyIllChildUnderS23_2"
+        },
+        {
+          "or": [
+            {
+              "fact": "otherClaimsCriticallyIllChildUnderS23_2ForSameChild"
+            },
+            {
+              "fact": "otherClaimsCriticallyIllChildUnderS152_061ForSameChild"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23.3-1",
@@ -1007,7 +1357,52 @@
     "quote": "Despite section 18, but subject to this section, benefits are payable to a major attachment claimant who is a family member of a critically ill adult, in order to care for or support that adult, if a medical doctor or nurse practitioner has issued a certificate that",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "and": [
+                        {
+                          "and": [
+                            {
+                              "fact": "qualifiesToReceiveBenefits"
+                            },
+                            {
+                              "insurableHoursAtLeast": 600
+                            }
+                          ]
+                        },
+                        {
+                          "fact": "isFamilyMemberOfCriticallyIllAdult"
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "toCareOrSupportCriticallyIllAdult"
+                    }
+                  ]
+                },
+                {
+                  "certIssuedByDoctorOrNP": true
+                }
+              ]
+            },
+            {
+              "fact": "certifiesAdultCriticallyIllAndNeedsCare"
+            }
+          ]
+        },
+        {
+          "fact": "certSetsOutRequiredCarePeriod"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23.3-2",
@@ -1023,7 +1418,10 @@
     "quote": "In the circumstances set out in the regulations, the certificate referred to in subsection (1) may be issued by a member of a prescribed class of medical practitioners.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "fact": "prescribedCircumstancesForAdultCert"
+    }
   },
   {
     "id": "EIA-23.3-3",
@@ -1089,7 +1487,24 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "fact": "claimsCriticallyIllAdultUnderS23_3"
+        },
+        {
+          "or": [
+            {
+              "fact": "otherClaimsCriticallyIllAdultUnderS23_3ForSameAdult"
+            },
+            {
+              "fact": "otherClaimsCriticallyIllAdultUnderS152_062ForSameAdult"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "EIA-23.3-8",
@@ -1120,7 +1535,17 @@
     "quote": "Benefits under section 23.1 or 152.06 are not payable in respect of an adult during the period referred to in subsection (3) or 152.062(3) that is established in respect of that adult.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "or": [
+        {
+          "fact": "withinCriticallyIllAdultPeriodUnderS23_3_3"
+        },
+        {
+          "fact": "withinCriticallyIllAdultPeriodUnderS152_062_3"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-24-1",
@@ -1137,7 +1562,24 @@
     "quote": "The Commission may, with the approval of the Governor in Council, make regulations providing for the payment of work-sharing benefits to claimants who are qualified to receive benefits under this Act and are employed under a work-sharing agreement that has been approved for the purposes of this section by special or general direction of the Commission,",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "governorInCouncilApprovesRegulations"
+            },
+            {
+              "fact": "qualifiesToReceiveBenefits"
+            }
+          ]
+        },
+        {
+          "fact": "employedUnderApprovedWorkSharingAgreement"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-153.1-1",
@@ -1169,6 +1611,32 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiSpecialCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "fact": "governorInCouncilApprovesRegulations"
+                },
+                {
+                  "fact": "isInsuredPerson"
+                }
+              ]
+            },
+            {
+              "insurableHoursAtLeast": 600
+            }
+          ]
+        },
+        {
+          "not": {
+            "fact": "qualifiesUnderS7"
+          }
+        }
+      ]
+    }
   }
 ]

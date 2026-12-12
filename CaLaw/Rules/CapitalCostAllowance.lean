@@ -26,7 +26,8 @@ def rule_ITA_20_1A : Rule :=
     quote := "such part of the capital cost to the taxpayer of property, or such amount in respect of the capital cost to the taxpayer of property, if any, as is allowed by regulation;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccaCond := some (.and (.hasFact .allowedByPartXIRegulation) (.hasFact .applicableToBusinessOrPropertySource)) }
 
 def rule_ITA_20_16 : Rule :=
   { id := "ITA-20-16",
@@ -45,7 +46,8 @@ def rule_ITA_20_16 : Rule :=
     quote := "Notwithstanding paragraphs 18(1)(a), 18(1)(b) and 18(1)(h), where at the end of a taxation year,",
     formula := some (Expr.excess (Expr.var "totalAD1") (Expr.var "totalEK")),
     amounts := [],
-    defLinks := ["ITA-13-21-DP", "ITA-13-21-UCC"] }
+    defLinks := ["ITA-13-21-DP", "ITA-13-21-UCC"],
+    ccaCond := some (.and (.hasFact .uccAtoD1ExceedsEtoKAtYearEnd) (.hasFact .noLongerOwnsAnyPropertyOfClass)) }
 
 def rule_ITA_20_16_1 : Rule :=
   { id := "ITA-20-16-1",
@@ -61,7 +63,8 @@ def rule_ITA_20_16_1 : Rule :=
     quote := "Subsection (16) does not apply (a) in respect of a passenger vehicle of a taxpayer that has a cost to the taxpayer in excess of $20,000 or any other amount that is prescribed;",
     formula := none,
     amounts := [("$20,000 statutory passenger vehicle cost threshold", ⟨20000, 1⟩), ("24 months replacement window in paragraph (b)", ⟨24, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccaCond := some (.or (.or (.hasFact .isPassengerVehicleCostExceedingThreshold) (.and (.and (.hasFact .formerPropertyDeemedOwnedUnderS13_4_3) (.hasFact .similarPropertyAcquiredWithin24m)) (.hasFact .similarPropertyOwnedAtYearEnd))) (.and (.scheduleIIClassIs .class14_1) (.not (.hasFact .ceasedCarryingOnClass14_1Business)))) }
 
 def rule_ITA_13_1 : Rule :=
   { id := "ITA-13-1",
@@ -75,7 +78,8 @@ def rule_ITA_13_1 : Rule :=
     quote := "If, at the end of a taxation year, the total of the amounts determined for E to K in the definition undepreciated capital cost in subsection (21) in respect of a taxpayer’s depreciable property of a particular prescribed class exceeds the total of the amounts determined for A to D.1 in that definition in respect of that property, the excess shall be included in computing the taxpayer’s income of the year.",
     formula := some (Expr.excess (Expr.var "totalEK") (Expr.var "totalAD1")),
     amounts := [],
-    defLinks := ["ITA-13-21-DP", "ITA-13-21-UCC"] }
+    defLinks := ["ITA-13-21-DP", "ITA-13-21-UCC"],
+    ccaCond := some (.hasFact .uccEtoKExceedsAtoD1AtYearEnd) }
 
 def rule_ITA_13_2 : Rule :=
   { id := "ITA-13-2",
@@ -93,7 +97,8 @@ def rule_ITA_13_2 : Rule :=
     quote := "Notwithstanding subsection 13(1), where an excess amount is determined under that subsection at the end of a taxation year in respect of a passenger vehicle having a cost to a taxpayer in excess of $20,000 or such other amount as may be prescribed",
     formula := none,
     amounts := [("$20,000 statutory passenger vehicle cost threshold", ⟨20000, 1⟩)],
-    defLinks := ["ITA-13-21-UCC"] }
+    defLinks := ["ITA-13-21-UCC"],
+    ccaCond := some (.and (.and (.hasFact .uccEtoKExceedsAtoD1AtYearEnd) (.hasFact .isPassengerVehicleCostExceedingThreshold)) (.not (.hasFact .designatedImmediateExpensingPropertyUnder1104_3_1))) }
 
 def rule_ITA_13_4 : Rule :=
   { id := "ITA-13-4",
@@ -110,7 +115,8 @@ def rule_ITA_13_4 : Rule :=
     quote := "Where an amount in respect of the disposition in a taxation year (in this subsection referred to as the “initial year”) of depreciable property (in this section referred to as the “former property”) of a prescribed class of a taxpayer would, but for this subsection, be the amount determined for F or G in the definition undepreciated capital cost in subsection 13(21)",
     formula := none,
     amounts := [("24 months involuntary replacement deadline in clause (4)(c)(ii)(A)", ⟨24, 1⟩), ("12 months former business property replacement deadline in clause (4)(c)(ii)(B)", ⟨12, 1⟩)],
-    defLinks := ["ITA-13-21-DP", "ITA-13-21-PD", "ITA-13-21-UCC"] }
+    defLinks := ["ITA-13-21-DP", "ITA-13-21-PD", "ITA-13-21-UCC"],
+    ccaCond := some (.and (.and (.hasFact .formerPropertyDispositionProducesFOrG) (.hasFact .electsS13_4InAcquisitionYearReturn)) (.or (.and (.hasFact .involuntaryDispositionUnder13_21_b_to_d) (.hasFact .acquiredReplacementWithin24mWindow)) (.and (.hasFact .isFormerBusinessProperty) (.hasFact .acquiredReplacementWithin12mWindow)))) }
 
 def rule_ITA_13_7 : Rule :=
   { id := "ITA-13-7",
@@ -131,7 +137,8 @@ def rule_ITA_13_7 : Rule :=
     quote := "Subject to subsection 70(13), for the purposes of paragraphs 8(1)(j) and 8(1)(p), this section, section 20 and any regulations made for the purpose of paragraph 20(1)(a),",
     formula := none,
     amounts := [("1/2 inclusion of accrued gain in paragraph (b)", ⟨1, 2⟩), ("twice (2x) s. 110.6 deduction in clause (b)(ii)(B)(III)", ⟨2, 1⟩)],
-    defLinks := ["ITA-13-21-DP", "ITA-13-21-PD"] }
+    defLinks := ["ITA-13-21-DP", "ITA-13-21-PD"],
+    ccaCond := some (.hasFact .changeOfUseOrMixedUseUnderS13_7_a_to_d) }
 
 def rule_ITA_13_7_1 : Rule :=
   { id := "ITA-13-7-1",
@@ -147,7 +154,8 @@ def rule_ITA_13_7_1 : Rule :=
     quote := "the capital cost of the property to the taxpayer at any particular time shall be deemed to be the amount, if any, by which the total of",
     formula := some (Expr.excess (Expr.add (Expr.var "cost") (Expr.var "repaidAssist")) (Expr.var "totalReductions")),
     amounts := [],
-    defLinks := ["ITA-13-21-DP"] }
+    defLinks := ["ITA-13-21-DP"],
+    ccaCond := some (.or (.or (.hasFact .s80ReducedCapitalCost) (.hasFact .deductedItcListedInS13_7_1)) (.and (.hasFact .receivedOrEntitledToPublicAssistance) (.not (.hasFact .assistanceExcludedUnderS13_7_1_a_to_b2)))) }
 
 def rule_ITA_13_7_2 : Rule :=
   { id := "ITA-13-7-2",
@@ -163,7 +171,8 @@ def rule_ITA_13_7_2 : Rule :=
     quote := "the amount of the assistance that may reasonably be considered to be in respect of, or for the acquisition of, depreciable property of the trust or partnership shall be deemed to have been received at that time by the trust or partnership",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-13-21-DP"] }
+    defLinks := ["ITA-13-21-DP"],
+    ccaCond := some (.and (.or (.hasFact .isTrustBeneficiary) (.hasFact .isPartnershipMember)) (.hasFact .receivedOrEntitledToPublicAssistanceForEntityDepreciableProperty)) }
 
 def rule_ITA_13_21_DP : Rule :=
   { id := "ITA-13-21-DP",
@@ -221,7 +230,8 @@ def rule_ITA_13_26 : Rule :=
     quote := "no amount shall be included in calculating the undepreciated capital cost to the taxpayer of depreciable property of a prescribed class in respect of the capital cost to the taxpayer of a property of that class (other than property that is a certified production, as defined by regulations made for the purpose of paragraph 20(1)(a)) before the time the property is considered to have become available for use by the taxpayer.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-13-21-DP", "ITA-13-21-UCC", "ITA-13-27", "ITA-13-28"] }
+    defLinks := ["ITA-13-21-DP", "ITA-13-21-UCC", "ITA-13-27", "ITA-13-28"],
+    ccaCond := some (.and (.not (.hasFact .isCertifiedProduction)) (.not (.hasFact .propertyAvailableForUse))) }
 
 def rule_ITA_13_27 : Rule :=
   { id := "ITA-13-27",
@@ -237,7 +247,8 @@ def rule_ITA_13_27 : Rule :=
     quote := "For the purposes of subsection 13(26) and subject to subsection 13(29), property (other than a building or part thereof) acquired by a taxpayer shall be considered to have become available for use by the taxpayer at the earliest of",
     formula := none,
     amounts := [("357 days after end of acquisition year (2-year rule)", ⟨357, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccaCond := some (.not (.hasFact .isBuildingOrPartOfBuilding)) }
 
 def rule_ITA_13_28 : Rule :=
   { id := "ITA-13-28",
@@ -253,7 +264,8 @@ def rule_ITA_13_28 : Rule :=
     quote := "For the purposes of subsection 13(26) and subject to subsection 13(29), property that is a building or part thereof of a taxpayer shall be considered to have become available for use by the taxpayer at the earliest of",
     formula := none,
     amounts := [("357 days after end of acquisition year (2-year rule)", ⟨357, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccaCond := some (.hasFact .isBuildingOrPartOfBuilding) }
 
 def rule_ITA_13_29 : Rule :=
   { id := "ITA-13-29",
@@ -267,7 +279,8 @@ def rule_ITA_13_29 : Rule :=
     quote := "if the taxpayer so elects in prescribed form filed with the taxpayer’s return of income under this Part for the particular year, that particular portion of the property the capital cost of which does not exceed the amount, if any, by which",
     formula := none,
     amounts := [("357 days before beginning of inclusion year", ⟨357, 1⟩)],
-    defLinks := ["ITA-13-21-DP"] }
+    defLinks := ["ITA-13-21-DP"],
+    ccaCond := some (.and (.and (.and (.and (.not (.hasFact .isPrincipalRentBuilding)) (.hasFact .acquiredInParticularYearOrLaterS13_29)) (.hasFact .propertyPartOfProject)) (.not (.hasFact .propertyAvailableForUse))) (.hasFact .electsS13_29InPrescribedForm)) }
 
 def rule_ITA_13_34 : Rule :=
   { id := "ITA-13-34",
@@ -284,7 +297,8 @@ def rule_ITA_13_34 : Rule :=
     quote := "Where a taxpayer carries on a particular business, (a) there is deemed to be a single goodwill property in respect of the particular business;",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-13-21-PD"] }
+    defLinks := ["ITA-13-21-PD"],
+    ccaCond := some (.hasFact .carriesOnParticularBusiness) }
 
 def rule_ITR_1100_1_A : Rule :=
   { id := "ITR-1100-1-A",
@@ -300,7 +314,8 @@ def rule_ITR_1100_1_A : Rule :=
     quote := "subject to subsection (2), such amount as the taxpayer may claim in respect of property of each of the following classes in Schedule II not exceeding in respect of property",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.hasFact .propertyInScheduleIIClassEnumeratedIn1100_1_a) }
 
 def rule_ITR_1100_1_A_I : Rule :=
   { id := "ITR-1100-1-A-I",
@@ -314,7 +329,8 @@ def rule_ITR_1100_1_A_I : Rule :=
     quote := "(i) of Class 1, 4 per cent,",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.rate ⟨4, 100⟩ (Expr.var "ucc"))),
     amounts := [("Class 1 CCA rate (4 per cent)", ⟨4, 100⟩)],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.scheduleIIClassIs .class1) }
 
 def rule_ITR_1100_1_A_VIII : Rule :=
   { id := "ITR-1100-1-A-VIII",
@@ -328,7 +344,8 @@ def rule_ITR_1100_1_A_VIII : Rule :=
     quote := "(viii) of Class 8, 20 per cent,",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.rate ⟨20, 100⟩ (Expr.var "ucc"))),
     amounts := [("Class 8 CCA rate (20 per cent)", ⟨20, 100⟩)],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.scheduleIIClassIs .class8) }
 
 def rule_ITR_1100_1_A_X : Rule :=
   { id := "ITR-1100-1-A-X",
@@ -342,7 +359,8 @@ def rule_ITR_1100_1_A_X : Rule :=
     quote := "(x) of Class 10, 30 per cent,",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.rate ⟨30, 100⟩ (Expr.var "ucc"))),
     amounts := [("Class 10 CCA rate (30 per cent)", ⟨30, 100⟩)],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.scheduleIIClassIs .class10) }
 
 def rule_ITR_1100_1_A_XII : Rule :=
   { id := "ITR-1100-1-A-XII",
@@ -356,7 +374,8 @@ def rule_ITR_1100_1_A_XII : Rule :=
     quote := "(xii) of Class 12, 100 per cent,",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.rate ⟨100, 100⟩ (Expr.var "ucc"))),
     amounts := [("Class 12 CCA rate (100 per cent)", ⟨100, 100⟩)],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.scheduleIIClassIs .class12) }
 
 def rule_ITR_1100_1_A_XII_1 : Rule :=
   { id := "ITR-1100-1-A-XII-1",
@@ -370,7 +389,8 @@ def rule_ITR_1100_1_A_XII_1 : Rule :=
     quote := "(xii.1) of Class 14.1, 5 per cent,",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.rate ⟨5, 100⟩ (Expr.var "ucc"))),
     amounts := [("Class 14.1 CCA rate (5 per cent)", ⟨5, 100⟩)],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.scheduleIIClassIs .class14_1) }
 
 def rule_ITR_1100_1_A_XXXVI : Rule :=
   { id := "ITR-1100-1-A-XXXVI",
@@ -384,7 +404,8 @@ def rule_ITR_1100_1_A_XXXVI : Rule :=
     quote := "(xxxvi) of Class 50, 55 per cent,",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.rate ⟨55, 100⟩ (Expr.var "ucc"))),
     amounts := [("Class 50 CCA rate (55 per cent)", ⟨55, 100⟩)],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.scheduleIIClassIs .class50) }
 
 def rule_ITR_1100_1_A_XXXIX : Rule :=
   { id := "ITR-1100-1-A-XXXIX",
@@ -398,7 +419,8 @@ def rule_ITR_1100_1_A_XXXIX : Rule :=
     quote := "(xxxix) of Class 53, 50 per cent,",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.rate ⟨50, 100⟩ (Expr.var "ucc"))),
     amounts := [("Class 53 CCA rate (50 per cent)", ⟨50, 100⟩)],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.scheduleIIClassIs .class53) }
 
 def rule_ITR_1100_1_A_XL : Rule :=
   { id := "ITR-1100-1-A-XL",
@@ -412,7 +434,8 @@ def rule_ITR_1100_1_A_XL : Rule :=
     quote := "(xl) of Class 54, 30 per cent,",
     formula := some (Expr.lesser (Expr.var "claim") (Expr.rate ⟨30, 100⟩ (Expr.var "ucc"))),
     amounts := [("Class 54 CCA rate (30 per cent)", ⟨30, 100⟩)],
-    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"] }
+    defLinks := ["ITA-13-21-UCC", "ITR-1100-2"],
+    ccaCond := some (.scheduleIIClassIs .class54) }
 
 def rule_ITR_1100_2 : Rule :=
   { id := "ITR-1100-2",
@@ -442,7 +465,8 @@ def rule_ITR_1100_3 : Rule :=
     quote := "Where a taxation year is less than 12 months, the amount allowed as a deduction under this section, other than under subsection (0.1) and any of paragraphs (1)(c), (e), (f), (g), (m), (w), (x), (y), (ya) and (ze), shall not exceed that proportion of the maximum amount otherwise allowable that the number of days in the taxation year is of 365.",
     formula := some (Expr.mul (Expr.var "maxCca") (Expr.rate ⟨1, 365⟩ (Expr.var "days"))),
     amounts := [("12 months short taxation year threshold", ⟨12, 1⟩), ("365 days proration denominator", ⟨365, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ccaCond := some (.and (.taxationYearMonthsBelow 12) (.not (.hasFact .deductionUnderExcludedShortYearProvision))) }
 
 def rule_ITR_1100_11 : Rule :=
   { id := "ITR-1100-11",
@@ -459,7 +483,8 @@ def rule_ITR_1100_11 : Rule :=
     quote := "Despite subsections (0.1) and (1), in no case shall the aggregate of deductions, each of which is a deduction in respect of property of a prescribed class owned by a taxpayer that includes rental property owned by him, otherwise allowed to the taxpayer by virtue of subsection (0.1) or (1) in computing his income for a taxation year, exceed the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "rentalIncome") (Expr.var "rentalLoss")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccaCond := some (.hasFact .classIncludesRentalPropertyOwnedByTaxpayer) }
 
 def rule_ITR_1100_15 : Rule :=
   { id := "ITR-1100-15",
@@ -476,7 +501,8 @@ def rule_ITR_1100_15 : Rule :=
     quote := "Despite subsections (0.1) and (1), in no case shall the aggregate of deductions, each of which is a deduction in respect of property of a prescribed class that is leasing property owned by a taxpayer, otherwise allowed to the taxpayer under subsection (0.1) or (1) in computing his income for a taxation year, exceed the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "leasingIncome") (Expr.var "leasingLoss")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccaCond := some (.hasFact .classIsLeasingPropertyOwnedByTaxpayer) }
 
 def rule_ITR_1101_1 : Rule :=
   { id := "ITR-1101-1",
@@ -490,7 +516,8 @@ def rule_ITR_1101_1 : Rule :=
     quote := "a separate class is hereby prescribed for the properties that (c) were acquired for the purpose of gaining or producing income from each business; and (d) would otherwise be included in the class.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccaCond := some (.and (.and (.hasFact .multiplePropertiesInSameScheduleIIClass) (.hasFact .oneAcquiredForABusiness)) (.hasFact .anotherAcquiredForDifferentBusinessOrProperty)) }
 
 def rule_ITR_1102_1 : Rule :=
   { id := "ITR-1102-1",
@@ -653,6 +680,371 @@ theorem fp1_year2_recapture : amountEq (recapture (d 100000) (d 105000)) (d 5000
 theorem fp2_class50_full_year : amountEq (ccaClass50 (d 20000) (d 20000)) (d 11000) = true := by decide
 theorem fp2_class50_short_year : amountEq (shortYearCca (ccaClass50 (d 20000) (d 20000)) (d 182)) ⟨2002000, 365⟩ = true := by decide
 theorem fp2_year2_terminal_loss : amountEq (terminalLoss (d 20000) (d 14000)) (d 6000) = true := by decide
+
+/-! ## Lifted condition theorems (Lift claim #822, Stage 4a / Stage 7, kernel-checked by decide) -/
+
+/-- Evaluate a rule's lifted `CcaCond` against a concrete `CcaCase`. -/
+def ccaCondHolds (r : Rule) (c : CcaCase) : Bool :=
+  match r.ccaCond with
+  | some cond => evalCcaCond c cond
+  | none => false
+
+-- Structural guarantee: every conditional rule in ita-cca is lifted (0 prose debt)
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.ccaCond.isSome) = true := by
+  decide
+
+-- 1. ITA-20-1A (s. 20(1)(a)): CCA deduction permission
+theorem cond_cca_20_1a_allowed :
+    ccaCondHolds rule_ITA_20_1A { facts := [.allowedByPartXIRegulation, .applicableToBusinessOrPropertySource] } = true := by
+  decide
+
+theorem cond_cca_20_1a_not_allowed_by_reg :
+    ccaCondHolds rule_ITA_20_1A { facts := [.applicableToBusinessOrPropertySource] } = false := by
+  decide
+
+theorem cond_cca_20_1a_not_applicable_to_source :
+    ccaCondHolds rule_ITA_20_1A { facts := [.allowedByPartXIRegulation] } = false := by
+  decide
+
+-- 2. ITA-20-16 (s. 20(16)): terminal loss duty
+theorem cond_cca_20_16_terminal_loss :
+    ccaCondHolds rule_ITA_20_16 { facts := [.uccAtoD1ExceedsEtoKAtYearEnd, .noLongerOwnsAnyPropertyOfClass] } = true := by
+  decide
+
+theorem cond_cca_20_16_no_positive_ucc :
+    ccaCondHolds rule_ITA_20_16 { facts := [.noLongerOwnsAnyPropertyOfClass] } = false := by
+  decide
+
+theorem cond_cca_20_16_still_owns_property :
+    ccaCondHolds rule_ITA_20_16 { facts := [.uccAtoD1ExceedsEtoKAtYearEnd] } = false := by
+  decide
+
+-- 3. ITA-20-16-1 (s. 20(16.1)): terminal loss non-application gate (paras (a), (b), (c))
+theorem cond_cca_20_16_1_para_a_luxury_vehicle :
+    ccaCondHolds rule_ITA_20_16_1 { facts := [.isPassengerVehicleCostExceedingThreshold] } = true := by
+  decide
+
+theorem cond_cca_20_16_1_para_b_all_three_met :
+    ccaCondHolds rule_ITA_20_16_1 { facts := [.formerPropertyDeemedOwnedUnderS13_4_3, .similarPropertyAcquiredWithin24m, .similarPropertyOwnedAtYearEnd] } = true := by
+  decide
+
+theorem cond_cca_20_16_1_para_b_not_former_s13_4_3 :
+    ccaCondHolds rule_ITA_20_16_1 { facts := [.similarPropertyAcquiredWithin24m, .similarPropertyOwnedAtYearEnd] } = false := by
+  decide
+
+theorem cond_cca_20_16_1_para_b_not_acquired_within_24m :
+    ccaCondHolds rule_ITA_20_16_1 { facts := [.formerPropertyDeemedOwnedUnderS13_4_3, .similarPropertyOwnedAtYearEnd] } = false := by
+  decide
+
+theorem cond_cca_20_16_1_para_b_disposed_before_year_end :
+    ccaCondHolds rule_ITA_20_16_1 { facts := [.formerPropertyDeemedOwnedUnderS13_4_3, .similarPropertyAcquiredWithin24m] } = false := by
+  decide
+
+theorem cond_cca_20_16_1_para_c_class_14_1_ongoing_business :
+    ccaCondHolds rule_ITA_20_16_1 { scheduleIIClass := .class14_1 } = true := by
+  decide
+
+theorem cond_cca_20_16_1_para_c_class_14_1_ceased_business_allows_terminal_loss :
+    ccaCondHolds rule_ITA_20_16_1 { scheduleIIClass := .class14_1, facts := [.ceasedCarryingOnClass14_1Business] } = false := by
+  decide
+
+theorem cond_cca_20_16_1_other_class_no_exclusion :
+    ccaCondHolds rule_ITA_20_16_1 { scheduleIIClass := .class8 } = false := by
+  decide
+
+-- 4. ITA-13-1 (s. 13(1)): recapture inclusion duty
+theorem cond_cca_13_1_recapture :
+    ccaCondHolds rule_ITA_13_1 { facts := [.uccEtoKExceedsAtoD1AtYearEnd] } = true := by
+  decide
+
+theorem cond_cca_13_1_no_recapture :
+    ccaCondHolds rule_ITA_13_1 {} = false := by
+  decide
+
+-- 5. ITA-13-2 (s. 13(2)): Class 10.1 passenger vehicle recapture exclusion
+theorem cond_cca_13_2_excluded_from_income :
+    ccaCondHolds rule_ITA_13_2 { facts := [.uccEtoKExceedsAtoD1AtYearEnd, .isPassengerVehicleCostExceedingThreshold] } = true := by
+  decide
+
+theorem cond_cca_13_2_diep_carveout_restores_recapture :
+    ccaCondHolds rule_ITA_13_2 { facts := [.uccEtoKExceedsAtoD1AtYearEnd, .isPassengerVehicleCostExceedingThreshold, .designatedImmediateExpensingPropertyUnder1104_3_1] } = false := by
+  decide
+
+theorem cond_cca_13_2_no_recapture_excess :
+    ccaCondHolds rule_ITA_13_2 { facts := [.isPassengerVehicleCostExceedingThreshold] } = false := by
+  decide
+
+theorem cond_cca_13_2_not_luxury_passenger_vehicle :
+    ccaCondHolds rule_ITA_13_2 { facts := [.uccEtoKExceedsAtoD1AtYearEnd] } = false := by
+  decide
+
+-- 6. ITA-13-4 (s. 13(4)): replacement property deferral (24m involuntary vs 12m former business)
+theorem cond_cca_13_4_involuntary_24m :
+    ccaCondHolds rule_ITA_13_4 { facts := [.formerPropertyDispositionProducesFOrG, .electsS13_4InAcquisitionYearReturn, .involuntaryDispositionUnder13_21_b_to_d, .acquiredReplacementWithin24mWindow] } = true := by
+  decide
+
+theorem cond_cca_13_4_former_business_12m :
+    ccaCondHolds rule_ITA_13_4 { facts := [.formerPropertyDispositionProducesFOrG, .electsS13_4InAcquisitionYearReturn, .isFormerBusinessProperty, .acquiredReplacementWithin12mWindow] } = true := by
+  decide
+
+theorem cond_cca_13_4_no_f_or_g_disposition :
+    ccaCondHolds rule_ITA_13_4 { facts := [.electsS13_4InAcquisitionYearReturn, .involuntaryDispositionUnder13_21_b_to_d, .acquiredReplacementWithin24mWindow] } = false := by
+  decide
+
+theorem cond_cca_13_4_no_election :
+    ccaCondHolds rule_ITA_13_4 { facts := [.formerPropertyDispositionProducesFOrG, .involuntaryDispositionUnder13_21_b_to_d, .acquiredReplacementWithin24mWindow] } = false := by
+  decide
+
+theorem cond_cca_13_4_involuntary_misses_24m_window :
+    ccaCondHolds rule_ITA_13_4 { facts := [.formerPropertyDispositionProducesFOrG, .electsS13_4InAcquisitionYearReturn, .involuntaryDispositionUnder13_21_b_to_d, .acquiredReplacementWithin12mWindow] } = false := by
+  decide
+
+theorem cond_cca_13_4_former_business_misses_12m_window :
+    ccaCondHolds rule_ITA_13_4 { facts := [.formerPropertyDispositionProducesFOrG, .electsS13_4InAcquisitionYearReturn, .isFormerBusinessProperty, .acquiredReplacementWithin24mWindow] } = false := by
+  decide
+
+theorem cond_cca_13_4_window_without_qualifying_disposition :
+    ccaCondHolds rule_ITA_13_4 { facts := [.formerPropertyDispositionProducesFOrG, .electsS13_4InAcquisitionYearReturn, .acquiredReplacementWithin24mWindow, .acquiredReplacementWithin12mWindow] } = false := by
+  decide
+
+-- 7. ITA-13-7 (s. 13(7)): change of use / mixed use
+theorem cond_cca_13_7_applies :
+    ccaCondHolds rule_ITA_13_7 { facts := [.changeOfUseOrMixedUseUnderS13_7_a_to_d] } = true := by
+  decide
+
+theorem cond_cca_13_7_does_not_apply :
+    ccaCondHolds rule_ITA_13_7 {} = false := by
+  decide
+
+-- 8. ITA-13-7-1 (s. 13(7.1)): capital cost reduction (s. 80 / ITC / non-excluded assistance)
+theorem cond_cca_13_7_1_s80 :
+    ccaCondHolds rule_ITA_13_7_1 { facts := [.s80ReducedCapitalCost] } = true := by
+  decide
+
+theorem cond_cca_13_7_1_itc :
+    ccaCondHolds rule_ITA_13_7_1 { facts := [.deductedItcListedInS13_7_1] } = true := by
+  decide
+
+theorem cond_cca_13_7_1_public_assistance :
+    ccaCondHolds rule_ITA_13_7_1 { facts := [.receivedOrEntitledToPublicAssistance] } = true := by
+  decide
+
+theorem cond_cca_13_7_1_excluded_assistance_fails :
+    ccaCondHolds rule_ITA_13_7_1 { facts := [.receivedOrEntitledToPublicAssistance, .assistanceExcludedUnderS13_7_1_a_to_b2] } = false := by
+  decide
+
+theorem cond_cca_13_7_1_none_apply :
+    ccaCondHolds rule_ITA_13_7_1 {} = false := by
+  decide
+
+-- 9. ITA-13-7-2 (s. 13(7.2)): trust beneficiary or partnership member public assistance
+theorem cond_cca_13_7_2_trust_beneficiary :
+    ccaCondHolds rule_ITA_13_7_2 { facts := [.isTrustBeneficiary, .receivedOrEntitledToPublicAssistanceForEntityDepreciableProperty] } = true := by
+  decide
+
+theorem cond_cca_13_7_2_partnership_member :
+    ccaCondHolds rule_ITA_13_7_2 { facts := [.isPartnershipMember, .receivedOrEntitledToPublicAssistanceForEntityDepreciableProperty] } = true := by
+  decide
+
+theorem cond_cca_13_7_2_neither_beneficiary_nor_partner :
+    ccaCondHolds rule_ITA_13_7_2 { facts := [.receivedOrEntitledToPublicAssistanceForEntityDepreciableProperty] } = false := by
+  decide
+
+theorem cond_cca_13_7_2_no_assistance :
+    ccaCondHolds rule_ITA_13_7_2 { facts := [.isTrustBeneficiary] } = false := by
+  decide
+
+-- 10. ITA-13-26 (s. 13(26)): available-for-use prohibition
+theorem cond_cca_13_26_barred_before_available :
+    ccaCondHolds rule_ITA_13_26 {} = true := by
+  decide
+
+theorem cond_cca_13_26_certified_production_exempt :
+    ccaCondHolds rule_ITA_13_26 { facts := [.isCertifiedProduction] } = false := by
+  decide
+
+theorem cond_cca_13_26_available_for_use_allowed :
+    ccaCondHolds rule_ITA_13_26 { facts := [.propertyAvailableForUse] } = false := by
+  decide
+
+-- 11. ITA-13-27 (s. 13(27)): available-for-use for non-building property
+theorem cond_cca_13_27_non_building :
+    ccaCondHolds rule_ITA_13_27 {} = true := by
+  decide
+
+theorem cond_cca_13_27_building_excluded :
+    ccaCondHolds rule_ITA_13_27 { facts := [.isBuildingOrPartOfBuilding] } = false := by
+  decide
+
+-- 12. ITA-13-28 (s. 13(28)): available-for-use for buildings
+theorem cond_cca_13_28_building :
+    ccaCondHolds rule_ITA_13_28 { facts := [.isBuildingOrPartOfBuilding] } = true := by
+  decide
+
+theorem cond_cca_13_28_not_building :
+    ccaCondHolds rule_ITA_13_28 {} = false := by
+  decide
+
+-- 13. ITA-13-29 (s. 13(29)): long-term project election
+theorem cond_cca_13_29_eligible :
+    ccaCondHolds rule_ITA_13_29 { facts := [.acquiredInParticularYearOrLaterS13_29, .propertyPartOfProject, .electsS13_29InPrescribedForm] } = true := by
+  decide
+
+theorem cond_cca_13_29_principal_rent_building_excluded :
+    ccaCondHolds rule_ITA_13_29 { facts := [.isPrincipalRentBuilding, .acquiredInParticularYearOrLaterS13_29, .propertyPartOfProject, .electsS13_29InPrescribedForm] } = false := by
+  decide
+
+theorem cond_cca_13_29_acquired_too_early_fails :
+    ccaCondHolds rule_ITA_13_29 { facts := [.propertyPartOfProject, .electsS13_29InPrescribedForm] } = false := by
+  decide
+
+theorem cond_cca_13_29_not_part_of_project :
+    ccaCondHolds rule_ITA_13_29 { facts := [.acquiredInParticularYearOrLaterS13_29, .electsS13_29InPrescribedForm] } = false := by
+  decide
+
+theorem cond_cca_13_29_already_available_for_use :
+    ccaCondHolds rule_ITA_13_29 { facts := [.acquiredInParticularYearOrLaterS13_29, .propertyPartOfProject, .propertyAvailableForUse, .electsS13_29InPrescribedForm] } = false := by
+  decide
+
+theorem cond_cca_13_29_no_election :
+    ccaCondHolds rule_ITA_13_29 { facts := [.acquiredInParticularYearOrLaterS13_29, .propertyPartOfProject] } = false := by
+  decide
+
+-- 14. ITA-13-34 (s. 13(34)): goodwill of a particular business
+theorem cond_cca_13_34_carries_on_business :
+    ccaCondHolds rule_ITA_13_34 { facts := [.carriesOnParticularBusiness] } = true := by
+  decide
+
+theorem cond_cca_13_34_no_business :
+    ccaCondHolds rule_ITA_13_34 {} = false := by
+  decide
+
+-- 15. ITR-1100-1-A (Reg 1100(1)(a)): declining-balance Schedule II classes
+theorem cond_cca_1100_1_a_enumerated :
+    ccaCondHolds rule_ITR_1100_1_A { facts := [.propertyInScheduleIIClassEnumeratedIn1100_1_a] } = true := by
+  decide
+
+theorem cond_cca_1100_1_a_not_enumerated :
+    ccaCondHolds rule_ITR_1100_1_A {} = false := by
+  decide
+
+-- 16-23. ITR-1100-1-A-I through XL: all 8 encoded Schedule II classes
+theorem cond_cca_class1_match :
+    ccaCondHolds rule_ITR_1100_1_A_I { scheduleIIClass := .class1 } = true := by
+  decide
+
+theorem cond_cca_class1_mismatch :
+    ccaCondHolds rule_ITR_1100_1_A_I { scheduleIIClass := .class8 } = false := by
+  decide
+
+theorem cond_cca_class8_match :
+    ccaCondHolds rule_ITR_1100_1_A_VIII { scheduleIIClass := .class8 } = true := by
+  decide
+
+theorem cond_cca_class8_mismatch :
+    ccaCondHolds rule_ITR_1100_1_A_VIII { scheduleIIClass := .class10 } = false := by
+  decide
+
+theorem cond_cca_class10_match :
+    ccaCondHolds rule_ITR_1100_1_A_X { scheduleIIClass := .class10 } = true := by
+  decide
+
+theorem cond_cca_class10_mismatch :
+    ccaCondHolds rule_ITR_1100_1_A_X { scheduleIIClass := .class12 } = false := by
+  decide
+
+theorem cond_cca_class12_match :
+    ccaCondHolds rule_ITR_1100_1_A_XII { scheduleIIClass := .class12 } = true := by
+  decide
+
+theorem cond_cca_class12_mismatch :
+    ccaCondHolds rule_ITR_1100_1_A_XII { scheduleIIClass := .class14_1 } = false := by
+  decide
+
+theorem cond_cca_class14_1_match :
+    ccaCondHolds rule_ITR_1100_1_A_XII_1 { scheduleIIClass := .class14_1 } = true := by
+  decide
+
+theorem cond_cca_class14_1_mismatch :
+    ccaCondHolds rule_ITR_1100_1_A_XII_1 { scheduleIIClass := .class50 } = false := by
+  decide
+
+theorem cond_cca_class50_match :
+    ccaCondHolds rule_ITR_1100_1_A_XXXVI { scheduleIIClass := .class50 } = true := by
+  decide
+
+theorem cond_cca_class50_mismatch :
+    ccaCondHolds rule_ITR_1100_1_A_XXXVI { scheduleIIClass := .class53 } = false := by
+  decide
+
+theorem cond_cca_class53_match :
+    ccaCondHolds rule_ITR_1100_1_A_XXXIX { scheduleIIClass := .class53 } = true := by
+  decide
+
+theorem cond_cca_class53_mismatch :
+    ccaCondHolds rule_ITR_1100_1_A_XXXIX { scheduleIIClass := .class54 } = false := by
+  decide
+
+theorem cond_cca_class54_match :
+    ccaCondHolds rule_ITR_1100_1_A_XL { scheduleIIClass := .class54 } = true := by
+  decide
+
+theorem cond_cca_class54_mismatch :
+    ccaCondHolds rule_ITR_1100_1_A_XL { scheduleIIClass := .otherClass } = false := by
+  decide
+
+-- 24. ITR-1100-3 (Reg 1100(3)): short taxation year proration (<12 months, zero-guarded)
+theorem cond_cca_1100_3_months_11_prorated :
+    ccaCondHolds rule_ITR_1100_3 { taxationYearMonths := 11 } = true := by
+  decide
+
+theorem cond_cca_1100_3_months_12_full_year :
+    ccaCondHolds rule_ITR_1100_3 { taxationYearMonths := 12 } = false := by
+  decide
+
+theorem cond_cca_1100_3_months_0_guarded :
+    ccaCondHolds rule_ITR_1100_3 { taxationYearMonths := 0 } = false := by
+  decide
+
+theorem cond_cca_1100_3_excluded_provision_exempt :
+    ccaCondHolds rule_ITR_1100_3 { taxationYearMonths := 6, facts := [.deductionUnderExcludedShortYearProvision] } = false := by
+  decide
+
+-- 25. ITR-1100-11 (Reg 1100(11)): rental property restriction
+theorem cond_cca_1100_11_rental_property :
+    ccaCondHolds rule_ITR_1100_11 { facts := [.classIncludesRentalPropertyOwnedByTaxpayer] } = true := by
+  decide
+
+theorem cond_cca_1100_11_non_rental :
+    ccaCondHolds rule_ITR_1100_11 {} = false := by
+  decide
+
+-- 26. ITR-1100-15 (Reg 1100(15)): leasing property restriction
+theorem cond_cca_1100_15_leasing_property :
+    ccaCondHolds rule_ITR_1100_15 { facts := [.classIsLeasingPropertyOwnedByTaxpayer] } = true := by
+  decide
+
+theorem cond_cca_1100_15_non_leasing :
+    ccaCondHolds rule_ITR_1100_15 {} = false := by
+  decide
+
+-- 27. ITR-1101-1 (Reg 1101(1)): separate classes for separate businesses / property
+theorem cond_cca_1101_1_separate_class_required :
+    ccaCondHolds rule_ITR_1101_1 { facts := [.multiplePropertiesInSameScheduleIIClass, .oneAcquiredForABusiness, .anotherAcquiredForDifferentBusinessOrProperty] } = true := by
+  decide
+
+theorem cond_cca_1101_1_single_property :
+    ccaCondHolds rule_ITR_1101_1 { facts := [.oneAcquiredForABusiness, .anotherAcquiredForDifferentBusinessOrProperty] } = false := by
+  decide
+
+theorem cond_cca_1101_1_no_business_property :
+    ccaCondHolds rule_ITR_1101_1 { facts := [.multiplePropertiesInSameScheduleIIClass, .anotherAcquiredForDifferentBusinessOrProperty] } = false := by
+  decide
+
+theorem cond_cca_1101_1_same_business_only :
+    ccaCondHolds rule_ITR_1101_1 { facts := [.multiplePropertiesInSameScheduleIIClass, .oneAcquiredForABusiness] } = false := by
+  decide
 
 end CaLaw.Rules.CapitalCostAllowance
 

@@ -38,6 +38,7 @@ def rule_ITA_212_1 : Rule := {
   amounts := [
     ("25% Part XIII statutory withholding rate", ⟨25, 100⟩),
   ]
+  intlCond := some (.and (.and (.hasFact .payeeIsNonResident) (.hasFact .payerIsCanadianResidentOrDeemed)) (.hasFact .paymentInS212_1Paragraph))
 }
 
 def rule_ITA_212_2 : Rule := {
@@ -58,6 +59,7 @@ def rule_ITA_212_2 : Rule := {
   amounts := [
     ("25% Part XIII statutory dividend withholding rate", ⟨25, 100⟩),
   ]
+  intlCond := some (.and (.and (.hasFact .payeeIsNonResident) (.hasFact .payerIsCanadianResidentCorp)) (.or (.and (.hasFact .isTaxableDividend) (.not (.hasFact .isCapitalGainsDividend))) (.hasFact .isCapitalDividend)))
 }
 
 def rule_ITA_212_5 : Rule := {
@@ -79,6 +81,7 @@ def rule_ITA_212_5 : Rule := {
   amounts := [
     ("25% Part XIII film/video rights withholding rate", ⟨25, 100⟩),
   ]
+  intlCond := some (.and (.and (.and (.hasFact .payeeIsNonResident) (.hasFact .payerIsCanadianResidentOrDeemed)) (.or (.hasFact .isMotionPictureFilmRight) (.and (.hasFact .isTelevisionReproductionRight) (.not (.hasFact .isSolelyCanadianNewsProgram))))) (.hasFact .relatesToCanadianUseOrReproduction))
 }
 
 def rule_ITA_212_5_1 : Rule := {
@@ -100,6 +103,7 @@ def rule_ITA_212_5_1 : Rule := {
   amounts := [
     ("23% Part XIII non-resident acting services tax rate", ⟨23, 100⟩),
   ]
+  intlCond := some (.and (.or (.hasFact .isNonResidentIndividualActor) (.hasFact .isCorpRelatedToNonResidentActor)) (.hasFact .paidForCanadianFilmVideoActingServices))
 }
 
 def rule_ITA_212_13_1 : Rule := {
@@ -119,6 +123,7 @@ def rule_ITA_212_13_1 : Rule := {
     { kind := .deeming, target := "a non-Canadian partnership receiving payments from a Canadian resident, as a non-resident person", targetEncoded := false, words := "be deemed, in respect of that payment, to be a non-resident person", note := "Treats non-Canadian partnerships as non-resident payees." },
   ]
   quote := "For the purposes of this Part, other than section 216,"
+  intlCond := some (.and (.and (.hasFact .isForPartXIII) (.not (.hasFact .isForSection216))) (.or (.and (.and (.hasFact .payerIsPartnership) (.hasFact .payeeIsNonResident)) (.or (.hasFact .deductibleUnderS96_1_fg) (.hasFact .paidForCanadianFilmVideoActingServices))) (.and (.and (.hasFact .payerIsCanadianResidentOrDeemed) (.hasFact .payeeIsPartnership)) (.not (.hasFact .payeeIsCanadianPartnership)))))
 }
 
 def rule_ITA_212_13_2 : Rule := {
@@ -138,6 +143,7 @@ def rule_ITA_212_13_2 : Rule := {
     { kind := .deeming, target := "a non-resident payer deducting the payment in Canada, as a person resident in Canada", targetEncoded := false, words := "is deemed to be a person resident in Canada", note := "Subjects non-resident-to-non-resident Canadian-deductible payments to Part XIII withholding." },
   ]
   quote := "For the purposes of this Part, if a particular non-resident person pays or credits an amount (other than an amount to which subsection (13) applies) to another non-resident person or to a partnership (other than a Canadian partnership), the particular non-resident person is deemed to be a person resident in Canada"
+  intlCond := some (.and (.and (.and (.and (.hasFact .isForPartXIII) (.hasFact .payerIsNonResident)) (.not (.hasFact .s212_13Applies))) (.or (.hasFact .payeeIsNonResident) (.and (.hasFact .payeeIsPartnership) (.not (.hasFact .payeeIsCanadianPartnership))))) (.or (.hasFact .deductibleFromNonTreatyProtectedCanadianSource) (.hasFact .deductibleUnderS216PartI)))
 }
 
 def rule_ITA_212_1_1 : Rule := {
@@ -156,6 +162,7 @@ def rule_ITA_212_1_1 : Rule := {
     { kind := .subjectTo, target := "212.1(1.1)", targetEncoded := true, words := "Subsection (1.1) applies if a non-resident person disposes of shares", note := "Gates the cross-border surplus-stripping deemed dividend and PUC reduction in subsection 212.1(1.1)." },
   ]
   quote := "Subsection (1.1) applies if a non-resident person disposes of shares (in this section referred to as the “subject shares”) of any class of the capital stock of a corporation resident in Canada (in this section referred to as the “subject corporation”) to another corporation resident in Canada (in this section referred to as the “purchaser corporation”) with which the non-resident person does not"
+  intlCond := some (.and (.and (.and (.hasFact .nonResidentDisposesSubjectCorpSharesToCanadianPurchaser) (.hasFact .nonArmsLengthWithPurchaser)) (.not (.hasFact .nonArmsLengthSolelyDueToS251_5_bRight))) (.hasFact .subjectConnectedWithPurchaserAfterDisposition))
 }
 
 def rule_ITA_212_1_1_1 : Rule := {
@@ -173,6 +180,7 @@ def rule_ITA_212_1_1_1 : Rule := {
   ]
   quote := "the amount, if any, by which the fair market value of any consideration (other than any share of the capital stock of the purchaser corporation) received by the non-resident person referred to in subsection (1) from the purchaser corporation for the subject shares exceeds the paid-up capital in respect of the subject shares immediately before the disposition shall, for the purposes of this Act, be deemed to be a dividend"
   formula := some (.excess (.var "nonShareFmv") (.var "subjectPuc"))
+  intlCond := some (.hasFact .s212_1_sub1GateMet)
 }
 
 def rule_ITA_214_1 : Rule := {
@@ -187,6 +195,7 @@ def rule_ITA_214_1 : Rule := {
   ]
   overrides := []
   quote := "The tax payable under section 212 is payable on the amounts described therein without any deduction from those whatever."
+  intlCond := some (.hasFact .taxPayableUnderS212)
 }
 
 def rule_ITA_214_3 : Rule := {
@@ -203,6 +212,7 @@ def rule_ITA_214_3 : Rule := {
     { kind := .deeming, target := "section 15 / subsection 56(2) benefits or loans, as a dividend paid by a Canadian resident corporation", targetEncoded := false, words := "be deemed to have been paid to the taxpayer as a dividend from a corporation resident in Canada", note := "Brings shareholder benefits and loans to non-residents into subsection 212(2) dividend withholding." },
   ]
   quote := "where section 15 or subsection 56(2) would, if Part I were applicable, require an amount to be included in computing a taxpayer’s income, that amount shall be deemed to have been paid to the taxpayer as a dividend from a corporation resident in Canada;"
+  intlCond := some (.and (.hasFact .isForPartXIII) (.hasFact .partIWouldRequireInclusionUnderS214_3))
 }
 
 def rule_ITA_215_1 : Rule := {
@@ -219,6 +229,7 @@ def rule_ITA_215_1 : Rule := {
     { kind := .notwithstanding, target := "any agreement or law to the contrary", targetEncoded := false, words := "notwithstanding any agreement or law to the contrary", note := "Part XIII withholding duty overrides private contracts and contrary laws." },
   ]
   quote := "the person shall, notwithstanding any agreement or law to the contrary, deduct or withhold from it the amount of the tax and forthwith remit that amount to the Receiver General on behalf of the non-resident person on account of the tax and shall submit with the remittance a statement in prescribed form."
+  intlCond := some (.and (.hasFact .payerPaysCreditsOrProvidesAmount) (.or (.hasFact .taxPayableUnderPartXIII) (.hasFact .taxWouldBePayableIgnoringS94_3_a_viiiAndS216_1_1)))
 }
 
 def rule_ITA_215_6 : Rule := {
@@ -233,6 +244,7 @@ def rule_ITA_215_6 : Rule := {
   ]
   overrides := []
   quote := "Where a person has failed to deduct or withhold any amount as required by this section from an amount paid or credited or deemed to have been paid or credited to a non-resident person, that person is liable to pay as tax under this Part on behalf of the non-resident person the whole of the amount that should have been deducted or withheld,"
+  intlCond := some (.and (.hasFact .payeeIsNonResident) (.hasFact .payerFailedToWithholdUnderS215))
 }
 
 def rule_ITA_216_1 : Rule := {
@@ -255,6 +267,7 @@ def rule_ITA_216_1 : Rule := {
     ("2 years general s. 216(1) filing deadline", ⟨2, 1⟩),
     ("6 months s. 216(1) filing deadline with s. 216(4) undertaking", ⟨6, 1⟩),
   ]
+  intlCond := some (.and (.and (.and (.and (.hasFact .payeeIsNonResident) (.or (.hasFact .receivedCanadianRealPropertyRent) (.hasFact .receivedCanadianTimberRoyalty))) (.hasFact .filedPartIReturnInPrescribedForm)) (.monthsAfterYearEndAtMost 24)) (.or (.not (.hasFact .filedS216_4Undertaking)) (.monthsAfterYearEndAtMost 6)))
 }
 
 def rule_ITA_217_2 : Rule := {
@@ -275,6 +288,7 @@ def rule_ITA_217_2 : Rule := {
   amounts := [
     ("6 months after year-end s. 217(2) election deadline", ⟨6, 1⟩),
   ]
+  intlCond := some (.and (.and (.and (.and (.hasFact .payeeIsNonResident) (.hasFact .hasS217CanadianBenefits)) (.hasFact .filedPartIReturn)) (.monthsAfterYearEndAtMost 6)) (.hasFact .electedS217InReturn))
 }
 
 def rule_ITA_218_3_2 : Rule := {
@@ -297,6 +311,7 @@ def rule_ITA_218_3_2 : Rule := {
   amounts := [
     ("15% Part XIII.2 tax and withholding rate", ⟨15, 100⟩),
   ]
+  intlCond := some (.and (.and (.hasFact .payeeIsNonResidentInvestor) (.hasFact .holdsCanadianPropertyMutualFundInvestment)) (.hasFact .paidAssessableDistribution))
 }
 
 def rule_ITA_90_1 : Rule := {
@@ -312,6 +327,7 @@ def rule_ITA_90_1 : Rule := {
   ]
   overrides := []
   quote := "In computing the income for a taxation year of a taxpayer resident in Canada, there is to be included any amount received by the taxpayer at any time in the year as, on account or in lieu of payment of, or in satisfaction of, a dividend on a share owned by the taxpayer of the capital stock of a non-resident corporation."
+  intlCond := some (.and (.hasFact .taxpayerIsCanadianResident) (.hasFact .receivedDividendOnOwnedNonResidentCorpShare))
 }
 
 def rule_ITA_90_6 : Rule := {
@@ -330,6 +346,7 @@ def rule_ITA_90_6 : Rule := {
   ]
   quote := "Except where subsection 15(2) applies, if a person or partnership receives at any time a loan from, or becomes at that time indebted to, a creditor that is at that time a foreign affiliate"
   defLinks := ["ITA-95-1-FA"]
+  intlCond := some (.and (.and (.and (.not (.hasFact .s15_2Applies)) (.hasFact .taxpayerIsCanadianResident)) (.hasFact .specifiedDebtorReceivedLoanOrIndebted)) (.or (.hasFact .creditorIsForeignAffiliate) (.hasFact .creditorIsPartnershipWithForeignAffiliateMember)))
 }
 
 def rule_ITA_91_1 : Rule := {
@@ -346,6 +363,7 @@ def rule_ITA_91_1 : Rule := {
   overrides := []
   quote := "In computing the income for a taxation year of a taxpayer resident in Canada, there shall be included, in respect of each share owned by the taxpayer of the capital stock of a controlled foreign affiliate of the taxpayer, as income from the share, the percentage of the foreign accrual property income of any controlled foreign affiliate of the taxpayer,"
   defLinks := ["ITA-95-1-CFA", "ITA-95-1-FAPI"]
+  intlCond := some (.and (.and (.hasFact .taxpayerIsCanadianResident) (.hasFact .ownsShareOfCfa)) (.hasFact .cfaYearEndsInTaxpayerYear))
 }
 
 def rule_ITA_91_4 : Rule := {
@@ -367,6 +385,7 @@ def rule_ITA_91_4 : Rule := {
     ("5 immediately preceding taxation years prior s. 91(4) deductible-amounts lookback window", ⟨5, 1⟩),
   ]
   defLinks := ["ITA-95-1-RTF"]
+  intlCond := some (.and (.hasFact .hasS91_1IncomeInclusion) (.fapiInclusionYearsAgoAtMost 5))
 }
 
 def rule_ITA_91_5 : Rule := {
@@ -384,6 +403,7 @@ def rule_ITA_91_5 : Rule := {
   quote := "there may be deducted, in respect of such portion of the dividend as is prescribed to have been paid out of the taxable surplus of the affiliate, in computing the taxpayer’s income for the year, the lesser of"
   formula := some (.lesser (.sub (.var "taxableSurplusDividend") (.var "s113bDeduction")) (.excess (.var "acbAdditions") (.var "acbDeductions")))
   defLinks := ["ITA-95-1-CFA"]
+  intlCond := some (.and (.and (.hasFact .taxpayerIsCanadianResident) (.hasFact .receivedDividendOnCurrentOrFormerCfaShare)) (.hasSurplusBucket .taxableSurplus))
 }
 
 def rule_ITA_92_1 : Rule := {
@@ -401,6 +421,7 @@ def rule_ITA_92_1 : Rule := {
   ]
   quote := "In computing, at any time in a taxation year, the adjusted cost base to a taxpayer resident in Canada of any share owned by the taxpayer of the capital stock of a foreign affiliate of the taxpayer,"
   defLinks := ["ITA-95-1-FA"]
+  intlCond := some (.and (.hasFact .taxpayerIsCanadianResident) (.hasFact .ownsShareOfForeignAffiliate))
 }
 
 def rule_ITA_93_1 : Rule := {
@@ -421,6 +442,7 @@ def rule_ITA_93_1 : Rule := {
   ]
   quote := "the amount (referred to in this subsection as the “elected amount”) designated by the corporation in its election not exceeding the amount that would, in the absence of this subsection, be the gain of the disposing corporation or disposing affiliate, as the case may be, from the disposition of the share, is deemed"
   defLinks := ["ITA-95-1-FA"]
+  intlCond := some (.and (.and (.and (.hasFact .taxpayerIsCanadianResidentCorp) (.or (.hasFact .foreignAffiliateShareDisposedByCanadianCorp) (.hasFact .foreignAffiliateShareDisposedByAnotherForeignAffiliate))) (.hasFact .electedS93_1InPrescribedManner)) (.hasFact .electedAmountNotExceedingGain))
 }
 
 def rule_ITA_95_1_FA : Rule := {
@@ -526,6 +548,7 @@ def rule_ITA_113_1_AD : Rule := {
   overrides := []
   quote := "Where in a taxation year a corporation resident in Canada has received a dividend on a share owned by it of the capital stock of a foreign affiliate of the corporation, there may be deducted from the income for the year of the corporation for the purpose of computing its taxable income for the year, an amount equal to the total of (a) an amount equal to such portion of the dividend as is prescribed to have been paid out of the exempt surplus,"
   defLinks := ["ITA-95-1-FA"]
+  intlCond := some (.and (.and (.hasFact .taxpayerIsCanadianResidentCorp) (.hasFact .receivedDividendOnOwnedForeignAffiliateShare)) (.or (.hasSurplusBucket .exemptSurplus) (.hasSurplusBucket .preAcquisitionSurplus)))
 }
 
 def rule_ITA_113_1_A1 : Rule := {
@@ -547,6 +570,7 @@ def rule_ITA_113_1_A1 : Rule := {
     ("1/2 RTF offset for hybrid underlying foreign tax in clause (ii)(A)(I)", ⟨1, 2⟩),
   ]
   defLinks := ["ITA-95-1-FA", "ITA-95-1-RTF"]
+  intlCond := some (.and (.and (.hasFact .taxpayerIsCanadianResidentCorp) (.hasFact .receivedDividendOnOwnedForeignAffiliateShare)) (.hasSurplusBucket .hybridSurplus))
 }
 
 def rule_ITA_113_1_B : Rule := {
@@ -567,6 +591,7 @@ def rule_ITA_113_1_B : Rule := {
     ("1 RTF offset for taxable surplus UFT in para (b)(i)(B)", ⟨1, 1⟩),
   ]
   defLinks := ["ITA-95-1-FA", "ITA-95-1-RTF"]
+  intlCond := some (.and (.and (.hasFact .taxpayerIsCanadianResidentCorp) (.hasFact .receivedDividendOnOwnedForeignAffiliateShare)) (.hasSurplusBucket .taxableSurplus))
 }
 
 def rule_ITA_113_1_C : Rule := {
@@ -584,6 +609,7 @@ def rule_ITA_113_1_C : Rule := {
   quote := "an amount equal to the lesser of (i) the product obtained when (A) the non-business-income tax paid by the corporation applicable to such portion of the dividend as is prescribed to have been paid out of the taxable surplus of the affiliate is multiplied by (B) the corporation’s relevant tax factor for the year, and (ii) the amount by which such portion of the dividend as is prescribed to have been paid out of the taxable surplus of the affiliate exceeds the deduction in respect thereof referred to in paragraph 113(1)(b),"
   formula := some (.lesser (.mul (.var "nbit") (.var "rtf")) (.sub (.var "taxableSurplusDiv") (.var "s113bDed")))
   defLinks := ["ITA-95-1-FA", "ITA-95-1-RTF"]
+  intlCond := some (.and (.and (.and (.hasFact .taxpayerIsCanadianResidentCorp) (.hasFact .receivedDividendOnOwnedForeignAffiliateShare)) (.hasSurplusBucket .taxableSurplus)) (.hasFact .paidNonBusinessIncomeTaxOnTaxableSurplusDividend))
 }
 
 def rules : List Rule := [rule_ITA_212_1, rule_ITA_212_2, rule_ITA_212_5, rule_ITA_212_5_1, rule_ITA_212_13_1, rule_ITA_212_13_2, rule_ITA_212_1_1, rule_ITA_212_1_1_1, rule_ITA_214_1, rule_ITA_214_3, rule_ITA_215_1, rule_ITA_215_6, rule_ITA_216_1, rule_ITA_217_2, rule_ITA_218_3_2, rule_ITA_90_1, rule_ITA_90_6, rule_ITA_91_1, rule_ITA_91_4, rule_ITA_91_5, rule_ITA_92_1, rule_ITA_93_1, rule_ITA_95_1_FA, rule_ITA_95_1_CFA, rule_ITA_95_1_RTF, rule_ITA_95_1_FAPI, rule_ITA_95_4_DEP, rule_ITA_95_4_EP, rule_ITA_113_1_AD, rule_ITA_113_1_A1, rule_ITA_113_1_B, rule_ITA_113_1_C]
@@ -729,6 +755,712 @@ theorem fact_pattern_individual_fapi_fat :
       ("fatNotPreviouslyDeductible", ⟨10000, 1⟩), ("rtf", ⟨19, 10⟩),
       ("incomeAmount", ⟨50000, 1⟩), ("priorDeductibleAmounts", ⟨0, 1⟩)
     ]) ⟨19000, 1⟩ = true := by
+  decide
+
+/-! ## Typed condition evaluation theorems (kernel-checked by decide) -/
+
+private def evalRuleIntlCond (r : Rule) (c : IntlCase) : Bool :=
+  match r.intlCond with
+  | some cond => evalIntlCond c cond
+  | none => false
+
+/-- Every rule in `ita-international` with non-empty prose `conditions` carries
+    a typed `IntlCond` predicate (`0` conditional rules remaining as prose debt). -/
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.intlCond.isSome) = true := by
+  decide
+
+-- 1. ITA-212-1 (s. 212(1)): Part XIII 25% passive income withholding
+theorem cond_intl_212_1_applies :
+    evalRuleIntlCond rule_ITA_212_1
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentOrDeemed, .paymentInS212_1Paragraph] } = true := by
+  decide
+
+theorem cond_intl_212_1_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_212_1
+      { facts := [.payerIsCanadianResidentOrDeemed, .paymentInS212_1Paragraph] } = false := by
+  decide
+
+theorem cond_intl_212_1_nonresident_payer_fails :
+    evalRuleIntlCond rule_ITA_212_1
+      { facts := [.payeeIsNonResident, .paymentInS212_1Paragraph] } = false := by
+  decide
+
+theorem cond_intl_212_1_outside_paragraphs_fails :
+    evalRuleIntlCond rule_ITA_212_1
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentOrDeemed] } = false := by
+  decide
+
+-- 2. ITA-212-2 (s. 212(2)): Part XIII 25% dividend withholding
+theorem cond_intl_212_2_taxable_dividend_applies :
+    evalRuleIntlCond rule_ITA_212_2
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentCorp, .isTaxableDividend] } = true := by
+  decide
+
+theorem cond_intl_212_2_capital_dividend_applies :
+    evalRuleIntlCond rule_ITA_212_2
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentCorp, .isCapitalDividend] } = true := by
+  decide
+
+theorem cond_intl_212_2_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_212_2
+      { facts := [.payerIsCanadianResidentCorp, .isTaxableDividend] } = false := by
+  decide
+
+theorem cond_intl_212_2_non_canadian_corp_payer_fails :
+    evalRuleIntlCond rule_ITA_212_2
+      { facts := [.payeeIsNonResident, .isTaxableDividend] } = false := by
+  decide
+
+theorem cond_intl_212_2_capital_gains_dividend_excluded :
+    evalRuleIntlCond rule_ITA_212_2
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentCorp, .isTaxableDividend, .isCapitalGainsDividend] } = false := by
+  decide
+
+theorem cond_intl_212_2_not_dividend_fails :
+    evalRuleIntlCond rule_ITA_212_2
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentCorp] } = false := by
+  decide
+
+-- 3. ITA-212-5 (s. 212(5)): Part XIII 25% film and television rights
+theorem cond_intl_212_5_motion_picture_applies :
+    evalRuleIntlCond rule_ITA_212_5
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentOrDeemed, .isMotionPictureFilmRight, .relatesToCanadianUseOrReproduction] } = true := by
+  decide
+
+theorem cond_intl_212_5_tv_non_news_applies :
+    evalRuleIntlCond rule_ITA_212_5
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentOrDeemed, .isTelevisionReproductionRight, .relatesToCanadianUseOrReproduction] } = true := by
+  decide
+
+theorem cond_intl_212_5_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_212_5
+      { facts := [.payerIsCanadianResidentOrDeemed, .isMotionPictureFilmRight, .relatesToCanadianUseOrReproduction] } = false := by
+  decide
+
+theorem cond_intl_212_5_nonresident_payer_fails :
+    evalRuleIntlCond rule_ITA_212_5
+      { facts := [.payeeIsNonResident, .isMotionPictureFilmRight, .relatesToCanadianUseOrReproduction] } = false := by
+  decide
+
+theorem cond_intl_212_5_tv_canadian_news_excluded :
+    evalRuleIntlCond rule_ITA_212_5
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentOrDeemed, .isTelevisionReproductionRight, .isSolelyCanadianNewsProgram, .relatesToCanadianUseOrReproduction] } = false := by
+  decide
+
+theorem cond_intl_212_5_neither_film_nor_tv_fails :
+    evalRuleIntlCond rule_ITA_212_5
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentOrDeemed, .relatesToCanadianUseOrReproduction] } = false := by
+  decide
+
+theorem cond_intl_212_5_no_canadian_use_fails :
+    evalRuleIntlCond rule_ITA_212_5
+      { facts := [.payeeIsNonResident, .payerIsCanadianResidentOrDeemed, .isMotionPictureFilmRight] } = false := by
+  decide
+
+-- 4. ITA-212-5-1 (s. 212(5.1)): 23% non-resident actor tax
+theorem cond_intl_212_5_1_actor_individual_applies :
+    evalRuleIntlCond rule_ITA_212_5_1
+      { facts := [.isNonResidentIndividualActor, .paidForCanadianFilmVideoActingServices] } = true := by
+  decide
+
+theorem cond_intl_212_5_1_related_corp_applies :
+    evalRuleIntlCond rule_ITA_212_5_1
+      { facts := [.isCorpRelatedToNonResidentActor, .paidForCanadianFilmVideoActingServices] } = true := by
+  decide
+
+theorem cond_intl_212_5_1_not_actor_or_related_fails :
+    evalRuleIntlCond rule_ITA_212_5_1
+      { facts := [.paidForCanadianFilmVideoActingServices] } = false := by
+  decide
+
+theorem cond_intl_212_5_1_not_acting_services_fails :
+    evalRuleIntlCond rule_ITA_212_5_1
+      { facts := [.isNonResidentIndividualActor] } = false := by
+  decide
+
+-- 5. ITA-212-13-1 (s. 212(13.1)): Partnership Part XIII deemings (other than s. 216)
+theorem cond_intl_212_13_1_para_a_applies :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payerIsPartnership, .payeeIsNonResident, .deductibleUnderS96_1_fg] } = true := by
+  decide
+
+theorem cond_intl_212_13_1_para_a1_applies :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payerIsPartnership, .payeeIsNonResident, .paidForCanadianFilmVideoActingServices] } = true := by
+  decide
+
+theorem cond_intl_212_13_1_para_b_applies :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payerIsCanadianResidentOrDeemed, .payeeIsPartnership] } = true := by
+  decide
+
+theorem cond_intl_212_13_1_not_part_xiii_fails :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.payerIsPartnership, .payeeIsNonResident, .deductibleUnderS96_1_fg] } = false := by
+  decide
+
+theorem cond_intl_212_13_1_section_216_excluded :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .isForSection216, .payerIsPartnership, .payeeIsNonResident, .deductibleUnderS96_1_fg] } = false := by
+  decide
+
+theorem cond_intl_212_13_1_para_a_non_partnership_payer_fails :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payeeIsNonResident, .deductibleUnderS96_1_fg] } = false := by
+  decide
+
+theorem cond_intl_212_13_1_para_a_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payerIsPartnership, .deductibleUnderS96_1_fg] } = false := by
+  decide
+
+theorem cond_intl_212_13_1_para_a_neither_deductible_nor_acting_fails :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payerIsPartnership, .payeeIsNonResident] } = false := by
+  decide
+
+theorem cond_intl_212_13_1_para_b_nonresident_payer_fails :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payeeIsPartnership] } = false := by
+  decide
+
+theorem cond_intl_212_13_1_para_b_non_partnership_payee_fails :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payerIsCanadianResidentOrDeemed] } = false := by
+  decide
+
+theorem cond_intl_212_13_1_para_b_canadian_partnership_excluded :
+    evalRuleIntlCond rule_ITA_212_13_1
+      { facts := [.isForPartXIII, .payerIsCanadianResidentOrDeemed, .payeeIsPartnership, .payeeIsCanadianPartnership] } = false := by
+  decide
+
+-- 6. ITA-212-13-2 (s. 212(13.2)): Non-resident payer deductible in Canada
+theorem cond_intl_212_13_2_nr_payee_non_treaty_applies :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payerIsNonResident, .payeeIsNonResident, .deductibleFromNonTreatyProtectedCanadianSource] } = true := by
+  decide
+
+theorem cond_intl_212_13_2_non_canadian_partnership_s216_applies :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payerIsNonResident, .payeeIsPartnership, .deductibleUnderS216PartI] } = true := by
+  decide
+
+theorem cond_intl_212_13_2_non_canadian_partnership_non_treaty_applies :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payerIsNonResident, .payeeIsPartnership, .deductibleFromNonTreatyProtectedCanadianSource] } = true := by
+  decide
+
+theorem cond_intl_212_13_2_nr_payee_s216_applies :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payerIsNonResident, .payeeIsNonResident, .deductibleUnderS216PartI] } = true := by
+  decide
+
+theorem cond_intl_212_13_2_not_part_xiii_fails :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.payerIsNonResident, .payeeIsNonResident, .deductibleFromNonTreatyProtectedCanadianSource] } = false := by
+  decide
+
+theorem cond_intl_212_13_2_canadian_payer_fails :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payeeIsNonResident, .deductibleFromNonTreatyProtectedCanadianSource] } = false := by
+  decide
+
+theorem cond_intl_212_13_2_s212_13_carveout_fails :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payerIsNonResident, .s212_13Applies, .payeeIsNonResident, .deductibleFromNonTreatyProtectedCanadianSource] } = false := by
+  decide
+
+theorem cond_intl_212_13_2_canadian_partnership_payee_fails :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payerIsNonResident, .payeeIsPartnership, .payeeIsCanadianPartnership, .deductibleUnderS216PartI] } = false := by
+  decide
+
+theorem cond_intl_212_13_2_canadian_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payerIsNonResident, .deductibleFromNonTreatyProtectedCanadianSource] } = false := by
+  decide
+
+theorem cond_intl_212_13_2_not_deductible_fails :
+    evalRuleIntlCond rule_ITA_212_13_2
+      { facts := [.isForPartXIII, .payerIsNonResident, .payeeIsNonResident] } = false := by
+  decide
+
+-- 7. ITA-212.1-1 (s. 212.1(1)): Cross-border surplus stripping application gate
+theorem cond_intl_212_1_1_applies :
+    evalRuleIntlCond rule_ITA_212_1_1
+      { facts := [.nonResidentDisposesSubjectCorpSharesToCanadianPurchaser, .nonArmsLengthWithPurchaser, .subjectConnectedWithPurchaserAfterDisposition] } = true := by
+  decide
+
+theorem cond_intl_212_1_1_no_disposition_fails :
+    evalRuleIntlCond rule_ITA_212_1_1
+      { facts := [.nonArmsLengthWithPurchaser, .subjectConnectedWithPurchaserAfterDisposition] } = false := by
+  decide
+
+theorem cond_intl_212_1_1_arms_length_fails :
+    evalRuleIntlCond rule_ITA_212_1_1
+      { facts := [.nonResidentDisposesSubjectCorpSharesToCanadianPurchaser, .subjectConnectedWithPurchaserAfterDisposition] } = false := by
+  decide
+
+theorem cond_intl_212_1_1_solely_s251_5_b_right_excluded :
+    evalRuleIntlCond rule_ITA_212_1_1
+      { facts := [.nonResidentDisposesSubjectCorpSharesToCanadianPurchaser, .nonArmsLengthWithPurchaser, .nonArmsLengthSolelyDueToS251_5_bRight, .subjectConnectedWithPurchaserAfterDisposition] } = false := by
+  decide
+
+theorem cond_intl_212_1_1_not_connected_fails :
+    evalRuleIntlCond rule_ITA_212_1_1
+      { facts := [.nonResidentDisposesSubjectCorpSharesToCanadianPurchaser, .nonArmsLengthWithPurchaser] } = false := by
+  decide
+
+-- 8. ITA-212.1-1-1 (s. 212.1(1.1)): Surplus stripping deemed dividend & PUC reduction
+theorem cond_intl_212_1_1_1_applies :
+    evalRuleIntlCond rule_ITA_212_1_1_1 { facts := [.s212_1_sub1GateMet] } = true := by
+  decide
+
+theorem cond_intl_212_1_1_1_not_applicable_fails :
+    evalRuleIntlCond rule_ITA_212_1_1_1 { facts := [] } = false := by
+  decide
+
+-- 9. ITA-214-1 (s. 214(1)): Gross basis prohibition
+theorem cond_intl_214_1_applies :
+    evalRuleIntlCond rule_ITA_214_1 { facts := [.taxPayableUnderS212] } = true := by
+  decide
+
+theorem cond_intl_214_1_no_s212_tax_fails :
+    evalRuleIntlCond rule_ITA_214_1 { facts := [] } = false := by
+  decide
+
+-- 10. ITA-214-3 (s. 214(3)): Deemed Part XIII payments
+theorem cond_intl_214_3_applies :
+    evalRuleIntlCond rule_ITA_214_3
+      { facts := [.isForPartXIII, .partIWouldRequireInclusionUnderS214_3] } = true := by
+  decide
+
+theorem cond_intl_214_3_not_part_xiii_fails :
+    evalRuleIntlCond rule_ITA_214_3
+      { facts := [.partIWouldRequireInclusionUnderS214_3] } = false := by
+  decide
+
+theorem cond_intl_214_3_no_part_i_inclusion_fails :
+    evalRuleIntlCond rule_ITA_214_3
+      { facts := [.isForPartXIII] } = false := by
+  decide
+
+-- 11. ITA-215-1 (s. 215(1)): Payer withholding and remittance duty
+theorem cond_intl_215_1_tax_payable_applies :
+    evalRuleIntlCond rule_ITA_215_1
+      { facts := [.payerPaysCreditsOrProvidesAmount, .taxPayableUnderPartXIII] } = true := by
+  decide
+
+theorem cond_intl_215_1_ignoring_carveouts_applies :
+    evalRuleIntlCond rule_ITA_215_1
+      { facts := [.payerPaysCreditsOrProvidesAmount, .taxWouldBePayableIgnoringS94_3_a_viiiAndS216_1_1] } = true := by
+  decide
+
+theorem cond_intl_215_1_no_payment_fails :
+    evalRuleIntlCond rule_ITA_215_1
+      { facts := [.taxPayableUnderPartXIII] } = false := by
+  decide
+
+theorem cond_intl_215_1_no_part_xiii_tax_fails :
+    evalRuleIntlCond rule_ITA_215_1
+      { facts := [.payerPaysCreditsOrProvidesAmount] } = false := by
+  decide
+
+-- 12. ITA-215-6 (s. 215(6)): Payer liability for failure to withhold
+theorem cond_intl_215_6_applies :
+    evalRuleIntlCond rule_ITA_215_6
+      { facts := [.payeeIsNonResident, .payerFailedToWithholdUnderS215] } = true := by
+  decide
+
+theorem cond_intl_215_6_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_215_6
+      { facts := [.payerFailedToWithholdUnderS215] } = false := by
+  decide
+
+theorem cond_intl_215_6_withheld_properly_fails :
+    evalRuleIntlCond rule_ITA_215_6
+      { facts := [.payeeIsNonResident] } = false := by
+  decide
+
+-- 13. ITA-216-1 (s. 216(1)): Elective Part I return on rent / timber royalties (24m or 6m with s. 216(4))
+theorem cond_intl_216_1_rent_no_undertaking_24m_applies :
+    evalRuleIntlCond rule_ITA_216_1
+      { monthsAfterYearEnd := 24
+        facts := [.payeeIsNonResident, .receivedCanadianRealPropertyRent, .filedPartIReturnInPrescribedForm] } = true := by
+  decide
+
+theorem cond_intl_216_1_timber_with_undertaking_6m_applies :
+    evalRuleIntlCond rule_ITA_216_1
+      { monthsAfterYearEnd := 6
+        facts := [.payeeIsNonResident, .receivedCanadianTimberRoyalty, .filedPartIReturnInPrescribedForm, .filedS216_4Undertaking] } = true := by
+  decide
+
+theorem cond_intl_216_1_timber_no_undertaking_24m_applies :
+    evalRuleIntlCond rule_ITA_216_1
+      { monthsAfterYearEnd := 24
+        facts := [.payeeIsNonResident, .receivedCanadianTimberRoyalty, .filedPartIReturnInPrescribedForm] } = true := by
+  decide
+
+theorem cond_intl_216_1_resident_payee_fails :
+    evalRuleIntlCond rule_ITA_216_1
+      { monthsAfterYearEnd := 6
+        facts := [.receivedCanadianRealPropertyRent, .filedPartIReturnInPrescribedForm] } = false := by
+  decide
+
+theorem cond_intl_216_1_neither_rent_nor_timber_fails :
+    evalRuleIntlCond rule_ITA_216_1
+      { monthsAfterYearEnd := 6
+        facts := [.payeeIsNonResident, .filedPartIReturnInPrescribedForm] } = false := by
+  decide
+
+theorem cond_intl_216_1_no_prescribed_return_fails :
+    evalRuleIntlCond rule_ITA_216_1
+      { monthsAfterYearEnd := 6
+        facts := [.payeeIsNonResident, .receivedCanadianRealPropertyRent] } = false := by
+  decide
+
+theorem cond_intl_216_1_undertaking_7m_too_late_fails :
+    evalRuleIntlCond rule_ITA_216_1
+      { monthsAfterYearEnd := 7
+        facts := [.payeeIsNonResident, .receivedCanadianRealPropertyRent, .filedPartIReturnInPrescribedForm, .filedS216_4Undertaking] } = false := by
+  decide
+
+theorem cond_intl_216_1_no_undertaking_25m_too_late_fails :
+    evalRuleIntlCond rule_ITA_216_1
+      { monthsAfterYearEnd := 25
+        facts := [.payeeIsNonResident, .receivedCanadianRealPropertyRent, .filedPartIReturnInPrescribedForm] } = false := by
+  decide
+
+-- 14. ITA-217-2 (s. 217(2)): Section 217 election on Canadian benefits (6m deadline)
+theorem cond_intl_217_2_at_6m_applies :
+    evalRuleIntlCond rule_ITA_217_2
+      { monthsAfterYearEnd := 6
+        facts := [.payeeIsNonResident, .hasS217CanadianBenefits, .filedPartIReturn, .electedS217InReturn] } = true := by
+  decide
+
+theorem cond_intl_217_2_resident_fails :
+    evalRuleIntlCond rule_ITA_217_2
+      { monthsAfterYearEnd := 6
+        facts := [.hasS217CanadianBenefits, .filedPartIReturn, .electedS217InReturn] } = false := by
+  decide
+
+theorem cond_intl_217_2_no_canadian_benefits_fails :
+    evalRuleIntlCond rule_ITA_217_2
+      { monthsAfterYearEnd := 6
+        facts := [.payeeIsNonResident, .filedPartIReturn, .electedS217InReturn] } = false := by
+  decide
+
+theorem cond_intl_217_2_no_return_fails :
+    evalRuleIntlCond rule_ITA_217_2
+      { monthsAfterYearEnd := 6
+        facts := [.payeeIsNonResident, .hasS217CanadianBenefits, .electedS217InReturn] } = false := by
+  decide
+
+theorem cond_intl_217_2_at_7m_too_late_fails :
+    evalRuleIntlCond rule_ITA_217_2
+      { monthsAfterYearEnd := 7
+        facts := [.payeeIsNonResident, .hasS217CanadianBenefits, .filedPartIReturn, .electedS217InReturn] } = false := by
+  decide
+
+theorem cond_intl_217_2_no_election_fails :
+    evalRuleIntlCond rule_ITA_217_2
+      { monthsAfterYearEnd := 6
+        facts := [.payeeIsNonResident, .hasS217CanadianBenefits, .filedPartIReturn] } = false := by
+  decide
+
+-- 15. ITA-218.3-2 (s. 218.3(2)): Part XIII.2 15% tax on assessable distribution
+theorem cond_intl_218_3_2_applies :
+    evalRuleIntlCond rule_ITA_218_3_2
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
+  decide
+
+theorem cond_intl_218_3_2_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2
+      { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2
+      { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
+  decide
+
+-- 16. ITA-90-1 (s. 90(1)): Foreign dividend inclusion
+theorem cond_intl_90_1_applies :
+    evalRuleIntlCond rule_ITA_90_1
+      { facts := [.taxpayerIsCanadianResident, .receivedDividendOnOwnedNonResidentCorpShare] } = true := by
+  decide
+
+theorem cond_intl_90_1_nonresident_taxpayer_fails :
+    evalRuleIntlCond rule_ITA_90_1
+      { facts := [.receivedDividendOnOwnedNonResidentCorpShare] } = false := by
+  decide
+
+theorem cond_intl_90_1_no_foreign_dividend_fails :
+    evalRuleIntlCond rule_ITA_90_1
+      { facts := [.taxpayerIsCanadianResident] } = false := by
+  decide
+
+-- 17. ITA-90-6 (s. 90(6)): Upstream loan inclusion
+theorem cond_intl_90_6_creditor_affiliate_applies :
+    evalRuleIntlCond rule_ITA_90_6
+      { facts := [.taxpayerIsCanadianResident, .specifiedDebtorReceivedLoanOrIndebted, .creditorIsForeignAffiliate] } = true := by
+  decide
+
+theorem cond_intl_90_6_creditor_partnership_applies :
+    evalRuleIntlCond rule_ITA_90_6
+      { facts := [.taxpayerIsCanadianResident, .specifiedDebtorReceivedLoanOrIndebted, .creditorIsPartnershipWithForeignAffiliateMember] } = true := by
+  decide
+
+theorem cond_intl_90_6_s15_2_carveout_fails :
+    evalRuleIntlCond rule_ITA_90_6
+      { facts := [.s15_2Applies, .taxpayerIsCanadianResident, .specifiedDebtorReceivedLoanOrIndebted, .creditorIsForeignAffiliate] } = false := by
+  decide
+
+theorem cond_intl_90_6_nonresident_taxpayer_fails :
+    evalRuleIntlCond rule_ITA_90_6
+      { facts := [.specifiedDebtorReceivedLoanOrIndebted, .creditorIsForeignAffiliate] } = false := by
+  decide
+
+theorem cond_intl_90_6_not_specified_debtor_fails :
+    evalRuleIntlCond rule_ITA_90_6
+      { facts := [.taxpayerIsCanadianResident, .creditorIsForeignAffiliate] } = false := by
+  decide
+
+theorem cond_intl_90_6_unrelated_creditor_fails :
+    evalRuleIntlCond rule_ITA_90_6
+      { facts := [.taxpayerIsCanadianResident, .specifiedDebtorReceivedLoanOrIndebted] } = false := by
+  decide
+
+-- 18. ITA-91-1 (s. 91(1)): FAPI inclusion
+theorem cond_intl_91_1_applies :
+    evalRuleIntlCond rule_ITA_91_1
+      { facts := [.taxpayerIsCanadianResident, .ownsShareOfCfa, .cfaYearEndsInTaxpayerYear] } = true := by
+  decide
+
+theorem cond_intl_91_1_nonresident_taxpayer_fails :
+    evalRuleIntlCond rule_ITA_91_1
+      { facts := [.ownsShareOfCfa, .cfaYearEndsInTaxpayerYear] } = false := by
+  decide
+
+theorem cond_intl_91_1_not_cfa_share_fails :
+    evalRuleIntlCond rule_ITA_91_1
+      { facts := [.taxpayerIsCanadianResident, .cfaYearEndsInTaxpayerYear] } = false := by
+  decide
+
+theorem cond_intl_91_1_cfa_year_not_ending_fails :
+    evalRuleIntlCond rule_ITA_91_1
+      { facts := [.taxpayerIsCanadianResident, .ownsShareOfCfa] } = false := by
+  decide
+
+-- 19. ITA-91-4 (s. 91(4)): Foreign accrual tax deduction (current or 5 preceding years)
+theorem cond_intl_91_4_current_year_applies :
+    evalRuleIntlCond rule_ITA_91_4
+      { fapiInclusionYearsAgo := 0, facts := [.hasS91_1IncomeInclusion] } = true := by
+  decide
+
+theorem cond_intl_91_4_fifth_preceding_year_applies :
+    evalRuleIntlCond rule_ITA_91_4
+      { fapiInclusionYearsAgo := 5, facts := [.hasS91_1IncomeInclusion] } = true := by
+  decide
+
+theorem cond_intl_91_4_no_s91_1_inclusion_fails :
+    evalRuleIntlCond rule_ITA_91_4
+      { fapiInclusionYearsAgo := 0, facts := [] } = false := by
+  decide
+
+theorem cond_intl_91_4_sixth_preceding_year_fails :
+    evalRuleIntlCond rule_ITA_91_4
+      { fapiInclusionYearsAgo := 6, facts := [.hasS91_1IncomeInclusion] } = false := by
+  decide
+
+-- 20. ITA-91-5 (s. 91(5)): Previously taxed FAPI deduction on taxable-surplus dividend
+theorem cond_intl_91_5_applies :
+    evalRuleIntlCond rule_ITA_91_5
+      { surplusBucket := .taxableSurplus
+        facts := [.taxpayerIsCanadianResident, .receivedDividendOnCurrentOrFormerCfaShare] } = true := by
+  decide
+
+theorem cond_intl_91_5_nonresident_fails :
+    evalRuleIntlCond rule_ITA_91_5
+      { surplusBucket := .taxableSurplus
+        facts := [.receivedDividendOnCurrentOrFormerCfaShare] } = false := by
+  decide
+
+theorem cond_intl_91_5_not_cfa_dividend_fails :
+    evalRuleIntlCond rule_ITA_91_5
+      { surplusBucket := .taxableSurplus
+        facts := [.taxpayerIsCanadianResident] } = false := by
+  decide
+
+theorem cond_intl_91_5_exempt_surplus_fails :
+    evalRuleIntlCond rule_ITA_91_5
+      { surplusBucket := .exemptSurplus
+        facts := [.taxpayerIsCanadianResident, .receivedDividendOnCurrentOrFormerCfaShare] } = false := by
+  decide
+
+-- 21. ITA-92-1 (s. 92(1)): ACB adjustment of foreign affiliate shares
+theorem cond_intl_92_1_applies :
+    evalRuleIntlCond rule_ITA_92_1
+      { facts := [.taxpayerIsCanadianResident, .ownsShareOfForeignAffiliate] } = true := by
+  decide
+
+theorem cond_intl_92_1_nonresident_fails :
+    evalRuleIntlCond rule_ITA_92_1
+      { facts := [.ownsShareOfForeignAffiliate] } = false := by
+  decide
+
+theorem cond_intl_92_1_not_fa_share_fails :
+    evalRuleIntlCond rule_ITA_92_1
+      { facts := [.taxpayerIsCanadianResident] } = false := by
+  decide
+
+-- 22. ITA-93-1 (s. 93(1)): Dividend election on foreign affiliate share disposition
+theorem cond_intl_93_1_disposed_by_canadian_corp_applies :
+    evalRuleIntlCond rule_ITA_93_1
+      { facts := [.taxpayerIsCanadianResidentCorp, .foreignAffiliateShareDisposedByCanadianCorp, .electedS93_1InPrescribedManner, .electedAmountNotExceedingGain] } = true := by
+  decide
+
+theorem cond_intl_93_1_disposed_by_another_fa_applies :
+    evalRuleIntlCond rule_ITA_93_1
+      { facts := [.taxpayerIsCanadianResidentCorp, .foreignAffiliateShareDisposedByAnotherForeignAffiliate, .electedS93_1InPrescribedManner, .electedAmountNotExceedingGain] } = true := by
+  decide
+
+theorem cond_intl_93_1_not_canadian_corp_fails :
+    evalRuleIntlCond rule_ITA_93_1
+      { facts := [.foreignAffiliateShareDisposedByCanadianCorp, .electedS93_1InPrescribedManner, .electedAmountNotExceedingGain] } = false := by
+  decide
+
+theorem cond_intl_93_1_no_qualifying_disposer_fails :
+    evalRuleIntlCond rule_ITA_93_1
+      { facts := [.taxpayerIsCanadianResidentCorp, .electedS93_1InPrescribedManner, .electedAmountNotExceedingGain] } = false := by
+  decide
+
+theorem cond_intl_93_1_no_election_fails :
+    evalRuleIntlCond rule_ITA_93_1
+      { facts := [.taxpayerIsCanadianResidentCorp, .foreignAffiliateShareDisposedByCanadianCorp, .electedAmountNotExceedingGain] } = false := by
+  decide
+
+theorem cond_intl_93_1_elected_exceeds_gain_fails :
+    evalRuleIntlCond rule_ITA_93_1
+      { facts := [.taxpayerIsCanadianResidentCorp, .foreignAffiliateShareDisposedByCanadianCorp, .electedS93_1InPrescribedManner] } = false := by
+  decide
+
+-- 23. ITA-113-1-AD (s. 113(1)(a),(d)): Exempt & pre-acquisition surplus deductions
+theorem cond_intl_113_1_ad_exempt_applies :
+    evalRuleIntlCond rule_ITA_113_1_AD
+      { surplusBucket := .exemptSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare] } = true := by
+  decide
+
+theorem cond_intl_113_1_ad_pre_acquisition_applies :
+    evalRuleIntlCond rule_ITA_113_1_AD
+      { surplusBucket := .preAcquisitionSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare] } = true := by
+  decide
+
+theorem cond_intl_113_1_ad_not_canadian_corp_fails :
+    evalRuleIntlCond rule_ITA_113_1_AD
+      { surplusBucket := .exemptSurplus
+        facts := [.receivedDividendOnOwnedForeignAffiliateShare] } = false := by
+  decide
+
+theorem cond_intl_113_1_ad_no_fa_dividend_fails :
+    evalRuleIntlCond rule_ITA_113_1_AD
+      { surplusBucket := .exemptSurplus
+        facts := [.taxpayerIsCanadianResidentCorp] } = false := by
+  decide
+
+theorem cond_intl_113_1_ad_taxable_surplus_fails :
+    evalRuleIntlCond rule_ITA_113_1_AD
+      { surplusBucket := .taxableSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare] } = false := by
+  decide
+
+-- 24. ITA-113-1-A1 (s. 113(1)(a.1)): Hybrid surplus deduction
+theorem cond_intl_113_1_a1_applies :
+    evalRuleIntlCond rule_ITA_113_1_A1
+      { surplusBucket := .hybridSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare] } = true := by
+  decide
+
+theorem cond_intl_113_1_a1_not_canadian_corp_fails :
+    evalRuleIntlCond rule_ITA_113_1_A1
+      { surplusBucket := .hybridSurplus
+        facts := [.receivedDividendOnOwnedForeignAffiliateShare] } = false := by
+  decide
+
+theorem cond_intl_113_1_a1_no_fa_dividend_fails :
+    evalRuleIntlCond rule_ITA_113_1_A1
+      { surplusBucket := .hybridSurplus
+        facts := [.taxpayerIsCanadianResidentCorp] } = false := by
+  decide
+
+theorem cond_intl_113_1_a1_exempt_surplus_fails :
+    evalRuleIntlCond rule_ITA_113_1_A1
+      { surplusBucket := .exemptSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare] } = false := by
+  decide
+
+-- 25. ITA-113-1-B (s. 113(1)(b)): Taxable surplus UFT deduction
+theorem cond_intl_113_1_b_applies :
+    evalRuleIntlCond rule_ITA_113_1_B
+      { surplusBucket := .taxableSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare] } = true := by
+  decide
+
+theorem cond_intl_113_1_b_not_canadian_corp_fails :
+    evalRuleIntlCond rule_ITA_113_1_B
+      { surplusBucket := .taxableSurplus
+        facts := [.receivedDividendOnOwnedForeignAffiliateShare] } = false := by
+  decide
+
+theorem cond_intl_113_1_b_no_fa_dividend_fails :
+    evalRuleIntlCond rule_ITA_113_1_B
+      { surplusBucket := .taxableSurplus
+        facts := [.taxpayerIsCanadianResidentCorp] } = false := by
+  decide
+
+theorem cond_intl_113_1_b_no_surplus_fails :
+    evalRuleIntlCond rule_ITA_113_1_B
+      { surplusBucket := .noSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare] } = false := by
+  decide
+
+-- 26. ITA-113-1-C (s. 113(1)(c)): Taxable surplus NBIT deduction
+theorem cond_intl_113_1_c_applies :
+    evalRuleIntlCond rule_ITA_113_1_C
+      { surplusBucket := .taxableSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare, .paidNonBusinessIncomeTaxOnTaxableSurplusDividend] } = true := by
+  decide
+
+theorem cond_intl_113_1_c_not_canadian_corp_fails :
+    evalRuleIntlCond rule_ITA_113_1_C
+      { surplusBucket := .taxableSurplus
+        facts := [.receivedDividendOnOwnedForeignAffiliateShare, .paidNonBusinessIncomeTaxOnTaxableSurplusDividend] } = false := by
+  decide
+
+theorem cond_intl_113_1_c_no_fa_dividend_fails :
+    evalRuleIntlCond rule_ITA_113_1_C
+      { surplusBucket := .taxableSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .paidNonBusinessIncomeTaxOnTaxableSurplusDividend] } = false := by
+  decide
+
+theorem cond_intl_113_1_c_hybrid_surplus_fails :
+    evalRuleIntlCond rule_ITA_113_1_C
+      { surplusBucket := .hybridSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare, .paidNonBusinessIncomeTaxOnTaxableSurplusDividend] } = false := by
+  decide
+
+theorem cond_intl_113_1_c_no_nbit_paid_fails :
+    evalRuleIntlCond rule_ITA_113_1_C
+      { surplusBucket := .taxableSurplus
+        facts := [.taxpayerIsCanadianResidentCorp, .receivedDividendOnOwnedForeignAffiliateShare] } = false := by
   decide
 
 end CaLaw.Rules.International

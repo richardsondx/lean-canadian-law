@@ -23,10 +23,26 @@ Marked gaps, stated once here and again in the rules they touch:
   estate is also left by s. 68(1) to the directive. It is carried
   in prose, not as a formula.
 - "Prescribed" manners, forms and procedures (the General Rules
-  and directives) are named, not encoded.
+  and directives) are named, not encoded. The lifted fact
+  `inPrescribedForm` records only whether the request is in
+  that form. The form's contents stay unencoded.
 - Related persons (s. 4(2)), used by s. 68(11), and the s. 2
   actor terms (trustee, official receiver, Superintendent,
   creditor, court) are named, not encoded.
+- First lift slice (claim #808, stmt-2b126e6f): nine rules
+  carry an InsolvencyCond beside their prose. The other
+  nineteen rules stay prose, recorded below as marked debt.
+  "Without delay" in s. 68(6) is a fact, not a day count the
+  Act does not state. The 30-day and five-day periods in
+  s. 68(7) count whole days after the reference day and do
+  not count that day. The Interpretation Act's holiday
+  extension of those periods is not encoded.
+- The claim's parenthetical calls BIA-2-DOB the date of the
+  initial bankruptcy event. The rule, its quote and the three
+  events are the s. 2 definition of the date of the bankruptcy.
+  The date of the initial bankruptcy event is a different
+  s. 2 term and is not this rule. That misnomer is left as
+  found.
 
 This tool is the checker and the renderer, not the encoder. Same
 checks and rendering as tools/rules_cwb.py:
@@ -870,6 +886,469 @@ INTERACTIONS = [
 ]
 
 
+# First lift slice. Each value is an InsolvencyCond. Prose
+# conditions on these rules stay in `conditions`. The other
+# nineteen rules are not in this map and render insolvencyCond := none.
+def _and(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"and": [p, out]}
+    return out
+
+
+def _or(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"or": [p, out]}
+    return out
+
+
+def fact(name):
+    return {"fact": name}
+
+
+FACTS = {
+    "bankruptcyOrderGranted",
+    "assignmentFiled",
+    "assignmentDeemed",
+    "earnedOrReceivedBetweenBankruptcyAndDischarge",
+    "revenueOfWhateverNature",
+    "wrongfulDismissalDamages",
+    "payEquitySettlement",
+    "workersCompensationAmount",
+    "giftLegacyInheritanceOrOtherWindfall",
+    "trusteeFixedAnotherAmountUnder68_5_1",
+    "trusteeAndBankruptNotInAgreement",
+    "sentWithoutDelay",
+    "inPrescribedForm",
+    "trusteeInformedCreditorOfFixedAmount",
+    "creditorRequestedMediation",
+    "trusteeSentMediationRequest",
+    "officialReceiverRequestedApplication",
+    "trusteeHasNotImplementedRecommendationUnder68_5",
+    "bankruptEntitledToReceiveMoneyFromPerson",
+    "orderServedUnder68_13",
+    "bankruptIndividualRequiredToPayEstate",
+    "oppositionToAutomaticDischargeFiled",
+    "onDayWouldHaveBeenAutomaticallyDischarged",
+}
+
+# s. 2 "date of the bankruptcy": the date of one of the three events.
+DOB = _or(
+    fact("bankruptcyOrderGranted"),
+    fact("assignmentFiled"),
+    fact("assignmentDeemed"))
+
+# s. 68(2) "total income": a revenue earned or received in the
+# bankruptcy-to-discharge period, including the three named classes,
+# and not a gift, legacy, inheritance or other windfall received in
+# that period. The "despite paragraphs 67(1)(b) and (b.3)" words are
+# the rule's notwithstanding edges, not a further leaf.
+TOTAL_INCOME = _and(
+    fact("earnedOrReceivedBetweenBankruptcyAndDischarge"),
+    {"not": fact("giftLegacyInheritanceOrOtherWindfall")},
+    _or(
+        fact("revenueOfWhateverNature"),
+        fact("wrongfulDismissalDamages"),
+        fact("payEquitySettlement"),
+        fact("workersCompensationAmount")))
+
+# s. 68(6): the duty arises if the trustee and the bankrupt are not
+# in agreement. "Without delay" and "in the prescribed form" are how
+# the trustee must send the request, not conditions of the duty.
+# They stay prose. The form's contents are not encoded.
+MEDIATION_TRUSTEE = fact("trusteeAndBankruptNotInAgreement")
+
+# s. 68(7): the duty arises on a creditor's request made within 30
+# days after the day the trustee informed the creditor. Day 0 is
+# that day and does not count. The trustee's five-day sending
+# window and the prescribed form are how the duty is performed,
+# not conditions of it; the five-day comparison is decided on its
+# own leaf, below, and is not conjoined here.
+MEDIATION_CREDITOR = _and(
+    fact("trusteeInformedCreditorOfFixedAmount"),
+    fact("creditorRequestedMediation"),
+    {"withinDaysAfterTrusteeInformed": 30})
+
+# s. 68(10), the "shall" limb only: the official receiver requests
+# the application, and only in paragraph (a).
+COURT_DUTY = _and(
+    fact("officialReceiverRequestedApplication"),
+    fact("trusteeHasNotImplementedRecommendationUnder68_5"))
+
+# s. 68(16), the cessation, not the saving in the same subsection.
+CESSATION = _and(
+    fact("bankruptIndividualRequiredToPayEstate"),
+    fact("oppositionToAutomaticDischargeFiled"),
+    fact("onDayWouldHaveBeenAutomaticallyDischarged"))
+
+CONDS = {
+    "BIA-2-DOB": DOB,
+    "BIA-68-2-TI": TOTAL_INCOME,
+    "BIA-68-5.1-b": fact("trusteeFixedAnotherAmountUnder68_5_1"),
+    "BIA-68-6": MEDIATION_TRUSTEE,
+    "BIA-68-7": MEDIATION_CREDITOR,
+    "BIA-68-10-D": COURT_DUTY,
+    "BIA-68-13": fact("bankruptEntitledToReceiveMoneyFromPerson"),
+    # s. 68(13) "and, in such case": served on a person from whom
+    # the bankrupt is entitled to receive money.
+    "BIA-68-13-a": _and(
+        fact("bankruptEntitledToReceiveMoneyFromPerson"),
+        fact("orderServedUnder68_13")),
+    "BIA-68-16": CESSATION,
+}
+
+LIFTED = list(CONDS)
+
+DAY_NODES = {
+    "withinDaysAfterTrusteeInformed",
+    "withinDaysAfterThirtyDayPeriodEnds",
+}
+
+
+def check_icond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed insolvency cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared insolvency fact {v!r}")
+    elif k in DAY_NODES:
+        if isinstance(v, bool) or not isinstance(v, int) or v <= 0:
+            failures.append(f"{rid}: bad day bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_icond(v[0], rid, failures)
+        check_icond(v[1], rid, failures)
+    elif k == "not":
+        check_icond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown insolvency cond node {k!r}")
+
+
+def render_icond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"InsolvencyCond.fact .{v}"
+    if k in DAY_NODES:
+        return f"InsolvencyCond.{k} {v}"
+    if k in ("and", "or"):
+        return (f"InsolvencyCond.{k} ({render_icond(v[0])}) "
+                f"({render_icond(v[1])})")
+    if k == "not":
+        return f"InsolvencyCond.not ({render_icond(v)})"
+    raise ValueError(f"unknown insolvency cond node {k!r}")
+
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted insolvency condition holds of a
+    matter; false where the rule carries no lifted condition. -/
+def insolvencyCondHolds (r : Rule) (m : InsolvencyMatter) : Bool :=
+  match r.insolvencyCond with
+  | some c => evalInsolvencyCond m c
+  | none => false
+'''
+
+# Bool fields of InsolvencyMatter, in structure order. Day counts
+# are separate. A field omitted from a sample is false, and a day
+# count omitted is zero (the reference day, which is not "after").
+MATTER_BOOLS = [
+    "bankruptcyOrderGranted",
+    "assignmentFiled",
+    "assignmentDeemed",
+    "earnedOrReceivedBetweenBankruptcyAndDischarge",
+    "revenueOfWhateverNature",
+    "wrongfulDismissalDamages",
+    "payEquitySettlement",
+    "workersCompensationAmount",
+    "giftLegacyInheritanceOrOtherWindfall",
+    "trusteeFixedAnotherAmountUnder68_5_1",
+    "trusteeAndBankruptNotInAgreement",
+    "sentWithoutDelay",
+    "inPrescribedForm",
+    "trusteeInformedCreditorOfFixedAmount",
+    "creditorRequestedMediation",
+    "trusteeSentMediationRequest",
+    "officialReceiverRequestedApplication",
+    "trusteeHasNotImplementedRecommendationUnder68_5",
+    "bankruptEntitledToReceiveMoneyFromPerson",
+    "orderServedUnder68_13",
+    "bankruptIndividualRequiredToPayEstate",
+    "oppositionToAutomaticDischargeFiled",
+    "onDayWouldHaveBeenAutomaticallyDischarged",
+]
+
+
+def M(name, **kw):
+    unknown = set(kw) - set(MATTER_BOOLS) - {
+        "daysAfterTrusteeInformedCreditor",
+        "daysAfterThirtyDayPeriodEnds"}
+    if unknown:
+        raise ValueError(f"{name}: unknown matter fields {sorted(unknown)}")
+    return (name, kw)
+
+
+def render_matter(name, kw):
+    def b(field):
+        return "true" if kw.get(field) else "false"
+
+    d_info = kw.get("daysAfterTrusteeInformedCreditor", 0)
+    d_end = kw.get("daysAfterThirtyDayPeriodEnds", 0)
+    bools = ", ".join(f"{field} := {b(field)}" for field in MATTER_BOOLS)
+    return (f"def {name} : InsolvencyMatter :=\n"
+            f"  {{ daysAfterTrusteeInformedCreditor := {d_info}, "
+            f"daysAfterThirtyDayPeriodEnds := {d_end},\n"
+            f"    {bools} }}")
+
+
+# The creditor-mediation facts other than the two day counts.
+_M7 = dict(
+    trusteeInformedCreditorOfFixedAmount=True,
+    creditorRequestedMediation=True,
+    trusteeSentMediationRequest=True,
+    inPrescribedForm=True,
+)
+
+MATTERS = [
+    M("m_dob_order", bankruptcyOrderGranted=True),
+    M("m_dob_assignment", assignmentFiled=True),
+    M("m_dob_deemed", assignmentDeemed=True),
+    M("m_dob_both", bankruptcyOrderGranted=True, assignmentFiled=True),
+    M("m_none"),
+    M("m_ti_wages",
+      earnedOrReceivedBetweenBankruptcyAndDischarge=True,
+      revenueOfWhateverNature=True),
+    M("m_ti_wrongful",
+      earnedOrReceivedBetweenBankruptcyAndDischarge=True,
+      wrongfulDismissalDamages=True),
+    M("m_ti_pay_equity",
+      earnedOrReceivedBetweenBankruptcyAndDischarge=True,
+      payEquitySettlement=True),
+    M("m_ti_wcb",
+      earnedOrReceivedBetweenBankruptcyAndDischarge=True,
+      workersCompensationAmount=True),
+    M("m_ti_gift",
+      earnedOrReceivedBetweenBankruptcyAndDischarge=True,
+      revenueOfWhateverNature=True,
+      giftLegacyInheritanceOrOtherWindfall=True),
+    M("m_ti_wcb_windfall",
+      earnedOrReceivedBetweenBankruptcyAndDischarge=True,
+      workersCompensationAmount=True,
+      giftLegacyInheritanceOrOtherWindfall=True),
+    M("m_ti_outside", revenueOfWhateverNature=True),
+    M("m_ti_wrongful_outside", wrongfulDismissalDamages=True),
+    M("m_ti_not_revenue",
+      earnedOrReceivedBetweenBankruptcyAndDischarge=True),
+    M("m_51b_fixed", trusteeFixedAnotherAmountUnder68_5_1=True),
+    M("m_6_yes",
+      trusteeAndBankruptNotInAgreement=True,
+      sentWithoutDelay=True,
+      inPrescribedForm=True),
+    M("m_6_agree", sentWithoutDelay=True, inPrescribedForm=True),
+    M("m_6_not_prompt",
+      trusteeAndBankruptNotInAgreement=True,
+      inPrescribedForm=True),
+    M("m_6_no_form",
+      trusteeAndBankruptNotInAgreement=True,
+      sentWithoutDelay=True),
+    M("m_7_in", daysAfterTrusteeInformedCreditor=30,
+      daysAfterThirtyDayPeriodEnds=5, **_M7),
+    M("m_7_day31", daysAfterTrusteeInformedCreditor=31,
+      daysAfterThirtyDayPeriodEnds=5, **_M7),
+    M("m_7_day6", daysAfterTrusteeInformedCreditor=30,
+      daysAfterThirtyDayPeriodEnds=6, **_M7),
+    M("m_7_request_day0", daysAfterTrusteeInformedCreditor=0,
+      daysAfterThirtyDayPeriodEnds=5, **_M7),
+    M("m_7_send_day0", daysAfterTrusteeInformedCreditor=30,
+      daysAfterThirtyDayPeriodEnds=0, **_M7),
+    M("m_7_day1", daysAfterTrusteeInformedCreditor=1,
+      daysAfterThirtyDayPeriodEnds=1, **_M7),
+    M("m_7_no_request", daysAfterTrusteeInformedCreditor=30,
+      daysAfterThirtyDayPeriodEnds=5,
+      trusteeInformedCreditorOfFixedAmount=True,
+      trusteeSentMediationRequest=True,
+      inPrescribedForm=True),
+    M("m_7_not_informed", daysAfterTrusteeInformedCreditor=30,
+      daysAfterThirtyDayPeriodEnds=5,
+      creditorRequestedMediation=True,
+      trusteeSentMediationRequest=True,
+      inPrescribedForm=True),
+    M("m_7_not_sent", daysAfterTrusteeInformedCreditor=30,
+      daysAfterThirtyDayPeriodEnds=5,
+      trusteeInformedCreditorOfFixedAmount=True,
+      creditorRequestedMediation=True,
+      inPrescribedForm=True),
+    M("m_7_no_form", daysAfterTrusteeInformedCreditor=30,
+      daysAfterThirtyDayPeriodEnds=5,
+      trusteeInformedCreditorOfFixedAmount=True,
+      creditorRequestedMediation=True,
+      trusteeSentMediationRequest=True),
+    M("m_10d_yes",
+      officialReceiverRequestedApplication=True,
+      trusteeHasNotImplementedRecommendationUnder68_5=True),
+    M("m_10d_no_request",
+      trusteeHasNotImplementedRecommendationUnder68_5=True),
+    M("m_10d_implemented", officialReceiverRequestedApplication=True),
+    M("m_13_payor", bankruptEntitledToReceiveMoneyFromPerson=True),
+    M("m_13a_served_not_payor", orderServedUnder68_13=True),
+    M("m_13a_both",
+      bankruptEntitledToReceiveMoneyFromPerson=True,
+      orderServedUnder68_13=True),
+    M("m_16_yes",
+      bankruptIndividualRequiredToPayEstate=True,
+      oppositionToAutomaticDischargeFiled=True,
+      onDayWouldHaveBeenAutomaticallyDischarged=True),
+    M("m_16_no_opposition",
+      bankruptIndividualRequiredToPayEstate=True,
+      onDayWouldHaveBeenAutomaticallyDischarged=True),
+    M("m_16_not_required",
+      oppositionToAutomaticDischargeFiled=True,
+      onDayWouldHaveBeenAutomaticallyDischarged=True),
+    M("m_16_not_the_day",
+      bankruptIndividualRequiredToPayEstate=True,
+      oppositionToAutomaticDischargeFiled=True),
+]
+
+# (theorem, matter, rule id, expected). Every lifted condition is
+# decided both ways. The 30-day and five-day deadlines are decided
+# on the included boundary, the next day, the reference day, and
+# the first day after it.
+COND_CASES = [
+    ("cond_dob_order", "m_dob_order", "BIA-2-DOB", True),
+    ("cond_dob_assignment", "m_dob_assignment", "BIA-2-DOB", True),
+    ("cond_dob_deemed", "m_dob_deemed", "BIA-2-DOB", True),
+    ("cond_dob_both", "m_dob_both", "BIA-2-DOB", True),
+    ("cond_dob_none", "m_none", "BIA-2-DOB", False),
+    ("cond_ti_wages", "m_ti_wages", "BIA-68-2-TI", True),
+    ("cond_ti_wrongful", "m_ti_wrongful", "BIA-68-2-TI", True),
+    ("cond_ti_pay_equity", "m_ti_pay_equity", "BIA-68-2-TI", True),
+    ("cond_ti_wcb", "m_ti_wcb", "BIA-68-2-TI", True),
+    ("cond_ti_gift", "m_ti_gift", "BIA-68-2-TI", False),
+    ("cond_ti_wcb_windfall", "m_ti_wcb_windfall", "BIA-68-2-TI", False),
+    ("cond_ti_outside", "m_ti_outside", "BIA-68-2-TI", False),
+    ("cond_ti_wrongful_outside", "m_ti_wrongful_outside", "BIA-68-2-TI", False),
+    ("cond_ti_not_revenue", "m_ti_not_revenue", "BIA-68-2-TI", False),
+    ("cond_51b_fixed", "m_51b_fixed", "BIA-68-5.1-b", True),
+    ("cond_51b_not_fixed", "m_none", "BIA-68-5.1-b", False),
+    ("cond_6_yes", "m_6_yes", "BIA-68-6", True),
+    ("cond_6_agree", "m_6_agree", "BIA-68-6", False),
+    # Manner of performance does not defeat the trigger.
+    ("cond_6_not_prompt", "m_6_not_prompt", "BIA-68-6", True),
+    ("cond_6_no_form", "m_6_no_form", "BIA-68-6", True),
+    ("cond_68_7_day30", "m_7_in", "BIA-68-7", True),
+    ("cond_68_7_day31", "m_7_day31", "BIA-68-7", False),
+    # A late send is a breach, not a failure of the triggering request.
+    ("cond_68_7_day6_still_triggered", "m_7_day6", "BIA-68-7", True),
+    ("cond_68_7_request_day0", "m_7_request_day0", "BIA-68-7", False),
+    ("cond_68_7_send_day0_still_triggered", "m_7_send_day0", "BIA-68-7", True),
+    ("cond_68_7_day1", "m_7_day1", "BIA-68-7", True),
+    ("cond_68_7_no_request", "m_7_no_request", "BIA-68-7", False),
+    ("cond_68_7_not_informed", "m_7_not_informed", "BIA-68-7", False),
+    ("cond_68_7_not_sent_still_triggered", "m_7_not_sent", "BIA-68-7", True),
+    ("cond_68_7_no_form_still_triggered", "m_7_no_form", "BIA-68-7", True),
+    ("cond_10d_yes", "m_10d_yes", "BIA-68-10-D", True),
+    ("cond_10d_no_request", "m_10d_no_request", "BIA-68-10-D", False),
+    ("cond_10d_implemented", "m_10d_implemented", "BIA-68-10-D", False),
+    ("cond_13_payor", "m_13_payor", "BIA-68-13", True),
+    ("cond_13_not_payor", "m_none", "BIA-68-13", False),
+    ("cond_13a_served_and_payor", "m_13a_both", "BIA-68-13-a", True),
+    ("cond_13a_served_not_payor", "m_13a_served_not_payor", "BIA-68-13-a", False),
+    ("cond_13a_payor_not_served", "m_13_payor", "BIA-68-13-a", False),
+    ("cond_13a_not_served", "m_none", "BIA-68-13-a", False),
+    ("cond_16_yes", "m_16_yes", "BIA-68-16", True),
+    ("cond_16_no_opposition", "m_16_no_opposition", "BIA-68-16", False),
+    ("cond_16_not_required", "m_16_not_required", "BIA-68-16", False),
+    ("cond_16_not_the_day", "m_16_not_the_day", "BIA-68-16", False),
+]
+
+# The five-day sending window is the trustee's performance deadline
+# in s. 68(7), not a condition of the duty. It is decided here, both
+# ways, including day 0, day 1, day 5 and day 6. The 30-day trigger
+# is decided the same way on its own leaf as well as on the rule.
+DEADLINE_CASES = [
+    ("cond_deadline_30_in", "m_7_in",
+     "withinDaysAfterTrusteeInformed", 30, True),
+    ("cond_deadline_30_out", "m_7_day31",
+     "withinDaysAfterTrusteeInformed", 30, False),
+    ("cond_deadline_30_day0", "m_7_request_day0",
+     "withinDaysAfterTrusteeInformed", 30, False),
+    ("cond_deadline_30_day1", "m_7_day1",
+     "withinDaysAfterTrusteeInformed", 30, True),
+    ("cond_deadline_5_in", "m_7_in",
+     "withinDaysAfterThirtyDayPeriodEnds", 5, True),
+    ("cond_deadline_5_out", "m_7_day6",
+     "withinDaysAfterThirtyDayPeriodEnds", 5, False),
+    ("cond_deadline_5_day0", "m_7_send_day0",
+     "withinDaysAfterThirtyDayPeriodEnds", 5, False),
+    ("cond_deadline_5_day1", "m_7_day1",
+     "withinDaysAfterThirtyDayPeriodEnds", 5, True),
+]
+
+
+def check_lift(ids, failures):
+    """The slice lifts exactly the nine claimed rules, each decided
+    both ways, with the stated deadline boundaries."""
+    if set(CONDS) != set(LIFTED):
+        failures.append("CONDS and LIFTED disagree")
+    unknown = [rid for rid in CONDS if rid not in ids]
+    if unknown:
+        failures.append(f"lifted ids not in the block: {unknown}")
+    matters = {name: kw for name, kw in MATTERS}
+    if len(matters) != len(MATTERS):
+        failures.append("duplicate matter names")
+    seen = {}
+    for name, matter, rid, expected in COND_CASES:
+        if rid not in CONDS:
+            failures.append(f"{name}: rule {rid} is not lifted")
+        if matter not in matters:
+            failures.append(f"{name}: unknown matter {matter}")
+        seen.setdefault(rid, set()).add(bool(expected))
+    for rid in LIFTED:
+        if seen.get(rid) != {True, False}:
+            failures.append(f"{rid}: not decided both ways")
+    # The rule's own condition is the 30-day triggering request.
+    # The five-day sending window is decided on its own leaf.
+    trigger = {
+        "cond_68_7_day30": (30, True),
+        "cond_68_7_day31": (31, False),
+        "cond_68_7_request_day0": (0, False),
+        "cond_68_7_day1": (1, True),
+    }
+    by_name = {name: (matter, expected) for name, matter, _, expected in COND_CASES}
+    for name, (d_info, expected) in trigger.items():
+        matter, got = by_name[name]
+        kw = matters[matter]
+        if kw.get("daysAfterTrusteeInformedCreditor", 0) != d_info:
+            failures.append(f"{name}: informing-day count is not {d_info}")
+        if bool(got) != expected:
+            failures.append(f"{name}: expected {expected}")
+    leaves = {name: (matter, ctor, n, expected)
+              for name, matter, ctor, n, expected in DEADLINE_CASES}
+    for name, (d_info, d_end, ctor, expected) in {
+            "cond_deadline_30_in": (30, 5, "withinDaysAfterTrusteeInformed", True),
+            "cond_deadline_30_out": (31, 5, "withinDaysAfterTrusteeInformed", False),
+            "cond_deadline_30_day0": (0, 5, "withinDaysAfterTrusteeInformed", False),
+            "cond_deadline_30_day1": (1, 1, "withinDaysAfterTrusteeInformed", True),
+            "cond_deadline_5_in": (30, 5, "withinDaysAfterThirtyDayPeriodEnds", True),
+            "cond_deadline_5_out": (30, 6, "withinDaysAfterThirtyDayPeriodEnds", False),
+            "cond_deadline_5_day0": (30, 0, "withinDaysAfterThirtyDayPeriodEnds", False),
+            "cond_deadline_5_day1": (1, 1, "withinDaysAfterThirtyDayPeriodEnds", True),
+            }.items():
+        matter, got_ctor, got_n, got = leaves[name]
+        kw = matters[matter]
+        if kw.get("daysAfterTrusteeInformedCreditor", 0) != d_info:
+            failures.append(f"{name}: informing-day count is not {d_info}")
+        if kw.get("daysAfterThirtyDayPeriodEnds", 0) != d_end:
+            failures.append(f"{name}: period-end day count is not {d_end}")
+        if got_ctor != ctor or got_n != (30 if "30" in name else 5):
+            failures.append(f"{name}: wrong day-count leaf")
+        if bool(got) != expected:
+            failures.append(f"{name}: expected {expected}")
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_bia-surplus-income.py from its "
@@ -878,6 +1357,21 @@ def render(rules, labels, definition_ids, path):
                  "bia-surplus-income")
     lines.append("-- (s. 68 in full, and the s. 2 definition of the date of "
                  "the bankruptcy).")
+    lines.append("-- First lift slice (claim #808): BIA-2-DOB, BIA-68-2-TI,")
+    lines.append("-- BIA-68-5.1-b, BIA-68-6, BIA-68-7, BIA-68-10-D, BIA-68-13,")
+    lines.append("-- BIA-68-13-a and BIA-68-16 also carry an InsolvencyCond.")
+    lines.append("-- On BIA-68-6 and BIA-68-7 the manner of the duty stays")
+    lines.append("-- prose: without delay, the prescribed form, and the")
+    lines.append("-- five-day sending window. That window is decided on its")
+    lines.append("-- own day-count leaf (day 0 out, day 5 in, day 6 out).")
+    lines.append("-- The other 19 rules (45 prose condition entries) stay")
+    lines.append("-- prose only, recorded as marked debt: BIA-68-1,")
+    lines.append("-- BIA-68-2-SI, BIA-68-3, BIA-68-4-a-i, BIA-68-4-a-ii,")
+    lines.append("-- BIA-68-4-a-iii, BIA-68-4-b, BIA-68-5, BIA-68-5.1,")
+    lines.append("-- BIA-68-5.1-a, BIA-68-8, BIA-68-9, BIA-68-10, BIA-68-11,")
+    lines.append("-- BIA-68-12, BIA-68-13-b, BIA-68-14, BIA-68-15, BIA-68-16-S.")
+    lines.append("-- Open findings #378, #739 and #740 sit on those debt")
+    lines.append("-- rules and are not fixed here.")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")
@@ -929,7 +1423,12 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    insolvencyCond := some ({render_icond(cond)}) }}")
+        else:
+            lines.append("    insolvencyCond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -954,6 +1453,20 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for name, kw in MATTERS:
+        lines.append(render_matter(name, kw))
+        lines.append("")
+    for name, matter, rid, expected in COND_CASES:
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        lines.append(f"theorem {name} : insolvencyCondHolds {rname} {matter} = "
+                     f"{'true' if expected else 'false'} := by decide")
+    for name, matter, ctor, n, expected in DEADLINE_CASES:
+        lines.append(
+            f"theorem {name} : evalInsolvencyCond {matter} "
+            f"(InsolvencyCond.{ctor} {n}) = "
+            f"{'true' if expected else 'false'} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.BiaSurplusIncome")
     lines.append("")
@@ -1009,10 +1522,13 @@ def main():
                     f"definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
+        if r["id"] in CONDS:
+            check_icond(CONDS[r["id"]], r["id"], failures)
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) \
                     or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    check_lift(ids, failures)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -1020,13 +1536,15 @@ def main():
     print(f"{CHAPTER} bia-surplus-income: {len(rules)} rules, "
           f"{sum(len(r['overrides']) for r in rules)} override edges, "
           f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+          f"{len(CONDS)} lifted conditions ({len(COND_CASES)} cond cases, "
+          f"{len(DEADLINE_CASES)} deadline cases), "
           f"rendered BiaSurplusIncome.lean")
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")
         for x in failures:
             print(" -", x)
         sys.exit(1)
-    print("all quote, override-words, section, defLink and formula "
+    print("all quote, override-words, section, defLink, formula and cond "
           "checks pass")
 
 

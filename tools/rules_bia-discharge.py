@@ -1452,6 +1452,712 @@ GOLDEN = []
 INTERACTIONS = []
 
 
+# First discharge lift (claim #832). Each value is an InsolvencyCond
+# over the vocabulary added in the surplus-income slice, extended
+# only by new fields and constructors. Prose on these rules stays
+# in `conditions`. The other conditional rules are not in this map
+# and render insolvencyCond := none.
+def _and(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"and": [p, out]}
+    return out
+
+
+def _or(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"or": [p, out]}
+    return out
+
+
+def fact(name):
+    return {"fact": name}
+
+
+def months_at_least(n):
+    return {"monthsSinceDateOfBankruptcyAtLeast": n}
+
+
+def prior_eq(n):
+    return {"priorBankruptciesEq": n}
+
+
+def no_opposition_within(n):
+    return {"not": {"oppositionFiledWithinMonths": n}}
+
+
+def no_opposition_before(n):
+    return {"not": {"oppositionFiledBeforeMonth": n}}
+
+
+def no_s68_within(n):
+    return {"not": {"section68PaymentsRequiredWithinMonths": n}}
+
+
+# Facts this slice names. The surplus-income facts it reuses are
+# listed too, so a leaf cannot cite a constructor that does not
+# exist. New facts are only the discharge ones.
+FACTS = {
+    "bankruptIndividualRequiredToPayEstate",
+    "oppositionToAutomaticDischargeFiled",
+    "individualBankrupt",
+    "bankruptReferredToIn172_1_1",
+    "appliedToCourtForDischarge",
+    "beforeWouldOtherwiseBeAutomaticallyDischarged",
+    "superintendentOpposesAutomaticDischarge",
+    "creditorOpposesAutomaticDischarge",
+    "trusteeOpposesAutomaticDischarge",
+    "orderGrantedOnTerms",
+    "orderGrantedOnConditions",
+    "orderGrantedOnConsentToJudgment",
+    "termsConditionsOrJudgmentSatisfied",
+    "conditionalOrderProvidesFurtherDividendOrSum",
+}
+
+COUNT_NODES = {
+    "monthsSinceDateOfBankruptcyAtLeast",
+    "oppositionFiledWithinMonths",
+    "oppositionFiledBeforeMonth",
+    "section68PaymentsRequiredWithinMonths",
+}
+
+# s. 168.1(1) chapeau: an individual bankrupt, and not a bankrupt
+# referred to in subsection 172.1(1). The "subject to" words are
+# the rule's override edges, not a further leaf.
+GATE_168_1 = _and(
+    fact("individualBankrupt"),
+    {"not": fact("bankruptReferredToIn172_1_1")})
+
+# s. 168.1(1)(a)(i): the subsection's chapeau (an individual
+# bankrupt, not one referred to in subsection 172.1(1)), never
+# before bankrupt, the 9 months have expired, no opposition filed
+# in that 9-month period, and not required in that period to make
+# payments under section 68. The chapeau is repeated here because
+# each rule's tree is evaluated on its own.
+AUTO_9 = _and(
+    GATE_168_1,
+    prior_eq(0),
+    months_at_least(9),
+    no_opposition_within(9),
+    no_s68_within(9))
+
+# s. 168.1(1)(a)(ii): the same chapeau, never before bankrupt,
+# the 21 months have expired, no opposition filed before that expiry.
+AUTO_21 = _and(
+    GATE_168_1,
+    prior_eq(0),
+    months_at_least(21),
+    no_opposition_before(21))
+
+# s. 168.1(1)(b)(i): the same chapeau, bankrupt one time before,
+# the 24 months have expired, no opposition in that period, and
+# no section 68 payments required in that period.
+AUTO_24 = _and(
+    GATE_168_1,
+    prior_eq(1),
+    months_at_least(24),
+    no_opposition_within(24),
+    no_s68_within(24))
+
+# s. 168.1(1)(b)(ii): the same chapeau, bankrupt one time before,
+# the 36 months have expired, no opposition filed before that expiry.
+AUTO_36 = _and(
+    GATE_168_1,
+    prior_eq(1),
+    months_at_least(36),
+    no_opposition_before(36))
+
+# s. 168.1(2), the saving: an application before the bankrupt
+# would otherwise be automatically discharged. s. 168.1(2), the
+# cessation: such an application, which is an application to the
+# court made before that date.
+SAVING_168_1_2 = fact("beforeWouldOtherwiseBeAutomaticallyDischarged")
+CEASE_168_1_2 = _and(
+    fact("appliedToCourtForDischarge"),
+    fact("beforeWouldOtherwiseBeAutomaticallyDischarged"))
+
+# s. 168.2(1): the duty arises if that person opposes the
+# automatic discharge of an individual bankrupt. Giving notice,
+# the grounds, the prescribed form and manner, and the "before
+# the automatic discharge would otherwise take effect" deadline
+# are how the duty is performed. They stay prose.
+def opposes(who):
+    return _and(fact("individualBankrupt"), fact(who))
+
+
+# s. 176(1) chapeau, shared by paragraphs (a) and (b): an order
+# on terms, or on conditions, or on consent to judgment, and
+# the terms, conditions or judgment are not yet satisfied.
+# "Not less than once a year" and "verified under oath" are how
+# paragraph (b) is performed. They stay prose.
+CONDITIONAL_DUTY = _and(
+    _or(
+        fact("orderGrantedOnTerms"),
+        fact("orderGrantedOnConditions"),
+        fact("orderGrantedOnConsentToJudgment")),
+    {"not": fact("termsConditionsOrJudgmentSatisfied")})
+
+# s. 176(3): the order provides for a further dividend or sum.
+# Payment to the trustee is the duty, not a condition of it.
+FURTHER_DIVIDEND = fact("conditionalOrderProvidesFurtherDividendOrSum")
+
+CONDS = {
+    "BIA-168.1-1": GATE_168_1,
+    "BIA-168.1-1-a-i": AUTO_9,
+    "BIA-168.1-1-a-ii": AUTO_21,
+    "BIA-168.1-1-b-i": AUTO_24,
+    "BIA-168.1-1-b-ii": AUTO_36,
+    "BIA-168.1-2-S": SAVING_168_1_2,
+    "BIA-168.1-2-C": CEASE_168_1_2,
+    "BIA-168.2-1-a": opposes("superintendentOpposesAutomaticDischarge"),
+    "BIA-168.2-1-b": opposes("creditorOpposesAutomaticDischarge"),
+    "BIA-168.2-1-c": opposes("trusteeOpposesAutomaticDischarge"),
+    "BIA-176-1-a": CONDITIONAL_DUTY,
+    "BIA-176-1-b": CONDITIONAL_DUTY,
+    "BIA-176-3": FURTHER_DIVIDEND,
+}
+
+LIFTED = list(CONDS)
+
+# Prose entries on the lifted rules that stay prose: they describe
+# the act the duty requires, not the event that triggers it.
+MANNER_LEFT_PROSE = {
+    "BIA-168.2-1-a": 2,
+    "BIA-168.2-1-b": 2,
+    "BIA-168.2-1-c": 2,
+    "BIA-176-1-b": 2,
+}
+
+DEBT_RULES = [
+    "BIA-168.1-3", "BIA-168.1-4", "BIA-168.1-5", "BIA-168.1-6",
+    "BIA-168.1-6-B", "BIA-168.2-2", "BIA-169-1", "BIA-169-2",
+    "BIA-169-4", "BIA-169-5", "BIA-169-6", "BIA-169-7",
+    "BIA-170-1", "BIA-170-1-R", "BIA-170-2-A", "BIA-170-2-B",
+    "BIA-170-3", "BIA-170-5", "BIA-170-6", "BIA-170-7",
+    "BIA-170.1-1", "BIA-170.1-2", "BIA-170.1-3", "BIA-170.1-3-G",
+    "BIA-170.1-4-a", "BIA-170.1-4-b", "BIA-170.1-5", "BIA-171-1",
+    "BIA-171-2", "BIA-171-3", "BIA-171-4", "BIA-171-5",
+    "BIA-171-5-B", "BIA-171-6-A", "BIA-171-6-B", "BIA-172-1",
+    "BIA-172-2", "BIA-172-3", "BIA-172.1-1", "BIA-172.1-1-a-i",
+    "BIA-172.1-1-a-ii", "BIA-172.1-1-b-i", "BIA-172.1-1-b-ii",
+    "BIA-172.1-1-c", "BIA-172.1-2", "BIA-172.1-3", "BIA-172.1-4",
+    "BIA-172.1-5", "BIA-172.1-6", "BIA-173-1-a", "BIA-173-1-b",
+    "BIA-173-1-c", "BIA-173-1-g", "BIA-173-1-h", "BIA-173-1-i",
+    "BIA-173-1-n", "BIA-173-2", "BIA-174", "BIA-175-1",
+    "BIA-175-2", "BIA-175-2-A", "BIA-176-1-b-X", "BIA-176-2",
+    "BIA-178-1-a", "BIA-178-1-a.1", "BIA-178-1-c", "BIA-178-1-d",
+    "BIA-178-1-e", "BIA-178-1-f", "BIA-178-1-g", "BIA-178-1-g.1",
+    "BIA-178-1.1",
+]
+
+
+def check_icond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed insolvency cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared insolvency fact {v!r}")
+    elif k == "priorBankruptciesEq":
+        if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+            failures.append(f"{rid}: bad prior-bankruptcy count {v!r}")
+    elif k in COUNT_NODES:
+        if isinstance(v, bool) or not isinstance(v, int) or v <= 0:
+            failures.append(f"{rid}: bad month bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_icond(v[0], rid, failures)
+        check_icond(v[1], rid, failures)
+    elif k == "not":
+        check_icond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown insolvency cond node {k!r}")
+
+
+def render_icond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"InsolvencyCond.fact .{v}"
+    if k in COUNT_NODES or k == "priorBankruptciesEq":
+        return f"InsolvencyCond.{k} {v}"
+    if k in ("and", "or"):
+        return (f"InsolvencyCond.{k} ({render_icond(v[0])}) "
+                f"({render_icond(v[1])})")
+    if k == "not":
+        return f"InsolvencyCond.not ({render_icond(v)})"
+    raise ValueError(f"unknown insolvency cond node {k!r}")
+
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted insolvency condition holds of a
+    matter; false where the rule carries no lifted condition. -/
+def insolvencyCondHolds (r : Rule) (m : InsolvencyMatter) : Bool :=
+  match r.insolvencyCond with
+  | some c => evalInsolvencyCond m c
+  | none => false
+'''
+
+# Bool fields added by this slice, in structure order. Earlier
+# bools stay false in these samples: the discharge conditions
+# do not read them. Day counts stay 0. A month count omitted
+# is 0, which is the date of bankruptcy, before any month has
+# expired and outside a period that runs after that date.
+MATTER_BOOLS = [
+    "individualBankrupt",
+    "bankruptReferredToIn172_1_1",
+    "appliedToCourtForDischarge",
+    "beforeWouldOtherwiseBeAutomaticallyDischarged",
+    "superintendentOpposesAutomaticDischarge",
+    "creditorOpposesAutomaticDischarge",
+    "trusteeOpposesAutomaticDischarge",
+    "orderGrantedOnTerms",
+    "orderGrantedOnConditions",
+    "orderGrantedOnConsentToJudgment",
+    "termsConditionsOrJudgmentSatisfied",
+    "conditionalOrderProvidesFurtherDividendOrSum",
+    "oppositionToAutomaticDischargeFiled",
+    "bankruptIndividualRequiredToPayEstate",
+]
+
+MATTER_NATS = [
+    "priorBankruptcies",
+    "monthsSinceDateOfBankruptcy",
+    "monthsWhenOppositionFiled",
+    "monthsWhenSection68PaymentsRequired",
+]
+
+
+def M(name, **kw):
+    unknown = set(kw) - set(MATTER_BOOLS) - set(MATTER_NATS)
+    if unknown:
+        raise ValueError(f"{name}: unknown matter fields {sorted(unknown)}")
+    return (name, kw)
+
+
+def render_matter(name, kw):
+    def b(field):
+        return "true" if kw.get(field) else "false"
+
+    nats = ", ".join(
+        f"{field} := {kw.get(field, 0)}" for field in MATTER_NATS)
+    bools = ", ".join(f"{field} := {b(field)}" for field in MATTER_BOOLS)
+    # The two day counts and the surplus-income bools keep their
+    # defaults (0 and false). Naming the discharge fields is enough:
+    # every earlier field of InsolvencyMatter has no default, so the
+    # two day counts are named, and the earlier bools are named false.
+    earlier = [
+        "bankruptcyOrderGranted", "assignmentFiled", "assignmentDeemed",
+        "earnedOrReceivedBetweenBankruptcyAndDischarge",
+        "revenueOfWhateverNature", "wrongfulDismissalDamages",
+        "payEquitySettlement", "workersCompensationAmount",
+        "giftLegacyInheritanceOrOtherWindfall",
+        "trusteeFixedAnotherAmountUnder68_5_1",
+        "trusteeAndBankruptNotInAgreement", "sentWithoutDelay",
+        "inPrescribedForm", "trusteeInformedCreditorOfFixedAmount",
+        "creditorRequestedMediation", "trusteeSentMediationRequest",
+        "officialReceiverRequestedApplication",
+        "trusteeHasNotImplementedRecommendationUnder68_5",
+        "bankruptEntitledToReceiveMoneyFromPerson",
+        "orderServedUnder68_13",
+        "onDayWouldHaveBeenAutomaticallyDischarged",
+    ]
+    # opposition and section-68 payment bools are in MATTER_BOOLS
+    # and must not be repeated. The structure order is the
+    # surplus-income fields, then the discharge fields.
+    head_bools = ", ".join(f"{field} := false" for field in earlier
+                           if field not in (
+                               "oppositionToAutomaticDischargeFiled",
+                               "bankruptIndividualRequiredToPayEstate"))
+    return (
+        f"def {name} : InsolvencyMatter :=\n"
+        f"  {{ daysAfterTrusteeInformedCreditor := 0, "
+        f"daysAfterThirtyDayPeriodEnds := 0,\n"
+        f"    {head_bools},\n"
+        f"    {bools},\n"
+        f"    {nats} }}")
+
+
+_FIRST = dict(individualBankrupt=True, priorBankruptcies=0)
+_SECOND = dict(individualBankrupt=True, priorBankruptcies=1)
+
+MATTERS = [
+    M("m_gate_yes", individualBankrupt=True),
+    M("m_gate_not_individual"),
+    M("m_gate_tax", individualBankrupt=True,
+      bankruptReferredToIn172_1_1=True),
+    M("m_gate_both_bad", bankruptReferredToIn172_1_1=True),
+    M("m_ai_9", monthsSinceDateOfBankruptcy=9, **_FIRST),
+    M("m_ai_8", monthsSinceDateOfBankruptcy=8, **_FIRST),
+    M("m_ai_prior1", monthsSinceDateOfBankruptcy=9, **_SECOND),
+    M("m_ai_prior2", monthsSinceDateOfBankruptcy=9,
+      individualBankrupt=True, priorBankruptcies=2),
+    M("m_ai_opp9", monthsSinceDateOfBankruptcy=9,
+      oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=9, **_FIRST),
+    M("m_ai_opp10", monthsSinceDateOfBankruptcy=10,
+      oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=10, **_FIRST),
+    M("m_ai_s68_9", monthsSinceDateOfBankruptcy=9,
+      bankruptIndividualRequiredToPayEstate=True,
+      monthsWhenSection68PaymentsRequired=9, **_FIRST),
+    M("m_ai_s68_10", monthsSinceDateOfBankruptcy=10,
+      bankruptIndividualRequiredToPayEstate=True,
+      monthsWhenSection68PaymentsRequired=10, **_FIRST),
+    M("m_ai_tax", monthsSinceDateOfBankruptcy=9,
+      bankruptReferredToIn172_1_1=True, **_FIRST),
+    M("m_ai_corp", monthsSinceDateOfBankruptcy=9, priorBankruptcies=0),
+    M("m_aii_21", monthsSinceDateOfBankruptcy=21, **_FIRST),
+    M("m_aii_20", monthsSinceDateOfBankruptcy=20, **_FIRST),
+    M("m_aii_prior1", monthsSinceDateOfBankruptcy=21, **_SECOND),
+    M("m_aii_prior2", monthsSinceDateOfBankruptcy=21,
+      individualBankrupt=True, priorBankruptcies=2),
+    M("m_aii_opp20", monthsSinceDateOfBankruptcy=21,
+      oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=20, **_FIRST),
+    M("m_aii_opp21", monthsSinceDateOfBankruptcy=21,
+      oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=21, **_FIRST),
+    M("m_aii_tax", monthsSinceDateOfBankruptcy=21,
+      bankruptReferredToIn172_1_1=True, **_FIRST),
+    M("m_aii_corp", monthsSinceDateOfBankruptcy=21, priorBankruptcies=0),
+    M("m_bi_24", monthsSinceDateOfBankruptcy=24, **_SECOND),
+    M("m_bi_23", monthsSinceDateOfBankruptcy=23, **_SECOND),
+    M("m_bi_prior0", monthsSinceDateOfBankruptcy=24, **_FIRST),
+    M("m_bi_prior2", monthsSinceDateOfBankruptcy=24,
+      individualBankrupt=True, priorBankruptcies=2),
+    M("m_bi_opp24", monthsSinceDateOfBankruptcy=24,
+      oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=24, **_SECOND),
+    M("m_bi_opp25", monthsSinceDateOfBankruptcy=25,
+      oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=25, **_SECOND),
+    M("m_bi_s68_24", monthsSinceDateOfBankruptcy=24,
+      bankruptIndividualRequiredToPayEstate=True,
+      monthsWhenSection68PaymentsRequired=24, **_SECOND),
+    M("m_bi_s68_25", monthsSinceDateOfBankruptcy=25,
+      bankruptIndividualRequiredToPayEstate=True,
+      monthsWhenSection68PaymentsRequired=25, **_SECOND),
+    M("m_bi_tax", monthsSinceDateOfBankruptcy=24,
+      bankruptReferredToIn172_1_1=True, **_SECOND),
+    M("m_bi_corp", monthsSinceDateOfBankruptcy=24, priorBankruptcies=1),
+    M("m_bii_36", monthsSinceDateOfBankruptcy=36, **_SECOND),
+    M("m_bii_35", monthsSinceDateOfBankruptcy=35, **_SECOND),
+    M("m_bii_prior0", monthsSinceDateOfBankruptcy=36, **_FIRST),
+    M("m_bii_prior2", monthsSinceDateOfBankruptcy=36,
+      individualBankrupt=True, priorBankruptcies=2),
+    M("m_bii_opp35", monthsSinceDateOfBankruptcy=36,
+      oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=35, **_SECOND),
+    M("m_bii_opp36", monthsSinceDateOfBankruptcy=36,
+      oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=36, **_SECOND),
+    M("m_bii_tax", monthsSinceDateOfBankruptcy=36,
+      bankruptReferredToIn172_1_1=True, **_SECOND),
+    M("m_bii_corp", monthsSinceDateOfBankruptcy=36, priorBankruptcies=1),
+    M("m_before", beforeWouldOtherwiseBeAutomaticallyDischarged=True),
+    M("m_not_before"),
+    M("m_applied_before", appliedToCourtForDischarge=True,
+      beforeWouldOtherwiseBeAutomaticallyDischarged=True),
+    M("m_applied_only", appliedToCourtForDischarge=True),
+    M("m_sup_yes", individualBankrupt=True,
+      superintendentOpposesAutomaticDischarge=True),
+    M("m_sup_no", individualBankrupt=True),
+    M("m_sup_corp", superintendentOpposesAutomaticDischarge=True),
+    M("m_cred_yes", individualBankrupt=True,
+      creditorOpposesAutomaticDischarge=True),
+    M("m_cred_no", individualBankrupt=True),
+    M("m_cred_corp", creditorOpposesAutomaticDischarge=True),
+    M("m_tru_yes", individualBankrupt=True,
+      trusteeOpposesAutomaticDischarge=True),
+    M("m_tru_no", individualBankrupt=True),
+    M("m_tru_corp", trusteeOpposesAutomaticDischarge=True),
+    M("m_ord_terms", orderGrantedOnTerms=True),
+    M("m_ord_conditions", orderGrantedOnConditions=True),
+    M("m_ord_consent", orderGrantedOnConsentToJudgment=True),
+    M("m_ord_none"),
+    M("m_ord_satisfied", orderGrantedOnTerms=True,
+      termsConditionsOrJudgmentSatisfied=True),
+    M("m_div_yes", conditionalOrderProvidesFurtherDividendOrSum=True),
+    M("m_div_no"),
+    M("m_leaf_m8", monthsSinceDateOfBankruptcy=8),
+    M("m_leaf_m9", monthsSinceDateOfBankruptcy=9),
+    M("m_leaf_m20", monthsSinceDateOfBankruptcy=20),
+    M("m_leaf_m21", monthsSinceDateOfBankruptcy=21),
+    M("m_leaf_m23", monthsSinceDateOfBankruptcy=23),
+    M("m_leaf_m24", monthsSinceDateOfBankruptcy=24),
+    M("m_leaf_m35", monthsSinceDateOfBankruptcy=35),
+    M("m_leaf_m36", monthsSinceDateOfBankruptcy=36),
+    M("m_leaf_prior0", priorBankruptcies=0),
+    M("m_leaf_prior1", priorBankruptcies=1),
+    M("m_leaf_prior2", priorBankruptcies=2),
+    M("m_leaf_opp0", oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=0),
+    M("m_leaf_opp1", oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=1),
+    M("m_leaf_opp9", oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=9),
+    M("m_leaf_opp10", oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=10),
+    M("m_leaf_opp20", oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=20),
+    M("m_leaf_opp21", oppositionToAutomaticDischargeFiled=True,
+      monthsWhenOppositionFiled=21),
+    M("m_leaf_nofile", monthsWhenOppositionFiled=9),
+    M("m_leaf_s68_0", bankruptIndividualRequiredToPayEstate=True,
+      monthsWhenSection68PaymentsRequired=0),
+    M("m_leaf_s68_9", bankruptIndividualRequiredToPayEstate=True,
+      monthsWhenSection68PaymentsRequired=9),
+    M("m_leaf_s68_10", bankruptIndividualRequiredToPayEstate=True,
+      monthsWhenSection68PaymentsRequired=10),
+]
+
+COND_CASES = [
+    ("cond_1681_1_yes", "m_gate_yes", "BIA-168.1-1", True),
+    ("cond_1681_1_not_individual", "m_gate_not_individual", "BIA-168.1-1", False),
+    ("cond_1681_1_tax_debtor", "m_gate_tax", "BIA-168.1-1", False),
+    ("cond_1681_1_neither", "m_gate_both_bad", "BIA-168.1-1", False),
+    ("cond_ai_month9", "m_ai_9", "BIA-168.1-1-a-i", True),
+    ("cond_ai_month8", "m_ai_8", "BIA-168.1-1-a-i", False),
+    ("cond_ai_second_bankruptcy", "m_ai_prior1", "BIA-168.1-1-a-i", False),
+    ("cond_ai_third_bankruptcy", "m_ai_prior2", "BIA-168.1-1-a-i", False),
+    ("cond_ai_opp_in_period", "m_ai_opp9", "BIA-168.1-1-a-i", False),
+    ("cond_ai_opp_after_period", "m_ai_opp10", "BIA-168.1-1-a-i", True),
+    ("cond_ai_s68_in_period", "m_ai_s68_9", "BIA-168.1-1-a-i", False),
+    ("cond_ai_s68_after_period", "m_ai_s68_10", "BIA-168.1-1-a-i", True),
+    ("cond_ai_tax_debtor", "m_ai_tax", "BIA-168.1-1-a-i", False),
+    ("cond_ai_not_individual", "m_ai_corp", "BIA-168.1-1-a-i", False),
+    ("cond_aii_month21", "m_aii_21", "BIA-168.1-1-a-ii", True),
+    ("cond_aii_month20", "m_aii_20", "BIA-168.1-1-a-ii", False),
+    ("cond_aii_second_bankruptcy", "m_aii_prior1", "BIA-168.1-1-a-ii", False),
+    ("cond_aii_third_bankruptcy", "m_aii_prior2", "BIA-168.1-1-a-ii", False),
+    ("cond_aii_opp_before", "m_aii_opp20", "BIA-168.1-1-a-ii", False),
+    ("cond_aii_opp_at_expiry", "m_aii_opp21", "BIA-168.1-1-a-ii", True),
+    ("cond_aii_tax_debtor", "m_aii_tax", "BIA-168.1-1-a-ii", False),
+    ("cond_aii_not_individual", "m_aii_corp", "BIA-168.1-1-a-ii", False),
+    ("cond_bi_month24", "m_bi_24", "BIA-168.1-1-b-i", True),
+    ("cond_bi_month23", "m_bi_23", "BIA-168.1-1-b-i", False),
+    ("cond_bi_first_bankruptcy", "m_bi_prior0", "BIA-168.1-1-b-i", False),
+    ("cond_bi_third_bankruptcy", "m_bi_prior2", "BIA-168.1-1-b-i", False),
+    ("cond_bi_opp_in_period", "m_bi_opp24", "BIA-168.1-1-b-i", False),
+    ("cond_bi_opp_after_period", "m_bi_opp25", "BIA-168.1-1-b-i", True),
+    ("cond_bi_s68_in_period", "m_bi_s68_24", "BIA-168.1-1-b-i", False),
+    ("cond_bi_s68_after_period", "m_bi_s68_25", "BIA-168.1-1-b-i", True),
+    ("cond_bi_tax_debtor", "m_bi_tax", "BIA-168.1-1-b-i", False),
+    ("cond_bi_not_individual", "m_bi_corp", "BIA-168.1-1-b-i", False),
+    ("cond_bii_month36", "m_bii_36", "BIA-168.1-1-b-ii", True),
+    ("cond_bii_month35", "m_bii_35", "BIA-168.1-1-b-ii", False),
+    ("cond_bii_first_bankruptcy", "m_bii_prior0", "BIA-168.1-1-b-ii", False),
+    ("cond_bii_third_bankruptcy", "m_bii_prior2", "BIA-168.1-1-b-ii", False),
+    ("cond_bii_opp_before", "m_bii_opp35", "BIA-168.1-1-b-ii", False),
+    ("cond_bii_opp_at_expiry", "m_bii_opp36", "BIA-168.1-1-b-ii", True),
+    ("cond_bii_tax_debtor", "m_bii_tax", "BIA-168.1-1-b-ii", False),
+    ("cond_bii_not_individual", "m_bii_corp", "BIA-168.1-1-b-ii", False),
+    ("cond_2s_before", "m_before", "BIA-168.1-2-S", True),
+    ("cond_2s_not_before", "m_not_before", "BIA-168.1-2-S", False),
+    ("cond_2c_applied_before", "m_applied_before", "BIA-168.1-2-C", True),
+    ("cond_2c_applied_not_before", "m_applied_only", "BIA-168.1-2-C", False),
+    ("cond_2c_before_not_applied", "m_before", "BIA-168.1-2-C", False),
+    ("cond_1682_a_yes", "m_sup_yes", "BIA-168.2-1-a", True),
+    ("cond_1682_a_no_opposition", "m_sup_no", "BIA-168.2-1-a", False),
+    ("cond_1682_a_not_individual", "m_sup_corp", "BIA-168.2-1-a", False),
+    ("cond_1682_b_yes", "m_cred_yes", "BIA-168.2-1-b", True),
+    ("cond_1682_b_no_opposition", "m_cred_no", "BIA-168.2-1-b", False),
+    ("cond_1682_b_not_individual", "m_cred_corp", "BIA-168.2-1-b", False),
+    ("cond_1682_c_yes", "m_tru_yes", "BIA-168.2-1-c", True),
+    ("cond_1682_c_no_opposition", "m_tru_no", "BIA-168.2-1-c", False),
+    ("cond_1682_c_not_individual", "m_tru_corp", "BIA-168.2-1-c", False),
+    ("cond_176a_terms", "m_ord_terms", "BIA-176-1-a", True),
+    ("cond_176a_conditions", "m_ord_conditions", "BIA-176-1-a", True),
+    ("cond_176a_consent", "m_ord_consent", "BIA-176-1-a", True),
+    ("cond_176a_no_order", "m_ord_none", "BIA-176-1-a", False),
+    ("cond_176a_satisfied", "m_ord_satisfied", "BIA-176-1-a", False),
+    ("cond_176b_terms", "m_ord_terms", "BIA-176-1-b", True),
+    ("cond_176b_conditions", "m_ord_conditions", "BIA-176-1-b", True),
+    ("cond_176b_consent", "m_ord_consent", "BIA-176-1-b", True),
+    ("cond_176b_no_order", "m_ord_none", "BIA-176-1-b", False),
+    ("cond_176b_satisfied", "m_ord_satisfied", "BIA-176-1-b", False),
+    ("cond_176_3_yes", "m_div_yes", "BIA-176-3", True),
+    ("cond_176_3_no", "m_div_no", "BIA-176-3", False),
+]
+
+# Month and count leaves, decided on their own, including the
+# boundaries the statute's numbers turn on. 8 against 9, 20
+# against 21, 23 against 24, 35 against 36. Prior count 0 is a
+# first bankruptcy, 1 a second, 2 a third.
+LEAF_CASES = [
+    ("cond_leaf_months_8_vs_9", "m_leaf_m8",
+     "monthsSinceDateOfBankruptcyAtLeast", 9, False),
+    ("cond_leaf_months_9", "m_leaf_m9",
+     "monthsSinceDateOfBankruptcyAtLeast", 9, True),
+    ("cond_leaf_months_20_vs_21", "m_leaf_m20",
+     "monthsSinceDateOfBankruptcyAtLeast", 21, False),
+    ("cond_leaf_months_21", "m_leaf_m21",
+     "monthsSinceDateOfBankruptcyAtLeast", 21, True),
+    ("cond_leaf_months_23_vs_24", "m_leaf_m23",
+     "monthsSinceDateOfBankruptcyAtLeast", 24, False),
+    ("cond_leaf_months_24", "m_leaf_m24",
+     "monthsSinceDateOfBankruptcyAtLeast", 24, True),
+    ("cond_leaf_months_35_vs_36", "m_leaf_m35",
+     "monthsSinceDateOfBankruptcyAtLeast", 36, False),
+    ("cond_leaf_months_36", "m_leaf_m36",
+     "monthsSinceDateOfBankruptcyAtLeast", 36, True),
+    ("cond_leaf_prior0_is_first", "m_leaf_prior0",
+     "priorBankruptciesEq", 0, True),
+    ("cond_leaf_prior1_not_first", "m_leaf_prior1",
+     "priorBankruptciesEq", 0, False),
+    ("cond_leaf_prior0_not_second", "m_leaf_prior0",
+     "priorBankruptciesEq", 1, False),
+    ("cond_leaf_prior1_is_second", "m_leaf_prior1",
+     "priorBankruptciesEq", 1, True),
+    ("cond_leaf_prior2_not_second", "m_leaf_prior2",
+     "priorBankruptciesEq", 1, False),
+    ("cond_leaf_opp_month0_not_in_9", "m_leaf_opp0",
+     "oppositionFiledWithinMonths", 9, False),
+    ("cond_leaf_opp_month1_in_9", "m_leaf_opp1",
+     "oppositionFiledWithinMonths", 9, True),
+    ("cond_leaf_opp_month9_in_9", "m_leaf_opp9",
+     "oppositionFiledWithinMonths", 9, True),
+    ("cond_leaf_opp_month10_not_in_9", "m_leaf_opp10",
+     "oppositionFiledWithinMonths", 9, False),
+    ("cond_leaf_opp_not_filed", "m_leaf_nofile",
+     "oppositionFiledWithinMonths", 9, False),
+    ("cond_leaf_opp_month20_before_21", "m_leaf_opp20",
+     "oppositionFiledBeforeMonth", 21, True),
+    ("cond_leaf_opp_month21_not_before_21", "m_leaf_opp21",
+     "oppositionFiledBeforeMonth", 21, False),
+    ("cond_leaf_opp_not_filed_before", "m_leaf_nofile",
+     "oppositionFiledBeforeMonth", 21, False),
+    ("cond_leaf_s68_month0_not_in_9", "m_leaf_s68_0",
+     "section68PaymentsRequiredWithinMonths", 9, False),
+    ("cond_leaf_s68_month9_in_9", "m_leaf_s68_9",
+     "section68PaymentsRequiredWithinMonths", 9, True),
+    ("cond_leaf_s68_month10_not_in_9", "m_leaf_s68_10",
+     "section68PaymentsRequiredWithinMonths", 9, False),
+]
+
+
+def check_lift(rules, failures):
+    """The slice lifts exactly the thirteen claimed rules, each
+    decided both ways, with the month and prior-bankruptcy
+    boundaries."""
+    ids = {r["id"] for r in rules}
+    by_id = {r["id"]: r for r in rules}
+    if set(CONDS) != set(LIFTED):
+        failures.append("CONDS and LIFTED disagree")
+    if set(LIFTED) != {
+            "BIA-168.1-1", "BIA-168.1-1-a-i", "BIA-168.1-1-a-ii",
+            "BIA-168.1-1-b-i", "BIA-168.1-1-b-ii", "BIA-168.1-2-S",
+            "BIA-168.1-2-C", "BIA-168.2-1-a", "BIA-168.2-1-b",
+            "BIA-168.2-1-c", "BIA-176-1-a", "BIA-176-1-b",
+            "BIA-176-3"}:
+        failures.append("lifted set is not the claim's thirteen rules")
+    unknown = [rid for rid in CONDS if rid not in ids]
+    if unknown:
+        failures.append(f"lifted ids not in the block: {unknown}")
+    missing_debt = [rid for rid in DEBT_RULES if rid not in ids]
+    if missing_debt:
+        failures.append(f"debt ids not in the block: {missing_debt}")
+    if len(DEBT_RULES) != 72 or len(set(DEBT_RULES)) != 72:
+        failures.append("debt list is not the claim's 72 rules")
+    overlap = set(DEBT_RULES) & set(LIFTED)
+    if overlap:
+        failures.append(f"debt overlaps the lift: {sorted(overlap)}")
+    for rid, c in CONDS.items():
+        check_icond(c, rid, failures)
+    matters = {name: kw for name, kw in MATTERS}
+    if len(matters) != len(MATTERS):
+        failures.append("duplicate matter names")
+    seen = {}
+    for name, matter, rid, expected in COND_CASES:
+        if rid not in CONDS:
+            failures.append(f"{name}: rule {rid} is not lifted")
+        if matter not in matters:
+            failures.append(f"{name}: unknown matter {matter}")
+        seen.setdefault(rid, set()).add(bool(expected))
+    for rid in LIFTED:
+        if seen.get(rid) != {True, False}:
+            failures.append(f"{rid}: not decided both ways")
+    # The four expiry boundaries and the first/second count.
+    expect_case = {name: (matter, rid, expected)
+                   for name, matter, rid, expected in COND_CASES}
+    for name, matter, field, value, expected in [
+            ("cond_ai_month9", "m_ai_9",
+             "monthsSinceDateOfBankruptcy", 9, True),
+            ("cond_ai_month8", "m_ai_8",
+             "monthsSinceDateOfBankruptcy", 8, False),
+            ("cond_aii_month21", "m_aii_21",
+             "monthsSinceDateOfBankruptcy", 21, True),
+            ("cond_aii_month20", "m_aii_20",
+             "monthsSinceDateOfBankruptcy", 20, False),
+            ("cond_bi_month24", "m_bi_24",
+             "monthsSinceDateOfBankruptcy", 24, True),
+            ("cond_bi_month23", "m_bi_23",
+             "monthsSinceDateOfBankruptcy", 23, False),
+            ("cond_bii_month36", "m_bii_36",
+             "monthsSinceDateOfBankruptcy", 36, True),
+            ("cond_bii_month35", "m_bii_35",
+             "monthsSinceDateOfBankruptcy", 35, False),
+            ("cond_ai_month9", "m_ai_9", "priorBankruptcies", 0, True),
+            ("cond_ai_second_bankruptcy", "m_ai_prior1",
+             "priorBankruptcies", 1, False),
+            ("cond_bi_month24", "m_bi_24", "priorBankruptcies", 1, True),
+            ("cond_bi_first_bankruptcy", "m_bi_prior0",
+             "priorBankruptcies", 0, False),
+            ]:
+        got_matter, _, got_expected = expect_case[name]
+        if got_matter != matter or bool(got_expected) != expected:
+            failures.append(f"{name}: boundary case drifted")
+        if matters[matter].get(field, 0) != value:
+            failures.append(f"{name}: {field} is not {value}")
+    leaves = {name: (matter, ctor, n, expected)
+              for name, matter, ctor, n, expected in LEAF_CASES}
+    for name, matter, ctor, n, expected in [
+            ("cond_leaf_months_8_vs_9", "m_leaf_m8",
+             "monthsSinceDateOfBankruptcyAtLeast", 9, False),
+            ("cond_leaf_months_9", "m_leaf_m9",
+             "monthsSinceDateOfBankruptcyAtLeast", 9, True),
+            ("cond_leaf_months_20_vs_21", "m_leaf_m20",
+             "monthsSinceDateOfBankruptcyAtLeast", 21, False),
+            ("cond_leaf_months_21", "m_leaf_m21",
+             "monthsSinceDateOfBankruptcyAtLeast", 21, True),
+            ("cond_leaf_months_23_vs_24", "m_leaf_m23",
+             "monthsSinceDateOfBankruptcyAtLeast", 24, False),
+            ("cond_leaf_months_24", "m_leaf_m24",
+             "monthsSinceDateOfBankruptcyAtLeast", 24, True),
+            ("cond_leaf_months_35_vs_36", "m_leaf_m35",
+             "monthsSinceDateOfBankruptcyAtLeast", 36, False),
+            ("cond_leaf_months_36", "m_leaf_m36",
+             "monthsSinceDateOfBankruptcyAtLeast", 36, True),
+            ("cond_leaf_prior0_is_first", "m_leaf_prior0",
+             "priorBankruptciesEq", 0, True),
+            ("cond_leaf_prior1_is_second", "m_leaf_prior1",
+             "priorBankruptciesEq", 1, True),
+            ("cond_leaf_prior2_not_second", "m_leaf_prior2",
+             "priorBankruptciesEq", 1, False),
+            ]:
+        got = leaves[name]
+        if got != (matter, ctor, n, expected):
+            failures.append(f"{name}: leaf case drifted")
+        field = ("monthsSinceDateOfBankruptcy"
+                 if ctor.startswith("months") else "priorBankruptcies")
+        if ctor.startswith("months") and matters[matter].get(field, 0) != (
+                n if expected else n - 1):
+            failures.append(f"{name}: month count is not the boundary")
+        if ctor == "priorBankruptciesEq":
+            want = n if expected else 2
+            if matters[matter].get("priorBankruptcies", 0) != want:
+                failures.append(f"{name}: prior count is not {want}")
+    # Manner entries stay on the prose list and are not the whole list.
+    for rid, n_manner in MANNER_LEFT_PROSE.items():
+        prose = by_id[rid]["conditions"]
+        if len(prose) <= n_manner:
+            failures.append(f"{rid}: manner count leaves no trigger")
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_bia-discharge.py from its "
@@ -1460,6 +2166,19 @@ def render(rules, labels, definition_ids, path):
                  "bia-discharge")
     lines.append("-- (ss. 168.1 to 178, and the s. 2 definition of the date of "
                  "the bankruptcy).")
+    lines.append("-- First lift slice (claim #832): the thirteen rules below")
+    lines.append("-- also carry an InsolvencyCond. On BIA-168.2-1-a,")
+    lines.append("-- BIA-168.2-1-b and BIA-168.2-1-c the notice, the grounds,")
+    lines.append("-- the prescribed form and manner, and the deadline stay")
+    lines.append("-- prose: they are how the duty is performed. On")
+    lines.append("-- BIA-176-1-b, \"not less than once a year\" and")
+    lines.append("-- \"verified under oath\" stay prose for the same reason.")
+    lines.append("-- The other conditional rules stay prose only, recorded")
+    lines.append("-- as marked debt, including the 72 rules named in #832")
+    lines.append("-- and also BIA-2-DOB and BIA-172.1-8, which #832's debt")
+    lines.append("-- list does not name. Open findings #379, #380, #470,")
+    lines.append("-- #471, #472, #473, #515, #733 and #746 sit on debt")
+    lines.append("-- rules and are not fixed here.")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")
@@ -1511,7 +2230,12 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    insolvencyCond := some ({render_icond(cond)}) }}")
+        else:
+            lines.append("    insolvencyCond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1537,6 +2261,21 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for name, kw in MATTERS:
+        lines.append(render_matter(name, kw))
+        lines.append("")
+    for name, matter, rid, expected in COND_CASES:
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        lines.append(
+            f"theorem {name} : insolvencyCondHolds {rname} {matter} = "
+            f"{'true' if expected else 'false'} := by decide")
+    for name, matter, ctor, n, expected in LEAF_CASES:
+        lines.append(
+            f"theorem {name} : evalInsolvencyCond {matter} "
+            f"(InsolvencyCond.{ctor} {n}) = "
+            f"{'true' if expected else 'false'} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.BiaDischarge")
     lines.append("")
@@ -1596,6 +2335,7 @@ def main():
             if len(a) != 3 or not isinstance(a[1], int) \
                     or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    check_lift(rules, failures)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -1603,6 +2343,8 @@ def main():
     print(f"{CHAPTER} bia-discharge: {len(rules)} rules, "
           f"{sum(len(r['overrides']) for r in rules)} override edges, "
           f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+          f"{len(LIFTED)} lifted conditions "
+          f"({len(COND_CASES)} cond cases, {len(LEAF_CASES)} boundary cases), "
           f"rendered BiaDischarge.lean")
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")

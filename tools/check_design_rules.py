@@ -36,6 +36,24 @@ Checks:
    checked against each other with; a done block with no hash
    on record cannot be re-checked and its verification runs
    cannot be labelled against it.
+7. Every block at the logic-lifted stage in a federal-picture
+   overlay is named in the overlay's note text. The note is the
+   public record of what a lift did and what debt remains; a
+   stage flip whose note never names the block leaves that
+   record silent. Approximation: this script reads the tree,
+   not a branch diff, so it checks every lifted block in the
+   tree. On a lift branch the newly lifted block is the
+   branch's own, so a silent note warns there first; blocks
+   lifted earlier already carry their paragraphs.
+8. The generator of every lifted block declares the drafting
+   family and the second reading family in header lines
+   ("Drafter:" or "Drafting family:", and "Reader:" or
+   "Reading family:"). A lift whose families are on record
+   nowhere cannot be labelled at review. The generator is
+   tools/rules_<block-id>.py, or the tools/rules_*.py file the
+   block's registry notes name. Same approximation as check 7:
+   blocks lifted before this rule existed warn until their
+   generators gain the header.
 """
 import json, os, re, sys
 
@@ -145,6 +163,66 @@ for base in ("CaLaw/Rules", "Rules"):
             if n_parts and len(parts) >= n_parts:
                 continue
             error(f"{rel}: slice is missing its closing theorem {name}")
+
+# 7. overlay note names every lifted block
+for dirpath, _, files in os.walk(ROOT):
+    if ".git" in dirpath:
+        continue
+    for f in files:
+        if f == "federal-picture.json":
+            try:
+                fp = json.load(open(os.path.join(dirpath, f)))
+            except Exception:
+                continue  # check 4 already reports an unreadable file
+            note_text = fp.get("note") or ""
+            if not isinstance(note_text, str):
+                note_text = json.dumps(note_text)
+            rel = os.path.relpath(os.path.join(dirpath, f), ROOT)
+            for bid, st in (fp.get("blockStages") or {}).items():
+                if st == "logic-lifted" and bid not in note_text:
+                    warn(f"{rel}: block {bid} is logic-lifted but the overlay note never names it")
+
+# 8. family header in the generator of every lifted block
+fam_drafter = ("Drafter:", "Drafting family:")
+fam_reader = ("Reader:", "Reading family:")
+
+def header_families(path):
+    found = set()
+    for line in open(path, encoding="utf-8", errors="replace"):
+        s = line.strip()
+        if s.startswith("#"):
+            s = s[1:].strip()
+        if s.startswith(fam_drafter):
+            found.add("drafter")
+        if s.startswith(fam_reader):
+            found.add("reader")
+    return found
+
+try:
+    overlay = json.load(open(os.path.join(ROOT, "tools/federal-picture.json")))
+    lifted_ids = [b for b, s in (overlay.get("blockStages") or {}).items()
+                  if s == "logic-lifted"]
+except Exception:
+    lifted_ids = []
+notes_by_id = {}
+try:
+    for b in reg["blocks"]:
+        notes_by_id[b["id"]] = b.get("notes") or ""
+except Exception:
+    pass
+for bid in lifted_ids:
+    gen = os.path.join(ROOT, "tools", f"rules_{bid}.py")
+    if not os.path.exists(gen):
+        m = re.search(r"tools/rules_\w+\.py", notes_by_id.get(bid, ""))
+        gen = os.path.join(ROOT, m.group(0)) if m else None
+    if not gen or not os.path.exists(gen):
+        continue  # no generator this check can locate mechanically
+    found = header_families(gen)
+    rel = os.path.relpath(gen, ROOT)
+    if "drafter" not in found:
+        warn(f"{rel}: generator of lifted block {bid} declares no drafting family header (Drafter: or Drafting family:)")
+    if "reader" not in found:
+        warn(f"{rel}: generator of lifted block {bid} declares no reading family header (Reader: or Reading family:)")
 
 print(f"design-rules: {len(warnings)} warning(s), {len(errors)} error(s)")
 sys.exit(1 if errors else 0)

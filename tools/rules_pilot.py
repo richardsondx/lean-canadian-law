@@ -960,6 +960,362 @@ COMBOS = {
 }
 
 
+
+# ----------------------------------------------------------------
+# Lift: pilot-cc (Claim #779, Design Plan v2 Stage 4a / Stage 7)
+# Typed CriminalCond AST for all 18 conditional rules in pilot-cc
+# (0 conditional rules remaining as unlifted prose debt; the 14
+# unconditional rules carry conditions: [] and criminalCond: none).
+# ----------------------------------------------------------------
+
+def cfact(name):
+    return {"fact": name}
+
+def cval_gt(n):
+    return {"valueExceeds": n}
+
+def cval_le(n):
+    return {"valueAtMost": n}
+
+def ctotal_gt(n):
+    return {"totalValueExceeds": n}
+
+def cand(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"and": [acc, x]}
+    return acc
+
+def cor(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"or": [acc, x]}
+    return acc
+
+def cnot(x):
+    return {"not": x}
+
+CC_CRIMINAL_CONDS = {
+    # s. 2 "motor vehicle": drawn/propelled/driven by non-muscular power, excluding railway equipment
+    "CC-2-MV": cand(cfact("drawnByNonMuscularPower"), cnot(cfact("isRailwayEquipment"))),
+    # s. 21(2): common unlawful intention + offence committed in common purpose + knew/ought to have known probable consequence
+    "CC-21-2": cand(
+        cfact("commonUnlawfulIntention"),
+        cfact("offenceCommittedInCommonPurpose"),
+        cfact("knewOrOughtToKnowProbableConsequence"),
+    ),
+    # s. 22(1): counselled another to be a party AND person counselled is afterwards a party
+    "CC-22-1": cand(cfact("counselledOtherToBeParty"), cfact("personCounselledIsParty")),
+    # s. 25(1): required or authorized by law + acts on reasonable grounds + force no more than necessary
+    "CC-25-1": cand(
+        cfact("requiredOrAuthorizedByLaw"),
+        cfact("actsOnReasonableGrounds"),
+        cfact("forceNoMoreThanNecessary"),
+    ),
+    # s. 25(3) prohibition: force intended/likely to cause death/GBH UNLESS reasonable-grounds belief necessary for preservation
+    "CC-25-3": cand(
+        cfact("forceIntendedOrLikelyDeathOrGBH"),
+        cnot(cfact("believesForceNecessaryForPreservation")),
+    ),
+    # s. 25(4) permission: (peace officer OR lawful assistant) + (a) lawfully arresting + (b) arrestable w/o warrant
+    # + (c) takes flight + (d) reasonable belief necessary from imminent/future death/GBH + (e) less violent means unavailable
+    "CC-25-4": cand(
+        cor(cfact("isPeaceOfficer"), cfact("isLawfullyAssistingPeaceOfficer")),
+        cfact("proceedingLawfullyToArrest"),
+        cfact("offenceArrestableWithoutWarrant"),
+        cfact("personTakesFlightToAvoidArrest"),
+        cfact("believesForceNecessaryFromImminentOrFutureGBH"),
+        cfact("lessViolentMeansUnavailable"),
+    ),
+    # s. 25(5) permission: peace officer + inmate escaping penitentiary + (a) threat of death/GBH + (b) less violent means unavailable
+    "CC-25-5": cand(
+        cfact("isPeaceOfficer"),
+        cfact("inmateEscapingPenitentiary"),
+        cfact("believesInmatePosesDeathOrGBHThreat"),
+        cfact("lessViolentMeansUnavailable"),
+    ),
+    # s. 34(1) self-defence exemption: (a) reasonable belief force used/threatened + (b) defensive purpose + (c) act reasonable
+    "CC-34-1": cand(
+        cfact("believesForceUsedOrThreatened"),
+        cfact("purposeToDefendOrProtect"),
+        cfact("actReasonableInCircumstances"),
+    ),
+    # s. 34(3) bar on self-defence: other person's law-enforcement act UNLESS accused reasonably believes other acting unlawfully
+    "CC-34-3": cand(
+        cfact("otherPersonLawEnforcementAct"),
+        cnot(cfact("believesOtherActingUnlawfully")),
+    ),
+    # s. 46(1) high treason in Canada
+    "CC-46-1": cand(cfact("doneInCanada"), cfact("highTreasonAct")),
+    # s. 46(2) treason in Canada
+    "CC-46-2": cand(cfact("doneInCanada"), cfact("treasonAct")),
+    # s. 46(3) Canadian citizen or owes allegiance, in or out of Canada, commits high treason or treason act
+    "CC-46-3": cand(
+        cor(cfact("isCanadianCitizen"), cfact("owesAllegianceToCrown")),
+        cor(cfact("highTreasonAct"), cfact("treasonAct")),
+    ),
+    # s. 47(3) single-witness corroboration bar: single witness ONLY AND NOT corroborated in material particular
+    "CC-47-3": cand(
+        cfact("singleWitnessOnly"),
+        cnot(cfact("corroboratedInMaterialParticular")),
+    ),
+    # s. 264(1) criminal harassment: (intent OR knowledge OR recklessness) + without lawful authority + s. 264(2) conduct + reasonable fear for safety
+    "CC-264-1": cand(
+        cor(cfact("intentToHarass"), cfact("knowsWouldHarass"), cfact("recklessAsToHarassment")),
+        cnot(cfact("hasLawfulAuthority")),
+        cfact("prohibitedHarassmentConduct"),
+        cfact("conductReasonablyExpectedToCauseSafetyBelief"),
+    ),
+    # s. 380(1) fraud: fraudulent means + defrauds of property/money/valuable security/service
+    "CC-380-1": cand(cfact("byFraudulentMeans"), cfact("defraudsOfCoveredSubjectMatter")),
+    # s. 380(1)(a) indictable fraud up to 14 yrs: testamentary instrument OR value > $5,000
+    "CC-380-1A": cor(cfact("isTestamentaryInstrument"), cval_gt(5000)),
+    # s. 380(1)(b) hybrid fraud: value <= $5,000
+    "CC-380-1B": cval_le(5000),
+    # s. 380(1.1) mandatory 2-year minimum: prosecuted on indictment AND total value > $1,000,000
+    "CC-380-11": cand(cfact("prosecutedOnIndictment"), ctotal_gt(1000000)),
+}
+
+def render_criminal_cond(c):
+    if "fact" in c:
+        return f"CriminalCond.fact .{c['fact']}"
+    if "valueExceeds" in c:
+        return f"CriminalCond.valueExceeds {c['valueExceeds']}"
+    if "valueAtMost" in c:
+        return f"CriminalCond.valueAtMost {c['valueAtMost']}"
+    if "totalValueExceeds" in c:
+        return f"CriminalCond.totalValueExceeds {c['totalValueExceeds']}"
+    if "not" in c:
+        return f"CriminalCond.not ({render_criminal_cond(c['not'])})"
+    if "and" in c:
+        a, b = c["and"]
+        return f"CriminalCond.and ({render_criminal_cond(a)}) ({render_criminal_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f"CriminalCond.or ({render_criminal_cond(a)}) ({render_criminal_cond(b)})"
+    raise ValueError(f"Unknown CriminalCond node: {c}")
+
+CC_LIFT_THEOREMS = """
+-- Typed condition evaluation helper and kernel-checked cases for Lift: pilot-cc (#779).
+-- Every lifted rule is decided both ways (true and false), including disjunctive
+-- branches, unless-negations, and exact s. 380 dollar boundaries.
+def criminalCondHolds (r : Rule) (c : CriminalCase) : Bool :=
+  match r.criminalCond with
+  | some cond => evalCriminalCond c cond
+  | none => false
+
+-- CC-2-MV (motor vehicle definition: non-muscular power, excluding railway equipment)
+def cc_car : CriminalCase := { actusReus := { drawnByNonMuscularPower := true } }
+def cc_train : CriminalCase := { actusReus := { drawnByNonMuscularPower := true, isRailwayEquipment := true } }
+def cc_bicycle : CriminalCase := { actusReus := { drawnByNonMuscularPower := false } }
+theorem cond_cc_2_mv_car : criminalCondHolds rule_CC_2_MV cc_car = true := by decide
+theorem cond_cc_2_mv_train : criminalCondHolds rule_CC_2_MV cc_train = false := by decide
+theorem cond_cc_2_mv_bicycle : criminalCondHolds rule_CC_2_MV cc_bicycle = false := by decide
+
+-- CC-21-2 (common intention)
+def cc_common_party : CriminalCase := {
+  actusReus := { offenceCommittedInCommonPurpose := true },
+  mensRea := { commonUnlawfulIntention := true, knewOrOughtToKnowProbableConsequence := true }
+}
+def cc_common_unforeseeable : CriminalCase := {
+  actusReus := { offenceCommittedInCommonPurpose := true },
+  mensRea := { commonUnlawfulIntention := true, knewOrOughtToKnowProbableConsequence := false }
+}
+theorem cond_cc_21_2_party : criminalCondHolds rule_CC_21_2 cc_common_party = true := by decide
+theorem cond_cc_21_2_unforeseeable : criminalCondHolds rule_CC_21_2 cc_common_unforeseeable = false := by decide
+
+-- CC-22-1 (counselling an offence)
+def cc_counsel_carried_out : CriminalCase := { actusReus := { counselledOtherToBeParty := true, personCounselledIsParty := true } }
+def cc_counsel_refused : CriminalCase := { actusReus := { counselledOtherToBeParty := true, personCounselledIsParty := false } }
+theorem cond_cc_22_1_party : criminalCondHolds rule_CC_22_1 cc_counsel_carried_out = true := by decide
+theorem cond_cc_22_1_not_party : criminalCondHolds rule_CC_22_1 cc_counsel_refused = false := by decide
+
+-- CC-25-1 (use of necessary force under legal authority)
+def cc_auth_necessary : CriminalCase := {
+  accused := { requiredOrAuthorizedByLaw := true },
+  actusReus := { forceNoMoreThanNecessary := true },
+  mensRea := { actsOnReasonableGrounds := true }
+}
+def cc_auth_excessive : CriminalCase := {
+  accused := { requiredOrAuthorizedByLaw := true },
+  actusReus := { forceNoMoreThanNecessary := false },
+  mensRea := { actsOnReasonableGrounds := true }
+}
+theorem cond_cc_25_1_justified : criminalCondHolds rule_CC_25_1 cc_auth_necessary = true := by decide
+theorem cond_cc_25_1_excessive : criminalCondHolds rule_CC_25_1 cc_auth_excessive = false := by decide
+
+-- CC-25-3 (prohibition on deadly/GBH force unless necessary for preservation)
+def cc_deadly_unjustified : CriminalCase := {
+  actusReus := { forceIntendedOrLikelyDeathOrGBH := true },
+  mensRea := { believesForceNecessaryForPreservation := false }
+}
+def cc_deadly_preservation : CriminalCase := {
+  actusReus := { forceIntendedOrLikelyDeathOrGBH := true },
+  mensRea := { believesForceNecessaryForPreservation := true }
+}
+theorem cond_cc_25_3_barred : criminalCondHolds rule_CC_25_3 cc_deadly_unjustified = true := by decide
+theorem cond_cc_25_3_preservation_excepts : criminalCondHolds rule_CC_25_3 cc_deadly_preservation = false := by decide
+
+-- CC-25-4 (fleeing suspect deadly force: officer or assistant, all 5 paragraphs)
+def cc_flee_officer : CriminalCase := {
+  accused := { isPeaceOfficer := true },
+  actusReus := { proceedingLawfullyToArrest := true, offenceArrestableWithoutWarrant := true, personTakesFlightToAvoidArrest := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesForceNecessaryFromImminentOrFutureGBH := true }
+}
+def cc_flee_assistant : CriminalCase := {
+  accused := { isLawfullyAssistingPeaceOfficer := true },
+  actusReus := { proceedingLawfullyToArrest := true, offenceArrestableWithoutWarrant := true, personTakesFlightToAvoidArrest := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesForceNecessaryFromImminentOrFutureGBH := true }
+}
+def cc_flee_less_violent_available : CriminalCase := {
+  accused := { isPeaceOfficer := true },
+  actusReus := { proceedingLawfullyToArrest := true, offenceArrestableWithoutWarrant := true, personTakesFlightToAvoidArrest := true, lessViolentMeansUnavailable := false },
+  mensRea := { believesForceNecessaryFromImminentOrFutureGBH := true }
+}
+theorem cond_cc_25_4_officer : criminalCondHolds rule_CC_25_4 cc_flee_officer = true := by decide
+theorem cond_cc_25_4_assistant : criminalCondHolds rule_CC_25_4 cc_flee_assistant = true := by decide
+def cc_flee_private_citizen : CriminalCase := {
+  accused := { isPeaceOfficer := false, isLawfullyAssistingPeaceOfficer := false },
+  actusReus := { proceedingLawfullyToArrest := true, offenceArrestableWithoutWarrant := true, personTakesFlightToAvoidArrest := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesForceNecessaryFromImminentOrFutureGBH := true }
+}
+theorem cond_cc_25_4_less_violent : criminalCondHolds rule_CC_25_4 cc_flee_less_violent_available = false := by decide
+theorem cond_cc_25_4_neither_officer_nor_assistant : criminalCondHolds rule_CC_25_4 cc_flee_private_citizen = false := by decide
+
+-- CC-25-5 (penitentiary escape deadly force)
+def cc_escape_justified : CriminalCase := {
+  accused := { isPeaceOfficer := true },
+  actusReus := { inmateEscapingPenitentiary := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesInmatePosesDeathOrGBHThreat := true }
+}
+def cc_escape_no_threat : CriminalCase := {
+  accused := { isPeaceOfficer := true },
+  actusReus := { inmateEscapingPenitentiary := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesInmatePosesDeathOrGBHThreat := false }
+}
+theorem cond_cc_25_5_justified : criminalCondHolds rule_CC_25_5 cc_escape_justified = true := by decide
+theorem cond_cc_25_5_no_threat : criminalCondHolds rule_CC_25_5 cc_escape_no_threat = false := by decide
+
+-- CC-34-1 (self-defence exemption)
+def cc_self_defence_valid : CriminalCase := {
+  actusReus := { actReasonableInCircumstances := true },
+  mensRea := { believesForceUsedOrThreatened := true, purposeToDefendOrProtect := true }
+}
+def cc_self_defence_unreasonable : CriminalCase := {
+  actusReus := { actReasonableInCircumstances := false },
+  mensRea := { believesForceUsedOrThreatened := true, purposeToDefendOrProtect := true }
+}
+theorem cond_cc_34_1_valid : criminalCondHolds rule_CC_34_1 cc_self_defence_valid = true := by decide
+theorem cond_cc_34_1_unreasonable : criminalCondHolds rule_CC_34_1 cc_self_defence_unreasonable = false := by decide
+
+-- CC-34-3 (law-enforcement bar on self-defence, unless reasonable belief unlawful)
+def cc_34_3_lawful_enforcement : CriminalCase := {
+  actusReus := { otherPersonLawEnforcementAct := true },
+  mensRea := { believesOtherActingUnlawfully := false }
+}
+def cc_34_3_believed_unlawful : CriminalCase := {
+  actusReus := { otherPersonLawEnforcementAct := true },
+  mensRea := { believesOtherActingUnlawfully := true }
+}
+theorem cond_cc_34_3_bars_defence : criminalCondHolds rule_CC_34_3 cc_34_3_lawful_enforcement = true := by decide
+theorem cond_cc_34_3_unlawful_belief_lifts_bar : criminalCondHolds rule_CC_34_3 cc_34_3_believed_unlawful = false := by decide
+
+-- CC-46-1, CC-46-2, CC-46-3 (high treason, treason, extraterritorial citizen/allegiance)
+def cc_high_treason_canada : CriminalCase := { actusReus := { doneInCanada := true, highTreasonAct := true } }
+def cc_high_treason_abroad_foreign : CriminalCase := { actusReus := { doneInCanada := false, highTreasonAct := true } }
+def cc_treason_canada : CriminalCase := { actusReus := { doneInCanada := true, treasonAct := true } }
+def cc_treason_abroad_citizen : CriminalCase := {
+  accused := { isCanadianCitizen := true },
+  actusReus := { doneInCanada := false, treasonAct := true }
+}
+def cc_high_treason_abroad_allegiance : CriminalCase := {
+  accused := { owesAllegianceToCrown := true },
+  actusReus := { doneInCanada := false, highTreasonAct := true }
+}
+theorem cond_cc_46_1_in_canada : criminalCondHolds rule_CC_46_1 cc_high_treason_canada = true := by decide
+theorem cond_cc_46_1_abroad : criminalCondHolds rule_CC_46_1 cc_high_treason_abroad_foreign = false := by decide
+theorem cond_cc_46_2_in_canada : criminalCondHolds rule_CC_46_2 cc_treason_canada = true := by decide
+theorem cond_cc_46_2_abroad : criminalCondHolds rule_CC_46_2 cc_treason_abroad_citizen = false := by decide
+theorem cond_cc_46_3_citizen_abroad : criminalCondHolds rule_CC_46_3 cc_treason_abroad_citizen = true := by decide
+theorem cond_cc_46_3_allegiance_abroad : criminalCondHolds rule_CC_46_3 cc_high_treason_abroad_allegiance = true := by decide
+def cc_citizen_no_act : CriminalCase := { accused := { isCanadianCitizen := true } }
+theorem cond_cc_46_3_foreign_abroad : criminalCondHolds rule_CC_46_3 cc_high_treason_abroad_foreign = false := by decide
+theorem cond_cc_46_3_citizen_no_act : criminalCondHolds rule_CC_46_3 cc_citizen_no_act = false := by decide
+
+-- CC-47-3 (single-witness corroboration bar)
+def cc_one_witness_uncorroborated : CriminalCase := { actusReus := { singleWitnessOnly := true, corroboratedInMaterialParticular := false } }
+def cc_one_witness_corroborated : CriminalCase := { actusReus := { singleWitnessOnly := true, corroboratedInMaterialParticular := true } }
+def cc_two_witnesses : CriminalCase := { actusReus := { singleWitnessOnly := false, corroboratedInMaterialParticular := false } }
+theorem cond_cc_47_3_barred : criminalCondHolds rule_CC_47_3 cc_one_witness_uncorroborated = true := by decide
+theorem cond_cc_47_3_corroborated : criminalCondHolds rule_CC_47_3 cc_one_witness_corroborated = false := by decide
+theorem cond_cc_47_3_two_witnesses : criminalCondHolds rule_CC_47_3 cc_two_witnesses = false := by decide
+
+-- CC-264-1 (criminal harassment: 3-way mens rea, no lawful authority, conduct, fear)
+def cc_harass_intent : CriminalCase := {
+  accused := { hasLawfulAuthority := false },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true },
+  mensRea := { intentToHarass := true }
+}
+def cc_harass_reckless : CriminalCase := {
+  accused := { hasLawfulAuthority := false },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true },
+  mensRea := { recklessAsToHarassment := true }
+}
+def cc_harass_lawful_auth : CriminalCase := {
+  accused := { hasLawfulAuthority := true },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true },
+  mensRea := { intentToHarass := true }
+}
+def cc_harass_no_mens_rea : CriminalCase := {
+  accused := { hasLawfulAuthority := false },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true }
+}
+theorem cond_cc_264_1_intent : criminalCondHolds rule_CC_264_1 cc_harass_intent = true := by decide
+def cc_harass_knows : CriminalCase := {
+  accused := { hasLawfulAuthority := false },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true },
+  mensRea := { knowsWouldHarass := true }
+}
+theorem cond_cc_264_1_knows : criminalCondHolds rule_CC_264_1 cc_harass_knows = true := by decide
+theorem cond_cc_264_1_reckless : criminalCondHolds rule_CC_264_1 cc_harass_reckless = true := by decide
+theorem cond_cc_264_1_lawful_auth : criminalCondHolds rule_CC_264_1 cc_harass_lawful_auth = false := by decide
+theorem cond_cc_264_1_no_mens_rea : criminalCondHolds rule_CC_264_1 cc_harass_no_mens_rea = false := by decide
+
+-- CC-380-1, CC-380-1A, CC-380-1B, CC-380-11 (fraud and exact $5,000 / $1,000,000 thresholds)
+def cc_fraud_5000 : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 5000 }
+}
+def cc_fraud_5001 : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 5001 }
+}
+def cc_fraud_will_100 : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, isTestamentaryInstrument := true, subjectMatterValueDollars := 100 }
+}
+def cc_not_fraud : CriminalCase := {
+  actusReus := { byFraudulentMeans := false, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 5001 }
+}
+def cc_fraud_1m_indictment : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 500000, totalSubjectMatterValueDollars := 1000000, prosecutedOnIndictment := true }
+}
+def cc_fraud_1m_plus_1_indictment : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 400000, totalSubjectMatterValueDollars := 1000001, prosecutedOnIndictment := true }
+}
+def cc_fraud_1m_plus_1_summary : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 400000, totalSubjectMatterValueDollars := 1000001, prosecutedOnIndictment := false }
+}
+theorem cond_cc_380_1_fraud : criminalCondHolds rule_CC_380_1 cc_fraud_5000 = true := by decide
+theorem cond_cc_380_1_no_deceit : criminalCondHolds rule_CC_380_1 cc_not_fraud = false := by decide
+theorem cond_cc_380_1a_at_5000 : criminalCondHolds rule_CC_380_1A cc_fraud_5000 = false := by decide
+theorem cond_cc_380_1a_at_5001 : criminalCondHolds rule_CC_380_1A cc_fraud_5001 = true := by decide
+theorem cond_cc_380_1a_will : criminalCondHolds rule_CC_380_1A cc_fraud_will_100 = true := by decide
+theorem cond_cc_380_1b_at_5000 : criminalCondHolds rule_CC_380_1B cc_fraud_5000 = true := by decide
+theorem cond_cc_380_1b_at_5001 : criminalCondHolds rule_CC_380_1B cc_fraud_5001 = false := by decide
+theorem cond_cc_380_1b_will_overlap : criminalCondHolds rule_CC_380_1B cc_fraud_will_100 = true := by decide
+theorem cond_cc_380_11_at_1m : criminalCondHolds rule_CC_380_11 cc_fraud_1m_indictment = false := by decide
+theorem cond_cc_380_11_over_1m : criminalCondHolds rule_CC_380_11 cc_fraud_1m_plus_1_indictment = true := by decide
+theorem cond_cc_380_11_summary : criminalCondHolds rule_CC_380_11 cc_fraud_1m_plus_1_summary = false := by decide
+"""
+
 def render(chapter, rules, labels, combos, path, title):
     lines = []
     lines.append("-- Generated by tools/rules_pilot.py from its "
@@ -1015,6 +1371,9 @@ def render(chapter, rules, labels, combos, path, title):
             lines.append(f"    quote := {lean_str(r['quote'])},")
             lines.append(f"    cond := some "
                          f"({render_cond(CONDS[r['id']])}) }}")
+        elif r.get("criminalCond") is not None:
+            lines.append(f"    quote := {lean_str(r['quote'])},")
+            lines.append(f"    criminalCond := some ({render_criminal_cond(r['criminalCond'])}) }}")
         else:
             lines.append(f"    quote := {lean_str(r['quote'])} }}")
         lines.append("")
@@ -1046,6 +1405,8 @@ def render(chapter, rules, labels, combos, path, title):
                          f"{rule_name(rid)} {tp} = "
                          f"{'true' if expected else 'false'} "
                          f":= by decide")
+    if chapter == "C-46":
+        lines.append(CC_LIFT_THEOREMS.rstrip())
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -1071,6 +1432,8 @@ def main():
         if len(ids) != len(set(ids)):
             failures.append(f"{chapter}: duplicate rule ids")
         for r in rules:
+            if chapter == "C-46" and r["id"] in CC_CRIMINAL_CONDS:
+                r["criminalCond"] = CC_CRIMINAL_CONDS[r["id"]]
             if r["kind"] not in KINDS:
                 failures.append(f"{r['id']}: bad kind {r['kind']}")
             if r["section"] not in labels:

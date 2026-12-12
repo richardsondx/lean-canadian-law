@@ -112,7 +112,8 @@ def rule_OGR_2_COMMON_LAW_PARTNER : Rule :=
     quote := "common-law partner , in relation to an individual, means a person who is cohabiting with the individual in a conjugal relationship at the relevant time, having so cohabited with the individual for a continuous period of at least one year. For greater certainty, in the case of an individual’s death, the “relevant time” means the time of the individual’s death;",
     formula := none,
     amounts := [("cohabitation_years", ⟨1, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.and (.hasFact .cohabitingInConjugalRelationship) (.cohabitationMonthsAtLeast 12)) }
 
 def rule_OGR_2_CPI : Rule :=
   { id := "OGR-2-CPI",
@@ -226,7 +227,8 @@ def rule_OGR_2_SURVIVOR : Rule :=
     quote := "survivor means a person whose spouse or common-law partner has died and who has not thereafter become the spouse or common-law partner of another person.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-COMMON-LAW-PARTNER"] }
+    defLinks := ["OGR-2-COMMON-LAW-PARTNER"],
+    ogrCond := some (.and (.hasFact .spouseOrCommonLawPartnerDied) (.not (.hasFact .becameSpouseOrPartnerOfAnotherAfterDeath))) }
 
 def rule_OGR_26_1A : Rule :=
   { id := "OGR-26.1A",
@@ -242,7 +244,8 @@ def rule_OGR_26_1A : Rule :=
     quote := "When the requirement for an application for a benefit is waived by the Minister under this Act, the application is deemed to have been made by the applicant on the day on which the requirement is waived",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-APPLICATION", "OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-2-APPLICANT"] }
+    defLinks := ["OGR-2-APPLICATION", "OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-2-APPLICANT"],
+    ogrCond := some (.hasFact .applicationRequirementWaivedByMinister) }
 
 def rule_OGR_26_1B : Rule :=
   { id := "OGR-26.1B",
@@ -258,7 +261,8 @@ def rule_OGR_26_1B : Rule :=
     quote := "for greater certainty, the applicant shall not be paid that benefit for any month that is more than 11 months before the month in which the application is deemed to have been made.",
     formula := none,
     amounts := [("max_retroactive_months", ⟨11, 1⟩)],
-    defLinks := ["OGR-2-APPLICANT", "OGR-2-BENEFIT", "OGR-2-APPLICATION"] }
+    defLinks := ["OGR-2-APPLICANT", "OGR-2-BENEFIT", "OGR-2-APPLICATION"],
+    ogrCond := some (.and (.hasFact .applicationRequirementWaivedByMinister) (.monthsBeforeDeemedAppAbove 11)) }
 
 def rule_OGR_26_2 : Rule :=
   { id := "OGR-26.2",
@@ -286,7 +290,8 @@ def rule_OGR_27 : Rule :=
     quote := "Where at any time the Consumer Price Index for Canada, as published by Statistics Canada under the authority of the Statistics Act , is adjusted to reflect a new time basis or a new content basis, a corresponding adjustment shall be made in the Consumer Price Index with respect to any adjustment quarter that is used for the purpose of calculating the amount of any benefit that may be paid under this Act.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-CPI", "OGR-2-BENEFIT"] }
+    defLinks := ["OGR-2-CPI", "OGR-2-BENEFIT"],
+    ogrCond := some (.hasFact .cpiAdjustedToNewTimeOrContentBasis) }
 
 def rule_OGR_27_1_1 : Rule :=
   { id := "OGR-27.1-1",
@@ -300,7 +305,8 @@ def rule_OGR_27_1_1 : Rule :=
     quote := "A person who is dissatisfied with a decision or determination made under this Act that no benefit may be paid to the person, or respecting the amount of a benefit that may be paid to the person, may, within ninety days after the day on which the person is notified in writing of the decision or determination, or within any longer period that the Minister may, either before or after the expiration of those ninety days, allow, make a request to the Minister in the prescribed form and manner for a reconsideration of that decision or determination.",
     formula := none,
     amounts := [("reconsideration_window_days", ⟨90, 1⟩)],
-    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-2-PRESCRIBED"] }
+    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-2-PRESCRIBED"],
+    ogrCond := some (.and (.and (.hasFact .dissatisfiedWithBenefitDecisionOrAmount) (.hasFact .requestInPrescribedFormAndManner)) (.or (.daysAfterWrittenNoticeAtMost 90) (.hasFact .withinMinisterAllowedLongerPeriod))) }
 
 def rule_OGR_27_1_1_1 : Rule :=
   { id := "OGR-27.1-1.1",
@@ -316,7 +322,8 @@ def rule_OGR_27_1_1_1 : Rule :=
     quote := "A person against whom a penalty has been assessed under section 44.1 or, subject to the regulations, any person on their behalf, who is dissatisfied with the decision to impose a penalty or with the amount of the penalty may, within ninety days after the day on which the person is notified in writing of the decision or determination, or within any longer period that the Minister may, either before or after the expiration of those ninety days, allow, request the Minister in the prescribed form and manner to reconsider the decision or determination.",
     formula := none,
     amounts := [("reconsideration_window_days", ⟨90, 1⟩)],
-    defLinks := ["OGR-2-MINISTER", "OGR-2-PRESCRIBED"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-2-PRESCRIBED"],
+    ogrCond := some (.and (.and (.and (.hasFact .penaltyAssessedUnderS44_1) (.hasFact .dissatisfiedWithPenaltyDecisionOrAmount)) (.hasFact .requestInPrescribedFormAndManner)) (.or (.daysAfterWrittenNoticeAtMost 90) (.hasFact .withinMinisterAllowedLongerPeriod))) }
 
 def rule_OGR_27_1_2 : Rule :=
   { id := "OGR-27.1-2",
@@ -330,7 +337,8 @@ def rule_OGR_27_1_2 : Rule :=
     quote := "The Minister shall, without delay after receiving a request referred to in subsection (1) or (1.1), reconsider the decision or determination, as the case may be, and may confirm or vary it and may approve payment of a benefit, determine the amount of a benefit or determine that no benefit is payable, and shall without delay notify, in writing, the person who made the request of the Minister’s decision and of the reasons for it.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-2-BENEFIT"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-2-BENEFIT"],
+    ogrCond := some (.hasFact .reconsiderationRequestReceivedUnderS27_1) }
 
 def rule_OGR_28_1 : Rule :=
   { id := "OGR-28-1",
@@ -346,7 +354,8 @@ def rule_OGR_28_1 : Rule :=
     quote := "A person who is dissatisfied with a decision of the Minister made under section 27.1, including a decision in relation to further time to make a request, or, subject to the regulations, any person on their behalf, may appeal the decision to the Social Security Tribunal established under section 44 of the Department of Employment and Social Development Act .",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.hasFact .dissatisfiedWithMinisterS27_1Decision) }
 
 def rule_OGR_28_2A : Rule :=
   { id := "OGR-28-2A",
@@ -360,7 +369,8 @@ def rule_OGR_28_2A : Rule :=
     quote := "If, on an appeal to the Social Security Tribunal, it is a ground of the appeal that the decision made by the Minister as to the income or income from a particular source or sources of an applicant or beneficiary or of the spouse or common-law partner of the applicant or beneficiary was incorrectly made, the appeal on that ground must, in accordance with the regulations, be referred for decision to the Tax Court of Canada,",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-2-INCOME", "OGR-2-APPLICANT", "OGR-2-BENEFICIARY", "OGR-2-COMMON-LAW-PARTNER"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-2-INCOME", "OGR-2-APPLICANT", "OGR-2-BENEFICIARY", "OGR-2-COMMON-LAW-PARTNER"],
+    ogrCond := some (.and (.hasFact .sstAppealGroundChallengesIncomeDecision) (.hasFact .referralProceedsPerRegulations)) }
 
 def rule_OGR_28_2B : Rule :=
   { id := "OGR-28-2B",
@@ -377,7 +387,8 @@ def rule_OGR_28_2B : Rule :=
     quote := "whose decision, subject only to variation by that Court in accordance with any decision on an appeal under the Tax Court of Canada Act relevant to the appeal to the Social Security Tribunal, is final and binding for all purposes of the appeal to the Social Security Tribunal except in accordance with the Federal Courts Act .",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .incomeGroundReferredAndDecidedByTaxCourt) }
 
 def rule_OGR_28_3 : Rule :=
   { id := "OGR-28-3",
@@ -391,7 +402,8 @@ def rule_OGR_28_3 : Rule :=
     quote := "If a decision is made by the Social Security Tribunal in respect of a benefit, the Minister may stay payment of the benefit until the later of (a) the expiration of the period allowed for making an application under the Federal Courts Act for judicial review of the decision, and (b) where Her Majesty has made an application under the Federal Courts Act for judicial review of the decision, the month in which all proceedings in relation to the judicial review have been completed.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER"],
+    ogrCond := some (.and (.hasFact .sstMadeDecisionRespectingBenefit) (.or (.hasFact .withinFederalCourtsJrPeriod) (.hasFact .crownJrProceedingsPending))) }
 
 def rule_OGR_28_1_1 : Rule :=
   { id := "OGR-28.1-1",
@@ -407,7 +419,8 @@ def rule_OGR_28_1_1 : Rule :=
     quote := "Where an application for a benefit is made on behalf of a person and the Minister is satisfied, on the basis of evidence provided by or on behalf of that person, that the person was incapable of forming or expressing an intention to make an application on the person’s own behalf on the day on which the application was actually made, the Minister may deem the application to have been made in the month preceding the first month in which the relevant benefit could have commenced to be paid or in the month that the Minister considers the person’s last relevant period of incapacity to have commenced, whichever is the later.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-APPLICATION", "OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-28.1-3"] }
+    defLinks := ["OGR-2-APPLICATION", "OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-28.1-3"],
+    ogrCond := some (.and (.hasFact .applicationMadeOnBehalfOfPerson) (.hasFact .ministerSatisfiedIncapableOnActualAppDay)) }
 
 def rule_OGR_28_1_2 : Rule :=
   { id := "OGR-28.1-2",
@@ -423,7 +436,8 @@ def rule_OGR_28_1_2 : Rule :=
     quote := "Where an application for a benefit is made by or on behalf of a person and the Minister is satisfied, on the basis of evidence provided by or on behalf of that person, that (a) the person was incapable of forming or expressing an intention to make an application before the day on which the application was actually made,",
     formula := none,
     amounts := [("max_grace_period_months", ⟨12, 1⟩), ("short_incapacity_threshold_days", ⟨30, 1⟩), ("short_incapacity_grace_months", ⟨1, 1⟩)],
-    defLinks := ["OGR-2-APPLICATION", "OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-28.1-3"] }
+    defLinks := ["OGR-2-APPLICATION", "OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-28.1-3"],
+    ogrCond := some (.and (.and (.and (.and (.hasFact .applicationMadeByOrOnBehalfOfPerson) (.hasFact .ministerSatisfiedOnEvidenceOfPriorIncapacity)) (.hasFact .incapableBeforeActualAppDay)) (.hasFact .ceasedToBeIncapableBeforeActualAppDay)) (.or (.hasFact .appliedWithinCappedIncapacityPeriod) (.and (.incapacityPeriodDaysBelow 30) (.hasFact .appliedWithinOneMonthAfterCessationMonth)))) }
 
 def rule_OGR_28_1_3 : Rule :=
   { id := "OGR-28.1-3",
@@ -456,7 +470,8 @@ def rule_OGR_28_1_4 : Rule :=
     quote := "This section applies only to persons who were incapacitated on or after January 1, 1995.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.dateOnOrAfter 19950101) }
 
 def rule_OGR_29_1 : Rule :=
   { id := "OGR-29-1",
@@ -472,7 +487,8 @@ def rule_OGR_29_1 : Rule :=
     quote := "Despite anything in this Act, an application for a pension that would have been payable to a deceased person who, before their death, would have been entitled, on approval of an application, to payment of that pension under this Act may be made within one year after the person’s death by the estate or succession, by the liquidator, executor or administrator of the estate or succession or heir of that person or by any person that may be prescribed by regulation.",
     formula := none,
     amounts := [("post_death_application_years", ⟨1, 1⟩)],
-    defLinks := ["OGR-2-APPLICATION", "OGR-2-PENSION", "OGR-2-PRESCRIBED"] }
+    defLinks := ["OGR-2-APPLICATION", "OGR-2-PENSION", "OGR-2-PRESCRIBED"],
+    ogrCond := some (.and (.hasFact .deceasedWouldHaveBeenEntitledToPensionBeforeDeath) (.hasFact .appliedWithinOneYearAfterDeath)) }
 
 def rule_OGR_29_2 : Rule :=
   { id := "OGR-29-2",
@@ -486,7 +502,8 @@ def rule_OGR_29_2 : Rule :=
     quote := "If an application is made under subsection (1), the pension that would have been payable to a deceased person referred to in that subsection shall be paid to the estate or succession or to any person that may be prescribed by regulation.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-APPLICATION", "OGR-2-PENSION", "OGR-2-PRESCRIBED"] }
+    defLinks := ["OGR-2-APPLICATION", "OGR-2-PENSION", "OGR-2-PRESCRIBED"],
+    ogrCond := some (.hasFact .applicationMadeUnderS29_1) }
 
 def rule_OGR_29_3 : Rule :=
   { id := "OGR-29-3",
@@ -518,7 +535,8 @@ def rule_OGR_30_1 : Rule :=
     quote := "Despite paragraph 19(6)(b), if a person dies and the person’s survivor would have been entitled to an allowance under section 19 had the survivor and the deceased person made a joint application for it before the death of the deceased person, the survivor may make application for an allowance under section 19 within one year after the death of the deceased person.",
     formula := none,
     amounts := [("survivor_application_years", ⟨1, 1⟩)],
-    defLinks := ["OGR-2-SURVIVOR", "OGR-2-ALLOWANCE", "OGR-2-APPLICATION"] }
+    defLinks := ["OGR-2-SURVIVOR", "OGR-2-ALLOWANCE", "OGR-2-APPLICATION"],
+    ogrCond := some (.and (.hasFact .personDiedAndSurvivorEntitledToAllowanceOnJointApp) (.hasFact .appliedWithinOneYearAfterDeath)) }
 
 def rule_OGR_30_2 : Rule :=
   { id := "OGR-30-2",
@@ -550,7 +568,8 @@ def rule_OGR_31_1 : Rule :=
     quote := "Where an applicant or beneficiary has disappeared under circumstances that, in the opinion of the Minister, raise beyond a reasonable doubt a presumption that the applicant or beneficiary is dead, the Minister may issue a certificate declaring that the applicant or beneficiary is presumed to be dead and stating the date on which the death is presumed to have occurred, and thereupon the applicant or beneficiary shall be deemed for all purposes of this Act to have died on the date so stated in the certificate.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-APPLICANT", "OGR-2-BENEFICIARY", "OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-APPLICANT", "OGR-2-BENEFICIARY", "OGR-2-MINISTER"],
+    ogrCond := some (.hasFact .disappearedRaisingPresumptionOfDeathBeyondReasonableDoubt) }
 
 def rule_OGR_31_2 : Rule :=
   { id := "OGR-31-2",
@@ -566,7 +585,8 @@ def rule_OGR_31_2 : Rule :=
     quote := "If, after issuing a certificate under subsection (1), the Minister is satisfied from new information or evidence that the date of death is different from that stated in the certificate, the Minister may revoke the certificate and issue a new certificate stating a different date, in which case the applicant or beneficiary shall be deemed for all purposes of this Act to have died on the date so stated in the new certificate.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-2-APPLICANT", "OGR-2-BENEFICIARY"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-2-APPLICANT", "OGR-2-BENEFICIARY"],
+    ogrCond := some (.and (.hasFact .presumptionOfDeathCertIssuedUnderS31_1) (.hasFact .ministerSatisfiedNewEvidenceShowsDifferentDeathDate)) }
 
 def rule_OGR_31_3 : Rule :=
   { id := "OGR-31-3",
@@ -582,7 +602,8 @@ def rule_OGR_31_3 : Rule :=
     quote := "If, after issuing a certificate under this section, the Minister is satisfied from new information or evidence that the applicant or beneficiary named in the certificate is alive, the Minister shall forthwith revoke the certificate and cause that person’s benefits to be re-instated effective the month following the date of the person’s presumed death stated in the certificate, subject to the provisions of this Act relating to the person’s eligibility to receive those benefits.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-2-APPLICANT", "OGR-2-BENEFICIARY", "OGR-2-BENEFIT"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-2-APPLICANT", "OGR-2-BENEFICIARY", "OGR-2-BENEFIT"],
+    ogrCond := some (.and (.hasFact .presumptionOfDeathCertIssuedUnderS31) (.hasFact .ministerSatisfiedNewEvidenceShowsPersonAlive)) }
 
 def rule_OGR_31_4 : Rule :=
   { id := "OGR-31-4",
@@ -612,7 +633,8 @@ def rule_OGR_32 : Rule :=
     quote := "Where the Minister is satisfied that, as a result of erroneous advice or administrative error in the administration of this Act, any person has been denied a benefit, or a portion of a benefit, to which that person would have been entitled under this Act, the Minister shall take such remedial action as the Minister considers appropriate to place the person in the position that the person would be in under this Act had the erroneous advice not been given or the administrative error not been made.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-2-BENEFIT"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-2-BENEFIT"],
+    ogrCond := some (.hasFact .ministerSatisfiedDeniedBenefitDueToErroneousAdviceOrAdminError) }
 
 def rule_OGR_33_1_ADMIN : Rule :=
   { id := "OGR-33-1-ADMIN",
@@ -686,7 +708,8 @@ def rule_OGR_33_1 : Rule :=
     quote := "Despite any other Act or law, (a) the Minister of National Revenue or any person that he or she designates may make available to the Minister, or to a public officer of the Department of Employment and Social Development that is designated by the Minister, a report providing information that is available to the Minister of National Revenue, if the information is necessary for the administration of this Act;",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-33-1-PUB-OFF", "OGR-33-1-ADMIN"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-33-1-PUB-OFF", "OGR-33-1-ADMIN"],
+    ogrCond := some (.hasFact .informationNecessaryForActAdministration) }
 
 def rule_OGR_34 : Rule :=
   { id := "OGR-34",
@@ -803,7 +826,8 @@ def rule_OGR_36_2 : Rule :=
     quote := "Despite subsections (1) and (1.1), if a provincial authority or a municipal authority in a province pays a person any advance or assistance or welfare payment for a month or a portion of a month that would not be paid if a benefit under this Act had been paid for that period and subsequently a benefit becomes payable or payment of a benefit may be made under this Act to that person for that period, the Minister may, in accordance with any terms and conditions that may be prescribed, deduct from the benefit and pay to the provincial authority or municipal authority, as the case may be, an amount not more than the amount of the advance or assistance or welfare payment paid.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-2-PRESCRIBED"] }
+    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER", "OGR-2-PRESCRIBED"],
+    ogrCond := some (.and (.and (.and (.and (.hasFact .provincialOrMunicipalAuthorityPaidAdvanceOrWelfare) (.hasFact .wouldNotHaveBeenPaidIfOasPaid)) (.hasFact .oasBenefitSubsequentlyPayableForPeriod)) (.hasFact .deductionPerPrescribedTerms)) (.deductionWithinOffsetCap)) }
 
 def rule_OGR_36_3 : Rule :=
   { id := "OGR-36-3",
@@ -820,7 +844,8 @@ def rule_OGR_36_3 : Rule :=
     quote := "Notwithstanding subsections (1) and (1.1), where any benefit is received for a month or any portion of a month after this subsection comes into force under any Act of Parliament that is administered by the Minister of Veterans Affairs, that would not have been received if a benefit under this Act had been paid for that period and subsequently a benefit becomes payable or payment of a benefit may be made under this Act to that person for that period, the Minister may deduct from the benefit and pay to the Department of Veterans Affairs an amount not exceeding the amount of the benefit if that person had, on or before receiving the benefit from the Department of Veterans Affairs, consented in writing to the deduction and payment by the Minister.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER"],
+    ogrCond := some (.and (.and (.and (.and (.hasFact .dvaBenefitReceivedAfterS36_3InForce) (.hasFact .wouldNotHaveBeenPaidIfOasPaid)) (.hasFact .oasBenefitSubsequentlyPayableForPeriod)) (.hasFact .consentedInWritingOnOrBeforeDvaReceipt)) (.deductionWithinOffsetCap)) }
 
 def rule_OGR_37_1 : Rule :=
   { id := "OGR-37-1",
@@ -834,7 +859,8 @@ def rule_OGR_37_1 : Rule :=
     quote := "A person who has received or obtained by cheque or otherwise a benefit payment to which the person is not entitled, or a benefit payment in excess of the amount of the benefit payment to which the person is entitled, shall forthwith return the cheque or the amount of the benefit payment, or the excess amount, as the case may be.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-CHEQUE", "OGR-2-BENEFIT"] }
+    defLinks := ["OGR-2-CHEQUE", "OGR-2-BENEFIT"],
+    ogrCond := some (.or (.hasFact .receivedUnentitledBenefitPayment) (.hasFact .receivedExcessBenefitPayment)) }
 
 def rule_OGR_37_2 : Rule :=
   { id := "OGR-37-2",
@@ -848,7 +874,8 @@ def rule_OGR_37_2 : Rule :=
     quote := "If a person has received or obtained a benefit payment to which the person is not entitled, or a benefit payment in excess of the amount of the benefit payment to which the person is entitled, the amount of the benefit payment or the excess amount, as the case may be, constitutes a debt due to Her Majesty and is recoverable at any time in the Federal Court or any other court of competent jurisdiction or in any other manner provided by this Act.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-BENEFIT"] }
+    defLinks := ["OGR-2-BENEFIT"],
+    ogrCond := some (.or (.hasFact .receivedUnentitledBenefitPayment) (.hasFact .receivedExcessBenefitPayment)) }
 
 def rule_OGR_37_2_01 : Rule :=
   { id := "OGR-37-2.01",
@@ -890,7 +917,8 @@ def rule_OGR_37_2_1 : Rule :=
     quote := "If any amount is or becomes payable to the person or to the person’s estate or succession under this Act or any other Act or program administered by the Minister, the amount of the debt may be deducted and retained out of the amount payable in the prescribed manner.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-2-PRESCRIBED"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-2-PRESCRIBED"],
+    ogrCond := some (.and (.hasFact .amountPayableToDebtorOrEstateUnderMinisterActOrProgram) (.hasFact .deductedAndRetainedInPrescribedManner)) }
 
 def rule_OGR_37_2_2 : Rule :=
   { id := "OGR-37-2.2",
@@ -904,7 +932,8 @@ def rule_OGR_37_2_2 : Rule :=
     quote := "All or part of the debt that has not been recovered may be certified by the Minister (a) without delay, if in the Minister’s opinion the person liable to pay the amount is attempting to avoid payment; and (b) in any other case, on the expiration of 30 days after the default.",
     formula := none,
     amounts := [("certification_default_days", ⟨30, 1⟩)],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.and (.hasFact .debtUnrecovered) (.or (.hasFact .ministerOpinesDebtorAvoidingPayment) (.daysAfterDefaultAtLeast 30))) }
 
 def rule_OGR_37_2_3A : Rule :=
   { id := "OGR-37-2.3A",
@@ -918,7 +947,8 @@ def rule_OGR_37_2_3A : Rule :=
     quote := "On production to the Federal Court, the certificate shall be registered in the Court.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .debtCertificateProducedToFederalCourt) }
 
 def rule_OGR_37_2_3B : Rule :=
   { id := "OGR-37-2.3B",
@@ -934,7 +964,8 @@ def rule_OGR_37_2_3B : Rule :=
     quote := "When it is registered, it has the same force and effect, and all proceedings may be taken, as if the certificate were a judgment obtained in the Court for a debt of the amount specified in the certificate.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .debtCertificateRegisteredInFederalCourt) }
 
 def rule_OGR_37_2_4 : Rule :=
   { id := "OGR-37-2.4",
@@ -950,7 +981,8 @@ def rule_OGR_37_2_4 : Rule :=
     quote := "A certificate registered under subsection (2.3) may also be registered in the superior court of a province as if it were a document evidencing a judgment of that court.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .debtCertificateRegisteredInFederalCourt) }
 
 def rule_OGR_37_2_5 : Rule :=
   { id := "OGR-37-2.5",
@@ -980,7 +1012,8 @@ def rule_OGR_37_2_6 : Rule :=
     quote := "A document issued by the Federal Court or by a superior court of a province evidencing a certificate in respect of a debtor registered under subsection (2.3) or (2.4) may be recorded for the purpose of creating security, or a charge, lien or legal hypothec, on land in a province, or on an interest in land in a province, held or owned by the debtor, in the same manner as a document evidencing a judgment of the superior court of the province against a person for a debt owing by the person may be recorded in accordance with the law of the province to create security, or a charge, lien or legal hypothec, on land, or an interest in land, held or owned by the person.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.and (.hasFact .courtDocumentEvidencesRegisteredDebtCertificate) (.hasFact .recordedPerProvincialLawAsJudgment)) }
 
 def rule_OGR_37_2_7 : Rule :=
   { id := "OGR-37-2.7",
@@ -994,7 +1027,8 @@ def rule_OGR_37_2_7 : Rule :=
     quote := "If the Minister knows or suspects that a person is or is about to become indebted or liable to make a payment to a person liable to make a payment to Her Majesty under this Act, the Minister may, by a notice served personally or by confirmed delivery service, require the first person to pay the money otherwise payable to the second person in whole or in part to the Receiver General on account of the second person’s liability.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.and (.hasFact .ministerKnowsOrSuspectsThirdPartyIndebtedToDebtor) (.hasFact .noticeServedPersonallyOrByConfirmedDelivery)) }
 
 def rule_OGR_37_2_8 : Rule :=
   { id := "OGR-37-2.8",
@@ -1022,7 +1056,8 @@ def rule_OGR_37_2_9 : Rule :=
     quote := "If provision is made by this Act or the regulations for personal service of a request for information or a notice or demand, an affidavit of the person effecting service stating that (a) the person has charge of the appropriate records and has knowledge of the facts in the particular case, (b) such a request, notice or demand was served personally on a named day on the person to whom it was directed, and (c) the person identifies as an exhibit attached to the affidavit a true copy of the request, notice or demand, is evidence of the personal service and of the request, notice or demand.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.and (.and (.and (.hasFact .actOrRegsProvideForPersonalService) (.hasFact .serverAffidavitStatesChargeOfRecordsAndKnowledge)) (.hasFact .serverAffidavitStatesPersonalServiceOnNamedDay)) (.hasFact .serverAffidavitIdentifiesTrueCopyExhibit)) }
 
 def rule_OGR_37_4 : Rule :=
   { id := "OGR-37-4",
@@ -1041,7 +1076,8 @@ def rule_OGR_37_4 : Rule :=
     quote := "Notwithstanding subsections (1), (2) and (3), where a person has received or obtained a benefit payment to which that person is not entitled or a benefit payment in excess of the amount of the benefit payment to which that person is entitled and the Minister is satisfied that",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER"],
+    ogrCond := some (.and (.and (.or (.hasFact .receivedUnentitledBenefitPayment) (.hasFact .receivedExcessBenefitPayment)) (.or (.or (.or (.hasFact .remissionUncollectibleForeseeableFuture) (.hasFact .remissionCollectionCostsEqualOrExceed)) (.hasFact .remissionUndueHardship)) (.hasFact .remissionErroneousAdviceOrAdminError))) (.not (.hasFact .convictedOfOasOrCriminalCodeOffenceForBenefit))) }
 
 def rule_OGR_37_5 : Rule :=
   { id := "OGR-37-5",
@@ -1073,7 +1109,8 @@ def rule_OGR_38_1 : Rule :=
     quote := "Any officer or employee of Her Majesty who is authorized by the Minister for the purpose may, in the course of their employment and subject to any other Act of Parliament or any Act of the legislature of a province, administer oaths and take and receive affidavits, declarations and solemn affirmations and every person so authorized has, with respect to any such oath, affidavit, declaration or affirmation, all the powers of a commissioner for taking affidavits.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.and (.hasFact .officerAuthorizedByMinisterForOaths) (.hasFact .actingInCourseOfEmployment)) }
 
 def rule_OGR_38_2 : Rule :=
   { id := "OGR-38-2",
@@ -1101,7 +1138,8 @@ def rule_OGR_39_1 : Rule :=
     quote := "Where a province provides benefits similar to or as a supplement to benefits payable under this Act for a pensioner or a pensioner’s spouse or common-law partner within that province, the Minister may, with the approval of the Governor in Council, enter into an agreement with the government of that province whereby the provincial benefit that is payable to a pensioner or a pensioner’s spouse or common-law partner may be included with the amount of the benefit under this Act and paid on behalf of the government of that province in such manner as the agreement may provide.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-BENEFIT", "OGR-2-PENSIONER", "OGR-2-COMMON-LAW-PARTNER", "OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-BENEFIT", "OGR-2-PENSIONER", "OGR-2-COMMON-LAW-PARTNER", "OGR-2-MINISTER"],
+    ogrCond := some (.and (.hasFact .provinceProvidesSimilarOrSupplementalBenefits) (.hasFact .approvedByGovernorInCouncil)) }
 
 def rule_OGR_39_1_1 : Rule :=
   { id := "OGR-39-1.1",
@@ -1145,7 +1183,8 @@ def rule_OGR_40_1 : Rule :=
     quote := "Where, under any law of a country other than Canada, provision is made for the payment of old age or other benefits including survivors’ or disability benefits, the Minister may, on behalf of the Government of Canada, on such terms and conditions as may be approved by the Governor in Council, enter into an agreement with the government of that country for the making of reciprocal arrangements relating to the administration or operation of that law and of this Act,",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-BENEFIT", "OGR-2-MINISTER"],
+    ogrCond := some (.and (.hasFact .foreignCountryLawProvidesOldAgeOrOtherBenefits) (.hasFact .approvedByGovernorInCouncil)) }
 
 def rule_OGR_40_2 : Rule :=
   { id := "OGR-40-2",
@@ -1217,7 +1256,8 @@ def rule_OGR_42_2 : Rule :=
     quote := "An order referred to in subsection (1) shall come into force on the thirtieth sitting day after it has been laid before Parliament pursuant to that subsection unless before the twentieth sitting day after the order has been laid before Parliament a motion for the consideration of either House, to the effect that the order be revoked, signed by not less than fifty members of the House of Commons in the case of a motion for the consideration of that House and by not less than twenty members of the Senate in the case of a motion for the consideration of the Senate, is filed with the Speaker of the appropriate House.",
     formula := none,
     amounts := [("coming_into_force_sitting_days", ⟨30, 1⟩), ("revocation_motion_deadline_sitting_days", ⟨20, 1⟩), ("commons_motion_min_members", ⟨50, 1⟩), ("senate_motion_min_members", ⟨20, 1⟩)],
-    defLinks := ["OGR-42-9"] }
+    defLinks := ["OGR-42-9"],
+    ogrCond := some (.and (.and (.hasFact .orderLaidBeforeParliamentUnderS42_1) (.sittingDaysAfterTablingAtLeast 30)) (.not (.and (.and (.revocationMotionFiledBeforeSittingDay 20) (.hasFact .revocationMotionFiledWithSpeaker)) (.or (.and (.hasFact .motionForHouseOfCommons) (.commonsSignatoriesAtLeast 50)) (.and (.hasFact .motionForSenate) (.senateSignatoriesAtLeast 20)))))) }
 
 def rule_OGR_42_3 : Rule :=
   { id := "OGR-42-3",
@@ -1233,7 +1273,8 @@ def rule_OGR_42_3 : Rule :=
     quote := "Where a motion for the consideration of the House of Commons or Senate is filed as provided in subsection (2) with respect to a particular order referred to in subsection (1), that House shall, not later than the sixth sitting day of that House following the filing of the motion, in accordance with the rules of that House, unless a motion to the like effect has earlier been taken up and considered in the other House, take up and consider the motion.",
     formula := none,
     amounts := [("consideration_deadline_sitting_days", ⟨6, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.and (.and (.hasFact .revocationMotionFiledUnderS42_2) (.hasFact .consideredPerHouseRules)) (.not (.hasFact .likeMotionEarlierTakenUpInOtherHouse))) }
 
 def rule_OGR_42_4 : Rule :=
   { id := "OGR-42-4",
@@ -1247,7 +1288,8 @@ def rule_OGR_42_4 : Rule :=
     quote := "A motion taken up and considered in accordance with subsection (3) shall be debated without interruption for not more than five hours and, on the conclusion of the debate or at the expiration of the fifth such hour, the Speaker of the House of Commons or the Senate, as the case may be, shall forthwith put, without further debate or amendment, every question necessary for the disposal of the motion.",
     formula := none,
     amounts := [("max_debate_hours", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.and (.hasFact .motionTakenUpUnderS42_3) (.or (.hasFact .debateConcluded) (.hasFact .debateReachedFifthHour))) }
 
 def rule_OGR_42_5 : Rule :=
   { id := "OGR-42-5",
@@ -1261,7 +1303,8 @@ def rule_OGR_42_5 : Rule :=
     quote := "If a motion taken up and considered in accordance with subsection (3) is adopted, with or without amendments, a message shall be sent from the House adopting the motion informing the other House that the motion has been so adopted and requesting that the motion be concurred in by that other House.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .motionUnderS42_3Adopted) }
 
 def rule_OGR_42_6 : Rule :=
   { id := "OGR-42-6",
@@ -1275,7 +1318,8 @@ def rule_OGR_42_6 : Rule :=
     quote := "Within the first fifteen days next after receipt by it of a request pursuant to subsection (5) that the House receiving the request is sitting, that House shall, in accordance with the rules thereof, take up and consider the motion that is the subject of the request and all questions in connection therewith shall be debated without interruption for not more than five hours and, on the conclusion of the debate or at the expiration of the fifth such hour, the Speaker of the House of Commons or the Senate, as the case may be, shall forthwith put, without further debate or amendment, every question necessary to determine whether or not the motion in question is concurred in.",
     formula := none,
     amounts := [("concurrence_sitting_days", ⟨15, 1⟩), ("max_debate_hours", ⟨5, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .concurrenceRequestReceivedUnderS42_5) }
 
 def rule_OGR_42_7 : Rule :=
   { id := "OGR-42-7",
@@ -1291,7 +1335,8 @@ def rule_OGR_42_7 : Rule :=
     quote := "Where a motion taken up and considered in accordance with this section is adopted by the House in which it was introduced and is concurred in by the other House, the particular order to which the motion relates shall stand revoked but without prejudice to the making of a further order of a like nature to implement a subsequent agreement between the Government of Canada and the government of the country that was a party to the agreement to which the order related.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.and (.and (.hasFact .motionTakenUpUnderS42_3) (.hasFact .revocationMotionAdoptedByIntroducingHouse)) (.hasFact .revocationMotionConcurredInByOtherHouse)) }
 
 def rule_OGR_42_8 : Rule :=
   { id := "OGR-42-8",
@@ -1305,7 +1350,8 @@ def rule_OGR_42_8 : Rule :=
     quote := "Where a motion taken up and considered in accordance with this section is not adopted by the House in which it was introduced or is adopted, with or without amendments, by that House but is not concurred in by the other House, the particular order to which the motion relates comes into force immediately on the failure to adopt the motion or concur therein, as the case may be.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.and (.hasFact .motionTakenUpUnderS42_3) (.or (.hasFact .revocationMotionRejectedByIntroducingHouse) (.and (.hasFact .revocationMotionAdoptedByIntroducingHouse) (.hasFact .concurrenceRefusedByOtherHouse)))) }
 
 def rule_OGR_42_9 : Rule :=
   { id := "OGR-42-9",
@@ -1346,7 +1392,8 @@ def rule_OGR_43 : Rule :=
     quote := "When each House of Parliament enacts rules whereby any regulation made subject to negative resolution of Parliament within the meaning of section 39 of the Interpretation Act may be made the subject of a resolution of both Houses of Parliament introduced and passed in accordance with the rules of those Houses, section 42 of this Act is thereupon repealed and an order made thereafter under section 41 is an order made subject to negative resolution of Parliament within the meaning of section 39 of the Interpretation Act .",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .eachHouseEnactedNegativeResolutionRules) }
 
 def rule_OGR_44_1 : Rule :=
   { id := "OGR-44-1",
@@ -1360,7 +1407,8 @@ def rule_OGR_44_1 : Rule :=
     quote := "Every person who (a) knowingly makes a false or misleading statement in any application or statement required or permitted by this Act or makes any such application or statement that by reason of any non-disclosure of facts is false or misleading or obtains any benefit payment by false pretences, or (b) being the payee thereof, negotiates or attempts to negotiate any cheque to which that person is not entitled,",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-APPLICATION", "OGR-2-BENEFIT", "OGR-2-CHEQUE"] }
+    defLinks := ["OGR-2-APPLICATION", "OGR-2-BENEFIT", "OGR-2-CHEQUE"],
+    ogrCond := some (.or (.or (.or (.hasFact .knowinglyMadeFalseOrMisleadingStatement) (.hasFact .madeStatementFalseByNonDisclosure)) (.hasFact .obtainedBenefitByFalsePretences)) (.and (.and (.hasFact .isChequePayee) (.hasFact .negotiatesOrAttemptsToNegotiateCheque)) (.not (.hasFact .entitledToCheque)))) }
 
 def rule_OGR_44_2 : Rule :=
   { id := "OGR-44-2",
@@ -1388,7 +1436,8 @@ def rule_OGR_44_3A : Rule :=
     quote := "Any proceedings under this Act in respect of an offence may be commenced at any time within, but not later than, five years after the Minister becomes aware of the subject-matter of the proceedings.",
     formula := none,
     amounts := [("prosecution_limitation_years", ⟨5, 1⟩)],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.yearsSinceMinisterAwareAtMost 5) }
 
 def rule_OGR_44_3B : Rule :=
   { id := "OGR-44-3B",
@@ -1402,7 +1451,8 @@ def rule_OGR_44_3B : Rule :=
     quote := "Any proceedings under this Act in respect of an offence may be commenced at any time within, but not later than, five years after the Minister becomes aware of the subject-matter of the proceedings.",
     formula := none,
     amounts := [("prosecution_limitation_years", ⟨5, 1⟩)],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.yearsSinceMinisterAwareAbove 5) }
 
 def rule_OGR_44_4 : Rule :=
   { id := "OGR-44-4",
@@ -1419,7 +1469,8 @@ def rule_OGR_44_4 : Rule :=
     quote := "No proceeding shall be commenced under this section or the Criminal Code for an act or omission if a penalty for that act or omission has been imposed under section 44.1.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .penaltyImposedUnderS44_1ForActOrOmission) }
 
 def rule_OGR_44_1_1 : Rule :=
   { id := "OGR-44.1-1",
@@ -1433,7 +1484,8 @@ def rule_OGR_44_1_1 : Rule :=
     quote := "The Minister may impose on a person a penalty for each of the following acts or omissions if the Minister becomes aware of facts that in the Minister’s opinion establish that the person has",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-2-APPLICATION", "OGR-2-INCOME", "OGR-2-CHEQUE", "OGR-2-BENEFIT"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-2-APPLICATION", "OGR-2-INCOME", "OGR-2-CHEQUE", "OGR-2-BENEFIT"],
+    ogrCond := some (.and (.hasFact .ministerAwareOfFactsEstablishingViolation) (.or (.or (.or (.or (.or (.hasFact .penaltyAct_a_falseStatement) (.hasFact .penaltyAct_a1_failCorrectInaccuracy)) (.hasFact .penaltyAct_b_nonDisclosure)) (.hasFact .penaltyAct_c_failDeclareIncome)) (.hasFact .penaltyAct_d_unreturnedUnentitledOrExcess)) (.hasFact .penaltyAct_e_participatedOrAcquiesced))) }
 
 def rule_OGR_44_1_1_1 : Rule :=
   { id := "OGR-44.1-1.1",
@@ -1461,7 +1513,8 @@ def rule_OGR_44_1_2 : Rule :=
     quote := "The Minister may set the amount of the penalty for each act or omission at not more than $10,000.",
     formula := none,
     amounts := [("max_penalty_dollars", ⟨10000, 1⟩)],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.penaltyCentsAtMost 1000000) }
 
 def rule_OGR_44_1_3 : Rule :=
   { id := "OGR-44.1-3",
@@ -1477,7 +1530,8 @@ def rule_OGR_44_1_3 : Rule :=
     quote := "A penalty shall not be imposed on a person under subsection (1) if (a) a prosecution for the act or omission has been initiated against the person; or (b) five years have passed since the day on which the Minister became aware of the act or omission.",
     formula := none,
     amounts := [("penalty_limitation_years", ⟨5, 1⟩)],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.or (.hasFact .prosecutionInitiatedForActOrOmission) (.yearsSinceMinisterAwareAbove 5)) }
 
 def rule_OGR_44_1_4 : Rule :=
   { id := "OGR-44.1-4",
@@ -1491,7 +1545,8 @@ def rule_OGR_44_1_4 : Rule :=
     quote := "The Minister may rescind the imposition of a penalty under subsection (1), or reduce the penalty, (a) on the presentation of new facts; (b) on being satisfied that the penalty was imposed without knowledge of, or on the basis of a mistake as to, some material fact; (c) on being satisfied that the penalty cannot be collected within the reasonably foreseeable future; or (d) on being satisfied that payment of the penalty would cause undue hardship to the debtor.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.or (.or (.or (.hasFact .penaltyRescindNewFacts) (.hasFact .penaltyRescindMaterialMistakeOrUnknownFact)) (.hasFact .penaltyRescindUncollectibleForeseeableFuture)) (.hasFact .penaltyRescindUndueHardship)) }
 
 def rule_OGR_44_2_1_DOC : Rule :=
   { id := "OGR-44.2-1-DOC",
@@ -1549,7 +1604,8 @@ def rule_OGR_44_2_2 : Rule :=
     quote := "The Minister may, at any reasonable time, for any purpose relating to the administration or enforcement of this Act, examine any document that relates or may relate to the entitlement of a person to a benefit or the amount of a benefit and, for that purpose, the Minister may (a) subject to subsection (3), enter any premises or place where the Minister believes a document relating to the entitlement of a person to a benefit or the amount of that benefit is or should be kept;",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-DOC", "OGR-2-BENEFIT"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-DOC", "OGR-2-BENEFIT"],
+    ogrCond := some (.and (.hasFact .atReasonableTime) (.hasFact .forActAdministrationOrEnforcementPurpose)) }
 
 def rule_OGR_44_2_3 : Rule :=
   { id := "OGR-44.2-3",
@@ -1565,7 +1621,8 @@ def rule_OGR_44_2_3 : Rule :=
     quote := "If the premises or place referred to in subsection (2) is a dwelling-house, the Minister may not enter that dwelling-house without the consent of the occupant except under the authority of a warrant issued under subsection (4).",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-44.2-1-DWELLING", "OGR-2-MINISTER"] }
+    defLinks := ["OGR-44.2-1-DWELLING", "OGR-2-MINISTER"],
+    ogrCond := some (.and (.and (.hasFact .premisesIsDwellingHouse) (.not (.hasFact .occupantConsentedToEntry))) (.not (.hasFact .hasDwellingHouseWarrantUnderS44_2_4))) }
 
 def rule_OGR_44_2_4 : Rule :=
   { id := "OGR-44.2-4",
@@ -1579,7 +1636,8 @@ def rule_OGR_44_2_4 : Rule :=
     quote := "On ex parte application by the Minister, a judge may issue a warrant authorizing the Minister to enter a dwelling-house subject to the conditions that may be specified in the warrant, if the judge is satisfied by information on oath that (a) there are reasonable grounds to believe that the dwelling-house is a premises or place referred to in subsection (2); (b) entry into the dwelling-house is necessary for a purpose relating to the administration or enforcement of this Act; and (c) entry into the dwelling-house has been refused or that there are reasonable grounds to believe that entry will be refused.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-JUDGE", "OGR-44.2-1-DWELLING"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-JUDGE", "OGR-44.2-1-DWELLING"],
+    ogrCond := some (.and (.and (.and (.hasFact .ministerExParteApplicationOnOath) (.hasFact .reasonableGroundsDwellingIsS44_2_2Place)) (.hasFact .dwellingEntryNecessaryForAct)) (.hasFact .entryRefusedOrReasonableGroundsWillBeRefused)) }
 
 def rule_OGR_44_2_5 : Rule :=
   { id := "OGR-44.2-5",
@@ -1593,7 +1651,8 @@ def rule_OGR_44_2_5 : Rule :=
     quote := "If the judge is not satisfied that entry into that dwelling-house is necessary for a purpose relating to the administration or enforcement of this Act but is satisfied that access to a document that is or should be kept in the dwelling-house has been or may be expected to be refused, the judge may (a) order the occupant of the dwelling-house to provide the Minister with reasonable access to the document; and (b) make any other order that is appropriate in the circumstances to carry out the purposes of this Act.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-44.2-1-JUDGE", "OGR-44.2-1-DWELLING", "OGR-44.2-1-DOC", "OGR-2-MINISTER"] }
+    defLinks := ["OGR-44.2-1-JUDGE", "OGR-44.2-1-DWELLING", "OGR-44.2-1-DOC", "OGR-2-MINISTER"],
+    ogrCond := some (.and (.not (.hasFact .dwellingEntryNecessaryForAct)) (.hasFact .documentAccessRefusedOrExpectedRefused)) }
 
 def rule_OGR_44_2_6 : Rule :=
   { id := "OGR-44.2-6",
@@ -1610,7 +1669,8 @@ def rule_OGR_44_2_6 : Rule :=
     quote := "Despite any other provision of this Act, the Minister may, subject to subsection (7), for any purpose relating to the administration or enforcement of this Act, by notice served personally or by confirmed delivery service, require that any person provide, within the reasonable time that is stipulated in the notice, any information or additional information or any document.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-DOC"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-DOC"],
+    ogrCond := some (.and (.and (.hasFact .forActAdministrationOrEnforcementPurpose) (.hasFact .noticeServedPersonallyOrByConfirmedDelivery)) (.hasFact .noticeStipulatesReasonableTime)) }
 
 def rule_OGR_44_2_7_THIRD_PARTY : Rule :=
   { id := "OGR-44.2-7-THIRD-PARTY",
@@ -1640,7 +1700,8 @@ def rule_OGR_44_2_7 : Rule :=
     quote := "The Minister shall not impose on a person, in this section referred to as a “third party”, a requirement under subsection (6) to provide information or a document relating to one or more unnamed persons unless the Minister first obtains the authorization of a judge under subsection (8).",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-DOC", "OGR-44.2-1-JUDGE", "OGR-44.2-7-THIRD-PARTY"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-DOC", "OGR-44.2-1-JUDGE", "OGR-44.2-7-THIRD-PARTY"],
+    ogrCond := some (.and (.hasFact .s44_2_6RequirementOnThirdPartyForUnnamedPersons) (.not (.hasFact .hasJudicialAuthorizationUnderS44_2_8))) }
 
 def rule_OGR_44_2_8_GROUP : Rule :=
   { id := "OGR-44.2-8-GROUP",
@@ -1668,7 +1729,8 @@ def rule_OGR_44_2_8 : Rule :=
     quote := "On ex parte application by the Minister, a judge may, subject to the conditions that the judge considers appropriate, authorize the Minister to impose on a third party a requirement under subsection (6) relating to one or more unnamed persons, in this section referred to as the “group”, where the judge is satisfied by information on oath that (a) the person or group is ascertainable; and (b) the requirement is made to verify compliance by the person or persons in the group with a duty or obligation under this Act.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-JUDGE", "OGR-44.2-7-THIRD-PARTY", "OGR-44.2-8-GROUP"] }
+    defLinks := ["OGR-2-MINISTER", "OGR-44.2-1-JUDGE", "OGR-44.2-7-THIRD-PARTY", "OGR-44.2-8-GROUP"],
+    ogrCond := some (.and (.and (.hasFact .ministerExParteApplicationOnOath) (.hasFact .unnamedPersonOrGroupAscertainable)) (.hasFact .requirementToVerifyActCompliance)) }
 
 def rule_OGR_44_2_9 : Rule :=
   { id := "OGR-44.2-9",
@@ -1682,7 +1744,8 @@ def rule_OGR_44_2_9 : Rule :=
     quote := "If an authorization is granted under subsection (8), the authorization shall be served together with the notice referred to in subsection (6).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ogrCond := some (.hasFact .hasJudicialAuthorizationUnderS44_2_8) }
 
 def rule_OGR_44_2_10 : Rule :=
   { id := "OGR-44.2-10",
@@ -1696,7 +1759,8 @@ def rule_OGR_44_2_10 : Rule :=
     quote := "If an authorization is granted under subsection (8), a third party on whom a notice is served under subsection (6) may, not later than 15 days after the service of the notice, apply to the judge who granted the authorization or, if that judge is unable to act, to another judge of the same court, for a review of the authorization.",
     formula := none,
     amounts := [("third_party_review_days", ⟨15, 1⟩)],
-    defLinks := ["OGR-44.2-1-JUDGE", "OGR-44.2-7-THIRD-PARTY"] }
+    defLinks := ["OGR-44.2-1-JUDGE", "OGR-44.2-7-THIRD-PARTY"],
+    ogrCond := some (.and (.and (.hasFact .hasJudicialAuthorizationUnderS44_2_8) (.hasFact .noticeServedUnderS44_2_6)) (.daysAfterNoticeServiceAtMost 15)) }
 
 def rule_OGR_44_2_11 : Rule :=
   { id := "OGR-44.2-11",
@@ -1710,7 +1774,8 @@ def rule_OGR_44_2_11 : Rule :=
     quote := "On hearing an application under subsection (10), a judge may cancel the authorization previously granted if the judge is not then satisfied that the conditions in paragraphs (8)(a) to (d) have been met, and the judge may confirm or vary the authorization if the judge is satisfied that those conditions have been met.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-44.2-1-JUDGE"] }
+    defLinks := ["OGR-44.2-1-JUDGE"],
+    ogrCond := some (.hasFact .hearingReviewApplicationUnderS44_2_10) }
 
 def rule_OGR_44_2_12A : Rule :=
   { id := "OGR-44.2-12A",
@@ -1724,7 +1789,8 @@ def rule_OGR_44_2_12A : Rule :=
     quote := "When a document is inspected, examined or provided in accordance with this section, the person by whom it is inspected or examined or to whom it is provided may make, or cause to be made, one or more certified copies of it",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-44.2-1-DOC"] }
+    defLinks := ["OGR-44.2-1-DOC"],
+    ogrCond := some (.hasFact .documentInspectedExaminedOrProvidedUnderS44_2) }
 
 def rule_OGR_44_2_12B : Rule :=
   { id := "OGR-44.2-12B",
@@ -1738,7 +1804,8 @@ def rule_OGR_44_2_12B : Rule :=
     quote := "any such copy is evidence of the nature and content of the original document and has the same probative force as the original document would have if it were proven in the ordinary way.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-44.2-1-DOC"] }
+    defLinks := ["OGR-44.2-1-DOC"],
+    ogrCond := some (.hasFact .certifiedCopyMadeUnderS44_2_12) }
 
 def rule_OGR_44_2_13 : Rule :=
   { id := "OGR-44.2-13",
@@ -1794,7 +1861,8 @@ def rule_OGR_47 : Rule :=
     quote := "The Minister shall submit to Parliament annually, as soon as possible after the termination of each fiscal year, if Parliament is then in session or, if not, as soon as possible after the commencement of the next session of Parliament, a report covering the administration of this Act and including an account of receipts and disbursements during the previous fiscal year.",
     formula := none,
     amounts := [],
-    defLinks := ["OGR-2-MINISTER"] }
+    defLinks := ["OGR-2-MINISTER"],
+    ogrCond := some (.or (.and (.hasFact .parliamentInSession) (.hasFact .afterFiscalYearTermination)) (.and (.not (.hasFact .parliamentInSession)) (.hasFact .afterNextSessionCommencement))) }
 
 def rules : List Rule := [rule_OGR_2_ALLOWANCE, rule_OGR_2_APPLICANT, rule_OGR_2_APPLICATION, rule_OGR_2_BENEFICIARY, rule_OGR_2_BENEFIT, rule_OGR_2_CHEQUE, rule_OGR_2_COMMON_LAW_PARTNER, rule_OGR_2_CPI, rule_OGR_2_INCOME, rule_OGR_2_MINISTER, rule_OGR_2_PENSION, rule_OGR_2_PENSIONER, rule_OGR_2_PRESCRIBED, rule_OGR_2_SUPPLEMENT, rule_OGR_2_SURVIVOR, rule_OGR_26_1A, rule_OGR_26_1B, rule_OGR_26_2, rule_OGR_27, rule_OGR_27_1_1, rule_OGR_27_1_1_1, rule_OGR_27_1_2, rule_OGR_28_1, rule_OGR_28_2A, rule_OGR_28_2B, rule_OGR_28_3, rule_OGR_28_1_1, rule_OGR_28_1_2, rule_OGR_28_1_3, rule_OGR_28_1_4, rule_OGR_29_1, rule_OGR_29_2, rule_OGR_29_3, rule_OGR_30_1, rule_OGR_30_2, rule_OGR_31_1, rule_OGR_31_2, rule_OGR_31_3, rule_OGR_31_4, rule_OGR_32, rule_OGR_33_1_ADMIN, rule_OGR_33_1_FED_INST, rule_OGR_33_1_PUB_OFF, rule_OGR_33_2, rule_OGR_33_1, rule_OGR_34, rule_OGR_34_2, rule_OGR_35, rule_OGR_35_1, rule_OGR_36_1A, rule_OGR_36_1B, rule_OGR_36_1_1, rule_OGR_36_2, rule_OGR_36_3, rule_OGR_37_1, rule_OGR_37_2, rule_OGR_37_2_01, rule_OGR_37_2_02, rule_OGR_37_2_1, rule_OGR_37_2_2, rule_OGR_37_2_3A, rule_OGR_37_2_3B, rule_OGR_37_2_4, rule_OGR_37_2_5, rule_OGR_37_2_6, rule_OGR_37_2_7, rule_OGR_37_2_8, rule_OGR_37_2_9, rule_OGR_37_4, rule_OGR_37_5, rule_OGR_38_1, rule_OGR_38_2, rule_OGR_39_1, rule_OGR_39_1_1, rule_OGR_39_2, rule_OGR_40_1, rule_OGR_40_2, rule_OGR_41_1, rule_OGR_41_2, rule_OGR_42_1, rule_OGR_42_2, rule_OGR_42_3, rule_OGR_42_4, rule_OGR_42_5, rule_OGR_42_6, rule_OGR_42_7, rule_OGR_42_8, rule_OGR_42_9, rule_OGR_43, rule_OGR_44_1, rule_OGR_44_2, rule_OGR_44_3A, rule_OGR_44_3B, rule_OGR_44_4, rule_OGR_44_1_1, rule_OGR_44_1_1_1, rule_OGR_44_1_2, rule_OGR_44_1_3, rule_OGR_44_1_4, rule_OGR_44_2_1_DOC, rule_OGR_44_2_1_DWELLING, rule_OGR_44_2_1_JUDGE, rule_OGR_44_2_2, rule_OGR_44_2_3, rule_OGR_44_2_4, rule_OGR_44_2_5, rule_OGR_44_2_6, rule_OGR_44_2_7_THIRD_PARTY, rule_OGR_44_2_7, rule_OGR_44_2_8_GROUP, rule_OGR_44_2_8, rule_OGR_44_2_9, rule_OGR_44_2_10, rule_OGR_44_2_11, rule_OGR_44_2_12A, rule_OGR_44_2_12B, rule_OGR_44_2_13, rule_OGR_45, rule_OGR_46, rule_OGR_47]
 
@@ -1828,5 +1896,499 @@ theorem combo_edge_20 : edgeExists rules "OGR-44.2-2" "44.2(3)" .subjectTo = tru
 theorem combo_edge_21 : edgeExists rules "OGR-44.2-3" "44.2(4)" .exception = true := by decide
 theorem combo_edge_22 : edgeExists rules "OGR-44.2-6" "44.2(7)" .subjectTo = true := by decide
 theorem combo_edge_23 : edgeExists rules "OGR-44.2-7" "44.2(8)" .exception = true := by decide
+
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.ogrCond.isSome) = true := by decide
+
+theorem cond_ogr_2_clp_12mo_applies :
+    evalRuleOgrCond rule_OGR_2_COMMON_LAW_PARTNER { cohabitationMonths := 12, facts := [.cohabitingInConjugalRelationship] } = true := by decide
+theorem cond_ogr_2_clp_11mo_fails :
+    evalRuleOgrCond rule_OGR_2_COMMON_LAW_PARTNER { cohabitationMonths := 11, facts := [.cohabitingInConjugalRelationship] } = false := by decide
+theorem cond_ogr_2_clp_not_cohabiting_fails :
+    evalRuleOgrCond rule_OGR_2_COMMON_LAW_PARTNER { cohabitationMonths := 24, facts := [] } = false := by decide
+theorem cond_ogr_2_survivor_applies :
+    evalRuleOgrCond rule_OGR_2_SURVIVOR { facts := [.spouseOrCommonLawPartnerDied] } = true := by decide
+theorem cond_ogr_2_survivor_no_death_fails :
+    evalRuleOgrCond rule_OGR_2_SURVIVOR { facts := [] } = false := by decide
+theorem cond_ogr_2_survivor_remarried_fails :
+    evalRuleOgrCond rule_OGR_2_SURVIVOR { facts := [.spouseOrCommonLawPartnerDied, .becameSpouseOrPartnerOfAnotherAfterDeath] } = false := by decide
+theorem cond_ogr_26_1a_waived_applies :
+    evalRuleOgrCond rule_OGR_26_1A { facts := [.applicationRequirementWaivedByMinister] } = true := by decide
+theorem cond_ogr_26_1a_not_waived_fails :
+    evalRuleOgrCond rule_OGR_26_1A { facts := [] } = false := by decide
+theorem cond_ogr_26_1b_12mo_prior_applies :
+    evalRuleOgrCond rule_OGR_26_1B { monthsBeforeDeemedApp := 12, facts := [.applicationRequirementWaivedByMinister] } = true := by decide
+theorem cond_ogr_26_1b_11mo_prior_fails :
+    evalRuleOgrCond rule_OGR_26_1B { monthsBeforeDeemedApp := 11, facts := [.applicationRequirementWaivedByMinister] } = false := by decide
+theorem cond_ogr_26_1b_not_waived_fails :
+    evalRuleOgrCond rule_OGR_26_1B { monthsBeforeDeemedApp := 18, facts := [] } = false := by decide
+theorem cond_ogr_27_cpi_adjusted_applies :
+    evalRuleOgrCond rule_OGR_27 { facts := [.cpiAdjustedToNewTimeOrContentBasis] } = true := by decide
+theorem cond_ogr_27_cpi_unchanged_fails :
+    evalRuleOgrCond rule_OGR_27 { facts := [] } = false := by decide
+theorem cond_ogr_27_1_1_within_90d_applies :
+    evalRuleOgrCond rule_OGR_27_1_1 { daysAfterWrittenNotice := 90, facts := [.dissatisfiedWithBenefitDecisionOrAmount, .requestInPrescribedFormAndManner] } = true := by decide
+theorem cond_ogr_27_1_1_extended_period_applies :
+    evalRuleOgrCond rule_OGR_27_1_1 { daysAfterWrittenNotice := 120, facts := [.dissatisfiedWithBenefitDecisionOrAmount, .requestInPrescribedFormAndManner, .withinMinisterAllowedLongerPeriod] } = true := by decide
+theorem cond_ogr_27_1_1_91d_no_extension_fails :
+    evalRuleOgrCond rule_OGR_27_1_1 { daysAfterWrittenNotice := 91, facts := [.dissatisfiedWithBenefitDecisionOrAmount, .requestInPrescribedFormAndManner] } = false := by decide
+theorem cond_ogr_27_1_1_not_dissatisfied_fails :
+    evalRuleOgrCond rule_OGR_27_1_1 { daysAfterWrittenNotice := 10, facts := [.requestInPrescribedFormAndManner] } = false := by decide
+theorem cond_ogr_27_1_1_bad_form_fails :
+    evalRuleOgrCond rule_OGR_27_1_1 { daysAfterWrittenNotice := 10, facts := [.dissatisfiedWithBenefitDecisionOrAmount] } = false := by decide
+theorem cond_ogr_27_1_1_1_within_90d_applies :
+    evalRuleOgrCond rule_OGR_27_1_1_1 { daysAfterWrittenNotice := 90, facts := [.penaltyAssessedUnderS44_1, .dissatisfiedWithPenaltyDecisionOrAmount, .requestInPrescribedFormAndManner] } = true := by decide
+theorem cond_ogr_27_1_1_1_extended_applies :
+    evalRuleOgrCond rule_OGR_27_1_1_1 { daysAfterWrittenNotice := 150, facts := [.penaltyAssessedUnderS44_1, .dissatisfiedWithPenaltyDecisionOrAmount, .requestInPrescribedFormAndManner, .withinMinisterAllowedLongerPeriod] } = true := by decide
+theorem cond_ogr_27_1_1_1_91d_no_extension_fails :
+    evalRuleOgrCond rule_OGR_27_1_1_1 { daysAfterWrittenNotice := 91, facts := [.penaltyAssessedUnderS44_1, .dissatisfiedWithPenaltyDecisionOrAmount, .requestInPrescribedFormAndManner] } = false := by decide
+theorem cond_ogr_27_1_1_1_no_penalty_fails :
+    evalRuleOgrCond rule_OGR_27_1_1_1 { daysAfterWrittenNotice := 10, facts := [.dissatisfiedWithPenaltyDecisionOrAmount, .requestInPrescribedFormAndManner] } = false := by decide
+theorem cond_ogr_27_1_1_1_not_dissatisfied_fails :
+    evalRuleOgrCond rule_OGR_27_1_1_1 { daysAfterWrittenNotice := 10, facts := [.penaltyAssessedUnderS44_1, .requestInPrescribedFormAndManner] } = false := by decide
+theorem cond_ogr_27_1_1_1_bad_form_fails :
+    evalRuleOgrCond rule_OGR_27_1_1_1 { daysAfterWrittenNotice := 10, facts := [.penaltyAssessedUnderS44_1, .dissatisfiedWithPenaltyDecisionOrAmount] } = false := by decide
+theorem cond_ogr_27_1_2_received_applies :
+    evalRuleOgrCond rule_OGR_27_1_2 { facts := [.reconsiderationRequestReceivedUnderS27_1] } = true := by decide
+theorem cond_ogr_27_1_2_not_received_fails :
+    evalRuleOgrCond rule_OGR_27_1_2 { facts := [] } = false := by decide
+theorem cond_ogr_28_1_dissatisfied_applies :
+    evalRuleOgrCond rule_OGR_28_1 { facts := [.dissatisfiedWithMinisterS27_1Decision] } = true := by decide
+theorem cond_ogr_28_1_satisfied_fails :
+    evalRuleOgrCond rule_OGR_28_1 { facts := [] } = false := by decide
+theorem cond_ogr_28_2a_applies :
+    evalRuleOgrCond rule_OGR_28_2A { facts := [.sstAppealGroundChallengesIncomeDecision, .referralProceedsPerRegulations] } = true := by decide
+theorem cond_ogr_28_2a_no_income_ground_fails :
+    evalRuleOgrCond rule_OGR_28_2A { facts := [.referralProceedsPerRegulations] } = false := by decide
+theorem cond_ogr_28_2a_not_per_regs_fails :
+    evalRuleOgrCond rule_OGR_28_2A { facts := [.sstAppealGroundChallengesIncomeDecision] } = false := by decide
+theorem cond_ogr_28_2b_decided_applies :
+    evalRuleOgrCond rule_OGR_28_2B { facts := [.incomeGroundReferredAndDecidedByTaxCourt] } = true := by decide
+theorem cond_ogr_28_2b_not_decided_fails :
+    evalRuleOgrCond rule_OGR_28_2B { facts := [] } = false := by decide
+theorem cond_ogr_28_3_jr_period_applies :
+    evalRuleOgrCond rule_OGR_28_3 { facts := [.sstMadeDecisionRespectingBenefit, .withinFederalCourtsJrPeriod] } = true := by decide
+theorem cond_ogr_28_3_crown_jr_pending_applies :
+    evalRuleOgrCond rule_OGR_28_3 { facts := [.sstMadeDecisionRespectingBenefit, .crownJrProceedingsPending] } = true := by decide
+theorem cond_ogr_28_3_no_sst_decision_fails :
+    evalRuleOgrCond rule_OGR_28_3 { facts := [.withinFederalCourtsJrPeriod, .crownJrProceedingsPending] } = false := by decide
+theorem cond_ogr_28_3_jr_complete_fails :
+    evalRuleOgrCond rule_OGR_28_3 { facts := [.sstMadeDecisionRespectingBenefit] } = false := by decide
+theorem cond_ogr_28_1_1_applies :
+    evalRuleOgrCond rule_OGR_28_1_1 { facts := [.applicationMadeOnBehalfOfPerson, .ministerSatisfiedIncapableOnActualAppDay] } = true := by decide
+theorem cond_ogr_28_1_1_not_on_behalf_fails :
+    evalRuleOgrCond rule_OGR_28_1_1 { facts := [.ministerSatisfiedIncapableOnActualAppDay] } = false := by decide
+theorem cond_ogr_28_1_1_not_incapable_fails :
+    evalRuleOgrCond rule_OGR_28_1_1 { facts := [.applicationMadeOnBehalfOfPerson] } = false := by decide
+theorem cond_ogr_28_1_2_subpara_i_applies :
+    evalRuleOgrCond rule_OGR_28_1_2 { facts := [.applicationMadeByOrOnBehalfOfPerson, .ministerSatisfiedOnEvidenceOfPriorIncapacity, .incapableBeforeActualAppDay, .ceasedToBeIncapableBeforeActualAppDay, .appliedWithinCappedIncapacityPeriod] } = true := by decide
+theorem cond_ogr_28_1_2_subpara_ii_29d_applies :
+    evalRuleOgrCond rule_OGR_28_1_2 { incapacityPeriodDays := 29, facts := [.applicationMadeByOrOnBehalfOfPerson, .ministerSatisfiedOnEvidenceOfPriorIncapacity, .incapableBeforeActualAppDay, .ceasedToBeIncapableBeforeActualAppDay, .appliedWithinOneMonthAfterCessationMonth] } = true := by decide
+theorem cond_ogr_28_1_2_subpara_ii_1d_applies :
+    evalRuleOgrCond rule_OGR_28_1_2 { incapacityPeriodDays := 1, facts := [.applicationMadeByOrOnBehalfOfPerson, .ministerSatisfiedOnEvidenceOfPriorIncapacity, .incapableBeforeActualAppDay, .ceasedToBeIncapableBeforeActualAppDay, .appliedWithinOneMonthAfterCessationMonth] } = true := by decide
+theorem cond_ogr_28_1_2_subpara_ii_0d_fails :
+    evalRuleOgrCond rule_OGR_28_1_2 { incapacityPeriodDays := 0, facts := [.applicationMadeByOrOnBehalfOfPerson, .ministerSatisfiedOnEvidenceOfPriorIncapacity, .incapableBeforeActualAppDay, .ceasedToBeIncapableBeforeActualAppDay, .appliedWithinOneMonthAfterCessationMonth] } = false := by decide
+theorem cond_ogr_28_1_2_subpara_ii_30d_fails :
+    evalRuleOgrCond rule_OGR_28_1_2 { incapacityPeriodDays := 30, facts := [.applicationMadeByOrOnBehalfOfPerson, .ministerSatisfiedOnEvidenceOfPriorIncapacity, .incapableBeforeActualAppDay, .ceasedToBeIncapableBeforeActualAppDay, .appliedWithinOneMonthAfterCessationMonth] } = false := by decide
+theorem cond_ogr_28_1_2_subpara_ii_late_month_fails :
+    evalRuleOgrCond rule_OGR_28_1_2 { incapacityPeriodDays := 15, facts := [.applicationMadeByOrOnBehalfOfPerson, .ministerSatisfiedOnEvidenceOfPriorIncapacity, .incapableBeforeActualAppDay, .ceasedToBeIncapableBeforeActualAppDay] } = false := by decide
+theorem cond_ogr_28_1_2_no_app_fails :
+    evalRuleOgrCond rule_OGR_28_1_2 { facts := [.ministerSatisfiedOnEvidenceOfPriorIncapacity, .incapableBeforeActualAppDay, .ceasedToBeIncapableBeforeActualAppDay, .appliedWithinCappedIncapacityPeriod] } = false := by decide
+theorem cond_ogr_28_1_2_not_satisfied_fails :
+    evalRuleOgrCond rule_OGR_28_1_2 { facts := [.applicationMadeByOrOnBehalfOfPerson, .incapableBeforeActualAppDay, .ceasedToBeIncapableBeforeActualAppDay, .appliedWithinCappedIncapacityPeriod] } = false := by decide
+theorem cond_ogr_28_1_2_not_incapable_before_fails :
+    evalRuleOgrCond rule_OGR_28_1_2 { facts := [.applicationMadeByOrOnBehalfOfPerson, .ministerSatisfiedOnEvidenceOfPriorIncapacity, .ceasedToBeIncapableBeforeActualAppDay, .appliedWithinCappedIncapacityPeriod] } = false := by decide
+theorem cond_ogr_28_1_2_not_ceased_fails :
+    evalRuleOgrCond rule_OGR_28_1_2 { facts := [.applicationMadeByOrOnBehalfOfPerson, .ministerSatisfiedOnEvidenceOfPriorIncapacity, .incapableBeforeActualAppDay, .appliedWithinCappedIncapacityPeriod] } = false := by decide
+theorem cond_ogr_28_1_4_on_19950101_applies :
+    evalRuleOgrCond rule_OGR_28_1_4 { yyyymmdd := 19950101 } = true := by decide
+theorem cond_ogr_28_1_4_before_19950101_fails :
+    evalRuleOgrCond rule_OGR_28_1_4 { yyyymmdd := 19941231 } = false := by decide
+theorem cond_ogr_29_1_applies :
+    evalRuleOgrCond rule_OGR_29_1 { facts := [.deceasedWouldHaveBeenEntitledToPensionBeforeDeath, .appliedWithinOneYearAfterDeath] } = true := by decide
+theorem cond_ogr_29_1_not_entitled_fails :
+    evalRuleOgrCond rule_OGR_29_1 { facts := [.appliedWithinOneYearAfterDeath] } = false := by decide
+theorem cond_ogr_29_1_after_1y_fails :
+    evalRuleOgrCond rule_OGR_29_1 { facts := [.deceasedWouldHaveBeenEntitledToPensionBeforeDeath] } = false := by decide
+theorem cond_ogr_29_2_applies :
+    evalRuleOgrCond rule_OGR_29_2 { facts := [.applicationMadeUnderS29_1] } = true := by decide
+theorem cond_ogr_29_2_no_app_fails :
+    evalRuleOgrCond rule_OGR_29_2 { facts := [] } = false := by decide
+theorem cond_ogr_30_1_applies :
+    evalRuleOgrCond rule_OGR_30_1 { facts := [.personDiedAndSurvivorEntitledToAllowanceOnJointApp, .appliedWithinOneYearAfterDeath] } = true := by decide
+theorem cond_ogr_30_1_not_entitled_fails :
+    evalRuleOgrCond rule_OGR_30_1 { facts := [.appliedWithinOneYearAfterDeath] } = false := by decide
+theorem cond_ogr_30_1_after_1y_fails :
+    evalRuleOgrCond rule_OGR_30_1 { facts := [.personDiedAndSurvivorEntitledToAllowanceOnJointApp] } = false := by decide
+theorem cond_ogr_31_1_applies :
+    evalRuleOgrCond rule_OGR_31_1 { facts := [.disappearedRaisingPresumptionOfDeathBeyondReasonableDoubt] } = true := by decide
+theorem cond_ogr_31_1_no_presumption_fails :
+    evalRuleOgrCond rule_OGR_31_1 { facts := [] } = false := by decide
+theorem cond_ogr_31_2_applies :
+    evalRuleOgrCond rule_OGR_31_2 { facts := [.presumptionOfDeathCertIssuedUnderS31_1, .ministerSatisfiedNewEvidenceShowsDifferentDeathDate] } = true := by decide
+theorem cond_ogr_31_2_no_cert_fails :
+    evalRuleOgrCond rule_OGR_31_2 { facts := [.ministerSatisfiedNewEvidenceShowsDifferentDeathDate] } = false := by decide
+theorem cond_ogr_31_2_no_new_date_fails :
+    evalRuleOgrCond rule_OGR_31_2 { facts := [.presumptionOfDeathCertIssuedUnderS31_1] } = false := by decide
+theorem cond_ogr_31_3_applies :
+    evalRuleOgrCond rule_OGR_31_3 { facts := [.presumptionOfDeathCertIssuedUnderS31, .ministerSatisfiedNewEvidenceShowsPersonAlive] } = true := by decide
+theorem cond_ogr_31_3_no_cert_fails :
+    evalRuleOgrCond rule_OGR_31_3 { facts := [.ministerSatisfiedNewEvidenceShowsPersonAlive] } = false := by decide
+theorem cond_ogr_31_3_not_alive_fails :
+    evalRuleOgrCond rule_OGR_31_3 { facts := [.presumptionOfDeathCertIssuedUnderS31] } = false := by decide
+theorem cond_ogr_32_applies :
+    evalRuleOgrCond rule_OGR_32 { facts := [.ministerSatisfiedDeniedBenefitDueToErroneousAdviceOrAdminError] } = true := by decide
+theorem cond_ogr_32_no_error_fails :
+    evalRuleOgrCond rule_OGR_32 { facts := [] } = false := by decide
+theorem cond_ogr_33_1_applies :
+    evalRuleOgrCond rule_OGR_33_1 { facts := [.informationNecessaryForActAdministration] } = true := by decide
+theorem cond_ogr_33_1_not_necessary_fails :
+    evalRuleOgrCond rule_OGR_33_1 { facts := [] } = false := by decide
+theorem cond_ogr_36_2_at_cap_applies :
+    evalRuleOgrCond rule_OGR_36_2 { deductionCents := 50000, offsetBaseCents := 50000, facts := [.provincialOrMunicipalAuthorityPaidAdvanceOrWelfare, .wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod, .deductionPerPrescribedTerms] } = true := by decide
+theorem cond_ogr_36_2_exceeds_cap_fails :
+    evalRuleOgrCond rule_OGR_36_2 { deductionCents := 50001, offsetBaseCents := 50000, facts := [.provincialOrMunicipalAuthorityPaidAdvanceOrWelfare, .wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod, .deductionPerPrescribedTerms] } = false := by decide
+theorem cond_ogr_36_2_zero_base_fails :
+    evalRuleOgrCond rule_OGR_36_2 { deductionCents := 0, offsetBaseCents := 0, facts := [.provincialOrMunicipalAuthorityPaidAdvanceOrWelfare, .wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod, .deductionPerPrescribedTerms] } = false := by decide
+theorem cond_ogr_36_2_no_authority_paid_fails :
+    evalRuleOgrCond rule_OGR_36_2 { deductionCents := 50000, offsetBaseCents := 50000, facts := [.wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod, .deductionPerPrescribedTerms] } = false := by decide
+theorem cond_ogr_36_2_would_have_been_paid_fails :
+    evalRuleOgrCond rule_OGR_36_2 { deductionCents := 50000, offsetBaseCents := 50000, facts := [.provincialOrMunicipalAuthorityPaidAdvanceOrWelfare, .oasBenefitSubsequentlyPayableForPeriod, .deductionPerPrescribedTerms] } = false := by decide
+theorem cond_ogr_36_2_oas_not_payable_fails :
+    evalRuleOgrCond rule_OGR_36_2 { deductionCents := 50000, offsetBaseCents := 50000, facts := [.provincialOrMunicipalAuthorityPaidAdvanceOrWelfare, .wouldNotHaveBeenPaidIfOasPaid, .deductionPerPrescribedTerms] } = false := by decide
+theorem cond_ogr_36_2_not_prescribed_terms_fails :
+    evalRuleOgrCond rule_OGR_36_2 { deductionCents := 50000, offsetBaseCents := 50000, facts := [.provincialOrMunicipalAuthorityPaidAdvanceOrWelfare, .wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod] } = false := by decide
+theorem cond_ogr_36_3_at_cap_applies :
+    evalRuleOgrCond rule_OGR_36_3 { deductionCents := 80000, offsetBaseCents := 80000, facts := [.dvaBenefitReceivedAfterS36_3InForce, .wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod, .consentedInWritingOnOrBeforeDvaReceipt] } = true := by decide
+theorem cond_ogr_36_3_exceeds_cap_fails :
+    evalRuleOgrCond rule_OGR_36_3 { deductionCents := 80001, offsetBaseCents := 80000, facts := [.dvaBenefitReceivedAfterS36_3InForce, .wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod, .consentedInWritingOnOrBeforeDvaReceipt] } = false := by decide
+theorem cond_ogr_36_3_zero_base_fails :
+    evalRuleOgrCond rule_OGR_36_3 { deductionCents := 0, offsetBaseCents := 0, facts := [.dvaBenefitReceivedAfterS36_3InForce, .wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod, .consentedInWritingOnOrBeforeDvaReceipt] } = false := by decide
+theorem cond_ogr_36_3_no_dva_benefit_fails :
+    evalRuleOgrCond rule_OGR_36_3 { deductionCents := 80000, offsetBaseCents := 80000, facts := [.wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod, .consentedInWritingOnOrBeforeDvaReceipt] } = false := by decide
+theorem cond_ogr_36_3_would_have_been_paid_fails :
+    evalRuleOgrCond rule_OGR_36_3 { deductionCents := 80000, offsetBaseCents := 80000, facts := [.dvaBenefitReceivedAfterS36_3InForce, .oasBenefitSubsequentlyPayableForPeriod, .consentedInWritingOnOrBeforeDvaReceipt] } = false := by decide
+theorem cond_ogr_36_3_oas_not_payable_fails :
+    evalRuleOgrCond rule_OGR_36_3 { deductionCents := 80000, offsetBaseCents := 80000, facts := [.dvaBenefitReceivedAfterS36_3InForce, .wouldNotHaveBeenPaidIfOasPaid, .consentedInWritingOnOrBeforeDvaReceipt] } = false := by decide
+theorem cond_ogr_36_3_no_written_consent_fails :
+    evalRuleOgrCond rule_OGR_36_3 { deductionCents := 80000, offsetBaseCents := 80000, facts := [.dvaBenefitReceivedAfterS36_3InForce, .wouldNotHaveBeenPaidIfOasPaid, .oasBenefitSubsequentlyPayableForPeriod] } = false := by decide
+theorem cond_ogr_37_1_unentitled_applies :
+    evalRuleOgrCond rule_OGR_37_1 { facts := [.receivedUnentitledBenefitPayment] } = true := by decide
+theorem cond_ogr_37_1_excess_applies :
+    evalRuleOgrCond rule_OGR_37_1 { facts := [.receivedExcessBenefitPayment] } = true := by decide
+theorem cond_ogr_37_1_entitled_fails :
+    evalRuleOgrCond rule_OGR_37_1 { facts := [] } = false := by decide
+theorem cond_ogr_37_2_unentitled_applies :
+    evalRuleOgrCond rule_OGR_37_2 { facts := [.receivedUnentitledBenefitPayment] } = true := by decide
+theorem cond_ogr_37_2_excess_applies :
+    evalRuleOgrCond rule_OGR_37_2 { facts := [.receivedExcessBenefitPayment] } = true := by decide
+theorem cond_ogr_37_2_entitled_fails :
+    evalRuleOgrCond rule_OGR_37_2 { facts := [] } = false := by decide
+theorem cond_ogr_37_2_1_applies :
+    evalRuleOgrCond rule_OGR_37_2_1 { facts := [.amountPayableToDebtorOrEstateUnderMinisterActOrProgram, .deductedAndRetainedInPrescribedManner] } = true := by decide
+theorem cond_ogr_37_2_1_no_payable_fails :
+    evalRuleOgrCond rule_OGR_37_2_1 { facts := [.deductedAndRetainedInPrescribedManner] } = false := by decide
+theorem cond_ogr_37_2_1_not_prescribed_fails :
+    evalRuleOgrCond rule_OGR_37_2_1 { facts := [.amountPayableToDebtorOrEstateUnderMinisterActOrProgram] } = false := by decide
+theorem cond_ogr_37_2_2_avoiding_applies :
+    evalRuleOgrCond rule_OGR_37_2_2 { daysAfterDefault := 0, facts := [.debtUnrecovered, .ministerOpinesDebtorAvoidingPayment] } = true := by decide
+theorem cond_ogr_37_2_2_30d_default_applies :
+    evalRuleOgrCond rule_OGR_37_2_2 { daysAfterDefault := 30, facts := [.debtUnrecovered] } = true := by decide
+theorem cond_ogr_37_2_2_29d_no_avoidance_fails :
+    evalRuleOgrCond rule_OGR_37_2_2 { daysAfterDefault := 29, facts := [.debtUnrecovered] } = false := by decide
+theorem cond_ogr_37_2_2_recovered_fails :
+    evalRuleOgrCond rule_OGR_37_2_2 { daysAfterDefault := 60, facts := [.ministerOpinesDebtorAvoidingPayment] } = false := by decide
+theorem cond_ogr_37_2_3a_produced_applies :
+    evalRuleOgrCond rule_OGR_37_2_3A { facts := [.debtCertificateProducedToFederalCourt] } = true := by decide
+theorem cond_ogr_37_2_3a_not_produced_fails :
+    evalRuleOgrCond rule_OGR_37_2_3A { facts := [] } = false := by decide
+theorem cond_ogr_37_2_3b_registered_applies :
+    evalRuleOgrCond rule_OGR_37_2_3B { facts := [.debtCertificateRegisteredInFederalCourt] } = true := by decide
+theorem cond_ogr_37_2_3b_not_registered_fails :
+    evalRuleOgrCond rule_OGR_37_2_3B { facts := [] } = false := by decide
+theorem cond_ogr_37_2_4_registered_applies :
+    evalRuleOgrCond rule_OGR_37_2_4 { facts := [.debtCertificateRegisteredInFederalCourt] } = true := by decide
+theorem cond_ogr_37_2_4_not_registered_fails :
+    evalRuleOgrCond rule_OGR_37_2_4 { facts := [] } = false := by decide
+theorem cond_ogr_37_2_6_applies :
+    evalRuleOgrCond rule_OGR_37_2_6 { facts := [.courtDocumentEvidencesRegisteredDebtCertificate, .recordedPerProvincialLawAsJudgment] } = true := by decide
+theorem cond_ogr_37_2_6_no_doc_fails :
+    evalRuleOgrCond rule_OGR_37_2_6 { facts := [.recordedPerProvincialLawAsJudgment] } = false := by decide
+theorem cond_ogr_37_2_6_not_recorded_fails :
+    evalRuleOgrCond rule_OGR_37_2_6 { facts := [.courtDocumentEvidencesRegisteredDebtCertificate] } = false := by decide
+theorem cond_ogr_37_2_7_applies :
+    evalRuleOgrCond rule_OGR_37_2_7 { facts := [.ministerKnowsOrSuspectsThirdPartyIndebtedToDebtor, .noticeServedPersonallyOrByConfirmedDelivery] } = true := by decide
+theorem cond_ogr_37_2_7_no_suspicion_fails :
+    evalRuleOgrCond rule_OGR_37_2_7 { facts := [.noticeServedPersonallyOrByConfirmedDelivery] } = false := by decide
+theorem cond_ogr_37_2_7_not_served_fails :
+    evalRuleOgrCond rule_OGR_37_2_7 { facts := [.ministerKnowsOrSuspectsThirdPartyIndebtedToDebtor] } = false := by decide
+theorem cond_ogr_37_2_9_applies :
+    evalRuleOgrCond rule_OGR_37_2_9 { facts := [.actOrRegsProvideForPersonalService, .serverAffidavitStatesChargeOfRecordsAndKnowledge, .serverAffidavitStatesPersonalServiceOnNamedDay, .serverAffidavitIdentifiesTrueCopyExhibit] } = true := by decide
+theorem cond_ogr_37_2_9_no_service_provision_fails :
+    evalRuleOgrCond rule_OGR_37_2_9 { facts := [.serverAffidavitStatesChargeOfRecordsAndKnowledge, .serverAffidavitStatesPersonalServiceOnNamedDay, .serverAffidavitIdentifiesTrueCopyExhibit] } = false := by decide
+theorem cond_ogr_37_2_9_no_records_knowledge_fails :
+    evalRuleOgrCond rule_OGR_37_2_9 { facts := [.actOrRegsProvideForPersonalService, .serverAffidavitStatesPersonalServiceOnNamedDay, .serverAffidavitIdentifiesTrueCopyExhibit] } = false := by decide
+theorem cond_ogr_37_2_9_no_named_day_fails :
+    evalRuleOgrCond rule_OGR_37_2_9 { facts := [.actOrRegsProvideForPersonalService, .serverAffidavitStatesChargeOfRecordsAndKnowledge, .serverAffidavitIdentifiesTrueCopyExhibit] } = false := by decide
+theorem cond_ogr_37_2_9_no_exhibit_fails :
+    evalRuleOgrCond rule_OGR_37_2_9 { facts := [.actOrRegsProvideForPersonalService, .serverAffidavitStatesChargeOfRecordsAndKnowledge, .serverAffidavitStatesPersonalServiceOnNamedDay] } = false := by decide
+theorem cond_ogr_37_4_unentitled_uncollectible_applies :
+    evalRuleOgrCond rule_OGR_37_4 { facts := [.receivedUnentitledBenefitPayment, .remissionUncollectibleForeseeableFuture] } = true := by decide
+theorem cond_ogr_37_4_excess_costs_applies :
+    evalRuleOgrCond rule_OGR_37_4 { facts := [.receivedExcessBenefitPayment, .remissionCollectionCostsEqualOrExceed] } = true := by decide
+theorem cond_ogr_37_4_hardship_applies :
+    evalRuleOgrCond rule_OGR_37_4 { facts := [.receivedUnentitledBenefitPayment, .remissionUndueHardship] } = true := by decide
+theorem cond_ogr_37_4_admin_error_applies :
+    evalRuleOgrCond rule_OGR_37_4 { facts := [.receivedExcessBenefitPayment, .remissionErroneousAdviceOrAdminError] } = true := by decide
+theorem cond_ogr_37_4_no_overpayment_fails :
+    evalRuleOgrCond rule_OGR_37_4 { facts := [.remissionUndueHardship] } = false := by decide
+theorem cond_ogr_37_4_no_ground_fails :
+    evalRuleOgrCond rule_OGR_37_4 { facts := [.receivedUnentitledBenefitPayment] } = false := by decide
+theorem cond_ogr_37_4_excess_no_ground_fails :
+    evalRuleOgrCond rule_OGR_37_4 { facts := [.receivedExcessBenefitPayment] } = false := by decide
+theorem cond_ogr_37_4_convicted_fails :
+    evalRuleOgrCond rule_OGR_37_4 { facts := [.receivedUnentitledBenefitPayment, .remissionUndueHardship, .convictedOfOasOrCriminalCodeOffenceForBenefit] } = false := by decide
+theorem cond_ogr_38_1_applies :
+    evalRuleOgrCond rule_OGR_38_1 { facts := [.officerAuthorizedByMinisterForOaths, .actingInCourseOfEmployment] } = true := by decide
+theorem cond_ogr_38_1_not_authorized_fails :
+    evalRuleOgrCond rule_OGR_38_1 { facts := [.actingInCourseOfEmployment] } = false := by decide
+theorem cond_ogr_38_1_outside_employment_fails :
+    evalRuleOgrCond rule_OGR_38_1 { facts := [.officerAuthorizedByMinisterForOaths] } = false := by decide
+theorem cond_ogr_39_1_applies :
+    evalRuleOgrCond rule_OGR_39_1 { facts := [.provinceProvidesSimilarOrSupplementalBenefits, .approvedByGovernorInCouncil] } = true := by decide
+theorem cond_ogr_39_1_no_prov_benefit_fails :
+    evalRuleOgrCond rule_OGR_39_1 { facts := [.approvedByGovernorInCouncil] } = false := by decide
+theorem cond_ogr_39_1_no_gic_approval_fails :
+    evalRuleOgrCond rule_OGR_39_1 { facts := [.provinceProvidesSimilarOrSupplementalBenefits] } = false := by decide
+theorem cond_ogr_40_1_applies :
+    evalRuleOgrCond rule_OGR_40_1 { facts := [.foreignCountryLawProvidesOldAgeOrOtherBenefits, .approvedByGovernorInCouncil] } = true := by decide
+theorem cond_ogr_40_1_no_foreign_law_fails :
+    evalRuleOgrCond rule_OGR_40_1 { facts := [.approvedByGovernorInCouncil] } = false := by decide
+theorem cond_ogr_40_1_no_gic_approval_fails :
+    evalRuleOgrCond rule_OGR_40_1 { facts := [.foreignCountryLawProvidesOldAgeOrOtherBenefits] } = false := by decide
+theorem cond_ogr_42_2_30th_day_no_motion_applies :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, facts := [.orderLaidBeforeParliamentUnderS42_1] } = true := by decide
+theorem cond_ogr_42_2_not_tabled_fails :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, facts := [] } = false := by decide
+theorem cond_ogr_42_2_29th_day_fails :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 29, facts := [.orderLaidBeforeParliamentUnderS42_1] } = false := by decide
+theorem cond_ogr_42_2_commons_50_day19_blocks :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 19, commonsMotionSignatories := 50, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker, .motionForHouseOfCommons] } = false := by decide
+theorem cond_ogr_42_2_commons_50_day1_blocks :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 1, commonsMotionSignatories := 50, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker, .motionForHouseOfCommons] } = false := by decide
+theorem cond_ogr_42_2_commons_50_day0_not_blocked :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 0, commonsMotionSignatories := 50, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker, .motionForHouseOfCommons] } = true := by decide
+theorem cond_ogr_42_2_commons_50_day20_not_blocked :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 20, commonsMotionSignatories := 50, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker, .motionForHouseOfCommons] } = true := by decide
+theorem cond_ogr_42_2_commons_49_not_blocked :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 10, commonsMotionSignatories := 49, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker, .motionForHouseOfCommons] } = true := by decide
+theorem cond_ogr_42_2_commons_not_filed_with_speaker_applies :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 10, commonsMotionSignatories := 50, facts := [.orderLaidBeforeParliamentUnderS42_1, .motionForHouseOfCommons] } = true := by decide
+theorem cond_ogr_42_2_commons_wrong_house_applies :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 10, commonsMotionSignatories := 50, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker] } = true := by decide
+theorem cond_ogr_42_2_senate_20_day19_blocks :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 19, senateMotionSignatories := 20, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker, .motionForSenate] } = false := by decide
+theorem cond_ogr_42_2_senate_19_not_blocked :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 10, senateMotionSignatories := 19, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker, .motionForSenate] } = true := by decide
+theorem cond_ogr_42_2_senate_wrong_house_applies :
+    evalRuleOgrCond rule_OGR_42_2 { sittingDaysAfterTabling := 30, revocationMotionSittingDay := 10, senateMotionSignatories := 20, facts := [.orderLaidBeforeParliamentUnderS42_1, .revocationMotionFiledWithSpeaker] } = true := by decide
+theorem cond_ogr_42_3_applies :
+    evalRuleOgrCond rule_OGR_42_3 { facts := [.revocationMotionFiledUnderS42_2, .consideredPerHouseRules] } = true := by decide
+theorem cond_ogr_42_3_not_filed_fails :
+    evalRuleOgrCond rule_OGR_42_3 { facts := [.consideredPerHouseRules] } = false := by decide
+theorem cond_ogr_42_3_not_per_rules_fails :
+    evalRuleOgrCond rule_OGR_42_3 { facts := [.revocationMotionFiledUnderS42_2] } = false := by decide
+theorem cond_ogr_42_3_earlier_in_other_house_fails :
+    evalRuleOgrCond rule_OGR_42_3 { facts := [.revocationMotionFiledUnderS42_2, .consideredPerHouseRules, .likeMotionEarlierTakenUpInOtherHouse] } = false := by decide
+theorem cond_ogr_42_4_concluded_applies :
+    evalRuleOgrCond rule_OGR_42_4 { facts := [.motionTakenUpUnderS42_3, .debateConcluded] } = true := by decide
+theorem cond_ogr_42_4_fifth_hour_applies :
+    evalRuleOgrCond rule_OGR_42_4 { facts := [.motionTakenUpUnderS42_3, .debateReachedFifthHour] } = true := by decide
+theorem cond_ogr_42_4_not_taken_up_fails :
+    evalRuleOgrCond rule_OGR_42_4 { facts := [.debateConcluded, .debateReachedFifthHour] } = false := by decide
+theorem cond_ogr_42_4_debate_ongoing_fails :
+    evalRuleOgrCond rule_OGR_42_4 { facts := [.motionTakenUpUnderS42_3] } = false := by decide
+theorem cond_ogr_42_5_adopted_applies :
+    evalRuleOgrCond rule_OGR_42_5 { facts := [.motionUnderS42_3Adopted] } = true := by decide
+theorem cond_ogr_42_5_not_adopted_fails :
+    evalRuleOgrCond rule_OGR_42_5 { facts := [] } = false := by decide
+theorem cond_ogr_42_6_received_applies :
+    evalRuleOgrCond rule_OGR_42_6 { facts := [.concurrenceRequestReceivedUnderS42_5] } = true := by decide
+theorem cond_ogr_42_6_not_received_fails :
+    evalRuleOgrCond rule_OGR_42_6 { facts := [] } = false := by decide
+theorem cond_ogr_42_7_adopted_and_concurred_applies :
+    evalRuleOgrCond rule_OGR_42_7 { facts := [.motionTakenUpUnderS42_3, .revocationMotionAdoptedByIntroducingHouse, .revocationMotionConcurredInByOtherHouse] } = true := by decide
+theorem cond_ogr_42_7_not_taken_up_fails :
+    evalRuleOgrCond rule_OGR_42_7 { facts := [.revocationMotionAdoptedByIntroducingHouse, .revocationMotionConcurredInByOtherHouse] } = false := by decide
+theorem cond_ogr_42_7_not_adopted_fails :
+    evalRuleOgrCond rule_OGR_42_7 { facts := [.motionTakenUpUnderS42_3, .revocationMotionConcurredInByOtherHouse] } = false := by decide
+theorem cond_ogr_42_7_not_concurred_fails :
+    evalRuleOgrCond rule_OGR_42_7 { facts := [.motionTakenUpUnderS42_3, .revocationMotionAdoptedByIntroducingHouse] } = false := by decide
+theorem cond_ogr_42_8_rejected_applies :
+    evalRuleOgrCond rule_OGR_42_8 { facts := [.motionTakenUpUnderS42_3, .revocationMotionRejectedByIntroducingHouse] } = true := by decide
+theorem cond_ogr_42_8_adopted_concurrence_refused_applies :
+    evalRuleOgrCond rule_OGR_42_8 { facts := [.motionTakenUpUnderS42_3, .revocationMotionAdoptedByIntroducingHouse, .concurrenceRefusedByOtherHouse] } = true := by decide
+theorem cond_ogr_42_8_not_taken_up_fails :
+    evalRuleOgrCond rule_OGR_42_8 { facts := [.revocationMotionRejectedByIntroducingHouse] } = false := by decide
+theorem cond_ogr_42_8_pending_in_introducing_house_fails :
+    evalRuleOgrCond rule_OGR_42_8 { facts := [.motionTakenUpUnderS42_3] } = false := by decide
+theorem cond_ogr_42_8_pending_in_other_house_fails :
+    evalRuleOgrCond rule_OGR_42_8 { facts := [.motionTakenUpUnderS42_3, .revocationMotionAdoptedByIntroducingHouse] } = false := by decide
+theorem cond_ogr_42_8_refused_without_adoption_fails :
+    evalRuleOgrCond rule_OGR_42_8 { facts := [.motionTakenUpUnderS42_3, .concurrenceRefusedByOtherHouse] } = false := by decide
+theorem cond_ogr_43_enacted_applies :
+    evalRuleOgrCond rule_OGR_43 { facts := [.eachHouseEnactedNegativeResolutionRules] } = true := by decide
+theorem cond_ogr_43_not_enacted_fails :
+    evalRuleOgrCond rule_OGR_43 { facts := [] } = false := by decide
+theorem cond_ogr_44_1_false_stmt_applies :
+    evalRuleOgrCond rule_OGR_44_1 { facts := [.knowinglyMadeFalseOrMisleadingStatement] } = true := by decide
+theorem cond_ogr_44_1_non_disclosure_applies :
+    evalRuleOgrCond rule_OGR_44_1 { facts := [.madeStatementFalseByNonDisclosure] } = true := by decide
+theorem cond_ogr_44_1_false_pretences_applies :
+    evalRuleOgrCond rule_OGR_44_1 { facts := [.obtainedBenefitByFalsePretences] } = true := by decide
+theorem cond_ogr_44_1_unentitled_cheque_applies :
+    evalRuleOgrCond rule_OGR_44_1 { facts := [.isChequePayee, .negotiatesOrAttemptsToNegotiateCheque] } = true := by decide
+theorem cond_ogr_44_1_entitled_cheque_fails :
+    evalRuleOgrCond rule_OGR_44_1 { facts := [.isChequePayee, .negotiatesOrAttemptsToNegotiateCheque, .entitledToCheque] } = false := by decide
+theorem cond_ogr_44_1_not_payee_fails :
+    evalRuleOgrCond rule_OGR_44_1 { facts := [.negotiatesOrAttemptsToNegotiateCheque] } = false := by decide
+theorem cond_ogr_44_1_did_not_negotiate_fails :
+    evalRuleOgrCond rule_OGR_44_1 { facts := [.isChequePayee] } = false := by decide
+theorem cond_ogr_44_3a_at_5y_applies :
+    evalRuleOgrCond rule_OGR_44_3A { yearsSinceMinisterAware := 5 } = true := by decide
+theorem cond_ogr_44_3a_at_6y_fails :
+    evalRuleOgrCond rule_OGR_44_3A { yearsSinceMinisterAware := 6 } = false := by decide
+theorem cond_ogr_44_3b_at_6y_applies :
+    evalRuleOgrCond rule_OGR_44_3B { yearsSinceMinisterAware := 6 } = true := by decide
+theorem cond_ogr_44_3b_at_5y_fails :
+    evalRuleOgrCond rule_OGR_44_3B { yearsSinceMinisterAware := 5 } = false := by decide
+theorem cond_ogr_44_4_penalty_imposed_applies :
+    evalRuleOgrCond rule_OGR_44_4 { facts := [.penaltyImposedUnderS44_1ForActOrOmission] } = true := by decide
+theorem cond_ogr_44_4_no_penalty_fails :
+    evalRuleOgrCond rule_OGR_44_4 { facts := [] } = false := by decide
+theorem cond_ogr_44_1_1_para_a_applies :
+    evalRuleOgrCond rule_OGR_44_1_1 { facts := [.ministerAwareOfFactsEstablishingViolation, .penaltyAct_a_falseStatement] } = true := by decide
+theorem cond_ogr_44_1_1_para_a1_applies :
+    evalRuleOgrCond rule_OGR_44_1_1 { facts := [.ministerAwareOfFactsEstablishingViolation, .penaltyAct_a1_failCorrectInaccuracy] } = true := by decide
+theorem cond_ogr_44_1_1_para_b_applies :
+    evalRuleOgrCond rule_OGR_44_1_1 { facts := [.ministerAwareOfFactsEstablishingViolation, .penaltyAct_b_nonDisclosure] } = true := by decide
+theorem cond_ogr_44_1_1_para_c_applies :
+    evalRuleOgrCond rule_OGR_44_1_1 { facts := [.ministerAwareOfFactsEstablishingViolation, .penaltyAct_c_failDeclareIncome] } = true := by decide
+theorem cond_ogr_44_1_1_para_d_applies :
+    evalRuleOgrCond rule_OGR_44_1_1 { facts := [.ministerAwareOfFactsEstablishingViolation, .penaltyAct_d_unreturnedUnentitledOrExcess] } = true := by decide
+theorem cond_ogr_44_1_1_para_e_applies :
+    evalRuleOgrCond rule_OGR_44_1_1 { facts := [.ministerAwareOfFactsEstablishingViolation, .penaltyAct_e_participatedOrAcquiesced] } = true := by decide
+theorem cond_ogr_44_1_1_not_aware_fails :
+    evalRuleOgrCond rule_OGR_44_1_1 { facts := [.penaltyAct_a_falseStatement] } = false := by decide
+theorem cond_ogr_44_1_1_no_act_fails :
+    evalRuleOgrCond rule_OGR_44_1_1 { facts := [.ministerAwareOfFactsEstablishingViolation] } = false := by decide
+theorem cond_ogr_44_1_2_at_10k_applies :
+    evalRuleOgrCond rule_OGR_44_1_2 { penaltyCents := 1000000 } = true := by decide
+theorem cond_ogr_44_1_2_over_10k_fails :
+    evalRuleOgrCond rule_OGR_44_1_2 { penaltyCents := 1000001 } = false := by decide
+theorem cond_ogr_44_1_3_prosecution_applies :
+    evalRuleOgrCond rule_OGR_44_1_3 { yearsSinceMinisterAware := 2, facts := [.prosecutionInitiatedForActOrOmission] } = true := by decide
+theorem cond_ogr_44_1_3_over_5y_applies :
+    evalRuleOgrCond rule_OGR_44_1_3 { yearsSinceMinisterAware := 6, facts := [] } = true := by decide
+theorem cond_ogr_44_1_3_at_5y_no_pros_fails :
+    evalRuleOgrCond rule_OGR_44_1_3 { yearsSinceMinisterAware := 5, facts := [] } = false := by decide
+theorem cond_ogr_44_1_4_a_new_facts_applies :
+    evalRuleOgrCond rule_OGR_44_1_4 { facts := [.penaltyRescindNewFacts] } = true := by decide
+theorem cond_ogr_44_1_4_b_mistake_applies :
+    evalRuleOgrCond rule_OGR_44_1_4 { facts := [.penaltyRescindMaterialMistakeOrUnknownFact] } = true := by decide
+theorem cond_ogr_44_1_4_c_uncollectible_applies :
+    evalRuleOgrCond rule_OGR_44_1_4 { facts := [.penaltyRescindUncollectibleForeseeableFuture] } = true := by decide
+theorem cond_ogr_44_1_4_d_hardship_applies :
+    evalRuleOgrCond rule_OGR_44_1_4 { facts := [.penaltyRescindUndueHardship] } = true := by decide
+theorem cond_ogr_44_1_4_no_ground_fails :
+    evalRuleOgrCond rule_OGR_44_1_4 { facts := [] } = false := by decide
+theorem cond_ogr_44_2_2_applies :
+    evalRuleOgrCond rule_OGR_44_2_2 { facts := [.atReasonableTime, .forActAdministrationOrEnforcementPurpose] } = true := by decide
+theorem cond_ogr_44_2_2_unreasonable_time_fails :
+    evalRuleOgrCond rule_OGR_44_2_2 { facts := [.forActAdministrationOrEnforcementPurpose] } = false := by decide
+theorem cond_ogr_44_2_2_wrong_purpose_fails :
+    evalRuleOgrCond rule_OGR_44_2_2 { facts := [.atReasonableTime] } = false := by decide
+theorem cond_ogr_44_2_3_prohibited_applies :
+    evalRuleOgrCond rule_OGR_44_2_3 { facts := [.premisesIsDwellingHouse] } = true := by decide
+theorem cond_ogr_44_2_3_not_dwelling_fails :
+    evalRuleOgrCond rule_OGR_44_2_3 { facts := [] } = false := by decide
+theorem cond_ogr_44_2_3_with_consent_fails :
+    evalRuleOgrCond rule_OGR_44_2_3 { facts := [.premisesIsDwellingHouse, .occupantConsentedToEntry] } = false := by decide
+theorem cond_ogr_44_2_3_with_warrant_fails :
+    evalRuleOgrCond rule_OGR_44_2_3 { facts := [.premisesIsDwellingHouse, .hasDwellingHouseWarrantUnderS44_2_4] } = false := by decide
+theorem cond_ogr_44_2_4_applies :
+    evalRuleOgrCond rule_OGR_44_2_4 { facts := [.ministerExParteApplicationOnOath, .reasonableGroundsDwellingIsS44_2_2Place, .dwellingEntryNecessaryForAct, .entryRefusedOrReasonableGroundsWillBeRefused] } = true := by decide
+theorem cond_ogr_44_2_4_no_oath_fails :
+    evalRuleOgrCond rule_OGR_44_2_4 { facts := [.reasonableGroundsDwellingIsS44_2_2Place, .dwellingEntryNecessaryForAct, .entryRefusedOrReasonableGroundsWillBeRefused] } = false := by decide
+theorem cond_ogr_44_2_4_no_s44_2_2_grounds_fails :
+    evalRuleOgrCond rule_OGR_44_2_4 { facts := [.ministerExParteApplicationOnOath, .dwellingEntryNecessaryForAct, .entryRefusedOrReasonableGroundsWillBeRefused] } = false := by decide
+theorem cond_ogr_44_2_4_not_necessary_fails :
+    evalRuleOgrCond rule_OGR_44_2_4 { facts := [.ministerExParteApplicationOnOath, .reasonableGroundsDwellingIsS44_2_2Place, .entryRefusedOrReasonableGroundsWillBeRefused] } = false := by decide
+theorem cond_ogr_44_2_4_not_refused_fails :
+    evalRuleOgrCond rule_OGR_44_2_4 { facts := [.ministerExParteApplicationOnOath, .reasonableGroundsDwellingIsS44_2_2Place, .dwellingEntryNecessaryForAct] } = false := by decide
+theorem cond_ogr_44_2_5_applies :
+    evalRuleOgrCond rule_OGR_44_2_5 { facts := [.documentAccessRefusedOrExpectedRefused] } = true := by decide
+theorem cond_ogr_44_2_5_entry_necessary_fails :
+    evalRuleOgrCond rule_OGR_44_2_5 { facts := [.dwellingEntryNecessaryForAct, .documentAccessRefusedOrExpectedRefused] } = false := by decide
+theorem cond_ogr_44_2_5_access_not_refused_fails :
+    evalRuleOgrCond rule_OGR_44_2_5 { facts := [] } = false := by decide
+theorem cond_ogr_44_2_6_applies :
+    evalRuleOgrCond rule_OGR_44_2_6 { facts := [.forActAdministrationOrEnforcementPurpose, .noticeServedPersonallyOrByConfirmedDelivery, .noticeStipulatesReasonableTime] } = true := by decide
+theorem cond_ogr_44_2_6_wrong_purpose_fails :
+    evalRuleOgrCond rule_OGR_44_2_6 { facts := [.noticeServedPersonallyOrByConfirmedDelivery, .noticeStipulatesReasonableTime] } = false := by decide
+theorem cond_ogr_44_2_6_not_served_fails :
+    evalRuleOgrCond rule_OGR_44_2_6 { facts := [.forActAdministrationOrEnforcementPurpose, .noticeStipulatesReasonableTime] } = false := by decide
+theorem cond_ogr_44_2_6_no_reasonable_time_fails :
+    evalRuleOgrCond rule_OGR_44_2_6 { facts := [.forActAdministrationOrEnforcementPurpose, .noticeServedPersonallyOrByConfirmedDelivery] } = false := by decide
+theorem cond_ogr_44_2_7_prohibited_applies :
+    evalRuleOgrCond rule_OGR_44_2_7 { facts := [.s44_2_6RequirementOnThirdPartyForUnnamedPersons] } = true := by decide
+theorem cond_ogr_44_2_7_not_unnamed_third_party_fails :
+    evalRuleOgrCond rule_OGR_44_2_7 { facts := [] } = false := by decide
+theorem cond_ogr_44_2_7_with_auth_fails :
+    evalRuleOgrCond rule_OGR_44_2_7 { facts := [.s44_2_6RequirementOnThirdPartyForUnnamedPersons, .hasJudicialAuthorizationUnderS44_2_8] } = false := by decide
+theorem cond_ogr_44_2_8_applies :
+    evalRuleOgrCond rule_OGR_44_2_8 { facts := [.ministerExParteApplicationOnOath, .unnamedPersonOrGroupAscertainable, .requirementToVerifyActCompliance] } = true := by decide
+theorem cond_ogr_44_2_8_no_oath_fails :
+    evalRuleOgrCond rule_OGR_44_2_8 { facts := [.unnamedPersonOrGroupAscertainable, .requirementToVerifyActCompliance] } = false := by decide
+theorem cond_ogr_44_2_8_not_ascertainable_fails :
+    evalRuleOgrCond rule_OGR_44_2_8 { facts := [.ministerExParteApplicationOnOath, .requirementToVerifyActCompliance] } = false := by decide
+theorem cond_ogr_44_2_8_not_compliance_fails :
+    evalRuleOgrCond rule_OGR_44_2_8 { facts := [.ministerExParteApplicationOnOath, .unnamedPersonOrGroupAscertainable] } = false := by decide
+theorem cond_ogr_44_2_9_applies :
+    evalRuleOgrCond rule_OGR_44_2_9 { facts := [.hasJudicialAuthorizationUnderS44_2_8] } = true := by decide
+theorem cond_ogr_44_2_9_no_auth_fails :
+    evalRuleOgrCond rule_OGR_44_2_9 { facts := [] } = false := by decide
+theorem cond_ogr_44_2_10_at_15d_applies :
+    evalRuleOgrCond rule_OGR_44_2_10 { daysAfterNoticeService := 15, facts := [.hasJudicialAuthorizationUnderS44_2_8, .noticeServedUnderS44_2_6] } = true := by decide
+theorem cond_ogr_44_2_10_at_16d_fails :
+    evalRuleOgrCond rule_OGR_44_2_10 { daysAfterNoticeService := 16, facts := [.hasJudicialAuthorizationUnderS44_2_8, .noticeServedUnderS44_2_6] } = false := by decide
+theorem cond_ogr_44_2_10_no_auth_fails :
+    evalRuleOgrCond rule_OGR_44_2_10 { daysAfterNoticeService := 5, facts := [.noticeServedUnderS44_2_6] } = false := by decide
+theorem cond_ogr_44_2_10_not_served_fails :
+    evalRuleOgrCond rule_OGR_44_2_10 { daysAfterNoticeService := 5, facts := [.hasJudicialAuthorizationUnderS44_2_8] } = false := by decide
+theorem cond_ogr_44_2_11_applies :
+    evalRuleOgrCond rule_OGR_44_2_11 { facts := [.hearingReviewApplicationUnderS44_2_10] } = true := by decide
+theorem cond_ogr_44_2_11_no_hearing_fails :
+    evalRuleOgrCond rule_OGR_44_2_11 { facts := [] } = false := by decide
+theorem cond_ogr_44_2_12a_applies :
+    evalRuleOgrCond rule_OGR_44_2_12A { facts := [.documentInspectedExaminedOrProvidedUnderS44_2] } = true := by decide
+theorem cond_ogr_44_2_12a_not_under_s44_2_fails :
+    evalRuleOgrCond rule_OGR_44_2_12A { facts := [] } = false := by decide
+theorem cond_ogr_44_2_12b_applies :
+    evalRuleOgrCond rule_OGR_44_2_12B { facts := [.certifiedCopyMadeUnderS44_2_12] } = true := by decide
+theorem cond_ogr_44_2_12b_not_certified_fails :
+    evalRuleOgrCond rule_OGR_44_2_12B { facts := [] } = false := by decide
+theorem cond_ogr_47_in_session_applies :
+    evalRuleOgrCond rule_OGR_47 { facts := [.parliamentInSession, .afterFiscalYearTermination] } = true := by decide
+theorem cond_ogr_47_not_in_session_next_applies :
+    evalRuleOgrCond rule_OGR_47 { facts := [.afterNextSessionCommencement] } = true := by decide
+theorem cond_ogr_47_in_session_before_fy_end_fails :
+    evalRuleOgrCond rule_OGR_47 { facts := [.parliamentInSession] } = false := by decide
+theorem cond_ogr_47_in_session_next_session_flag_fails :
+    evalRuleOgrCond rule_OGR_47 { facts := [.parliamentInSession, .afterNextSessionCommencement] } = false := by decide
+theorem cond_ogr_47_not_in_session_only_fy_end_fails :
+    evalRuleOgrCond rule_OGR_47 { facts := [.afterFiscalYearTermination] } = false := by decide
+theorem cond_ogr_47_neither_fails :
+    evalRuleOgrCond rule_OGR_47 { facts := [] } = false := by decide
 
 end CaLaw.Rules.OasGeneralRecovery

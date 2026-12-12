@@ -125,7 +125,18 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "cohabitingInConjugalRelationship"
+   },
+   "right": {
+    "op": "cohabitationMonthsAtLeast",
+    "value": 12
+   }
+  }
  },
  {
   "id": "OGR-2-CPI",
@@ -255,7 +266,21 @@
   "amounts": [],
   "defLinks": [
    "OGR-2-COMMON-LAW-PARTNER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "spouseOrCommonLawPartnerDied"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "becameSpouseOrPartnerOfAnotherAfterDeath"
+    }
+   }
+  }
  },
  {
   "id": "OGR-26.1A",
@@ -284,7 +309,11 @@
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER",
    "OGR-2-APPLICANT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "applicationRequirementWaivedByMinister"
+  }
  },
  {
   "id": "OGR-26.1B",
@@ -319,7 +348,18 @@
    "OGR-2-APPLICANT",
    "OGR-2-BENEFIT",
    "OGR-2-APPLICATION"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "applicationRequirementWaivedByMinister"
+   },
+   "right": {
+    "op": "monthsBeforeDeemedAppAbove",
+    "value": 11
+   }
+  }
  },
  {
   "id": "OGR-26.2",
@@ -356,7 +396,11 @@
   "defLinks": [
    "OGR-2-CPI",
    "OGR-2-BENEFIT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "cpiAdjustedToNewTimeOrContentBasis"
+  }
  },
  {
   "id": "OGR-27.1-1",
@@ -384,7 +428,32 @@
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER",
    "OGR-2-PRESCRIBED"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "dissatisfiedWithBenefitDecisionOrAmount"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "requestInPrescribedFormAndManner"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "daysAfterWrittenNoticeAtMost",
+     "value": 90
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "withinMinisterAllowedLongerPeriod"
+    }
+   }
+  }
  },
  {
   "id": "OGR-27.1-1.1",
@@ -419,7 +488,39 @@
   "defLinks": [
    "OGR-2-MINISTER",
    "OGR-2-PRESCRIBED"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "penaltyAssessedUnderS44_1"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "dissatisfiedWithPenaltyDecisionOrAmount"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "requestInPrescribedFormAndManner"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "daysAfterWrittenNoticeAtMost",
+     "value": 90
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "withinMinisterAllowedLongerPeriod"
+    }
+   }
+  }
  },
  {
   "id": "OGR-27.1-2",
@@ -438,7 +539,11 @@
   "defLinks": [
    "OGR-2-MINISTER",
    "OGR-2-BENEFIT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "reconsiderationRequestReceivedUnderS27_1"
+  }
  },
  {
   "id": "OGR-28-1",
@@ -464,7 +569,11 @@
   "amounts": [],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "dissatisfiedWithMinisterS27_1Decision"
+  }
  },
  {
   "id": "OGR-28-2A",
@@ -487,7 +596,18 @@
    "OGR-2-APPLICANT",
    "OGR-2-BENEFICIARY",
    "OGR-2-COMMON-LAW-PARTNER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "sstAppealGroundChallengesIncomeDecision"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "referralProceedsPerRegulations"
+   }
+  }
  },
  {
   "id": "OGR-28-2B",
@@ -518,7 +638,11 @@
   "quote": "whose decision, subject only to variation by that Court in accordance with any decision on an appeal under the Tax Court of Canada Act relevant to the appeal to the Social Security Tribunal, is final and binding for all purposes of the appeal to the Social Security Tribunal except in accordance with the Federal Courts Act .",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "incomeGroundReferredAndDecidedByTaxCourt"
+  }
  },
  {
   "id": "OGR-28-3",
@@ -538,7 +662,25 @@
   "defLinks": [
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "sstMadeDecisionRespectingBenefit"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "withinFederalCourtsJrPeriod"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "crownJrProceedingsPending"
+    }
+   }
+  }
  },
  {
   "id": "OGR-28.1-1",
@@ -568,7 +710,18 @@
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER",
    "OGR-28.1-3"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "applicationMadeOnBehalfOfPerson"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerSatisfiedIncapableOnActualAppDay"
+   }
+  }
  },
  {
   "id": "OGR-28.1-2",
@@ -617,7 +770,53 @@
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER",
    "OGR-28.1-3"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "hasFact",
+       "fact": "applicationMadeByOrOnBehalfOfPerson"
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "ministerSatisfiedOnEvidenceOfPriorIncapacity"
+      }
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "incapableBeforeActualAppDay"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "ceasedToBeIncapableBeforeActualAppDay"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "appliedWithinCappedIncapacityPeriod"
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "incapacityPeriodDaysBelow",
+      "value": 30
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "appliedWithinOneMonthAfterCessationMonth"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OGR-28.1-3",
@@ -672,7 +871,11 @@
   "quote": "This section applies only to persons who were incapacitated on or after January 1, 1995.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "dateOnOrAfter",
+   "value": 19950101
+  }
  },
  {
   "id": "OGR-29-1",
@@ -707,7 +910,18 @@
    "OGR-2-APPLICATION",
    "OGR-2-PENSION",
    "OGR-2-PRESCRIBED"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "deceasedWouldHaveBeenEntitledToPensionBeforeDeath"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "appliedWithinOneYearAfterDeath"
+   }
+  }
  },
  {
   "id": "OGR-29-2",
@@ -727,7 +941,11 @@
    "OGR-2-APPLICATION",
    "OGR-2-PENSION",
    "OGR-2-PRESCRIBED"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "applicationMadeUnderS29_1"
+  }
  },
  {
   "id": "OGR-29-3",
@@ -787,7 +1005,18 @@
    "OGR-2-SURVIVOR",
    "OGR-2-ALLOWANCE",
    "OGR-2-APPLICATION"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "personDiedAndSurvivorEntitledToAllowanceOnJointApp"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "appliedWithinOneYearAfterDeath"
+   }
+  }
  },
  {
   "id": "OGR-30-2",
@@ -840,7 +1069,11 @@
    "OGR-2-APPLICANT",
    "OGR-2-BENEFICIARY",
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "disappearedRaisingPresumptionOfDeathBeyondReasonableDoubt"
+  }
  },
  {
   "id": "OGR-31-2",
@@ -869,7 +1102,18 @@
    "OGR-2-MINISTER",
    "OGR-2-APPLICANT",
    "OGR-2-BENEFICIARY"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "presumptionOfDeathCertIssuedUnderS31_1"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerSatisfiedNewEvidenceShowsDifferentDeathDate"
+   }
+  }
  },
  {
   "id": "OGR-31-3",
@@ -899,7 +1143,18 @@
    "OGR-2-APPLICANT",
    "OGR-2-BENEFICIARY",
    "OGR-2-BENEFIT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "presumptionOfDeathCertIssuedUnderS31"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerSatisfiedNewEvidenceShowsPersonAlive"
+   }
+  }
  },
  {
   "id": "OGR-31-4",
@@ -942,7 +1197,11 @@
   "defLinks": [
    "OGR-2-MINISTER",
    "OGR-2-BENEFIT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "ministerSatisfiedDeniedBenefitDueToErroneousAdviceOrAdminError"
+  }
  },
  {
   "id": "OGR-33-1-ADMIN",
@@ -1037,7 +1296,11 @@
    "OGR-2-MINISTER",
    "OGR-33-1-PUB-OFF",
    "OGR-33-1-ADMIN"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "informationNecessaryForActAdministration"
+  }
  },
  {
   "id": "OGR-34",
@@ -1215,7 +1478,38 @@
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER",
    "OGR-2-PRESCRIBED"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "hasFact",
+       "fact": "provincialOrMunicipalAuthorityPaidAdvanceOrWelfare"
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "wouldNotHaveBeenPaidIfOasPaid"
+      }
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "oasBenefitSubsequentlyPayableForPeriod"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "deductionPerPrescribedTerms"
+    }
+   },
+   "right": {
+    "op": "deductionWithinOffsetCap"
+   }
+  }
  },
  {
   "id": "OGR-36-3",
@@ -1252,7 +1546,38 @@
   "defLinks": [
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "hasFact",
+       "fact": "dvaBenefitReceivedAfterS36_3InForce"
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "wouldNotHaveBeenPaidIfOasPaid"
+      }
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "oasBenefitSubsequentlyPayableForPeriod"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "consentedInWritingOnOrBeforeDvaReceipt"
+    }
+   },
+   "right": {
+    "op": "deductionWithinOffsetCap"
+   }
+  }
  },
  {
   "id": "OGR-37-1",
@@ -1271,7 +1596,18 @@
   "defLinks": [
    "OGR-2-CHEQUE",
    "OGR-2-BENEFIT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "receivedUnentitledBenefitPayment"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "receivedExcessBenefitPayment"
+   }
+  }
  },
  {
   "id": "OGR-37-2",
@@ -1289,7 +1625,18 @@
   "amounts": [],
   "defLinks": [
    "OGR-2-BENEFIT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "receivedUnentitledBenefitPayment"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "receivedExcessBenefitPayment"
+   }
+  }
  },
  {
   "id": "OGR-37-2.01",
@@ -1337,7 +1684,18 @@
   "defLinks": [
    "OGR-2-MINISTER",
    "OGR-2-PRESCRIBED"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "amountPayableToDebtorOrEstateUnderMinisterActOrProgram"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "deductedAndRetainedInPrescribedManner"
+   }
+  }
  },
  {
   "id": "OGR-37-2.2",
@@ -1362,7 +1720,25 @@
   ],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "debtUnrecovered"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "ministerOpinesDebtorAvoidingPayment"
+    },
+    "right": {
+     "op": "daysAfterDefaultAtLeast",
+     "value": 30
+    }
+   }
+  }
  },
  {
   "id": "OGR-37-2.3A",
@@ -1378,7 +1754,11 @@
   "quote": "On production to the Federal Court, the certificate shall be registered in the Court.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "debtCertificateProducedToFederalCourt"
+  }
  },
  {
   "id": "OGR-37-2.3B",
@@ -1402,7 +1782,11 @@
   "quote": "When it is registered, it has the same force and effect, and all proceedings may be taken, as if the certificate were a judgment obtained in the Court for a debt of the amount specified in the certificate.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "debtCertificateRegisteredInFederalCourt"
+  }
  },
  {
   "id": "OGR-37-2.4",
@@ -1426,7 +1810,11 @@
   "quote": "A certificate registered under subsection (2.3) may also be registered in the superior court of a province as if it were a document evidencing a judgment of that court.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "debtCertificateRegisteredInFederalCourt"
+  }
  },
  {
   "id": "OGR-37-2.5",
@@ -1465,7 +1853,18 @@
   "quote": "A document issued by the Federal Court or by a superior court of a province evidencing a certificate in respect of a debtor registered under subsection (2.3) or (2.4) may be recorded for the purpose of creating security, or a charge, lien or legal hypothec, on land in a province, or on an interest in land in a province, held or owned by the debtor, in the same manner as a document evidencing a judgment of the superior court of the province against a person for a debt owing by the person may be recorded in accordance with the law of the province to create security, or a charge, lien or legal hypothec, on land, or an interest in land, held or owned by the person.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "courtDocumentEvidencesRegisteredDebtCertificate"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "recordedPerProvincialLawAsJudgment"
+   }
+  }
  },
  {
   "id": "OGR-37-2.7",
@@ -1484,7 +1883,18 @@
   "amounts": [],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "ministerKnowsOrSuspectsThirdPartyIndebtedToDebtor"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "noticeServedPersonallyOrByConfirmedDelivery"
+   }
+  }
  },
  {
   "id": "OGR-37-2.8",
@@ -1517,7 +1927,32 @@
   "quote": "If provision is made by this Act or the regulations for personal service of a request for information or a notice or demand, an affidavit of the person effecting service stating that (a) the person has charge of the appropriate records and has knowledge of the facts in the particular case, (b) such a request, notice or demand was served personally on a named day on the person to whom it was directed, and (c) the person identifies as an exhibit attached to the affidavit a true copy of the request, notice or demand, is evidence of the personal service and of the request, notice or demand.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "actOrRegsProvideForPersonalService"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "serverAffidavitStatesChargeOfRecordsAndKnowledge"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "serverAffidavitStatesPersonalServiceOnNamedDay"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "serverAffidavitIdentifiesTrueCopyExhibit"
+   }
+  }
  },
  {
   "id": "OGR-37-4",
@@ -1567,7 +2002,56 @@
   "defLinks": [
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "hasFact",
+      "fact": "receivedUnentitledBenefitPayment"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "receivedExcessBenefitPayment"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "or",
+      "left": {
+       "op": "or",
+       "left": {
+        "op": "hasFact",
+        "fact": "remissionUncollectibleForeseeableFuture"
+       },
+       "right": {
+        "op": "hasFact",
+        "fact": "remissionCollectionCostsEqualOrExceed"
+       }
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "remissionUndueHardship"
+      }
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "remissionErroneousAdviceOrAdminError"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "convictedOfOasOrCriminalCodeOffenceForBenefit"
+    }
+   }
+  }
  },
  {
   "id": "OGR-37-5",
@@ -1616,7 +2100,18 @@
   "amounts": [],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "officerAuthorizedByMinisterForOaths"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "actingInCourseOfEmployment"
+   }
+  }
  },
  {
   "id": "OGR-38-2",
@@ -1654,7 +2149,18 @@
    "OGR-2-PENSIONER",
    "OGR-2-COMMON-LAW-PARTNER",
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "provinceProvidesSimilarOrSupplementalBenefits"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "approvedByGovernorInCouncil"
+   }
+  }
  },
  {
   "id": "OGR-39-1.1",
@@ -1715,7 +2221,18 @@
   "defLinks": [
    "OGR-2-BENEFIT",
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "foreignCountryLawProvidesOldAgeOrOtherBenefits"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "approvedByGovernorInCouncil"
+   }
+  }
  },
  {
   "id": "OGR-40-2",
@@ -1825,7 +2342,63 @@
   ],
   "defLinks": [
    "OGR-42-9"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "orderLaidBeforeParliamentUnderS42_1"
+    },
+    "right": {
+     "op": "sittingDaysAfterTablingAtLeast",
+     "value": 30
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "revocationMotionFiledBeforeSittingDay",
+       "value": 20
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "revocationMotionFiledWithSpeaker"
+      }
+     },
+     "right": {
+      "op": "or",
+      "left": {
+       "op": "and",
+       "left": {
+        "op": "hasFact",
+        "fact": "motionForHouseOfCommons"
+       },
+       "right": {
+        "op": "commonsSignatoriesAtLeast",
+        "value": 50
+       }
+      },
+      "right": {
+       "op": "and",
+       "left": {
+        "op": "hasFact",
+        "fact": "motionForSenate"
+       },
+       "right": {
+        "op": "senateSignatoriesAtLeast",
+        "value": 20
+       }
+      }
+     }
+    }
+   }
+  }
  },
  {
   "id": "OGR-42-3",
@@ -1857,7 +2430,28 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "revocationMotionFiledUnderS42_2"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "consideredPerHouseRules"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "likeMotionEarlierTakenUpInOtherHouse"
+    }
+   }
+  }
  },
  {
   "id": "OGR-42-4",
@@ -1880,7 +2474,25 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "motionTakenUpUnderS42_3"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "debateConcluded"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "debateReachedFifthHour"
+    }
+   }
+  }
  },
  {
   "id": "OGR-42-5",
@@ -1896,7 +2508,11 @@
   "quote": "If a motion taken up and considered in accordance with subsection (3) is adopted, with or without amendments, a message shall be sent from the House adopting the motion informing the other House that the motion has been so adopted and requesting that the motion be concurred in by that other House.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "motionUnderS42_3Adopted"
+  }
  },
  {
   "id": "OGR-42-6",
@@ -1923,7 +2539,11 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "concurrenceRequestReceivedUnderS42_5"
+  }
  },
  {
   "id": "OGR-42-7",
@@ -1947,7 +2567,25 @@
   "quote": "Where a motion taken up and considered in accordance with this section is adopted by the House in which it was introduced and is concurred in by the other House, the particular order to which the motion relates shall stand revoked but without prejudice to the making of a further order of a like nature to implement a subsequent agreement between the Government of Canada and the government of the country that was a party to the agreement to which the order related.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "motionTakenUpUnderS42_3"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "revocationMotionAdoptedByIntroducingHouse"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "revocationMotionConcurredInByOtherHouse"
+   }
+  }
  },
  {
   "id": "OGR-42-8",
@@ -1963,7 +2601,32 @@
   "quote": "Where a motion taken up and considered in accordance with this section is not adopted by the House in which it was introduced or is adopted, with or without amendments, by that House but is not concurred in by the other House, the particular order to which the motion relates comes into force immediately on the failure to adopt the motion or concur therein, as the case may be.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "motionTakenUpUnderS42_3"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "revocationMotionRejectedByIntroducingHouse"
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "revocationMotionAdoptedByIntroducingHouse"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "concurrenceRefusedByOtherHouse"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OGR-42-9",
@@ -2072,7 +2735,11 @@
   "quote": "When each House of Parliament enacts rules whereby any regulation made subject to negative resolution of Parliament within the meaning of section 39 of the Interpretation Act may be made the subject of a resolution of both Houses of Parliament introduced and passed in accordance with the rules of those Houses, section 42 of this Act is thereupon repealed and an order made thereafter under section 41 is an order made subject to negative resolution of Parliament within the meaning of section 39 of the Interpretation Act .",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "eachHouseEnactedNegativeResolutionRules"
+  }
  },
  {
   "id": "OGR-44-1",
@@ -2092,7 +2759,49 @@
    "OGR-2-APPLICATION",
    "OGR-2-BENEFIT",
    "OGR-2-CHEQUE"
-  ]
+  ],
+  "ogrCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "hasFact",
+      "fact": "knowinglyMadeFalseOrMisleadingStatement"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "madeStatementFalseByNonDisclosure"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "obtainedBenefitByFalsePretences"
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "isChequePayee"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "negotiatesOrAttemptsToNegotiateCheque"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "entitledToCheque"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OGR-44-2",
@@ -2130,7 +2839,11 @@
   ],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "yearsSinceMinisterAwareAtMost",
+   "value": 5
+  }
  },
  {
   "id": "OGR-44-3B",
@@ -2154,7 +2867,11 @@
   ],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "yearsSinceMinisterAwareAbove",
+   "value": 5
+  }
  },
  {
   "id": "OGR-44-4",
@@ -2185,7 +2902,11 @@
   "quote": "No proceeding shall be commenced under this section or the Criminal Code for an act or omission if a penalty for that act or omission has been imposed under section 44.1.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "penaltyImposedUnderS44_1ForActOrOmission"
+  }
  },
  {
   "id": "OGR-44.1-1",
@@ -2207,7 +2928,53 @@
    "OGR-2-INCOME",
    "OGR-2-CHEQUE",
    "OGR-2-BENEFIT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "ministerAwareOfFactsEstablishingViolation"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "or",
+      "left": {
+       "op": "or",
+       "left": {
+        "op": "or",
+        "left": {
+         "op": "hasFact",
+         "fact": "penaltyAct_a_falseStatement"
+        },
+        "right": {
+         "op": "hasFact",
+         "fact": "penaltyAct_a1_failCorrectInaccuracy"
+        }
+       },
+       "right": {
+        "op": "hasFact",
+        "fact": "penaltyAct_b_nonDisclosure"
+       }
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "penaltyAct_c_failDeclareIncome"
+      }
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "penaltyAct_d_unreturnedUnentitledOrExcess"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "penaltyAct_e_participatedOrAcquiesced"
+    }
+   }
+  }
  },
  {
   "id": "OGR-44.1-1.1",
@@ -2245,7 +3012,11 @@
   ],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "penaltyCentsAtMost",
+   "value": 1000000
+  }
  },
  {
   "id": "OGR-44.1-3",
@@ -2277,7 +3048,18 @@
   ],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "prosecutionInitiatedForActOrOmission"
+   },
+   "right": {
+    "op": "yearsSinceMinisterAwareAbove",
+    "value": 5
+   }
+  }
  },
  {
   "id": "OGR-44.1-4",
@@ -2295,7 +3077,32 @@
   "amounts": [],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "hasFact",
+      "fact": "penaltyRescindNewFacts"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "penaltyRescindMaterialMistakeOrUnknownFact"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "penaltyRescindUncollectibleForeseeableFuture"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "penaltyRescindUndueHardship"
+   }
+  }
  },
  {
   "id": "OGR-44.2-1-DOC",
@@ -2366,7 +3173,18 @@
    "OGR-2-MINISTER",
    "OGR-44.2-1-DOC",
    "OGR-2-BENEFIT"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "atReasonableTime"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "forActAdministrationOrEnforcementPurpose"
+   }
+  }
  },
  {
   "id": "OGR-44.2-3",
@@ -2394,7 +3212,31 @@
   "defLinks": [
    "OGR-44.2-1-DWELLING",
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "premisesIsDwellingHouse"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "occupantConsentedToEntry"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "hasDwellingHouseWarrantUnderS44_2_4"
+    }
+   }
+  }
  },
  {
   "id": "OGR-44.2-4",
@@ -2417,7 +3259,32 @@
    "OGR-2-MINISTER",
    "OGR-44.2-1-JUDGE",
    "OGR-44.2-1-DWELLING"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "ministerExParteApplicationOnOath"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "reasonableGroundsDwellingIsS44_2_2Place"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "dwellingEntryNecessaryForAct"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "entryRefusedOrReasonableGroundsWillBeRefused"
+   }
+  }
  },
  {
   "id": "OGR-44.2-5",
@@ -2439,7 +3306,21 @@
    "OGR-44.2-1-DWELLING",
    "OGR-44.2-1-DOC",
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "dwellingEntryNecessaryForAct"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "documentAccessRefusedOrExpectedRefused"
+   }
+  }
  },
  {
   "id": "OGR-44.2-6",
@@ -2474,7 +3355,25 @@
   "defLinks": [
    "OGR-2-MINISTER",
    "OGR-44.2-1-DOC"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "forActAdministrationOrEnforcementPurpose"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "noticeServedPersonallyOrByConfirmedDelivery"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "noticeStipulatesReasonableTime"
+   }
+  }
  },
  {
   "id": "OGR-44.2-7-THIRD-PARTY",
@@ -2519,7 +3418,21 @@
    "OGR-44.2-1-DOC",
    "OGR-44.2-1-JUDGE",
    "OGR-44.2-7-THIRD-PARTY"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "s44_2_6RequirementOnThirdPartyForUnnamedPersons"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "hasJudicialAuthorizationUnderS44_2_8"
+    }
+   }
+  }
  },
  {
   "id": "OGR-44.2-8-GROUP",
@@ -2556,7 +3469,25 @@
    "OGR-44.2-1-JUDGE",
    "OGR-44.2-7-THIRD-PARTY",
    "OGR-44.2-8-GROUP"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "ministerExParteApplicationOnOath"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "unnamedPersonOrGroupAscertainable"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "requirementToVerifyActCompliance"
+   }
+  }
  },
  {
   "id": "OGR-44.2-9",
@@ -2572,7 +3503,11 @@
   "quote": "If an authorization is granted under subsection (8), the authorization shall be served together with the notice referred to in subsection (6).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "hasJudicialAuthorizationUnderS44_2_8"
+  }
  },
  {
   "id": "OGR-44.2-10",
@@ -2598,7 +3533,25 @@
   "defLinks": [
    "OGR-44.2-1-JUDGE",
    "OGR-44.2-7-THIRD-PARTY"
-  ]
+  ],
+  "ogrCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "hasJudicialAuthorizationUnderS44_2_8"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "noticeServedUnderS44_2_6"
+    }
+   },
+   "right": {
+    "op": "daysAfterNoticeServiceAtMost",
+    "value": 15
+   }
+  }
  },
  {
   "id": "OGR-44.2-11",
@@ -2616,7 +3569,11 @@
   "amounts": [],
   "defLinks": [
    "OGR-44.2-1-JUDGE"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "hearingReviewApplicationUnderS44_2_10"
+  }
  },
  {
   "id": "OGR-44.2-12A",
@@ -2634,7 +3591,11 @@
   "amounts": [],
   "defLinks": [
    "OGR-44.2-1-DOC"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "documentInspectedExaminedOrProvidedUnderS44_2"
+  }
  },
  {
   "id": "OGR-44.2-12B",
@@ -2652,7 +3613,11 @@
   "amounts": [],
   "defLinks": [
    "OGR-44.2-1-DOC"
-  ]
+  ],
+  "ogrCond": {
+   "op": "hasFact",
+   "fact": "certifiedCopyMadeUnderS44_2_12"
+  }
  },
  {
   "id": "OGR-44.2-13",
@@ -2714,6 +3679,34 @@
   "amounts": [],
   "defLinks": [
    "OGR-2-MINISTER"
-  ]
+  ],
+  "ogrCond": {
+   "op": "or",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "parliamentInSession"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "afterFiscalYearTermination"
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "parliamentInSession"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "afterNextSessionCommencement"
+    }
+   }
+  }
  }
 ]

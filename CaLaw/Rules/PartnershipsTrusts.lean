@@ -39,7 +39,8 @@ def rule_ITA_96_1 : Rule :=
     quote := "Where a taxpayer is a member of a partnership, the taxpayer’s income, non-capital loss, net capital loss, restricted farm loss and farm loss, if any, for a taxation year, or the taxpayer’s taxable income earned in Canada for a taxation year, as the case may be, shall be computed as if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-96-2.01", "ITA-102-2", "ITA-96-1.1"] }
+    defLinks := ["ITA-96-2.01", "ITA-102-2", "ITA-96-1.1"],
+    itaPtCond := some (ItaPtCond.fact .taxpayerIsPartner) }
 
 def rule_ITA_96_1_01 : Rule :=
   { id := "ITA-96-1.01",
@@ -57,7 +58,8 @@ def rule_ITA_96_1_01 : Rule :=
     quote := "If, at any time in a fiscal period of a partnership, a taxpayer ceases to be a member of the partnership",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-96-2.01"] }
+    defLinks := ["ITA-96-2.01"],
+    itaPtCond := some (ItaPtCond.fact .taxpayerCeasedToBePartnerInFiscalPeriod) }
 
 def rule_ITA_96_1_1 : Rule :=
   { id := "ITA-96-1.1",
@@ -74,7 +76,8 @@ def rule_ITA_96_1_1 : Rule :=
     quote := "For the purposes of subsection 96(1) and sections 34.1, 34.2, 101, 103 and 249.1",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-96-2.01"] }
+    defLinks := ["ITA-96-2.01"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .principalActivityBusinessInCanada) (ItaPtCond.fact .membersAgreedToAllocateShare)) (ItaPtCond.or (ItaPtCond.fact .retiringPartnerOfThisPartnership) (ItaPtCond.fact .retiringPartnerOfPredecessorWithAllocationAgreement))) (ItaPtCond.fact .recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person)) }
 
 def rule_ITA_96_1_11 : Rule :=
   { id := "ITA-96-1.11",
@@ -91,7 +94,8 @@ def rule_ITA_96_1_11 : Rule :=
     quote := "If a SIFT partnership is liable to tax for a taxation year under Part IX.1",
     formula := some (Expr.excess (Expr.var "siftTaxableNonPortfolioEarnings") (Expr.var "siftPartIX1TaxPayable")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .isSiftPartnershipLiableUnderPartIX1) }
 
 def rule_ITA_96_1_2 : Rule :=
   { id := "ITA-96-1.2",
@@ -107,7 +111,8 @@ def rule_ITA_96_1_2 : Rule :=
     quote := "Where in a taxation year a taxpayer who has a right to a share of the income or loss of a partnership under an agreement referred to in subsection 96(1.1) disposes of that right",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .hasS96_1_1IncomeShareRight) (ItaPtCond.fact .disposesOfRightInTaxationYear)) }
 
 def rule_ITA_96_1_3 : Rule :=
   { id := "ITA-96-1.3",
@@ -121,7 +126,8 @@ def rule_ITA_96_1_3 : Rule :=
     quote := "Where, by virtue of subsection 96(1.1) or 96(1.2), an amount has been included in computing a taxpayer’s income for a taxation year, there may be deducted in computing the taxpayer’s income for the year the lesser of",
     formula := some (Expr.lesser (Expr.var "includedRightAmount") (Expr.excess (Expr.var "costOfIncomeShareRight") (Expr.var "prior96_1_3DeductibleAmounts"))),
     amounts := [],
-    defLinks := ["ITA-96-1.1"] }
+    defLinks := ["ITA-96-1.1"],
+    itaPtCond := some (ItaPtCond.fact .amountIncludedUnderS96_1_1OrS96_1_2) }
 
 def rule_ITA_96_1_4 : Rule :=
   { id := "ITA-96-1.4",
@@ -137,7 +143,8 @@ def rule_ITA_96_1_4 : Rule :=
     quote := "For the purposes of this Act, a right to a share of the income or loss of a partnership under an agreement referred to in subsection 96(1.1) shall be deemed not to be capital property.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .hasS96_1_1IncomeShareRight) }
 
 def rule_ITA_96_1_5 : Rule :=
   { id := "ITA-96-1.5",
@@ -151,7 +158,8 @@ def rule_ITA_96_1_5 : Rule :=
     quote := "Where, at the time of a taxpayer’s death, the taxpayer has a right to a share of the income or loss of a partnership under an agreement referred to in subsection 96(1.1), subsections 70(2) to 70(4) apply.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .hasS96_1_1RightAtDeath) }
 
 def rule_ITA_96_1_6 : Rule :=
   { id := "ITA-96-1.6",
@@ -168,7 +176,8 @@ def rule_ITA_96_1_6 : Rule :=
     quote := "If a partnership carries on a business in Canada at any time, each taxpayer who is deemed by paragraph (1.1)(a) to be a member of the partnership at that time is deemed to carry on the business in Canada at that time",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-96-1.1"] }
+    defLinks := ["ITA-96-1.1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .partnershipCarriesOnBusinessInCanada) (ItaPtCond.fact .deemedMemberUnderS96_1_1a)) }
 
 def rule_ITA_96_1_7 : Rule :=
   { id := "ITA-96-1.7",
@@ -185,7 +194,8 @@ def rule_ITA_96_1_7 : Rule :=
     quote := "Notwithstanding subsection (1) or section 38, if in a particular taxation year of a taxpayer, the taxpayer is a member of a partnership with a fiscal period that ends in the particular year",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-96-1.71", "ITA-96-2.01"] }
+    defLinks := ["ITA-96-1.71", "ITA-96-2.01"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .taxpayerIsPartner) (ItaPtCond.fact .fiscalPeriodEndsInTaxationYear)) }
 
 def rule_ITA_96_1_71 : Rule :=
   { id := "ITA-96-1.71",
@@ -201,7 +211,8 @@ def rule_ITA_96_1_71 : Rule :=
     quote := "Where the fraction referred to in the description of C in subsection (1.7) cannot be determined by a taxpayer in respect of a fiscal period of a partnership that ended before February 28, 2000, or includes February 28, 2000 or October 17, 2000",
     formula := none,
     amounts := [("deemed fraction if period ended or began before Feb 28, 2000", ⟨3, 4⟩), ("deemed fraction if period began after Feb 27, 2000 and before Oct 18, 2000", ⟨2, 3⟩), ("deemed fraction in any other case", ⟨1, 2⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .fractionCCannotBeDetermined) (ItaPtCond.fact .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates)) (ItaPtCond.or (ItaPtCond.or (ItaPtCond.and (ItaPtCond.fact .periodEndedOrBeganBefore20000228) (ItaPtCond.fact .deemedFractionIsThreeFourths)) (ItaPtCond.and (ItaPtCond.and (ItaPtCond.not (ItaPtCond.fact .periodEndedOrBeganBefore20000228)) (ItaPtCond.fact .periodBeganIn20000228To20001017)) (ItaPtCond.fact .deemedFractionIsTwoThirds))) (ItaPtCond.and (ItaPtCond.and (ItaPtCond.not (ItaPtCond.fact .periodEndedOrBeganBefore20000228)) (ItaPtCond.not (ItaPtCond.fact .periodBeganIn20000228To20001017))) (ItaPtCond.fact .deemedFractionIsOneHalf)))) }
 
 def rule_ITA_96_1_8 : Rule :=
   { id := "ITA-96-1.8",
@@ -217,7 +228,8 @@ def rule_ITA_96_1_8 : Rule :=
     quote := "For the purposes of subsection 56(4.1) and sections 74.1 and 74.3, where an individual has transferred or lent property, either directly or indirectly, by means of a trust or by any other means whatever, to a person",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .individualTransferredOrLentPropertyToPerson) (ItaPtCond.fact .propertyOrSubstitutedPropertyIsPartnershipInterest)) (ItaPtCond.fact .personWasSpecifiedMemberInFiscalPeriod)) }
 
 def rule_ITA_96_2 : Rule :=
   { id := "ITA-96-2",
@@ -264,7 +276,8 @@ def rule_ITA_96_2_1 : Rule :=
     quote := "Notwithstanding subsection 96(1), where a taxpayer is, at any time in a taxation year, a limited partner of a partnership, the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "limitedPartnerLossShare") (Expr.excess (Expr.var "atRiskAmount") (Expr.add (Expr.add (Expr.var "partnershipTaxCreditAdditions") (Expr.var "farmingLossShare")) (Expr.var "resourcePoolExpenseShare")))),
     amounts := [],
-    defLinks := ["ITA-96-2.2", "ITA-96-2.4"] }
+    defLinks := ["ITA-96-2.2", "ITA-96-2.4"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isLimitedPartnerInYear) (ItaPtCond.not (ItaPtCond.fact .taxpayerIsPartnership))) (ItaPtCond.fact .lossFromNonFarmingBusinessOrProperty)) }
 
 def rule_ITA_96_2_1_F : Rule :=
   { id := "ITA-96-2.1-F",
@@ -280,7 +293,8 @@ def rule_ITA_96_2_1_F : Rule :=
     quote := "if the taxpayer is a partnership, reduce the taxpayer’s share of any loss of the partnership for a fiscal period of the partnership ending in the taxation year of the taxpayer from a business (other than a farming business) or from property.",
     formula := some (Expr.excess (Expr.var "limitedPartnerLossShare") (Expr.excess (Expr.var "atRiskAmount") (Expr.add (Expr.add (Expr.var "partnershipTaxCreditAdditions") (Expr.var "farmingLossShare")) (Expr.var "resourcePoolExpenseShare")))),
     amounts := [],
-    defLinks := ["ITA-96-2.01", "ITA-96-2.2", "ITA-96-2.4"] }
+    defLinks := ["ITA-96-2.01", "ITA-96-2.2", "ITA-96-2.4"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isLimitedPartnerInYear) (ItaPtCond.fact .taxpayerIsPartnership)) (ItaPtCond.fact .lossFromNonFarmingBusinessOrProperty)) }
 
 def rule_ITA_96_2_11 : Rule :=
   { id := "ITA-96-2.11",
@@ -296,7 +310,8 @@ def rule_ITA_96_2_11 : Rule :=
     quote := "The following rules apply to taxation years of a taxpayer that end after February 26, 2018:",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-96-2.01", "ITA-96-2.1-F"] }
+    defLinks := ["ITA-96-2.01", "ITA-96-2.1-F"],
+    itaPtCond := some (ItaPtCond.dateGt 20180226) }
 
 def rule_ITA_96_2_2 : Rule :=
   { id := "ITA-96-2.2",
@@ -313,7 +328,8 @@ def rule_ITA_96_2_2 : Rule :=
     quote := "the at-risk amount of a taxpayer, in respect of a partnership of which the taxpayer is a limited partner, at any particular time is the amount, if any, by which the total of",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.var "partnerInterestAcb") (Expr.var "fiscalPeriodIncomeShare")) (Expr.var "subpara53_1_e_viiiAmount")) (Expr.add (Expr.var "amountsOwingToPartnershipOrNonArmsLength") (Expr.var "lossReductionBenefitAmount"))),
     amounts := [],
-    defLinks := ["ITA-96-2.3", "ITA-96-2.4", "ITA-96-2.6", "ITA-96-2.7"] }
+    defLinks := ["ITA-96-2.3", "ITA-96-2.4", "ITA-96-2.6", "ITA-96-2.7"],
+    itaPtCond := some (ItaPtCond.fact .isLimitedPartnerAtParticularTime) }
 
 def rule_ITA_96_2_3 : Rule :=
   { id := "ITA-96-2.3",
@@ -330,7 +346,8 @@ def rule_ITA_96_2_3 : Rule :=
     quote := "For the purposes of subsection 96(2.2), where a taxpayer has acquired the taxpayer’s partnership interest at any time from a transferor other than the partnership",
     formula := some (Expr.lesser (Expr.var "taxpayerCostOtherwiseDetermined") (Expr.greater (Expr.var "transferorAcb") (Expr.lit ⟨0, 1⟩))),
     amounts := [],
-    defLinks := ["ITA-96-2.2"] }
+    defLinks := ["ITA-96-2.2"],
+    itaPtCond := some (ItaPtCond.fact .acquiredInterestFromNonPartnershipTransferor) }
 
 def rule_ITA_96_2_4 : Rule :=
   { id := "ITA-96-2.4",
@@ -346,7 +363,8 @@ def rule_ITA_96_2_4 : Rule :=
     quote := "a taxpayer who is a member of a partnership at a particular time is a limited partner of the partnership at that time if the member’s partnership interest is not an exempt interest (within the meaning assigned by subsection (2.5)) at that time and if, at that time or within three years after that time",
     formula := none,
     amounts := [("look-forward window in years", ⟨3, 1⟩)],
-    defLinks := ["ITA-96-2.2", "ITA-96-2.5"] }
+    defLinks := ["ITA-96-2.2", "ITA-96-2.5"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.not (ItaPtCond.fact .isExemptPartnershipInterestS96_2_5)) (ItaPtCond.fact .appliesAtTimeOrWithin3YearsAfter)) (ItaPtCond.or (ItaPtCond.or (ItaPtCond.or (ItaPtCond.and (ItaPtCond.fact .liabilityLimitedByGoverningLaw) (ItaPtCond.not (ItaPtCond.fact .llpShieldOnlyForOthersFault))) (ItaPtCond.fact .entitledToS96_2_2dBenefit)) (ItaPtCond.fact .existenceReasonLimitingLiabilityNotEffectiveBusiness)) (ItaPtCond.fact .dispositionArrangementToAvoidS96_2_4))) }
 
 def rule_ITA_96_2_5 : Rule :=
   { id := "ITA-96-2.5",
@@ -362,7 +380,8 @@ def rule_ITA_96_2_5 : Rule :=
     quote := "For the purposes of subsection 96(2.4), an exempt interest in a partnership at any time means a prescribed partnership interest or an interest in a partnership that was actively carrying on business on a regular and a continuous basis immediately before February 26, 1986",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.fact .isPrescribedPartnershipInterest) (ItaPtCond.and (ItaPtCond.fact .activeBusinessOrRentalSinceBefore19860226) (ItaPtCond.or (ItaPtCond.not (ItaPtCond.fact .substantialPost19860225CapitalOrDebtIncrease)) (ItaPtCond.fact .meetsS96_2_5SafeHarbourAToC)))) }
 
 def rule_ITA_96_2_6 : Rule :=
   { id := "ITA-96-2.6",
@@ -378,7 +397,8 @@ def rule_ITA_96_2_6 : Rule :=
     quote := "For the purposes of paragraph 96(2.2)(c), where at any time an amount owing by a taxpayer or a person with whom the taxpayer does not deal at arm’s length is repaid",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .amountOwingRepaid) (ItaPtCond.fact .partOfSeriesOfLoansAndRepayments)) }
 
 def rule_ITA_96_2_7 : Rule :=
   { id := "ITA-96-2.7",
@@ -394,7 +414,8 @@ def rule_ITA_96_2_7 : Rule :=
     quote := "For the purposes of paragraph 96(2.2)(a), where at any time a taxpayer makes a contribution of capital to a partnership",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .taxpayerContributedCapitalToPartnership) (ItaPtCond.fact .partnershipOrNonArmsLengthMakesLoanOrRepaysCapital)) (ItaPtCond.fact .partOfSeriesOfLoansAndRepayments)) }
 
 def rule_ITA_96_3 : Rule :=
   { id := "ITA-96-3",
@@ -412,7 +433,8 @@ def rule_ITA_96_3 : Rule :=
     quote := "If a taxpayer who was a member of a partnership at any time in a fiscal period has, for any purpose relevant to the computation of the taxpayer’s income from the partnership for the fiscal period, made or executed an agreement, designation or election",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .taxpayerIsPartner) (ItaPtCond.fact .isEnumeratedPartnershipElectionS96_3)) (ItaPtCond.fact .executedOnBehalfOfAllFiscalPeriodMembers)) (ItaPtCond.fact .taxpayerHasAuthorityToActForPartnership)) }
 
 def rule_ITA_96_4 : Rule :=
   { id := "ITA-96-4",
@@ -426,7 +448,8 @@ def rule_ITA_96_4 : Rule :=
     quote := "Any election under subsection 97(2) or 98(3) shall be made on or before the day that is the earliest of the days on or before which any taxpayer making the election is required to file a return of income pursuant to section 150",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .isS97_2OrS98_3Election) }
 
 def rule_ITA_96_5 : Rule :=
   { id := "ITA-96-5",
@@ -442,7 +465,8 @@ def rule_ITA_96_5 : Rule :=
     quote := "Where an election referred to in subsection 96(4) was not made on or before the day on or before which the election was required by that subsection to be made and that day was after May 6, 1974",
     formula := none,
     amounts := [("late-filing window in years", ⟨3, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isS97_2OrS98_3Election) (ItaPtCond.not (ItaPtCond.fact .madeByS96_4Deadline))) (ItaPtCond.dateGt 19740506)) (ItaPtCond.monthsLe 36)) (ItaPtCond.fact .madeInPrescribedForm)) (ItaPtCond.fact .penaltyEstimatePaidWhenMade)) }
 
 def rule_ITA_96_5_1 : Rule :=
   { id := "ITA-96-5.1",
@@ -459,7 +483,8 @@ def rule_ITA_96_5_1 : Rule :=
     quote := "Where, in the opinion of the Minister, the circumstances of a case are such that it would be just and equitable",
     formula := none,
     amounts := [("threshold past due date in years", ⟨3, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .ministerConsidersJustAndEquitable) (ItaPtCond.or (ItaPtCond.and (ItaPtCond.fact .isS97_2OrS98_3Election) (ItaPtCond.not (ItaPtCond.monthsLe 36))) (ItaPtCond.fact .isAmendmentOfS97_2Election))) (ItaPtCond.fact .madeInPrescribedForm)) (ItaPtCond.fact .penaltyEstimatePaidWhenMade)) }
 
 def rule_ITA_96_6_A : Rule :=
   { id := "ITA-96-6-A",
@@ -473,7 +498,8 @@ def rule_ITA_96_6_A : Rule :=
     quote := "where the election or amended election is made under subsection 97(2), an amount equal to the lesser of",
     formula := some (Expr.lesser (Expr.mul (Expr.rate ⟨1, 400⟩ (Expr.excess (Expr.var "propertyFmvAtDisposition") (Expr.var "agreedElectionAmount"))) (Expr.var "lateMonths")) (Expr.lesser (Expr.lit ⟨8000, 1⟩) (Expr.mul (Expr.lit ⟨100, 1⟩) (Expr.var "lateMonths")))),
     amounts := [("monthly percentage rate (1/4 of 1%)", ⟨1, 400⟩), ("per-month dollar rate", ⟨100, 1⟩), ("maximum dollar cap", ⟨8000, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .isLateOrAmendedS97_2ElectionUnderS96_5Or5_1) }
 
 def rule_ITA_96_6_B : Rule :=
   { id := "ITA-96-6-B",
@@ -487,7 +513,8 @@ def rule_ITA_96_6_B : Rule :=
     quote := "where the election is made under subsection 98(3), an amount equal to the lesser of",
     formula := some (Expr.lesser (Expr.mul (Expr.rate ⟨1, 400⟩ (Expr.excess (Expr.var "totalConsiderationReceivedOnCessation") (Expr.var "totalProceedsUnder98_3_a"))) (Expr.var "lateMonths")) (Expr.lesser (Expr.lit ⟨8000, 1⟩) (Expr.mul (Expr.lit ⟨100, 1⟩) (Expr.var "lateMonths")))),
     amounts := [("monthly percentage rate (1/4 of 1%)", ⟨1, 400⟩), ("per-month dollar rate", ⟨100, 1⟩), ("maximum dollar cap", ⟨8000, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .isLateS98_3ElectionUnderS96_5Or5_1) }
 
 def rule_ITA_96_7_MIN : Rule :=
   { id := "ITA-96-7-MIN",
@@ -501,7 +528,8 @@ def rule_ITA_96_7_MIN : Rule :=
     quote := "The Minister shall, with all due dispatch, examine each election and amended election referred to in paragraph 96(5)(a) or 96(5.1)(c), assess the penalty payable and send a notice of assessment to the taxpayer or persons, as the case may be",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.fact .isLateOrAmendedS97_2ElectionUnderS96_5Or5_1) (ItaPtCond.fact .isLateS98_3ElectionUnderS96_5Or5_1)) }
 
 def rule_ITA_96_7_PAY : Rule :=
   { id := "ITA-96-7-PAY",
@@ -515,7 +543,8 @@ def rule_ITA_96_7_PAY : Rule :=
     quote := "shall pay forthwith to the Receiver General the amount, if any, by which the penalty so assessed exceeds the total of all amounts previously paid on account of that penalty.",
     formula := some (Expr.excess (Expr.var "assessedElectionPenalty") (Expr.var "priorElectionPenaltyPayments")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .penaltyAssessedUnderS96_7) }
 
 def rule_ITA_96_8 : Rule :=
   { id := "ITA-96-8",
@@ -533,7 +562,8 @@ def rule_ITA_96_8 : Rule :=
     quote := "For the purposes of this Act, where at a particular time a person resident in Canada becomes a member of a partnership, or a person who is a member of a partnership becomes resident in Canada, and immediately before the particular time no member of the partnership is resident in Canada",
     formula := some (Expr.lesser (Expr.var "propertyFmv") (Expr.var "costOtherwiseDetermined")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .canadianResidentBecomesPartnerOrMemberBecomesResident) (ItaPtCond.fact .noMemberResidentInCanadaImmediatelyBefore)) }
 
 def rule_ITA_96_9 : Rule :=
   { id := "ITA-96-9",
@@ -550,7 +580,8 @@ def rule_ITA_96_9 : Rule :=
     quote := "For the purposes of applying subsection (8) and this subsection",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.fact .mainReasonPartnerResidentInCanadaIsAvoidS96_8) (ItaPtCond.fact .upperTierPartnershipIsMemberOfLowerTierPartnership)) }
 
 def rule_ITA_97_1 : Rule :=
   { id := "ITA-97-1",
@@ -566,7 +597,8 @@ def rule_ITA_97_1 : Rule :=
     quote := "Where at any time after 1971 a partnership has acquired property from a taxpayer who was, immediately after that time, a member of the partnership",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.yearGt 1971) (ItaPtCond.fact .transferorIsPartnerImmediatelyAfter)) }
 
 def rule_ITA_97_2 : Rule :=
   { id := "ITA-97-2",
@@ -586,7 +618,8 @@ def rule_ITA_97_2 : Rule :=
     quote := "Notwithstanding any other provision of this Act other than subsections (3) and 13(21.2), where a taxpayer at any time disposes of any property",
     formula := none,
     amounts := [("taxable Canadian property taint period in months", ⟨60, 1⟩)],
-    defLinks := ["ITA-102-1"] }
+    defLinks := ["ITA-102-1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isCapitalOrResourcePropertyOrInventory) (ItaPtCond.not (ItaPtCond.fact .isExcludedS10_1EligibleDerivative))) (ItaPtCond.fact .isCanadianPartnershipImmediatelyAfter)) (ItaPtCond.fact .transferorIsPartnerImmediatelyAfter)) (ItaPtCond.fact .allMembersJointlyElectTimelyS96_4)) }
 
 def rule_ITA_97_2_B1 : Rule :=
   { id := "ITA-97-2-B1",
@@ -600,7 +633,8 @@ def rule_ITA_97_2_B1 : Rule :=
     quote := "there shall be added the amount, if any, by which the taxpayer’s proceeds of disposition of the property exceed the fair market value, at the time of the disposition, of the consideration (other than an interest in the partnership) received by the taxpayer for the property",
     formula := some (Expr.excess (Expr.var "electedProceedsOfDisposition") (Expr.var "nonPartnershipConsiderationFmv")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .validS97_2ElectionApplies) }
 
 def rule_ITA_97_2_B2 : Rule :=
   { id := "ITA-97-2-B2",
@@ -614,7 +648,8 @@ def rule_ITA_97_2_B2 : Rule :=
     quote := "there shall be deducted the amount, if any, by which the fair market value, at the time of the disposition, of the consideration (other than an interest in the partnership) received by the taxpayer for the property so disposed of by the taxpayer exceeds the fair market value of the property at the time of the disposition",
     formula := some (Expr.excess (Expr.var "nonPartnershipConsiderationFmv") (Expr.var "propertyFmvAtDisposition")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .validS97_2ElectionApplies) }
 
 def rule_ITA_97_3 : Rule :=
   { id := "ITA-97-3",
@@ -630,7 +665,8 @@ def rule_ITA_97_3 : Rule :=
     quote := "Subsection (2) does not apply to a disposition of a property by a taxpayer to a particular partnership if",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .seriesIncludesControlAcqWindUpAnd88_1dBump) (ItaPtCond.fact .dispositionAfterSubsidiaryControlAcquisition)) (ItaPtCond.fact .propertyIs88_1dClauseAToCOrHoldingPartnership)) (ItaPtCond.fact .subsidiaryIsOrHoldsInterestInTaxpayer)) }
 
 def rule_ITA_97_4 : Rule :=
   { id := "ITA-97-4",
@@ -647,7 +683,8 @@ def rule_ITA_97_4 : Rule :=
     quote := "Where subsection 97(2) has been applicable in respect of the acquisition of any depreciable property by a partnership from a taxpayer who was, immediately after the taxpayer disposed of the property, a member of the partnership",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .validS97_2ElectionApplies) (ItaPtCond.fact .isDepreciableProperty)) (ItaPtCond.fact .capitalCostExceedsProceedsOfDisposition)) }
 
 def rule_ITA_97_5 : Rule :=
   { id := "ITA-97-5",
@@ -664,7 +701,8 @@ def rule_ITA_97_5 : Rule :=
     quote := "If subsection (2) has applied in respect of the acquisition at any particular time of any depreciable property by a partnership from an individual, the cost of the property to the individual was included in computing an amount under paragraph 8(1)(r) or (s)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .validS97_2ElectionApplies) (ItaPtCond.fact .isDepreciableProperty)) (ItaPtCond.fact .transferorIsIndividual)) (ItaPtCond.fact .costIncludedInS8_1rOrSToolDeduction)) (ItaPtCond.fact .capitalCostExceedsProceedsOfDisposition)) }
 
 def rule_ITA_98_1 : Rule :=
   { id := "ITA-98-1",
@@ -681,7 +719,8 @@ def rule_ITA_98_1 : Rule :=
     quote := "For the purposes of this Act, where, but for this subsection, at any time after 1971 a partnership would be regarded as having ceased to exist, the following rules apply:",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearGt 1971) (ItaPtCond.fact .partnershipWouldCeaseToExist)) (ItaPtCond.fact .allPropertyNotYetDistributed)) }
 
 def rule_ITA_98_1_C : Rule :=
   { id := "ITA-98-1-C",
@@ -698,7 +737,8 @@ def rule_ITA_98_1_C : Rule :=
     quote := "notwithstanding subsection 40(3), where at the end of a fiscal period of the partnership, in respect of an interest in the partnership",
     formula := some (Expr.excess (Expr.var "subsection53_2Deductions") (Expr.add (Expr.var "interestCostForAcb") (Expr.var "subsection53_1Additions"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .partnershipContinuedUnderS98_1) (ItaPtCond.fact .atEndOfPartnershipFiscalPeriod)) (ItaPtCond.fact .s53_2DeductionsExceedCostPlusS53_1Additions)) }
 
 def rule_ITA_98_2 : Rule :=
   { id := "ITA-98-2",
@@ -717,7 +757,8 @@ def rule_ITA_98_2 : Rule :=
     quote := "Subject to subsections 98(3) and 98(5) and 85(3), where at any time after 1971 a partnership has disposed of property to a taxpayer who was, immediately before that time, a member of the partnership",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.yearGt 1971) (ItaPtCond.fact .acquiringTaxpayerWasPartnerImmediatelyBefore)) }
 
 def rule_ITA_98_3 : Rule :=
   { id := "ITA-98-3",
@@ -737,7 +778,8 @@ def rule_ITA_98_3 : Rule :=
     quote := "If at any particular time after 1971 a Canadian partnership has ceased to exist and all the partnership property has been distributed to persons who were members of the partnership immediately before that time",
     formula := some (Expr.greater (Expr.var "partnerInterestAcb") (Expr.add (Expr.var "moneyReceivedOnCessation") (Expr.var "memberShareOfPropertyCostAmounts"))),
     amounts := [],
-    defLinks := ["ITA-102-1"] }
+    defLinks := ["ITA-102-1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearGt 1971) (ItaPtCond.fact .canadianPartnershipCeasesToExist)) (ItaPtCond.fact .allPropertyDistributedToFormerMembersEqually)) (ItaPtCond.fact .allMembersJointlyElectTimelyS96_4)) (ItaPtCond.not (ItaPtCond.fact .s98_5Applies))) (ItaPtCond.not (ItaPtCond.fact .s85_3Applies))) }
 
 def rule_ITA_98_3_C : Rule :=
   { id := "ITA-98-3-C",
@@ -753,7 +795,8 @@ def rule_ITA_98_3_C : Rule :=
     quote := "if such property is a membership interest in a partnership (in this subparagraph referred to as the “other partnership”), the person’s percentage of the fair market value of the property immediately after its distribution to the person is deemed to be determined by the formula",
     formula := some (Expr.excess (Expr.var "memberPercentageFmv") (Expr.var "attributableNonCapitalAppreciation")),
     amounts := [],
-    defLinks := ["ITA-98-7"] }
+    defLinks := ["ITA-98-7"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .s98_3RolloverApplies) (ItaPtCond.fact .isNonDepreciableCapitalProperty)) }
 
 def rule_ITA_98_4 : Rule :=
   { id := "ITA-98-4",
@@ -769,7 +812,8 @@ def rule_ITA_98_4 : Rule :=
     quote := "Subsection 98(3) is not applicable in any case in which subsection 98(5) or 85(3) is applicable.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.fact .s98_5Applies) (ItaPtCond.fact .s85_3Applies)) }
 
 def rule_ITA_98_5 : Rule :=
   { id := "ITA-98-5",
@@ -790,7 +834,8 @@ def rule_ITA_98_5 : Rule :=
     quote := "Where at any particular time after 1971 a Canadian partnership has ceased to exist and within 3 months after the particular time one, but not more than one, of the persons who were, immediately before the particular time, members of the partnership",
     formula := some (Expr.greater (Expr.var "proprietorTotalInterestAcb") (Expr.add (Expr.var "partnershipPropertyCostAmounts") (Expr.var "otherProceedsOfDisposition"))),
     amounts := [("business continuation window in months", ⟨3, 1⟩)],
-    defLinks := ["ITA-102-1"] }
+    defLinks := ["ITA-102-1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearGt 1971) (ItaPtCond.fact .canadianPartnershipCeasesToExist)) (ItaPtCond.monthsLe 3)) (ItaPtCond.fact .singleFormerMemberCarriesOnBusinessAlone)) (ItaPtCond.fact .proprietorContinuesUsingReceivedPartnershipProperty)) }
 
 def rule_ITA_98_5_C : Rule :=
   { id := "ITA-98-5-C",
@@ -806,7 +851,8 @@ def rule_ITA_98_5_C : Rule :=
     quote := "if such property is a membership interest in a partnership (in this subparagraph referred to as the “other partnership”), the fair market value of the property immediately after the particular time is deemed to be determined by the formula",
     formula := some (Expr.excess (Expr.var "propertyFmv") (Expr.var "attributableNonCapitalAppreciation")),
     amounts := [],
-    defLinks := ["ITA-98-7"] }
+    defLinks := ["ITA-98-7"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .s98_5RolloverApplies) (ItaPtCond.fact .isNonDepreciableCapitalProperty)) }
 
 def rule_ITA_98_6 : Rule :=
   { id := "ITA-98-6",
@@ -822,7 +868,8 @@ def rule_ITA_98_6 : Rule :=
     quote := "Where a Canadian partnership (in this subsection referred to as the “predecessor partnership”) has ceased to exist at any particular time after 1971",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-102-1"] }
+    defLinks := ["ITA-102-1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearGt 1971) (ItaPtCond.fact .canadianPartnershipCeasesToExist)) (ItaPtCond.fact .allPropertyTransferredToSuccessorCanadianPartnership)) (ItaPtCond.fact .newPartnershipOnlyHasPredecessorMembers)) }
 
 def rule_ITA_98_7 : Rule :=
   { id := "ITA-98-7",
@@ -859,7 +906,8 @@ def rule_ITA_98_1_1 : Rule :=
     quote := "Where, but for this subsection, at any time after 1971 a taxpayer has ceased to be a member of a partnership of which the taxpayer was a member immediately before that time",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearGt 1971) (ItaPtCond.fact .taxpayerCeasedToBePartnerInFiscalPeriod)) (ItaPtCond.fact .isRightOtherThanS96_1_1IncomeShare)) }
 
 def rule_ITA_98_1_1_C : Rule :=
   { id := "ITA-98.1-1-C",
@@ -876,7 +924,8 @@ def rule_ITA_98_1_1_C : Rule :=
     quote := "notwithstanding subsection 40(3), where at the end of a fiscal period of the partnership, in respect of a residual interest in the partnership",
     formula := some (Expr.excess (Expr.var "subsection53_2Deductions") (Expr.add (Expr.var "interestCostForAcb") (Expr.var "subsection53_1Additions"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .holdsResidualInterestUnderS98_1) (ItaPtCond.fact .atEndOfPartnershipFiscalPeriod)) }
 
 def rule_ITA_98_1_2 : Rule :=
   { id := "ITA-98.1-2",
@@ -892,7 +941,8 @@ def rule_ITA_98_1_2 : Rule :=
     quote := "Where a partnership (in this subsection referred to as the “original partnership”) has or would but for subsection 98(1) have ceased to exist at a time when a taxpayer had rights described in paragraph 98.1(1)(a)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-98.1-1"] }
+    defLinks := ["ITA-98.1-1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .originalPartnershipCeasedOrWouldHaveButForS98_1) (ItaPtCond.fact .taxpayerHeldS98_1_1aRightsAtTime)) (ItaPtCond.fact .otherPartnershipMembersAgreeToSatisfyRights)) }
 
 def rule_ITA_98_2_DEATH : Rule :=
   { id := "ITA-98.2-DEATH",
@@ -910,7 +960,8 @@ def rule_ITA_98_2_DEATH : Rule :=
     quote := "Where by virtue of the death of an individual a taxpayer has acquired a property that was an interest in a partnership to which, immediately before the individual’s death, section 98.1 applied",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .acquisitionByVirtueOfIndividualDeath) (ItaPtCond.fact .s98_1AppliedImmediatelyBeforeDeath)) }
 
 def rule_ITA_99_1 : Rule :=
   { id := "ITA-99-1",
@@ -927,7 +978,8 @@ def rule_ITA_99_1 : Rule :=
     quote := "Subject to subsection (2), if, at any particular time in a fiscal period of a partnership, the partnership would, if this Act were read without reference to subsection 98(1), have ceased to exist",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .partnershipWouldCeaseToExist) }
 
 def rule_ITA_99_2 : Rule :=
   { id := "ITA-99-2",
@@ -943,7 +995,8 @@ def rule_ITA_99_2 : Rule :=
     quote := "Where an individual was a member of a partnership that, at any time in a fiscal period of a partnership, has or would have, but for subsection 98(1), ceased to exist",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .taxpayerIsIndividual) (ItaPtCond.fact .originalPartnershipCeasedOrWouldHaveButForS98_1)) (ItaPtCond.not (ItaPtCond.fact .s249_1_4AppliesToPartnership))) }
 
 def rule_ITA_99_3 : Rule :=
   { id := "ITA-99-3",
@@ -959,7 +1012,8 @@ def rule_ITA_99_3 : Rule :=
     quote := "An election under subsection 99(2) is not valid unless the individual was resident in Canada at the time when the fiscal period of the partnership would, if the election were valid, be deemed to have ended.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isS99_2Election) (ItaPtCond.not (ItaPtCond.fact .individualResidentInCanadaAtDeemedEnd))) }
 
 def rule_ITA_99_4 : Rule :=
   { id := "ITA-99-4",
@@ -975,7 +1029,8 @@ def rule_ITA_99_4 : Rule :=
     quote := "An election under subsection 99(2) is not valid if, for the individual’s taxation year in which a fiscal period of the partnership would not, if the election were valid, be deemed to have ended",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isS99_2Election) (ItaPtCond.fact .individualElectsItarMultiFiscalPeriod)) }
 
 def rule_ITA_100_1 : Rule :=
   { id := "ITA-100-1",
@@ -992,7 +1047,8 @@ def rule_ITA_100_1 : Rule :=
     quote := "If, as part of a transaction or event or series of transactions or events, a taxpayer disposes of an interest in a partnership and an interest in the partnership is acquired by a person or partnership described in any of paragraphs (1.1)(a) to (d), then notwithstanding paragraph 38(a)",
     formula := some (Expr.add (Expr.rate ⟨1, 2⟩ (Expr.var "nonDepreciableCapitalPropertyGainPortion")) (Expr.var "remainingCapitalGainPortion")),
     amounts := [("inclusion rate for non-depreciable capital property portion", ⟨1, 2⟩)],
-    defLinks := ["ITA-100-1.5"] }
+    defLinks := ["ITA-100-1.5"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .taxpayerDisposesOfPartnershipInterest) (ItaPtCond.fact .interestAcquiredByS100_1_1aToD)) (ItaPtCond.not (ItaPtCond.fact .s100_1_2DeMinimisApplies))) (ItaPtCond.not (ItaPtCond.fact .s100_1_3CanadianPeExceptionApplies))) }
 
 def rule_ITA_100_1_1 : Rule :=
   { id := "ITA-100-1.1",
@@ -1009,7 +1065,8 @@ def rule_ITA_100_1_1 : Rule :=
     quote := "Subject to subsection (1.2), subsection (1) applies in respect of a disposition of a partnership interest by a taxpayer if the interest is acquired by",
     formula := none,
     amounts := [("look-through FMV threshold (> 10%)", ⟨10, 100⟩)],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.or (ItaPtCond.or (ItaPtCond.fact .acquirerIsS149TaxExempt) (ItaPtCond.fact .acquirerIsNonResident)) (ItaPtCond.fact .acquirerIsS100_1_1cLookThroughPartnership)) (ItaPtCond.fact .acquirerIsS100_1_1dLookThroughNonMftTrust)) }
 
 def rule_ITA_100_1_2 : Rule :=
   { id := "ITA-100-1.2",
@@ -1025,7 +1082,8 @@ def rule_ITA_100_1_2 : Rule :=
     quote := "Subsection (1) does not apply to a taxpayer’s disposition of a partnership interest to a partnership or trust described in paragraph (1.1)(c) or (d)",
     formula := none,
     amounts := [("de minimis cap (<= 10%)", ⟨10, 100⟩)],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.or (ItaPtCond.fact .acquirerIsS100_1_1cLookThroughPartnership) (ItaPtCond.fact .acquirerIsS100_1_1dLookThroughNonMftTrust)) (ItaPtCond.not (ItaPtCond.fact .acquirerIsDiscretionaryTrust))) (ItaPtCond.pctLe 10)) }
 
 def rule_ITA_100_1_3 : Rule :=
   { id := "ITA-100-1.3",
@@ -1041,7 +1099,8 @@ def rule_ITA_100_1_3 : Rule :=
     quote := "Subsection (1) does not apply in respect of a disposition of an interest in a partnership by a taxpayer to a person referred to in paragraph (1.1)(b) if",
     formula := none,
     amounts := [("minimum Canadian PE property FMV share (>= 90%)", ⟨90, 100⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .acquirerIsNonResident) (ItaPtCond.fact .propertyUsedInCanadianPeBeforeAndAfter)) (ItaPtCond.pctGe 90)) }
 
 def rule_ITA_100_1_4 : Rule :=
   { id := "ITA-100-1.4",
@@ -1057,7 +1116,8 @@ def rule_ITA_100_1_4 : Rule :=
     quote := "Subsection (1.5) applies in respect of a taxpayer’s interest in a partnership if",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .purposeOfDilutionOrAlterationIsAvoidS100_1) (ItaPtCond.fact .sameSeriesIncludesS100_1_1aToDAcquisitionOrAlteration)) }
 
 def rule_ITA_100_1_5 : Rule :=
   { id := "ITA-100-1.5",
@@ -1075,7 +1135,8 @@ def rule_ITA_100_1_5 : Rule :=
     quote := "If this subsection applies in respect of a particular interest in a partnership of a taxpayer, then for the purposes of subsection (1)",
     formula := some (Expr.excess (Expr.var "interestFmvBeforeDilution") (Expr.var "interestFmvAfterDilution")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .triggeredByS100_1_4) }
 
 def rule_ITA_100_2 : Rule :=
   { id := "ITA-100-2",
@@ -1089,7 +1150,8 @@ def rule_ITA_100_2 : Rule :=
     quote := "In computing a taxpayer’s gain for a taxation year from the disposition of an interest in a partnership, there shall be included, in addition to the amount thereof determined under subsection 40(1), the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "subsection53_2Deductions") (Expr.add (Expr.var "interestCostForAcb") (Expr.var "subsection53_1Additions"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .taxpayerDisposesOfPartnershipInterest) }
 
 def rule_ITA_100_2_1 : Rule :=
   { id := "ITA-100-2.1",
@@ -1106,7 +1168,8 @@ def rule_ITA_100_2_1 : Rule :=
     quote := "Where, as a result of an amalgamation or merger, an interest in a partnership owned by a predecessor corporation has become property of the new corporation formed as a result of the amalgamation or merger",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .interestPassesToNewCorpOnAmalgamationOrMerger) (ItaPtCond.not (ItaPtCond.fact .predecessorRelatedToNewCorp))) }
 
 def rule_ITA_100_3 : Rule :=
   { id := "ITA-100-3",
@@ -1124,7 +1187,8 @@ def rule_ITA_100_3 : Rule :=
     quote := "Where by virtue of the death of an individual a taxpayer has acquired a property that was an interest in a partnership immediately before the individual’s death",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-98.1-1"] }
+    defLinks := ["ITA-98.1-1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .acquisitionByVirtueOfIndividualDeath) (ItaPtCond.fact .propertyWasPartnershipInterestBeforeDeath)) (ItaPtCond.not (ItaPtCond.fact .s98_1AppliedImmediatelyBeforeDeath))) (ItaPtCond.not (ItaPtCond.fact .taxpayerIsOrBecomesPartner))) }
 
 def rule_ITA_100_4 : Rule :=
   { id := "ITA-100-4",
@@ -1141,7 +1205,8 @@ def rule_ITA_100_4 : Rule :=
     quote := "Notwithstanding paragraph 39(1)(b), the capital loss of a taxpayer from the disposition at any time of an interest in a partnership is deemed to be the amount of the loss otherwise determined minus",
     formula := some (Expr.sub (Expr.var "capitalLossOtherwiseDetermined") (Expr.var "totalSubsection112_3_1LossReductions")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .taxpayerDisposesOfPartnershipInterest) (ItaPtCond.fact .partnershipHoldsCorporateShareDirectlyOrIndirectly)) }
 
 def rule_ITA_100_5 : Rule :=
   { id := "ITA-100-5",
@@ -1157,7 +1222,8 @@ def rule_ITA_100_5 : Rule :=
     quote := "A taxpayer who pays an amount at any time in a taxation year is deemed to have a capital loss from a disposition of property for the year if",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-100-3"] }
+    defLinks := ["ITA-100-3"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .previouslyDisposedInterestOrAcquiredS100_3Right) (ItaPtCond.fact .paymentMadeAfterPriorDispositionOrAcquisition)) (ItaPtCond.fact .amountWouldBeS53_1eIvContribution)) (ItaPtCond.fact .paidPursuantToLegalObligation)) }
 
 def rule_ITA_101 : Rule :=
   { id := "ITA-101",
@@ -1171,7 +1237,8 @@ def rule_ITA_101 : Rule :=
     quote := "Where a taxpayer was a member of a partnership at the end of a taxation year of the partnership in which the partnership disposed of land used in a farming business of the partnership, there may be deducted in computing the taxpayer’s income",
     formula := some (Expr.rate ⟨1, 2⟩ (Expr.var "totalEligibleRestrictedFarmLosses")),
     amounts := [("deduction fraction", ⟨1, 2⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearGt 1971) (ItaPtCond.fact .partnerAtEndOfFarmlandDispositionYear)) (ItaPtCond.fact .lossNotDeductibleUnderS31)) (ItaPtCond.fact .lossNotDeductedInThatOrPrecedingYear)) (ItaPtCond.fact .withinS101cAndDCaps)) }
 
 def rule_ITA_102_1 : Rule :=
   { id := "ITA-102-1",
@@ -1213,7 +1280,8 @@ def rule_ITA_103_1 : Rule :=
     quote := "Where the members of a partnership have agreed to share, in a specified proportion, any income or loss of the partnership from any source or from sources in a particular place, as the case may be, or any other amount in respect of any activity of the partnership",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-103-2"] }
+    defLinks := ["ITA-103-2"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .membersAgreedToShareInSpecifiedProportion) (ItaPtCond.fact .principalReasonIsTaxReductionOrPostponement)) }
 
 def rule_ITA_103_1_1 : Rule :=
   { id := "ITA-103-1.1",
@@ -1230,7 +1298,8 @@ def rule_ITA_103_1_1 : Rule :=
     quote := "Where two or more members of a partnership who are not dealing with each other at arm’s length agree to share any income or loss of the partnership or any other amount",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .nonArmsLengthPartnersAgreedToShare) (ItaPtCond.fact .agreedShareIsNotReasonable)) }
 
 def rule_ITA_103_2 : Rule :=
   { id := "ITA-103-2",
@@ -1261,7 +1330,8 @@ def rule_ITA_104_1 : Rule :=
     quote := "In this Act, a reference to a trust or estate (in this Subdivision referred to as a “trust”) shall, unless the context otherwise requires, be read to include a reference to the trustee",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-BEN", "ITA-104-1.1"] }
+    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-BEN", "ITA-104-1.1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .trustOrEstateReferenceApplies) (ItaPtCond.not (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isBareTrustAgentForAllBeneficiaries) (ItaPtCond.not (ItaPtCond.fact .isExceptionProvisionForBareTrust))) (ItaPtCond.not (ItaPtCond.fact .isS108_1ParaAToE1Trust))))) }
 
 def rule_ITA_104_1_1 : Rule :=
   { id := "ITA-104-1.1",
@@ -1278,7 +1348,8 @@ def rule_ITA_104_1_1 : Rule :=
     quote := "Notwithstanding subsection 248(25), for the purposes of subsection (1), paragraph (4)(a.4), subparagraph 73(1.02)(b)(ii) and paragraph 107.4(1)(e)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.fact .beneficiallyInterestedSolelyViaS104_1_1aToE) }
 
 def rule_ITA_104_4_A : Rule :=
   { id := "ITA-104-4-A",
@@ -1294,7 +1365,8 @@ def rule_ITA_104_4_A : Rule :=
     quote := "Every trust is, at the end of each of the following days, deemed to have disposed of each property of the trust (other than exempt property) that was capital property (other than depreciable property) or land included in the inventory of a business of the trust",
     formula := none,
     amounts := [("minimum settlor age for alter ego / joint spousal trust", ⟨65, 1⟩)],
-    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT", "ITA-108-1-PRE72"] }
+    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT", "ITA-108-1-PRE72"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isTrustForS104_4) (ItaPtCond.fact .isNonExemptNonDepreciableCapPropOrInventoryLand)) (ItaPtCond.or (ItaPtCond.or (ItaPtCond.or (ItaPtCond.fact .isPost1971SpousalOrClpTrust) (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isAlterEgoTrustPost1999) (ItaPtCond.ageGe 65)) (ItaPtCond.not (ItaPtCond.fact .electedOutOfAlterEgoInFirstReturn)))) (ItaPtCond.and (ItaPtCond.fact .isJointSpousalOrClpTrustPost1999) (ItaPtCond.ageGe 65))) (ItaPtCond.fact .isQualifyingPre1972SpousalTrust))) }
 
 def rule_ITA_104_4_AA : Rule :=
   { id := "ITA-104-4-AA",
@@ -1311,7 +1383,8 @@ def rule_ITA_104_4_AA : Rule :=
     quote := "where the trust makes a distribution to a beneficiary in respect of the beneficiary’s capital interest in the trust, it is reasonable to conclude that the distribution was financed by a liability of the trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT", "ITA-108-1-CI", "ITA-104-1.1"] }
+    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT", "ITA-108-1-CI", "ITA-104-1.1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isTrustForS104_4) (ItaPtCond.fact .isNonExemptNonDepreciableCapPropOrInventoryLand)) (ItaPtCond.or (ItaPtCond.or (ItaPtCond.fact .isLiabilityFinancedCapitalDistToAvoidDeathTax) (ItaPtCond.and (ItaPtCond.fact .isPreEmigrationS73_1TransferAndCeasedResidence) (ItaPtCond.dateGt 19991217))) (ItaPtCond.fact .isS73Or107_4IndividualNoChangeBeneficialTransfer))) }
 
 def rule_ITA_104_4_21YR : Rule :=
   { id := "ITA-104-4-21YR",
@@ -1327,7 +1400,8 @@ def rule_ITA_104_4_21YR : Rule :=
     quote := "the day that is 21 years after the latest of (i) January 1, 1972, (ii) the day on which the trust was created",
     formula := none,
     amounts := [("periodic deemed disposition cycle in years", ⟨21, 1⟩)],
-    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT"] }
+    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isTrustForS104_4) (ItaPtCond.fact .isNonExemptNonDepreciableCapPropOrInventoryLand)) (ItaPtCond.fact .is21YearDeemedDispositionDay)) }
 
 def rule_ITA_104_5 : Rule :=
   { id := "ITA-104-5",
@@ -1346,7 +1420,8 @@ def rule_ITA_104_5 : Rule :=
     quote := "Every trust is, at the end of each day determined under subsection (4) in respect of the trust, deemed to have disposed of each property of the trust (other than exempt property) that was a depreciable property of a prescribed class",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT"] }
+    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isS104_4DeemedDispositionDay) (ItaPtCond.fact .isNonExemptDepreciablePropertyOfTrust)) }
 
 def rule_ITA_104_5_1 : Rule :=
   { id := "ITA-104-5.1",
@@ -1362,7 +1437,8 @@ def rule_ITA_104_5_1 : Rule :=
     quote := "Every trust that holds an interest in a NISA Fund No. 2 that was transferred to it in circumstances to which paragraph 70(6.1)(b) applied",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .trustHoldsNisaFundNo2UnderS70_6_1b) (ItaPtCond.fact .spouseOrClpDiesOnDay)) }
 
 def rule_ITA_104_5_2 : Rule :=
   { id := "ITA-104-5.2",
@@ -1381,7 +1457,8 @@ def rule_ITA_104_5_2 : Rule :=
     quote := "Where at the end of a day determined under subsection (4) in respect of a trust, the trust owns a Canadian resource property (other than an exempt property) or a foreign resource property (other than an exempt property)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT"] }
+    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-EXEMPT"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isS104_4DeemedDispositionDay) (ItaPtCond.fact .trustOwnsNonExemptResourceProperty)) }
 
 def rule_ITA_104_5_8 : Rule :=
   { id := "ITA-104-5.8",
@@ -1405,7 +1482,8 @@ def rule_ITA_104_5_8 : Rule :=
     quote := "Where capital property, land included in inventory, Canadian resource property or foreign resource property is transferred at a particular time by a trust (in this subsection referred to as the “transferor trust”) to another trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-PRE72", "ITA-108-1-TRUST", "ITA-104-4-A", "ITA-104-4-AA", "ITA-104-4-21YR"] }
+    defLinks := ["ITA-108-1-PRE72", "ITA-108-1-TRUST", "ITA-104-4-A", "ITA-104-4-AA", "ITA-104-4-21YR"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .qualifyingPropertyTransferredTrustToTrustUnder107_2Or107_4Or248_1f) (ItaPtCond.not (ItaPtCond.fact .isExemptMatchingCategoryTrustTransferWhileAlive))) }
 
 def rule_ITA_104_6_SPEC : Rule :=
   { id := "ITA-104-6-SPEC",
@@ -1424,7 +1502,8 @@ def rule_ITA_104_6_SPEC : Rule :=
     quote := "Subject to subsections (7) to (7.1), for the purposes of this Part, there may be deducted in computing the income of a trust for a taxation year (a) in the case of an employee trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-24", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-104-24", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.fact .isSpecializedTrustS104_6aToA4) }
 
 def rule_ITA_104_6_B : Rule :=
   { id := "ITA-104-6-B",
@@ -1443,7 +1522,8 @@ def rule_ITA_104_6_B : Rule :=
     quote := "in any other case, the amount that the trust claims not exceeding the amount, if any, determined by the formula",
     formula := some (Expr.lesser (Expr.var "claimedTrustDeduction") (Expr.excess (Expr.var "payableOrUpkeepTrustIncome") (Expr.var "disallowedTrustDeductionB"))),
     amounts := [],
-    defLinks := ["ITA-104-24", "ITA-108-1-BEN", "ITA-104-4-A", "ITA-104-4-AA", "ITA-104-13.4", "ITA-104-18"] }
+    defLinks := ["ITA-104-24", "ITA-108-1-BEN", "ITA-104-4-A", "ITA-104-4-AA", "ITA-104-13.4", "ITA-104-18"],
+    itaPtCond := some (ItaPtCond.not (ItaPtCond.fact .isSpecializedTrustS104_6aToA4)) }
 
 def rule_ITA_104_7 : Rule :=
   { id := "ITA-104-7",
@@ -1460,7 +1540,8 @@ def rule_ITA_104_7 : Rule :=
     quote := "No deduction may be made under subsection 104(6) in computing the income for a taxation year of a trust in respect of such part of an amount that would otherwise be its income for the year as became payable in the year to a beneficiary who was, at any time in the year, a designated beneficiary",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-24"] }
+    defLinks := ["ITA-104-24"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .beneficiaryIsDesignatedBeneficiaryS210_3) (ItaPtCond.not (ItaPtCond.fact .trustResidentInCanadaThroughoutYear))) }
 
 def rule_ITA_104_7_01 : Rule :=
   { id := "ITA-104-7.01",
@@ -1476,7 +1557,8 @@ def rule_ITA_104_7_01 : Rule :=
     quote := "If a trust is deemed by subsection 94(3) to be resident in Canada for a taxation year for the purpose of computing the trust’s income for the year, the maximum amount deductible under subsection (6)",
     formula := some (Expr.excess (Expr.var "baseMax104_6Deduction") (Expr.add (Expr.var "nonResidentDesignatedIncome") (Expr.var "totalPartXIIIAdjustments"))),
     amounts := [],
-    defLinks := ["ITA-104-24"] }
+    defLinks := ["ITA-104-24"],
+    itaPtCond := some (ItaPtCond.fact .trustDeemedResidentUnderS94_3) }
 
 def rule_ITA_104_7_01_TREATY : Rule :=
   { id := "ITA-104-7.01-TREATY",
@@ -1490,7 +1572,8 @@ def rule_ITA_104_7_01_TREATY : Rule :=
     quote := "0.35, if the trust can establish to the satisfaction of the Minister that the non-resident beneficiary to whom the amount described in the description of A is payable is resident in a country with which Canada has a tax treaty",
     formula := some (Expr.rate ⟨35, 100⟩ (Expr.var "partXIIIAmountA")),
     amounts := [("treaty beneficiary factor B", ⟨35, 100⟩)],
-    defLinks := ["ITA-104-24"] }
+    defLinks := ["ITA-104-24"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustDeemedResidentUnderS94_3) (ItaPtCond.fact .isPartXIIIAmountPayableToNonResidentBeneficiary)) (ItaPtCond.fact .treatyLimitationEstablishedToMinister)) }
 
 def rule_ITA_104_7_01_OTHER : Rule :=
   { id := "ITA-104-7.01-OTHER",
@@ -1504,7 +1587,8 @@ def rule_ITA_104_7_01_OTHER : Rule :=
     quote := "0.6, in any other case.",
     formula := some (Expr.rate ⟨6, 10⟩ (Expr.var "partXIIIAmountA")),
     amounts := [("non-treaty beneficiary factor B", ⟨6, 10⟩)],
-    defLinks := ["ITA-104-24"] }
+    defLinks := ["ITA-104-24"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustDeemedResidentUnderS94_3) (ItaPtCond.fact .isPartXIIIAmountPayableToNonResidentBeneficiary)) (ItaPtCond.not (ItaPtCond.fact .treatyLimitationEstablishedToMinister))) }
 
 def rule_ITA_104_7_02 : Rule :=
   { id := "ITA-104-7.02",
@@ -1520,7 +1604,8 @@ def rule_ITA_104_7_02 : Rule :=
     quote := "No deduction may be made under subsection (6) in computing the income for a taxation year of an estate that arose on and as a consequence of an individual’s death in respect of a payment to the extent that the payment is a gift",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isEstateArisingOnIndividualDeath) (ItaPtCond.fact .paymentIsGiftDeductedUnderS118_1)) }
 
 def rule_ITA_104_7_1 : Rule :=
   { id := "ITA-104-7.1",
@@ -1536,7 +1621,8 @@ def rule_ITA_104_7_1 : Rule :=
     quote := "Where it is reasonable to consider that one of the main purposes for the existence of any term, condition, right or other attribute of an interest in a trust (other than a personal trust) is to give a beneficiary a percentage interest in the property of the trust that is greater than the beneficiary’s percentage interest in the income of the trust",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.not (ItaPtCond.fact .isPersonalTrust)) (ItaPtCond.fact .mainPurposePropertyPctExceedsIncomePct)) }
 
 def rule_ITA_104_7_2 : Rule :=
   { id := "ITA-104-7.2",
@@ -1552,7 +1638,8 @@ def rule_ITA_104_7_2 : Rule :=
     quote := "Notwithstanding any other provision of this Act, where (a) a taxpayer has acquired a right to or to acquire an interest in a trust, or a right to or to acquire a property of a trust",
     formula := some (Expr.excess (Expr.var "dispositionProceeds") (Expr.var "propertyCostAmount")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .acquiredRightToTrustInterestOrProperty) (ItaPtCond.fact .mainPurposeOfAcquisitionAvoidS104_7_1)) (ItaPtCond.fact .disposesRightNotByExerciseOrDisposesInterestOrProp)) }
 
 def rule_ITA_104_12 : Rule :=
   { id := "ITA-104-12",
@@ -1566,7 +1653,8 @@ def rule_ITA_104_12 : Rule :=
     quote := "There may be deducted in computing the income of a trust for a taxation year the lesser of (a) the total of all amounts designated under subsection 104(14) by the trust in respect of the year, and (b) the accumulating income of the trust for the year.",
     formula := some (Expr.lesser (Expr.var "designatedPreferredBeneficiaryAmounts") (Expr.var "accumulatingIncome")),
     amounts := [],
-    defLinks := ["ITA-108-1-ACCINC"] }
+    defLinks := ["ITA-108-1-ACCINC"],
+    itaPtCond := some (ItaPtCond.fact .hasS104_14PreferredBeneficiaryDesignations) }
 
 def rule_ITA_104_13 : Rule :=
   { id := "ITA-104-13",
@@ -1580,7 +1668,8 @@ def rule_ITA_104_13 : Rule :=
     quote := "There shall be included in computing the income for a particular taxation year of a beneficiary under a trust such of the following amounts as are applicable:",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-24", "ITA-108-1-BEN", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-104-24", "ITA-108-1-BEN", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.fact .isNonParaAS108_1TrustWithAmountPayable) (ItaPtCond.fact .isEbpTrustEmployerBeneficiaryPaidInYear)) }
 
 def rule_ITA_104_13_1 : Rule :=
   { id := "ITA-104-13.1",
@@ -1596,7 +1685,8 @@ def rule_ITA_104_13_1 : Rule :=
     quote := "Where a trust, in its return of income under this Part for a taxation year throughout which it was resident in Canada and not exempt from tax under Part I by reason of subsection 149(1), designates an amount in respect of a beneficiary under the trust, not exceeding the amount determined by the formula",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanadaThroughoutYear) (ItaPtCond.fact .trustNotExemptUnderS149_1ThroughoutYear)) (ItaPtCond.fact .designatedInTrustPartIReturn)) (ItaPtCond.fact .withinS104_13_1Limit)) (ItaPtCond.not (ItaPtCond.amountCentsGt 0))) }
 
 def rule_ITA_104_13_2 : Rule :=
   { id := "ITA-104-13.2",
@@ -1613,7 +1703,8 @@ def rule_ITA_104_13_2 : Rule :=
     quote := "not exceeding the amount determined by the formula A/B × C where A is the amount designated by the trust for the year in respect of the beneficiary under subsection 104(21)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN", "ITA-104-24", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-BEN", "ITA-104-24", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanadaThroughoutYear) (ItaPtCond.fact .trustNotExemptUnderS149_1ThroughoutYear)) (ItaPtCond.fact .designatedInTrustPartIReturn)) (ItaPtCond.fact .withinS104_13_2Limit)) (ItaPtCond.not (ItaPtCond.amountCentsGt 0))) }
 
 def rule_ITA_104_13_3 : Rule :=
   { id := "ITA-104-13.3",
@@ -1630,7 +1721,8 @@ def rule_ITA_104_13_3 : Rule :=
     quote := "Any designation made under subsection (13.1) or (13.2) by a trust in its return of income under this Part for a taxation year is invalid if the trust’s taxable income for the year, determined without reference to this subsection, is greater than nil.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isS104_13_1Or13_2Designation) (ItaPtCond.amountCentsGt 0)) }
 
 def rule_ITA_104_13_4 : Rule :=
   { id := "ITA-104-13.4",
@@ -1651,7 +1743,8 @@ def rule_ITA_104_13_4 : Rule :=
     quote := "If an individual’s death occurs on a day in a particular taxation year of a trust and the death is the death or later death, as the case may be, referred to in paragraph (4)(a), (a.1) or (a.4) in respect of the trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-4-A", "ITA-104-4-AA", "ITA-104-24", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-104-4-A", "ITA-104-4-AA", "ITA-104-24", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.fact .deathIsMeasuringDeathUnderS104_4aA1OrA4) }
 
 def rule_ITA_104_14 : Rule :=
   { id := "ITA-104-14",
@@ -1665,7 +1758,8 @@ def rule_ITA_104_14 : Rule :=
     quote := "Where a trust and a preferred beneficiary under the trust for a particular taxation year of the trust jointly so elect in respect of the particular year in prescribed manner",
     formula := some (Expr.lesser (Expr.var "electedPreferredBeneficiaryAmount") (Expr.var "preferredBeneficiaryAllocableAmount")),
     amounts := [],
-    defLinks := ["ITA-108-1-PBEN", "ITA-108-1-ACCINC", "ITA-104-15", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-PBEN", "ITA-108-1-ACCINC", "ITA-104-15", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .trustAndPreferredBeneficiaryJointlyElect) (ItaPtCond.fact .withinS104_15AllocableAmount)) }
 
 def rule_ITA_104_15 : Rule :=
   { id := "ITA-104-15",
@@ -1679,7 +1773,8 @@ def rule_ITA_104_15 : Rule :=
     quote := "For the purpose of subsection 104(14), the allocable amount for a preferred beneficiary under a trust in respect of the trust for a taxation year is",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-PBEN", "ITA-108-1-ACCINC", "ITA-108-1-PRE72", "ITA-108-1-CI", "ITA-108-1-II"] }
+    defLinks := ["ITA-108-1-PBEN", "ITA-108-1-ACCINC", "ITA-108-1-PRE72", "ITA-108-1-CI", "ITA-108-1-II"],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.and (ItaPtCond.fact .isSpousalOrAlterEgoOrJointTrustWithMeasuringAlive) (ItaPtCond.fact .preferredBeneficiaryIsMeasuringBeneficiary)) (ItaPtCond.and (ItaPtCond.not (ItaPtCond.fact .isSpousalOrAlterEgoOrJointTrustWithMeasuringAlive)) (ItaPtCond.not (ItaPtCond.fact .interestSolelyContingentOnCapitalBeneficiaryDeath)))) }
 
 def rule_ITA_104_16 : Rule :=
   { id := "ITA-104-16",
@@ -1697,7 +1792,8 @@ def rule_ITA_104_16 : Rule :=
     quote := "If an amount (in this subsection and section 122 referred to as the trust’s “non-deductible distributions amount” for the taxation year) is determined under subparagraph (ii) of the description of B in paragraph (6)(b)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-24"] }
+    defLinks := ["ITA-104-24"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .siftTrustHasNonDeductibleDistributionsAmount) (ItaPtCond.fact .amountBecamePayableToBeneficiaryInYear)) }
 
 def rule_ITA_104_18 : Rule :=
   { id := "ITA-104-18",
@@ -1714,7 +1810,8 @@ def rule_ITA_104_18 : Rule :=
     quote := "Where any part of the amount that, but for subsections 104(6) and 104(12), would be the income of a trust for a taxation year throughout which it was resident in Canada",
     formula := none,
     amounts := [("maximum beneficiary age (< 21 before year-end)", ⟨21, 1⟩), ("maximum permitted survival-age condition (<= 40)", ⟨40, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanadaThroughoutYear) (ItaPtCond.fact .incomeNotPayableInYear)) (ItaPtCond.ageLt 21)) (ItaPtCond.fact .rightVestedNonDiscretionarily)) (ItaPtCond.not (ItaPtCond.fact .hasFutureConditionOtherThanSurvivalToMaxAge))) (ItaPtCond.survivalAgeLe 40)) }
 
 def rule_ITA_104_19 : Rule :=
   { id := "ITA-104-19",
@@ -1730,7 +1827,8 @@ def rule_ITA_104_19 : Rule :=
     quote := "A portion of a taxable dividend received by a trust, in a particular taxation year of the trust, on a share of the capital stock of a taxable Canadian corporation is, for the purposes of this Act other than Part XIII",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanadaThroughoutYear) (ItaPtCond.fact .taxpayerIsBeneficiaryInTrustYear)) (ItaPtCond.fact .designatedInTrustPartIReturn)) (ItaPtCond.fact .reasonablyPartOfBeneficiaryTrustIncome)) (ItaPtCond.fact .withinTotalTaxableCanadianDividendsReceived)) }
 
 def rule_ITA_104_20 : Rule :=
   { id := "ITA-104-20",
@@ -1744,7 +1842,8 @@ def rule_ITA_104_20 : Rule :=
     quote := "The portion of the total of all amounts, each of which is the amount of a dividend (other than a taxable dividend) paid on a share of the capital stock of a corporation resident in Canada to a trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-24", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-104-24", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .nonTaxableDividendFromCanadianCorp) (ItaPtCond.fact .trustResidentInCanadaThroughoutYear)) (ItaPtCond.fact .amountBecamePayableToBeneficiaryInYear)) }
 
 def rule_ITA_104_21 : Rule :=
   { id := "ITA-104-21",
@@ -1761,7 +1860,8 @@ def rule_ITA_104_21 : Rule :=
     quote := "For the purposes of sections 3 and 111, except as they apply for the purposes of section 110.6, and subject to paragraph 132(5.1)(b), an amount in respect of a trust’s net taxable capital gains",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-21.3", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-104-21.3", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanadaThroughoutYear) (ItaPtCond.fact .taxpayerIsBeneficiaryInTrustYear)) (ItaPtCond.or (ItaPtCond.fact .beneficiaryResidentInCanada) (ItaPtCond.fact .trustIsMutualFundTrustThroughoutYear))) (ItaPtCond.fact .designatedInTrustPartIReturn)) (ItaPtCond.fact .reasonablyPartOfBeneficiaryTrustIncome)) (ItaPtCond.fact .withinNetTaxableCapitalGains)) }
 
 def rule_ITA_104_21_01 : Rule :=
   { id := "ITA-104-21.01",
@@ -1775,7 +1875,8 @@ def rule_ITA_104_21_01 : Rule :=
     quote := "A trust that has filed its return of income for its taxation year that includes February 22, 1994 may subsequently designate an amount under subsection 104(21), or amend or revoke a designation made under that subsection",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-21.3"] }
+    defLinks := ["ITA-104-21.3"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .filedReturnFor19940222Year) (ItaPtCond.fact .solelyDueToS110_6_25To27ElectionOrRevocation)) (ItaPtCond.fact .filedWithAmendedReturnAtSameTime)) }
 
 def rule_ITA_104_21_02 : Rule :=
   { id := "ITA-104-21.02",
@@ -1791,7 +1892,8 @@ def rule_ITA_104_21_02 : Rule :=
     quote := "A designation, amendment or revocation under subsection 104(21.01) that affects an amount determined in respect of a beneficiary under subsection 104(21.2) may be made only where the trust",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .s104_21_01ActionAffectsS104_21_2) (ItaPtCond.fact .makesAndFilesMatchingS104_21_2Action)) }
 
 def rule_ITA_104_21_03 : Rule :=
   { id := "ITA-104-21.03",
@@ -1808,7 +1910,8 @@ def rule_ITA_104_21_03 : Rule :=
     quote := "Where a trust designates an amount, or amends or revokes a designation, under subsection 104(21) or 104(21.2) in accordance with subsection 104(21.01)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .actionUnderS104_21Or21_2PerS104_21_01) }
 
 def rule_ITA_104_21_2_A : Rule :=
   { id := "ITA-104-21.2-A",
@@ -1822,7 +1925,8 @@ def rule_ITA_104_21_2_A : Rule :=
     quote := "the trust shall in its return of income under this Part for the designation year designate an amount in respect of its eligible taxable capital gains, if any, for the designation year in respect of the beneficiary",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-ETCG", "ITA-104-21.3", "ITA-104-21.2-B"] }
+    defLinks := ["ITA-108-1-ETCG", "ITA-104-21.3", "ITA-104-21.2-B"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isPersonalOrS7_2Trust) (ItaPtCond.fact .trustDesignatesUnderS104_21)) }
 
 def rule_ITA_104_21_2_B : Rule :=
   { id := "ITA-104-21.2-B",
@@ -1840,7 +1944,8 @@ def rule_ITA_104_21_2_B : Rule :=
     quote := "Where, for the purposes of subsection (21), a personal trust or a trust referred to in subsection 7(2) designates an amount in respect of a beneficiary in respect of its net taxable capital gains for a taxation year",
     formula := some (Expr.lesser (Expr.excess (Expr.var "total104_21DesignationsG") (Expr.var "total104_13_2DesignationsH")) (Expr.var "trustEligibleTaxableCapitalGains")),
     amounts := [],
-    defLinks := ["ITA-108-1-ETCG", "ITA-104-21.3"] }
+    defLinks := ["ITA-108-1-ETCG", "ITA-104-21.3"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isPersonalOrS7_2Trust) (ItaPtCond.fact .trustDesignatesUnderS104_21)) }
 
 def rule_ITA_104_21_21 : Rule :=
   { id := "ITA-104-21.21",
@@ -1856,7 +1961,8 @@ def rule_ITA_104_21_21 : Rule :=
     quote := "If clause (21.2)(b)(ii)(A) applies to deem, for the purposes of section 110.6, the beneficiary under a trust to have a taxable capital gain (referred to in this subsection as the “QFFP taxable capital gain”)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-21.2-B"] }
+    defLinks := ["ITA-104-21.2-B"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .deemedQffpGainUnderS104_21_2bIiA) (ItaPtCond.dateGe 20240625)) (ItaPtCond.yearLt 2025)) (ItaPtCond.fact .trustCompliesWithS104_21_22)) }
 
 def rule_ITA_104_21_22 : Rule :=
   { id := "ITA-104-21.22",
@@ -1886,7 +1992,8 @@ def rule_ITA_104_21_23 : Rule :=
     quote := "If clause (21.2)(b)(ii)(B) applies to deem, for the purposes of section 110.6, the beneficiary under a trust to have a taxable capital gain (referred to in this subsection as the “QSBC taxable capital gain”)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-21.2-B", "ITA-104-21.21"] }
+    defLinks := ["ITA-104-21.2-B", "ITA-104-21.21"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .deemedQsbcGainUnderS104_21_2bIiB) (ItaPtCond.dateGe 20240625)) (ItaPtCond.yearLt 2025)) (ItaPtCond.fact .trustCompliesWithS104_21_24)) (ItaPtCond.not (ItaPtCond.fact .excludedAlreadyInS104_21_21Qffp))) }
 
 def rule_ITA_104_21_24 : Rule :=
   { id := "ITA-104-21.24",
@@ -1914,7 +2021,8 @@ def rule_ITA_104_21_3 : Rule :=
     quote := "For the purposes of this section, the net taxable capital gains of a trust for a taxation year is the amount, if any, determined by the formula",
     formula := some (Expr.excess (Expr.add (Expr.var "directTaxableCapitalGains") (Expr.var "designatedTaxableCapitalGains")) (Expr.add (Expr.var "allowableCapitalLosses") (Expr.var "netCapitalLossDeduction"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .trustComputesNetTaxableCapitalGains) }
 
 def rule_ITA_104_22 : Rule :=
   { id := "ITA-104-22",
@@ -1930,7 +2038,8 @@ def rule_ITA_104_22 : Rule :=
     quote := "For the purposes of this subsection, subsection (22.1) and section 126, an amount in respect of a trust’s income for a particular taxation year of the trust from a source in a country other than Canada",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanadaThroughoutYear) (ItaPtCond.fact .taxpayerIsBeneficiaryInTrustYear)) (ItaPtCond.fact .designatedInTrustPartIReturn)) (ItaPtCond.fact .reasonablyPartOfBeneficiaryTrustIncome)) (ItaPtCond.fact .withinTrustForeignSourceIncome)) }
 
 def rule_ITA_104_22_1 : Rule :=
   { id := "ITA-104-22.1",
@@ -1946,7 +2055,8 @@ def rule_ITA_104_22_1 : Rule :=
     quote := "Where a taxpayer is a beneficiary under a trust, for the purposes of this subsection and section 126, the taxpayer shall be deemed to have paid as business-income tax or non-business-income tax",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-22.4", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-104-22.4", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.fact .beneficiaryHasS104_22ForeignSourceDesignation) }
 
 def rule_ITA_104_22_2 : Rule :=
   { id := "ITA-104-22.2",
@@ -2007,7 +2117,8 @@ def rule_ITA_104_23 : Rule :=
     quote := "In the case of a trust that is a graduated rate estate",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .trustIsGraduatedRateEstate) }
 
 def rule_ITA_104_24 : Rule :=
   { id := "ITA-104-24",
@@ -2023,7 +2134,8 @@ def rule_ITA_104_24 : Rule :=
     quote := "For the purposes of subsections (6), (7), (7.01), (13), (16) and (20), subparagraph 53(2)(h)(i.1) and subsections 94(5.2) and (8), an amount is deemed not to have become payable to a beneficiary in a taxation year unless it was paid in the year to the beneficiary or the beneficiary was entitled in the year to enforce payment of it.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.fact .amountPaidInYearToBeneficiary) (ItaPtCond.fact .beneficiaryEntitledToEnforcePaymentInYear)) }
 
 def rule_ITA_104_27 : Rule :=
   { id := "ITA-104-27",
@@ -2041,7 +2153,8 @@ def rule_ITA_104_27 : Rule :=
     quote := "If a trust, in a taxation year in which it is resident in Canada and is the graduated rate estate of an individual, receives a superannuation or pension benefit or a benefit out of or under a foreign retirement arrangement",
     formula := none,
     amounts := [("child/grandchild age limit under 104(27)(e)(ii) (< 18)", ⟨18, 1⟩)],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanada) (ItaPtCond.fact .trustIsGraduatedRateEstate)) (ItaPtCond.fact .greReceivesPensionOrForeignRetirementBenefit)) (ItaPtCond.fact .designatedSolelyToThisBeneficiaryInReturn)) (ItaPtCond.or (ItaPtCond.or (ItaPtCond.or (ItaPtCond.fact .beneficiaryIsSpouseOrClp) (ItaPtCond.fact .benefitWouldBeS60jAmountForBeneficiary)) (ItaPtCond.fact .beneficiaryIsInfirmDependantChildOrGrandchild)) (ItaPtCond.and (ItaPtCond.fact .beneficiaryIsChildOrGrandchild) (ItaPtCond.ageLt 18)))) }
 
 def rule_ITA_104_27_1 : Rule :=
   { id := "ITA-104-27.1",
@@ -2055,7 +2168,8 @@ def rule_ITA_104_27_1 : Rule :=
     quote := "Where (a) a trust, in a taxation year (in this subsection referred to as the “trust year”) in which it is resident in Canada and is the graduated rate estate of an individual, receives an amount from a deferred profit sharing plan",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanada) (ItaPtCond.fact .trustIsGraduatedRateEstate)) (ItaPtCond.fact .greReceivesNonPeriodicDpspDeathLumpSum)) (ItaPtCond.fact .deceasedWasParticipatingEmployerEmployee)) (ItaPtCond.fact .includedInTrustIncomeUnderS147_10AndDesignated)) }
 
 def rule_ITA_104_28 : Rule :=
   { id := "ITA-104-28",
@@ -2071,7 +2185,8 @@ def rule_ITA_104_28 : Rule :=
     quote := "If the graduated rate estate of an individual receives an amount on or after the individual’s death in recognition of the individual’s service in an office or employment",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .trustIsGraduatedRateEstate) (ItaPtCond.fact .greReceivesDeathBenefitInRecognitionOfService)) }
 
 def rule_ITA_104_30 : Rule :=
   { id := "ITA-104-30",
@@ -2101,7 +2216,8 @@ def rule_ITA_104_31 : Rule :=
     quote := "The amount in respect of a taxation year of a trust that is deemed under subsection 210.2(3) to have been paid by a beneficiary under the trust on account of the beneficiary’s tax under this Part",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.fact .amountDeemedPaidUnderS210_2_3) }
 
 def rule_ITA_105_1 : Rule :=
   { id := "ITA-105-1",
@@ -2117,7 +2233,8 @@ def rule_ITA_105_1 : Rule :=
     quote := "The value of all benefits to a taxpayer during a taxation year from or under a trust, irrespective of when created, shall, subject to subsection 105(2), be included in computing the taxpayer’s income for the year",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .receivedBenefitFromOrUnderTrust) (ItaPtCond.not (ItaPtCond.fact .valueOtherwiseRequiredInIncome))) (ItaPtCond.not (ItaPtCond.fact .valueDeductedUnderS53_2h))) }
 
 def rule_ITA_105_2 : Rule :=
   { id := "ITA-105-2",
@@ -2131,7 +2248,8 @@ def rule_ITA_105_2 : Rule :=
     quote := "Such part of an amount paid by a trust out of income of the trust for the upkeep, maintenance or taxes of or in respect of property that, under the terms of the trust arrangement, is required to be maintained for the use of a tenant for life or a beneficiary",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .trustPaidOutOfIncomeForPropertyUpkeepOrTaxes) (ItaPtCond.fact .propertyRequiredMaintainedForBeneficiaryUse)) }
 
 def rule_ITA_106_1 : Rule :=
   { id := "ITA-106-1",
@@ -2145,7 +2263,8 @@ def rule_ITA_106_1 : Rule :=
     quote := "Where an amount in respect of a taxpayer’s income interest in a trust has been included in computing the taxpayer’s income for a taxation year by reason of subsection 106(2) or 104(13)",
     formula := some (Expr.lesser (Expr.var "includedIncomeInterestAmount") (Expr.excess (Expr.var "costOfIncomeInterest") (Expr.var "prior106_1DeductibleAmounts"))),
     amounts := [],
-    defLinks := ["ITA-108-1-II", "ITA-106-1.1", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-II", "ITA-106-1.1", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .incomeInterestAmountIncludedUnderS106_2Or104_13) (ItaPtCond.not (ItaPtCond.fact .deductedUnderS112_1Or138_6))) }
 
 def rule_ITA_106_1_1 : Rule :=
   { id := "ITA-106-1.1",
@@ -2161,7 +2280,8 @@ def rule_ITA_106_1_1 : Rule :=
     quote := "The cost to a taxpayer of an income interest of the taxpayer in a trust is deemed to be nil unless",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-II", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-II", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.not (ItaPtCond.fact .acquiredFromImmediatePriorBeneficiary)) (ItaPtCond.not (ItaPtCond.fact .nonNilCostUnderS128_1_1cOr4c))) }
 
 def rule_ITA_106_2 : Rule :=
   { id := "ITA-106-2",
@@ -2179,7 +2299,8 @@ def rule_ITA_106_2 : Rule :=
     quote := "Where in a taxation year a taxpayer disposes of an income interest in a trust",
     formula := some (Expr.excess (Expr.var "dispositionProceeds") (Expr.var "priorIncludedEnforceableRight")),
     amounts := [],
-    defLinks := ["ITA-108-1-II", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-II", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.fact .taxpayerDisposesOfIncomeInterest) }
 
 def rule_ITA_106_3 : Rule :=
   { id := "ITA-106-3",
@@ -2196,7 +2317,8 @@ def rule_ITA_106_3 : Rule :=
     quote := "For greater certainty, where at any time any property of a trust has been distributed by the trust to a taxpayer who was a beneficiary under the trust in satisfaction of all or any part of the taxpayer’s income interest in the trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-II", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-II", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .trustDistributesPropertyToBeneficiary) (ItaPtCond.fact .inSatisfactionOfIncomeInterest)) }
 
 def rule_ITA_107_1_A : Rule :=
   { id := "ITA-107-1-A",
@@ -2212,7 +2334,8 @@ def rule_ITA_107_1_A : Rule :=
     quote := "where the trust is a personal trust or a prescribed trust, for the purpose of computing the taxpayer’s capital gain, if any, from the disposition, the adjusted cost base to the taxpayer of the interest",
     formula := some (Expr.greater (Expr.var "capitalInterestAcbOtherwise") (Expr.excess (Expr.var "capitalInterestCostAmount") (Expr.var "para53_2_g1Deductions"))),
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isPersonalOrPrescribedTrust) (ItaPtCond.fact .disposesOfCapitalInterestForGain)) (ItaPtCond.not (ItaPtCond.and (ItaPtCond.fact .interestEverAcquiredForConsideration) (ItaPtCond.fact .trustIsNonResidentAtDisposition)))) }
 
 def rule_ITA_107_1_C : Rule :=
   { id := "ITA-107-1-C",
@@ -2228,7 +2351,8 @@ def rule_ITA_107_1_C : Rule :=
     quote := "where the taxpayer is not a mutual fund trust, the taxpayer’s loss from the disposition is deemed to be the amount, if any, by which the amount of that loss otherwise determined exceeds",
     formula := some (Expr.excess (Expr.var "capitalInterestLossOtherwise") (Expr.excess (Expr.var "totalDesignatedTrustDividends") (Expr.var "prior107_1_cLossReductions"))),
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-2", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-2", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.not (ItaPtCond.fact .taxpayerIsMutualFundTrust)) (ItaPtCond.fact .disposesOfCapitalInterest)) (ItaPtCond.fact .hasRelevantPriorS104_19Or20Dividends)) }
 
 def rule_ITA_107_1_D : Rule :=
   { id := "ITA-107-1-D",
@@ -2244,7 +2368,8 @@ def rule_ITA_107_1_D : Rule :=
     quote := "where the taxpayer is a partnership, the share of a person (other than another partnership or a mutual fund trust) of any loss of the partnership from the disposition is deemed to be the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "partnerShareOfLossOtherwise") (Expr.excess (Expr.var "partnerDesignatedTrustDividends") (Expr.var "prior107_1_dLossReductions"))),
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-2", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-2", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .taxpayerIsPartnership) (ItaPtCond.not (ItaPtCond.fact .partnerIsPartnershipOrMft))) (ItaPtCond.fact .disposesOfCapitalInterest)) (ItaPtCond.fact .hasRelevantPriorS104_19Or20Dividends)) }
 
 def rule_ITA_107_1_E : Rule :=
   { id := "ITA-107-1-E",
@@ -2261,7 +2386,8 @@ def rule_ITA_107_1_E : Rule :=
     quote := "if the capital interest is not a capital property of the taxpayer, notwithstanding the definition cost amount in subsection 108(1), its cost amount is deemed to be the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "nonCapitalInterestCostAmount") (Expr.var "priorSubpara53_2_h_i1Distributions")),
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.not (ItaPtCond.fact .capitalInterestIsCapitalProperty)) }
 
 def rule_ITA_107_1_1 : Rule :=
   { id := "ITA-107-1.1",
@@ -2277,7 +2403,8 @@ def rule_ITA_107_1_1 : Rule :=
     quote := "The cost to a taxpayer of a capital interest of the taxpayer in a personal trust or a prescribed trust is deemed to be",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isPersonalOrPrescribedTrust) (ItaPtCond.or (ItaPtCond.fact .elected1994S110_6_19OnInterestAndTrustDidNot) (ItaPtCond.and (ItaPtCond.not (ItaPtCond.fact .acquiredFromImmediatePriorBeneficiary)) (ItaPtCond.not (ItaPtCond.fact .nonNilCostUnderPre1993S48Or111_4eOr128_1))))) }
 
 def rule_ITA_107_1_2 : Rule :=
   { id := "ITA-107-1.2",
@@ -2293,7 +2420,8 @@ def rule_ITA_107_1_2 : Rule :=
     quote := "For the purpose of section 10, the fair market value at any time of a capital interest in a trust is deemed to be equal to the amount that is the total of",
     formula := some (Expr.add (Expr.var "propertyFmv") (Expr.var "priorSubpara53_2_h_i1Distributions")),
     amounts := [],
-    defLinks := ["ITA-108-1-CI"] }
+    defLinks := ["ITA-108-1-CI"],
+    itaPtCond := some (ItaPtCond.fact .s10InventoryValuationOfCapitalInterest) }
 
 def rule_ITA_107_2 : Rule :=
   { id := "ITA-107-2",
@@ -2317,7 +2445,8 @@ def rule_ITA_107_2 : Rule :=
     quote := "Subject to subsections (2.001), (2.002) and (4) to (5), if at any time a property of a personal trust or a prescribed trust is distributed",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-BEN", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-BEN", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isPersonalOrPrescribedTrust) (ItaPtCond.fact .trustDistributesPropertyToBeneficiary)) (ItaPtCond.not (ItaPtCond.fact .isSiftTrustWindUpEvent))) (ItaPtCond.fact .distributionInSatisfactionOfCapitalInterest)) }
 
 def rule_ITA_107_2_B_CAP : Rule :=
   { id := "ITA-107-2-B-CAP",
@@ -2334,7 +2463,8 @@ def rule_ITA_107_2_B_CAP : Rule :=
     quote := "subject to subsection (2.2), the taxpayer is deemed to have acquired the property at a cost equal to the total of its cost amount to the trust immediately before that time and the specified percentage",
     formula := some (Expr.add (Expr.var "trustPropertyCostAmount") (Expr.excess (Expr.var "beneficiaryCapitalInterestAcb") (Expr.var "beneficiaryCapitalInterestCostAmount"))),
     amounts := [("specified percentage for non-depreciable capital property", ⟨100, 100⟩)],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .s107_2RolloverApplies) (ItaPtCond.fact .isNonDepreciableCapitalProperty)) }
 
 def rule_ITA_107_2_B_OTH : Rule :=
   { id := "ITA-107-2-B-OTH",
@@ -2351,7 +2481,8 @@ def rule_ITA_107_2_B_OTH : Rule :=
     quote := "in any other case, 50%",
     formula := some (Expr.add (Expr.var "trustPropertyCostAmount") (Expr.rate ⟨1, 2⟩ (Expr.excess (Expr.var "beneficiaryCapitalInterestAcb") (Expr.var "beneficiaryCapitalInterestCostAmount")))),
     amounts := [("specified percentage for other property", ⟨50, 100⟩)],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .s107_2RolloverApplies) (ItaPtCond.not (ItaPtCond.fact .isNonDepreciableCapitalProperty))) }
 
 def rule_ITA_107_2_C : Rule :=
   { id := "ITA-107-2-C",
@@ -2367,7 +2498,8 @@ def rule_ITA_107_2_C : Rule :=
     quote := "the taxpayer’s proceeds of disposition of the capital interest in the trust (or of the part of it) disposed of by the taxpayer on the distribution are deemed to be equal to the amount, if any, by which",
     formula := some (Expr.excess (Expr.add (Expr.var "trustPropertyCostAmount") (Expr.excess (Expr.var "beneficiaryCapitalInterestAcb") (Expr.var "beneficiaryCapitalInterestCostAmount"))) (Expr.var "eligibleOffsetsTotal")),
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA", "ITA-108-1-EO", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA", "ITA-108-1-EO", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.fact .s107_2RolloverApplies) }
 
 def rule_ITA_107_2_001 : Rule :=
   { id := "ITA-107-2.001",
@@ -2383,7 +2515,8 @@ def rule_ITA_107_2_001 : Rule :=
     quote := "Where a trust makes a distribution of a property to a beneficiary of the trust in full or partial satisfaction of the beneficiary’s capital interest in the trust and so elects in prescribed form",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-CI"] }
+    defLinks := ["ITA-108-1-CI"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .distributionInSatisfactionOfCapitalInterest) (ItaPtCond.fact .trustElectsInPrescribedFormS107_2_001)) (ItaPtCond.or (ItaPtCond.or (ItaPtCond.fact .trustResidentInCanada) (ItaPtCond.fact .propertyIsTaxableCanadianProperty)) (ItaPtCond.fact .propertyIsCanadianPeBusinessCapPropOrInventory))) }
 
 def rule_ITA_107_2_002 : Rule :=
   { id := "ITA-107-2.002",
@@ -2400,7 +2533,8 @@ def rule_ITA_107_2_002 : Rule :=
     quote := "Where a non-resident trust makes a distribution of a property (other than a property described in paragraph (2.001)(b) or (c)) to a beneficiary of the trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-CA"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustIsNonResidentAtDisposition) (ItaPtCond.not (ItaPtCond.fact .propertyIsTaxableCanadianProperty))) (ItaPtCond.not (ItaPtCond.fact .propertyIsCanadianPeBusinessCapPropOrInventory))) (ItaPtCond.fact .beneficiaryElectsInPrescribedFormS107_2_002)) }
 
 def rule_ITA_107_2_01 : Rule :=
   { id := "ITA-107-2.01",
@@ -2417,7 +2551,8 @@ def rule_ITA_107_2_01 : Rule :=
     quote := "Where property that would, if a personal trust had designated the property under paragraph (c.1) of the definition principal residence in section 54, be a principal residence",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .qualifiesAsPersonalTrustPrincipalResidence) (ItaPtCond.fact .s107_2RolloverApplies)) (ItaPtCond.fact .trustElectsInReturnS107_2_01)) }
 
 def rule_ITA_107_2_1 : Rule :=
   { id := "ITA-107-2.1",
@@ -2440,7 +2575,8 @@ def rule_ITA_107_2_1 : Rule :=
     quote := "Where at any time a property of a trust is distributed by the trust to a beneficiary under the trust, there would, if this Act were read without reference to paragraphs (h) and (i) of the definition disposition",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-EO", "ITA-108-1-BEN", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-EO", "ITA-108-1-BEN", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .distributionInSatisfactionOfCapitalInterest) (ItaPtCond.not (ItaPtCond.fact .s107_2RolloverApplies))) (ItaPtCond.not (ItaPtCond.fact .s107_3_1Or88_1Or132_2Applies))) }
 
 def rule_ITA_107_2_11 : Rule :=
   { id := "ITA-107-2.11",
@@ -2454,7 +2590,8 @@ def rule_ITA_107_2_11 : Rule :=
     quote := "If a trust that is resident in Canada for a taxation year makes in the taxation year one or more distributions to which subsection (2.1) applies and the trust elects in prescribed form",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-102-1"] }
+    defLinks := ["ITA-102-1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanada) (ItaPtCond.fact .makesS107_2_1DistributionsInYear)) (ItaPtCond.fact .electsInPrescribedFormS107_2_11)) (ItaPtCond.not (ItaPtCond.fact .isCanadianDollarCashDistribution))) }
 
 def rule_ITA_107_2_12 : Rule :=
   { id := "ITA-107-2.12",
@@ -2470,7 +2607,8 @@ def rule_ITA_107_2_12 : Rule :=
     quote := "An election made under subsection (2.11) by a mutual fund trust is deemed, for the trust’s 2003 and subsequent taxation years, not to have been made if",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .trustIsMutualFundTrustThroughoutYear) (ItaPtCond.fact .s107_2_11ElectionMadePost20001220Pre2003)) (ItaPtCond.fact .beneficiaryProceedsDeterminedUnderS107_2_1e)) }
 
 def rule_ITA_107_2_2 : Rule :=
   { id := "ITA-107-2.2",
@@ -2484,7 +2622,8 @@ def rule_ITA_107_2_2 : Rule :=
     quote := "Where at any time before 2005 a beneficiary under a trust described in paragraph (h), (i) or (j) of the definition flow-through entity in subsection 39.1(1) received a distribution of property",
     formula := some (Expr.lesser (Expr.excess (Expr.var "exemptCapitalGainsBalance") (Expr.add (Expr.add (Expr.var "priorCapitalGainReductions39_1") (Expr.rate ⟨2, 1⟩ (Expr.var "priorTaxableCapitalGainReductions39_1"))) (Expr.var "prior107_2_2CostAdditions"))) (Expr.lesser (Expr.excess (Expr.var "propertyFmv") (Expr.var "trustPropertyAcb")) (Expr.var "designatedBumpAmount"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearLt 2005) (ItaPtCond.fact .fromS39_1FlowThroughEntityTrust)) (ItaPtCond.not (ItaPtCond.fact .propertyIsMoney))) (ItaPtCond.fact .timelyPrescribedElectionS107_2_2)) }
 
 def rule_ITA_107_3 : Rule :=
   { id := "ITA-107-3",
@@ -2500,7 +2639,8 @@ def rule_ITA_107_3 : Rule :=
     quote := "Subsection (3.1) applies to a trust’s distribution of property to a taxpayer if",
     formula := none,
     amounts := [("SIFT wind-up distribution window in days (<= 60)", ⟨60, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isSiftTrustWindUpEvent) (ItaPtCond.not (ItaPtCond.fact .s88_1Applies))) (ItaPtCond.fact .isSingleClassShareOfTaxableCanadianCorp)) (ItaPtCond.or (ItaPtCond.not (ItaPtCond.fact .trustIsSiftWindUpEntity)) (ItaPtCond.daysLe 60))) }
 
 def rule_ITA_107_3_1 : Rule :=
   { id := "ITA-107-3.1",
@@ -2520,7 +2660,8 @@ def rule_ITA_107_3_1 : Rule :=
     quote := "If this subsection applies to a trust’s distribution of property, the following rules apply:",
     formula := none,
     amounts := [("taxable Canadian property taint period in months", ⟨60, 1⟩)],
-    defLinks := ["ITA-108-1-TRUST"] }
+    defLinks := ["ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.fact .triggeredByS107_3) }
 
 def rule_ITA_107_4 : Rule :=
   { id := "ITA-107-4",
@@ -2536,7 +2677,8 @@ def rule_ITA_107_4 : Rule :=
     quote := "Subsection (2.1) applies (and subsection (2) does not apply) at any time to property distributed to a beneficiary by a trust described in paragraph 104(4)(a) where",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-4-A", "ITA-108-1-TRUST"] }
+    defLinks := ["ITA-104-4-A", "ITA-108-1-TRUST"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isPara104_4aTrust) (ItaPtCond.not (ItaPtCond.fact .recipientIsMeasuringBeneficiary))) (ItaPtCond.fact .distributionOnOrBeforeDeathReacquisitionOrCessation)) }
 
 def rule_ITA_107_4_1 : Rule :=
   { id := "ITA-107-4.1",
@@ -2552,7 +2694,8 @@ def rule_ITA_107_4_1 : Rule :=
     quote := "Subsection (2.1) applies (and subsection (2) does not apply) in respect of a distribution of any property of a particular personal trust or prescribed trust (other than an excluded property of the particular trust)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-EXCL", "ITA-108-1-CI"] }
+    defLinks := ["ITA-108-1-EXCL", "ITA-108-1-CI"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isPersonalOrPrescribedTrust) (ItaPtCond.fact .distributionInSatisfactionOfCapitalInterest)) (ItaPtCond.not (ItaPtCond.fact .propertyIsExcludedProperty))) (ItaPtCond.fact .s75_2Or94_8_2AttributionAppliedWithoutFmvDisp)) (ItaPtCond.not (ItaPtCond.fact .recipientIsContributorOrS73_1Eligible))) (ItaPtCond.fact .contributorInExistenceAtDistribution)) }
 
 def rule_ITA_107_4_2 : Rule :=
   { id := "ITA-107-4.2",
@@ -2568,7 +2711,8 @@ def rule_ITA_107_4_2 : Rule :=
     quote := "Subsection (2.1) applies (and subsection (2) does not apply) at any time to property distributed after December 20, 2002 to a beneficiary by a personal trust or a trust prescribed for the purpose of subsection (2)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-107.4-QD-1"] }
+    defLinks := ["ITA-107.4-QD-1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isPersonalOrPrescribedTrust) (ItaPtCond.dateGt 20021220)) (ItaPtCond.fact .pre20021221S107_4QualifyingDispByCorpOrPartnership)) (ItaPtCond.not (ItaPtCond.fact .beneficiaryIsThatCorpOrPartnership))) }
 
 def rule_ITA_107_5 : Rule :=
   { id := "ITA-107-5",
@@ -2584,7 +2728,8 @@ def rule_ITA_107_5 : Rule :=
     quote := "Subsection (2.1) applies (and subsection (2) does not apply) in respect of a distribution of a property (other than a share of the capital stock of a non-resident-owned investment corporation",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-102-1", "ITA-108-1-CI"] }
+    defLinks := ["ITA-102-1", "ITA-108-1-CI"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .recipientIsNonResidentOrNonCanadianPartnership) (ItaPtCond.fact .distributionInSatisfactionOfCapitalInterest)) (ItaPtCond.not (ItaPtCond.fact .isNroSharesOrS128_1_4bProperty))) }
 
 def rule_ITA_107_5_1 : Rule :=
   { id := "ITA-107-5.1",
@@ -2600,7 +2745,8 @@ def rule_ITA_107_5_1 : Rule :=
     quote := "If, solely because of the application of subsection (5), paragraphs (2)(a) to (c) do not apply to a distribution in a taxation year of taxable Canadian property by a trust",
     formula := some (Expr.lesser (Expr.var "taxPayableBeforeFutureConsequences") (Expr.var "taxPayableWithoutSubsection107_5")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .s107_2DisappliedSolelyByS107_5OnTcp) }
 
 def rule_ITA_107_6 : Rule :=
   { id := "ITA-107-6",
@@ -2616,7 +2762,8 @@ def rule_ITA_107_6 : Rule :=
     quote := "Notwithstanding any other provision of this Act, where a person or partnership (in this subsection referred to as the “vendor”) has disposed of property and would, but for this subsection, have had a loss",
     formula := some (Expr.sub (Expr.var "vendorLossOtherwiseDetermined") (Expr.var "trustAccruedLossPortion")),
     amounts := [],
-    defLinks := ["ITA-108-1-CI"] }
+    defLinks := ["ITA-108-1-CI"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .vendorWouldOtherwiseHaveLoss) (ItaPtCond.fact .lossAccruedWhileHeldByTrust)) (ItaPtCond.or (ItaPtCond.and (ItaPtCond.fact .trustIsNonResidentAtDisposition) (ItaPtCond.not (ItaPtCond.fact .propertyIsTaxableCanadianProperty))) (ItaPtCond.fact .neitherVendorNorAffiliatedHeldCapitalInterest))) }
 
 def rule_ITA_107_1_DIST : Rule :=
   { id := "ITA-107.1-DIST",
@@ -2638,7 +2785,8 @@ def rule_ITA_107_1_DIST : Rule :=
     quote := "If at any time any property of an employee life and health trust, an employee trust, a trust governed by an employee benefit plan or a trust described in paragraph (a.1) of the definition trust in subsection 108(1)",
     formula := some (Expr.greater (Expr.var "propertyFmv") (Expr.var "beneficiaryInterestAcb")),
     amounts := [],
-    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-TRUST", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isElhtEmployeeEbpOrParaA1Trust) (ItaPtCond.fact .trustDistributesPropertyToBeneficiary)) }
 
 def rule_ITA_107_2_RCA : Rule :=
   { id := "ITA-107.2-RCA",
@@ -2659,7 +2807,8 @@ def rule_ITA_107_2_RCA : Rule :=
     quote := "Where, at any time, any property of a trust governed by a retirement compensation arrangement has been distributed by the trust to a taxpayer who was a beneficiary under the trust",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isRcaTrust) (ItaPtCond.fact .trustDistributesPropertyToBeneficiary)) }
 
 def rule_ITA_107_3_QET_1 : Rule :=
   { id := "ITA-107.3-QET-1",
@@ -2677,7 +2826,8 @@ def rule_ITA_107_3_QET_1 : Rule :=
     quote := "Where a taxpayer is a beneficiary under a qualifying environmental trust in a taxation year of the trust (in this subsection referred to as the “trust’s year”)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .isBeneficiaryUnderQet) }
 
 def rule_ITA_107_3_QET_2 : Rule :=
   { id := "ITA-107.3-QET-2",
@@ -2694,7 +2844,8 @@ def rule_ITA_107_3_QET_2 : Rule :=
     quote := "Where property of a qualifying environmental trust is transferred at any time to a beneficiary under the trust in satisfaction of all or any part of the beneficiary’s interest",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .propertyOfQetTransferredForInterest) }
 
 def rule_ITA_107_3_QET_3 : Rule :=
   { id := "ITA-107.3-QET-3",
@@ -2712,7 +2863,8 @@ def rule_ITA_107_3_QET_3 : Rule :=
     quote := "If at any time a trust ceases to be a qualifying environmental trust",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .trustCeasesToBeQet) }
 
 def rule_ITA_107_3_QET_4 : Rule :=
   { id := "ITA-107.3-QET-4",
@@ -2731,7 +2883,8 @@ def rule_ITA_107_3_QET_4 : Rule :=
     quote := "Subsection 104(13) and sections 105 to 107 do not apply to a trust with respect to a taxation year during which it is a qualifying environmental trust.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .trustIsQetDuringTaxationYear) }
 
 def rule_ITA_107_4_QD_1 : Rule :=
   { id := "ITA-107.4-QD-1",
@@ -2745,7 +2898,8 @@ def rule_ITA_107_4_QD_1 : Rule :=
     quote := "In this section, a qualifying disposition of a property means a disposition of the property before December 21, 2002 by a person or partnership, and a disposition of property after December 20, 2002 by an individual",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-104-1.1", "ITA-108-1-TRUST", "ITA-108-1-CI", "ITA-108-1-II"] }
+    defLinks := ["ITA-104-1.1", "ITA-108-1-TRUST", "ITA-108-1-CI", "ITA-108-1-II"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.or (ItaPtCond.and (ItaPtCond.not (ItaPtCond.dateGt 20021220)) (ItaPtCond.fact .transferorIsPersonOrPartnership)) (ItaPtCond.and (ItaPtCond.dateGt 20021220) (ItaPtCond.fact .transferorIsIndividual))) (ItaPtCond.fact .noChangeInBeneficialOwnership)) (ItaPtCond.fact .proceedsNotOtherwiseDetermined)) (ItaPtCond.fact .transfereeTrustResidentInCanada)) (ItaPtCond.or (ItaPtCond.fact .transferorIsTrust) (ItaPtCond.fact .noOtherBeneficiaryRightS104_1_1))) (ItaPtCond.not (ItaPtCond.fact .prohibitedNonParaAE1ToParaAE1Transfer))) (ItaPtCond.not (ItaPtCond.fact .partOfProhibitedS107_4_1gSeries))) (ItaPtCond.not (ItaPtCond.fact .prohibitedPost19991217Consideration))) (ItaPtCond.not (ItaPtCond.fact .s73_1AppliesOrWouldApply))) (ItaPtCond.fact .sameSpecialTrustTypeIfListedS107_4_1j)) }
 
 def rule_ITA_107_4_QD_2 : Rule :=
   { id := "ITA-107.4-QD-2",
@@ -2762,7 +2916,8 @@ def rule_ITA_107_4_QD_2 : Rule :=
     quote := "For the purpose of paragraph (1)(a), (a) except where paragraph (b) applies, where a trust (in this paragraph and subsection (2.1) referred to as the “transferor trust”), in a period that does not exceed one day",
     formula := none,
     amounts := [("maximum transfer period in days (<= 1)", ⟨1, 1⟩)],
-    defLinks := ["ITA-107.4-QD-1"] }
+    defLinks := ["ITA-107.4-QD-1"],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.and (ItaPtCond.and (ItaPtCond.daysLe 1) (ItaPtCond.fact .noConsiderationForTrustSplit)) (ItaPtCond.fact .identicalBeneficiaryValuePerProperty)) (ItaPtCond.fact .isSameAnnuitantFhsaRrspRrifTransfer)) }
 
 def rule_ITA_107_4_QD_2_1 : Rule :=
   { id := "ITA-107.4-QD-2.1",
@@ -2776,7 +2931,8 @@ def rule_ITA_107_4_QD_2_1 : Rule :=
     quote := "For the purpose of applying paragraph (2)(a) in respect of a transfer by a transferor trust of property that includes a share and money, the other trust or trusts referred to in that paragraph may receive, in lieu of a transfer of a fractional interest in a share",
     formula := some (Expr.lesser (Expr.lit ⟨200, 1⟩) (Expr.var "fractionalShareFmv")),
     amounts := [("maximum fractional-share cash-in-lieu tolerance", ⟨200, 1⟩)],
-    defLinks := ["ITA-107.4-QD-2"] }
+    defLinks := ["ITA-107.4-QD-2"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isPara107_4_2aTransferWithShareAndMoney) (ItaPtCond.fact .substitutesForFractionalShareInterest)) (ItaPtCond.amountCentsLe 20000)) (ItaPtCond.fact .valueNotExceedingFractionalShareFmv)) }
 
 def rule_ITA_107_4_QD_3_A : Rule :=
   { id := "ITA-107.4-QD-3-A",
@@ -2792,7 +2948,8 @@ def rule_ITA_107_4_QD_3_A : Rule :=
     quote := "Where at a particular time there is a qualifying disposition of a property by a person or partnership (in this subsection referred to as the “transferor”) to a trust (in this subsection referred to as the “transferee trust”)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-107.4-QD-1"] }
+    defLinks := ["ITA-107.4-QD-1"],
+    itaPtCond := some (ItaPtCond.fact .isQualifyingDispositionS107_4_1) }
 
 def rule_ITA_107_4_QD_3_B : Rule :=
   { id := "ITA-107.4-QD-3-B",
@@ -2808,7 +2965,8 @@ def rule_ITA_107_4_QD_3_B : Rule :=
     quote := "the transferee trust’s cost of the property is deemed to be the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "qualifyingDispositionProceeds") (Expr.var "hypotheticalStopLossReduction")),
     amounts := [],
-    defLinks := ["ITA-107.4-QD-1", "ITA-107.4-QD-3-A", "ITA-100-4", "ITA-107-1-C", "ITA-107-1-D"] }
+    defLinks := ["ITA-107.4-QD-1", "ITA-107.4-QD-3-A", "ITA-100-4", "ITA-107-1-C", "ITA-107-1-D"],
+    itaPtCond := some (ItaPtCond.fact .isQualifyingDispositionS107_4_1) }
 
 def rule_ITA_107_4_QD_3_ATTR : Rule :=
   { id := "ITA-107.4-QD-3-ATTR",
@@ -2830,7 +2988,8 @@ def rule_ITA_107_4_QD_3_ATTR : Rule :=
     quote := "if the property was depreciable property of a prescribed class of the transferor and its capital cost to the transferor exceeds the cost at which the transferee trust is deemed by this subsection to have acquired the property",
     formula := none,
     amounts := [("taxable Canadian property carryover window in months", ⟨60, 1⟩)],
-    defLinks := ["ITA-107.4-QD-1", "ITA-107.4-QD-3-B", "ITA-107-3.1", "ITA-107-2"] }
+    defLinks := ["ITA-107.4-QD-1", "ITA-107.4-QD-3-B", "ITA-107-3.1", "ITA-107-2"],
+    itaPtCond := some (ItaPtCond.fact .isQualifyingDispositionS107_4_1) }
 
 def rule_ITA_107_4_QD_3_INT : Rule :=
   { id := "ITA-107.4-QD-3-INT",
@@ -2849,7 +3008,8 @@ def rule_ITA_107_4_QD_3_INT : Rule :=
     quote := "if the transferor is a trust and a taxpayer disposes of all or part of a capital interest in the transferor because of the qualifying disposition",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-107.4-QD-1", "ITA-107.4-QD-3-B", "ITA-107-1-C", "ITA-107-1-D", "ITA-108-1-CI", "ITA-108-1-II"] }
+    defLinks := ["ITA-107.4-QD-1", "ITA-107.4-QD-3-B", "ITA-107-1-C", "ITA-107-1-D", "ITA-108-1-CI", "ITA-108-1-II"],
+    itaPtCond := some (ItaPtCond.fact .isQualifyingDispositionS107_4_1) }
 
 def rule_ITA_107_4_QD_4 : Rule :=
   { id := "ITA-107.4-QD-4",
@@ -2865,7 +3025,8 @@ def rule_ITA_107_4_QD_4 : Rule :=
     quote := "Where (a) a particular capital interest in a trust is held by a beneficiary at any time, (b) the particular interest is vested indefeasibly at that time",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-CI", "ITA-108-1-TRUST", "ITA-108-1-BEN"] }
+    defLinks := ["ITA-108-1-CI", "ITA-108-1-TRUST", "ITA-108-1-BEN"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .capitalInterestVestedIndefeasibly) (ItaPtCond.not (ItaPtCond.fact .isS108_1ParaAToE1Trust))) (ItaPtCond.not (ItaPtCond.fact .interestsOrdinarilyDisposedAtNetAssetFmv))) }
 
 def rule_ITA_108_1_ACCINC : Rule :=
   { id := "ITA-108-1-ACCINC",
@@ -2881,7 +3042,8 @@ def rule_ITA_108_1_ACCINC : Rule :=
     quote := "accumulating income of a trust for a taxation year means the amount that would be the income of the trust for the year if that amount were computed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .computingTrustAccumulatingIncome) }
 
 def rule_ITA_108_1_BEN : Rule :=
   { id := "ITA-108-1-BEN",
@@ -2909,7 +3071,8 @@ def rule_ITA_108_1_CI : Rule :=
     quote := "capital interest of a taxpayer in a trust means all rights of the taxpayer as a beneficiary under the trust, and after 1999 includes a right",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN", "ITA-108-1-II"] }
+    defLinks := ["ITA-108-1-BEN", "ITA-108-1-II"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.or (ItaPtCond.fact .isBeneficiaryRightUnderTrust) (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearGt 1999) (ItaPtCond.fact .isRightToEnforcePayment)) (ItaPtCond.not (ItaPtCond.fact .acquiredPre2000AndDisposedPre200003)))) (ItaPtCond.not (ItaPtCond.fact .isIncomeInterestInTrust))) }
 
 def rule_ITA_108_1_CA : Rule :=
   { id := "ITA-108-1-CA",
@@ -2929,7 +3092,8 @@ def rule_ITA_108_1_CA : Rule :=
     quote := "cost amount to a taxpayer at any time of a capital interest or part of it, as the case may be, in a trust, means (notwithstanding subsection 248(1)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-CI"] }
+    defLinks := ["ITA-108-1-CI"],
+    itaPtCond := some (ItaPtCond.not (ItaPtCond.fact .forS107_3_1Or107_4OrForeignAffiliateTrust)) }
 
 def rule_ITA_108_1_EO : Rule :=
   { id := "ITA-108-1-EO",
@@ -2943,7 +3107,8 @@ def rule_ITA_108_1_EO : Rule :=
     quote := "eligible offset at any time of a taxpayer in respect of all or part of the taxpayer’s capital interest in a trust is the portion of any debt or obligation that is assumed by the taxpayer",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-CI"] }
+    defLinks := ["ITA-108-1-CI"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .assumedDebtApplicableToDistributedProperty) (ItaPtCond.fact .distributionConditionalOnDebtAssumption)) }
 
 def rule_ITA_108_1_ETCG : Rule :=
   { id := "ITA-108-1-ETCG",
@@ -2957,7 +3122,8 @@ def rule_ITA_108_1_ETCG : Rule :=
     quote := "eligible taxable capital gains, of a trust for a taxation year, means the lesser of (a) its annual gains limit (within the meaning assigned by subsection 110.6(1)) for the year, and (b) the amount determined by the formula",
     formula := some (Expr.lesser (Expr.var "trustAnnualGainsLimit") (Expr.excess (Expr.var "trustCumulativeGainsLimit") (Expr.var "prior104_21_2Designations"))),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .computingEligibleTaxableCapitalGains) }
 
 def rule_ITA_108_1_EXCL : Rule :=
   { id := "ITA-108-1-EXCL",
@@ -2971,7 +3137,8 @@ def rule_ITA_108_1_EXCL : Rule :=
     quote := "excluded property , of a trust, means property owned by the trust at, and distributed by the trust after, the end of 2016",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .ownedByTrustAtEndOf2016AndDistributedAfter2016) (ItaPtCond.not (ItaPtCond.fact .isEligiblePrTrustUnderS54c1Iii1Post2016))) (ItaPtCond.fact .wouldQualifyAsPrincipalResidenceIgnoringIii1)) }
 
 def rule_ITA_108_1_EXEMPT : Rule :=
   { id := "ITA-108-1-EXEMPT",
@@ -2999,7 +3166,8 @@ def rule_ITA_108_1_II : Rule :=
     quote := "income interest of a taxpayer in a trust means a right (whether immediate or future and whether absolute or contingent) of the taxpayer as a beneficiary under a personal trust to, or to receive, all or any part of the income of the trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-BEN", "ITA-108-3"] }
+    defLinks := ["ITA-108-1-BEN", "ITA-108-3"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isPersonalTrust) (ItaPtCond.or (ItaPtCond.fact .isBeneficiaryRightToIncomeUnderPersonalTrust) (ItaPtCond.and (ItaPtCond.and (ItaPtCond.yearGt 1999) (ItaPtCond.fact .isRightToEnforcePayment)) (ItaPtCond.not (ItaPtCond.fact .acquiredPre2000AndDisposedPre200003))))) }
 
 def rule_ITA_108_1_IVT : Rule :=
   { id := "ITA-108-1-IVT",
@@ -3027,7 +3195,8 @@ def rule_ITA_108_1_PRE72 : Rule :=
     quote := "pre-1972 spousal trust at a particular time means a trust that was (a) created by the will of a taxpayer who died before 1972, or (b) created before June 18, 1971 by a taxpayer during the taxpayer’s lifetime",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-3", "ITA-108-4"] }
+    defLinks := ["ITA-108-3", "ITA-108-4"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.or (ItaPtCond.fact .createdByWillOfPre1972Decedent) (ItaPtCond.fact .createdInterVivosPre19710618)) (ItaPtCond.fact .spouseExclusiveIncomeAndNoOtherUseThroughoutPeriod)) }
 
 def rule_ITA_108_1_PBEN : Rule :=
   { id := "ITA-108-1-PBEN",
@@ -3041,7 +3210,8 @@ def rule_ITA_108_1_PBEN : Rule :=
     quote := "preferred beneficiary under a trust for a particular taxation year of the trust means a beneficiary under the trust at the end of the particular year who is resident in Canada at that time if",
     formula := none,
     amounts := [("minimum age for infirm dependant limb (a)(ii)", ⟨18, 1⟩)],
-    defLinks := ["ITA-108-1-BEN", "ITA-108-1-SET"] }
+    defLinks := ["ITA-108-1-BEN", "ITA-108-1-SET"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .beneficiaryAtTrustYearEndResidentInCanada) (ItaPtCond.or (ItaPtCond.fact .isDtcEligibleS118_3) (ItaPtCond.and (ItaPtCond.and (ItaPtCond.ageGe 18) (ItaPtCond.fact .isInfirmDependantS118_6)) (ItaPtCond.fact .pre104_14IncomeLeS118_1_1F)))) (ItaPtCond.fact .isSettlorOrQualifyingFamilyMember)) }
 
 def rule_ITA_108_1_SET : Rule :=
   { id := "ITA-108-1-SET",
@@ -3055,7 +3225,8 @@ def rule_ITA_108_1_SET : Rule :=
     quote := "settlor , (a) in relation to a testamentary trust, means the individual referred to in the definition testamentary trust in this subsection, and (b) in relation to an inter vivos trust",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-TT", "ITA-108-1-IVT"] }
+    defLinks := ["ITA-108-1-TT", "ITA-108-1-IVT"],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.or (ItaPtCond.fact .isTestamentaryTrust) (ItaPtCond.fact .soleCreatorContributedMajorityFmv)) (ItaPtCond.fact .jointSpouseClpCreatorsContributedMajorityFmv)) }
 
 def rule_ITA_108_1_TT : Rule :=
   { id := "ITA-108-1-TT",
@@ -3069,7 +3240,8 @@ def rule_ITA_108_1_TT : Rule :=
     quote := "testamentary trust , in a taxation year, means a trust that arose on and as a consequence of the death of an individual (including a trust referred to in subsection 248(9.1)), other than",
     formula := none,
     amounts := [("settlement / estate-payment window in months (para. (d)(iii)-(iv))", ⟨12, 1⟩)],
-    defLinks := ["ITA-108-1.1"] }
+    defLinks := ["ITA-108-1.1"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .aroseOnAndAsConsequenceOfIndividualDeath) (ItaPtCond.not (ItaPtCond.fact .disqualifiedUnderS108_1TestamentaryTrustAToD))) }
 
 def rule_ITA_108_1_TRUST : Rule :=
   { id := "ITA-108-1-TRUST",
@@ -3083,7 +3255,8 @@ def rule_ITA_108_1_TRUST : Rule :=
     quote := "trust includes an inter vivos trust and a testamentary trust but in subsections 104(4), (5), (5.2), (12), (13.1), (13.2), (14) and (15) and sections 105 to 107 does not include",
     formula := none,
     amounts := [("non-resident beneficiary FMV threshold disqualifying indefeasibly vested trust (> 20%)", ⟨20, 100⟩)],
-    defLinks := ["ITA-108-1-IVT", "ITA-108-1-TT", "ITA-108-2"] }
+    defLinks := ["ITA-108-1-IVT", "ITA-108-1-TT", "ITA-108-2"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.and (ItaPtCond.fact .isInterVivosOrTestamentaryTrust) (ItaPtCond.not (ItaPtCond.and (ItaPtCond.fact .forS104_4To15Or105To107Context) (ItaPtCond.fact .isS108_1ParaAToE1Trust)))) (ItaPtCond.not (ItaPtCond.and (ItaPtCond.fact .forS104_4To15OnlyContext) (ItaPtCond.fact .isS108_1ParaFToHTrust)))) }
 
 def rule_ITA_108_1_1 : Rule :=
   { id := "ITA-108-1.1",
@@ -3097,7 +3270,8 @@ def rule_ITA_108_1_1 : Rule :=
     quote := "For the purpose of the definition testamentary trust in subsection (1), a contribution to a particular trust does not include",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-TT"] }
+    defLinks := ["ITA-108-1-TT"],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.fact .isQualifyingRenovationExpenditureS118_04Or041Or122_92) (ItaPtCond.fact .isDeathYearTaxPaymentUnderS104_13_4bJointElection)) }
 
 def rule_ITA_108_2 : Rule :=
   { id := "ITA-108-2",
@@ -3111,7 +3285,8 @@ def rule_ITA_108_2 : Rule :=
     quote := "For the purposes of this Act, a trust is a unit trust at any particular time if, at that time, it was an inter vivos trust the interest of each beneficiary under which was described by reference to units of the trust",
     formula := none,
     amounts := [("open-end redeemable unit FMV minimum (>= 95%)", ⟨95, 100⟩), ("closed-end qualifying property minimum (>= 80%)", ⟨80, 100⟩), ("closed-end qualifying income minimum (>= 95%)", ⟨95, 100⟩), ("closed-end single-issuer concentration cap (<= 10%)", ⟨10, 100⟩)],
-    defLinks := ["ITA-108-1-IVT"] }
+    defLinks := ["ITA-108-1-IVT"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .isInterVivosUnitTrust) (ItaPtCond.or (ItaPtCond.or (ItaPtCond.pctGe 95) (ItaPtCond.and (ItaPtCond.fact .trustResidentInCanadaThroughoutYear) (ItaPtCond.fact .passiveOrRealEstateUndertakingWithClosedEndTests))) (ItaPtCond.fact .isPre1994GrandfatheredRealEstateUnitTrust))) }
 
 def rule_ITA_108_2_1 : Rule :=
   { id := "ITA-108-2.1",
@@ -3127,7 +3302,8 @@ def rule_ITA_108_2_1 : Rule :=
     quote := "For the purposes of subparagraph (2)(b)(iv), if an amount included in computing the income of a trust is derived from, or from the disposition of, an agreement that can reasonably be considered to have been made by the trust to reduce its risk from fluctuations in interest rates",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-2"] }
+    defLinks := ["ITA-108-2"],
+    itaPtCond := some (ItaPtCond.fact .isInterestRateHedgeOnS108_2bIiiDebt) }
 
 def rule_ITA_108_3 : Rule :=
   { id := "ITA-108-3",
@@ -3141,7 +3317,8 @@ def rule_ITA_108_3 : Rule :=
     quote := "For the purposes of the definition income interest in subsection (1), subclause (c.1)(iii.1)(D)(II) of the definition principal residence in section 54 and the definitions lifetime benefit trust in subsection 60.011(1) and exempt foreign trust in subsection 94(1), the income of a trust is its income computed without reference to the provisions of this Act",
     formula := some (Expr.sub (Expr.var "trustLawIncome") (Expr.var "excludedNonTaxableDividends")),
     amounts := [],
-    defLinks := ["ITA-108-1-II", "ITA-108-1-PRE72"] }
+    defLinks := ["ITA-108-1-II", "ITA-108-1-PRE72"],
+    itaPtCond := some (ItaPtCond.fact .isTrustLawIncomeContext) }
 
 def rule_ITA_108_4 : Rule :=
   { id := "ITA-108-4",
@@ -3157,7 +3334,8 @@ def rule_ITA_108_4 : Rule :=
     quote := "For the purposes of the definition pre-1972 spousal trust in subsection (1), subparagraphs 70(6)(b)(ii) and (6.1)(b)(ii) and paragraphs 73(1.01)(c) and 104(4)(a)",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-108-1-PRE72"] }
+    defLinks := ["ITA-108-1-PRE72"],
+    itaPtCond := some (ItaPtCond.and (ItaPtCond.fact .trustCreatedByTaxpayer) (ItaPtCond.or (ItaPtCond.fact .safeHarbourDeathDutiesOrTrustTaxes) (ItaPtCond.fact .safeHarbourPrincipalResidenceOccupation))) }
 
 def rule_ITA_108_5 : Rule :=
   { id := "ITA-108-5",
@@ -3175,7 +3353,8 @@ def rule_ITA_108_5 : Rule :=
     quote := "Except as otherwise provided in this Part, (a) an amount included in computing the income for a taxation year of a beneficiary of a trust under subsection 104(13) or (14) or section 105",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .beneficiaryIncomeInclusionOrTrustDeductionUnderPartI) }
 
 def rule_ITA_108_6 : Rule :=
   { id := "ITA-108-6",
@@ -3193,7 +3372,8 @@ def rule_ITA_108_6 : Rule :=
     quote := "Where at any time the terms of a trust are varied",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.fact .termsOfTrustVaried) }
 
 def rule_ITA_108_7 : Rule :=
   { id := "ITA-108-7",
@@ -3210,7 +3390,8 @@ def rule_ITA_108_7 : Rule :=
     quote := "For the purposes of paragraph 53(2)(h), subparagraph (c)(i) of the definition exempt amount in subsection 94(1), subsection 107(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaPtCond := some (ItaPtCond.or (ItaPtCond.fact .acquiredSolelyInSatisfactionOfEnforcePaymentRight) (ItaPtCond.fact .allPropertyTransferInterestsAcquiredByOneOrRelatedPersons)) }
 
 def rulesPart1 : List Rule := [rule_ITA_96_1, rule_ITA_96_1_01, rule_ITA_96_1_1, rule_ITA_96_1_11, rule_ITA_96_1_2, rule_ITA_96_1_3, rule_ITA_96_1_4, rule_ITA_96_1_5, rule_ITA_96_1_6, rule_ITA_96_1_7, rule_ITA_96_1_71, rule_ITA_96_1_8, rule_ITA_96_2, rule_ITA_96_2_01, rule_ITA_96_2_1, rule_ITA_96_2_1_F, rule_ITA_96_2_11, rule_ITA_96_2_2, rule_ITA_96_2_3, rule_ITA_96_2_4, rule_ITA_96_2_5, rule_ITA_96_2_6, rule_ITA_96_2_7, rule_ITA_96_3, rule_ITA_96_4, rule_ITA_96_5, rule_ITA_96_5_1, rule_ITA_96_6_A, rule_ITA_96_6_B, rule_ITA_96_7_MIN, rule_ITA_96_7_PAY, rule_ITA_96_8, rule_ITA_96_9, rule_ITA_97_1, rule_ITA_97_2, rule_ITA_97_2_B1, rule_ITA_97_2_B2, rule_ITA_97_3, rule_ITA_97_4, rule_ITA_97_5, rule_ITA_98_1, rule_ITA_98_1_C, rule_ITA_98_2, rule_ITA_98_3, rule_ITA_98_3_C, rule_ITA_98_4, rule_ITA_98_5, rule_ITA_98_5_C, rule_ITA_98_6, rule_ITA_98_7, rule_ITA_98_1_1, rule_ITA_98_1_1_C, rule_ITA_98_1_2, rule_ITA_98_2_DEATH]
 
@@ -3341,6 +3522,693 @@ theorem combo_at_risk_floored_at_zero_when_debt_exceeds_acb : amountEq (atRiskAm
 theorem combo_late_97_2_penalty_exact_cap_at_80_months : amountEq (late97_2Penalty (d 500000) (d 0) (d 80)) (d 8000) = true := by decide
 theorem combo_eligible_taxable_capital_gains_floored_by_s257 : amountEq (evalExpr [("trustAnnualGainsLimit", d 50000), ("trustCumulativeGainsLimit", d 20000), ("prior104_21_2Designations", d 30000)] (ruleFormula rule_ITA_108_1_ETCG)) (d 0) = true := by decide
 theorem combo_fractional_share_cap_200 : amountEq (evalExpr [("fractionalShareFmv", d 350)] (ruleFormula rule_ITA_107_4_QD_2_1)) (d 200) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaPtCond.isSome) = true := by decide
+theorem cond_pt_96_1_pos_1 : evalRuleItaPtCond rule_ITA_96_1 { facts := [.taxpayerIsPartner] } = true := by decide
+theorem cond_pt_96_1_neg_1 : evalRuleItaPtCond rule_ITA_96_1 {} = false := by decide
+theorem cond_pt_96_1_01_pos_1 : evalRuleItaPtCond rule_ITA_96_1_01 { facts := [.taxpayerCeasedToBePartnerInFiscalPeriod] } = true := by decide
+theorem cond_pt_96_1_01_neg_1 : evalRuleItaPtCond rule_ITA_96_1_01 {} = false := by decide
+theorem cond_pt_96_1_1_pos_1 : evalRuleItaPtCond rule_ITA_96_1_1 { facts := [.membersAgreedToAllocateShare, .principalActivityBusinessInCanada, .recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person, .retiringPartnerOfPredecessorWithAllocationAgreement] } = true := by decide
+theorem cond_pt_96_1_1_pos_2 : evalRuleItaPtCond rule_ITA_96_1_1 { facts := [.membersAgreedToAllocateShare, .principalActivityBusinessInCanada, .recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person, .retiringPartnerOfThisPartnership] } = true := by decide
+theorem cond_pt_96_1_1_neg_1 : evalRuleItaPtCond rule_ITA_96_1_1 { facts := [.membersAgreedToAllocateShare, .principalActivityBusinessInCanada, .recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person] } = false := by decide
+theorem cond_pt_96_1_1_neg_2 : evalRuleItaPtCond rule_ITA_96_1_1 { facts := [.membersAgreedToAllocateShare, .principalActivityBusinessInCanada, .retiringPartnerOfPredecessorWithAllocationAgreement] } = false := by decide
+theorem cond_pt_96_1_1_neg_3 : evalRuleItaPtCond rule_ITA_96_1_1 { facts := [.membersAgreedToAllocateShare, .recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person, .retiringPartnerOfPredecessorWithAllocationAgreement] } = false := by decide
+theorem cond_pt_96_1_1_neg_4 : evalRuleItaPtCond rule_ITA_96_1_1 { facts := [.principalActivityBusinessInCanada, .recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person, .retiringPartnerOfPredecessorWithAllocationAgreement] } = false := by decide
+theorem cond_pt_96_1_11_pos_1 : evalRuleItaPtCond rule_ITA_96_1_11 { facts := [.isSiftPartnershipLiableUnderPartIX1] } = true := by decide
+theorem cond_pt_96_1_11_neg_1 : evalRuleItaPtCond rule_ITA_96_1_11 {} = false := by decide
+theorem cond_pt_96_1_2_pos_1 : evalRuleItaPtCond rule_ITA_96_1_2 { facts := [.disposesOfRightInTaxationYear, .hasS96_1_1IncomeShareRight] } = true := by decide
+theorem cond_pt_96_1_2_neg_1 : evalRuleItaPtCond rule_ITA_96_1_2 { facts := [.disposesOfRightInTaxationYear] } = false := by decide
+theorem cond_pt_96_1_2_neg_2 : evalRuleItaPtCond rule_ITA_96_1_2 { facts := [.hasS96_1_1IncomeShareRight] } = false := by decide
+theorem cond_pt_96_1_3_pos_1 : evalRuleItaPtCond rule_ITA_96_1_3 { facts := [.amountIncludedUnderS96_1_1OrS96_1_2] } = true := by decide
+theorem cond_pt_96_1_3_neg_1 : evalRuleItaPtCond rule_ITA_96_1_3 {} = false := by decide
+theorem cond_pt_96_1_4_pos_1 : evalRuleItaPtCond rule_ITA_96_1_4 { facts := [.hasS96_1_1IncomeShareRight] } = true := by decide
+theorem cond_pt_96_1_4_neg_1 : evalRuleItaPtCond rule_ITA_96_1_4 {} = false := by decide
+theorem cond_pt_96_1_5_pos_1 : evalRuleItaPtCond rule_ITA_96_1_5 { facts := [.hasS96_1_1RightAtDeath] } = true := by decide
+theorem cond_pt_96_1_5_neg_1 : evalRuleItaPtCond rule_ITA_96_1_5 {} = false := by decide
+theorem cond_pt_96_1_6_pos_1 : evalRuleItaPtCond rule_ITA_96_1_6 { facts := [.deemedMemberUnderS96_1_1a, .partnershipCarriesOnBusinessInCanada] } = true := by decide
+theorem cond_pt_96_1_6_neg_1 : evalRuleItaPtCond rule_ITA_96_1_6 { facts := [.deemedMemberUnderS96_1_1a] } = false := by decide
+theorem cond_pt_96_1_6_neg_2 : evalRuleItaPtCond rule_ITA_96_1_6 { facts := [.partnershipCarriesOnBusinessInCanada] } = false := by decide
+theorem cond_pt_96_1_7_pos_1 : evalRuleItaPtCond rule_ITA_96_1_7 { facts := [.fiscalPeriodEndsInTaxationYear, .taxpayerIsPartner] } = true := by decide
+theorem cond_pt_96_1_7_neg_1 : evalRuleItaPtCond rule_ITA_96_1_7 { facts := [.fiscalPeriodEndsInTaxationYear] } = false := by decide
+theorem cond_pt_96_1_7_neg_2 : evalRuleItaPtCond rule_ITA_96_1_7 { facts := [.taxpayerIsPartner] } = false := by decide
+theorem cond_pt_96_1_71_pos_1 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsOneHalf, .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates, .fractionCCannotBeDetermined] } = true := by decide
+theorem cond_pt_96_1_71_pos_2 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsThreeFourths, .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates, .fractionCCannotBeDetermined, .periodEndedOrBeganBefore20000228] } = true := by decide
+theorem cond_pt_96_1_71_pos_3 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsTwoThirds, .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates, .fractionCCannotBeDetermined, .periodBeganIn20000228To20001017] } = true := by decide
+theorem cond_pt_96_1_71_neg_1 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsOneHalf, .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates] } = false := by decide
+theorem cond_pt_96_1_71_neg_2 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsOneHalf, .fractionCCannotBeDetermined] } = false := by decide
+theorem cond_pt_96_1_71_neg_3 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsOneHalf, .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates, .fractionCCannotBeDetermined, .periodBeganIn20000228To20001017] } = false := by decide
+theorem cond_pt_96_1_71_neg_4 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsOneHalf, .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates, .fractionCCannotBeDetermined, .periodEndedOrBeganBefore20000228] } = false := by decide
+theorem cond_pt_96_1_71_neg_5 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsThreeFourths, .deemedFractionIsTwoThirds, .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates, .fractionCCannotBeDetermined] } = false := by decide
+theorem cond_pt_96_1_71_neg_6 : evalRuleItaPtCond rule_ITA_96_1_71 { facts := [.deemedFractionIsTwoThirds, .fiscalPeriodEndedBeforeOrIncludes2000TransitionDates, .fractionCCannotBeDetermined, .periodBeganIn20000228To20001017, .periodEndedOrBeganBefore20000228] } = false := by decide
+theorem cond_pt_96_1_8_pos_1 : evalRuleItaPtCond rule_ITA_96_1_8 { facts := [.individualTransferredOrLentPropertyToPerson, .personWasSpecifiedMemberInFiscalPeriod, .propertyOrSubstitutedPropertyIsPartnershipInterest] } = true := by decide
+theorem cond_pt_96_1_8_neg_1 : evalRuleItaPtCond rule_ITA_96_1_8 { facts := [.individualTransferredOrLentPropertyToPerson, .personWasSpecifiedMemberInFiscalPeriod] } = false := by decide
+theorem cond_pt_96_1_8_neg_2 : evalRuleItaPtCond rule_ITA_96_1_8 { facts := [.individualTransferredOrLentPropertyToPerson, .propertyOrSubstitutedPropertyIsPartnershipInterest] } = false := by decide
+theorem cond_pt_96_1_8_neg_3 : evalRuleItaPtCond rule_ITA_96_1_8 { facts := [.personWasSpecifiedMemberInFiscalPeriod, .propertyOrSubstitutedPropertyIsPartnershipInterest] } = false := by decide
+theorem cond_pt_96_2_1_pos_1 : evalRuleItaPtCond rule_ITA_96_2_1 { facts := [.isLimitedPartnerInYear, .lossFromNonFarmingBusinessOrProperty] } = true := by decide
+theorem cond_pt_96_2_1_neg_1 : evalRuleItaPtCond rule_ITA_96_2_1 { facts := [.isLimitedPartnerInYear] } = false := by decide
+theorem cond_pt_96_2_1_neg_2 : evalRuleItaPtCond rule_ITA_96_2_1 { facts := [.lossFromNonFarmingBusinessOrProperty] } = false := by decide
+theorem cond_pt_96_2_1_neg_3 : evalRuleItaPtCond rule_ITA_96_2_1 { facts := [.isLimitedPartnerInYear, .lossFromNonFarmingBusinessOrProperty, .taxpayerIsPartnership] } = false := by decide
+theorem cond_pt_96_2_1_f_pos_1 : evalRuleItaPtCond rule_ITA_96_2_1_F { facts := [.isLimitedPartnerInYear, .lossFromNonFarmingBusinessOrProperty, .taxpayerIsPartnership] } = true := by decide
+theorem cond_pt_96_2_1_f_neg_1 : evalRuleItaPtCond rule_ITA_96_2_1_F { facts := [.isLimitedPartnerInYear, .lossFromNonFarmingBusinessOrProperty] } = false := by decide
+theorem cond_pt_96_2_1_f_neg_2 : evalRuleItaPtCond rule_ITA_96_2_1_F { facts := [.isLimitedPartnerInYear, .taxpayerIsPartnership] } = false := by decide
+theorem cond_pt_96_2_1_f_neg_3 : evalRuleItaPtCond rule_ITA_96_2_1_F { facts := [.lossFromNonFarmingBusinessOrProperty, .taxpayerIsPartnership] } = false := by decide
+theorem cond_pt_96_2_11_pos_1 : evalRuleItaPtCond rule_ITA_96_2_11 { dateYmd := 20180227 } = true := by decide
+theorem cond_pt_96_2_11_neg_1 : evalRuleItaPtCond rule_ITA_96_2_11 { dateYmd := 20180226 } = false := by decide
+theorem cond_pt_96_2_2_pos_1 : evalRuleItaPtCond rule_ITA_96_2_2 { facts := [.isLimitedPartnerAtParticularTime] } = true := by decide
+theorem cond_pt_96_2_2_neg_1 : evalRuleItaPtCond rule_ITA_96_2_2 {} = false := by decide
+theorem cond_pt_96_2_3_pos_1 : evalRuleItaPtCond rule_ITA_96_2_3 { facts := [.acquiredInterestFromNonPartnershipTransferor] } = true := by decide
+theorem cond_pt_96_2_3_neg_1 : evalRuleItaPtCond rule_ITA_96_2_3 {} = false := by decide
+theorem cond_pt_96_2_4_pos_1 : evalRuleItaPtCond rule_ITA_96_2_4 { facts := [.appliesAtTimeOrWithin3YearsAfter, .dispositionArrangementToAvoidS96_2_4] } = true := by decide
+theorem cond_pt_96_2_4_pos_2 : evalRuleItaPtCond rule_ITA_96_2_4 { facts := [.appliesAtTimeOrWithin3YearsAfter, .entitledToS96_2_2dBenefit] } = true := by decide
+theorem cond_pt_96_2_4_pos_3 : evalRuleItaPtCond rule_ITA_96_2_4 { facts := [.appliesAtTimeOrWithin3YearsAfter, .existenceReasonLimitingLiabilityNotEffectiveBusiness] } = true := by decide
+theorem cond_pt_96_2_4_pos_4 : evalRuleItaPtCond rule_ITA_96_2_4 { facts := [.appliesAtTimeOrWithin3YearsAfter, .liabilityLimitedByGoverningLaw] } = true := by decide
+theorem cond_pt_96_2_4_neg_1 : evalRuleItaPtCond rule_ITA_96_2_4 { facts := [.appliesAtTimeOrWithin3YearsAfter] } = false := by decide
+theorem cond_pt_96_2_4_neg_2 : evalRuleItaPtCond rule_ITA_96_2_4 { facts := [.dispositionArrangementToAvoidS96_2_4] } = false := by decide
+theorem cond_pt_96_2_4_neg_3 : evalRuleItaPtCond rule_ITA_96_2_4 { facts := [.appliesAtTimeOrWithin3YearsAfter, .isExemptPartnershipInterestS96_2_5, .liabilityLimitedByGoverningLaw] } = false := by decide
+theorem cond_pt_96_2_4_neg_4 : evalRuleItaPtCond rule_ITA_96_2_4 { facts := [.appliesAtTimeOrWithin3YearsAfter, .liabilityLimitedByGoverningLaw, .llpShieldOnlyForOthersFault] } = false := by decide
+theorem cond_pt_96_2_5_pos_1 : evalRuleItaPtCond rule_ITA_96_2_5 { facts := [.activeBusinessOrRentalSinceBefore19860226] } = true := by decide
+theorem cond_pt_96_2_5_pos_2 : evalRuleItaPtCond rule_ITA_96_2_5 { facts := [.isPrescribedPartnershipInterest] } = true := by decide
+theorem cond_pt_96_2_5_pos_3 : evalRuleItaPtCond rule_ITA_96_2_5 { facts := [.activeBusinessOrRentalSinceBefore19860226, .meetsS96_2_5SafeHarbourAToC, .substantialPost19860225CapitalOrDebtIncrease] } = true := by decide
+theorem cond_pt_96_2_5_neg_1 : evalRuleItaPtCond rule_ITA_96_2_5 {} = false := by decide
+theorem cond_pt_96_2_5_neg_2 : evalRuleItaPtCond rule_ITA_96_2_5 { facts := [.activeBusinessOrRentalSinceBefore19860226, .substantialPost19860225CapitalOrDebtIncrease] } = false := by decide
+theorem cond_pt_96_2_6_pos_1 : evalRuleItaPtCond rule_ITA_96_2_6 { facts := [.amountOwingRepaid, .partOfSeriesOfLoansAndRepayments] } = true := by decide
+theorem cond_pt_96_2_6_neg_1 : evalRuleItaPtCond rule_ITA_96_2_6 { facts := [.amountOwingRepaid] } = false := by decide
+theorem cond_pt_96_2_6_neg_2 : evalRuleItaPtCond rule_ITA_96_2_6 { facts := [.partOfSeriesOfLoansAndRepayments] } = false := by decide
+theorem cond_pt_96_2_7_pos_1 : evalRuleItaPtCond rule_ITA_96_2_7 { facts := [.partOfSeriesOfLoansAndRepayments, .partnershipOrNonArmsLengthMakesLoanOrRepaysCapital, .taxpayerContributedCapitalToPartnership] } = true := by decide
+theorem cond_pt_96_2_7_neg_1 : evalRuleItaPtCond rule_ITA_96_2_7 { facts := [.partOfSeriesOfLoansAndRepayments, .partnershipOrNonArmsLengthMakesLoanOrRepaysCapital] } = false := by decide
+theorem cond_pt_96_2_7_neg_2 : evalRuleItaPtCond rule_ITA_96_2_7 { facts := [.partOfSeriesOfLoansAndRepayments, .taxpayerContributedCapitalToPartnership] } = false := by decide
+theorem cond_pt_96_2_7_neg_3 : evalRuleItaPtCond rule_ITA_96_2_7 { facts := [.partnershipOrNonArmsLengthMakesLoanOrRepaysCapital, .taxpayerContributedCapitalToPartnership] } = false := by decide
+theorem cond_pt_96_3_pos_1 : evalRuleItaPtCond rule_ITA_96_3 { facts := [.executedOnBehalfOfAllFiscalPeriodMembers, .isEnumeratedPartnershipElectionS96_3, .taxpayerHasAuthorityToActForPartnership, .taxpayerIsPartner] } = true := by decide
+theorem cond_pt_96_3_neg_1 : evalRuleItaPtCond rule_ITA_96_3 { facts := [.executedOnBehalfOfAllFiscalPeriodMembers, .isEnumeratedPartnershipElectionS96_3, .taxpayerHasAuthorityToActForPartnership] } = false := by decide
+theorem cond_pt_96_3_neg_2 : evalRuleItaPtCond rule_ITA_96_3 { facts := [.executedOnBehalfOfAllFiscalPeriodMembers, .isEnumeratedPartnershipElectionS96_3, .taxpayerIsPartner] } = false := by decide
+theorem cond_pt_96_3_neg_3 : evalRuleItaPtCond rule_ITA_96_3 { facts := [.executedOnBehalfOfAllFiscalPeriodMembers, .taxpayerHasAuthorityToActForPartnership, .taxpayerIsPartner] } = false := by decide
+theorem cond_pt_96_3_neg_4 : evalRuleItaPtCond rule_ITA_96_3 { facts := [.isEnumeratedPartnershipElectionS96_3, .taxpayerHasAuthorityToActForPartnership, .taxpayerIsPartner] } = false := by decide
+theorem cond_pt_96_4_pos_1 : evalRuleItaPtCond rule_ITA_96_4 { facts := [.isS97_2OrS98_3Election] } = true := by decide
+theorem cond_pt_96_4_neg_1 : evalRuleItaPtCond rule_ITA_96_4 {} = false := by decide
+theorem cond_pt_96_5_pos_1 : evalRuleItaPtCond rule_ITA_96_5 { facts := [.isS97_2OrS98_3Election, .madeInPrescribedForm, .penaltyEstimatePaidWhenMade], dateYmd := 19740507, months := 36 } = true := by decide
+theorem cond_pt_96_5_neg_1 : evalRuleItaPtCond rule_ITA_96_5 { facts := [.isS97_2OrS98_3Election, .madeInPrescribedForm], dateYmd := 19740507, months := 36 } = false := by decide
+theorem cond_pt_96_5_neg_2 : evalRuleItaPtCond rule_ITA_96_5 { facts := [.isS97_2OrS98_3Election, .penaltyEstimatePaidWhenMade], dateYmd := 19740507, months := 36 } = false := by decide
+theorem cond_pt_96_5_neg_3 : evalRuleItaPtCond rule_ITA_96_5 { facts := [.madeInPrescribedForm, .penaltyEstimatePaidWhenMade], dateYmd := 19740507, months := 36 } = false := by decide
+theorem cond_pt_96_5_neg_4 : evalRuleItaPtCond rule_ITA_96_5 { facts := [.isS97_2OrS98_3Election, .madeInPrescribedForm, .penaltyEstimatePaidWhenMade], dateYmd := 19740506, months := 36 } = false := by decide
+theorem cond_pt_96_5_neg_5 : evalRuleItaPtCond rule_ITA_96_5 { facts := [.isS97_2OrS98_3Election, .madeInPrescribedForm, .penaltyEstimatePaidWhenMade], dateYmd := 19740507, months := 37 } = false := by decide
+theorem cond_pt_96_5_neg_6 : evalRuleItaPtCond rule_ITA_96_5 { facts := [.isS97_2OrS98_3Election, .madeByS96_4Deadline, .madeInPrescribedForm, .penaltyEstimatePaidWhenMade], dateYmd := 19740507, months := 36 } = false := by decide
+theorem cond_pt_96_5_1_pos_1 : evalRuleItaPtCond rule_ITA_96_5_1 { facts := [.isAmendmentOfS97_2Election, .madeInPrescribedForm, .ministerConsidersJustAndEquitable, .penaltyEstimatePaidWhenMade], months := 37 } = true := by decide
+theorem cond_pt_96_5_1_pos_2 : evalRuleItaPtCond rule_ITA_96_5_1 { facts := [.isS97_2OrS98_3Election, .madeInPrescribedForm, .ministerConsidersJustAndEquitable, .penaltyEstimatePaidWhenMade], months := 37 } = true := by decide
+theorem cond_pt_96_5_1_neg_1 : evalRuleItaPtCond rule_ITA_96_5_1 { facts := [.isAmendmentOfS97_2Election, .madeInPrescribedForm, .ministerConsidersJustAndEquitable], months := 37 } = false := by decide
+theorem cond_pt_96_5_1_neg_2 : evalRuleItaPtCond rule_ITA_96_5_1 { facts := [.isAmendmentOfS97_2Election, .madeInPrescribedForm, .penaltyEstimatePaidWhenMade], months := 37 } = false := by decide
+theorem cond_pt_96_5_1_neg_3 : evalRuleItaPtCond rule_ITA_96_5_1 { facts := [.isAmendmentOfS97_2Election, .ministerConsidersJustAndEquitable, .penaltyEstimatePaidWhenMade], months := 37 } = false := by decide
+theorem cond_pt_96_5_1_neg_4 : evalRuleItaPtCond rule_ITA_96_5_1 { facts := [.madeInPrescribedForm, .ministerConsidersJustAndEquitable, .penaltyEstimatePaidWhenMade], months := 37 } = false := by decide
+theorem cond_pt_96_5_1_neg_5 : evalRuleItaPtCond rule_ITA_96_5_1 { facts := [.isS97_2OrS98_3Election, .madeInPrescribedForm, .ministerConsidersJustAndEquitable, .penaltyEstimatePaidWhenMade], months := 36 } = false := by decide
+theorem cond_pt_96_6_a_pos_1 : evalRuleItaPtCond rule_ITA_96_6_A { facts := [.isLateOrAmendedS97_2ElectionUnderS96_5Or5_1] } = true := by decide
+theorem cond_pt_96_6_a_neg_1 : evalRuleItaPtCond rule_ITA_96_6_A {} = false := by decide
+theorem cond_pt_96_6_b_pos_1 : evalRuleItaPtCond rule_ITA_96_6_B { facts := [.isLateS98_3ElectionUnderS96_5Or5_1] } = true := by decide
+theorem cond_pt_96_6_b_neg_1 : evalRuleItaPtCond rule_ITA_96_6_B {} = false := by decide
+theorem cond_pt_96_7_min_pos_1 : evalRuleItaPtCond rule_ITA_96_7_MIN { facts := [.isLateOrAmendedS97_2ElectionUnderS96_5Or5_1] } = true := by decide
+theorem cond_pt_96_7_min_pos_2 : evalRuleItaPtCond rule_ITA_96_7_MIN { facts := [.isLateS98_3ElectionUnderS96_5Or5_1] } = true := by decide
+theorem cond_pt_96_7_min_neg_1 : evalRuleItaPtCond rule_ITA_96_7_MIN {} = false := by decide
+theorem cond_pt_96_7_pay_pos_1 : evalRuleItaPtCond rule_ITA_96_7_PAY { facts := [.penaltyAssessedUnderS96_7] } = true := by decide
+theorem cond_pt_96_7_pay_neg_1 : evalRuleItaPtCond rule_ITA_96_7_PAY {} = false := by decide
+theorem cond_pt_96_8_pos_1 : evalRuleItaPtCond rule_ITA_96_8 { facts := [.canadianResidentBecomesPartnerOrMemberBecomesResident, .noMemberResidentInCanadaImmediatelyBefore] } = true := by decide
+theorem cond_pt_96_8_neg_1 : evalRuleItaPtCond rule_ITA_96_8 { facts := [.canadianResidentBecomesPartnerOrMemberBecomesResident] } = false := by decide
+theorem cond_pt_96_8_neg_2 : evalRuleItaPtCond rule_ITA_96_8 { facts := [.noMemberResidentInCanadaImmediatelyBefore] } = false := by decide
+theorem cond_pt_96_9_pos_1 : evalRuleItaPtCond rule_ITA_96_9 { facts := [.mainReasonPartnerResidentInCanadaIsAvoidS96_8] } = true := by decide
+theorem cond_pt_96_9_pos_2 : evalRuleItaPtCond rule_ITA_96_9 { facts := [.upperTierPartnershipIsMemberOfLowerTierPartnership] } = true := by decide
+theorem cond_pt_96_9_neg_1 : evalRuleItaPtCond rule_ITA_96_9 {} = false := by decide
+theorem cond_pt_97_1_pos_1 : evalRuleItaPtCond rule_ITA_97_1 { facts := [.transferorIsPartnerImmediatelyAfter], year := 1972 } = true := by decide
+theorem cond_pt_97_1_neg_1 : evalRuleItaPtCond rule_ITA_97_1 { year := 1972 } = false := by decide
+theorem cond_pt_97_1_neg_2 : evalRuleItaPtCond rule_ITA_97_1 { facts := [.transferorIsPartnerImmediatelyAfter], year := 1971 } = false := by decide
+theorem cond_pt_97_2_pos_1 : evalRuleItaPtCond rule_ITA_97_2 { facts := [.allMembersJointlyElectTimelyS96_4, .isCanadianPartnershipImmediatelyAfter, .isCapitalOrResourcePropertyOrInventory, .transferorIsPartnerImmediatelyAfter] } = true := by decide
+theorem cond_pt_97_2_neg_1 : evalRuleItaPtCond rule_ITA_97_2 { facts := [.allMembersJointlyElectTimelyS96_4, .isCanadianPartnershipImmediatelyAfter, .isCapitalOrResourcePropertyOrInventory] } = false := by decide
+theorem cond_pt_97_2_neg_2 : evalRuleItaPtCond rule_ITA_97_2 { facts := [.allMembersJointlyElectTimelyS96_4, .isCanadianPartnershipImmediatelyAfter, .transferorIsPartnerImmediatelyAfter] } = false := by decide
+theorem cond_pt_97_2_neg_3 : evalRuleItaPtCond rule_ITA_97_2 { facts := [.allMembersJointlyElectTimelyS96_4, .isCapitalOrResourcePropertyOrInventory, .transferorIsPartnerImmediatelyAfter] } = false := by decide
+theorem cond_pt_97_2_neg_4 : evalRuleItaPtCond rule_ITA_97_2 { facts := [.isCanadianPartnershipImmediatelyAfter, .isCapitalOrResourcePropertyOrInventory, .transferorIsPartnerImmediatelyAfter] } = false := by decide
+theorem cond_pt_97_2_neg_5 : evalRuleItaPtCond rule_ITA_97_2 { facts := [.allMembersJointlyElectTimelyS96_4, .isCanadianPartnershipImmediatelyAfter, .isCapitalOrResourcePropertyOrInventory, .isExcludedS10_1EligibleDerivative, .transferorIsPartnerImmediatelyAfter] } = false := by decide
+theorem cond_pt_97_2_b1_pos_1 : evalRuleItaPtCond rule_ITA_97_2_B1 { facts := [.validS97_2ElectionApplies] } = true := by decide
+theorem cond_pt_97_2_b1_neg_1 : evalRuleItaPtCond rule_ITA_97_2_B1 {} = false := by decide
+theorem cond_pt_97_2_b2_pos_1 : evalRuleItaPtCond rule_ITA_97_2_B2 { facts := [.validS97_2ElectionApplies] } = true := by decide
+theorem cond_pt_97_2_b2_neg_1 : evalRuleItaPtCond rule_ITA_97_2_B2 {} = false := by decide
+theorem cond_pt_97_3_pos_1 : evalRuleItaPtCond rule_ITA_97_3 { facts := [.dispositionAfterSubsidiaryControlAcquisition, .propertyIs88_1dClauseAToCOrHoldingPartnership, .seriesIncludesControlAcqWindUpAnd88_1dBump, .subsidiaryIsOrHoldsInterestInTaxpayer] } = true := by decide
+theorem cond_pt_97_3_neg_1 : evalRuleItaPtCond rule_ITA_97_3 { facts := [.dispositionAfterSubsidiaryControlAcquisition, .propertyIs88_1dClauseAToCOrHoldingPartnership, .seriesIncludesControlAcqWindUpAnd88_1dBump] } = false := by decide
+theorem cond_pt_97_3_neg_2 : evalRuleItaPtCond rule_ITA_97_3 { facts := [.dispositionAfterSubsidiaryControlAcquisition, .propertyIs88_1dClauseAToCOrHoldingPartnership, .subsidiaryIsOrHoldsInterestInTaxpayer] } = false := by decide
+theorem cond_pt_97_3_neg_3 : evalRuleItaPtCond rule_ITA_97_3 { facts := [.dispositionAfterSubsidiaryControlAcquisition, .seriesIncludesControlAcqWindUpAnd88_1dBump, .subsidiaryIsOrHoldsInterestInTaxpayer] } = false := by decide
+theorem cond_pt_97_3_neg_4 : evalRuleItaPtCond rule_ITA_97_3 { facts := [.propertyIs88_1dClauseAToCOrHoldingPartnership, .seriesIncludesControlAcqWindUpAnd88_1dBump, .subsidiaryIsOrHoldsInterestInTaxpayer] } = false := by decide
+theorem cond_pt_97_4_pos_1 : evalRuleItaPtCond rule_ITA_97_4 { facts := [.capitalCostExceedsProceedsOfDisposition, .isDepreciableProperty, .validS97_2ElectionApplies] } = true := by decide
+theorem cond_pt_97_4_neg_1 : evalRuleItaPtCond rule_ITA_97_4 { facts := [.capitalCostExceedsProceedsOfDisposition, .isDepreciableProperty] } = false := by decide
+theorem cond_pt_97_4_neg_2 : evalRuleItaPtCond rule_ITA_97_4 { facts := [.capitalCostExceedsProceedsOfDisposition, .validS97_2ElectionApplies] } = false := by decide
+theorem cond_pt_97_4_neg_3 : evalRuleItaPtCond rule_ITA_97_4 { facts := [.isDepreciableProperty, .validS97_2ElectionApplies] } = false := by decide
+theorem cond_pt_97_5_pos_1 : evalRuleItaPtCond rule_ITA_97_5 { facts := [.capitalCostExceedsProceedsOfDisposition, .costIncludedInS8_1rOrSToolDeduction, .isDepreciableProperty, .transferorIsIndividual, .validS97_2ElectionApplies] } = true := by decide
+theorem cond_pt_97_5_neg_1 : evalRuleItaPtCond rule_ITA_97_5 { facts := [.capitalCostExceedsProceedsOfDisposition, .costIncludedInS8_1rOrSToolDeduction, .isDepreciableProperty, .transferorIsIndividual] } = false := by decide
+theorem cond_pt_97_5_neg_2 : evalRuleItaPtCond rule_ITA_97_5 { facts := [.capitalCostExceedsProceedsOfDisposition, .costIncludedInS8_1rOrSToolDeduction, .isDepreciableProperty, .validS97_2ElectionApplies] } = false := by decide
+theorem cond_pt_97_5_neg_3 : evalRuleItaPtCond rule_ITA_97_5 { facts := [.capitalCostExceedsProceedsOfDisposition, .costIncludedInS8_1rOrSToolDeduction, .transferorIsIndividual, .validS97_2ElectionApplies] } = false := by decide
+theorem cond_pt_97_5_neg_4 : evalRuleItaPtCond rule_ITA_97_5 { facts := [.capitalCostExceedsProceedsOfDisposition, .isDepreciableProperty, .transferorIsIndividual, .validS97_2ElectionApplies] } = false := by decide
+theorem cond_pt_97_5_neg_5 : evalRuleItaPtCond rule_ITA_97_5 { facts := [.costIncludedInS8_1rOrSToolDeduction, .isDepreciableProperty, .transferorIsIndividual, .validS97_2ElectionApplies] } = false := by decide
+theorem cond_pt_98_1_pos_1 : evalRuleItaPtCond rule_ITA_98_1 { facts := [.allPropertyNotYetDistributed, .partnershipWouldCeaseToExist], year := 1972 } = true := by decide
+theorem cond_pt_98_1_neg_1 : evalRuleItaPtCond rule_ITA_98_1 { facts := [.allPropertyNotYetDistributed], year := 1972 } = false := by decide
+theorem cond_pt_98_1_neg_2 : evalRuleItaPtCond rule_ITA_98_1 { facts := [.partnershipWouldCeaseToExist], year := 1972 } = false := by decide
+theorem cond_pt_98_1_neg_3 : evalRuleItaPtCond rule_ITA_98_1 { facts := [.allPropertyNotYetDistributed, .partnershipWouldCeaseToExist], year := 1971 } = false := by decide
+theorem cond_pt_98_1_c_pos_1 : evalRuleItaPtCond rule_ITA_98_1_C { facts := [.atEndOfPartnershipFiscalPeriod, .partnershipContinuedUnderS98_1, .s53_2DeductionsExceedCostPlusS53_1Additions] } = true := by decide
+theorem cond_pt_98_1_c_neg_1 : evalRuleItaPtCond rule_ITA_98_1_C { facts := [.atEndOfPartnershipFiscalPeriod, .partnershipContinuedUnderS98_1] } = false := by decide
+theorem cond_pt_98_1_c_neg_2 : evalRuleItaPtCond rule_ITA_98_1_C { facts := [.atEndOfPartnershipFiscalPeriod, .s53_2DeductionsExceedCostPlusS53_1Additions] } = false := by decide
+theorem cond_pt_98_1_c_neg_3 : evalRuleItaPtCond rule_ITA_98_1_C { facts := [.partnershipContinuedUnderS98_1, .s53_2DeductionsExceedCostPlusS53_1Additions] } = false := by decide
+theorem cond_pt_98_2_pos_1 : evalRuleItaPtCond rule_ITA_98_2 { facts := [.acquiringTaxpayerWasPartnerImmediatelyBefore], year := 1972 } = true := by decide
+theorem cond_pt_98_2_neg_1 : evalRuleItaPtCond rule_ITA_98_2 { year := 1972 } = false := by decide
+theorem cond_pt_98_2_neg_2 : evalRuleItaPtCond rule_ITA_98_2 { facts := [.acquiringTaxpayerWasPartnerImmediatelyBefore], year := 1971 } = false := by decide
+theorem cond_pt_98_3_pos_1 : evalRuleItaPtCond rule_ITA_98_3 { facts := [.allMembersJointlyElectTimelyS96_4, .allPropertyDistributedToFormerMembersEqually, .canadianPartnershipCeasesToExist], year := 1972 } = true := by decide
+theorem cond_pt_98_3_neg_1 : evalRuleItaPtCond rule_ITA_98_3 { facts := [.allMembersJointlyElectTimelyS96_4, .allPropertyDistributedToFormerMembersEqually], year := 1972 } = false := by decide
+theorem cond_pt_98_3_neg_2 : evalRuleItaPtCond rule_ITA_98_3 { facts := [.allMembersJointlyElectTimelyS96_4, .canadianPartnershipCeasesToExist], year := 1972 } = false := by decide
+theorem cond_pt_98_3_neg_3 : evalRuleItaPtCond rule_ITA_98_3 { facts := [.allPropertyDistributedToFormerMembersEqually, .canadianPartnershipCeasesToExist], year := 1972 } = false := by decide
+theorem cond_pt_98_3_neg_4 : evalRuleItaPtCond rule_ITA_98_3 { facts := [.allMembersJointlyElectTimelyS96_4, .allPropertyDistributedToFormerMembersEqually, .canadianPartnershipCeasesToExist], year := 1971 } = false := by decide
+theorem cond_pt_98_3_neg_5 : evalRuleItaPtCond rule_ITA_98_3 { facts := [.allMembersJointlyElectTimelyS96_4, .allPropertyDistributedToFormerMembersEqually, .canadianPartnershipCeasesToExist, .s85_3Applies], year := 1972 } = false := by decide
+theorem cond_pt_98_3_neg_6 : evalRuleItaPtCond rule_ITA_98_3 { facts := [.allMembersJointlyElectTimelyS96_4, .allPropertyDistributedToFormerMembersEqually, .canadianPartnershipCeasesToExist, .s98_5Applies], year := 1972 } = false := by decide
+theorem cond_pt_98_3_c_pos_1 : evalRuleItaPtCond rule_ITA_98_3_C { facts := [.isNonDepreciableCapitalProperty, .s98_3RolloverApplies] } = true := by decide
+theorem cond_pt_98_3_c_neg_1 : evalRuleItaPtCond rule_ITA_98_3_C { facts := [.isNonDepreciableCapitalProperty] } = false := by decide
+theorem cond_pt_98_3_c_neg_2 : evalRuleItaPtCond rule_ITA_98_3_C { facts := [.s98_3RolloverApplies] } = false := by decide
+theorem cond_pt_98_4_pos_1 : evalRuleItaPtCond rule_ITA_98_4 { facts := [.s85_3Applies] } = true := by decide
+theorem cond_pt_98_4_pos_2 : evalRuleItaPtCond rule_ITA_98_4 { facts := [.s98_5Applies] } = true := by decide
+theorem cond_pt_98_4_neg_1 : evalRuleItaPtCond rule_ITA_98_4 {} = false := by decide
+theorem cond_pt_98_5_pos_1 : evalRuleItaPtCond rule_ITA_98_5 { facts := [.canadianPartnershipCeasesToExist, .proprietorContinuesUsingReceivedPartnershipProperty, .singleFormerMemberCarriesOnBusinessAlone], months := 3, year := 1972 } = true := by decide
+theorem cond_pt_98_5_neg_1 : evalRuleItaPtCond rule_ITA_98_5 { facts := [.canadianPartnershipCeasesToExist, .proprietorContinuesUsingReceivedPartnershipProperty], months := 3, year := 1972 } = false := by decide
+theorem cond_pt_98_5_neg_2 : evalRuleItaPtCond rule_ITA_98_5 { facts := [.canadianPartnershipCeasesToExist, .singleFormerMemberCarriesOnBusinessAlone], months := 3, year := 1972 } = false := by decide
+theorem cond_pt_98_5_neg_3 : evalRuleItaPtCond rule_ITA_98_5 { facts := [.proprietorContinuesUsingReceivedPartnershipProperty, .singleFormerMemberCarriesOnBusinessAlone], months := 3, year := 1972 } = false := by decide
+theorem cond_pt_98_5_neg_4 : evalRuleItaPtCond rule_ITA_98_5 { facts := [.canadianPartnershipCeasesToExist, .proprietorContinuesUsingReceivedPartnershipProperty, .singleFormerMemberCarriesOnBusinessAlone], months := 3, year := 1971 } = false := by decide
+theorem cond_pt_98_5_neg_5 : evalRuleItaPtCond rule_ITA_98_5 { facts := [.canadianPartnershipCeasesToExist, .proprietorContinuesUsingReceivedPartnershipProperty, .singleFormerMemberCarriesOnBusinessAlone], months := 4, year := 1972 } = false := by decide
+theorem cond_pt_98_5_c_pos_1 : evalRuleItaPtCond rule_ITA_98_5_C { facts := [.isNonDepreciableCapitalProperty, .s98_5RolloverApplies] } = true := by decide
+theorem cond_pt_98_5_c_neg_1 : evalRuleItaPtCond rule_ITA_98_5_C { facts := [.isNonDepreciableCapitalProperty] } = false := by decide
+theorem cond_pt_98_5_c_neg_2 : evalRuleItaPtCond rule_ITA_98_5_C { facts := [.s98_5RolloverApplies] } = false := by decide
+theorem cond_pt_98_6_pos_1 : evalRuleItaPtCond rule_ITA_98_6 { facts := [.allPropertyTransferredToSuccessorCanadianPartnership, .canadianPartnershipCeasesToExist, .newPartnershipOnlyHasPredecessorMembers], year := 1972 } = true := by decide
+theorem cond_pt_98_6_neg_1 : evalRuleItaPtCond rule_ITA_98_6 { facts := [.allPropertyTransferredToSuccessorCanadianPartnership, .canadianPartnershipCeasesToExist], year := 1972 } = false := by decide
+theorem cond_pt_98_6_neg_2 : evalRuleItaPtCond rule_ITA_98_6 { facts := [.allPropertyTransferredToSuccessorCanadianPartnership, .newPartnershipOnlyHasPredecessorMembers], year := 1972 } = false := by decide
+theorem cond_pt_98_6_neg_3 : evalRuleItaPtCond rule_ITA_98_6 { facts := [.canadianPartnershipCeasesToExist, .newPartnershipOnlyHasPredecessorMembers], year := 1972 } = false := by decide
+theorem cond_pt_98_6_neg_4 : evalRuleItaPtCond rule_ITA_98_6 { facts := [.allPropertyTransferredToSuccessorCanadianPartnership, .canadianPartnershipCeasesToExist, .newPartnershipOnlyHasPredecessorMembers], year := 1971 } = false := by decide
+theorem cond_pt_98_1_1_pos_1 : evalRuleItaPtCond rule_ITA_98_1_1 { facts := [.isRightOtherThanS96_1_1IncomeShare, .taxpayerCeasedToBePartnerInFiscalPeriod], year := 1972 } = true := by decide
+theorem cond_pt_98_1_1_neg_1 : evalRuleItaPtCond rule_ITA_98_1_1 { facts := [.isRightOtherThanS96_1_1IncomeShare], year := 1972 } = false := by decide
+theorem cond_pt_98_1_1_neg_2 : evalRuleItaPtCond rule_ITA_98_1_1 { facts := [.taxpayerCeasedToBePartnerInFiscalPeriod], year := 1972 } = false := by decide
+theorem cond_pt_98_1_1_neg_3 : evalRuleItaPtCond rule_ITA_98_1_1 { facts := [.isRightOtherThanS96_1_1IncomeShare, .taxpayerCeasedToBePartnerInFiscalPeriod], year := 1971 } = false := by decide
+theorem cond_pt_98_1_1_c_pos_1 : evalRuleItaPtCond rule_ITA_98_1_1_C { facts := [.atEndOfPartnershipFiscalPeriod, .holdsResidualInterestUnderS98_1] } = true := by decide
+theorem cond_pt_98_1_1_c_neg_1 : evalRuleItaPtCond rule_ITA_98_1_1_C { facts := [.atEndOfPartnershipFiscalPeriod] } = false := by decide
+theorem cond_pt_98_1_1_c_neg_2 : evalRuleItaPtCond rule_ITA_98_1_1_C { facts := [.holdsResidualInterestUnderS98_1] } = false := by decide
+theorem cond_pt_98_1_2_pos_1 : evalRuleItaPtCond rule_ITA_98_1_2 { facts := [.originalPartnershipCeasedOrWouldHaveButForS98_1, .otherPartnershipMembersAgreeToSatisfyRights, .taxpayerHeldS98_1_1aRightsAtTime] } = true := by decide
+theorem cond_pt_98_1_2_neg_1 : evalRuleItaPtCond rule_ITA_98_1_2 { facts := [.originalPartnershipCeasedOrWouldHaveButForS98_1, .otherPartnershipMembersAgreeToSatisfyRights] } = false := by decide
+theorem cond_pt_98_1_2_neg_2 : evalRuleItaPtCond rule_ITA_98_1_2 { facts := [.originalPartnershipCeasedOrWouldHaveButForS98_1, .taxpayerHeldS98_1_1aRightsAtTime] } = false := by decide
+theorem cond_pt_98_1_2_neg_3 : evalRuleItaPtCond rule_ITA_98_1_2 { facts := [.otherPartnershipMembersAgreeToSatisfyRights, .taxpayerHeldS98_1_1aRightsAtTime] } = false := by decide
+theorem cond_pt_98_2_death_pos_1 : evalRuleItaPtCond rule_ITA_98_2_DEATH { facts := [.acquisitionByVirtueOfIndividualDeath, .s98_1AppliedImmediatelyBeforeDeath] } = true := by decide
+theorem cond_pt_98_2_death_neg_1 : evalRuleItaPtCond rule_ITA_98_2_DEATH { facts := [.acquisitionByVirtueOfIndividualDeath] } = false := by decide
+theorem cond_pt_98_2_death_neg_2 : evalRuleItaPtCond rule_ITA_98_2_DEATH { facts := [.s98_1AppliedImmediatelyBeforeDeath] } = false := by decide
+theorem cond_pt_99_1_pos_1 : evalRuleItaPtCond rule_ITA_99_1 { facts := [.partnershipWouldCeaseToExist] } = true := by decide
+theorem cond_pt_99_1_neg_1 : evalRuleItaPtCond rule_ITA_99_1 {} = false := by decide
+theorem cond_pt_99_2_pos_1 : evalRuleItaPtCond rule_ITA_99_2 { facts := [.originalPartnershipCeasedOrWouldHaveButForS98_1, .taxpayerIsIndividual] } = true := by decide
+theorem cond_pt_99_2_neg_1 : evalRuleItaPtCond rule_ITA_99_2 { facts := [.originalPartnershipCeasedOrWouldHaveButForS98_1] } = false := by decide
+theorem cond_pt_99_2_neg_2 : evalRuleItaPtCond rule_ITA_99_2 { facts := [.taxpayerIsIndividual] } = false := by decide
+theorem cond_pt_99_2_neg_3 : evalRuleItaPtCond rule_ITA_99_2 { facts := [.originalPartnershipCeasedOrWouldHaveButForS98_1, .s249_1_4AppliesToPartnership, .taxpayerIsIndividual] } = false := by decide
+theorem cond_pt_99_3_pos_1 : evalRuleItaPtCond rule_ITA_99_3 { facts := [.isS99_2Election] } = true := by decide
+theorem cond_pt_99_3_neg_1 : evalRuleItaPtCond rule_ITA_99_3 {} = false := by decide
+theorem cond_pt_99_3_neg_2 : evalRuleItaPtCond rule_ITA_99_3 { facts := [.individualResidentInCanadaAtDeemedEnd, .isS99_2Election] } = false := by decide
+theorem cond_pt_99_4_pos_1 : evalRuleItaPtCond rule_ITA_99_4 { facts := [.individualElectsItarMultiFiscalPeriod, .isS99_2Election] } = true := by decide
+theorem cond_pt_99_4_neg_1 : evalRuleItaPtCond rule_ITA_99_4 { facts := [.individualElectsItarMultiFiscalPeriod] } = false := by decide
+theorem cond_pt_99_4_neg_2 : evalRuleItaPtCond rule_ITA_99_4 { facts := [.isS99_2Election] } = false := by decide
+theorem cond_pt_100_1_pos_1 : evalRuleItaPtCond rule_ITA_100_1 { facts := [.interestAcquiredByS100_1_1aToD, .taxpayerDisposesOfPartnershipInterest] } = true := by decide
+theorem cond_pt_100_1_neg_1 : evalRuleItaPtCond rule_ITA_100_1 { facts := [.interestAcquiredByS100_1_1aToD] } = false := by decide
+theorem cond_pt_100_1_neg_2 : evalRuleItaPtCond rule_ITA_100_1 { facts := [.taxpayerDisposesOfPartnershipInterest] } = false := by decide
+theorem cond_pt_100_1_neg_3 : evalRuleItaPtCond rule_ITA_100_1 { facts := [.interestAcquiredByS100_1_1aToD, .s100_1_2DeMinimisApplies, .taxpayerDisposesOfPartnershipInterest] } = false := by decide
+theorem cond_pt_100_1_neg_4 : evalRuleItaPtCond rule_ITA_100_1 { facts := [.interestAcquiredByS100_1_1aToD, .s100_1_3CanadianPeExceptionApplies, .taxpayerDisposesOfPartnershipInterest] } = false := by decide
+theorem cond_pt_100_1_1_pos_1 : evalRuleItaPtCond rule_ITA_100_1_1 { facts := [.acquirerIsNonResident] } = true := by decide
+theorem cond_pt_100_1_1_pos_2 : evalRuleItaPtCond rule_ITA_100_1_1 { facts := [.acquirerIsS100_1_1cLookThroughPartnership] } = true := by decide
+theorem cond_pt_100_1_1_pos_3 : evalRuleItaPtCond rule_ITA_100_1_1 { facts := [.acquirerIsS100_1_1dLookThroughNonMftTrust] } = true := by decide
+theorem cond_pt_100_1_1_pos_4 : evalRuleItaPtCond rule_ITA_100_1_1 { facts := [.acquirerIsS149TaxExempt] } = true := by decide
+theorem cond_pt_100_1_1_neg_1 : evalRuleItaPtCond rule_ITA_100_1_1 {} = false := by decide
+theorem cond_pt_100_1_2_pos_1 : evalRuleItaPtCond rule_ITA_100_1_2 { facts := [.acquirerIsS100_1_1cLookThroughPartnership], pct := 10 } = true := by decide
+theorem cond_pt_100_1_2_pos_2 : evalRuleItaPtCond rule_ITA_100_1_2 { facts := [.acquirerIsS100_1_1dLookThroughNonMftTrust], pct := 10 } = true := by decide
+theorem cond_pt_100_1_2_neg_1 : evalRuleItaPtCond rule_ITA_100_1_2 { pct := 10 } = false := by decide
+theorem cond_pt_100_1_2_neg_2 : evalRuleItaPtCond rule_ITA_100_1_2 { facts := [.acquirerIsS100_1_1dLookThroughNonMftTrust], pct := 11 } = false := by decide
+theorem cond_pt_100_1_2_neg_3 : evalRuleItaPtCond rule_ITA_100_1_2 { facts := [.acquirerIsDiscretionaryTrust, .acquirerIsS100_1_1dLookThroughNonMftTrust], pct := 10 } = false := by decide
+theorem cond_pt_100_1_3_pos_1 : evalRuleItaPtCond rule_ITA_100_1_3 { facts := [.acquirerIsNonResident, .propertyUsedInCanadianPeBeforeAndAfter], pct := 90 } = true := by decide
+theorem cond_pt_100_1_3_neg_1 : evalRuleItaPtCond rule_ITA_100_1_3 { facts := [.acquirerIsNonResident], pct := 90 } = false := by decide
+theorem cond_pt_100_1_3_neg_2 : evalRuleItaPtCond rule_ITA_100_1_3 { facts := [.propertyUsedInCanadianPeBeforeAndAfter], pct := 90 } = false := by decide
+theorem cond_pt_100_1_3_neg_3 : evalRuleItaPtCond rule_ITA_100_1_3 { facts := [.acquirerIsNonResident, .propertyUsedInCanadianPeBeforeAndAfter], pct := 89 } = false := by decide
+theorem cond_pt_100_1_4_pos_1 : evalRuleItaPtCond rule_ITA_100_1_4 { facts := [.purposeOfDilutionOrAlterationIsAvoidS100_1, .sameSeriesIncludesS100_1_1aToDAcquisitionOrAlteration] } = true := by decide
+theorem cond_pt_100_1_4_neg_1 : evalRuleItaPtCond rule_ITA_100_1_4 { facts := [.purposeOfDilutionOrAlterationIsAvoidS100_1] } = false := by decide
+theorem cond_pt_100_1_4_neg_2 : evalRuleItaPtCond rule_ITA_100_1_4 { facts := [.sameSeriesIncludesS100_1_1aToDAcquisitionOrAlteration] } = false := by decide
+theorem cond_pt_100_1_5_pos_1 : evalRuleItaPtCond rule_ITA_100_1_5 { facts := [.triggeredByS100_1_4] } = true := by decide
+theorem cond_pt_100_1_5_neg_1 : evalRuleItaPtCond rule_ITA_100_1_5 {} = false := by decide
+theorem cond_pt_100_2_pos_1 : evalRuleItaPtCond rule_ITA_100_2 { facts := [.taxpayerDisposesOfPartnershipInterest] } = true := by decide
+theorem cond_pt_100_2_neg_1 : evalRuleItaPtCond rule_ITA_100_2 {} = false := by decide
+theorem cond_pt_100_2_1_pos_1 : evalRuleItaPtCond rule_ITA_100_2_1 { facts := [.interestPassesToNewCorpOnAmalgamationOrMerger] } = true := by decide
+theorem cond_pt_100_2_1_neg_1 : evalRuleItaPtCond rule_ITA_100_2_1 {} = false := by decide
+theorem cond_pt_100_2_1_neg_2 : evalRuleItaPtCond rule_ITA_100_2_1 { facts := [.interestPassesToNewCorpOnAmalgamationOrMerger, .predecessorRelatedToNewCorp] } = false := by decide
+theorem cond_pt_100_3_pos_1 : evalRuleItaPtCond rule_ITA_100_3 { facts := [.acquisitionByVirtueOfIndividualDeath, .propertyWasPartnershipInterestBeforeDeath] } = true := by decide
+theorem cond_pt_100_3_neg_1 : evalRuleItaPtCond rule_ITA_100_3 { facts := [.acquisitionByVirtueOfIndividualDeath] } = false := by decide
+theorem cond_pt_100_3_neg_2 : evalRuleItaPtCond rule_ITA_100_3 { facts := [.propertyWasPartnershipInterestBeforeDeath] } = false := by decide
+theorem cond_pt_100_3_neg_3 : evalRuleItaPtCond rule_ITA_100_3 { facts := [.acquisitionByVirtueOfIndividualDeath, .propertyWasPartnershipInterestBeforeDeath, .s98_1AppliedImmediatelyBeforeDeath] } = false := by decide
+theorem cond_pt_100_3_neg_4 : evalRuleItaPtCond rule_ITA_100_3 { facts := [.acquisitionByVirtueOfIndividualDeath, .propertyWasPartnershipInterestBeforeDeath, .taxpayerIsOrBecomesPartner] } = false := by decide
+theorem cond_pt_100_4_pos_1 : evalRuleItaPtCond rule_ITA_100_4 { facts := [.partnershipHoldsCorporateShareDirectlyOrIndirectly, .taxpayerDisposesOfPartnershipInterest] } = true := by decide
+theorem cond_pt_100_4_neg_1 : evalRuleItaPtCond rule_ITA_100_4 { facts := [.partnershipHoldsCorporateShareDirectlyOrIndirectly] } = false := by decide
+theorem cond_pt_100_4_neg_2 : evalRuleItaPtCond rule_ITA_100_4 { facts := [.taxpayerDisposesOfPartnershipInterest] } = false := by decide
+theorem cond_pt_100_5_pos_1 : evalRuleItaPtCond rule_ITA_100_5 { facts := [.amountWouldBeS53_1eIvContribution, .paidPursuantToLegalObligation, .paymentMadeAfterPriorDispositionOrAcquisition, .previouslyDisposedInterestOrAcquiredS100_3Right] } = true := by decide
+theorem cond_pt_100_5_neg_1 : evalRuleItaPtCond rule_ITA_100_5 { facts := [.amountWouldBeS53_1eIvContribution, .paidPursuantToLegalObligation, .paymentMadeAfterPriorDispositionOrAcquisition] } = false := by decide
+theorem cond_pt_100_5_neg_2 : evalRuleItaPtCond rule_ITA_100_5 { facts := [.amountWouldBeS53_1eIvContribution, .paidPursuantToLegalObligation, .previouslyDisposedInterestOrAcquiredS100_3Right] } = false := by decide
+theorem cond_pt_100_5_neg_3 : evalRuleItaPtCond rule_ITA_100_5 { facts := [.amountWouldBeS53_1eIvContribution, .paymentMadeAfterPriorDispositionOrAcquisition, .previouslyDisposedInterestOrAcquiredS100_3Right] } = false := by decide
+theorem cond_pt_100_5_neg_4 : evalRuleItaPtCond rule_ITA_100_5 { facts := [.paidPursuantToLegalObligation, .paymentMadeAfterPriorDispositionOrAcquisition, .previouslyDisposedInterestOrAcquiredS100_3Right] } = false := by decide
+theorem cond_pt_101_pos_1 : evalRuleItaPtCond rule_ITA_101 { facts := [.lossNotDeductedInThatOrPrecedingYear, .lossNotDeductibleUnderS31, .partnerAtEndOfFarmlandDispositionYear, .withinS101cAndDCaps], year := 1972 } = true := by decide
+theorem cond_pt_101_neg_1 : evalRuleItaPtCond rule_ITA_101 { facts := [.lossNotDeductedInThatOrPrecedingYear, .lossNotDeductibleUnderS31, .partnerAtEndOfFarmlandDispositionYear], year := 1972 } = false := by decide
+theorem cond_pt_101_neg_2 : evalRuleItaPtCond rule_ITA_101 { facts := [.lossNotDeductedInThatOrPrecedingYear, .lossNotDeductibleUnderS31, .withinS101cAndDCaps], year := 1972 } = false := by decide
+theorem cond_pt_101_neg_3 : evalRuleItaPtCond rule_ITA_101 { facts := [.lossNotDeductedInThatOrPrecedingYear, .partnerAtEndOfFarmlandDispositionYear, .withinS101cAndDCaps], year := 1972 } = false := by decide
+theorem cond_pt_101_neg_4 : evalRuleItaPtCond rule_ITA_101 { facts := [.lossNotDeductibleUnderS31, .partnerAtEndOfFarmlandDispositionYear, .withinS101cAndDCaps], year := 1972 } = false := by decide
+theorem cond_pt_101_neg_5 : evalRuleItaPtCond rule_ITA_101 { facts := [.lossNotDeductedInThatOrPrecedingYear, .lossNotDeductibleUnderS31, .partnerAtEndOfFarmlandDispositionYear, .withinS101cAndDCaps], year := 1971 } = false := by decide
+theorem cond_pt_103_1_pos_1 : evalRuleItaPtCond rule_ITA_103_1 { facts := [.membersAgreedToShareInSpecifiedProportion, .principalReasonIsTaxReductionOrPostponement] } = true := by decide
+theorem cond_pt_103_1_neg_1 : evalRuleItaPtCond rule_ITA_103_1 { facts := [.membersAgreedToShareInSpecifiedProportion] } = false := by decide
+theorem cond_pt_103_1_neg_2 : evalRuleItaPtCond rule_ITA_103_1 { facts := [.principalReasonIsTaxReductionOrPostponement] } = false := by decide
+theorem cond_pt_103_1_1_pos_1 : evalRuleItaPtCond rule_ITA_103_1_1 { facts := [.agreedShareIsNotReasonable, .nonArmsLengthPartnersAgreedToShare] } = true := by decide
+theorem cond_pt_103_1_1_neg_1 : evalRuleItaPtCond rule_ITA_103_1_1 { facts := [.agreedShareIsNotReasonable] } = false := by decide
+theorem cond_pt_103_1_1_neg_2 : evalRuleItaPtCond rule_ITA_103_1_1 { facts := [.nonArmsLengthPartnersAgreedToShare] } = false := by decide
+theorem cond_pt_104_1_pos_1 : evalRuleItaPtCond rule_ITA_104_1 { facts := [.trustOrEstateReferenceApplies] } = true := by decide
+theorem cond_pt_104_1_pos_2 : evalRuleItaPtCond rule_ITA_104_1 { facts := [.isBareTrustAgentForAllBeneficiaries, .isExceptionProvisionForBareTrust, .trustOrEstateReferenceApplies] } = true := by decide
+theorem cond_pt_104_1_pos_3 : evalRuleItaPtCond rule_ITA_104_1 { facts := [.isBareTrustAgentForAllBeneficiaries, .isS108_1ParaAToE1Trust, .trustOrEstateReferenceApplies] } = true := by decide
+theorem cond_pt_104_1_neg_1 : evalRuleItaPtCond rule_ITA_104_1 {} = false := by decide
+theorem cond_pt_104_1_neg_2 : evalRuleItaPtCond rule_ITA_104_1 { facts := [.isBareTrustAgentForAllBeneficiaries, .trustOrEstateReferenceApplies] } = false := by decide
+theorem cond_pt_104_1_1_pos_1 : evalRuleItaPtCond rule_ITA_104_1_1 { facts := [.beneficiallyInterestedSolelyViaS104_1_1aToE] } = true := by decide
+theorem cond_pt_104_1_1_neg_1 : evalRuleItaPtCond rule_ITA_104_1_1 {} = false := by decide
+theorem cond_pt_104_4_a_pos_1 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.isAlterEgoTrustPost1999, .isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4], ageYears := 65 } = true := by decide
+theorem cond_pt_104_4_a_pos_2 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.isJointSpousalOrClpTrustPost1999, .isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4], ageYears := 65 } = true := by decide
+theorem cond_pt_104_4_a_pos_3 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isPost1971SpousalOrClpTrust, .isTrustForS104_4], ageYears := 64 } = true := by decide
+theorem cond_pt_104_4_a_pos_4 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isQualifyingPre1972SpousalTrust, .isTrustForS104_4], ageYears := 64 } = true := by decide
+theorem cond_pt_104_4_a_neg_1 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isQualifyingPre1972SpousalTrust], ageYears := 64 } = false := by decide
+theorem cond_pt_104_4_a_neg_2 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4], ageYears := 65 } = false := by decide
+theorem cond_pt_104_4_a_neg_3 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.isQualifyingPre1972SpousalTrust, .isTrustForS104_4], ageYears := 64 } = false := by decide
+theorem cond_pt_104_4_a_neg_4 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.electedOutOfAlterEgoInFirstReturn, .isAlterEgoTrustPost1999, .isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4], ageYears := 65 } = false := by decide
+theorem cond_pt_104_4_a_neg_5 : evalRuleItaPtCond rule_ITA_104_4_A { facts := [.isAlterEgoTrustPost1999, .isJointSpousalOrClpTrustPost1999, .isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4], ageYears := 64 } = false := by decide
+theorem cond_pt_104_4_aa_pos_1 : evalRuleItaPtCond rule_ITA_104_4_AA { facts := [.isLiabilityFinancedCapitalDistToAvoidDeathTax, .isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4], dateYmd := 19991217 } = true := by decide
+theorem cond_pt_104_4_aa_pos_2 : evalRuleItaPtCond rule_ITA_104_4_AA { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isPreEmigrationS73_1TransferAndCeasedResidence, .isTrustForS104_4], dateYmd := 19991218 } = true := by decide
+theorem cond_pt_104_4_aa_pos_3 : evalRuleItaPtCond rule_ITA_104_4_AA { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isS73Or107_4IndividualNoChangeBeneficialTransfer, .isTrustForS104_4], dateYmd := 19991217 } = true := by decide
+theorem cond_pt_104_4_aa_neg_1 : evalRuleItaPtCond rule_ITA_104_4_AA { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isPreEmigrationS73_1TransferAndCeasedResidence], dateYmd := 19991218 } = false := by decide
+theorem cond_pt_104_4_aa_neg_2 : evalRuleItaPtCond rule_ITA_104_4_AA { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4], dateYmd := 19991218 } = false := by decide
+theorem cond_pt_104_4_aa_neg_3 : evalRuleItaPtCond rule_ITA_104_4_AA { facts := [.isS73Or107_4IndividualNoChangeBeneficialTransfer, .isTrustForS104_4], dateYmd := 19991217 } = false := by decide
+theorem cond_pt_104_4_aa_neg_4 : evalRuleItaPtCond rule_ITA_104_4_AA { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isPreEmigrationS73_1TransferAndCeasedResidence, .isTrustForS104_4], dateYmd := 19991217 } = false := by decide
+theorem cond_pt_104_4_21yr_pos_1 : evalRuleItaPtCond rule_ITA_104_4_21YR { facts := [.is21YearDeemedDispositionDay, .isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4] } = true := by decide
+theorem cond_pt_104_4_21yr_neg_1 : evalRuleItaPtCond rule_ITA_104_4_21YR { facts := [.is21YearDeemedDispositionDay, .isNonExemptNonDepreciableCapPropOrInventoryLand] } = false := by decide
+theorem cond_pt_104_4_21yr_neg_2 : evalRuleItaPtCond rule_ITA_104_4_21YR { facts := [.is21YearDeemedDispositionDay, .isTrustForS104_4] } = false := by decide
+theorem cond_pt_104_4_21yr_neg_3 : evalRuleItaPtCond rule_ITA_104_4_21YR { facts := [.isNonExemptNonDepreciableCapPropOrInventoryLand, .isTrustForS104_4] } = false := by decide
+theorem cond_pt_104_5_pos_1 : evalRuleItaPtCond rule_ITA_104_5 { facts := [.isNonExemptDepreciablePropertyOfTrust, .isS104_4DeemedDispositionDay] } = true := by decide
+theorem cond_pt_104_5_neg_1 : evalRuleItaPtCond rule_ITA_104_5 { facts := [.isNonExemptDepreciablePropertyOfTrust] } = false := by decide
+theorem cond_pt_104_5_neg_2 : evalRuleItaPtCond rule_ITA_104_5 { facts := [.isS104_4DeemedDispositionDay] } = false := by decide
+theorem cond_pt_104_5_1_pos_1 : evalRuleItaPtCond rule_ITA_104_5_1 { facts := [.spouseOrClpDiesOnDay, .trustHoldsNisaFundNo2UnderS70_6_1b] } = true := by decide
+theorem cond_pt_104_5_1_neg_1 : evalRuleItaPtCond rule_ITA_104_5_1 { facts := [.spouseOrClpDiesOnDay] } = false := by decide
+theorem cond_pt_104_5_1_neg_2 : evalRuleItaPtCond rule_ITA_104_5_1 { facts := [.trustHoldsNisaFundNo2UnderS70_6_1b] } = false := by decide
+theorem cond_pt_104_5_2_pos_1 : evalRuleItaPtCond rule_ITA_104_5_2 { facts := [.isS104_4DeemedDispositionDay, .trustOwnsNonExemptResourceProperty] } = true := by decide
+theorem cond_pt_104_5_2_neg_1 : evalRuleItaPtCond rule_ITA_104_5_2 { facts := [.isS104_4DeemedDispositionDay] } = false := by decide
+theorem cond_pt_104_5_2_neg_2 : evalRuleItaPtCond rule_ITA_104_5_2 { facts := [.trustOwnsNonExemptResourceProperty] } = false := by decide
+theorem cond_pt_104_5_8_pos_1 : evalRuleItaPtCond rule_ITA_104_5_8 { facts := [.qualifyingPropertyTransferredTrustToTrustUnder107_2Or107_4Or248_1f] } = true := by decide
+theorem cond_pt_104_5_8_neg_1 : evalRuleItaPtCond rule_ITA_104_5_8 {} = false := by decide
+theorem cond_pt_104_5_8_neg_2 : evalRuleItaPtCond rule_ITA_104_5_8 { facts := [.isExemptMatchingCategoryTrustTransferWhileAlive, .qualifyingPropertyTransferredTrustToTrustUnder107_2Or107_4Or248_1f] } = false := by decide
+theorem cond_pt_104_6_spec_pos_1 : evalRuleItaPtCond rule_ITA_104_6_SPEC { facts := [.isSpecializedTrustS104_6aToA4] } = true := by decide
+theorem cond_pt_104_6_spec_neg_1 : evalRuleItaPtCond rule_ITA_104_6_SPEC {} = false := by decide
+theorem cond_pt_104_6_b_pos_1 : evalRuleItaPtCond rule_ITA_104_6_B {} = true := by decide
+theorem cond_pt_104_6_b_neg_1 : evalRuleItaPtCond rule_ITA_104_6_B { facts := [.isSpecializedTrustS104_6aToA4] } = false := by decide
+theorem cond_pt_104_7_pos_1 : evalRuleItaPtCond rule_ITA_104_7 { facts := [.beneficiaryIsDesignatedBeneficiaryS210_3] } = true := by decide
+theorem cond_pt_104_7_neg_1 : evalRuleItaPtCond rule_ITA_104_7 {} = false := by decide
+theorem cond_pt_104_7_neg_2 : evalRuleItaPtCond rule_ITA_104_7 { facts := [.beneficiaryIsDesignatedBeneficiaryS210_3, .trustResidentInCanadaThroughoutYear] } = false := by decide
+theorem cond_pt_104_7_01_pos_1 : evalRuleItaPtCond rule_ITA_104_7_01 { facts := [.trustDeemedResidentUnderS94_3] } = true := by decide
+theorem cond_pt_104_7_01_neg_1 : evalRuleItaPtCond rule_ITA_104_7_01 {} = false := by decide
+theorem cond_pt_104_7_01_treaty_pos_1 : evalRuleItaPtCond rule_ITA_104_7_01_TREATY { facts := [.isPartXIIIAmountPayableToNonResidentBeneficiary, .treatyLimitationEstablishedToMinister, .trustDeemedResidentUnderS94_3] } = true := by decide
+theorem cond_pt_104_7_01_treaty_neg_1 : evalRuleItaPtCond rule_ITA_104_7_01_TREATY { facts := [.isPartXIIIAmountPayableToNonResidentBeneficiary, .treatyLimitationEstablishedToMinister] } = false := by decide
+theorem cond_pt_104_7_01_treaty_neg_2 : evalRuleItaPtCond rule_ITA_104_7_01_TREATY { facts := [.isPartXIIIAmountPayableToNonResidentBeneficiary, .trustDeemedResidentUnderS94_3] } = false := by decide
+theorem cond_pt_104_7_01_treaty_neg_3 : evalRuleItaPtCond rule_ITA_104_7_01_TREATY { facts := [.treatyLimitationEstablishedToMinister, .trustDeemedResidentUnderS94_3] } = false := by decide
+theorem cond_pt_104_7_01_other_pos_1 : evalRuleItaPtCond rule_ITA_104_7_01_OTHER { facts := [.isPartXIIIAmountPayableToNonResidentBeneficiary, .trustDeemedResidentUnderS94_3] } = true := by decide
+theorem cond_pt_104_7_01_other_neg_1 : evalRuleItaPtCond rule_ITA_104_7_01_OTHER { facts := [.isPartXIIIAmountPayableToNonResidentBeneficiary] } = false := by decide
+theorem cond_pt_104_7_01_other_neg_2 : evalRuleItaPtCond rule_ITA_104_7_01_OTHER { facts := [.trustDeemedResidentUnderS94_3] } = false := by decide
+theorem cond_pt_104_7_01_other_neg_3 : evalRuleItaPtCond rule_ITA_104_7_01_OTHER { facts := [.isPartXIIIAmountPayableToNonResidentBeneficiary, .treatyLimitationEstablishedToMinister, .trustDeemedResidentUnderS94_3] } = false := by decide
+theorem cond_pt_104_7_02_pos_1 : evalRuleItaPtCond rule_ITA_104_7_02 { facts := [.isEstateArisingOnIndividualDeath, .paymentIsGiftDeductedUnderS118_1] } = true := by decide
+theorem cond_pt_104_7_02_neg_1 : evalRuleItaPtCond rule_ITA_104_7_02 { facts := [.isEstateArisingOnIndividualDeath] } = false := by decide
+theorem cond_pt_104_7_02_neg_2 : evalRuleItaPtCond rule_ITA_104_7_02 { facts := [.paymentIsGiftDeductedUnderS118_1] } = false := by decide
+theorem cond_pt_104_7_1_pos_1 : evalRuleItaPtCond rule_ITA_104_7_1 { facts := [.mainPurposePropertyPctExceedsIncomePct] } = true := by decide
+theorem cond_pt_104_7_1_neg_1 : evalRuleItaPtCond rule_ITA_104_7_1 {} = false := by decide
+theorem cond_pt_104_7_1_neg_2 : evalRuleItaPtCond rule_ITA_104_7_1 { facts := [.isPersonalTrust, .mainPurposePropertyPctExceedsIncomePct] } = false := by decide
+theorem cond_pt_104_7_2_pos_1 : evalRuleItaPtCond rule_ITA_104_7_2 { facts := [.acquiredRightToTrustInterestOrProperty, .disposesRightNotByExerciseOrDisposesInterestOrProp, .mainPurposeOfAcquisitionAvoidS104_7_1] } = true := by decide
+theorem cond_pt_104_7_2_neg_1 : evalRuleItaPtCond rule_ITA_104_7_2 { facts := [.acquiredRightToTrustInterestOrProperty, .disposesRightNotByExerciseOrDisposesInterestOrProp] } = false := by decide
+theorem cond_pt_104_7_2_neg_2 : evalRuleItaPtCond rule_ITA_104_7_2 { facts := [.acquiredRightToTrustInterestOrProperty, .mainPurposeOfAcquisitionAvoidS104_7_1] } = false := by decide
+theorem cond_pt_104_7_2_neg_3 : evalRuleItaPtCond rule_ITA_104_7_2 { facts := [.disposesRightNotByExerciseOrDisposesInterestOrProp, .mainPurposeOfAcquisitionAvoidS104_7_1] } = false := by decide
+theorem cond_pt_104_12_pos_1 : evalRuleItaPtCond rule_ITA_104_12 { facts := [.hasS104_14PreferredBeneficiaryDesignations] } = true := by decide
+theorem cond_pt_104_12_neg_1 : evalRuleItaPtCond rule_ITA_104_12 {} = false := by decide
+theorem cond_pt_104_13_pos_1 : evalRuleItaPtCond rule_ITA_104_13 { facts := [.isEbpTrustEmployerBeneficiaryPaidInYear] } = true := by decide
+theorem cond_pt_104_13_pos_2 : evalRuleItaPtCond rule_ITA_104_13 { facts := [.isNonParaAS108_1TrustWithAmountPayable] } = true := by decide
+theorem cond_pt_104_13_neg_1 : evalRuleItaPtCond rule_ITA_104_13 {} = false := by decide
+theorem cond_pt_104_13_1_pos_1 : evalRuleItaPtCond rule_ITA_104_13_1 { facts := [.designatedInTrustPartIReturn, .trustNotExemptUnderS149_1ThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinS104_13_1Limit], amountCents := 0 } = true := by decide
+theorem cond_pt_104_13_1_neg_1 : evalRuleItaPtCond rule_ITA_104_13_1 { facts := [.designatedInTrustPartIReturn, .trustNotExemptUnderS149_1ThroughoutYear, .trustResidentInCanadaThroughoutYear], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_1_neg_2 : evalRuleItaPtCond rule_ITA_104_13_1 { facts := [.designatedInTrustPartIReturn, .trustNotExemptUnderS149_1ThroughoutYear, .withinS104_13_1Limit], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_1_neg_3 : evalRuleItaPtCond rule_ITA_104_13_1 { facts := [.designatedInTrustPartIReturn, .trustResidentInCanadaThroughoutYear, .withinS104_13_1Limit], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_1_neg_4 : evalRuleItaPtCond rule_ITA_104_13_1 { facts := [.trustNotExemptUnderS149_1ThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinS104_13_1Limit], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_1_neg_5 : evalRuleItaPtCond rule_ITA_104_13_1 { facts := [.designatedInTrustPartIReturn, .trustNotExemptUnderS149_1ThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinS104_13_1Limit], amountCents := 1 } = false := by decide
+theorem cond_pt_104_13_2_pos_1 : evalRuleItaPtCond rule_ITA_104_13_2 { facts := [.designatedInTrustPartIReturn, .trustNotExemptUnderS149_1ThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinS104_13_2Limit], amountCents := 0 } = true := by decide
+theorem cond_pt_104_13_2_neg_1 : evalRuleItaPtCond rule_ITA_104_13_2 { facts := [.designatedInTrustPartIReturn, .trustNotExemptUnderS149_1ThroughoutYear, .trustResidentInCanadaThroughoutYear], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_2_neg_2 : evalRuleItaPtCond rule_ITA_104_13_2 { facts := [.designatedInTrustPartIReturn, .trustNotExemptUnderS149_1ThroughoutYear, .withinS104_13_2Limit], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_2_neg_3 : evalRuleItaPtCond rule_ITA_104_13_2 { facts := [.designatedInTrustPartIReturn, .trustResidentInCanadaThroughoutYear, .withinS104_13_2Limit], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_2_neg_4 : evalRuleItaPtCond rule_ITA_104_13_2 { facts := [.trustNotExemptUnderS149_1ThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinS104_13_2Limit], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_2_neg_5 : evalRuleItaPtCond rule_ITA_104_13_2 { facts := [.designatedInTrustPartIReturn, .trustNotExemptUnderS149_1ThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinS104_13_2Limit], amountCents := 1 } = false := by decide
+theorem cond_pt_104_13_3_pos_1 : evalRuleItaPtCond rule_ITA_104_13_3 { facts := [.isS104_13_1Or13_2Designation], amountCents := 1 } = true := by decide
+theorem cond_pt_104_13_3_neg_1 : evalRuleItaPtCond rule_ITA_104_13_3 { amountCents := 1 } = false := by decide
+theorem cond_pt_104_13_3_neg_2 : evalRuleItaPtCond rule_ITA_104_13_3 { facts := [.isS104_13_1Or13_2Designation], amountCents := 0 } = false := by decide
+theorem cond_pt_104_13_4_pos_1 : evalRuleItaPtCond rule_ITA_104_13_4 { facts := [.deathIsMeasuringDeathUnderS104_4aA1OrA4] } = true := by decide
+theorem cond_pt_104_13_4_neg_1 : evalRuleItaPtCond rule_ITA_104_13_4 {} = false := by decide
+theorem cond_pt_104_14_pos_1 : evalRuleItaPtCond rule_ITA_104_14 { facts := [.trustAndPreferredBeneficiaryJointlyElect, .withinS104_15AllocableAmount] } = true := by decide
+theorem cond_pt_104_14_neg_1 : evalRuleItaPtCond rule_ITA_104_14 { facts := [.trustAndPreferredBeneficiaryJointlyElect] } = false := by decide
+theorem cond_pt_104_14_neg_2 : evalRuleItaPtCond rule_ITA_104_14 { facts := [.withinS104_15AllocableAmount] } = false := by decide
+theorem cond_pt_104_15_pos_1 : evalRuleItaPtCond rule_ITA_104_15 { facts := [.preferredBeneficiaryIsMeasuringBeneficiary] } = true := by decide
+theorem cond_pt_104_15_pos_2 : evalRuleItaPtCond rule_ITA_104_15 { facts := [.isSpousalOrAlterEgoOrJointTrustWithMeasuringAlive, .preferredBeneficiaryIsMeasuringBeneficiary] } = true := by decide
+theorem cond_pt_104_15_neg_1 : evalRuleItaPtCond rule_ITA_104_15 { facts := [.isSpousalOrAlterEgoOrJointTrustWithMeasuringAlive] } = false := by decide
+theorem cond_pt_104_15_neg_2 : evalRuleItaPtCond rule_ITA_104_15 { facts := [.interestSolelyContingentOnCapitalBeneficiaryDeath, .preferredBeneficiaryIsMeasuringBeneficiary] } = false := by decide
+theorem cond_pt_104_16_pos_1 : evalRuleItaPtCond rule_ITA_104_16 { facts := [.amountBecamePayableToBeneficiaryInYear, .siftTrustHasNonDeductibleDistributionsAmount] } = true := by decide
+theorem cond_pt_104_16_neg_1 : evalRuleItaPtCond rule_ITA_104_16 { facts := [.amountBecamePayableToBeneficiaryInYear] } = false := by decide
+theorem cond_pt_104_16_neg_2 : evalRuleItaPtCond rule_ITA_104_16 { facts := [.siftTrustHasNonDeductibleDistributionsAmount] } = false := by decide
+theorem cond_pt_104_18_pos_1 : evalRuleItaPtCond rule_ITA_104_18 { facts := [.incomeNotPayableInYear, .rightVestedNonDiscretionarily, .trustResidentInCanadaThroughoutYear], ageYears := 20, survivalAgeYears := 40 } = true := by decide
+theorem cond_pt_104_18_neg_1 : evalRuleItaPtCond rule_ITA_104_18 { facts := [.incomeNotPayableInYear, .rightVestedNonDiscretionarily], ageYears := 20, survivalAgeYears := 40 } = false := by decide
+theorem cond_pt_104_18_neg_2 : evalRuleItaPtCond rule_ITA_104_18 { facts := [.incomeNotPayableInYear, .trustResidentInCanadaThroughoutYear], ageYears := 20, survivalAgeYears := 40 } = false := by decide
+theorem cond_pt_104_18_neg_3 : evalRuleItaPtCond rule_ITA_104_18 { facts := [.rightVestedNonDiscretionarily, .trustResidentInCanadaThroughoutYear], ageYears := 20, survivalAgeYears := 40 } = false := by decide
+theorem cond_pt_104_18_neg_4 : evalRuleItaPtCond rule_ITA_104_18 { facts := [.incomeNotPayableInYear, .rightVestedNonDiscretionarily, .trustResidentInCanadaThroughoutYear], ageYears := 21, survivalAgeYears := 40 } = false := by decide
+theorem cond_pt_104_18_neg_5 : evalRuleItaPtCond rule_ITA_104_18 { facts := [.incomeNotPayableInYear, .rightVestedNonDiscretionarily, .trustResidentInCanadaThroughoutYear], ageYears := 20, survivalAgeYears := 41 } = false := by decide
+theorem cond_pt_104_18_neg_6 : evalRuleItaPtCond rule_ITA_104_18 { facts := [.hasFutureConditionOtherThanSurvivalToMaxAge, .incomeNotPayableInYear, .rightVestedNonDiscretionarily, .trustResidentInCanadaThroughoutYear], ageYears := 20, survivalAgeYears := 40 } = false := by decide
+theorem cond_pt_104_19_pos_1 : evalRuleItaPtCond rule_ITA_104_19 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear, .withinTotalTaxableCanadianDividendsReceived] } = true := by decide
+theorem cond_pt_104_19_neg_1 : evalRuleItaPtCond rule_ITA_104_19 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear] } = false := by decide
+theorem cond_pt_104_19_neg_2 : evalRuleItaPtCond rule_ITA_104_19 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .withinTotalTaxableCanadianDividendsReceived] } = false := by decide
+theorem cond_pt_104_19_neg_3 : evalRuleItaPtCond rule_ITA_104_19 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .trustResidentInCanadaThroughoutYear, .withinTotalTaxableCanadianDividendsReceived] } = false := by decide
+theorem cond_pt_104_19_neg_4 : evalRuleItaPtCond rule_ITA_104_19 { facts := [.designatedInTrustPartIReturn, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear, .withinTotalTaxableCanadianDividendsReceived] } = false := by decide
+theorem cond_pt_104_19_neg_5 : evalRuleItaPtCond rule_ITA_104_19 { facts := [.reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear, .withinTotalTaxableCanadianDividendsReceived] } = false := by decide
+theorem cond_pt_104_20_pos_1 : evalRuleItaPtCond rule_ITA_104_20 { facts := [.amountBecamePayableToBeneficiaryInYear, .nonTaxableDividendFromCanadianCorp, .trustResidentInCanadaThroughoutYear] } = true := by decide
+theorem cond_pt_104_20_neg_1 : evalRuleItaPtCond rule_ITA_104_20 { facts := [.amountBecamePayableToBeneficiaryInYear, .nonTaxableDividendFromCanadianCorp] } = false := by decide
+theorem cond_pt_104_20_neg_2 : evalRuleItaPtCond rule_ITA_104_20 { facts := [.amountBecamePayableToBeneficiaryInYear, .trustResidentInCanadaThroughoutYear] } = false := by decide
+theorem cond_pt_104_20_neg_3 : evalRuleItaPtCond rule_ITA_104_20 { facts := [.nonTaxableDividendFromCanadianCorp, .trustResidentInCanadaThroughoutYear] } = false := by decide
+theorem cond_pt_104_21_pos_1 : evalRuleItaPtCond rule_ITA_104_21 { facts := [.beneficiaryResidentInCanada, .designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear, .withinNetTaxableCapitalGains] } = true := by decide
+theorem cond_pt_104_21_pos_2 : evalRuleItaPtCond rule_ITA_104_21 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustIsMutualFundTrustThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinNetTaxableCapitalGains] } = true := by decide
+theorem cond_pt_104_21_neg_1 : evalRuleItaPtCond rule_ITA_104_21 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustIsMutualFundTrustThroughoutYear, .trustResidentInCanadaThroughoutYear] } = false := by decide
+theorem cond_pt_104_21_neg_2 : evalRuleItaPtCond rule_ITA_104_21 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustIsMutualFundTrustThroughoutYear, .withinNetTaxableCapitalGains] } = false := by decide
+theorem cond_pt_104_21_neg_3 : evalRuleItaPtCond rule_ITA_104_21 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear, .withinNetTaxableCapitalGains] } = false := by decide
+theorem cond_pt_104_21_neg_4 : evalRuleItaPtCond rule_ITA_104_21 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .trustIsMutualFundTrustThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinNetTaxableCapitalGains] } = false := by decide
+theorem cond_pt_104_21_neg_5 : evalRuleItaPtCond rule_ITA_104_21 { facts := [.designatedInTrustPartIReturn, .taxpayerIsBeneficiaryInTrustYear, .trustIsMutualFundTrustThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinNetTaxableCapitalGains] } = false := by decide
+theorem cond_pt_104_21_neg_6 : evalRuleItaPtCond rule_ITA_104_21 { facts := [.reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustIsMutualFundTrustThroughoutYear, .trustResidentInCanadaThroughoutYear, .withinNetTaxableCapitalGains] } = false := by decide
+theorem cond_pt_104_21_01_pos_1 : evalRuleItaPtCond rule_ITA_104_21_01 { facts := [.filedReturnFor19940222Year, .filedWithAmendedReturnAtSameTime, .solelyDueToS110_6_25To27ElectionOrRevocation] } = true := by decide
+theorem cond_pt_104_21_01_neg_1 : evalRuleItaPtCond rule_ITA_104_21_01 { facts := [.filedReturnFor19940222Year, .filedWithAmendedReturnAtSameTime] } = false := by decide
+theorem cond_pt_104_21_01_neg_2 : evalRuleItaPtCond rule_ITA_104_21_01 { facts := [.filedReturnFor19940222Year, .solelyDueToS110_6_25To27ElectionOrRevocation] } = false := by decide
+theorem cond_pt_104_21_01_neg_3 : evalRuleItaPtCond rule_ITA_104_21_01 { facts := [.filedWithAmendedReturnAtSameTime, .solelyDueToS110_6_25To27ElectionOrRevocation] } = false := by decide
+theorem cond_pt_104_21_02_pos_1 : evalRuleItaPtCond rule_ITA_104_21_02 { facts := [.makesAndFilesMatchingS104_21_2Action, .s104_21_01ActionAffectsS104_21_2] } = true := by decide
+theorem cond_pt_104_21_02_neg_1 : evalRuleItaPtCond rule_ITA_104_21_02 { facts := [.makesAndFilesMatchingS104_21_2Action] } = false := by decide
+theorem cond_pt_104_21_02_neg_2 : evalRuleItaPtCond rule_ITA_104_21_02 { facts := [.s104_21_01ActionAffectsS104_21_2] } = false := by decide
+theorem cond_pt_104_21_03_pos_1 : evalRuleItaPtCond rule_ITA_104_21_03 { facts := [.actionUnderS104_21Or21_2PerS104_21_01] } = true := by decide
+theorem cond_pt_104_21_03_neg_1 : evalRuleItaPtCond rule_ITA_104_21_03 {} = false := by decide
+theorem cond_pt_104_21_2_a_pos_1 : evalRuleItaPtCond rule_ITA_104_21_2_A { facts := [.isPersonalOrS7_2Trust, .trustDesignatesUnderS104_21] } = true := by decide
+theorem cond_pt_104_21_2_a_neg_1 : evalRuleItaPtCond rule_ITA_104_21_2_A { facts := [.isPersonalOrS7_2Trust] } = false := by decide
+theorem cond_pt_104_21_2_a_neg_2 : evalRuleItaPtCond rule_ITA_104_21_2_A { facts := [.trustDesignatesUnderS104_21] } = false := by decide
+theorem cond_pt_104_21_2_b_pos_1 : evalRuleItaPtCond rule_ITA_104_21_2_B { facts := [.isPersonalOrS7_2Trust, .trustDesignatesUnderS104_21] } = true := by decide
+theorem cond_pt_104_21_2_b_neg_1 : evalRuleItaPtCond rule_ITA_104_21_2_B { facts := [.isPersonalOrS7_2Trust] } = false := by decide
+theorem cond_pt_104_21_2_b_neg_2 : evalRuleItaPtCond rule_ITA_104_21_2_B { facts := [.trustDesignatesUnderS104_21] } = false := by decide
+theorem cond_pt_104_21_21_pos_1 : evalRuleItaPtCond rule_ITA_104_21_21 { facts := [.deemedQffpGainUnderS104_21_2bIiA, .trustCompliesWithS104_21_22], dateYmd := 20240625, year := 2024 } = true := by decide
+theorem cond_pt_104_21_21_neg_1 : evalRuleItaPtCond rule_ITA_104_21_21 { facts := [.deemedQffpGainUnderS104_21_2bIiA], dateYmd := 20240625, year := 2024 } = false := by decide
+theorem cond_pt_104_21_21_neg_2 : evalRuleItaPtCond rule_ITA_104_21_21 { facts := [.trustCompliesWithS104_21_22], dateYmd := 20240625, year := 2024 } = false := by decide
+theorem cond_pt_104_21_21_neg_3 : evalRuleItaPtCond rule_ITA_104_21_21 { facts := [.deemedQffpGainUnderS104_21_2bIiA, .trustCompliesWithS104_21_22], dateYmd := 20240624, year := 2024 } = false := by decide
+theorem cond_pt_104_21_21_neg_4 : evalRuleItaPtCond rule_ITA_104_21_21 { facts := [.deemedQffpGainUnderS104_21_2bIiA, .trustCompliesWithS104_21_22], dateYmd := 20240625, year := 2025 } = false := by decide
+theorem cond_pt_104_21_23_pos_1 : evalRuleItaPtCond rule_ITA_104_21_23 { facts := [.deemedQsbcGainUnderS104_21_2bIiB, .trustCompliesWithS104_21_24], dateYmd := 20240625, year := 2024 } = true := by decide
+theorem cond_pt_104_21_23_neg_1 : evalRuleItaPtCond rule_ITA_104_21_23 { facts := [.deemedQsbcGainUnderS104_21_2bIiB], dateYmd := 20240625, year := 2024 } = false := by decide
+theorem cond_pt_104_21_23_neg_2 : evalRuleItaPtCond rule_ITA_104_21_23 { facts := [.trustCompliesWithS104_21_24], dateYmd := 20240625, year := 2024 } = false := by decide
+theorem cond_pt_104_21_23_neg_3 : evalRuleItaPtCond rule_ITA_104_21_23 { facts := [.deemedQsbcGainUnderS104_21_2bIiB, .trustCompliesWithS104_21_24], dateYmd := 20240624, year := 2024 } = false := by decide
+theorem cond_pt_104_21_23_neg_4 : evalRuleItaPtCond rule_ITA_104_21_23 { facts := [.deemedQsbcGainUnderS104_21_2bIiB, .trustCompliesWithS104_21_24], dateYmd := 20240625, year := 2025 } = false := by decide
+theorem cond_pt_104_21_23_neg_5 : evalRuleItaPtCond rule_ITA_104_21_23 { facts := [.deemedQsbcGainUnderS104_21_2bIiB, .excludedAlreadyInS104_21_21Qffp, .trustCompliesWithS104_21_24], dateYmd := 20240625, year := 2024 } = false := by decide
+theorem cond_pt_104_21_3_pos_1 : evalRuleItaPtCond rule_ITA_104_21_3 { facts := [.trustComputesNetTaxableCapitalGains] } = true := by decide
+theorem cond_pt_104_21_3_neg_1 : evalRuleItaPtCond rule_ITA_104_21_3 {} = false := by decide
+theorem cond_pt_104_22_pos_1 : evalRuleItaPtCond rule_ITA_104_22 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear, .withinTrustForeignSourceIncome] } = true := by decide
+theorem cond_pt_104_22_neg_1 : evalRuleItaPtCond rule_ITA_104_22 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear] } = false := by decide
+theorem cond_pt_104_22_neg_2 : evalRuleItaPtCond rule_ITA_104_22 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .withinTrustForeignSourceIncome] } = false := by decide
+theorem cond_pt_104_22_neg_3 : evalRuleItaPtCond rule_ITA_104_22 { facts := [.designatedInTrustPartIReturn, .reasonablyPartOfBeneficiaryTrustIncome, .trustResidentInCanadaThroughoutYear, .withinTrustForeignSourceIncome] } = false := by decide
+theorem cond_pt_104_22_neg_4 : evalRuleItaPtCond rule_ITA_104_22 { facts := [.designatedInTrustPartIReturn, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear, .withinTrustForeignSourceIncome] } = false := by decide
+theorem cond_pt_104_22_neg_5 : evalRuleItaPtCond rule_ITA_104_22 { facts := [.reasonablyPartOfBeneficiaryTrustIncome, .taxpayerIsBeneficiaryInTrustYear, .trustResidentInCanadaThroughoutYear, .withinTrustForeignSourceIncome] } = false := by decide
+theorem cond_pt_104_22_1_pos_1 : evalRuleItaPtCond rule_ITA_104_22_1 { facts := [.beneficiaryHasS104_22ForeignSourceDesignation] } = true := by decide
+theorem cond_pt_104_22_1_neg_1 : evalRuleItaPtCond rule_ITA_104_22_1 {} = false := by decide
+theorem cond_pt_104_23_pos_1 : evalRuleItaPtCond rule_ITA_104_23 { facts := [.trustIsGraduatedRateEstate] } = true := by decide
+theorem cond_pt_104_23_neg_1 : evalRuleItaPtCond rule_ITA_104_23 {} = false := by decide
+theorem cond_pt_104_24_pos_1 : evalRuleItaPtCond rule_ITA_104_24 { facts := [.amountPaidInYearToBeneficiary] } = true := by decide
+theorem cond_pt_104_24_pos_2 : evalRuleItaPtCond rule_ITA_104_24 { facts := [.beneficiaryEntitledToEnforcePaymentInYear] } = true := by decide
+theorem cond_pt_104_24_neg_1 : evalRuleItaPtCond rule_ITA_104_24 {} = false := by decide
+theorem cond_pt_104_27_pos_1 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.beneficiaryIsChildOrGrandchild, .designatedSolelyToThisBeneficiaryInReturn, .greReceivesPensionOrForeignRetirementBenefit, .trustIsGraduatedRateEstate, .trustResidentInCanada], ageYears := 17 } = true := by decide
+theorem cond_pt_104_27_pos_2 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.beneficiaryIsInfirmDependantChildOrGrandchild, .designatedSolelyToThisBeneficiaryInReturn, .greReceivesPensionOrForeignRetirementBenefit, .trustIsGraduatedRateEstate, .trustResidentInCanada], ageYears := 18 } = true := by decide
+theorem cond_pt_104_27_pos_3 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.beneficiaryIsSpouseOrClp, .designatedSolelyToThisBeneficiaryInReturn, .greReceivesPensionOrForeignRetirementBenefit, .trustIsGraduatedRateEstate, .trustResidentInCanada], ageYears := 18 } = true := by decide
+theorem cond_pt_104_27_pos_4 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.benefitWouldBeS60jAmountForBeneficiary, .designatedSolelyToThisBeneficiaryInReturn, .greReceivesPensionOrForeignRetirementBenefit, .trustIsGraduatedRateEstate, .trustResidentInCanada], ageYears := 18 } = true := by decide
+theorem cond_pt_104_27_neg_1 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.beneficiaryIsChildOrGrandchild, .designatedSolelyToThisBeneficiaryInReturn, .greReceivesPensionOrForeignRetirementBenefit, .trustIsGraduatedRateEstate], ageYears := 17 } = false := by decide
+theorem cond_pt_104_27_neg_2 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.beneficiaryIsChildOrGrandchild, .designatedSolelyToThisBeneficiaryInReturn, .greReceivesPensionOrForeignRetirementBenefit, .trustResidentInCanada], ageYears := 17 } = false := by decide
+theorem cond_pt_104_27_neg_3 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.beneficiaryIsChildOrGrandchild, .designatedSolelyToThisBeneficiaryInReturn, .trustIsGraduatedRateEstate, .trustResidentInCanada], ageYears := 17 } = false := by decide
+theorem cond_pt_104_27_neg_4 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.beneficiaryIsChildOrGrandchild, .greReceivesPensionOrForeignRetirementBenefit, .trustIsGraduatedRateEstate, .trustResidentInCanada], ageYears := 17 } = false := by decide
+theorem cond_pt_104_27_neg_5 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.designatedSolelyToThisBeneficiaryInReturn, .greReceivesPensionOrForeignRetirementBenefit, .trustIsGraduatedRateEstate, .trustResidentInCanada], ageYears := 17 } = false := by decide
+theorem cond_pt_104_27_neg_6 : evalRuleItaPtCond rule_ITA_104_27 { facts := [.beneficiaryIsChildOrGrandchild, .designatedSolelyToThisBeneficiaryInReturn, .greReceivesPensionOrForeignRetirementBenefit, .trustIsGraduatedRateEstate, .trustResidentInCanada], ageYears := 18 } = false := by decide
+theorem cond_pt_104_27_1_pos_1 : evalRuleItaPtCond rule_ITA_104_27_1 { facts := [.deceasedWasParticipatingEmployerEmployee, .greReceivesNonPeriodicDpspDeathLumpSum, .includedInTrustIncomeUnderS147_10AndDesignated, .trustIsGraduatedRateEstate, .trustResidentInCanada] } = true := by decide
+theorem cond_pt_104_27_1_neg_1 : evalRuleItaPtCond rule_ITA_104_27_1 { facts := [.deceasedWasParticipatingEmployerEmployee, .greReceivesNonPeriodicDpspDeathLumpSum, .includedInTrustIncomeUnderS147_10AndDesignated, .trustIsGraduatedRateEstate] } = false := by decide
+theorem cond_pt_104_27_1_neg_2 : evalRuleItaPtCond rule_ITA_104_27_1 { facts := [.deceasedWasParticipatingEmployerEmployee, .greReceivesNonPeriodicDpspDeathLumpSum, .includedInTrustIncomeUnderS147_10AndDesignated, .trustResidentInCanada] } = false := by decide
+theorem cond_pt_104_27_1_neg_3 : evalRuleItaPtCond rule_ITA_104_27_1 { facts := [.deceasedWasParticipatingEmployerEmployee, .greReceivesNonPeriodicDpspDeathLumpSum, .trustIsGraduatedRateEstate, .trustResidentInCanada] } = false := by decide
+theorem cond_pt_104_27_1_neg_4 : evalRuleItaPtCond rule_ITA_104_27_1 { facts := [.deceasedWasParticipatingEmployerEmployee, .includedInTrustIncomeUnderS147_10AndDesignated, .trustIsGraduatedRateEstate, .trustResidentInCanada] } = false := by decide
+theorem cond_pt_104_27_1_neg_5 : evalRuleItaPtCond rule_ITA_104_27_1 { facts := [.greReceivesNonPeriodicDpspDeathLumpSum, .includedInTrustIncomeUnderS147_10AndDesignated, .trustIsGraduatedRateEstate, .trustResidentInCanada] } = false := by decide
+theorem cond_pt_104_28_pos_1 : evalRuleItaPtCond rule_ITA_104_28 { facts := [.greReceivesDeathBenefitInRecognitionOfService, .trustIsGraduatedRateEstate] } = true := by decide
+theorem cond_pt_104_28_neg_1 : evalRuleItaPtCond rule_ITA_104_28 { facts := [.greReceivesDeathBenefitInRecognitionOfService] } = false := by decide
+theorem cond_pt_104_28_neg_2 : evalRuleItaPtCond rule_ITA_104_28 { facts := [.trustIsGraduatedRateEstate] } = false := by decide
+theorem cond_pt_104_31_pos_1 : evalRuleItaPtCond rule_ITA_104_31 { facts := [.amountDeemedPaidUnderS210_2_3] } = true := by decide
+theorem cond_pt_104_31_neg_1 : evalRuleItaPtCond rule_ITA_104_31 {} = false := by decide
+theorem cond_pt_105_1_pos_1 : evalRuleItaPtCond rule_ITA_105_1 { facts := [.receivedBenefitFromOrUnderTrust] } = true := by decide
+theorem cond_pt_105_1_neg_1 : evalRuleItaPtCond rule_ITA_105_1 {} = false := by decide
+theorem cond_pt_105_1_neg_2 : evalRuleItaPtCond rule_ITA_105_1 { facts := [.receivedBenefitFromOrUnderTrust, .valueDeductedUnderS53_2h] } = false := by decide
+theorem cond_pt_105_1_neg_3 : evalRuleItaPtCond rule_ITA_105_1 { facts := [.receivedBenefitFromOrUnderTrust, .valueOtherwiseRequiredInIncome] } = false := by decide
+theorem cond_pt_105_2_pos_1 : evalRuleItaPtCond rule_ITA_105_2 { facts := [.propertyRequiredMaintainedForBeneficiaryUse, .trustPaidOutOfIncomeForPropertyUpkeepOrTaxes] } = true := by decide
+theorem cond_pt_105_2_neg_1 : evalRuleItaPtCond rule_ITA_105_2 { facts := [.propertyRequiredMaintainedForBeneficiaryUse] } = false := by decide
+theorem cond_pt_105_2_neg_2 : evalRuleItaPtCond rule_ITA_105_2 { facts := [.trustPaidOutOfIncomeForPropertyUpkeepOrTaxes] } = false := by decide
+theorem cond_pt_106_1_pos_1 : evalRuleItaPtCond rule_ITA_106_1 { facts := [.incomeInterestAmountIncludedUnderS106_2Or104_13] } = true := by decide
+theorem cond_pt_106_1_neg_1 : evalRuleItaPtCond rule_ITA_106_1 {} = false := by decide
+theorem cond_pt_106_1_neg_2 : evalRuleItaPtCond rule_ITA_106_1 { facts := [.deductedUnderS112_1Or138_6, .incomeInterestAmountIncludedUnderS106_2Or104_13] } = false := by decide
+theorem cond_pt_106_1_1_pos_1 : evalRuleItaPtCond rule_ITA_106_1_1 {} = true := by decide
+theorem cond_pt_106_1_1_neg_1 : evalRuleItaPtCond rule_ITA_106_1_1 { facts := [.acquiredFromImmediatePriorBeneficiary] } = false := by decide
+theorem cond_pt_106_1_1_neg_2 : evalRuleItaPtCond rule_ITA_106_1_1 { facts := [.nonNilCostUnderS128_1_1cOr4c] } = false := by decide
+theorem cond_pt_106_2_pos_1 : evalRuleItaPtCond rule_ITA_106_2 { facts := [.taxpayerDisposesOfIncomeInterest] } = true := by decide
+theorem cond_pt_106_2_neg_1 : evalRuleItaPtCond rule_ITA_106_2 {} = false := by decide
+theorem cond_pt_106_3_pos_1 : evalRuleItaPtCond rule_ITA_106_3 { facts := [.inSatisfactionOfIncomeInterest, .trustDistributesPropertyToBeneficiary] } = true := by decide
+theorem cond_pt_106_3_neg_1 : evalRuleItaPtCond rule_ITA_106_3 { facts := [.inSatisfactionOfIncomeInterest] } = false := by decide
+theorem cond_pt_106_3_neg_2 : evalRuleItaPtCond rule_ITA_106_3 { facts := [.trustDistributesPropertyToBeneficiary] } = false := by decide
+theorem cond_pt_107_1_a_pos_1 : evalRuleItaPtCond rule_ITA_107_1_A { facts := [.disposesOfCapitalInterestForGain, .interestEverAcquiredForConsideration, .isPersonalOrPrescribedTrust] } = true := by decide
+theorem cond_pt_107_1_a_pos_2 : evalRuleItaPtCond rule_ITA_107_1_A { facts := [.disposesOfCapitalInterestForGain, .isPersonalOrPrescribedTrust, .trustIsNonResidentAtDisposition] } = true := by decide
+theorem cond_pt_107_1_a_neg_1 : evalRuleItaPtCond rule_ITA_107_1_A { facts := [.disposesOfCapitalInterestForGain] } = false := by decide
+theorem cond_pt_107_1_a_neg_2 : evalRuleItaPtCond rule_ITA_107_1_A { facts := [.isPersonalOrPrescribedTrust] } = false := by decide
+theorem cond_pt_107_1_a_neg_3 : evalRuleItaPtCond rule_ITA_107_1_A { facts := [.disposesOfCapitalInterestForGain, .interestEverAcquiredForConsideration, .isPersonalOrPrescribedTrust, .trustIsNonResidentAtDisposition] } = false := by decide
+theorem cond_pt_107_1_c_pos_1 : evalRuleItaPtCond rule_ITA_107_1_C { facts := [.disposesOfCapitalInterest, .hasRelevantPriorS104_19Or20Dividends] } = true := by decide
+theorem cond_pt_107_1_c_neg_1 : evalRuleItaPtCond rule_ITA_107_1_C { facts := [.disposesOfCapitalInterest] } = false := by decide
+theorem cond_pt_107_1_c_neg_2 : evalRuleItaPtCond rule_ITA_107_1_C { facts := [.hasRelevantPriorS104_19Or20Dividends] } = false := by decide
+theorem cond_pt_107_1_c_neg_3 : evalRuleItaPtCond rule_ITA_107_1_C { facts := [.disposesOfCapitalInterest, .hasRelevantPriorS104_19Or20Dividends, .taxpayerIsMutualFundTrust] } = false := by decide
+theorem cond_pt_107_1_d_pos_1 : evalRuleItaPtCond rule_ITA_107_1_D { facts := [.disposesOfCapitalInterest, .hasRelevantPriorS104_19Or20Dividends, .taxpayerIsPartnership] } = true := by decide
+theorem cond_pt_107_1_d_neg_1 : evalRuleItaPtCond rule_ITA_107_1_D { facts := [.disposesOfCapitalInterest, .hasRelevantPriorS104_19Or20Dividends] } = false := by decide
+theorem cond_pt_107_1_d_neg_2 : evalRuleItaPtCond rule_ITA_107_1_D { facts := [.disposesOfCapitalInterest, .taxpayerIsPartnership] } = false := by decide
+theorem cond_pt_107_1_d_neg_3 : evalRuleItaPtCond rule_ITA_107_1_D { facts := [.hasRelevantPriorS104_19Or20Dividends, .taxpayerIsPartnership] } = false := by decide
+theorem cond_pt_107_1_d_neg_4 : evalRuleItaPtCond rule_ITA_107_1_D { facts := [.disposesOfCapitalInterest, .hasRelevantPriorS104_19Or20Dividends, .partnerIsPartnershipOrMft, .taxpayerIsPartnership] } = false := by decide
+theorem cond_pt_107_1_e_pos_1 : evalRuleItaPtCond rule_ITA_107_1_E {} = true := by decide
+theorem cond_pt_107_1_e_neg_1 : evalRuleItaPtCond rule_ITA_107_1_E { facts := [.capitalInterestIsCapitalProperty] } = false := by decide
+theorem cond_pt_107_1_1_pos_1 : evalRuleItaPtCond rule_ITA_107_1_1 { facts := [.isPersonalOrPrescribedTrust] } = true := by decide
+theorem cond_pt_107_1_1_pos_2 : evalRuleItaPtCond rule_ITA_107_1_1 { facts := [.elected1994S110_6_19OnInterestAndTrustDidNot, .isPersonalOrPrescribedTrust, .nonNilCostUnderPre1993S48Or111_4eOr128_1] } = true := by decide
+theorem cond_pt_107_1_1_neg_1 : evalRuleItaPtCond rule_ITA_107_1_1 {} = false := by decide
+theorem cond_pt_107_1_1_neg_2 : evalRuleItaPtCond rule_ITA_107_1_1 { facts := [.acquiredFromImmediatePriorBeneficiary, .isPersonalOrPrescribedTrust] } = false := by decide
+theorem cond_pt_107_1_1_neg_3 : evalRuleItaPtCond rule_ITA_107_1_1 { facts := [.isPersonalOrPrescribedTrust, .nonNilCostUnderPre1993S48Or111_4eOr128_1] } = false := by decide
+theorem cond_pt_107_1_2_pos_1 : evalRuleItaPtCond rule_ITA_107_1_2 { facts := [.s10InventoryValuationOfCapitalInterest] } = true := by decide
+theorem cond_pt_107_1_2_neg_1 : evalRuleItaPtCond rule_ITA_107_1_2 {} = false := by decide
+theorem cond_pt_107_2_pos_1 : evalRuleItaPtCond rule_ITA_107_2 { facts := [.distributionInSatisfactionOfCapitalInterest, .isPersonalOrPrescribedTrust, .trustDistributesPropertyToBeneficiary] } = true := by decide
+theorem cond_pt_107_2_neg_1 : evalRuleItaPtCond rule_ITA_107_2 { facts := [.distributionInSatisfactionOfCapitalInterest, .isPersonalOrPrescribedTrust] } = false := by decide
+theorem cond_pt_107_2_neg_2 : evalRuleItaPtCond rule_ITA_107_2 { facts := [.distributionInSatisfactionOfCapitalInterest, .trustDistributesPropertyToBeneficiary] } = false := by decide
+theorem cond_pt_107_2_neg_3 : evalRuleItaPtCond rule_ITA_107_2 { facts := [.isPersonalOrPrescribedTrust, .trustDistributesPropertyToBeneficiary] } = false := by decide
+theorem cond_pt_107_2_neg_4 : evalRuleItaPtCond rule_ITA_107_2 { facts := [.distributionInSatisfactionOfCapitalInterest, .isPersonalOrPrescribedTrust, .isSiftTrustWindUpEvent, .trustDistributesPropertyToBeneficiary] } = false := by decide
+theorem cond_pt_107_2_b_cap_pos_1 : evalRuleItaPtCond rule_ITA_107_2_B_CAP { facts := [.isNonDepreciableCapitalProperty, .s107_2RolloverApplies] } = true := by decide
+theorem cond_pt_107_2_b_cap_neg_1 : evalRuleItaPtCond rule_ITA_107_2_B_CAP { facts := [.isNonDepreciableCapitalProperty] } = false := by decide
+theorem cond_pt_107_2_b_cap_neg_2 : evalRuleItaPtCond rule_ITA_107_2_B_CAP { facts := [.s107_2RolloverApplies] } = false := by decide
+theorem cond_pt_107_2_b_oth_pos_1 : evalRuleItaPtCond rule_ITA_107_2_B_OTH { facts := [.s107_2RolloverApplies] } = true := by decide
+theorem cond_pt_107_2_b_oth_neg_1 : evalRuleItaPtCond rule_ITA_107_2_B_OTH {} = false := by decide
+theorem cond_pt_107_2_b_oth_neg_2 : evalRuleItaPtCond rule_ITA_107_2_B_OTH { facts := [.isNonDepreciableCapitalProperty, .s107_2RolloverApplies] } = false := by decide
+theorem cond_pt_107_2_c_pos_1 : evalRuleItaPtCond rule_ITA_107_2_C { facts := [.s107_2RolloverApplies] } = true := by decide
+theorem cond_pt_107_2_c_neg_1 : evalRuleItaPtCond rule_ITA_107_2_C {} = false := by decide
+theorem cond_pt_107_2_001_pos_1 : evalRuleItaPtCond rule_ITA_107_2_001 { facts := [.distributionInSatisfactionOfCapitalInterest, .propertyIsCanadianPeBusinessCapPropOrInventory, .trustElectsInPrescribedFormS107_2_001] } = true := by decide
+theorem cond_pt_107_2_001_pos_2 : evalRuleItaPtCond rule_ITA_107_2_001 { facts := [.distributionInSatisfactionOfCapitalInterest, .propertyIsTaxableCanadianProperty, .trustElectsInPrescribedFormS107_2_001] } = true := by decide
+theorem cond_pt_107_2_001_pos_3 : evalRuleItaPtCond rule_ITA_107_2_001 { facts := [.distributionInSatisfactionOfCapitalInterest, .trustElectsInPrescribedFormS107_2_001, .trustResidentInCanada] } = true := by decide
+theorem cond_pt_107_2_001_neg_1 : evalRuleItaPtCond rule_ITA_107_2_001 { facts := [.distributionInSatisfactionOfCapitalInterest, .propertyIsCanadianPeBusinessCapPropOrInventory] } = false := by decide
+theorem cond_pt_107_2_001_neg_2 : evalRuleItaPtCond rule_ITA_107_2_001 { facts := [.distributionInSatisfactionOfCapitalInterest, .trustElectsInPrescribedFormS107_2_001] } = false := by decide
+theorem cond_pt_107_2_001_neg_3 : evalRuleItaPtCond rule_ITA_107_2_001 { facts := [.propertyIsCanadianPeBusinessCapPropOrInventory, .trustElectsInPrescribedFormS107_2_001] } = false := by decide
+theorem cond_pt_107_2_002_pos_1 : evalRuleItaPtCond rule_ITA_107_2_002 { facts := [.beneficiaryElectsInPrescribedFormS107_2_002, .trustIsNonResidentAtDisposition] } = true := by decide
+theorem cond_pt_107_2_002_neg_1 : evalRuleItaPtCond rule_ITA_107_2_002 { facts := [.beneficiaryElectsInPrescribedFormS107_2_002] } = false := by decide
+theorem cond_pt_107_2_002_neg_2 : evalRuleItaPtCond rule_ITA_107_2_002 { facts := [.trustIsNonResidentAtDisposition] } = false := by decide
+theorem cond_pt_107_2_002_neg_3 : evalRuleItaPtCond rule_ITA_107_2_002 { facts := [.beneficiaryElectsInPrescribedFormS107_2_002, .propertyIsCanadianPeBusinessCapPropOrInventory, .trustIsNonResidentAtDisposition] } = false := by decide
+theorem cond_pt_107_2_002_neg_4 : evalRuleItaPtCond rule_ITA_107_2_002 { facts := [.beneficiaryElectsInPrescribedFormS107_2_002, .propertyIsTaxableCanadianProperty, .trustIsNonResidentAtDisposition] } = false := by decide
+theorem cond_pt_107_2_01_pos_1 : evalRuleItaPtCond rule_ITA_107_2_01 { facts := [.qualifiesAsPersonalTrustPrincipalResidence, .s107_2RolloverApplies, .trustElectsInReturnS107_2_01] } = true := by decide
+theorem cond_pt_107_2_01_neg_1 : evalRuleItaPtCond rule_ITA_107_2_01 { facts := [.qualifiesAsPersonalTrustPrincipalResidence, .s107_2RolloverApplies] } = false := by decide
+theorem cond_pt_107_2_01_neg_2 : evalRuleItaPtCond rule_ITA_107_2_01 { facts := [.qualifiesAsPersonalTrustPrincipalResidence, .trustElectsInReturnS107_2_01] } = false := by decide
+theorem cond_pt_107_2_01_neg_3 : evalRuleItaPtCond rule_ITA_107_2_01 { facts := [.s107_2RolloverApplies, .trustElectsInReturnS107_2_01] } = false := by decide
+theorem cond_pt_107_2_1_pos_1 : evalRuleItaPtCond rule_ITA_107_2_1 { facts := [.distributionInSatisfactionOfCapitalInterest] } = true := by decide
+theorem cond_pt_107_2_1_neg_1 : evalRuleItaPtCond rule_ITA_107_2_1 {} = false := by decide
+theorem cond_pt_107_2_1_neg_2 : evalRuleItaPtCond rule_ITA_107_2_1 { facts := [.distributionInSatisfactionOfCapitalInterest, .s107_2RolloverApplies] } = false := by decide
+theorem cond_pt_107_2_1_neg_3 : evalRuleItaPtCond rule_ITA_107_2_1 { facts := [.distributionInSatisfactionOfCapitalInterest, .s107_3_1Or88_1Or132_2Applies] } = false := by decide
+theorem cond_pt_107_2_11_pos_1 : evalRuleItaPtCond rule_ITA_107_2_11 { facts := [.electsInPrescribedFormS107_2_11, .makesS107_2_1DistributionsInYear, .trustResidentInCanada] } = true := by decide
+theorem cond_pt_107_2_11_neg_1 : evalRuleItaPtCond rule_ITA_107_2_11 { facts := [.electsInPrescribedFormS107_2_11, .makesS107_2_1DistributionsInYear] } = false := by decide
+theorem cond_pt_107_2_11_neg_2 : evalRuleItaPtCond rule_ITA_107_2_11 { facts := [.electsInPrescribedFormS107_2_11, .trustResidentInCanada] } = false := by decide
+theorem cond_pt_107_2_11_neg_3 : evalRuleItaPtCond rule_ITA_107_2_11 { facts := [.makesS107_2_1DistributionsInYear, .trustResidentInCanada] } = false := by decide
+theorem cond_pt_107_2_11_neg_4 : evalRuleItaPtCond rule_ITA_107_2_11 { facts := [.electsInPrescribedFormS107_2_11, .isCanadianDollarCashDistribution, .makesS107_2_1DistributionsInYear, .trustResidentInCanada] } = false := by decide
+theorem cond_pt_107_2_12_pos_1 : evalRuleItaPtCond rule_ITA_107_2_12 { facts := [.beneficiaryProceedsDeterminedUnderS107_2_1e, .s107_2_11ElectionMadePost20001220Pre2003, .trustIsMutualFundTrustThroughoutYear] } = true := by decide
+theorem cond_pt_107_2_12_neg_1 : evalRuleItaPtCond rule_ITA_107_2_12 { facts := [.beneficiaryProceedsDeterminedUnderS107_2_1e, .s107_2_11ElectionMadePost20001220Pre2003] } = false := by decide
+theorem cond_pt_107_2_12_neg_2 : evalRuleItaPtCond rule_ITA_107_2_12 { facts := [.beneficiaryProceedsDeterminedUnderS107_2_1e, .trustIsMutualFundTrustThroughoutYear] } = false := by decide
+theorem cond_pt_107_2_12_neg_3 : evalRuleItaPtCond rule_ITA_107_2_12 { facts := [.s107_2_11ElectionMadePost20001220Pre2003, .trustIsMutualFundTrustThroughoutYear] } = false := by decide
+theorem cond_pt_107_2_2_pos_1 : evalRuleItaPtCond rule_ITA_107_2_2 { facts := [.fromS39_1FlowThroughEntityTrust, .timelyPrescribedElectionS107_2_2], year := 2004 } = true := by decide
+theorem cond_pt_107_2_2_neg_1 : evalRuleItaPtCond rule_ITA_107_2_2 { facts := [.fromS39_1FlowThroughEntityTrust], year := 2004 } = false := by decide
+theorem cond_pt_107_2_2_neg_2 : evalRuleItaPtCond rule_ITA_107_2_2 { facts := [.timelyPrescribedElectionS107_2_2], year := 2004 } = false := by decide
+theorem cond_pt_107_2_2_neg_3 : evalRuleItaPtCond rule_ITA_107_2_2 { facts := [.fromS39_1FlowThroughEntityTrust, .timelyPrescribedElectionS107_2_2], year := 2005 } = false := by decide
+theorem cond_pt_107_2_2_neg_4 : evalRuleItaPtCond rule_ITA_107_2_2 { facts := [.fromS39_1FlowThroughEntityTrust, .propertyIsMoney, .timelyPrescribedElectionS107_2_2], year := 2004 } = false := by decide
+theorem cond_pt_107_3_pos_1 : evalRuleItaPtCond rule_ITA_107_3 { facts := [.isSiftTrustWindUpEvent, .isSingleClassShareOfTaxableCanadianCorp], days := 61 } = true := by decide
+theorem cond_pt_107_3_pos_2 : evalRuleItaPtCond rule_ITA_107_3 { facts := [.isSiftTrustWindUpEvent, .isSingleClassShareOfTaxableCanadianCorp, .trustIsSiftWindUpEntity], days := 60 } = true := by decide
+theorem cond_pt_107_3_neg_1 : evalRuleItaPtCond rule_ITA_107_3 { facts := [.isSiftTrustWindUpEvent], days := 61 } = false := by decide
+theorem cond_pt_107_3_neg_2 : evalRuleItaPtCond rule_ITA_107_3 { facts := [.isSingleClassShareOfTaxableCanadianCorp], days := 61 } = false := by decide
+theorem cond_pt_107_3_neg_3 : evalRuleItaPtCond rule_ITA_107_3 { facts := [.isSiftTrustWindUpEvent, .isSingleClassShareOfTaxableCanadianCorp, .s88_1Applies], days := 61 } = false := by decide
+theorem cond_pt_107_3_neg_4 : evalRuleItaPtCond rule_ITA_107_3 { facts := [.isSiftTrustWindUpEvent, .isSingleClassShareOfTaxableCanadianCorp, .trustIsSiftWindUpEntity], days := 61 } = false := by decide
+theorem cond_pt_107_3_1_pos_1 : evalRuleItaPtCond rule_ITA_107_3_1 { facts := [.triggeredByS107_3] } = true := by decide
+theorem cond_pt_107_3_1_neg_1 : evalRuleItaPtCond rule_ITA_107_3_1 {} = false := by decide
+theorem cond_pt_107_4_pos_1 : evalRuleItaPtCond rule_ITA_107_4 { facts := [.distributionOnOrBeforeDeathReacquisitionOrCessation, .isPara104_4aTrust] } = true := by decide
+theorem cond_pt_107_4_neg_1 : evalRuleItaPtCond rule_ITA_107_4 { facts := [.distributionOnOrBeforeDeathReacquisitionOrCessation] } = false := by decide
+theorem cond_pt_107_4_neg_2 : evalRuleItaPtCond rule_ITA_107_4 { facts := [.isPara104_4aTrust] } = false := by decide
+theorem cond_pt_107_4_neg_3 : evalRuleItaPtCond rule_ITA_107_4 { facts := [.distributionOnOrBeforeDeathReacquisitionOrCessation, .isPara104_4aTrust, .recipientIsMeasuringBeneficiary] } = false := by decide
+theorem cond_pt_107_4_1_pos_1 : evalRuleItaPtCond rule_ITA_107_4_1 { facts := [.contributorInExistenceAtDistribution, .distributionInSatisfactionOfCapitalInterest, .isPersonalOrPrescribedTrust, .s75_2Or94_8_2AttributionAppliedWithoutFmvDisp] } = true := by decide
+theorem cond_pt_107_4_1_neg_1 : evalRuleItaPtCond rule_ITA_107_4_1 { facts := [.contributorInExistenceAtDistribution, .distributionInSatisfactionOfCapitalInterest, .isPersonalOrPrescribedTrust] } = false := by decide
+theorem cond_pt_107_4_1_neg_2 : evalRuleItaPtCond rule_ITA_107_4_1 { facts := [.contributorInExistenceAtDistribution, .distributionInSatisfactionOfCapitalInterest, .s75_2Or94_8_2AttributionAppliedWithoutFmvDisp] } = false := by decide
+theorem cond_pt_107_4_1_neg_3 : evalRuleItaPtCond rule_ITA_107_4_1 { facts := [.contributorInExistenceAtDistribution, .isPersonalOrPrescribedTrust, .s75_2Or94_8_2AttributionAppliedWithoutFmvDisp] } = false := by decide
+theorem cond_pt_107_4_1_neg_4 : evalRuleItaPtCond rule_ITA_107_4_1 { facts := [.distributionInSatisfactionOfCapitalInterest, .isPersonalOrPrescribedTrust, .s75_2Or94_8_2AttributionAppliedWithoutFmvDisp] } = false := by decide
+theorem cond_pt_107_4_1_neg_5 : evalRuleItaPtCond rule_ITA_107_4_1 { facts := [.contributorInExistenceAtDistribution, .distributionInSatisfactionOfCapitalInterest, .isPersonalOrPrescribedTrust, .propertyIsExcludedProperty, .s75_2Or94_8_2AttributionAppliedWithoutFmvDisp] } = false := by decide
+theorem cond_pt_107_4_1_neg_6 : evalRuleItaPtCond rule_ITA_107_4_1 { facts := [.contributorInExistenceAtDistribution, .distributionInSatisfactionOfCapitalInterest, .isPersonalOrPrescribedTrust, .recipientIsContributorOrS73_1Eligible, .s75_2Or94_8_2AttributionAppliedWithoutFmvDisp] } = false := by decide
+theorem cond_pt_107_4_2_pos_1 : evalRuleItaPtCond rule_ITA_107_4_2 { facts := [.isPersonalOrPrescribedTrust, .pre20021221S107_4QualifyingDispByCorpOrPartnership], dateYmd := 20021221 } = true := by decide
+theorem cond_pt_107_4_2_neg_1 : evalRuleItaPtCond rule_ITA_107_4_2 { facts := [.isPersonalOrPrescribedTrust], dateYmd := 20021221 } = false := by decide
+theorem cond_pt_107_4_2_neg_2 : evalRuleItaPtCond rule_ITA_107_4_2 { facts := [.pre20021221S107_4QualifyingDispByCorpOrPartnership], dateYmd := 20021221 } = false := by decide
+theorem cond_pt_107_4_2_neg_3 : evalRuleItaPtCond rule_ITA_107_4_2 { facts := [.isPersonalOrPrescribedTrust, .pre20021221S107_4QualifyingDispByCorpOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_2_neg_4 : evalRuleItaPtCond rule_ITA_107_4_2 { facts := [.beneficiaryIsThatCorpOrPartnership, .isPersonalOrPrescribedTrust, .pre20021221S107_4QualifyingDispByCorpOrPartnership], dateYmd := 20021221 } = false := by decide
+theorem cond_pt_107_5_pos_1 : evalRuleItaPtCond rule_ITA_107_5 { facts := [.distributionInSatisfactionOfCapitalInterest, .recipientIsNonResidentOrNonCanadianPartnership] } = true := by decide
+theorem cond_pt_107_5_neg_1 : evalRuleItaPtCond rule_ITA_107_5 { facts := [.distributionInSatisfactionOfCapitalInterest] } = false := by decide
+theorem cond_pt_107_5_neg_2 : evalRuleItaPtCond rule_ITA_107_5 { facts := [.recipientIsNonResidentOrNonCanadianPartnership] } = false := by decide
+theorem cond_pt_107_5_neg_3 : evalRuleItaPtCond rule_ITA_107_5 { facts := [.distributionInSatisfactionOfCapitalInterest, .isNroSharesOrS128_1_4bProperty, .recipientIsNonResidentOrNonCanadianPartnership] } = false := by decide
+theorem cond_pt_107_5_1_pos_1 : evalRuleItaPtCond rule_ITA_107_5_1 { facts := [.s107_2DisappliedSolelyByS107_5OnTcp] } = true := by decide
+theorem cond_pt_107_5_1_neg_1 : evalRuleItaPtCond rule_ITA_107_5_1 {} = false := by decide
+theorem cond_pt_107_6_pos_1 : evalRuleItaPtCond rule_ITA_107_6 { facts := [.lossAccruedWhileHeldByTrust, .neitherVendorNorAffiliatedHeldCapitalInterest, .vendorWouldOtherwiseHaveLoss] } = true := by decide
+theorem cond_pt_107_6_pos_2 : evalRuleItaPtCond rule_ITA_107_6 { facts := [.lossAccruedWhileHeldByTrust, .trustIsNonResidentAtDisposition, .vendorWouldOtherwiseHaveLoss] } = true := by decide
+theorem cond_pt_107_6_neg_1 : evalRuleItaPtCond rule_ITA_107_6 { facts := [.lossAccruedWhileHeldByTrust, .trustIsNonResidentAtDisposition] } = false := by decide
+theorem cond_pt_107_6_neg_2 : evalRuleItaPtCond rule_ITA_107_6 { facts := [.lossAccruedWhileHeldByTrust, .vendorWouldOtherwiseHaveLoss] } = false := by decide
+theorem cond_pt_107_6_neg_3 : evalRuleItaPtCond rule_ITA_107_6 { facts := [.trustIsNonResidentAtDisposition, .vendorWouldOtherwiseHaveLoss] } = false := by decide
+theorem cond_pt_107_6_neg_4 : evalRuleItaPtCond rule_ITA_107_6 { facts := [.lossAccruedWhileHeldByTrust, .propertyIsTaxableCanadianProperty, .trustIsNonResidentAtDisposition, .vendorWouldOtherwiseHaveLoss] } = false := by decide
+theorem cond_pt_107_1_dist_pos_1 : evalRuleItaPtCond rule_ITA_107_1_DIST { facts := [.isElhtEmployeeEbpOrParaA1Trust, .trustDistributesPropertyToBeneficiary] } = true := by decide
+theorem cond_pt_107_1_dist_neg_1 : evalRuleItaPtCond rule_ITA_107_1_DIST { facts := [.isElhtEmployeeEbpOrParaA1Trust] } = false := by decide
+theorem cond_pt_107_1_dist_neg_2 : evalRuleItaPtCond rule_ITA_107_1_DIST { facts := [.trustDistributesPropertyToBeneficiary] } = false := by decide
+theorem cond_pt_107_2_rca_pos_1 : evalRuleItaPtCond rule_ITA_107_2_RCA { facts := [.isRcaTrust, .trustDistributesPropertyToBeneficiary] } = true := by decide
+theorem cond_pt_107_2_rca_neg_1 : evalRuleItaPtCond rule_ITA_107_2_RCA { facts := [.isRcaTrust] } = false := by decide
+theorem cond_pt_107_2_rca_neg_2 : evalRuleItaPtCond rule_ITA_107_2_RCA { facts := [.trustDistributesPropertyToBeneficiary] } = false := by decide
+theorem cond_pt_107_3_qet_1_pos_1 : evalRuleItaPtCond rule_ITA_107_3_QET_1 { facts := [.isBeneficiaryUnderQet] } = true := by decide
+theorem cond_pt_107_3_qet_1_neg_1 : evalRuleItaPtCond rule_ITA_107_3_QET_1 {} = false := by decide
+theorem cond_pt_107_3_qet_2_pos_1 : evalRuleItaPtCond rule_ITA_107_3_QET_2 { facts := [.propertyOfQetTransferredForInterest] } = true := by decide
+theorem cond_pt_107_3_qet_2_neg_1 : evalRuleItaPtCond rule_ITA_107_3_QET_2 {} = false := by decide
+theorem cond_pt_107_3_qet_3_pos_1 : evalRuleItaPtCond rule_ITA_107_3_QET_3 { facts := [.trustCeasesToBeQet] } = true := by decide
+theorem cond_pt_107_3_qet_3_neg_1 : evalRuleItaPtCond rule_ITA_107_3_QET_3 {} = false := by decide
+theorem cond_pt_107_3_qet_4_pos_1 : evalRuleItaPtCond rule_ITA_107_3_QET_4 { facts := [.trustIsQetDuringTaxationYear] } = true := by decide
+theorem cond_pt_107_3_qet_4_neg_1 : evalRuleItaPtCond rule_ITA_107_3_QET_4 {} = false := by decide
+theorem cond_pt_107_4_qd_1_pos_1 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .proceedsNotOtherwiseDetermined, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = true := by decide
+theorem cond_pt_107_4_qd_1_pos_2 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .proceedsNotOtherwiseDetermined, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsIndividual, .transferorIsTrust], dateYmd := 20021221 } = true := by decide
+theorem cond_pt_107_4_qd_1_neg_1 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .proceedsNotOtherwiseDetermined, .sameSpecialTrustTypeIfListedS107_4_1j, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_2 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .proceedsNotOtherwiseDetermined, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_3 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_4 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noOtherBeneficiaryRightS104_1_1, .proceedsNotOtherwiseDetermined, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_5 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .proceedsNotOtherwiseDetermined, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsIndividual], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_6 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .proceedsNotOtherwiseDetermined, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsIndividual, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_7 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .proceedsNotOtherwiseDetermined, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership, .transferorIsTrust], dateYmd := 20021221 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_8 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .partOfProhibitedS107_4_1gSeries, .proceedsNotOtherwiseDetermined, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_9 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .proceedsNotOtherwiseDetermined, .prohibitedNonParaAE1ToParaAE1Transfer, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_10 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .proceedsNotOtherwiseDetermined, .prohibitedPost19991217Consideration, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_1_neg_11 : evalRuleItaPtCond rule_ITA_107_4_QD_1 { facts := [.noChangeInBeneficialOwnership, .noOtherBeneficiaryRightS104_1_1, .proceedsNotOtherwiseDetermined, .s73_1AppliesOrWouldApply, .sameSpecialTrustTypeIfListedS107_4_1j, .transfereeTrustResidentInCanada, .transferorIsPersonOrPartnership], dateYmd := 20021220 } = false := by decide
+theorem cond_pt_107_4_qd_2_pos_1 : evalRuleItaPtCond rule_ITA_107_4_QD_2 { facts := [.isSameAnnuitantFhsaRrspRrifTransfer], days := 2 } = true := by decide
+theorem cond_pt_107_4_qd_2_pos_2 : evalRuleItaPtCond rule_ITA_107_4_QD_2 { facts := [.identicalBeneficiaryValuePerProperty, .noConsiderationForTrustSplit], days := 1 } = true := by decide
+theorem cond_pt_107_4_qd_2_neg_1 : evalRuleItaPtCond rule_ITA_107_4_QD_2 { facts := [.identicalBeneficiaryValuePerProperty], days := 1 } = false := by decide
+theorem cond_pt_107_4_qd_2_neg_2 : evalRuleItaPtCond rule_ITA_107_4_QD_2 { facts := [.noConsiderationForTrustSplit], days := 1 } = false := by decide
+theorem cond_pt_107_4_qd_2_neg_3 : evalRuleItaPtCond rule_ITA_107_4_QD_2 { facts := [.identicalBeneficiaryValuePerProperty, .noConsiderationForTrustSplit], days := 2 } = false := by decide
+theorem cond_pt_107_4_qd_2_1_pos_1 : evalRuleItaPtCond rule_ITA_107_4_QD_2_1 { facts := [.isPara107_4_2aTransferWithShareAndMoney, .substitutesForFractionalShareInterest, .valueNotExceedingFractionalShareFmv], amountCents := 20000 } = true := by decide
+theorem cond_pt_107_4_qd_2_1_neg_1 : evalRuleItaPtCond rule_ITA_107_4_QD_2_1 { facts := [.isPara107_4_2aTransferWithShareAndMoney, .substitutesForFractionalShareInterest], amountCents := 20000 } = false := by decide
+theorem cond_pt_107_4_qd_2_1_neg_2 : evalRuleItaPtCond rule_ITA_107_4_QD_2_1 { facts := [.isPara107_4_2aTransferWithShareAndMoney, .valueNotExceedingFractionalShareFmv], amountCents := 20000 } = false := by decide
+theorem cond_pt_107_4_qd_2_1_neg_3 : evalRuleItaPtCond rule_ITA_107_4_QD_2_1 { facts := [.substitutesForFractionalShareInterest, .valueNotExceedingFractionalShareFmv], amountCents := 20000 } = false := by decide
+theorem cond_pt_107_4_qd_2_1_neg_4 : evalRuleItaPtCond rule_ITA_107_4_QD_2_1 { facts := [.isPara107_4_2aTransferWithShareAndMoney, .substitutesForFractionalShareInterest, .valueNotExceedingFractionalShareFmv], amountCents := 20001 } = false := by decide
+theorem cond_pt_107_4_qd_3_a_pos_1 : evalRuleItaPtCond rule_ITA_107_4_QD_3_A { facts := [.isQualifyingDispositionS107_4_1] } = true := by decide
+theorem cond_pt_107_4_qd_3_a_neg_1 : evalRuleItaPtCond rule_ITA_107_4_QD_3_A {} = false := by decide
+theorem cond_pt_107_4_qd_3_b_pos_1 : evalRuleItaPtCond rule_ITA_107_4_QD_3_B { facts := [.isQualifyingDispositionS107_4_1] } = true := by decide
+theorem cond_pt_107_4_qd_3_b_neg_1 : evalRuleItaPtCond rule_ITA_107_4_QD_3_B {} = false := by decide
+theorem cond_pt_107_4_qd_3_attr_pos_1 : evalRuleItaPtCond rule_ITA_107_4_QD_3_ATTR { facts := [.isQualifyingDispositionS107_4_1] } = true := by decide
+theorem cond_pt_107_4_qd_3_attr_neg_1 : evalRuleItaPtCond rule_ITA_107_4_QD_3_ATTR {} = false := by decide
+theorem cond_pt_107_4_qd_3_int_pos_1 : evalRuleItaPtCond rule_ITA_107_4_QD_3_INT { facts := [.isQualifyingDispositionS107_4_1] } = true := by decide
+theorem cond_pt_107_4_qd_3_int_neg_1 : evalRuleItaPtCond rule_ITA_107_4_QD_3_INT {} = false := by decide
+theorem cond_pt_107_4_qd_4_pos_1 : evalRuleItaPtCond rule_ITA_107_4_QD_4 { facts := [.capitalInterestVestedIndefeasibly] } = true := by decide
+theorem cond_pt_107_4_qd_4_neg_1 : evalRuleItaPtCond rule_ITA_107_4_QD_4 {} = false := by decide
+theorem cond_pt_107_4_qd_4_neg_2 : evalRuleItaPtCond rule_ITA_107_4_QD_4 { facts := [.capitalInterestVestedIndefeasibly, .interestsOrdinarilyDisposedAtNetAssetFmv] } = false := by decide
+theorem cond_pt_107_4_qd_4_neg_3 : evalRuleItaPtCond rule_ITA_107_4_QD_4 { facts := [.capitalInterestVestedIndefeasibly, .isS108_1ParaAToE1Trust] } = false := by decide
+theorem cond_pt_108_1_accinc_pos_1 : evalRuleItaPtCond rule_ITA_108_1_ACCINC { facts := [.computingTrustAccumulatingIncome] } = true := by decide
+theorem cond_pt_108_1_accinc_neg_1 : evalRuleItaPtCond rule_ITA_108_1_ACCINC {} = false := by decide
+theorem cond_pt_108_1_ci_pos_1 : evalRuleItaPtCond rule_ITA_108_1_CI { facts := [.isBeneficiaryRightUnderTrust], year := 1999 } = true := by decide
+theorem cond_pt_108_1_ci_pos_2 : evalRuleItaPtCond rule_ITA_108_1_CI { facts := [.isRightToEnforcePayment], year := 2000 } = true := by decide
+theorem cond_pt_108_1_ci_neg_1 : evalRuleItaPtCond rule_ITA_108_1_CI { year := 2000 } = false := by decide
+theorem cond_pt_108_1_ci_neg_2 : evalRuleItaPtCond rule_ITA_108_1_CI { facts := [.isRightToEnforcePayment], year := 1999 } = false := by decide
+theorem cond_pt_108_1_ci_neg_3 : evalRuleItaPtCond rule_ITA_108_1_CI { facts := [.acquiredPre2000AndDisposedPre200003, .isRightToEnforcePayment], year := 2000 } = false := by decide
+theorem cond_pt_108_1_ci_neg_4 : evalRuleItaPtCond rule_ITA_108_1_CI { facts := [.isIncomeInterestInTrust, .isRightToEnforcePayment], year := 2000 } = false := by decide
+theorem cond_pt_108_1_ca_pos_1 : evalRuleItaPtCond rule_ITA_108_1_CA {} = true := by decide
+theorem cond_pt_108_1_ca_neg_1 : evalRuleItaPtCond rule_ITA_108_1_CA { facts := [.forS107_3_1Or107_4OrForeignAffiliateTrust] } = false := by decide
+theorem cond_pt_108_1_eo_pos_1 : evalRuleItaPtCond rule_ITA_108_1_EO { facts := [.assumedDebtApplicableToDistributedProperty, .distributionConditionalOnDebtAssumption] } = true := by decide
+theorem cond_pt_108_1_eo_neg_1 : evalRuleItaPtCond rule_ITA_108_1_EO { facts := [.assumedDebtApplicableToDistributedProperty] } = false := by decide
+theorem cond_pt_108_1_eo_neg_2 : evalRuleItaPtCond rule_ITA_108_1_EO { facts := [.distributionConditionalOnDebtAssumption] } = false := by decide
+theorem cond_pt_108_1_etcg_pos_1 : evalRuleItaPtCond rule_ITA_108_1_ETCG { facts := [.computingEligibleTaxableCapitalGains] } = true := by decide
+theorem cond_pt_108_1_etcg_neg_1 : evalRuleItaPtCond rule_ITA_108_1_ETCG {} = false := by decide
+theorem cond_pt_108_1_excl_pos_1 : evalRuleItaPtCond rule_ITA_108_1_EXCL { facts := [.ownedByTrustAtEndOf2016AndDistributedAfter2016, .wouldQualifyAsPrincipalResidenceIgnoringIii1] } = true := by decide
+theorem cond_pt_108_1_excl_neg_1 : evalRuleItaPtCond rule_ITA_108_1_EXCL { facts := [.ownedByTrustAtEndOf2016AndDistributedAfter2016] } = false := by decide
+theorem cond_pt_108_1_excl_neg_2 : evalRuleItaPtCond rule_ITA_108_1_EXCL { facts := [.wouldQualifyAsPrincipalResidenceIgnoringIii1] } = false := by decide
+theorem cond_pt_108_1_excl_neg_3 : evalRuleItaPtCond rule_ITA_108_1_EXCL { facts := [.isEligiblePrTrustUnderS54c1Iii1Post2016, .ownedByTrustAtEndOf2016AndDistributedAfter2016, .wouldQualifyAsPrincipalResidenceIgnoringIii1] } = false := by decide
+theorem cond_pt_108_1_ii_pos_1 : evalRuleItaPtCond rule_ITA_108_1_II { facts := [.isBeneficiaryRightToIncomeUnderPersonalTrust, .isPersonalTrust], year := 1999 } = true := by decide
+theorem cond_pt_108_1_ii_pos_2 : evalRuleItaPtCond rule_ITA_108_1_II { facts := [.isPersonalTrust, .isRightToEnforcePayment], year := 2000 } = true := by decide
+theorem cond_pt_108_1_ii_neg_1 : evalRuleItaPtCond rule_ITA_108_1_II { facts := [.isPersonalTrust], year := 2000 } = false := by decide
+theorem cond_pt_108_1_ii_neg_2 : evalRuleItaPtCond rule_ITA_108_1_II { facts := [.isRightToEnforcePayment], year := 2000 } = false := by decide
+theorem cond_pt_108_1_ii_neg_3 : evalRuleItaPtCond rule_ITA_108_1_II { facts := [.isPersonalTrust, .isRightToEnforcePayment], year := 1999 } = false := by decide
+theorem cond_pt_108_1_ii_neg_4 : evalRuleItaPtCond rule_ITA_108_1_II { facts := [.acquiredPre2000AndDisposedPre200003, .isPersonalTrust, .isRightToEnforcePayment], year := 2000 } = false := by decide
+theorem cond_pt_108_1_pre72_pos_1 : evalRuleItaPtCond rule_ITA_108_1_PRE72 { facts := [.createdByWillOfPre1972Decedent, .spouseExclusiveIncomeAndNoOtherUseThroughoutPeriod] } = true := by decide
+theorem cond_pt_108_1_pre72_pos_2 : evalRuleItaPtCond rule_ITA_108_1_PRE72 { facts := [.createdInterVivosPre19710618, .spouseExclusiveIncomeAndNoOtherUseThroughoutPeriod] } = true := by decide
+theorem cond_pt_108_1_pre72_neg_1 : evalRuleItaPtCond rule_ITA_108_1_PRE72 { facts := [.createdInterVivosPre19710618] } = false := by decide
+theorem cond_pt_108_1_pre72_neg_2 : evalRuleItaPtCond rule_ITA_108_1_PRE72 { facts := [.spouseExclusiveIncomeAndNoOtherUseThroughoutPeriod] } = false := by decide
+theorem cond_pt_108_1_pben_pos_1 : evalRuleItaPtCond rule_ITA_108_1_PBEN { facts := [.beneficiaryAtTrustYearEndResidentInCanada, .isDtcEligibleS118_3, .isSettlorOrQualifyingFamilyMember], ageYears := 17 } = true := by decide
+theorem cond_pt_108_1_pben_pos_2 : evalRuleItaPtCond rule_ITA_108_1_PBEN { facts := [.beneficiaryAtTrustYearEndResidentInCanada, .isInfirmDependantS118_6, .isSettlorOrQualifyingFamilyMember, .pre104_14IncomeLeS118_1_1F], ageYears := 18 } = true := by decide
+theorem cond_pt_108_1_pben_neg_1 : evalRuleItaPtCond rule_ITA_108_1_PBEN { facts := [.beneficiaryAtTrustYearEndResidentInCanada, .isDtcEligibleS118_3], ageYears := 17 } = false := by decide
+theorem cond_pt_108_1_pben_neg_2 : evalRuleItaPtCond rule_ITA_108_1_PBEN { facts := [.isDtcEligibleS118_3, .isSettlorOrQualifyingFamilyMember], ageYears := 17 } = false := by decide
+theorem cond_pt_108_1_pben_neg_3 : evalRuleItaPtCond rule_ITA_108_1_PBEN { facts := [.beneficiaryAtTrustYearEndResidentInCanada, .isInfirmDependantS118_6, .isSettlorOrQualifyingFamilyMember], ageYears := 18 } = false := by decide
+theorem cond_pt_108_1_pben_neg_4 : evalRuleItaPtCond rule_ITA_108_1_PBEN { facts := [.beneficiaryAtTrustYearEndResidentInCanada, .isSettlorOrQualifyingFamilyMember, .pre104_14IncomeLeS118_1_1F], ageYears := 18 } = false := by decide
+theorem cond_pt_108_1_pben_neg_5 : evalRuleItaPtCond rule_ITA_108_1_PBEN { facts := [.beneficiaryAtTrustYearEndResidentInCanada, .isInfirmDependantS118_6, .isSettlorOrQualifyingFamilyMember, .pre104_14IncomeLeS118_1_1F], ageYears := 17 } = false := by decide
+theorem cond_pt_108_1_set_pos_1 : evalRuleItaPtCond rule_ITA_108_1_SET { facts := [.isTestamentaryTrust] } = true := by decide
+theorem cond_pt_108_1_set_pos_2 : evalRuleItaPtCond rule_ITA_108_1_SET { facts := [.jointSpouseClpCreatorsContributedMajorityFmv] } = true := by decide
+theorem cond_pt_108_1_set_pos_3 : evalRuleItaPtCond rule_ITA_108_1_SET { facts := [.soleCreatorContributedMajorityFmv] } = true := by decide
+theorem cond_pt_108_1_set_neg_1 : evalRuleItaPtCond rule_ITA_108_1_SET {} = false := by decide
+theorem cond_pt_108_1_tt_pos_1 : evalRuleItaPtCond rule_ITA_108_1_TT { facts := [.aroseOnAndAsConsequenceOfIndividualDeath] } = true := by decide
+theorem cond_pt_108_1_tt_neg_1 : evalRuleItaPtCond rule_ITA_108_1_TT {} = false := by decide
+theorem cond_pt_108_1_tt_neg_2 : evalRuleItaPtCond rule_ITA_108_1_TT { facts := [.aroseOnAndAsConsequenceOfIndividualDeath, .disqualifiedUnderS108_1TestamentaryTrustAToD] } = false := by decide
+theorem cond_pt_108_1_trust_pos_1 : evalRuleItaPtCond rule_ITA_108_1_TRUST { facts := [.forS104_4To15OnlyContext, .forS104_4To15Or105To107Context, .isInterVivosOrTestamentaryTrust] } = true := by decide
+theorem cond_pt_108_1_trust_pos_2 : evalRuleItaPtCond rule_ITA_108_1_TRUST { facts := [.isInterVivosOrTestamentaryTrust, .isS108_1ParaAToE1Trust, .isS108_1ParaFToHTrust] } = true := by decide
+theorem cond_pt_108_1_trust_neg_1 : evalRuleItaPtCond rule_ITA_108_1_TRUST {} = false := by decide
+theorem cond_pt_108_1_trust_neg_2 : evalRuleItaPtCond rule_ITA_108_1_TRUST { facts := [.forS104_4To15OnlyContext, .isInterVivosOrTestamentaryTrust, .isS108_1ParaFToHTrust] } = false := by decide
+theorem cond_pt_108_1_trust_neg_3 : evalRuleItaPtCond rule_ITA_108_1_TRUST { facts := [.forS104_4To15Or105To107Context, .isInterVivosOrTestamentaryTrust, .isS108_1ParaAToE1Trust] } = false := by decide
+theorem cond_pt_108_1_1_pos_1 : evalRuleItaPtCond rule_ITA_108_1_1 { facts := [.isDeathYearTaxPaymentUnderS104_13_4bJointElection] } = true := by decide
+theorem cond_pt_108_1_1_pos_2 : evalRuleItaPtCond rule_ITA_108_1_1 { facts := [.isQualifyingRenovationExpenditureS118_04Or041Or122_92] } = true := by decide
+theorem cond_pt_108_1_1_neg_1 : evalRuleItaPtCond rule_ITA_108_1_1 {} = false := by decide
+theorem cond_pt_108_2_pos_1 : evalRuleItaPtCond rule_ITA_108_2 { facts := [.isInterVivosUnitTrust], pct := 95 } = true := by decide
+theorem cond_pt_108_2_pos_2 : evalRuleItaPtCond rule_ITA_108_2 { facts := [.isInterVivosUnitTrust, .isPre1994GrandfatheredRealEstateUnitTrust], pct := 94 } = true := by decide
+theorem cond_pt_108_2_pos_3 : evalRuleItaPtCond rule_ITA_108_2 { facts := [.isInterVivosUnitTrust, .passiveOrRealEstateUndertakingWithClosedEndTests, .trustResidentInCanadaThroughoutYear], pct := 94 } = true := by decide
+theorem cond_pt_108_2_neg_1 : evalRuleItaPtCond rule_ITA_108_2 { pct := 95 } = false := by decide
+theorem cond_pt_108_2_neg_2 : evalRuleItaPtCond rule_ITA_108_2 { facts := [.isInterVivosUnitTrust, .passiveOrRealEstateUndertakingWithClosedEndTests], pct := 94 } = false := by decide
+theorem cond_pt_108_2_neg_3 : evalRuleItaPtCond rule_ITA_108_2 { facts := [.isInterVivosUnitTrust, .trustResidentInCanadaThroughoutYear], pct := 94 } = false := by decide
+theorem cond_pt_108_2_1_pos_1 : evalRuleItaPtCond rule_ITA_108_2_1 { facts := [.isInterestRateHedgeOnS108_2bIiiDebt] } = true := by decide
+theorem cond_pt_108_2_1_neg_1 : evalRuleItaPtCond rule_ITA_108_2_1 {} = false := by decide
+theorem cond_pt_108_3_pos_1 : evalRuleItaPtCond rule_ITA_108_3 { facts := [.isTrustLawIncomeContext] } = true := by decide
+theorem cond_pt_108_3_neg_1 : evalRuleItaPtCond rule_ITA_108_3 {} = false := by decide
+theorem cond_pt_108_4_pos_1 : evalRuleItaPtCond rule_ITA_108_4 { facts := [.safeHarbourDeathDutiesOrTrustTaxes, .trustCreatedByTaxpayer] } = true := by decide
+theorem cond_pt_108_4_pos_2 : evalRuleItaPtCond rule_ITA_108_4 { facts := [.safeHarbourPrincipalResidenceOccupation, .trustCreatedByTaxpayer] } = true := by decide
+theorem cond_pt_108_4_neg_1 : evalRuleItaPtCond rule_ITA_108_4 { facts := [.safeHarbourPrincipalResidenceOccupation] } = false := by decide
+theorem cond_pt_108_4_neg_2 : evalRuleItaPtCond rule_ITA_108_4 { facts := [.trustCreatedByTaxpayer] } = false := by decide
+theorem cond_pt_108_5_pos_1 : evalRuleItaPtCond rule_ITA_108_5 { facts := [.beneficiaryIncomeInclusionOrTrustDeductionUnderPartI] } = true := by decide
+theorem cond_pt_108_5_neg_1 : evalRuleItaPtCond rule_ITA_108_5 {} = false := by decide
+theorem cond_pt_108_6_pos_1 : evalRuleItaPtCond rule_ITA_108_6 { facts := [.termsOfTrustVaried] } = true := by decide
+theorem cond_pt_108_6_neg_1 : evalRuleItaPtCond rule_ITA_108_6 {} = false := by decide
+theorem cond_pt_108_7_pos_1 : evalRuleItaPtCond rule_ITA_108_7 { facts := [.acquiredSolelyInSatisfactionOfEnforcePaymentRight] } = true := by decide
+theorem cond_pt_108_7_pos_2 : evalRuleItaPtCond rule_ITA_108_7 { facts := [.allPropertyTransferInterestsAcquiredByOneOrRelatedPersons] } = true := by decide
+theorem cond_pt_108_7_neg_1 : evalRuleItaPtCond rule_ITA_108_7 {} = false := by decide
 
 end CaLaw.Rules.PartnershipsTrusts
 

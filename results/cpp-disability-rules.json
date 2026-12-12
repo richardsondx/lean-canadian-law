@@ -479,7 +479,10 @@
     "defLinks": [
       "CPP-42-2",
       "CPP-56-5"
-    ]
+    ],
+    "benefitCond": {
+      "deemedDisabledYearAtLeast": 1998
+    }
   },
   {
     "id": "CPP-56-5",
@@ -574,7 +577,31 @@
     ],
     "defLinks": [
       "CPP-59-1"
-    ]
+    ],
+    "benefitCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "isChildOfContributor"
+            },
+            {
+              "and": [
+                {
+                  "ageAtLeast": 18
+                },
+                {
+                  "ageBelow": 25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fact": "inPartTimeAttendanceAtSchoolOrUniversity"
+        }
+      ]
+    }
   },
   {
     "id": "CPP-59p2",
@@ -652,7 +679,10 @@
     ],
     "defLinks": [
       "CPP-42-2"
-    ]
+    ],
+    "benefitCond": {
+      "fact": "disabilityPensionPaymentApproved"
+    }
   },
   {
     "id": "CPP-70-1",
@@ -704,7 +734,17 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "and": [
+        {
+          "fact": "disabilityPensionCeasedByReachingAge65"
+        },
+        {
+          "ageAtLeast": 65
+        }
+      ]
+    }
   },
   {
     "id": "CPP-70-3",
@@ -729,7 +769,19 @@
     "quote": "A person who commences to receive a retirement pension under this Act or under a provincial pension plan is thereafter ineligible to apply or re-apply, at any time, for a disability pension under this Act, except as provided in section 66.1 or in a substantially similar provision of a provincial pension plan, as the case may be.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "and": [
+        {
+          "fact": "commencedReceivingRetirementPensionCppOrProvincial"
+        },
+        {
+          "not": {
+            "fact": "section66_1OrSimilarProvincialCancellationApplies"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "CPP-70p01",
@@ -778,7 +830,10 @@
     ],
     "defLinks": [
       "CPP-42-2"
-    ]
+    ],
+    "benefitCond": {
+      "fact": "postRetirementDisabilityBenefitPaymentApproved"
+    }
   },
   {
     "id": "CPP-70p02",
@@ -863,7 +918,10 @@
     "quote": "A request by a person for reinstatement of a disability pension or a post-retirement disability benefit shall be made to the Minister in accordance with the regulations.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "fact": "requestsReinstatementUnder70_1"
+    }
   },
   {
     "id": "CPP-74-1",
@@ -879,7 +937,24 @@
     "quote": "An application for a disabled contributor’s child’s benefit or orphan’s benefit may be made on behalf of a disabled contributor’s child or orphan by the child or orphan or by any other person or agency to whom the benefit would, if the application were approved, be payable under this Part.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "and": [
+        {
+          "fact": "applicationOnBehalfOfDisabledContributorsChild"
+        },
+        {
+          "or": [
+            {
+              "fact": "applicantIsDisabledContributorsChild"
+            },
+            {
+              "fact": "applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "CPP-74-2",
@@ -909,7 +984,10 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "fact": "disabledContributorsChildBenefitPaymentApproved"
+    }
   },
   {
     "id": "CPP-75-1",
@@ -931,7 +1009,17 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "and": [
+        {
+          "fact": "disabledContributorsChildBenefitPayable"
+        },
+        {
+          "ageBelow": 18
+        }
+      ]
+    }
   },
   {
     "id": "CPP-76-1",

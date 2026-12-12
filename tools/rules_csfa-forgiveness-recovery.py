@@ -535,6 +535,238 @@ def lean_name(rid):
     return "rule_" + rid.replace(".", "_d").replace("-", "_")
 
 
+
+# ----------------------------------------------------------------
+# Lift: csfa-forgiveness-recovery (Claim #809, Design Plan v2 Stage 4a / Stage 7)
+# Typed CsfaCond AST for all 19 conditional rules in csfa-forgiveness-recovery
+# (0 conditional rules remaining as prose debt; the remaining 22 rules carry
+# conditions: [] and csfaCond: none).
+# ----------------------------------------------------------------
+
+def sfact(name):
+    return {"fact": name}
+
+def squal_status():
+    return {"hasQualifyingStudentStatus": True}
+
+def srural_prof():
+    return {"hasEligibleRuralProfession": True}
+
+def sloan(lt):
+    return {"hasLoanType": lt}
+
+def sand(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"and": [acc, x]}
+    return acc
+
+def sor(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"or": [acc, x]}
+    return acc
+
+def snot(x):
+    return {"not": x}
+
+CSFA_CONDS = {
+    "CSFA-2-MINISTER": sand(sfact("isPrivyCouncilMember"), sfact("designatedAsMinisterByGIC")),
+    "CSFA-2-LENDER": sand(sor(sfact("isBankActFinancialInstitution"), sfact("isOtherCorporation")), sfact("partyToSection5Agreement")),
+    "CSFA-2-PRESCRIBED": sor(
+        sand(sfact("isFormOrFormInformation"), sfact("prescribedByMinister")),
+        sand(snot(sfact("isFormOrFormInformation")), sfact("prescribedByRegulations")),
+    ),
+    "CSFA-2-QUALIFYING-STUDENT": sand(
+        squal_status(),
+        sfact("qualifiedOrEnrolledAtDEI"),
+        sfact("intendsToAttendIfFinanciallyPossible"),
+    ),
+    "CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION": sor(sfact("designatedUnder3_1"), sfact("specifiedUnderCSLA")),
+    "CSFA-9.2-1": sand(
+        sfact("meetsPrescribedForgivenessConditions"),
+        sfact("beginsWorkInUnderservedRuralOrRemoteCommunity"),
+        srural_prof(),
+    ),
+    "CSFA-9.2-2": sand(sfact("forgivenessGrantedUnder9_2_1"), sfact("effectiveDayIsPrescribedDay")),
+    "CSFA-9.2-3": sand(sfact("agreementForPurposesOf9_2_1"), sfact("counterpartyIsLender"), sfact("agreementToPurchaseLenderLoan")),
+    "CSFA-10-1A": sand(sloan("prescribedUnder15_1_j"), sfact("borrowerDied")),
+    "CSFA-10-1B": sfact("obligationsTerminatedUnder10_1"),
+    "CSFA-10-2": sand(sloan("prescribedUnder15_1_j"), sfact("borrowerDiedBefore10_2InForce")),
+    "CSFA-10.1-1": sand(sloan("directAgreementUnder6_1"), sfact("borrowerDied")),
+    "CSFA-10.1-2": sand(sloan("directAgreementUnder6_1"), sfact("borrowerDiedBefore10_1InForce")),
+    "CSFA-11-A": sand(sloan("prescribedUnder15_1_j"), sfact("ministerSatisfiedSeverePermanentDisability")),
+    "CSFA-11-B": sfact("lenderRightsTerminatedUnder11"),
+    "CSFA-11.1": sand(sloan("directAgreementUnder6_1"), sfact("ministerSatisfiedSeverePermanentDisability")),
+    "CSFA-16.01": sand(sloan("directAgreementUnder6_1"), sfact("borrowerMinorWhenLoanMade")),
+    "CSFA-16.02": sand(
+        sor(sfact("applicantIsQualifyingStudent"), sfact("applicantIsBorrower")),
+        sfact("waiverToAvoidUndueHardship"),
+        sor(sfact("waiverOfSubmissionTimeRequirement"), sfact("waiverOfFormOrMannerRequirement")),
+    ),
+    "CSFA-16.03": sfact("ministerSatisfiedDeniedDueToAdminError"),
+}
+
+def render_csfa_cond(c):
+    if "fact" in c:
+        return f"CsfaCond.fact .{c['fact']}"
+    if "hasQualifyingStudentStatus" in c:
+        return "CsfaCond.hasQualifyingStudentStatus"
+    if "hasEligibleRuralProfession" in c:
+        return "CsfaCond.hasEligibleRuralProfession"
+    if "hasLoanType" in c:
+        return f"CsfaCond.hasLoanType .{c['hasLoanType']}"
+    if "not" in c:
+        return f"CsfaCond.not ({render_csfa_cond(c['not'])})"
+    if "and" in c:
+        a, b = c["and"]
+        return f"CsfaCond.and ({render_csfa_cond(a)}) ({render_csfa_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f"CsfaCond.or ({render_csfa_cond(a)}) ({render_csfa_cond(b)})"
+    raise ValueError(f"Unknown CsfaCond node: {c}")
+
+CSFA_LIFT_THEOREMS = """
+/-! ## Lifted condition checks (Lift: csfa-forgiveness-recovery #809, kernel-checked by decide) -/
+
+def csfaCondHolds (r : Rule) (c : StudentLoanCase) : Bool :=
+  match r.csfaCond with
+  | some cond => evalCsfaCond c cond
+  | none => false
+
+-- s. 2(1) definitions (Minister, lender, prescribed, qualifying student, DEI)
+def csfa_empty : StudentLoanCase := {}
+def csfa_minister_ok : StudentLoanCase := { isPrivyCouncilMember := true, designatedAsMinisterByGIC := true }
+def csfa_minister_undesig : StudentLoanCase := { isPrivyCouncilMember := true, designatedAsMinisterByGIC := false }
+def csfa_lender_bank : StudentLoanCase := { isBankActFinancialInstitution := true, partyToSection5Agreement := true }
+def csfa_lender_corp : StudentLoanCase := { isOtherCorporation := true, partyToSection5Agreement := true }
+def csfa_lender_no_agmt : StudentLoanCase := { isBankActFinancialInstitution := true, partyToSection5Agreement := false }
+def csfa_presc_form_min : StudentLoanCase := { isFormOrFormInformation := true, prescribedByMinister := true }
+def csfa_presc_form_reg_only : StudentLoanCase := { isFormOrFormInformation := true, prescribedByMinister := false, prescribedByRegulations := true }
+def csfa_presc_other_reg : StudentLoanCase := { isFormOrFormInformation := false, prescribedByRegulations := true }
+def csfa_presc_other_min_only : StudentLoanCase := { isFormOrFormInformation := false, prescribedByMinister := true, prescribedByRegulations := false }
+def csfa_student_citizen : StudentLoanCase := { status := .canadianCitizen, qualifiedOrEnrolledAtDEI := true, intendsToAttendIfFinanciallyPossible := true }
+def csfa_student_other : StudentLoanCase := { status := .otherStatus, qualifiedOrEnrolledAtDEI := true, intendsToAttendIfFinanciallyPossible := true }
+def csfa_dei_3_1 : StudentLoanCase := { designatedUnder3_1 := true }
+def csfa_dei_csla : StudentLoanCase := { specifiedUnderCSLA := true }
+theorem cond_csfa_2_minister_ok : csfaCondHolds rule_CSFA_2_MINISTER csfa_minister_ok = true := by decide
+theorem cond_csfa_2_minister_no : csfaCondHolds rule_CSFA_2_MINISTER csfa_minister_undesig = false := by decide
+theorem cond_csfa_2_lender_bank : csfaCondHolds rule_CSFA_2_LENDER csfa_lender_bank = true := by decide
+theorem cond_csfa_2_lender_corp : csfaCondHolds rule_CSFA_2_LENDER csfa_lender_corp = true := by decide
+theorem cond_csfa_2_lender_no_agmt : csfaCondHolds rule_CSFA_2_LENDER csfa_lender_no_agmt = false := by decide
+theorem cond_csfa_2_prescribed_form_min : csfaCondHolds rule_CSFA_2_PRESCRIBED csfa_presc_form_min = true := by decide
+theorem cond_csfa_2_prescribed_form_reg_fail : csfaCondHolds rule_CSFA_2_PRESCRIBED csfa_presc_form_reg_only = false := by decide
+theorem cond_csfa_2_prescribed_other_reg : csfaCondHolds rule_CSFA_2_PRESCRIBED csfa_presc_other_reg = true := by decide
+theorem cond_csfa_2_prescribed_other_min_fail : csfaCondHolds rule_CSFA_2_PRESCRIBED csfa_presc_other_min_only = false := by decide
+theorem cond_csfa_2_qualifying_citizen : csfaCondHolds rule_CSFA_2_QUALIFYING_STUDENT csfa_student_citizen = true := by decide
+theorem cond_csfa_2_qualifying_other_fail : csfaCondHolds rule_CSFA_2_QUALIFYING_STUDENT csfa_student_other = false := by decide
+theorem cond_csfa_2_qualifying_all_statuses :
+    [StudentStatus.canadianCitizen, .registeredIndian, .permanentResident, .protectedPerson, .otherStatus].map
+      (fun st => csfaCondHolds rule_CSFA_2_QUALIFYING_STUDENT { status := st, qualifiedOrEnrolledAtDEI := true, intendsToAttendIfFinanciallyPossible := true }) =
+    [true, true, true, true, false] := by decide
+theorem cond_csfa_2_dei_3_1 : csfaCondHolds rule_CSFA_2_DESIGNATED_EDUCATIONAL_INSTITUTION csfa_dei_3_1 = true := by decide
+theorem cond_csfa_2_dei_csla : csfaCondHolds rule_CSFA_2_DESIGNATED_EDUCATIONAL_INSTITUTION csfa_dei_csla = true := by decide
+theorem cond_csfa_2_dei_none : csfaCondHolds rule_CSFA_2_DESIGNATED_EDUCATIONAL_INSTITUTION csfa_empty = false := by decide
+
+-- s. 9.2 rural/remote forgiveness (all 13 statutory professions (a)-(m))
+def csfa_rural_doc : StudentLoanCase := { profession := .familyPhysician, meetsPrescribedForgivenessConditions := true, beginsWorkInUnderservedRuralOrRemoteCommunity := true }
+def csfa_rural_other : StudentLoanCase := { profession := .otherProfession, meetsPrescribedForgivenessConditions := true, beginsWorkInUnderservedRuralOrRemoteCommunity := true }
+def csfa_rural_urban_doc : StudentLoanCase := { profession := .familyPhysician, meetsPrescribedForgivenessConditions := true, beginsWorkInUnderservedRuralOrRemoteCommunity := false }
+def csfa_9_2_2_ok : StudentLoanCase := { forgivenessGrantedUnder9_2_1 := true, effectiveDayIsPrescribedDay := true }
+def csfa_9_2_2_no : StudentLoanCase := { forgivenessGrantedUnder9_2_1 := true, effectiveDayIsPrescribedDay := false }
+def csfa_9_2_3_ok : StudentLoanCase := { agreementForPurposesOf9_2_1 := true, counterpartyIsLender := true, agreementToPurchaseLenderLoan := true }
+def csfa_9_2_3_no : StudentLoanCase := { agreementForPurposesOf9_2_1 := true, counterpartyIsLender := false, agreementToPurchaseLenderLoan := true }
+theorem cond_csfa_9_d2_1_doc : csfaCondHolds rule_CSFA_9_d2_1 csfa_rural_doc = true := by decide
+theorem cond_csfa_9_d2_1_other_prof : csfaCondHolds rule_CSFA_9_d2_1 csfa_rural_other = false := by decide
+theorem cond_csfa_9_d2_1_urban_doc : csfaCondHolds rule_CSFA_9_d2_1 csfa_rural_urban_doc = false := by decide
+theorem cond_csfa_9_d2_1_all_13_professions :
+    [RuralProfession.familyPhysician, .nurse, .nursePractitioner, .earlyChildhoodEducator, .dentist,
+     .dentalHygienist, .pharmacist, .midwife, .teacher, .socialWorker, .psychologist,
+     .personalSupportWorker, .physiotherapist, .otherProfession].map
+      (fun p => csfaCondHolds rule_CSFA_9_d2_1 { profession := p, meetsPrescribedForgivenessConditions := true, beginsWorkInUnderservedRuralOrRemoteCommunity := true }) =
+    [true, true, true, true, true, true, true, true, true, true, true, true, true, false] := by decide
+theorem cond_csfa_9_d2_2_ok : csfaCondHolds rule_CSFA_9_d2_2 csfa_9_2_2_ok = true := by decide
+theorem cond_csfa_9_d2_2_no : csfaCondHolds rule_CSFA_9_d2_2 csfa_9_2_2_no = false := by decide
+theorem cond_csfa_9_d2_3_ok : csfaCondHolds rule_CSFA_9_d2_3 csfa_9_2_3_ok = true := by decide
+theorem cond_csfa_9_d2_3_no : csfaCondHolds rule_CSFA_9_d2_3 csfa_9_2_3_no = false := by decide
+
+-- ss. 10, 10.1, 11, 11.1 (death and severe permanent disability: guaranteed 15(1)(j) vs direct 6.1)
+def csfa_death_15_1_j : StudentLoanCase := { loanType := .prescribedUnder15_1_j, borrowerDied := true }
+def csfa_death_6_1 : StudentLoanCase := { loanType := .directAgreementUnder6_1, borrowerDied := true }
+def csfa_death_10_2_pre : StudentLoanCase := { loanType := .prescribedUnder15_1_j, borrowerDiedBefore10_2InForce := true }
+def csfa_death_10_1_2_pre : StudentLoanCase := { loanType := .directAgreementUnder6_1, borrowerDiedBefore10_1InForce := true }
+def csfa_10_1b_ok : StudentLoanCase := { obligationsTerminatedUnder10_1 := true }
+def csfa_dis_15_1_j : StudentLoanCase := { loanType := .prescribedUnder15_1_j, ministerSatisfiedSeverePermanentDisability := true }
+def csfa_dis_6_1 : StudentLoanCase := { loanType := .directAgreementUnder6_1, ministerSatisfiedSeverePermanentDisability := true }
+def csfa_11_b_ok : StudentLoanCase := { lenderRightsTerminatedUnder11 := true }
+theorem cond_csfa_10_1a_ok : csfaCondHolds rule_CSFA_10_1A csfa_death_15_1_j = true := by decide
+theorem cond_csfa_10_1a_wrong_loan : csfaCondHolds rule_CSFA_10_1A csfa_death_6_1 = false := by decide
+theorem cond_csfa_10_1b_ok : csfaCondHolds rule_CSFA_10_1B csfa_10_1b_ok = true := by decide
+theorem cond_csfa_10_1b_no : csfaCondHolds rule_CSFA_10_1B csfa_empty = false := by decide
+theorem cond_csfa_10_2_ok : csfaCondHolds rule_CSFA_10_2 csfa_death_10_2_pre = true := by decide
+theorem cond_csfa_10_2_no : csfaCondHolds rule_CSFA_10_2 csfa_death_15_1_j = false := by decide
+theorem cond_csfa_10_d1_1_ok : csfaCondHolds rule_CSFA_10_d1_1 csfa_death_6_1 = true := by decide
+theorem cond_csfa_10_d1_1_wrong_loan : csfaCondHolds rule_CSFA_10_d1_1 csfa_death_15_1_j = false := by decide
+theorem cond_csfa_10_d1_2_ok : csfaCondHolds rule_CSFA_10_d1_2 csfa_death_10_1_2_pre = true := by decide
+theorem cond_csfa_10_d1_2_no : csfaCondHolds rule_CSFA_10_d1_2 csfa_death_6_1 = false := by decide
+theorem cond_csfa_11_a_ok : csfaCondHolds rule_CSFA_11_A csfa_dis_15_1_j = true := by decide
+theorem cond_csfa_11_a_wrong_loan : csfaCondHolds rule_CSFA_11_A csfa_dis_6_1 = false := by decide
+theorem cond_csfa_11_b_ok : csfaCondHolds rule_CSFA_11_B csfa_11_b_ok = true := by decide
+theorem cond_csfa_11_b_no : csfaCondHolds rule_CSFA_11_B csfa_empty = false := by decide
+theorem cond_csfa_11_d1_ok : csfaCondHolds rule_CSFA_11_d1 csfa_dis_6_1 = true := by decide
+theorem cond_csfa_11_d1_wrong_loan : csfaCondHolds rule_CSFA_11_d1 csfa_dis_15_1_j = false := by decide
+
+-- ss. 16.01, 16.02, 16.03 (minor borrower recovery, undue-hardship waiver, error remediation)
+def csfa_minor_6_1 : StudentLoanCase := { loanType := .directAgreementUnder6_1, borrowerMinorWhenLoanMade := true }
+def csfa_adult_6_1 : StudentLoanCase := { loanType := .directAgreementUnder6_1, borrowerMinorWhenLoanMade := false }
+def csfa_waiver_time : StudentLoanCase := { applicantIsQualifyingStudent := true, waiverToAvoidUndueHardship := true, waiverOfSubmissionTimeRequirement := true }
+def csfa_waiver_form : StudentLoanCase := { applicantIsBorrower := true, waiverToAvoidUndueHardship := true, waiverOfFormOrMannerRequirement := true }
+def csfa_waiver_no_hardship : StudentLoanCase := { applicantIsBorrower := true, waiverToAvoidUndueHardship := false, waiverOfSubmissionTimeRequirement := true }
+def csfa_error_ok : StudentLoanCase := { ministerSatisfiedDeniedDueToAdminError := true }
+theorem cond_csfa_16_d01_minor : csfaCondHolds rule_CSFA_16_d01 csfa_minor_6_1 = true := by decide
+theorem cond_csfa_16_d01_adult : csfaCondHolds rule_CSFA_16_d01 csfa_adult_6_1 = false := by decide
+theorem cond_csfa_16_d02_time : csfaCondHolds rule_CSFA_16_d02 csfa_waiver_time = true := by decide
+theorem cond_csfa_16_d02_form : csfaCondHolds rule_CSFA_16_d02 csfa_waiver_form = true := by decide
+theorem cond_csfa_16_d02_no_hardship : csfaCondHolds rule_CSFA_16_d02 csfa_waiver_no_hardship = false := by decide
+theorem cond_csfa_16_d03_ok : csfaCondHolds rule_CSFA_16_d03 csfa_error_ok = true := by decide
+theorem cond_csfa_16_d03_no : csfaCondHolds rule_CSFA_16_d03 csfa_empty = false := by decide
+
+-- Mutant-killing single-conjunct negative cases (100% conjunct coverage across all 19 rules)
+def csfa_minister_not_pc : StudentLoanCase := { isPrivyCouncilMember := false, designatedAsMinisterByGIC := true }
+def csfa_lender_bad_entity : StudentLoanCase := { partyToSection5Agreement := true }
+def csfa_student_not_enrolled : StudentLoanCase := { status := .canadianCitizen, qualifiedOrEnrolledAtDEI := false, intendsToAttendIfFinanciallyPossible := true }
+def csfa_student_no_intent : StudentLoanCase := { status := .canadianCitizen, qualifiedOrEnrolledAtDEI := true, intendsToAttendIfFinanciallyPossible := false }
+def csfa_rural_unmet_presc : StudentLoanCase := { profession := .familyPhysician, meetsPrescribedForgivenessConditions := false, beginsWorkInUnderservedRuralOrRemoteCommunity := true }
+def csfa_9_2_2_not_granted : StudentLoanCase := { forgivenessGrantedUnder9_2_1 := false, effectiveDayIsPrescribedDay := true }
+def csfa_9_2_3_wrong_purpose : StudentLoanCase := { agreementForPurposesOf9_2_1 := false, counterpartyIsLender := true, agreementToPurchaseLenderLoan := true }
+def csfa_9_2_3_not_purchase : StudentLoanCase := { agreementForPurposesOf9_2_1 := true, counterpartyIsLender := true, agreementToPurchaseLenderLoan := false }
+def csfa_alive_15_1_j : StudentLoanCase := { loanType := .prescribedUnder15_1_j, borrowerDied := false }
+def csfa_alive_6_1 : StudentLoanCase := { loanType := .directAgreementUnder6_1, borrowerDied := false }
+def csfa_death_10_2_wrong_loan : StudentLoanCase := { loanType := .directAgreementUnder6_1, borrowerDiedBefore10_2InForce := true }
+def csfa_death_10_1_2_wrong_loan : StudentLoanCase := { loanType := .prescribedUnder15_1_j, borrowerDiedBefore10_1InForce := true }
+def csfa_minor_wrong_loan : StudentLoanCase := { loanType := .prescribedUnder15_1_j, borrowerMinorWhenLoanMade := true }
+def csfa_waiver_no_applicant : StudentLoanCase := { waiverToAvoidUndueHardship := true, waiverOfSubmissionTimeRequirement := true }
+def csfa_waiver_no_limb : StudentLoanCase := { applicantIsBorrower := true, waiverToAvoidUndueHardship := true }
+theorem cond_csfa_2_minister_not_pc : csfaCondHolds rule_CSFA_2_MINISTER csfa_minister_not_pc = false := by decide
+theorem cond_csfa_2_lender_bad_entity : csfaCondHolds rule_CSFA_2_LENDER csfa_lender_bad_entity = false := by decide
+theorem cond_csfa_2_qualifying_not_enrolled : csfaCondHolds rule_CSFA_2_QUALIFYING_STUDENT csfa_student_not_enrolled = false := by decide
+theorem cond_csfa_2_qualifying_no_intent : csfaCondHolds rule_CSFA_2_QUALIFYING_STUDENT csfa_student_no_intent = false := by decide
+theorem cond_csfa_9_d2_1_unmet_presc : csfaCondHolds rule_CSFA_9_d2_1 csfa_rural_unmet_presc = false := by decide
+theorem cond_csfa_9_d2_2_not_granted : csfaCondHolds rule_CSFA_9_d2_2 csfa_9_2_2_not_granted = false := by decide
+theorem cond_csfa_9_d2_3_wrong_purpose : csfaCondHolds rule_CSFA_9_d2_3 csfa_9_2_3_wrong_purpose = false := by decide
+theorem cond_csfa_9_d2_3_not_purchase : csfaCondHolds rule_CSFA_9_d2_3 csfa_9_2_3_not_purchase = false := by decide
+theorem cond_csfa_10_1a_alive : csfaCondHolds rule_CSFA_10_1A csfa_alive_15_1_j = false := by decide
+theorem cond_csfa_10_2_wrong_loan : csfaCondHolds rule_CSFA_10_2 csfa_death_10_2_wrong_loan = false := by decide
+theorem cond_csfa_10_d1_1_alive : csfaCondHolds rule_CSFA_10_d1_1 csfa_alive_6_1 = false := by decide
+theorem cond_csfa_10_d1_2_wrong_loan : csfaCondHolds rule_CSFA_10_d1_2 csfa_death_10_1_2_wrong_loan = false := by decide
+theorem cond_csfa_11_a_not_satisfied : csfaCondHolds rule_CSFA_11_A csfa_alive_15_1_j = false := by decide
+theorem cond_csfa_11_d1_not_satisfied : csfaCondHolds rule_CSFA_11_d1 csfa_alive_6_1 = false := by decide
+theorem cond_csfa_16_d01_wrong_loan : csfaCondHolds rule_CSFA_16_d01 csfa_minor_wrong_loan = false := by decide
+theorem cond_csfa_16_d02_no_applicant : csfaCondHolds rule_CSFA_16_d02 csfa_waiver_no_applicant = false := by decide
+theorem cond_csfa_16_d02_no_limb : csfaCondHolds rule_CSFA_16_d02 csfa_waiver_no_limb = false := by decide
+"""
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. "
@@ -588,7 +820,11 @@ def render(rules, labels, definition_ids, combos, path):
         lines.append("    formula := none,")
         lines.append("    amounts := [],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("csfaCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    csfaCond := some ({render_csfa_cond(r['csfaCond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -605,7 +841,7 @@ def render(rules, labels, definition_ids, combos, path):
         lines.append(
             f"theorem combo_{i + 1} : edgeExists rules {lean_str(rid)} "
             f"{lean_str(target)} .{kind} = true := by decide")
-    lines += ["", f"end {NAMESPACE}", ""]
+    lines += [CSFA_LIFT_THEOREMS.rstrip(), "", f"end {NAMESPACE}", ""]
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
@@ -627,6 +863,8 @@ def main():
     definition_ids = [r["id"] for r in rules if r["kind"] == "definition"]
     provisions = {r["provision"] for r in rules}
     for r in rules:
+        if r["id"] in CSFA_CONDS:
+            r["csfaCond"] = CSFA_CONDS[r["id"]]
         if r["kind"] not in KINDS:
             failures.append(f"{r['id']}: bad kind {r['kind']}")
         if r["formula"] is not None or r["amounts"]:

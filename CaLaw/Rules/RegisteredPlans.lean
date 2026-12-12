@@ -1462,7 +1462,8 @@ def rule_ITA_146_01_3 : Rule :=
     quote := "An individual may designate a single amount for a taxation year in a prescribed form filed with the individual’s return of income for the year if the amount does not exceed the lesser of",
     formula := some (Expr.lesser (Expr.var "hbpRepaymentsPaid") (Expr.excess (Expr.var "hbpEligibleAmountsReceivedByYearEnd") (Expr.add (Expr.var "hbpDesignatedForPrecedingYears") (Expr.var "hbpIncludedForPrecedingYears")))),
     amounts := [],
-    defLinks := ["ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-EA", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"] }
+    defLinks := ["ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-EA", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"],
+    cond := some (Cond.fact .filesReturn) }
 
 def rule_ITA_146_01_4 : Rule :=
   { id := "ITA-146.01-4",
@@ -1555,7 +1556,8 @@ def rule_ITA_146_01_7_A : Rule :=
     quote := "the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cond := some (Cond.fact .filesReturn) }
 
 def rule_ITA_146_01_7_B : Rule :=
   { id := "ITA-146.01-7-B",
@@ -1788,7 +1790,8 @@ def rule_ITA_146_02_3 : Rule :=
     quote := "An individual may designate a single amount for a taxation year in prescribed form filed with the individual’s return of income for the year if the amount does not exceed the lesser of",
     formula := some (Expr.lesser (Expr.var "llpRepaymentsPaid") (Expr.var "llpBalanceAtYearEnd")),
     amounts := [],
-    defLinks := ["ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-LLPB", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"] }
+    defLinks := ["ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-LLPB", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"],
+    cond := some (Cond.fact .filesReturn) }
 
 def rule_ITA_146_02_4 : Rule :=
   { id := "ITA-146.02-4",
@@ -1846,7 +1849,8 @@ def rule_ITA_146_02_7_A : Rule :=
     quote := "the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    cond := some (Cond.fact .filesReturn) }
 
 def rule_ITA_146_02_7_B : Rule :=
   { id := "ITA-146.02-7-B",
@@ -6047,6 +6051,34 @@ theorem combo_rrsp_one_dollar_over_cushion_taxed : amountEq (rrspExcessTax (rrsp
 theorem combo_fhsa_deduction_nil_at_lifetime_cap : amountEq (fhsaDeductionCap (d 48000) (d 40000) (d 0)) (d 0) = true := by decide
 theorem combo_fhsa_deduction_floored_by_s257 : amountEq (fhsaDeductionCap (d 8000) (d 16000) (d 0)) (d 0) = true := by decide
 theorem combo_efa_all_zero_floored_by_s257 : amountEq (evalExpr [("efaPriorYearExcess", d 0), ("efaContributions", d 0), ("efaTransfersIn", d 0), ("efaCarryforwardAsAdjusted", d 0), ("efaPriorDeductionsG", d 0), ("efaDesignatedAndIncluded", d 0), ("efaPriorInclusionsNotReducing", d 0)] (ruleFormula rule_ITA_207_01_1_EFA_A)) (d 0) = true := by decide
+
+def evalRuleCond (t : Taxpayer) (r : Rule) : Option Bool :=
+  r.cond.map (evalCond t)
+
+def tpFiler : Taxpayer :=
+  { taxYear := ⟨2025⟩
+    ageAtYearEnd := 35
+    residency := .residentThroughout
+    ineligibleIndividual := false
+    filesReturn := true
+    hasCohabitingSpouseOrPartner := false
+    isParentOfResidentChild := false
+    hasEligibleSpouse := false
+    hasEligibleDependant := false
+    mayDeductDisabilityAmount := false
+    spouseMayDeductDisabilityAmount := false }
+
+def tpNonFiler : Taxpayer :=
+  { tpFiler with filesReturn := false }
+
+theorem cond_hbp_repayment_filer : evalRuleCond tpFiler rule_ITA_146_01_3 = some true := by decide
+theorem cond_hbp_repayment_non_filer : evalRuleCond tpNonFiler rule_ITA_146_01_3 = some false := by decide
+theorem cond_hbp_death_election_filer : evalRuleCond tpFiler rule_ITA_146_01_7_A = some true := by decide
+theorem cond_hbp_death_election_non_filer : evalRuleCond tpNonFiler rule_ITA_146_01_7_A = some false := by decide
+theorem cond_llp_repayment_filer : evalRuleCond tpFiler rule_ITA_146_02_3 = some true := by decide
+theorem cond_llp_repayment_non_filer : evalRuleCond tpNonFiler rule_ITA_146_02_3 = some false := by decide
+theorem cond_llp_death_election_filer : evalRuleCond tpFiler rule_ITA_146_02_7_A = some true := by decide
+theorem cond_llp_death_election_non_filer : evalRuleCond tpNonFiler rule_ITA_146_02_7_A = some false := by decide
 
 end CaLaw.Rules.RegisteredPlans
 

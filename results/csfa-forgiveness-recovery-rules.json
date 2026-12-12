@@ -14,7 +14,17 @@
   "quote": "Minister means such member of the Queen’s Privy Council for Canada as may be designated by the Governor in Council as the Minister for the purposes of this Act;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaCond": {
+   "and": [
+    {
+     "fact": "isPrivyCouncilMember"
+    },
+    {
+     "fact": "designatedAsMinisterByGIC"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-2-LENDER",
@@ -33,7 +43,24 @@
   "amounts": [],
   "defLinks": [
    "CSFA-2-MINISTER"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "or": [
+      {
+       "fact": "isBankActFinancialInstitution"
+      },
+      {
+       "fact": "isOtherCorporation"
+      }
+     ]
+    },
+    {
+     "fact": "partyToSection5Agreement"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-2-PRESCRIBED",
@@ -52,7 +79,33 @@
   "amounts": [],
   "defLinks": [
    "CSFA-2-MINISTER"
-  ]
+  ],
+  "csfaCond": {
+   "or": [
+    {
+     "and": [
+      {
+       "fact": "isFormOrFormInformation"
+      },
+      {
+       "fact": "prescribedByMinister"
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "not": {
+        "fact": "isFormOrFormInformation"
+       }
+      },
+      {
+       "fact": "prescribedByRegulations"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-2-QUALIFYING-STUDENT",
@@ -76,7 +129,24 @@
    "CSFA-2-PART-TIME-STUDENT",
    "CSFA-2-PERIOD-OF-STUDIES",
    "CSFA-2-POST-SECONDARY-SCHOOL-LEVEL"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasQualifyingStudentStatus": true
+      },
+      {
+       "fact": "qualifiedOrEnrolledAtDEI"
+      }
+     ]
+    },
+    {
+     "fact": "intendsToAttendIfFinanciallyPossible"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-2-DESIGNATED-EDUCATIONAL-INSTITUTION",
@@ -93,7 +163,17 @@
   "quote": "designated educational institution means an institution of learning designated pursuant to subsection 3(1), and includes a specified educational institution within the meaning of the Canada Student Loans Act ;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaCond": {
+   "or": [
+    {
+     "fact": "designatedUnder3_1"
+    },
+    {
+     "fact": "specifiedUnderCSLA"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-2-BORROWER",
@@ -439,7 +519,24 @@
    "CSFA-2-PSYCHOLOGIST",
    "CSFA-2-PERSONAL-SUPPORT-WORKER",
    "CSFA-2-PHYSIOTHERAPIST"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "meetsPrescribedForgivenessConditions"
+      },
+      {
+       "fact": "beginsWorkInUnderservedRuralOrRemoteCommunity"
+      }
+     ]
+    },
+    {
+     "hasEligibleRuralProfession": true
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.2-2",
@@ -458,7 +555,17 @@
   "amounts": [],
   "defLinks": [
    "CSFA-2-PRESCRIBED"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "fact": "forgivenessGrantedUnder9_2_1"
+    },
+    {
+     "fact": "effectiveDayIsPrescribedDay"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.2-3",
@@ -480,7 +587,24 @@
    "CSFA-2-MINISTER",
    "CSFA-2-LENDER",
    "CSFA-2-STUDENT-LOAN"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "agreementForPurposesOf9_2_1"
+      },
+      {
+       "fact": "counterpartyIsLender"
+      }
+     ]
+    },
+    {
+     "fact": "agreementToPurchaseLenderLoan"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-10-1A",
@@ -501,7 +625,17 @@
    "CSFA-2-BORROWER",
    "CSFA-2-STUDENT-LOAN",
    "CSFA-2-PRESCRIBED"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "hasLoanType": "prescribedUnder15_1_j"
+    },
+    {
+     "fact": "borrowerDied"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-10-1B",
@@ -524,7 +658,10 @@
    "CSFA-2-BORROWER",
    "CSFA-2-STUDENT-LOAN",
    "CSFA-2-PRESCRIBED"
-  ]
+  ],
+  "csfaCond": {
+   "fact": "obligationsTerminatedUnder10_1"
+  }
  },
  {
   "id": "CSFA-10-2",
@@ -546,7 +683,17 @@
    "CSFA-2-BORROWER",
    "CSFA-2-STUDENT-LOAN",
    "CSFA-2-PRESCRIBED"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "hasLoanType": "prescribedUnder15_1_j"
+    },
+    {
+     "fact": "borrowerDiedBefore10_2InForce"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-10.1-1",
@@ -565,7 +712,17 @@
   "amounts": [],
   "defLinks": [
    "CSFA-2-BORROWER"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "hasLoanType": "directAgreementUnder6_1"
+    },
+    {
+     "fact": "borrowerDied"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-10.1-2",
@@ -585,7 +742,17 @@
   "amounts": [],
   "defLinks": [
    "CSFA-2-BORROWER"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "hasLoanType": "directAgreementUnder6_1"
+    },
+    {
+     "fact": "borrowerDiedBefore10_1InForce"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-11-A",
@@ -609,7 +776,17 @@
    "CSFA-2-MINISTER",
    "CSFA-2-SEVERE-PERMANENT-DISABILITY",
    "CSFA-2-PRESCRIBED"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "hasLoanType": "prescribedUnder15_1_j"
+    },
+    {
+     "fact": "ministerSatisfiedSeverePermanentDisability"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-11-B",
@@ -632,7 +809,10 @@
    "CSFA-2-BORROWER",
    "CSFA-2-STUDENT-LOAN",
    "CSFA-2-PRESCRIBED"
-  ]
+  ],
+  "csfaCond": {
+   "fact": "lenderRightsTerminatedUnder11"
+  }
  },
  {
   "id": "CSFA-11.1",
@@ -653,7 +833,17 @@
    "CSFA-2-BORROWER",
    "CSFA-2-MINISTER",
    "CSFA-2-SEVERE-PERMANENT-DISABILITY"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "hasLoanType": "directAgreementUnder6_1"
+    },
+    {
+     "fact": "ministerSatisfiedSeverePermanentDisability"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-16.01",
@@ -683,7 +873,17 @@
    "CSFA-2-STUDENT-LOAN",
    "CSFA-2-BORROWER",
    "CSFA-2-MINISTER"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "hasLoanType": "directAgreementUnder6_1"
+    },
+    {
+     "fact": "borrowerMinorWhenLoanMade"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-16.02",
@@ -706,7 +906,38 @@
    "CSFA-2-QUALIFYING-STUDENT",
    "CSFA-2-BORROWER",
    "CSFA-2-MINISTER"
-  ]
+  ],
+  "csfaCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "or": [
+        {
+         "fact": "applicantIsQualifyingStudent"
+        },
+        {
+         "fact": "applicantIsBorrower"
+        }
+       ]
+      },
+      {
+       "fact": "waiverToAvoidUndueHardship"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "fact": "waiverOfSubmissionTimeRequirement"
+      },
+      {
+       "fact": "waiverOfFormOrMannerRequirement"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-16.03",
@@ -726,6 +957,9 @@
   "defLinks": [
    "CSFA-2-MINISTER",
    "CSFA-2-FINANCIAL-ASSISTANCE"
-  ]
+  ],
+  "csfaCond": {
+   "fact": "ministerSatisfiedDeniedDueToAdminError"
+  }
  }
 ]

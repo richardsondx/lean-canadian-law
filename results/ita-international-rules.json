@@ -36,7 +36,24 @@
         100
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "payeeIsNonResident"
+            },
+            {
+              "fact": "payerIsCanadianResidentOrDeemed"
+            }
+          ]
+        },
+        {
+          "fact": "paymentInS212_1Paragraph"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-212-2",
@@ -67,7 +84,40 @@
         100
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "payeeIsNonResident"
+            },
+            {
+              "fact": "payerIsCanadianResidentCorp"
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "and": [
+                {
+                  "fact": "isTaxableDividend"
+                },
+                {
+                  "not": {
+                    "fact": "isCapitalGainsDividend"
+                  }
+                }
+              ]
+            },
+            {
+              "fact": "isCapitalDividend"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ITA-212-5",
@@ -99,7 +149,47 @@
         100
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "fact": "payeeIsNonResident"
+                },
+                {
+                  "fact": "payerIsCanadianResidentOrDeemed"
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "fact": "isMotionPictureFilmRight"
+                },
+                {
+                  "and": [
+                    {
+                      "fact": "isTelevisionReproductionRight"
+                    },
+                    {
+                      "not": {
+                        "fact": "isSolelyCanadianNewsProgram"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fact": "relatesToCanadianUseOrReproduction"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-212-5-1",
@@ -137,7 +227,24 @@
         100
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "or": [
+            {
+              "fact": "isNonResidentIndividualActor"
+            },
+            {
+              "fact": "isCorpRelatedToNonResidentActor"
+            }
+          ]
+        },
+        {
+          "fact": "paidForCanadianFilmVideoActingServices"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-212-13-1",
@@ -182,7 +289,70 @@
     "quote": "For the purposes of this Part, other than section 216,",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "isForPartXIII"
+            },
+            {
+              "not": {
+                "fact": "isForSection216"
+              }
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "fact": "payerIsPartnership"
+                    },
+                    {
+                      "fact": "payeeIsNonResident"
+                    }
+                  ]
+                },
+                {
+                  "or": [
+                    {
+                      "fact": "deductibleUnderS96_1_fg"
+                    },
+                    {
+                      "fact": "paidForCanadianFilmVideoActingServices"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "fact": "payerIsCanadianResidentOrDeemed"
+                    },
+                    {
+                      "fact": "payeeIsPartnership"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "fact": "payeeIsCanadianPartnership"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ITA-212-13-2",
@@ -215,7 +385,63 @@
     "quote": "For the purposes of this Part, if a particular non-resident person pays or credits an amount (other than an amount to which subsection (13) applies) to another non-resident person or to a partnership (other than a Canadian partnership), the particular non-resident person is deemed to be a person resident in Canada",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "fact": "isForPartXIII"
+                    },
+                    {
+                      "fact": "payerIsNonResident"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "fact": "s212_13Applies"
+                  }
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "fact": "payeeIsNonResident"
+                },
+                {
+                  "and": [
+                    {
+                      "fact": "payeeIsPartnership"
+                    },
+                    {
+                      "not": {
+                        "fact": "payeeIsCanadianPartnership"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "fact": "deductibleFromNonTreatyProtectedCanadianSource"
+            },
+            {
+              "fact": "deductibleUnderS216PartI"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ITA-212.1-1",
@@ -241,7 +467,33 @@
     "quote": "Subsection (1.1) applies if a non-resident person disposes of shares (in this section referred to as the “subject shares”) of any class of the capital stock of a corporation resident in Canada (in this section referred to as the “subject corporation”) to another corporation resident in Canada (in this section referred to as the “purchaser corporation”) with which the non-resident person does not",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "fact": "nonResidentDisposesSubjectCorpSharesToCanadianPurchaser"
+                },
+                {
+                  "fact": "nonArmsLengthWithPurchaser"
+                }
+              ]
+            },
+            {
+              "not": {
+                "fact": "nonArmsLengthSolelyDueToS251_5_bRight"
+              }
+            }
+          ]
+        },
+        {
+          "fact": "subjectConnectedWithPurchaserAfterDisposition"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-212.1-1-1",
@@ -274,7 +526,10 @@
       ]
     },
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "fact": "s212_1_sub1GateMet"
+    }
   },
   {
     "id": "ITA-214-1",
@@ -290,7 +545,10 @@
     "quote": "The tax payable under section 212 is payable on the amounts described therein without any deduction from those whatever.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "fact": "taxPayableUnderS212"
+    }
   },
   {
     "id": "ITA-214-3",
@@ -314,7 +572,17 @@
     "quote": "where section 15 or subsection 56(2) would, if Part I were applicable, require an amount to be included in computing a taxpayer’s income, that amount shall be deemed to have been paid to the taxpayer as a dividend from a corporation resident in Canada;",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "fact": "isForPartXIII"
+        },
+        {
+          "fact": "partIWouldRequireInclusionUnderS214_3"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-215-1",
@@ -338,7 +606,24 @@
     "quote": "the person shall, notwithstanding any agreement or law to the contrary, deduct or withhold from it the amount of the tax and forthwith remit that amount to the Receiver General on behalf of the non-resident person on account of the tax and shall submit with the remittance a statement in prescribed form.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "fact": "payerPaysCreditsOrProvidesAmount"
+        },
+        {
+          "or": [
+            {
+              "fact": "taxPayableUnderPartXIII"
+            },
+            {
+              "fact": "taxWouldBePayableIgnoringS94_3_a_viiiAndS216_1_1"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ITA-215-6",
@@ -354,7 +639,17 @@
     "quote": "Where a person has failed to deduct or withhold any amount as required by this section from an amount paid or credited or deemed to have been paid or credited to a non-resident person, that person is liable to pay as tax under this Part on behalf of the non-resident person the whole of the amount that should have been deducted or withheld,",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "fact": "payeeIsNonResident"
+        },
+        {
+          "fact": "payerFailedToWithholdUnderS215"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-216-1",
@@ -397,7 +692,54 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "fact": "payeeIsNonResident"
+                    },
+                    {
+                      "or": [
+                        {
+                          "fact": "receivedCanadianRealPropertyRent"
+                        },
+                        {
+                          "fact": "receivedCanadianTimberRoyalty"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "fact": "filedPartIReturnInPrescribedForm"
+                }
+              ]
+            },
+            {
+              "monthsLe": 24
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "not": {
+                "fact": "filedS216_4Undertaking"
+              }
+            },
+            {
+              "monthsLe": 6
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ITA-217-2",
@@ -428,7 +770,38 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "fact": "payeeIsNonResident"
+                    },
+                    {
+                      "fact": "hasS217CanadianBenefits"
+                    }
+                  ]
+                },
+                {
+                  "fact": "filedPartIReturn"
+                }
+              ]
+            },
+            {
+              "monthsLe": 6
+            }
+          ]
+        },
+        {
+          "fact": "electedS217InReturn"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-218.3-2",
@@ -479,7 +852,24 @@
         100
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "payeeIsNonResidentInvestor"
+            },
+            {
+              "fact": "holdsCanadianPropertyMutualFundInvestment"
+            }
+          ]
+        },
+        {
+          "fact": "paidAssessableDistribution"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-90-1",
@@ -496,7 +886,17 @@
     "quote": "In computing the income for a taxation year of a taxpayer resident in Canada, there is to be included any amount received by the taxpayer at any time in the year as, on account or in lieu of payment of, or in satisfaction of, a dividend on a share owned by the taxpayer of the capital stock of a non-resident corporation.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "intlCond": {
+      "and": [
+        {
+          "fact": "taxpayerIsCanadianResident"
+        },
+        {
+          "fact": "receivedDividendOnOwnedNonResidentCorpShare"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-90-6",
@@ -523,7 +923,40 @@
     "amounts": [],
     "defLinks": [
       "ITA-95-1-FA"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "not": {
+                    "fact": "s15_2Applies"
+                  }
+                },
+                {
+                  "fact": "taxpayerIsCanadianResident"
+                }
+              ]
+            },
+            {
+              "fact": "specifiedDebtorReceivedLoanOrIndebted"
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "fact": "creditorIsForeignAffiliate"
+            },
+            {
+              "fact": "creditorIsPartnershipWithForeignAffiliateMember"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ITA-91-1",
@@ -543,7 +976,24 @@
     "defLinks": [
       "ITA-95-1-CFA",
       "ITA-95-1-FAPI"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "taxpayerIsCanadianResident"
+            },
+            {
+              "fact": "ownsShareOfCfa"
+            }
+          ]
+        },
+        {
+          "fact": "cfaYearEndsInTaxpayerYear"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-91-4",
@@ -596,7 +1046,17 @@
     ],
     "defLinks": [
       "ITA-95-1-RTF"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "fact": "hasS91_1IncomeInclusion"
+        },
+        {
+          "fapiYearsLe": 5
+        }
+      ]
+    }
   },
   {
     "id": "ITA-91-5",
@@ -638,7 +1098,24 @@
     "amounts": [],
     "defLinks": [
       "ITA-95-1-CFA"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "taxpayerIsCanadianResident"
+            },
+            {
+              "fact": "receivedDividendOnCurrentOrFormerCfaShare"
+            }
+          ]
+        },
+        {
+          "bucket": "taxableSurplus"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-92-1",
@@ -664,7 +1141,17 @@
     "amounts": [],
     "defLinks": [
       "ITA-95-1-FA"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "fact": "taxpayerIsCanadianResident"
+        },
+        {
+          "fact": "ownsShareOfForeignAffiliate"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-93-1",
@@ -705,7 +1192,38 @@
     "amounts": [],
     "defLinks": [
       "ITA-95-1-FA"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "fact": "taxpayerIsCanadianResidentCorp"
+                },
+                {
+                  "or": [
+                    {
+                      "fact": "foreignAffiliateShareDisposedByCanadianCorp"
+                    },
+                    {
+                      "fact": "foreignAffiliateShareDisposedByAnotherForeignAffiliate"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "electedS93_1InPrescribedManner"
+            }
+          ]
+        },
+        {
+          "fact": "electedAmountNotExceedingGain"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-95-1-FA",
@@ -846,7 +1364,31 @@
     "amounts": [],
     "defLinks": [
       "ITA-95-1-FA"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "taxpayerIsCanadianResidentCorp"
+            },
+            {
+              "fact": "receivedDividendOnOwnedForeignAffiliateShare"
+            }
+          ]
+        },
+        {
+          "or": [
+            {
+              "bucket": "exemptSurplus"
+            },
+            {
+              "bucket": "preAcquisitionSurplus"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ITA-113-1-A1",
@@ -931,7 +1473,24 @@
     "defLinks": [
       "ITA-95-1-FA",
       "ITA-95-1-RTF"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "taxpayerIsCanadianResidentCorp"
+            },
+            {
+              "fact": "receivedDividendOnOwnedForeignAffiliateShare"
+            }
+          ]
+        },
+        {
+          "bucket": "hybridSurplus"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-113-1-B",
@@ -980,7 +1539,24 @@
     "defLinks": [
       "ITA-95-1-FA",
       "ITA-95-1-RTF"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "taxpayerIsCanadianResidentCorp"
+            },
+            {
+              "fact": "receivedDividendOnOwnedForeignAffiliateShare"
+            }
+          ]
+        },
+        {
+          "bucket": "taxableSurplus"
+        }
+      ]
+    }
   },
   {
     "id": "ITA-113-1-C",
@@ -1023,6 +1599,30 @@
     "defLinks": [
       "ITA-95-1-FA",
       "ITA-95-1-RTF"
-    ]
+    ],
+    "intlCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "and": [
+                {
+                  "fact": "taxpayerIsCanadianResidentCorp"
+                },
+                {
+                  "fact": "receivedDividendOnOwnedForeignAffiliateShare"
+                }
+              ]
+            },
+            {
+              "bucket": "taxableSurplus"
+            }
+          ]
+        },
+        {
+          "fact": "paidNonBusinessIncomeTaxOnTaxableSurplusDividend"
+        }
+      ]
+    }
   }
 ]

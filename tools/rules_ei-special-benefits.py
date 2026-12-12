@@ -9,9 +9,11 @@ Block id: ei-special-benefits (docs/rules-blocks.json). Claim issue #111.
 Statement hash: stmt-c065f679.
 
 Design Plan v2 (docs/design-plan.md) notice:
-- Stage: prose-encoded.
-- Marked debt: prose conditions are carried in the `conditions` field until
-  this block is lifted to typed `Cond` predicates under Stage 4a/7.
+- Stage: logic-lifted (Lift claim issue #814).
+- Typed predicates: all 27 conditional rules carry typed `EiSpecialCond`
+  predicates over `EiSpecialClaimant` (0 conditional rules remaining as
+  prose debt; the 8 unconditional rules carry `conditions: []` and
+  `eiSpecialCond: none`).
 
 Depends on:
 - `ei-regular-benefits` (PR #110): reuses `major attachment claimant`,
@@ -1257,6 +1259,12 @@ def check():
         for dl in r["defLinks"]:
             assert dl in ids, f"{r['id']}: defLink {dl} not in block ids"
 
+    cond_ids = {r["id"] for r in DATA if r["conditions"]}
+    assert set(EI_SPECIAL_CONDS.keys()) == cond_ids, (
+        f"EI_SPECIAL_CONDS mismatch: missing={cond_ids - set(EI_SPECIAL_CONDS)}, "
+        f"extra={set(EI_SPECIAL_CONDS) - cond_ids}"
+    )
+
     total_edges = sum(len(r["overrides"]) for r in DATA)
     enc_edges = sum(1 for r in DATA for e in r["overrides"] if e["targetEncoded"])
     unenc_edges = total_edges - enc_edges
@@ -1301,6 +1309,229 @@ def render_expr(e):
     raise ValueError(f"unknown expr {e}")
 
 
+# ----------------------------------------------------------------
+# Lift: ei-special-benefits (Claim #814, Design Plan v2 Stage 4a / Stage 7)
+# Typed EiSpecialCond AST for all 27 conditional rules in ei-special-benefits
+# (0 conditional rules remaining as prose debt; the remaining 8 rules carry
+# conditions: [] and eiSpecialCond: none).
+# ----------------------------------------------------------------
+
+def sf(name):
+    return {"fact": name}
+
+def shours_ge(h):
+    return {"insurableHoursAtLeast": h}
+
+def shours_lt(h):
+    return {"insurableHoursBelow": h}
+
+def selection(e):
+    return {"parentalElectionIs": e}
+
+def sdoctor_or_np():
+    return {"certIssuedByDoctorOrNP": True}
+
+def sand(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"and": [acc, x]}
+    return acc
+
+def sor(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"or": [acc, x]}
+    return acc
+
+def snot(x):
+    return {"not": x}
+
+def major_attachment():
+    return sand(sf("qualifiesToReceiveBenefits"), shours_ge(600))
+
+def minor_attachment():
+    return sand(sf("qualifiesToReceiveBenefits"), shours_lt(600))
+
+def two_parental_claimants_same_child():
+    return sor(
+        sf("twoMajorAttachmentClaimantsUnderS23ForSameChild"),
+        sand(
+            sf("majorAttachmentClaimantUnderS23ForSameChild"),
+            sf("individualClaimUnderS152_05ForSameChild"),
+        ),
+    )
+
+EI_SPECIAL_CONDS = {
+    # s. 12(4.01): Part I (s. 23) claim AND Part VII.1 (s. 152.05) claim for same child(ren)
+    "EIA-12-4-01": sand(
+        sf("partIParentalClaimForSameChild"),
+        sf("partVII1ParentalClaimForSameChild"),
+    ),
+    # s. 21(1): minor attachment claimant (<600h, qualifies) who ceased work & remains unable to work due to illness/injury/quarantine
+    "EIA-21-1": sand(
+        minor_attachment(),
+        sf("ceasedWorkForIllnessInjuryOrQuarantine"),
+        sf("unableToWorkForThatReason"),
+    ),
+    # s. 21(2): sickness benefits payable under Act AND provincial benefits payable for same illness/injury/quarantine
+    "EIA-21-2": sand(
+        sf("sicknessBenefitsPayableUnderAct"),
+        sf("provincialSicknessBenefitsPayable"),
+    ),
+    # s. 21(3): sickness benefits payable for week AND employer s. 69(1) reduced-premium plan payable for week ("Subject to subsection 19(3)" is carried on the rule's subjectTo override edge)
+    "EIA-21-3": sand(
+        sf("sicknessBenefitsPayableForWeek"),
+        sf("employerReducedPremiumPlanPayableForWeek"),
+    ),
+    # s. 22(1): major attachment claimant (>=600h, qualifies) who proves pregnancy
+    "EIA-22-1": sand(
+        major_attachment(),
+        sf("provesPregnancy"),
+    ),
+    # s. 22(3): maternity benefits payable under Act AND provincial pregnancy benefits payable
+    "EIA-22-3": sand(
+        sf("maternityBenefitsPayableUnderAct"),
+        sf("provincialPregnancyBenefitsPayable"),
+    ),
+    # s. 22(5): maternity benefits payable to major attachment claimant for week AND employer reduced-premium plan payable for week ("Subject to subsection 19(3)" is carried on the rule's subjectTo override edge)
+    "EIA-22-5": sand(
+        major_attachment(),
+        sf("maternityBenefitsPayableForWeek"),
+        sf("employerReducedPremiumPlanPayableForWeek"),
+    ),
+    # s. 22(6): child born of claimant's pregnancy is hospitalized
+    "EIA-22-6": sf("childBornOfPregnancyHospitalized"),
+    # s. 23(1): major attachment claimant caring for new-born child(ren) OR child(ren) placed for adoption
+    "EIA-23-1": sand(
+        major_attachment(),
+        sor(sf("caringForNewbornChild"), sf("caringForChildPlacedForAdoption")),
+    ),
+    # s. 23(1.1): claimant makes a claim for parental benefits under s. 23
+    "EIA-23-ELECT": sf("makesParentalClaimUnderS23"),
+    # s. 23(1.2): benefits paid under s. 23 OR s. 152.05 for same child(ren)
+    "EIA-23-IRREV": sor(
+        sf("parentalBenefitsPaidUnderS23ForSameChild"),
+        sf("parentalBenefitsPaidUnderS152_05ForSameChild"),
+    ),
+    # s. 23(1.3): two major attachment claimants under s. 23 OR (one under s. 23 AND individual under s. 152.05) for same child(ren)
+    "EIA-23-FIRST": two_parental_claimants_same_child(),
+    # s. 23(4) standard: two parental claimants for same child(ren) AND standard election (subpara. 12(3)(b)(i) / 152.14(1)(b)(i))
+    "EIA-23-4-STD": sand(
+        two_parental_claimants_same_child(),
+        selection("standard"),
+    ),
+    # s. 23(4) extended: two parental claimants for same child(ren) AND extended election (subpara. 12(3)(b)(ii) / 152.14(1)(b)(ii))
+    "EIA-23-4-EXT": sand(
+        two_parental_claimants_same_child(),
+        selection("extended"),
+    ),
+    # s. 23.1(2): major attachment claimant + MD/NP cert stating (a) family member serious condition w/ significant risk of death within 26 weeks AND (b) requires family care/support
+    "EIA-23.1-2": sand(
+        major_attachment(),
+        sdoctor_or_np(),
+        sf("certifiesSignificantRiskOfDeathWithin26Weeks"),
+        sf("certifiesFamilyCareOrSupportRequired"),
+    ),
+    # s. 23.1(5): shorter period prescribed for purposes of s. 23.1
+    "EIA-23.1-5": sf("shorterCompassionateCarePeriodPrescribed"),
+    # s. 23.1(8): claimant claims under s. 23.1 AND another claims under s. 23.1 or s. 152.06 for same family member
+    "EIA-23.1-8": sand(
+        sf("claimsCompassionateCareUnderS23_1"),
+        sor(
+            sf("otherClaimsCompassionateCareUnderS23_1ForSameMember"),
+            sf("otherClaimsCompassionateCareUnderS152_06ForSameMember"),
+        ),
+    ),
+    # s. 23.2(1): major attachment claimant who is family member of critically ill child to care/support + MD/NP cert stating (a) critical illness & care need AND (b) required period
+    "EIA-23.2-1": sand(
+        major_attachment(),
+        sf("isFamilyMemberOfCriticallyIllChild"),
+        sf("toCareOrSupportCriticallyIllChild"),
+        sdoctor_or_np(),
+        sf("certifiesChildCriticallyIllAndNeedsCare"),
+        sf("certSetsOutRequiredCarePeriod"),
+    ),
+    # s. 23.2(2): prescribed regulatory circumstances for prescribed-class medical practitioner certificate (child)
+    "EIA-23.2-2": sf("prescribedCircumstancesForChildCert"),
+    # s. 23.2(6): claimant claims under s. 23.2 AND (a) other served/serving waiting period OR (b) concurrent other elects to serve OR (c) meets prescribed requirements
+    "EIA-23.2-6": sand(
+        sf("claimsCriticallyIllChildUnderS23_2"),
+        sor(
+            sf("otherChildClaimantServedOrServingWaitingPeriod"),
+            sf("concurrentChildClaimantElectsWaitingPeriod"),
+            sf("childClaimantMeetsPrescribedWaitingDeferral"),
+        ),
+    ),
+    # s. 23.2(8): claimant claims under s. 23.2 AND another claims under s. 23.2 or s. 152.061 for same child
+    "EIA-23.2-8": sand(
+        sf("claimsCriticallyIllChildUnderS23_2"),
+        sor(
+            sf("otherClaimsCriticallyIllChildUnderS23_2ForSameChild"),
+            sf("otherClaimsCriticallyIllChildUnderS152_061ForSameChild"),
+        ),
+    ),
+    # s. 23.3(1): major attachment claimant who is family member of critically ill adult to care/support + MD/NP cert stating (a) critical illness & care need AND (b) required period
+    "EIA-23.3-1": sand(
+        major_attachment(),
+        sf("isFamilyMemberOfCriticallyIllAdult"),
+        sf("toCareOrSupportCriticallyIllAdult"),
+        sdoctor_or_np(),
+        sf("certifiesAdultCriticallyIllAndNeedsCare"),
+        sf("certSetsOutRequiredCarePeriod"),
+    ),
+    # s. 23.3(2): prescribed regulatory circumstances for prescribed-class medical practitioner certificate (adult)
+    "EIA-23.3-2": sf("prescribedCircumstancesForAdultCert"),
+    # s. 23.3(6): claimant claims under s. 23.3 AND another claims under s. 23.3 or s. 152.062 for same adult
+    "EIA-23.3-6": sand(
+        sf("claimsCriticallyIllAdultUnderS23_3"),
+        sor(
+            sf("otherClaimsCriticallyIllAdultUnderS23_3ForSameAdult"),
+            sf("otherClaimsCriticallyIllAdultUnderS152_062ForSameAdult"),
+        ),
+    ),
+    # s. 23.3(8): critically ill adult benefit window established under s. 23.3(3) OR s. 152.062(3) for that adult
+    "EIA-23.3-8": sor(
+        sf("withinCriticallyIllAdultPeriodUnderS23_3_3"),
+        sf("withinCriticallyIllAdultPeriodUnderS152_062_3"),
+    ),
+    # s. 24(1): Governor in Council approves regulations AND claimants qualified under Act AND employed under approved work-sharing agreement
+    "EIA-24-1": sand(
+        sf("governorInCouncilApprovesRegulations"),
+        sf("qualifiesToReceiveBenefits"),
+        sf("employedUnderApprovedWorkSharingAgreement"),
+    ),
+    # s. 153.1(1): Governor in Council approves regulations AND insured person AND >=600 insurable hours AND does not qualify under s. 7
+    "EIA-153.1-1": sand(
+        sf("governorInCouncilApprovesRegulations"),
+        sf("isInsuredPerson"),
+        shours_ge(600),
+        snot(sf("qualifiesUnderS7")),
+    ),
+}
+
+
+def render_ei_special_cond(c):
+    if "fact" in c:
+        return f".hasFact .{c['fact']}"
+    if "insurableHoursAtLeast" in c:
+        return f".insurableHoursAtLeast {c['insurableHoursAtLeast']}"
+    if "insurableHoursBelow" in c:
+        return f".insurableHoursBelow {c['insurableHoursBelow']}"
+    if "parentalElectionIs" in c:
+        return f".parentalElectionIs .{c['parentalElectionIs']}"
+    if "certIssuedByDoctorOrNP" in c:
+        return ".certIssuedByDoctorOrNP"
+    if "and" in c:
+        a, b = c["and"]
+        return f".and ({render_ei_special_cond(a)}) ({render_ei_special_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f".or ({render_ei_special_cond(a)}) ({render_ei_special_cond(b)})"
+    if "not" in c:
+        return f".not ({render_ei_special_cond(c['not'])})"
+    raise ValueError(f"unknown EiSpecialCond: {c}")
+
+
 def render_rule(r):
     lines = [f"def {lean_id(r['id'])} : Rule := {{"]
     lines.append(f"  id := {lean_str(r['id'])}")
@@ -1339,6 +1570,9 @@ def render_rule(r):
     if r["defLinks"]:
         dls = ", ".join(lean_str(d) for d in r["defLinks"])
         lines.append(f"  defLinks := [{dls}]")
+    sc = EI_SPECIAL_CONDS.get(r["id"])
+    if sc is not None:
+        lines.append(f"  eiSpecialCond := some ({render_ei_special_cond(sc)})")
     lines.append("}")
     return "\n".join(lines)
 
@@ -1424,6 +1658,514 @@ theorem fact_pattern_child_vs_adult_caregiver_gap :
     let adultMax := (evalRule rule_EIA_23_3_6 [("claimant1Weeks", ⟨15, 1⟩), ("claimant2Weeks", ⟨0, 1⟩)]).getD ⟨0, 1⟩
     amountEq (amountSub childMax adultMax) ⟨20, 1⟩ = true := by
   decide
+
+/-! ## Lifted condition theorems (Lift claim #814, Stage 4a / Stage 7, kernel-checked by decide) -/
+
+/-- Evaluate a rule's lifted `EiSpecialCond` against a concrete `EiSpecialClaimant`. -/
+def eiSpecialCondHolds (r : Rule) (c : EiSpecialClaimant) : Bool :=
+  match r.eiSpecialCond with
+  | some cond => evalEiSpecialCond c cond
+  | none => false
+
+-- Structural guarantee: every conditional rule in ei-special-benefits is lifted (0 prose debt)
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.eiSpecialCond.isSome) = true := by
+  decide
+
+-- 1. EIA-12-4-01 (s. 12(4.01)): Part I + Part VII.1 combined parental maximum
+theorem cond_eis_12_4_01_both_parts :
+    eiSpecialCondHolds rule_EIA_12_4_01 { facts := [.partIParentalClaimForSameChild, .partVII1ParentalClaimForSameChild] } = true := by
+  decide
+
+theorem cond_eis_12_4_01_missing_part_i :
+    eiSpecialCondHolds rule_EIA_12_4_01 { facts := [.partVII1ParentalClaimForSameChild] } = false := by
+  decide
+
+theorem cond_eis_12_4_01_missing_part_vii1 :
+    eiSpecialCondHolds rule_EIA_12_4_01 { facts := [.partIParentalClaimForSameChild] } = false := by
+  decide
+
+-- 2. EIA-21-1 (s. 21(1)): minor attachment sickness disentitlement (599 vs 600 hours boundary + all conjuncts)
+theorem cond_eis_21_1_minor_attachment_disentitled :
+    eiSpecialCondHolds rule_EIA_21_1 { insurableHours := 599, facts := [.qualifiesToReceiveBenefits, .ceasedWorkForIllnessInjuryOrQuarantine, .unableToWorkForThatReason] } = true := by
+  decide
+
+theorem cond_eis_21_1_major_attachment_600h_not_disentitled :
+    eiSpecialCondHolds rule_EIA_21_1 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits, .ceasedWorkForIllnessInjuryOrQuarantine, .unableToWorkForThatReason] } = false := by
+  decide
+
+theorem cond_eis_21_1_not_qualified :
+    eiSpecialCondHolds rule_EIA_21_1 { insurableHours := 599, facts := [.ceasedWorkForIllnessInjuryOrQuarantine, .unableToWorkForThatReason] } = false := by
+  decide
+
+theorem cond_eis_21_1_did_not_cease_for_illness :
+    eiSpecialCondHolds rule_EIA_21_1 { insurableHours := 599, facts := [.qualifiesToReceiveBenefits, .unableToWorkForThatReason] } = false := by
+  decide
+
+theorem cond_eis_21_1_no_longer_unable :
+    eiSpecialCondHolds rule_EIA_21_1 { insurableHours := 599, facts := [.qualifiesToReceiveBenefits, .ceasedWorkForIllnessInjuryOrQuarantine] } = false := by
+  decide
+
+-- 3. EIA-21-2 (s. 21(2)): provincial sickness benefit offset
+theorem cond_eis_21_2_both_payable :
+    eiSpecialCondHolds rule_EIA_21_2 { facts := [.sicknessBenefitsPayableUnderAct, .provincialSicknessBenefitsPayable] } = true := by
+  decide
+
+theorem cond_eis_21_2_no_ei_sickness :
+    eiSpecialCondHolds rule_EIA_21_2 { facts := [.provincialSicknessBenefitsPayable] } = false := by
+  decide
+
+theorem cond_eis_21_2_no_provincial_sickness :
+    eiSpecialCondHolds rule_EIA_21_2 { facts := [.sicknessBenefitsPayableUnderAct] } = false := by
+  decide
+
+-- 4. EIA-21-3 (s. 21(3)): employer reduced-premium wage-loss plan deduction (sickness; s. 19(3) priority carried on subjectTo override edge)
+theorem cond_eis_21_3_deduction_applies :
+    eiSpecialCondHolds rule_EIA_21_3 { facts := [.sicknessBenefitsPayableForWeek, .employerReducedPremiumPlanPayableForWeek] } = true := by
+  decide
+
+theorem cond_eis_21_3_no_sickness_payable :
+    eiSpecialCondHolds rule_EIA_21_3 { facts := [.employerReducedPremiumPlanPayableForWeek] } = false := by
+  decide
+
+theorem cond_eis_21_3_no_employer_plan :
+    eiSpecialCondHolds rule_EIA_21_3 { facts := [.sicknessBenefitsPayableForWeek] } = false := by
+  decide
+
+-- 5. EIA-22-1 (s. 22(1)): maternity benefits entitlement
+theorem cond_eis_22_1_major_attachment_pregnant :
+    eiSpecialCondHolds rule_EIA_22_1 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits, .provesPregnancy] } = true := by
+  decide
+
+theorem cond_eis_22_1_hours_599_fails :
+    eiSpecialCondHolds rule_EIA_22_1 { insurableHours := 599, facts := [.qualifiesToReceiveBenefits, .provesPregnancy] } = false := by
+  decide
+
+theorem cond_eis_22_1_not_qualified_fails :
+    eiSpecialCondHolds rule_EIA_22_1 { insurableHours := 600, facts := [.provesPregnancy] } = false := by
+  decide
+
+theorem cond_eis_22_1_no_pregnancy_proof_fails :
+    eiSpecialCondHolds rule_EIA_22_1 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits] } = false := by
+  decide
+
+-- 6. EIA-22-3 (s. 22(3)): provincial pregnancy benefit offset
+theorem cond_eis_22_3_both_payable :
+    eiSpecialCondHolds rule_EIA_22_3 { facts := [.maternityBenefitsPayableUnderAct, .provincialPregnancyBenefitsPayable] } = true := by
+  decide
+
+theorem cond_eis_22_3_no_ei_maternity :
+    eiSpecialCondHolds rule_EIA_22_3 { facts := [.provincialPregnancyBenefitsPayable] } = false := by
+  decide
+
+theorem cond_eis_22_3_no_provincial_pregnancy :
+    eiSpecialCondHolds rule_EIA_22_3 { facts := [.maternityBenefitsPayableUnderAct] } = false := by
+  decide
+
+-- 7. EIA-22-5 (s. 22(5)): employer reduced-premium wage-loss plan deduction (maternity, major attachment; s. 19(3) priority carried on subjectTo override edge)
+theorem cond_eis_22_5_deduction_applies :
+    eiSpecialCondHolds rule_EIA_22_5 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits, .maternityBenefitsPayableForWeek, .employerReducedPremiumPlanPayableForWeek] } = true := by
+  decide
+
+theorem cond_eis_22_5_minor_attachment_fails :
+    eiSpecialCondHolds rule_EIA_22_5 { insurableHours := 599, facts := [.qualifiesToReceiveBenefits, .maternityBenefitsPayableForWeek, .employerReducedPremiumPlanPayableForWeek] } = false := by
+  decide
+
+theorem cond_eis_22_5_not_qualified_fails :
+    eiSpecialCondHolds rule_EIA_22_5 { insurableHours := 600, facts := [.maternityBenefitsPayableForWeek, .employerReducedPremiumPlanPayableForWeek] } = false := by
+  decide
+
+theorem cond_eis_22_5_no_maternity_payable :
+    eiSpecialCondHolds rule_EIA_22_5 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits, .employerReducedPremiumPlanPayableForWeek] } = false := by
+  decide
+
+theorem cond_eis_22_5_no_employer_plan :
+    eiSpecialCondHolds rule_EIA_22_5 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits, .maternityBenefitsPayableForWeek] } = false := by
+  decide
+
+-- 8. EIA-22-6 (s. 22(6)): hospitalized newborn extension of maternity window
+theorem cond_eis_22_6_hospitalized :
+    eiSpecialCondHolds rule_EIA_22_6 { facts := [.childBornOfPregnancyHospitalized] } = true := by
+  decide
+
+theorem cond_eis_22_6_not_hospitalized :
+    eiSpecialCondHolds rule_EIA_22_6 {} = false := by
+  decide
+
+-- 9. EIA-23-1 (s. 23(1)): parental benefits entitlement (newborn OR adoption)
+theorem cond_eis_23_1_newborn :
+    eiSpecialCondHolds rule_EIA_23_1 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits, .caringForNewbornChild] } = true := by
+  decide
+
+theorem cond_eis_23_1_adoption :
+    eiSpecialCondHolds rule_EIA_23_1 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits, .caringForChildPlacedForAdoption] } = true := by
+  decide
+
+theorem cond_eis_23_1_hours_599_fails :
+    eiSpecialCondHolds rule_EIA_23_1 { insurableHours := 599, facts := [.qualifiesToReceiveBenefits, .caringForNewbornChild] } = false := by
+  decide
+
+theorem cond_eis_23_1_not_qualified_fails :
+    eiSpecialCondHolds rule_EIA_23_1 { insurableHours := 600, facts := [.caringForNewbornChild] } = false := by
+  decide
+
+theorem cond_eis_23_1_no_child_care_fails :
+    eiSpecialCondHolds rule_EIA_23_1 { insurableHours := 600, facts := [.qualifiesToReceiveBenefits] } = false := by
+  decide
+
+-- 10. EIA-23-ELECT (s. 23(1.1)): standard vs extended parental election duty
+theorem cond_eis_23_elect_claim_made :
+    eiSpecialCondHolds rule_EIA_23_ELECT { facts := [.makesParentalClaimUnderS23] } = true := by
+  decide
+
+theorem cond_eis_23_elect_no_claim :
+    eiSpecialCondHolds rule_EIA_23_ELECT {} = false := by
+  decide
+
+-- 11. EIA-23-IRREV (s. 23(1.2)): irrevocability of parental election (s. 23 OR s. 152.05)
+theorem cond_eis_23_irrev_paid_s23 :
+    eiSpecialCondHolds rule_EIA_23_IRREV { facts := [.parentalBenefitsPaidUnderS23ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_irrev_paid_s152_05 :
+    eiSpecialCondHolds rule_EIA_23_IRREV { facts := [.parentalBenefitsPaidUnderS152_05ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_irrev_unpaid :
+    eiSpecialCondHolds rule_EIA_23_IRREV {} = false := by
+  decide
+
+-- 12. EIA-23-FIRST (s. 23(1.3)): first-to-elect binding rule
+theorem cond_eis_23_first_two_s23_claimants :
+    eiSpecialCondHolds rule_EIA_23_FIRST { facts := [.twoMajorAttachmentClaimantsUnderS23ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_first_s23_and_s152_05 :
+    eiSpecialCondHolds rule_EIA_23_FIRST { facts := [.majorAttachmentClaimantUnderS23ForSameChild, .individualClaimUnderS152_05ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_first_single_s23_fails :
+    eiSpecialCondHolds rule_EIA_23_FIRST { facts := [.majorAttachmentClaimantUnderS23ForSameChild] } = false := by
+  decide
+
+theorem cond_eis_23_first_single_s152_05_fails :
+    eiSpecialCondHolds rule_EIA_23_FIRST { facts := [.individualClaimUnderS152_05ForSameChild] } = false := by
+  decide
+
+-- 13. EIA-23-4-STD (s. 23(4) standard): division of standard parental weeks
+theorem cond_eis_23_4_std_two_s23 :
+    eiSpecialCondHolds rule_EIA_23_4_STD { parentalElection := .standard, facts := [.twoMajorAttachmentClaimantsUnderS23ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_4_std_s23_and_s152_05 :
+    eiSpecialCondHolds rule_EIA_23_4_STD { parentalElection := .standard, facts := [.majorAttachmentClaimantUnderS23ForSameChild, .individualClaimUnderS152_05ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_4_std_wrong_election_extended :
+    eiSpecialCondHolds rule_EIA_23_4_STD { parentalElection := .extended, facts := [.twoMajorAttachmentClaimantsUnderS23ForSameChild] } = false := by
+  decide
+
+theorem cond_eis_23_4_std_no_election :
+    eiSpecialCondHolds rule_EIA_23_4_STD { parentalElection := .noElection, facts := [.twoMajorAttachmentClaimantsUnderS23ForSameChild] } = false := by
+  decide
+
+theorem cond_eis_23_4_std_single_claimant_fails :
+    eiSpecialCondHolds rule_EIA_23_4_STD { parentalElection := .standard, facts := [.majorAttachmentClaimantUnderS23ForSameChild] } = false := by
+  decide
+
+theorem cond_eis_23_4_std_single_s152_05_fails :
+    eiSpecialCondHolds rule_EIA_23_4_STD { parentalElection := .standard, facts := [.individualClaimUnderS152_05ForSameChild] } = false := by
+  decide
+
+-- 14. EIA-23-4-EXT (s. 23(4) extended): division of extended parental weeks
+theorem cond_eis_23_4_ext_two_s23 :
+    eiSpecialCondHolds rule_EIA_23_4_EXT { parentalElection := .extended, facts := [.twoMajorAttachmentClaimantsUnderS23ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_4_ext_s23_and_s152_05 :
+    eiSpecialCondHolds rule_EIA_23_4_EXT { parentalElection := .extended, facts := [.majorAttachmentClaimantUnderS23ForSameChild, .individualClaimUnderS152_05ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_4_ext_wrong_election_standard :
+    eiSpecialCondHolds rule_EIA_23_4_EXT { parentalElection := .standard, facts := [.twoMajorAttachmentClaimantsUnderS23ForSameChild] } = false := by
+  decide
+
+theorem cond_eis_23_4_ext_no_election :
+    eiSpecialCondHolds rule_EIA_23_4_EXT { parentalElection := .noElection, facts := [.twoMajorAttachmentClaimantsUnderS23ForSameChild] } = false := by
+  decide
+
+theorem cond_eis_23_4_ext_single_s23_fails :
+    eiSpecialCondHolds rule_EIA_23_4_EXT { parentalElection := .extended, facts := [.majorAttachmentClaimantUnderS23ForSameChild] } = false := by
+  decide
+
+theorem cond_eis_23_4_ext_single_claimant_fails :
+    eiSpecialCondHolds rule_EIA_23_4_EXT { parentalElection := .extended, facts := [.individualClaimUnderS152_05ForSameChild] } = false := by
+  decide
+
+-- 15. EIA-23.1-2 (s. 23.1(2)): compassionate care benefits entitlement
+theorem cond_eis_23_1_2_doctor_cert :
+    eiSpecialCondHolds rule_EIA_23_1_2 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .certifiesSignificantRiskOfDeathWithin26Weeks, .certifiesFamilyCareOrSupportRequired] } = true := by
+  decide
+
+theorem cond_eis_23_1_2_np_cert :
+    eiSpecialCondHolds rule_EIA_23_1_2 { insurableHours := 600, certIssuer := .nursePractitioner, facts := [.qualifiesToReceiveBenefits, .certifiesSignificantRiskOfDeathWithin26Weeks, .certifiesFamilyCareOrSupportRequired] } = true := by
+  decide
+
+theorem cond_eis_23_1_2_hours_599_fails :
+    eiSpecialCondHolds rule_EIA_23_1_2 { insurableHours := 599, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .certifiesSignificantRiskOfDeathWithin26Weeks, .certifiesFamilyCareOrSupportRequired] } = false := by
+  decide
+
+theorem cond_eis_23_1_2_not_qualified_fails :
+    eiSpecialCondHolds rule_EIA_23_1_2 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.certifiesSignificantRiskOfDeathWithin26Weeks, .certifiesFamilyCareOrSupportRequired] } = false := by
+  decide
+
+theorem cond_eis_23_1_2_no_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_1_2 { insurableHours := 600, certIssuer := .noCertificate, facts := [.qualifiesToReceiveBenefits, .certifiesSignificantRiskOfDeathWithin26Weeks, .certifiesFamilyCareOrSupportRequired] } = false := by
+  decide
+
+theorem cond_eis_23_1_2_prescribed_practitioner_base_fails :
+    eiSpecialCondHolds rule_EIA_23_1_2 { insurableHours := 600, certIssuer := .prescribedPractitioner, facts := [.qualifiesToReceiveBenefits, .certifiesSignificantRiskOfDeathWithin26Weeks, .certifiesFamilyCareOrSupportRequired] } = false := by
+  decide
+
+theorem cond_eis_23_1_2_missing_risk_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_1_2 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .certifiesFamilyCareOrSupportRequired] } = false := by
+  decide
+
+theorem cond_eis_23_1_2_missing_care_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_1_2 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .certifiesSignificantRiskOfDeathWithin26Weeks] } = false := by
+  decide
+
+-- 16. EIA-23.1-5 (s. 23.1(5)): prescribed shorter compassionate care period
+theorem cond_eis_23_1_5_prescribed :
+    eiSpecialCondHolds rule_EIA_23_1_5 { facts := [.shorterCompassionateCarePeriodPrescribed] } = true := by
+  decide
+
+theorem cond_eis_23_1_5_not_prescribed :
+    eiSpecialCondHolds rule_EIA_23_1_5 {} = false := by
+  decide
+
+-- 17. EIA-23.1-8 (s. 23.1(8)): division of compassionate care weeks
+theorem cond_eis_23_1_8_two_s23_1 :
+    eiSpecialCondHolds rule_EIA_23_1_8 { facts := [.claimsCompassionateCareUnderS23_1, .otherClaimsCompassionateCareUnderS23_1ForSameMember] } = true := by
+  decide
+
+theorem cond_eis_23_1_8_s23_1_and_s152_06 :
+    eiSpecialCondHolds rule_EIA_23_1_8 { facts := [.claimsCompassionateCareUnderS23_1, .otherClaimsCompassionateCareUnderS152_06ForSameMember] } = true := by
+  decide
+
+theorem cond_eis_23_1_8_missing_first_claimant :
+    eiSpecialCondHolds rule_EIA_23_1_8 { facts := [.otherClaimsCompassionateCareUnderS23_1ForSameMember] } = false := by
+  decide
+
+theorem cond_eis_23_1_8_missing_other_claimant :
+    eiSpecialCondHolds rule_EIA_23_1_8 { facts := [.claimsCompassionateCareUnderS23_1] } = false := by
+  decide
+
+-- 18. EIA-23.2-1 (s. 23.2(1)): critically ill child caregiver entitlement
+theorem cond_eis_23_2_1_doctor_cert :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllChild, .toCareOrSupportCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = true := by
+  decide
+
+theorem cond_eis_23_2_1_np_cert :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .nursePractitioner, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllChild, .toCareOrSupportCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = true := by
+  decide
+
+theorem cond_eis_23_2_1_hours_599_fails :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 599, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllChild, .toCareOrSupportCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_2_1_not_qualified_fails :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.isFamilyMemberOfCriticallyIllChild, .toCareOrSupportCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_2_1_not_family_member_fails :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .toCareOrSupportCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_2_1_not_for_care_fails :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_2_1_no_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .noCertificate, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllChild, .toCareOrSupportCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_2_1_prescribed_practitioner_base_fails :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .prescribedPractitioner, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllChild, .toCareOrSupportCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_2_1_missing_illness_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllChild, .toCareOrSupportCriticallyIllChild, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_2_1_missing_period_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_2_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllChild, .toCareOrSupportCriticallyIllChild, .certifiesChildCriticallyIllAndNeedsCare] } = false := by
+  decide
+
+-- 19. EIA-23.2-2 (s. 23.2(2)): prescribed medical practitioner certificate (child)
+theorem cond_eis_23_2_2_prescribed :
+    eiSpecialCondHolds rule_EIA_23_2_2 { facts := [.prescribedCircumstancesForChildCert] } = true := by
+  decide
+
+theorem cond_eis_23_2_2_not_prescribed :
+    eiSpecialCondHolds rule_EIA_23_2_2 {} = false := by
+  decide
+
+-- 20. EIA-23.2-6 (s. 23.2(6)): waiting-period deferral (critically ill child, limbs (a)/(b)/(c))
+theorem cond_eis_23_2_6_limb_a :
+    eiSpecialCondHolds rule_EIA_23_2_6 { facts := [.claimsCriticallyIllChildUnderS23_2, .otherChildClaimantServedOrServingWaitingPeriod] } = true := by
+  decide
+
+theorem cond_eis_23_2_6_limb_b :
+    eiSpecialCondHolds rule_EIA_23_2_6 { facts := [.claimsCriticallyIllChildUnderS23_2, .concurrentChildClaimantElectsWaitingPeriod] } = true := by
+  decide
+
+theorem cond_eis_23_2_6_limb_c :
+    eiSpecialCondHolds rule_EIA_23_2_6 { facts := [.claimsCriticallyIllChildUnderS23_2, .childClaimantMeetsPrescribedWaitingDeferral] } = true := by
+  decide
+
+theorem cond_eis_23_2_6_no_s23_2_claim_fails :
+    eiSpecialCondHolds rule_EIA_23_2_6 { facts := [.otherChildClaimantServedOrServingWaitingPeriod] } = false := by
+  decide
+
+theorem cond_eis_23_2_6_no_deferral_ground_fails :
+    eiSpecialCondHolds rule_EIA_23_2_6 { facts := [.claimsCriticallyIllChildUnderS23_2] } = false := by
+  decide
+
+-- 21. EIA-23.2-8 (s. 23.2(8)): division of critically ill child weeks
+theorem cond_eis_23_2_8_two_s23_2 :
+    eiSpecialCondHolds rule_EIA_23_2_8 { facts := [.claimsCriticallyIllChildUnderS23_2, .otherClaimsCriticallyIllChildUnderS23_2ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_2_8_s23_2_and_s152_061 :
+    eiSpecialCondHolds rule_EIA_23_2_8 { facts := [.claimsCriticallyIllChildUnderS23_2, .otherClaimsCriticallyIllChildUnderS152_061ForSameChild] } = true := by
+  decide
+
+theorem cond_eis_23_2_8_missing_first_claimant :
+    eiSpecialCondHolds rule_EIA_23_2_8 { facts := [.otherClaimsCriticallyIllChildUnderS23_2ForSameChild] } = false := by
+  decide
+
+theorem cond_eis_23_2_8_missing_other_claimant :
+    eiSpecialCondHolds rule_EIA_23_2_8 { facts := [.claimsCriticallyIllChildUnderS23_2] } = false := by
+  decide
+
+-- 22. EIA-23.3-1 (s. 23.3(1)): critically ill adult caregiver entitlement
+theorem cond_eis_23_3_1_doctor_cert :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllAdult, .toCareOrSupportCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = true := by
+  decide
+
+theorem cond_eis_23_3_1_np_cert :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .nursePractitioner, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllAdult, .toCareOrSupportCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = true := by
+  decide
+
+theorem cond_eis_23_3_1_hours_599_fails :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 599, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllAdult, .toCareOrSupportCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_3_1_not_qualified_fails :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.isFamilyMemberOfCriticallyIllAdult, .toCareOrSupportCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_3_1_not_family_member_fails :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .toCareOrSupportCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_3_1_not_for_care_fails :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_3_1_no_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .noCertificate, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllAdult, .toCareOrSupportCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_3_1_prescribed_practitioner_base_fails :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .prescribedPractitioner, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllAdult, .toCareOrSupportCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_3_1_missing_illness_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllAdult, .toCareOrSupportCriticallyIllAdult, .certSetsOutRequiredCarePeriod] } = false := by
+  decide
+
+theorem cond_eis_23_3_1_missing_period_cert_fails :
+    eiSpecialCondHolds rule_EIA_23_3_1 { insurableHours := 600, certIssuer := .medicalDoctor, facts := [.qualifiesToReceiveBenefits, .isFamilyMemberOfCriticallyIllAdult, .toCareOrSupportCriticallyIllAdult, .certifiesAdultCriticallyIllAndNeedsCare] } = false := by
+  decide
+
+-- 23. EIA-23.3-2 (s. 23.3(2)): prescribed medical practitioner certificate (adult)
+theorem cond_eis_23_3_2_prescribed :
+    eiSpecialCondHolds rule_EIA_23_3_2 { facts := [.prescribedCircumstancesForAdultCert] } = true := by
+  decide
+
+theorem cond_eis_23_3_2_not_prescribed :
+    eiSpecialCondHolds rule_EIA_23_3_2 {} = false := by
+  decide
+
+-- 24. EIA-23.3-6 (s. 23.3(6)): division of critically ill adult weeks
+theorem cond_eis_23_3_6_two_s23_3 :
+    eiSpecialCondHolds rule_EIA_23_3_6 { facts := [.claimsCriticallyIllAdultUnderS23_3, .otherClaimsCriticallyIllAdultUnderS23_3ForSameAdult] } = true := by
+  decide
+
+theorem cond_eis_23_3_6_s23_3_and_s152_062 :
+    eiSpecialCondHolds rule_EIA_23_3_6 { facts := [.claimsCriticallyIllAdultUnderS23_3, .otherClaimsCriticallyIllAdultUnderS152_062ForSameAdult] } = true := by
+  decide
+
+theorem cond_eis_23_3_6_missing_first_claimant :
+    eiSpecialCondHolds rule_EIA_23_3_6 { facts := [.otherClaimsCriticallyIllAdultUnderS23_3ForSameAdult] } = false := by
+  decide
+
+theorem cond_eis_23_3_6_missing_other_claimant :
+    eiSpecialCondHolds rule_EIA_23_3_6 { facts := [.claimsCriticallyIllAdultUnderS23_3] } = false := by
+  decide
+
+-- 25. EIA-23.3-8 (s. 23.3(8)): non-overlap with compassionate care
+theorem cond_eis_23_3_8_s23_3_3_window :
+    eiSpecialCondHolds rule_EIA_23_3_8 { facts := [.withinCriticallyIllAdultPeriodUnderS23_3_3] } = true := by
+  decide
+
+theorem cond_eis_23_3_8_s152_062_3_window :
+    eiSpecialCondHolds rule_EIA_23_3_8 { facts := [.withinCriticallyIllAdultPeriodUnderS152_062_3] } = true := by
+  decide
+
+theorem cond_eis_23_3_8_no_window :
+    eiSpecialCondHolds rule_EIA_23_3_8 {} = false := by
+  decide
+
+-- 26. EIA-24-1 (s. 24(1)): work-sharing benefit regulations
+theorem cond_eis_24_1_all_met :
+    eiSpecialCondHolds rule_EIA_24_1 { facts := [.governorInCouncilApprovesRegulations, .qualifiesToReceiveBenefits, .employedUnderApprovedWorkSharingAgreement] } = true := by
+  decide
+
+theorem cond_eis_24_1_no_gic_approval :
+    eiSpecialCondHolds rule_EIA_24_1 { facts := [.qualifiesToReceiveBenefits, .employedUnderApprovedWorkSharingAgreement] } = false := by
+  decide
+
+theorem cond_eis_24_1_not_qualified :
+    eiSpecialCondHolds rule_EIA_24_1 { facts := [.governorInCouncilApprovesRegulations, .employedUnderApprovedWorkSharingAgreement] } = false := by
+  decide
+
+theorem cond_eis_24_1_no_approved_agreement :
+    eiSpecialCondHolds rule_EIA_24_1 { facts := [.governorInCouncilApprovesRegulations, .qualifiesToReceiveBenefits] } = false := by
+  decide
+
+-- 27. EIA-153.1-1 (s. 153.1(1)): Part VIII.1 alternate access to special benefits (>=600h, does not qualify under s. 7)
+theorem cond_eis_153_1_1_eligible_600h :
+    eiSpecialCondHolds rule_EIA_153_1_1 { insurableHours := 600, facts := [.governorInCouncilApprovesRegulations, .isInsuredPerson] } = true := by
+  decide
+
+theorem cond_eis_153_1_1_no_gic_approval :
+    eiSpecialCondHolds rule_EIA_153_1_1 { insurableHours := 600, facts := [.isInsuredPerson] } = false := by
+  decide
+
+theorem cond_eis_153_1_1_not_insured :
+    eiSpecialCondHolds rule_EIA_153_1_1 { insurableHours := 600, facts := [.governorInCouncilApprovesRegulations] } = false := by
+  decide
+
+theorem cond_eis_153_1_1_hours_599_fails :
+    eiSpecialCondHolds rule_EIA_153_1_1 { insurableHours := 599, facts := [.governorInCouncilApprovesRegulations, .isInsuredPerson] } = false := by
+  decide
+
+theorem cond_eis_153_1_1_qualifies_under_s7_fails :
+    eiSpecialCondHolds rule_EIA_153_1_1 { insurableHours := 600, facts := [.governorInCouncilApprovesRegulations, .isInsuredPerson, .qualifiesUnderS7] } = false := by
+  decide
 """
 
 
@@ -1488,8 +2230,14 @@ def definitionIds : List String := [{def_list}]
 
 
 def write_json():
+    out_data = []
+    for r in DATA:
+        entry = dict(r)
+        if r["id"] in EI_SPECIAL_CONDS:
+            entry["eiSpecialCond"] = EI_SPECIAL_CONDS[r["id"]]
+        out_data.append(entry)
     with open(JSON_OUT, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(DATA, f, indent=2, ensure_ascii=False)
+        json.dump(out_data, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 

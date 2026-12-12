@@ -11,6 +11,25 @@ formulas carry the printed (unindexed) dollar amounts, and a separate
 rule (ITA-117.1-1) states the indexation step with `cpiFactor` as an
 input, because Expr has no division by a variable and no rounding.
 
+Stage 4a Lift (design plan v2, Claim #793): the non-circular,
+mutually-consistent, single-entity age/spouse/dependant conditions
+of 5 core rules (ITA-118-1-A, ITA-118-1-B, ITA-118-2, ITA-118.3-1,
+and ITA-118.3-1-U18) are lifted into typed `Cond` values over the
+core `CaLaw.Rules.Taxpayer` structure in `CONDS` below and rendered
+into `CaLaw/Rules/NonRefundableCredits.lean` beside their prose,
+with 11 kernel-checked `decide` cases over sample taxpayers.
+
+After blind bilingual second reading: (1) circular `mayDeductDisabilityAmount`
+predicates were removed from ITA-118.3-1 and ITA-118.3-1-U18 and replaced
+with mutually exclusive `ageAtLeast 18` / `ageBelow 18` branch guards
+(leaving s. 118.3(1)(a)-(c) impairment/certification as marked prose debt);
+(2) ITA-118.91, ITA-118.91-B1, and ITA-118.94 were kept as marked prose
+debt because binary `ResidencyStatus` cannot distinguish part-year
+residents (s. 118.91) from full-year non-residents (s. 118.94). Every
+other rule's conditions (189 rules) and all unlifted limbs remain prose
+in `conditions` and are explicitly recorded as marked debt under
+docs/rule-shape.md and docs/design-plan.md.
+
 Run: python3 tools/rules_ita-non-refundable-credits.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
 """
@@ -52,6 +71,142 @@ OKINDS = {
     "subjectTo", "notwithstanding", "forGreaterCertainty",
     "exception", "deeming",
 }
+
+FACTS = {
+    "ineligibleIndividual", "filesReturn",
+    "hasCohabitingSpouseOrPartner", "isParentOfResidentChild",
+    "hasEligibleSpouse", "hasEligibleDependant",
+    "mayDeductDisabilityAmount", "spouseMayDeductDisabilityAmount",
+}
+
+# Stage 4a Lift (Claim #793): typed conditions for 5 core single-entity
+# rules of ita-non-refundable-credits over CaLaw.Rules.Taxpayer
+# (no string atoms, zero circularity, mutually exclusive branch guards).
+NRC_SPOUSAL_CREDIT = {"fact": "hasCohabitingSpouseOrPartner"}
+
+NRC_ELIGIBLE_DEPENDANT_CREDIT = {"and": [
+    {"not": {"fact": "hasCohabitingSpouseOrPartner"}},
+    {"fact": "hasEligibleDependant"},
+]}
+
+NRC_AGE_CREDIT = {"ageAtLeast": 65}
+
+NRC_DTC_ADULT = {"ageAtLeast": 18}
+
+NRC_DTC_UNDER_18 = {"ageBelow": 18}
+
+CONDS = {
+    "ITA-118-1-A": NRC_SPOUSAL_CREDIT,
+    "ITA-118-1-B": NRC_ELIGIBLE_DEPENDANT_CREDIT,
+    "ITA-118-2": NRC_AGE_CREDIT,
+    "ITA-118.3-1": NRC_DTC_ADULT,
+    "ITA-118.3-1-U18": NRC_DTC_UNDER_18,
+}
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted condition holds of a taxpayer;
+    false where the rule carries no lifted condition. -/
+def condHolds (r : Rule) (t : Taxpayer) : Bool :=
+  match r.cond with
+  | some c => evalCond t c
+  | none => false
+'''
+
+COND_TAXPAYERS = [
+    ("tp_adult_single", 40, "residentThroughout", set()),
+    ("tp_married", 40, "residentThroughout",
+     {"hasCohabitingSpouseOrPartner"}),
+    ("tp_single_with_dependant", 40, "residentThroughout",
+     {"hasEligibleDependant"}),
+    ("tp_married_with_dependant", 40, "residentThroughout",
+     {"hasCohabitingSpouseOrPartner", "hasEligibleDependant"}),
+    ("tp_senior_65", 65, "residentThroughout", set()),
+    ("tp_age_64", 64, "residentThroughout", set()),
+    ("tp_child_17", 17, "residentThroughout", set()),
+    ("tp_adult_18", 18, "residentThroughout", set()),
+]
+
+COND_CASES = [
+    # ITA-118-1-A (spousal / common-law partner credit)
+    ("cond_118_1a_married", "tp_married", "ITA-118-1-A", True),
+    ("cond_118_1a_single", "tp_adult_single", "ITA-118-1-A", False),
+    # ITA-118-1-B (eligible dependant credit: mutually exclusive with 118(1)(a))
+    ("cond_118_1b_single_dep", "tp_single_with_dependant", "ITA-118-1-B", True),
+    ("cond_118_1b_married_dep", "tp_married_with_dependant", "ITA-118-1-B", False),
+    ("cond_118_1b_single_no_dep", "tp_adult_single", "ITA-118-1-B", False),
+    # ITA-118-2 (age credit: exact boundary age >= 65)
+    ("cond_118_2_age_65", "tp_senior_65", "ITA-118-2", True),
+    ("cond_118_2_age_64", "tp_age_64", "ITA-118-2", False),
+    # ITA-118.3-1 (DTC adult branch C = 0: age >= 18, mutually exclusive with U18)
+    ("cond_118_3_1_adult_18", "tp_adult_18", "ITA-118.3-1", True),
+    ("cond_118_3_1_child_17", "tp_child_17", "ITA-118.3-1", False),
+    # ITA-118.3-1-U18 (DTC under-18 supplement branch: age < 18, mutually exclusive with adult)
+    ("cond_118_3_1_u18_child_17", "tp_child_17", "ITA-118.3-1-U18", True),
+    ("cond_118_3_1_u18_adult_18", "tp_adult_18", "ITA-118.3-1-U18", False),
+]
+
+
+def check_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared taxpayer fact {v!r}")
+    elif k == "residentThroughout":
+        if v is not True:
+            failures.append(f"{rid}: bad residentThroughout node {c!r}")
+    elif k in ("ageAtLeast", "ageBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad age bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_cond(v[0], rid, failures)
+        check_cond(v[1], rid, failures)
+    elif k == "not":
+        check_cond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cond node {k!r}")
+
+
+def render_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"Cond.fact .{v}"
+    if k == "residentThroughout":
+        return "Cond.residentThroughout"
+    if k in ("ageAtLeast", "ageBelow"):
+        return f"Cond.{k} {v}"
+    if k in ("and", "or"):
+        return f"Cond.{k} ({render_cond(v[0])}) ({render_cond(v[1])})"
+    if k == "not":
+        return f"Cond.not ({render_cond(v)})"
+    raise ValueError(f"unknown cond node {k!r}")
+
+
+def render_taxpayer(tp):
+    name, age, residency, facts = tp
+
+    def b(f):
+        return "true" if f in facts else "false"
+
+    return (f"def {name} : Taxpayer :=\n"
+            f"  {{ taxYear := {{ year := 2026 }}, ageAtYearEnd := {age}, "
+            f"residency := .{residency},\n"
+            f"    ineligibleIndividual := {b('ineligibleIndividual')}, "
+            f"filesReturn := {b('filesReturn')},\n"
+            f"    hasCohabitingSpouseOrPartner := "
+            f"{b('hasCohabitingSpouseOrPartner')}, "
+            f"isParentOfResidentChild := {b('isParentOfResidentChild')},\n"
+            f"    hasEligibleSpouse := {b('hasEligibleSpouse')}, "
+            f"hasEligibleDependant := {b('hasEligibleDependant')},\n"
+            f"    mayDeductDisabilityAmount := "
+            f"{b('mayDeductDisabilityAmount')}, "
+            f"spouseMayDeductDisabilityAmount := "
+            f"{b('spouseMayDeductDisabilityAmount')} }}")
 
 def lit(x):
     return {"lit": str(x)}
@@ -1983,6 +2138,12 @@ def render(rules, labels, definition_ids, combos, path):
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
         "-- Income Tax Act (I-3.3): rules block ita-non-refundable-credits, PoC slice:",
         "-- s. 118(1)(a)-(c), (1.1), (2), (10), (11), ss. 118.02 to 118.07 (not 118.041), 118.1 to 118.62, 118.91 to 118.95, s. 117.1 indexation as an input.",
+        "-- Stage 4a Lift (design plan v2, Claim #793): the non-circular, mutually-consistent",
+        "-- age, spouse, and dependant conditions of ITA-118-1-A, ITA-118-1-B, ITA-118-2,",
+        "-- ITA-118.3-1, and ITA-118.3-1-U18 are carried as typed Cond values beside their",
+        "-- prose, with 11 kernel-checked decide cases. Every other rule's conditions (189",
+        "-- rules) and all unlifted limbs remain prose, recorded as marked debt under",
+        "-- docs/rule-shape.md and docs/design-plan.md.",
         "import CaLaw.Rules",
         "",
         "set_option maxRecDepth 8192",
@@ -2031,7 +2192,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    cond := some ({render_cond(cond)}) }}")
+        else:
+            lines.append("    cond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -2054,6 +2220,15 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for tp in COND_TAXPAYERS:
+        lines.append(render_taxpayer(tp))
+        lines.append("")
+    for name, tp, rid, expected in COND_CASES:
+        rname = lean_name(rid)
+        lines.append(f"theorem {name} : condHolds {rname} {tp} = "
+                     f"{'true' if expected else 'false'} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -2105,9 +2280,14 @@ def main():
                 failures.append(f"{r['id']}: defLink {link} is not an encoded definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
+        if r["id"] in CONDS:
+            check_cond(CONDS[r["id"]], r["id"], failures)
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    for rid in CONDS:
+        if rid not in ids:
+            failures.append(f"{rid}: cond for an unencoded rule")
     for rid, target, kind in COMBOS:
         if not any(r["id"] == rid and any(o["target"] == target and o["kind"] == kind for o in r["overrides"]) for r in rules):
             failures.append(f"combo {rid} -> {target} ({kind}): no such edge")
@@ -2126,9 +2306,10 @@ def main():
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
-        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems"
+        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems, "
+        f"{len(CONDS)} lifted conditions ({len(COND_CASES)} cond cases)"
     )
-    print("all quote, override-words and section checks pass")
+    print("all quote, override-words, section, defLink, formula and cond checks pass")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,13 @@
   Block: cpp-disability (Canada Pension Plan, C-8: Part II disability
   benefits ss. 42(2), 44, 56, 59, 59.2, 69-70.1, 74-76).
   Claim issue #115. Statement hash: stmt-207a56b5.
+
+  Lift claim #804, first slice: CPP-56-4, CPP-59-2, CPP-69, CPP-70-2,
+  CPP-70-3, CPP-70p01, CPP-70p1-2, CPP-74-1, CPP-74-2 and CPP-75-1 carry
+  a benefitCond. Prose conditions stay. CPP-44-1-DIS, CPP-44-2-1,
+  CPP-44-2-2 and CPP-70p1-1 stay prose debt (12 entries).
+  One BenefitClaimant is one scenario. ageYears is the contributor or
+  beneficiary on ss. 70(2) and 70(3), and the child on ss. 59(2) and 75(1).
 -/
 import CaLaw.Rules
 
@@ -226,6 +233,7 @@ def rule_CPP_56_4 : Rule := {
     ("48 minimum divisor months for post-1997 disability AMPE", ⟨48, 1⟩),
   ]
   defLinks := ["CPP-42-2", "CPP-56-5"]
+  benefitCond := some (BenefitCond.deemedDisabledYearAtLeast 1998)
 }
 
 def rule_CPP_56_5 : Rule := {
@@ -280,6 +288,7 @@ def rule_CPP_59_2 : Rule := {
     ("50% part-time student child's benefit rate", ⟨50, 100⟩),
   ]
   defLinks := ["CPP-59-1"]
+  benefitCond := some (BenefitCond.and (BenefitCond.and (BenefitCond.fact .isChildOfContributor) (BenefitCond.and (BenefitCond.ageAtLeast 18) (BenefitCond.ageBelow 25))) (BenefitCond.fact .inPartTimeAttendanceAtSchoolOrUniversity))
 }
 
 def rule_CPP_59p2 : Rule := {
@@ -319,6 +328,7 @@ def rule_CPP_69 : Rule := {
     ("12 months reduced retroactive deemed-disabled lookback for repeat disability within 5 years", ⟨12, 1⟩),
   ]
   defLinks := ["CPP-42-2"]
+  benefitCond := some (BenefitCond.fact .disabilityPensionPaymentApproved)
 }
 
 def rule_CPP_70_1 : Rule := {
@@ -354,6 +364,7 @@ def rule_CPP_70_2 : Rule := {
   amounts := [
     ("65 automatic conversion age to retirement pension", ⟨65, 1⟩),
   ]
+  benefitCond := some (BenefitCond.and (BenefitCond.fact .disabilityPensionCeasedByReachingAge65) (BenefitCond.ageAtLeast 65))
 }
 
 def rule_CPP_70_3 : Rule := {
@@ -371,6 +382,7 @@ def rule_CPP_70_3 : Rule := {
     { kind := .exception, target := "66.1", targetEncoded := false, words := "except as provided in section 66.1 or in a substantially similar provision of a provincial pension plan", note := "Preserves ability to cancel a retirement pension within the prescribed window under s. 66.1 (cpp-retirement) and apply for disability." },
   ]
   quote := "A person who commences to receive a retirement pension under this Act or under a provincial pension plan is thereafter ineligible to apply or re-apply, at any time, for a disability pension under this Act, except as provided in section 66.1 or in a substantially similar provision of a provincial pension plan, as the case may be."
+  benefitCond := some (BenefitCond.and (BenefitCond.fact .commencedReceivingRetirementPensionCppOrProvincial) (BenefitCond.not (BenefitCond.fact .section66_1OrSimilarProvincialCancellationApplies)))
 }
 
 def rule_CPP_70p01 : Rule := {
@@ -394,6 +406,7 @@ def rule_CPP_70p01 : Rule := {
     ("12 months reduced retroactive deemed-disabled lookback for repeat disability/PRDB within 5 years", ⟨12, 1⟩),
   ]
   defLinks := ["CPP-42-2"]
+  benefitCond := some (BenefitCond.fact .postRetirementDisabilityBenefitPaymentApproved)
 }
 
 def rule_CPP_70p02 : Rule := {
@@ -448,6 +461,7 @@ def rule_CPP_70p1_2 : Rule := {
     { kind := .subjectTo, target := "60(2), (4), (5) and (8) to (12)", targetEncoded := false, words := "Subsections 60(2), (4), (5) and (8) to (12) apply to the request, with any modifications that the circumstances require.", note := "Incorporates s. 60 application/incapacity rules (FR: 'est assujettie ... aux paragraphes 60(2), (4), (5) et (8) à (12)'; outside this slice)." },
   ]
   quote := "A request by a person for reinstatement of a disability pension or a post-retirement disability benefit shall be made to the Minister in accordance with the regulations."
+  benefitCond := some (BenefitCond.fact .requestsReinstatementUnder70_1)
 }
 
 def rule_CPP_74_1 : Rule := {
@@ -462,6 +476,7 @@ def rule_CPP_74_1 : Rule := {
   ]
   overrides := []
   quote := "An application for a disabled contributor’s child’s benefit or orphan’s benefit may be made on behalf of a disabled contributor’s child or orphan by the child or orphan or by any other person or agency to whom the benefit would, if the application were approved, be payable under this Part."
+  benefitCond := some (BenefitCond.and (BenefitCond.fact .applicationOnBehalfOfDisabledContributorsChild) (BenefitCond.or (BenefitCond.fact .applicantIsDisabledContributorsChild) (BenefitCond.fact .applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable)))
 }
 
 def rule_CPP_74_2 : Rule := {
@@ -481,6 +496,7 @@ def rule_CPP_74_2 : Rule := {
   amounts := [
     ("12th month preceding month following application receipt maximum retroactivity cap", ⟨12, 1⟩),
   ]
+  benefitCond := some (BenefitCond.fact .disabledContributorsChildBenefitPaymentApproved)
 }
 
 def rule_CPP_75_1 : Rule := {
@@ -498,6 +514,7 @@ def rule_CPP_75_1 : Rule := {
   amounts := [
     ("18 age threshold for direct payment vs custodian payee", ⟨18, 1⟩),
   ]
+  benefitCond := some (BenefitCond.and (BenefitCond.fact .disabledContributorsChildBenefitPayable) (BenefitCond.ageBelow 18))
 }
 
 def rule_CPP_76_1 : Rule := {
@@ -604,5 +621,105 @@ theorem fact_pattern_child_full_vs_part_time :
 theorem fact_pattern_prorated_ybe_full_year :
     isEq (evalRule rule_CPP_44_2_1 [("ybe", ⟨3500, 1⟩), ("nonExcludedMonths", ⟨12, 1⟩)]) ⟨3500, 1⟩ = true := by
   decide
+/-! ## Lifted benefit-condition checks (Lift: cpp-disability #804, kernel-checked by decide) -/
+
+def benefitCondHolds (r : Rule) (c : BenefitClaimant) : Bool :=
+  match r.benefitCond with
+  | some cond => evalBenefitCond c cond
+  | none => false
+
+def cpp_dis_56_1998 : BenefitClaimant := { deemedDisabledYear := 1998 }
+
+def cpp_dis_56_1997 : BenefitClaimant := { deemedDisabledYear := 1997 }
+
+def cpp_dis_56_unset : BenefitClaimant := {  }
+
+def cpp_dis_59_age18_part : BenefitClaimant := { isChildOfContributor := true, ageYears := 18, inPartTimeAttendanceAtSchoolOrUniversity := true }
+
+def cpp_dis_59_age17_part : BenefitClaimant := { isChildOfContributor := true, ageYears := 17, inPartTimeAttendanceAtSchoolOrUniversity := true }
+
+def cpp_dis_59_age24_part : BenefitClaimant := { isChildOfContributor := true, ageYears := 24, inPartTimeAttendanceAtSchoolOrUniversity := true }
+
+def cpp_dis_59_age25_part : BenefitClaimant := { isChildOfContributor := true, ageYears := 25, inPartTimeAttendanceAtSchoolOrUniversity := true }
+
+def cpp_dis_59_age18_not_part : BenefitClaimant := { isChildOfContributor := true, ageYears := 18 }
+
+def cpp_dis_59_not_child : BenefitClaimant := { ageYears := 18, inPartTimeAttendanceAtSchoolOrUniversity := true }
+
+def cpp_dis_69_approved : BenefitClaimant := { disabilityPensionPaymentApproved := true }
+
+def cpp_dis_69_unapproved : BenefitClaimant := {  }
+
+def cpp_dis_70_2_age65 : BenefitClaimant := { disabilityPensionCeasedByReachingAge65 := true, ageYears := 65 }
+
+def cpp_dis_70_2_age64 : BenefitClaimant := { disabilityPensionCeasedByReachingAge65 := true, ageYears := 64 }
+
+def cpp_dis_70_2_age66 : BenefitClaimant := { disabilityPensionCeasedByReachingAge65 := true, ageYears := 66 }
+
+def cpp_dis_70_2_age65_recovery : BenefitClaimant := { disabilityPensionCeasedByRecovery := true, ageYears := 65 }
+
+def cpp_dis_70_3_bar : BenefitClaimant := { commencedReceivingRetirementPensionCppOrProvincial := true }
+
+def cpp_dis_70_3_s66_1 : BenefitClaimant := { commencedReceivingRetirementPensionCppOrProvincial := true, section66_1OrSimilarProvincialCancellationApplies := true }
+
+def cpp_dis_70_3_no_retirement : BenefitClaimant := {  }
+
+def cpp_dis_70p01_approved : BenefitClaimant := { postRetirementDisabilityBenefitPaymentApproved := true }
+
+def cpp_dis_70p01_unapproved : BenefitClaimant := {  }
+
+def cpp_dis_70p1_2_requested : BenefitClaimant := { requestsReinstatementUnder70_1 := true }
+
+def cpp_dis_70p1_2_none : BenefitClaimant := {  }
+
+def cpp_dis_74_1_by_child : BenefitClaimant := { applicationOnBehalfOfDisabledContributorsChild := true, applicantIsDisabledContributorsChild := true }
+
+def cpp_dis_74_1_by_payee : BenefitClaimant := { applicationOnBehalfOfDisabledContributorsChild := true, applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable := true }
+
+def cpp_dis_74_1_stranger : BenefitClaimant := { applicationOnBehalfOfDisabledContributorsChild := true }
+
+def cpp_dis_74_1_no_application : BenefitClaimant := { applicantIsDisabledContributorsChild := true }
+
+def cpp_dis_74_2_approved : BenefitClaimant := { disabledContributorsChildBenefitPaymentApproved := true }
+
+def cpp_dis_74_2_unapproved : BenefitClaimant := {  }
+
+def cpp_dis_75_age17 : BenefitClaimant := { disabledContributorsChildBenefitPayable := true, ageYears := 17 }
+
+def cpp_dis_75_age18 : BenefitClaimant := { disabledContributorsChildBenefitPayable := true, ageYears := 18 }
+
+def cpp_dis_75_age17_not_payable : BenefitClaimant := { ageYears := 17 }
+
+theorem cond_cpp_56_4_1998 : benefitCondHolds rule_CPP_56_4 cpp_dis_56_1998 = true := by decide
+theorem cond_cpp_56_4_1997 : benefitCondHolds rule_CPP_56_4 cpp_dis_56_1997 = false := by decide
+theorem cond_cpp_56_4_unset : benefitCondHolds rule_CPP_56_4 cpp_dis_56_unset = false := by decide
+theorem cond_cpp_59_2_age18_part : benefitCondHolds rule_CPP_59_2 cpp_dis_59_age18_part = true := by decide
+theorem cond_cpp_59_2_age17_part : benefitCondHolds rule_CPP_59_2 cpp_dis_59_age17_part = false := by decide
+theorem cond_cpp_59_2_age24_part : benefitCondHolds rule_CPP_59_2 cpp_dis_59_age24_part = true := by decide
+theorem cond_cpp_59_2_age25_part : benefitCondHolds rule_CPP_59_2 cpp_dis_59_age25_part = false := by decide
+theorem cond_cpp_59_2_age18_not_part : benefitCondHolds rule_CPP_59_2 cpp_dis_59_age18_not_part = false := by decide
+theorem cond_cpp_59_2_not_child : benefitCondHolds rule_CPP_59_2 cpp_dis_59_not_child = false := by decide
+theorem cond_cpp_69_approved : benefitCondHolds rule_CPP_69 cpp_dis_69_approved = true := by decide
+theorem cond_cpp_69_unapproved : benefitCondHolds rule_CPP_69 cpp_dis_69_unapproved = false := by decide
+theorem cond_cpp_70_2_age65 : benefitCondHolds rule_CPP_70_2 cpp_dis_70_2_age65 = true := by decide
+theorem cond_cpp_70_2_age64 : benefitCondHolds rule_CPP_70_2 cpp_dis_70_2_age64 = false := by decide
+theorem cond_cpp_70_2_age66 : benefitCondHolds rule_CPP_70_2 cpp_dis_70_2_age66 = true := by decide
+theorem cond_cpp_70_2_age65_recovery : benefitCondHolds rule_CPP_70_2 cpp_dis_70_2_age65_recovery = false := by decide
+theorem cond_cpp_70_3_bar : benefitCondHolds rule_CPP_70_3 cpp_dis_70_3_bar = true := by decide
+theorem cond_cpp_70_3_s66_1 : benefitCondHolds rule_CPP_70_3 cpp_dis_70_3_s66_1 = false := by decide
+theorem cond_cpp_70_3_no_retirement : benefitCondHolds rule_CPP_70_3 cpp_dis_70_3_no_retirement = false := by decide
+theorem cond_cpp_70p01_approved : benefitCondHolds rule_CPP_70p01 cpp_dis_70p01_approved = true := by decide
+theorem cond_cpp_70p01_unapproved : benefitCondHolds rule_CPP_70p01 cpp_dis_70p01_unapproved = false := by decide
+theorem cond_cpp_70p1_2_requested : benefitCondHolds rule_CPP_70p1_2 cpp_dis_70p1_2_requested = true := by decide
+theorem cond_cpp_70p1_2_none : benefitCondHolds rule_CPP_70p1_2 cpp_dis_70p1_2_none = false := by decide
+theorem cond_cpp_74_1_by_child : benefitCondHolds rule_CPP_74_1 cpp_dis_74_1_by_child = true := by decide
+theorem cond_cpp_74_1_by_payee : benefitCondHolds rule_CPP_74_1 cpp_dis_74_1_by_payee = true := by decide
+theorem cond_cpp_74_1_stranger : benefitCondHolds rule_CPP_74_1 cpp_dis_74_1_stranger = false := by decide
+theorem cond_cpp_74_1_no_application : benefitCondHolds rule_CPP_74_1 cpp_dis_74_1_no_application = false := by decide
+theorem cond_cpp_74_2_approved : benefitCondHolds rule_CPP_74_2 cpp_dis_74_2_approved = true := by decide
+theorem cond_cpp_74_2_unapproved : benefitCondHolds rule_CPP_74_2 cpp_dis_74_2_unapproved = false := by decide
+theorem cond_cpp_75_1_age17 : benefitCondHolds rule_CPP_75_1 cpp_dis_75_age17 = true := by decide
+theorem cond_cpp_75_1_age18 : benefitCondHolds rule_CPP_75_1 cpp_dis_75_age18 = false := by decide
+theorem cond_cpp_75_1_age17_not_payable : benefitCondHolds rule_CPP_75_1 cpp_dis_75_age17_not_payable = false := by decide
 
 end CaLaw.Rules.CppDisability

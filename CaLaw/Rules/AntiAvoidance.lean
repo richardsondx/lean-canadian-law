@@ -82,7 +82,8 @@ def rule_ITA_245_2 : Rule :=
     quote := "Where a transaction is an avoidance transaction, the tax consequences to a person shall be determined as is reasonable in the circumstances in order to deny a tax benefit that, but for this section, would result, directly or indirectly, from that transaction or from a series of transactions that includes that transaction.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-245-1-TB", "ITA-245-1-TC", "ITA-245-1-TR", "ITA-245-3", "ITA-248-10"] }
+    defLinks := ["ITA-245-1-TB", "ITA-245-1-TC", "ITA-245-1-TR", "ITA-245-3", "ITA-248-10"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .isAvoidanceTransactionS245_3) (ItaAaCond.fact .misuseOrAbuseGateSatisfiedS245_4)) }
 
 def rule_ITA_245_3 : Rule :=
   { id := "ITA-245-3",
@@ -96,7 +97,8 @@ def rule_ITA_245_3 : Rule :=
     quote := "Unless it may reasonably be considered that obtaining the tax benefit is not one of the main purposes for undertaking or arranging a transaction, the transaction is an avoidance transaction if the transaction (a) but for this section, would result, directly or indirectly, in a tax benefit; or (b) is part of a series of transactions, which series, but for this section, would result, directly or indirectly, in a tax benefit.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-245-1-TB", "ITA-245-1-TR", "ITA-248-10"] }
+    defLinks := ["ITA-245-1-TB", "ITA-245-1-TR", "ITA-248-10"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.or (ItaAaCond.fact .resultsInTaxBenefitAlone) (ItaAaCond.fact .partOfSeriesResultingInTaxBenefit)) (ItaAaCond.not (ItaAaCond.fact .obtainingTaxBenefitNotOneOfMainPurposes))) }
 
 def rule_ITA_245_4 : Rule :=
   { id := "ITA-245-4",
@@ -112,7 +114,8 @@ def rule_ITA_245_4 : Rule :=
     quote := "Subsection (2) applies to a transaction only if it may reasonably be considered that the transaction (a) would, if this Act were read without reference to this section, result directly or indirectly in a misuse of the provisions of any one or more of",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-245-1-TR"] }
+    defLinks := ["ITA-245-1-TR"],
+    itaAaCond := some (ItaAaCond.or (ItaAaCond.fact .resultsInMisuseOfEnactment) (ItaAaCond.fact .resultsInAbuseOfProvisionsAsWhole)) }
 
 def rule_ITA_245_4_1 : Rule :=
   { id := "ITA-245-4-1",
@@ -126,7 +129,8 @@ def rule_ITA_245_4_1 : Rule :=
     quote := "If an avoidance transaction — or a series of transactions that includes the avoidance transaction — is significantly lacking in economic substance, this is an important consideration that tends to indicate that the transaction results in a misuse under paragraph (4)(a) or an abuse under paragraph (4)(b).",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-245-1-TR", "ITA-245-3", "ITA-248-10"] }
+    defLinks := ["ITA-245-1-TR", "ITA-245-3", "ITA-248-10"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .isAvoidanceTransactionS245_3) (ItaAaCond.fact .significantlyLackingEconomicSubstance)) }
 
 def rule_ITA_245_4_2 : Rule :=
   { id := "ITA-245-4-2",
@@ -140,7 +144,8 @@ def rule_ITA_245_4_2 : Rule :=
     quote := "Factors that establish that a transaction or series of transactions is significantly lacking in economic substance may include, but are not limited to, any of the following:",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-245-1-TB", "ITA-245-1-TR", "ITA-248-10"] }
+    defLinks := ["ITA-245-1-TB", "ITA-245-1-TR", "ITA-248-10"],
+    itaAaCond := some (ItaAaCond.or (ItaAaCond.or (ItaAaCond.or (ItaAaCond.fact .opportunityForGainAndRiskUnchanged) (ItaAaCond.fact .expectedTaxBenefitExceedsNonTaxReturn)) (ItaAaCond.fact .entireOrAlmostEntirePurposeTaxBenefit)) (ItaAaCond.fact .otherEconomicSubstanceLackFactor)) }
 
 def rule_ITA_245_5 : Rule :=
   { id := "ITA-245-5",
@@ -157,7 +162,8 @@ def rule_ITA_245_5 : Rule :=
     quote := "Without restricting the generality of subsection (2), and notwithstanding any other enactment,",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-245-1-TB", "ITA-245-1-TC", "ITA-245-1-TR", "ITA-245-3"] }
+    defLinks := ["ITA-245-1-TB", "ITA-245-1-TC", "ITA-245-1-TR", "ITA-245-3"],
+    itaAaCond := some (ItaAaCond.fact .s245_2AppliesToAvoidanceTransaction) }
 
 def rule_ITA_245_5_1 : Rule :=
   { id := "ITA-245-5-1",
@@ -171,7 +177,8 @@ def rule_ITA_245_5_1 : Rule :=
     quote := "the person is liable to a penalty for the taxation year equal to the amount determined by the formula (A + B) × 25% − C",
     formula := some (Expr.sub (Expr.rate ⟨25, 100⟩ (Expr.add (Expr.var "a") (Expr.var "b"))) (Expr.var "c")),
     amounts := [("25% GAAR penalty rate on (A + B)", ⟨25, 100⟩)],
-    defLinks := ["ITA-245-1-TC", "ITA-245-1-TR", "ITA-248-10"] }
+    defLinks := ["ITA-245-1-TC", "ITA-245-1-TR", "ITA-248-10"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .s245_2AppliesToAvoidanceTransaction) (ItaAaCond.not (ItaAaCond.fact .disclosedUnderS237_3Or237_4))) (ItaAaCond.not (ItaAaCond.fact .s245_5_2RelianceExceptionApplies))) }
 
 def rule_ITA_245_5_2 : Rule :=
   { id := "ITA-245-5-2",
@@ -187,7 +194,8 @@ def rule_ITA_245_5_2 : Rule :=
     quote := "Subsection (5.1) does not apply to a person in respect of a transaction if the person demonstrates that, at the time that the transaction was entered into, it was reasonable for the person to have concluded that subsection (2) would not apply to the transaction",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-245-1-TR", "ITA-248-10"] }
+    defLinks := ["ITA-245-1-TR", "ITA-248-10"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .reasonableToConcludeS245_2WouldNotApply) (ItaAaCond.or (ItaAaCond.fact .reliedOnPublishedAdminGuidance) (ItaAaCond.fact .reliedOnCourtDecisions))) }
 
 def rule_ITA_245_5_3 : Rule :=
   { id := "ITA-245-5-3",
@@ -215,7 +223,8 @@ def rule_ITA_245_6 : Rule :=
     quote := "any person (other than a person referred to in paragraph (a) or (b)) shall be entitled, within 180 days after the day of sending of the notice, to request in writing that the Minister make an assessment, reassessment or additional assessment applying subsection (2)",
     formula := none,
     amounts := [("180 days after sending of notice to request consequential adjustment", ⟨180, 1⟩)],
-    defLinks := ["ITA-245-1-TR"] }
+    defLinks := ["ITA-245-1-TR"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .gaarNoticeOrS152_1_11SentToOtherPerson) (ItaAaCond.fact .requestMadeInWriting)) (ItaAaCond.daysLe 180)) }
 
 def rule_ITA_245_7 : Rule :=
   { id := "ITA-245-7",
@@ -248,7 +257,8 @@ def rule_ITA_245_8 : Rule :=
     quote := "On receipt of a request by a person under subsection 245(6), the Minister shall, with all due dispatch, consider the request and, notwithstanding subsection 152(4), assess, reassess or make an additional assessment or determination pursuant to subsection 152(1.11) with respect to that person",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-245-1-TR"] }
+    defLinks := ["ITA-245-1-TR"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .requestReceivedUnderS245_6) (ItaAaCond.fact .reasonablyRelatesToS245_6Transaction)) }
 
 def rule_ITA_246_1 : Rule :=
   { id := "ITA-246-1",
@@ -264,7 +274,8 @@ def rule_ITA_246_1 : Rule :=
     quote := "Where at any time a person confers a benefit, either directly or indirectly, by any means whatever, on a taxpayer, the amount of the benefit shall",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .personConfersBenefitOnTaxpayer) (ItaAaCond.not (ItaAaCond.fact .amountOtherwiseIncludedUnderPartI))) (ItaAaCond.fact .wouldBeIncludedIfPaidDirectlyToResident)) }
 
 def rule_ITA_246_2 : Rule :=
   { id := "ITA-246-2",
@@ -280,7 +291,8 @@ def rule_ITA_246_2 : Rule :=
     quote := "Where it is established that a transaction was entered into by persons dealing at arm’s length, bona fide and not pursuant to, or as part of, any other transaction and not to effect payment, in whole or in part, of an existing or future obligation, no party thereto shall be regarded, for the purpose of this section, as having conferred a benefit on a party with whom the first-mentioned party was so dealing.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .partiesDealAtArmsLength) (ItaAaCond.fact .transactionIsBonaFide)) (ItaAaCond.not (ItaAaCond.fact .enteredIntoAsPartOfOtherTransaction))) (ItaAaCond.not (ItaAaCond.fact .enteredIntoToEffectObligationPayment))) }
 
 def rule_ITA_248_10 : Rule :=
   { id := "ITA-248-10",
@@ -319,7 +331,8 @@ def rule_ITA_56_4_1 : Rule :=
     quote := "it can reasonably be considered that one of the main reasons for making the loan or incurring the indebtedness was to reduce or avoid tax by causing income from",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust) (ItaAaCond.fact .mainReasonTaxReductionByIncomeSplitting)) (ItaAaCond.fact .creditorResidentAndNonArmsLengthDuringPeriod)) }
 
 def rule_ITA_56_4_2 : Rule :=
   { id := "ITA-56-4-2",
@@ -336,7 +349,8 @@ def rule_ITA_56_4_2 : Rule :=
     quote := "Notwithstanding any other provision of this Act, subsection 56(4.1) does not apply to any income derived in a particular taxation year where",
     formula := none,
     amounts := [("30 days after year-end interest payment deadline", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .interestChargedAtLeastPrescribedOrArmsLengthRate) (ItaAaCond.daysLe 30)) (ItaAaCond.fact .priorYearsInterestPaidWithin30Days)) }
 
 def rule_ITA_56_4_3 : Rule :=
   { id := "ITA-56-4-3",
@@ -352,7 +366,8 @@ def rule_ITA_56_4_3 : Rule :=
     quote := "For the purposes of subsection 56(4.1), where at any time a particular property is used to repay, in whole or in part, a loan or indebtedness that enabled or assisted an individual to acquire another property",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .propertyUsedToRepayAcquisitionLoan) }
 
 def rule_ITA_67 : Rule :=
   { id := "ITA-67",
@@ -368,7 +383,8 @@ def rule_ITA_67 : Rule :=
     quote := "In computing income, no deduction shall be made in respect of an outlay or expense in respect of which any amount is otherwise deductible under this Act, except to the extent that the outlay or expense was reasonable in the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .outlayOrExpenseOtherwiseDeductible) (ItaAaCond.fact .exceedsReasonableInCircumstances)) }
 
 def rule_ITA_68 : Rule :=
   { id := "ITA-68",
@@ -389,7 +405,8 @@ def rule_ITA_68 : Rule :=
     quote := "If an amount received or receivable from a person can reasonably be regarded as being in part the consideration for the disposition of a particular property of a taxpayer, for the provision of particular services by a taxpayer or for a restrictive covenant as defined by subsection 56.4(1) granted by a taxpayer,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.or (ItaAaCond.or (ItaAaCond.fact .considerationForPropertyDisposition) (ItaAaCond.fact .considerationForServices)) (ItaAaCond.fact .considerationForRestrictiveCovenant)) }
 
 def rule_ITA_69_1 : Rule :=
   { id := "ITA-69-1",
@@ -408,7 +425,8 @@ def rule_ITA_69_1 : Rule :=
     quote := "Except as expressly otherwise provided in this Act,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.not (ItaAaCond.fact .expressContraryProvisionApplies)) (ItaAaCond.or (ItaAaCond.or (ItaAaCond.fact .acquiredNonArmsLengthAboveFmv) (ItaAaCond.fact .disposedNonArmsLengthGiftOrNoChangeTrustBelowFmv)) (ItaAaCond.fact .acquiredByGiftBequestInheritanceOrNoChangeTrust))) }
 
 def rule_ITA_69_1_1 : Rule :=
   { id := "ITA-69-1-1",
@@ -425,7 +443,8 @@ def rule_ITA_69_1_1 : Rule :=
     quote := "Where a taxpayer has acquired property that is a right or thing to which subsection 70(3) applies, the following rules apply:",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .propertyIsS70_3RightOrThing) }
 
 def rule_ITA_69_1_2 : Rule :=
   { id := "ITA-69-1-2",
@@ -441,7 +460,8 @@ def rule_ITA_69_1_2 : Rule :=
     quote := "the taxpayer’s proceeds of disposition of the property shall be deemed to be the greater of (c) those proceeds determined without reference to this subsection, and (d) the fair market value of the property at the time of the disposition, determined without reference to the existence of the agreement.",
     formula := some (Expr.greater (Expr.var "proceeds") (Expr.var "fmv")),
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .actualProceedsGeFmv) (ItaAaCond.fact .nonArmsLengthBelowMarketUseAgreementExisted)) }
 
 def rule_ITA_69_4 : Rule :=
   { id := "ITA-69-4",
@@ -457,7 +477,8 @@ def rule_ITA_69_4 : Rule :=
     quote := "the corporation shall be deemed to have disposed of the property, and to have received proceeds of disposition therefor equal to its fair market value, at that time.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .corporatePropertyAppropriatedToShareholderBelowFmv) (ItaAaCond.fact .fmvSaleWouldIncreaseIncomeOrReduceLoss)) }
 
 def rule_ITA_69_5 : Rule :=
   { id := "ITA-69-5",
@@ -476,7 +497,8 @@ def rule_ITA_69_5 : Rule :=
     quote := "Where in a taxation year of a corporation property of the corporation has been appropriated in any manner whatever to, or for the benefit of, a shareholder, on the winding-up of the corporation, the following rules apply:",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .corporatePropertyAppropriatedToShareholderOnWindingUp) }
 
 def rule_ITA_69_11 : Rule :=
   { id := "ITA-69-11",
@@ -493,7 +515,8 @@ def rule_ITA_69_11 : Rule :=
     quote := "notwithstanding any other provision of this Act, where the subsequent disposition occurs, or arrangements for the subsequent disposition are made, before the day that is 3 years after the particular time, the taxpayer is deemed to have disposed of the property at the particular time for proceeds of disposition equal to its fair market value at the particular time.",
     formula := none,
     amounts := [("3 years window for subsequent disposition or arrangements", ⟨3, 1⟩)],
-    defLinks := ["ITA-248-10"] }
+    defLinks := ["ITA-248-10"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .disposedBelowFmvAsPartOfSeries) (ItaAaCond.or (ItaAaCond.fact .mainPurposeUnaffiliatedDeductionBenefit) (ItaAaCond.fact .mainPurposeTaxExemptionOnSubsequentDisposition))) (ItaAaCond.yearsLt 3)) }
 
 def rule_ITA_69_12 : Rule :=
   { id := "ITA-69-12",
@@ -509,7 +532,8 @@ def rule_ITA_69_12 : Rule :=
     quote := "Notwithstanding subsections 152(4) to 152(5), the Minister may at any time make any assessments or reassessments of the tax, interest and penalties payable by the taxpayer that are necessary to give effect to subsection 69(11).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .necessaryToGiveEffectToS69_11) }
 
 def rule_ITA_69_13 : Rule :=
   { id := "ITA-69-13",
@@ -525,7 +549,8 @@ def rule_ITA_69_13 : Rule :=
     quote := "each property of the corporation that becomes property of the new corporation as a result of the amalgamation or merger is deemed, for the purpose of determining whether subsection 69(11) applies to the amalgamation or merger, to have been disposed of by the corporation immediately before the amalgamation or merger for proceeds equal to",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .corporateAmalgamationOrMergerFormsNewEntity) }
 
 def rule_ITA_69_14 : Rule :=
   { id := "ITA-69-14",
@@ -542,7 +567,8 @@ def rule_ITA_69_14 : Rule :=
     quote := "For the purpose of subsection 69(11), where a taxpayer is incorporated or otherwise comes into existence at a particular time during a series of transactions or events, the taxpayer is deemed",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-248-10"] }
+    defLinks := ["ITA-248-10"],
+    itaAaCond := some (ItaAaCond.fact .taxpayerComesIntoExistenceDuringSeries) }
 
 def rule_ITA_74_1_1 : Rule :=
   { id := "ITA-74.1-1",
@@ -558,7 +584,8 @@ def rule_ITA_74_1_1 : Rule :=
     quote := "any income or loss, as the case may be, of that person for a taxation year from the property or from property substituted therefor, that relates to the period in the year throughout which the individual is resident in Canada and that person is the individual’s spouse or common-law partner, is deemed to be income or a loss, as the case may be, of the individual for the year and not of that person.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .transferredOrLentPropertyToSpouseOrClp) (ItaAaCond.not (ItaAaCond.fact .isCppOrProvincialPensionAssignment))) (ItaAaCond.fact .individualResidentInCanadaDuringPeriod)) (ItaAaCond.fact .recipientIsSpouseOrClpDuringPeriod)) }
 
 def rule_ITA_74_1_2 : Rule :=
   { id := "ITA-74.1-2",
@@ -574,7 +601,8 @@ def rule_ITA_74_1_2 : Rule :=
     quote := "is deemed to be income or a loss, as the case may be, of the individual and not of that person unless that person has, before the end of the taxation year, attained the age of 18 years.",
     formula := none,
     amounts := [("18 years of age threshold for minor attribution", ⟨18, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .transferredOrLentPropertyToMinor) (ItaAaCond.not (ItaAaCond.fact .isCcbOrUccbAmount))) (ItaAaCond.or (ItaAaCond.fact .recipientNonArmsLength) (ItaAaCond.fact .recipientIsNieceOrNephew))) (ItaAaCond.fact .individualResidentInCanadaDuringPeriod)) (ItaAaCond.ageLt 18)) }
 
 def rule_ITA_74_1_3 : Rule :=
   { id := "ITA-74.1-3",
@@ -591,7 +619,8 @@ def rule_ITA_74_1_3 : Rule :=
     quote := "For the purposes of subsections 74.1(1) and (2), where, at any time, an individual has lent or transferred property",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .lentOrTransferredPropUsedToRepayOtherPropDebt) }
 
 def rule_ITA_74_2_1 : Rule :=
   { id := "ITA-74.2-1",
@@ -611,7 +640,8 @@ def rule_ITA_74_2_1 : Rule :=
     quote := "Where an individual has lent or transferred property (in this section referred to as “lent or transferred property”), either directly or indirectly, by means of a trust or by any other means whatever, to or for the benefit of a person (in this subsection referred to as the “recipient”) who is the individual’s spouse or common-law partner",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .transferredOrLentPropertyToSpouseOrClp) (ItaAaCond.fact .dispositionsDuringSpousalAttributionPeriod)) }
 
 def rule_ITA_74_2_2 : Rule :=
   { id := "ITA-74.2-2",
@@ -628,7 +658,8 @@ def rule_ITA_74_2_2 : Rule :=
     quote := "Where an amount is deemed by subsection 74.2(1) or 75(2) or section 75.1 of this Act",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .amountDeemedGainOrLossUnderAttributionRule) }
 
 def rule_ITA_74_2_3 : Rule :=
   { id := "ITA-74.2-3",
@@ -644,7 +675,8 @@ def rule_ITA_74_2_3 : Rule :=
     quote := "Subsection (1) does not apply to a disposition at any particular time (in this subsection referred to as the “emigration disposition”) under paragraph 128.1(4)(b)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .isEmigrationDispositionS128_1_4b) (ItaAaCond.not (ItaAaCond.fact .s74_2_3JointElectionFiled))) }
 
 def rule_ITA_74_2_4 : Rule :=
   { id := "ITA-74.2-4",
@@ -661,7 +693,8 @@ def rule_ITA_74_2_4 : Rule :=
     quote := "For the purpose of applying subsection (3) and notwithstanding subsections 152(4) to (5), any assessment of tax payable under this Act by the recipient or the individual referred to in subsection (1) shall be made that is necessary to take an election under subsection (3) into account",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .s74_2_3JointElectionFiled) }
 
 def rule_ITA_74_3_1 : Rule :=
   { id := "ITA-74.3-1",
@@ -678,7 +711,8 @@ def rule_ITA_74_3_1 : Rule :=
     quote := "Where an individual has lent or transferred property (in this section referred to as “lent or transferred property”), either directly or indirectly, by means of a trust or by any other means whatever, to a trust in which another individual who is at any time a designated person in respect of the individual is beneficially interested at any time, the following rules apply:",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-74.3-2", "ITA-74.5-5"] }
+    defLinks := ["ITA-74.3-2", "ITA-74.5-5"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .transferredOrLentPropertyToTrust) (ItaAaCond.fact .designatedPersonBeneficiallyInterestedInTrust)) }
 
 def rule_ITA_74_3_2 : Rule :=
   { id := "ITA-74.3-2",
@@ -736,7 +770,8 @@ def rule_ITA_74_4_2 : Rule :=
     quote := "the individual shall be deemed to have received as interest in the year the amount, if any, by which",
     formula := some (Expr.excess (Expr.var "prescribedInterest") (Expr.add (Expr.add (Expr.var "interestReceived") (Expr.var "dividendsIncluded")) (Expr.var "splitIncomeDividends"))),
     amounts := [],
-    defLinks := ["ITA-74.4-1-DP", "ITA-74.4-1-EC", "ITA-74.4-3", "ITA-74.5-5"] }
+    defLinks := ["ITA-74.4-1-DP", "ITA-74.4-1-EC", "ITA-74.4-3", "ITA-74.5-5"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .transferredOrLentPropertyToCorporation) (ItaAaCond.fact .mainPurposeReduceIncomeAndBenefitDesignatedPerson)) (ItaAaCond.fact .designatedPersonIsModifiedSpecifiedShareholder)) (ItaAaCond.fact .individualResidentInCanadaDuringPeriod)) (ItaAaCond.not (ItaAaCond.fact .corporationIsSmallBusinessCorporation))) }
 
 def rule_ITA_74_4_3 : Rule :=
   { id := "ITA-74.4-3",
@@ -766,7 +801,8 @@ def rule_ITA_74_4_4 : Rule :=
     quote := "For the purposes of subsection 74.4(2), one of the main purposes of a transfer or loan by an individual to a corporation shall not be considered to be to benefit, either directly or indirectly, a designated person in respect of the individual, where",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-74.4-1-DP", "ITA-74.5-5"] }
+    defLinks := ["ITA-74.4-1-DP", "ITA-74.5-5"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .onlyInterestIsBeneficialInterestInTrustShares) (ItaAaCond.fact .trustTermsBarReceiptOrUseWhileDesignatedPerson)) (ItaAaCond.fact .noReceiptUseOrS104_6Or12DeductionOccurred)) }
 
 def rule_ITA_74_5_1 : Rule :=
   { id := "ITA-74.5-1",
@@ -785,7 +821,8 @@ def rule_ITA_74_5_1 : Rule :=
     quote := "Notwithstanding any other provision of this Act, subsections 74.1(1) and (2) and section 74.2 do not apply to any income, gain or loss derived in a particular taxation year from transferred property or from property substituted therefor if",
     formula := none,
     amounts := [("30 days after year-end interest payment deadline", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .transferredFmvLeConsiderationFmv) (ItaAaCond.or (ItaAaCond.not (ItaAaCond.fact .considerationIncludesIndebtedness)) (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .interestChargedAtLeastPrescribedOrArmsLengthRate) (ItaAaCond.daysLe 30)) (ItaAaCond.fact .priorYearsInterestPaidWithin30Days)))) (ItaAaCond.or (ItaAaCond.not (ItaAaCond.fact .isSpousalTransfer)) (ItaAaCond.fact .transferorElectedOutOfS73_1))) }
 
 def rule_ITA_74_5_2 : Rule :=
   { id := "ITA-74.5-2",
@@ -804,7 +841,8 @@ def rule_ITA_74_5_2 : Rule :=
     quote := "Notwithstanding any other provision of this Act, subsections 74.1(1) and (2) and section 74.2 do not apply to any income, gain or loss derived in a particular taxation year from lent property or from property substituted therefor if",
     formula := none,
     amounts := [("30 days after year-end interest payment deadline", ⟨30, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.and (ItaAaCond.fact .interestChargedAtLeastPrescribedOrArmsLengthRate) (ItaAaCond.daysLe 30)) (ItaAaCond.fact .priorYearsInterestPaidWithin30Days)) }
 
 def rule_ITA_74_5_3 : Rule :=
   { id := "ITA-74.5-3",
@@ -823,7 +861,8 @@ def rule_ITA_74_5_3 : Rule :=
     quote := "Notwithstanding subsection 74.1(1) and section 74.2, where an individual has lent or transferred property",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .livingSeparateAndApartDueToBreakdown) (ItaAaCond.or (ItaAaCond.fact .isS74_1IncomeAttributionContext) (ItaAaCond.and (ItaAaCond.fact .isS74_2CapitalGainAttributionContext) (ItaAaCond.fact .s74_5_3JointElectionFiled)))) }
 
 def rule_ITA_74_5_4 : Rule :=
   { id := "ITA-74.5-4",
@@ -839,7 +878,8 @@ def rule_ITA_74_5_4 : Rule :=
     quote := "No amount shall be included in computing the income of an individual under subsection 74.4(2) in respect of a designated person in respect of the individual who is the spouse or common-law partner of the individual for any period throughout which the individual is living separate and apart from the designated person by reason of a breakdown of their marriage or common-law partnership.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-74.5-5"] }
+    defLinks := ["ITA-74.5-5"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .designatedPersonIsSpouseOrClp) (ItaAaCond.fact .livingSeparateAndApartDueToBreakdown)) }
 
 def rule_ITA_74_5_5 : Rule :=
   { id := "ITA-74.5-5",
@@ -870,7 +910,8 @@ def rule_ITA_74_5_6 : Rule :=
     quote := "Where an individual has lent or transferred property (a) to another person and that property, or property substituted therefor, is lent or transferred by any person (in this subsection referred to as a “third party”) directly or indirectly to or for the benefit of a specified person with respect to the individual",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-74.5-8"] }
+    defLinks := ["ITA-74.5-8"],
+    itaAaCond := some (ItaAaCond.fact .backToBackOrConditionalThirdPartyLoanOrTransfer) }
 
 def rule_ITA_74_5_7 : Rule :=
   { id := "ITA-74.5-7",
@@ -887,7 +928,8 @@ def rule_ITA_74_5_7 : Rule :=
     quote := "Where an individual is obligated, either absolutely or contingently, to effect any undertaking including any guarantee, covenant or agreement given to ensure the repayment, in whole or in part, of a loan made by any person",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-74.5-8"] }
+    defLinks := ["ITA-74.5-8"],
+    itaAaCond := some (ItaAaCond.fact .obligatedUnderGuaranteeForThirdPartyLoanToSpecifiedPerson) }
 
 def rule_ITA_74_5_8 : Rule :=
   { id := "ITA-74.5-8",
@@ -917,7 +959,8 @@ def rule_ITA_74_5_9 : Rule :=
     quote := "Where a taxpayer has lent or transferred property, either directly or indirectly, by means of a trust or by any other means whatever, to a trust in which another taxpayer is beneficially interested, the taxpayer shall, for the purposes of this section and sections 74.1 to 74.4, be deemed to have lent or transferred the property, as the case may be, to or for the benefit of the other taxpayer.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .transferredOrLentPropertyToTrust) (ItaAaCond.fact .anotherTaxpayerBeneficiallyInterestedInTrust)) }
 
 def rule_ITA_74_5_11 : Rule :=
   { id := "ITA-74.5-11",
@@ -938,7 +981,8 @@ def rule_ITA_74_5_11 : Rule :=
     quote := "Notwithstanding any other provision of this Act, sections 74.1 to 74.4 do not apply to a transfer or loan of property where it may reasonably be concluded that one of the main reasons for the transfer or loan was to reduce the amount of tax that would, but for this subsection, be payable under this Part on the income and gains derived from the property or from property substituted therefor.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .mainReasonReducePartITaxOnPropertyIncomeAndGains) }
 
 def rule_ITA_74_5_12 : Rule :=
   { id := "ITA-74.5-12",
@@ -957,7 +1001,8 @@ def rule_ITA_74_5_12 : Rule :=
     quote := "Sections 74.1, 74.2 and 74.3 do not apply in respect of a transfer by an individual of property",
     formula := none,
     amounts := [("18 years of age threshold in paragraph (b)", ⟨18, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.or (ItaAaCond.or (ItaAaCond.or (ItaAaCond.fact .isDeductibleSpousalRrspPremium) (ItaAaCond.fact .isRdspContribution)) (ItaAaCond.fact .isDeductiblePaymentIncludedInRecipientIncome)) (ItaAaCond.fact .isTfsaOrFhsaTransferWithoutExcessAmount)) }
 
 def rule_ITA_74_5_13 : Rule :=
   { id := "ITA-74.5-13",
@@ -977,7 +1022,8 @@ def rule_ITA_74_5_13 : Rule :=
     quote := "Subsections 74.1(1) and (2), 74.3(1) and 75(2) of this Act and section 74 of the Income Tax Act , chapter 148 of the Revised Statutes of Canada, 1952, do not apply to any amount that is included in computing a specified individual’s split income for a taxation year.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.fact .amountIncludedInSpecifiedIndividualSplitIncome) }
 
 def rule_ITA_103_1 : Rule :=
   { id := "ITA-103-1",
@@ -991,7 +1037,8 @@ def rule_ITA_103_1 : Rule :=
     quote := "the share of each member of the partnership in the income or loss, as the case may be, or in that other amount, is the amount that is reasonable having regard to all the circumstances including the proportions in which the members have agreed to share profits and losses of the partnership from other sources or from sources in other places.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-103-2"] }
+    defLinks := ["ITA-103-2"],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .membersAgreedToShareInSpecifiedProportion) (ItaAaCond.fact .principalReasonTaxReductionOrPostponement)) }
 
 def rule_ITA_103_1_1 : Rule :=
   { id := "ITA-103-1-1",
@@ -1008,7 +1055,8 @@ def rule_ITA_103_1_1 : Rule :=
     quote := "that share shall, notwithstanding any agreement, be deemed to be the amount that is reasonable in the circumstances.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaAaCond := some (ItaAaCond.and (ItaAaCond.fact .nonArmsLengthPartnersAgreedToShare) (ItaAaCond.fact .agreedShareNotReasonable)) }
 
 def rule_ITA_103_2 : Rule :=
   { id := "ITA-103-2",
@@ -1085,6 +1133,173 @@ theorem fp1_gaar_penalty_gross : amountEq (gaarPenalty (d 100000) (d 20000) (d 0
 theorem fp1_gaar_penalty_net_after_163_2 : amountEq (gaarPenalty (d 100000) (d 20000) (d 10000)) (d 20000) = true := by decide
 theorem fp2_corp_attrib_net : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 0)) (d 12000) = true := by decide
 theorem fp2_corp_attrib_eliminated_by_tosi_dividends : amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 15000)) (d 0) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaAaCond.isSome) = true := by decide
+theorem cond_aa_245_2_pos_1 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3, .misuseOrAbuseGateSatisfiedS245_4] } = true := by decide
+theorem cond_aa_245_2_neg_1 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3] } = false := by decide
+theorem cond_aa_245_2_neg_2 : evalRuleItaAaCond rule_ITA_245_2 { facts := [.misuseOrAbuseGateSatisfiedS245_4] } = false := by decide
+theorem cond_aa_245_3_pos_1 : evalRuleItaAaCond rule_ITA_245_3 { facts := [.partOfSeriesResultingInTaxBenefit] } = true := by decide
+theorem cond_aa_245_3_pos_2 : evalRuleItaAaCond rule_ITA_245_3 { facts := [.resultsInTaxBenefitAlone] } = true := by decide
+theorem cond_aa_245_3_neg_1 : evalRuleItaAaCond rule_ITA_245_3 {} = false := by decide
+theorem cond_aa_245_3_neg_2 : evalRuleItaAaCond rule_ITA_245_3 { facts := [.obtainingTaxBenefitNotOneOfMainPurposes, .partOfSeriesResultingInTaxBenefit] } = false := by decide
+theorem cond_aa_245_4_pos_1 : evalRuleItaAaCond rule_ITA_245_4 { facts := [.resultsInAbuseOfProvisionsAsWhole] } = true := by decide
+theorem cond_aa_245_4_pos_2 : evalRuleItaAaCond rule_ITA_245_4 { facts := [.resultsInMisuseOfEnactment] } = true := by decide
+theorem cond_aa_245_4_neg_1 : evalRuleItaAaCond rule_ITA_245_4 {} = false := by decide
+theorem cond_aa_245_4_1_pos_1 : evalRuleItaAaCond rule_ITA_245_4_1 { facts := [.isAvoidanceTransactionS245_3, .significantlyLackingEconomicSubstance] } = true := by decide
+theorem cond_aa_245_4_1_neg_1 : evalRuleItaAaCond rule_ITA_245_4_1 { facts := [.isAvoidanceTransactionS245_3] } = false := by decide
+theorem cond_aa_245_4_1_neg_2 : evalRuleItaAaCond rule_ITA_245_4_1 { facts := [.significantlyLackingEconomicSubstance] } = false := by decide
+theorem cond_aa_245_4_2_pos_1 : evalRuleItaAaCond rule_ITA_245_4_2 { facts := [.entireOrAlmostEntirePurposeTaxBenefit] } = true := by decide
+theorem cond_aa_245_4_2_pos_2 : evalRuleItaAaCond rule_ITA_245_4_2 { facts := [.expectedTaxBenefitExceedsNonTaxReturn] } = true := by decide
+theorem cond_aa_245_4_2_pos_3 : evalRuleItaAaCond rule_ITA_245_4_2 { facts := [.opportunityForGainAndRiskUnchanged] } = true := by decide
+theorem cond_aa_245_4_2_pos_4 : evalRuleItaAaCond rule_ITA_245_4_2 { facts := [.otherEconomicSubstanceLackFactor] } = true := by decide
+theorem cond_aa_245_4_2_neg_1 : evalRuleItaAaCond rule_ITA_245_4_2 {} = false := by decide
+theorem cond_aa_245_5_pos_1 : evalRuleItaAaCond rule_ITA_245_5 { facts := [.s245_2AppliesToAvoidanceTransaction] } = true := by decide
+theorem cond_aa_245_5_neg_1 : evalRuleItaAaCond rule_ITA_245_5 {} = false := by decide
+theorem cond_aa_245_5_1_pos_1 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction] } = true := by decide
+theorem cond_aa_245_5_1_neg_1 : evalRuleItaAaCond rule_ITA_245_5_1 {} = false := by decide
+theorem cond_aa_245_5_1_neg_2 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.disclosedUnderS237_3Or237_4, .s245_2AppliesToAvoidanceTransaction] } = false := by decide
+theorem cond_aa_245_5_1_neg_3 : evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction, .s245_5_2RelianceExceptionApplies] } = false := by decide
+theorem cond_aa_245_5_2_pos_1 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnCourtDecisions] } = true := by decide
+theorem cond_aa_245_5_2_pos_2 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnPublishedAdminGuidance] } = true := by decide
+theorem cond_aa_245_5_2_neg_1 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply] } = false := by decide
+theorem cond_aa_245_5_2_neg_2 : evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reliedOnCourtDecisions] } = false := by decide
+theorem cond_aa_245_6_pos_1 : evalRuleItaAaCond rule_ITA_245_6 { facts := [.gaarNoticeOrS152_1_11SentToOtherPerson, .requestMadeInWriting], days := 180 } = true := by decide
+theorem cond_aa_245_6_neg_1 : evalRuleItaAaCond rule_ITA_245_6 { facts := [.gaarNoticeOrS152_1_11SentToOtherPerson], days := 180 } = false := by decide
+theorem cond_aa_245_6_neg_2 : evalRuleItaAaCond rule_ITA_245_6 { facts := [.requestMadeInWriting], days := 180 } = false := by decide
+theorem cond_aa_245_6_neg_3 : evalRuleItaAaCond rule_ITA_245_6 { facts := [.gaarNoticeOrS152_1_11SentToOtherPerson, .requestMadeInWriting], days := 181 } = false := by decide
+theorem cond_aa_245_8_pos_1 : evalRuleItaAaCond rule_ITA_245_8 { facts := [.reasonablyRelatesToS245_6Transaction, .requestReceivedUnderS245_6] } = true := by decide
+theorem cond_aa_245_8_neg_1 : evalRuleItaAaCond rule_ITA_245_8 { facts := [.reasonablyRelatesToS245_6Transaction] } = false := by decide
+theorem cond_aa_245_8_neg_2 : evalRuleItaAaCond rule_ITA_245_8 { facts := [.requestReceivedUnderS245_6] } = false := by decide
+theorem cond_aa_246_1_pos_1 : evalRuleItaAaCond rule_ITA_246_1 { facts := [.personConfersBenefitOnTaxpayer, .wouldBeIncludedIfPaidDirectlyToResident] } = true := by decide
+theorem cond_aa_246_1_neg_1 : evalRuleItaAaCond rule_ITA_246_1 { facts := [.personConfersBenefitOnTaxpayer] } = false := by decide
+theorem cond_aa_246_1_neg_2 : evalRuleItaAaCond rule_ITA_246_1 { facts := [.wouldBeIncludedIfPaidDirectlyToResident] } = false := by decide
+theorem cond_aa_246_1_neg_3 : evalRuleItaAaCond rule_ITA_246_1 { facts := [.amountOtherwiseIncludedUnderPartI, .personConfersBenefitOnTaxpayer, .wouldBeIncludedIfPaidDirectlyToResident] } = false := by decide
+theorem cond_aa_246_2_pos_1 : evalRuleItaAaCond rule_ITA_246_2 { facts := [.partiesDealAtArmsLength, .transactionIsBonaFide] } = true := by decide
+theorem cond_aa_246_2_neg_1 : evalRuleItaAaCond rule_ITA_246_2 { facts := [.partiesDealAtArmsLength] } = false := by decide
+theorem cond_aa_246_2_neg_2 : evalRuleItaAaCond rule_ITA_246_2 { facts := [.transactionIsBonaFide] } = false := by decide
+theorem cond_aa_246_2_neg_3 : evalRuleItaAaCond rule_ITA_246_2 { facts := [.enteredIntoAsPartOfOtherTransaction, .partiesDealAtArmsLength, .transactionIsBonaFide] } = false := by decide
+theorem cond_aa_246_2_neg_4 : evalRuleItaAaCond rule_ITA_246_2 { facts := [.enteredIntoToEffectObligationPayment, .partiesDealAtArmsLength, .transactionIsBonaFide] } = false := by decide
+theorem cond_aa_56_4_1_pos_1 : evalRuleItaAaCond rule_ITA_56_4_1 { facts := [.creditorResidentAndNonArmsLengthDuringPeriod, .mainReasonTaxReductionByIncomeSplitting, .receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust] } = true := by decide
+theorem cond_aa_56_4_1_neg_1 : evalRuleItaAaCond rule_ITA_56_4_1 { facts := [.creditorResidentAndNonArmsLengthDuringPeriod, .mainReasonTaxReductionByIncomeSplitting] } = false := by decide
+theorem cond_aa_56_4_1_neg_2 : evalRuleItaAaCond rule_ITA_56_4_1 { facts := [.creditorResidentAndNonArmsLengthDuringPeriod, .receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust] } = false := by decide
+theorem cond_aa_56_4_1_neg_3 : evalRuleItaAaCond rule_ITA_56_4_1 { facts := [.mainReasonTaxReductionByIncomeSplitting, .receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust] } = false := by decide
+theorem cond_aa_56_4_2_pos_1 : evalRuleItaAaCond rule_ITA_56_4_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days], days := 30 } = true := by decide
+theorem cond_aa_56_4_2_neg_1 : evalRuleItaAaCond rule_ITA_56_4_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate], days := 30 } = false := by decide
+theorem cond_aa_56_4_2_neg_2 : evalRuleItaAaCond rule_ITA_56_4_2 { facts := [.priorYearsInterestPaidWithin30Days], days := 30 } = false := by decide
+theorem cond_aa_56_4_2_neg_3 : evalRuleItaAaCond rule_ITA_56_4_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days], days := 31 } = false := by decide
+theorem cond_aa_56_4_3_pos_1 : evalRuleItaAaCond rule_ITA_56_4_3 { facts := [.propertyUsedToRepayAcquisitionLoan] } = true := by decide
+theorem cond_aa_56_4_3_neg_1 : evalRuleItaAaCond rule_ITA_56_4_3 {} = false := by decide
+theorem cond_aa_67_pos_1 : evalRuleItaAaCond rule_ITA_67 { facts := [.exceedsReasonableInCircumstances, .outlayOrExpenseOtherwiseDeductible] } = true := by decide
+theorem cond_aa_67_neg_1 : evalRuleItaAaCond rule_ITA_67 { facts := [.exceedsReasonableInCircumstances] } = false := by decide
+theorem cond_aa_67_neg_2 : evalRuleItaAaCond rule_ITA_67 { facts := [.outlayOrExpenseOtherwiseDeductible] } = false := by decide
+theorem cond_aa_68_pos_1 : evalRuleItaAaCond rule_ITA_68 { facts := [.considerationForPropertyDisposition] } = true := by decide
+theorem cond_aa_68_pos_2 : evalRuleItaAaCond rule_ITA_68 { facts := [.considerationForRestrictiveCovenant] } = true := by decide
+theorem cond_aa_68_pos_3 : evalRuleItaAaCond rule_ITA_68 { facts := [.considerationForServices] } = true := by decide
+theorem cond_aa_68_neg_1 : evalRuleItaAaCond rule_ITA_68 {} = false := by decide
+theorem cond_aa_69_1_pos_1 : evalRuleItaAaCond rule_ITA_69_1 { facts := [.acquiredByGiftBequestInheritanceOrNoChangeTrust] } = true := by decide
+theorem cond_aa_69_1_pos_2 : evalRuleItaAaCond rule_ITA_69_1 { facts := [.acquiredNonArmsLengthAboveFmv] } = true := by decide
+theorem cond_aa_69_1_pos_3 : evalRuleItaAaCond rule_ITA_69_1 { facts := [.disposedNonArmsLengthGiftOrNoChangeTrustBelowFmv] } = true := by decide
+theorem cond_aa_69_1_neg_1 : evalRuleItaAaCond rule_ITA_69_1 {} = false := by decide
+theorem cond_aa_69_1_neg_2 : evalRuleItaAaCond rule_ITA_69_1 { facts := [.acquiredByGiftBequestInheritanceOrNoChangeTrust, .expressContraryProvisionApplies] } = false := by decide
+theorem cond_aa_69_1_1_pos_1 : evalRuleItaAaCond rule_ITA_69_1_1 { facts := [.propertyIsS70_3RightOrThing] } = true := by decide
+theorem cond_aa_69_1_1_neg_1 : evalRuleItaAaCond rule_ITA_69_1_1 {} = false := by decide
+theorem cond_aa_69_1_2_pos_1 : evalRuleItaAaCond rule_ITA_69_1_2 { facts := [.actualProceedsGeFmv, .nonArmsLengthBelowMarketUseAgreementExisted] } = true := by decide
+theorem cond_aa_69_1_2_neg_1 : evalRuleItaAaCond rule_ITA_69_1_2 { facts := [.actualProceedsGeFmv] } = false := by decide
+theorem cond_aa_69_1_2_neg_2 : evalRuleItaAaCond rule_ITA_69_1_2 { facts := [.nonArmsLengthBelowMarketUseAgreementExisted] } = false := by decide
+theorem cond_aa_69_4_pos_1 : evalRuleItaAaCond rule_ITA_69_4 { facts := [.corporatePropertyAppropriatedToShareholderBelowFmv, .fmvSaleWouldIncreaseIncomeOrReduceLoss] } = true := by decide
+theorem cond_aa_69_4_neg_1 : evalRuleItaAaCond rule_ITA_69_4 { facts := [.corporatePropertyAppropriatedToShareholderBelowFmv] } = false := by decide
+theorem cond_aa_69_4_neg_2 : evalRuleItaAaCond rule_ITA_69_4 { facts := [.fmvSaleWouldIncreaseIncomeOrReduceLoss] } = false := by decide
+theorem cond_aa_69_5_pos_1 : evalRuleItaAaCond rule_ITA_69_5 { facts := [.corporatePropertyAppropriatedToShareholderOnWindingUp] } = true := by decide
+theorem cond_aa_69_5_neg_1 : evalRuleItaAaCond rule_ITA_69_5 {} = false := by decide
+theorem cond_aa_69_11_pos_1 : evalRuleItaAaCond rule_ITA_69_11 { facts := [.disposedBelowFmvAsPartOfSeries, .mainPurposeTaxExemptionOnSubsequentDisposition], years := 2 } = true := by decide
+theorem cond_aa_69_11_pos_2 : evalRuleItaAaCond rule_ITA_69_11 { facts := [.disposedBelowFmvAsPartOfSeries, .mainPurposeUnaffiliatedDeductionBenefit], years := 2 } = true := by decide
+theorem cond_aa_69_11_neg_1 : evalRuleItaAaCond rule_ITA_69_11 { facts := [.disposedBelowFmvAsPartOfSeries], years := 2 } = false := by decide
+theorem cond_aa_69_11_neg_2 : evalRuleItaAaCond rule_ITA_69_11 { facts := [.mainPurposeTaxExemptionOnSubsequentDisposition], years := 2 } = false := by decide
+theorem cond_aa_69_11_neg_3 : evalRuleItaAaCond rule_ITA_69_11 { facts := [.disposedBelowFmvAsPartOfSeries, .mainPurposeTaxExemptionOnSubsequentDisposition], years := 3 } = false := by decide
+theorem cond_aa_69_12_pos_1 : evalRuleItaAaCond rule_ITA_69_12 { facts := [.necessaryToGiveEffectToS69_11] } = true := by decide
+theorem cond_aa_69_12_neg_1 : evalRuleItaAaCond rule_ITA_69_12 {} = false := by decide
+theorem cond_aa_69_13_pos_1 : evalRuleItaAaCond rule_ITA_69_13 { facts := [.corporateAmalgamationOrMergerFormsNewEntity] } = true := by decide
+theorem cond_aa_69_13_neg_1 : evalRuleItaAaCond rule_ITA_69_13 {} = false := by decide
+theorem cond_aa_69_14_pos_1 : evalRuleItaAaCond rule_ITA_69_14 { facts := [.taxpayerComesIntoExistenceDuringSeries] } = true := by decide
+theorem cond_aa_69_14_neg_1 : evalRuleItaAaCond rule_ITA_69_14 {} = false := by decide
+theorem cond_aa_74_1_1_pos_1 : evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsSpouseOrClpDuringPeriod, .transferredOrLentPropertyToSpouseOrClp] } = true := by decide
+theorem cond_aa_74_1_1_neg_1 : evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsSpouseOrClpDuringPeriod] } = false := by decide
+theorem cond_aa_74_1_1_neg_2 : evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.individualResidentInCanadaDuringPeriod, .transferredOrLentPropertyToSpouseOrClp] } = false := by decide
+theorem cond_aa_74_1_1_neg_3 : evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.recipientIsSpouseOrClpDuringPeriod, .transferredOrLentPropertyToSpouseOrClp] } = false := by decide
+theorem cond_aa_74_1_1_neg_4 : evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.individualResidentInCanadaDuringPeriod, .isCppOrProvincialPensionAssignment, .recipientIsSpouseOrClpDuringPeriod, .transferredOrLentPropertyToSpouseOrClp] } = false := by decide
+theorem cond_aa_74_1_2_pos_1 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = true := by decide
+theorem cond_aa_74_1_2_pos_2 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientNonArmsLength, .transferredOrLentPropertyToMinor], ageYears := 17 } = true := by decide
+theorem cond_aa_74_1_2_neg_1 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsNieceOrNephew], ageYears := 17 } = false := by decide
+theorem cond_aa_74_1_2_neg_2 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .transferredOrLentPropertyToMinor], ageYears := 17 } = false := by decide
+theorem cond_aa_74_1_2_neg_3 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = false := by decide
+theorem cond_aa_74_1_2_neg_4 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 18 } = false := by decide
+theorem cond_aa_74_1_2_neg_5 : evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .isCcbOrUccbAmount, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = false := by decide
+theorem cond_aa_74_1_3_pos_1 : evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.lentOrTransferredPropUsedToRepayOtherPropDebt] } = true := by decide
+theorem cond_aa_74_1_3_neg_1 : evalRuleItaAaCond rule_ITA_74_1_3 {} = false := by decide
+theorem cond_aa_74_2_1_pos_1 : evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.dispositionsDuringSpousalAttributionPeriod, .transferredOrLentPropertyToSpouseOrClp] } = true := by decide
+theorem cond_aa_74_2_1_neg_1 : evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.dispositionsDuringSpousalAttributionPeriod] } = false := by decide
+theorem cond_aa_74_2_1_neg_2 : evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.transferredOrLentPropertyToSpouseOrClp] } = false := by decide
+theorem cond_aa_74_2_2_pos_1 : evalRuleItaAaCond rule_ITA_74_2_2 { facts := [.amountDeemedGainOrLossUnderAttributionRule] } = true := by decide
+theorem cond_aa_74_2_2_neg_1 : evalRuleItaAaCond rule_ITA_74_2_2 {} = false := by decide
+theorem cond_aa_74_2_3_pos_1 : evalRuleItaAaCond rule_ITA_74_2_3 { facts := [.isEmigrationDispositionS128_1_4b] } = true := by decide
+theorem cond_aa_74_2_3_neg_1 : evalRuleItaAaCond rule_ITA_74_2_3 {} = false := by decide
+theorem cond_aa_74_2_3_neg_2 : evalRuleItaAaCond rule_ITA_74_2_3 { facts := [.isEmigrationDispositionS128_1_4b, .s74_2_3JointElectionFiled] } = false := by decide
+theorem cond_aa_74_2_4_pos_1 : evalRuleItaAaCond rule_ITA_74_2_4 { facts := [.s74_2_3JointElectionFiled] } = true := by decide
+theorem cond_aa_74_2_4_neg_1 : evalRuleItaAaCond rule_ITA_74_2_4 {} = false := by decide
+theorem cond_aa_74_3_1_pos_1 : evalRuleItaAaCond rule_ITA_74_3_1 { facts := [.designatedPersonBeneficiallyInterestedInTrust, .transferredOrLentPropertyToTrust] } = true := by decide
+theorem cond_aa_74_3_1_neg_1 : evalRuleItaAaCond rule_ITA_74_3_1 { facts := [.designatedPersonBeneficiallyInterestedInTrust] } = false := by decide
+theorem cond_aa_74_3_1_neg_2 : evalRuleItaAaCond rule_ITA_74_3_1 { facts := [.transferredOrLentPropertyToTrust] } = false := by decide
+theorem cond_aa_74_4_2_pos_1 : evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.designatedPersonIsModifiedSpecifiedShareholder, .individualResidentInCanadaDuringPeriod, .mainPurposeReduceIncomeAndBenefitDesignatedPerson, .transferredOrLentPropertyToCorporation] } = true := by decide
+theorem cond_aa_74_4_2_neg_1 : evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.designatedPersonIsModifiedSpecifiedShareholder, .individualResidentInCanadaDuringPeriod, .mainPurposeReduceIncomeAndBenefitDesignatedPerson] } = false := by decide
+theorem cond_aa_74_4_2_neg_2 : evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.designatedPersonIsModifiedSpecifiedShareholder, .individualResidentInCanadaDuringPeriod, .transferredOrLentPropertyToCorporation] } = false := by decide
+theorem cond_aa_74_4_2_neg_3 : evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.designatedPersonIsModifiedSpecifiedShareholder, .mainPurposeReduceIncomeAndBenefitDesignatedPerson, .transferredOrLentPropertyToCorporation] } = false := by decide
+theorem cond_aa_74_4_2_neg_4 : evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.individualResidentInCanadaDuringPeriod, .mainPurposeReduceIncomeAndBenefitDesignatedPerson, .transferredOrLentPropertyToCorporation] } = false := by decide
+theorem cond_aa_74_4_2_neg_5 : evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.corporationIsSmallBusinessCorporation, .designatedPersonIsModifiedSpecifiedShareholder, .individualResidentInCanadaDuringPeriod, .mainPurposeReduceIncomeAndBenefitDesignatedPerson, .transferredOrLentPropertyToCorporation] } = false := by decide
+theorem cond_aa_74_4_4_pos_1 : evalRuleItaAaCond rule_ITA_74_4_4 { facts := [.noReceiptUseOrS104_6Or12DeductionOccurred, .onlyInterestIsBeneficialInterestInTrustShares, .trustTermsBarReceiptOrUseWhileDesignatedPerson] } = true := by decide
+theorem cond_aa_74_4_4_neg_1 : evalRuleItaAaCond rule_ITA_74_4_4 { facts := [.noReceiptUseOrS104_6Or12DeductionOccurred, .onlyInterestIsBeneficialInterestInTrustShares] } = false := by decide
+theorem cond_aa_74_4_4_neg_2 : evalRuleItaAaCond rule_ITA_74_4_4 { facts := [.noReceiptUseOrS104_6Or12DeductionOccurred, .trustTermsBarReceiptOrUseWhileDesignatedPerson] } = false := by decide
+theorem cond_aa_74_4_4_neg_3 : evalRuleItaAaCond rule_ITA_74_4_4 { facts := [.onlyInterestIsBeneficialInterestInTrustShares, .trustTermsBarReceiptOrUseWhileDesignatedPerson] } = false := by decide
+theorem cond_aa_74_5_1_pos_1 : evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.isSpousalTransfer, .transferorElectedOutOfS73_1, .transferredFmvLeConsiderationFmv], days := 31 } = true := by decide
+theorem cond_aa_74_5_1_pos_2 : evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.considerationIncludesIndebtedness, .interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days, .transferredFmvLeConsiderationFmv], days := 30 } = true := by decide
+theorem cond_aa_74_5_1_neg_1 : evalRuleItaAaCond rule_ITA_74_5_1 { days := 31 } = false := by decide
+theorem cond_aa_74_5_1_neg_2 : evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.isSpousalTransfer, .transferredFmvLeConsiderationFmv], days := 31 } = false := by decide
+theorem cond_aa_74_5_1_neg_3 : evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.considerationIncludesIndebtedness, .interestChargedAtLeastPrescribedOrArmsLengthRate, .transferredFmvLeConsiderationFmv], days := 30 } = false := by decide
+theorem cond_aa_74_5_1_neg_4 : evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.considerationIncludesIndebtedness, .priorYearsInterestPaidWithin30Days, .transferredFmvLeConsiderationFmv], days := 30 } = false := by decide
+theorem cond_aa_74_5_1_neg_5 : evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.considerationIncludesIndebtedness, .interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days, .transferredFmvLeConsiderationFmv], days := 31 } = false := by decide
+theorem cond_aa_74_5_2_pos_1 : evalRuleItaAaCond rule_ITA_74_5_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days], days := 30 } = true := by decide
+theorem cond_aa_74_5_2_neg_1 : evalRuleItaAaCond rule_ITA_74_5_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate], days := 30 } = false := by decide
+theorem cond_aa_74_5_2_neg_2 : evalRuleItaAaCond rule_ITA_74_5_2 { facts := [.priorYearsInterestPaidWithin30Days], days := 30 } = false := by decide
+theorem cond_aa_74_5_2_neg_3 : evalRuleItaAaCond rule_ITA_74_5_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days], days := 31 } = false := by decide
+theorem cond_aa_74_5_3_pos_1 : evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.isS74_1IncomeAttributionContext, .livingSeparateAndApartDueToBreakdown] } = true := by decide
+theorem cond_aa_74_5_3_pos_2 : evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.isS74_2CapitalGainAttributionContext, .livingSeparateAndApartDueToBreakdown, .s74_5_3JointElectionFiled] } = true := by decide
+theorem cond_aa_74_5_3_neg_1 : evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.isS74_1IncomeAttributionContext] } = false := by decide
+theorem cond_aa_74_5_3_neg_2 : evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.isS74_2CapitalGainAttributionContext, .livingSeparateAndApartDueToBreakdown] } = false := by decide
+theorem cond_aa_74_5_3_neg_3 : evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.livingSeparateAndApartDueToBreakdown, .s74_5_3JointElectionFiled] } = false := by decide
+theorem cond_aa_74_5_4_pos_1 : evalRuleItaAaCond rule_ITA_74_5_4 { facts := [.designatedPersonIsSpouseOrClp, .livingSeparateAndApartDueToBreakdown] } = true := by decide
+theorem cond_aa_74_5_4_neg_1 : evalRuleItaAaCond rule_ITA_74_5_4 { facts := [.designatedPersonIsSpouseOrClp] } = false := by decide
+theorem cond_aa_74_5_4_neg_2 : evalRuleItaAaCond rule_ITA_74_5_4 { facts := [.livingSeparateAndApartDueToBreakdown] } = false := by decide
+theorem cond_aa_74_5_6_pos_1 : evalRuleItaAaCond rule_ITA_74_5_6 { facts := [.backToBackOrConditionalThirdPartyLoanOrTransfer] } = true := by decide
+theorem cond_aa_74_5_6_neg_1 : evalRuleItaAaCond rule_ITA_74_5_6 {} = false := by decide
+theorem cond_aa_74_5_7_pos_1 : evalRuleItaAaCond rule_ITA_74_5_7 { facts := [.obligatedUnderGuaranteeForThirdPartyLoanToSpecifiedPerson] } = true := by decide
+theorem cond_aa_74_5_7_neg_1 : evalRuleItaAaCond rule_ITA_74_5_7 {} = false := by decide
+theorem cond_aa_74_5_9_pos_1 : evalRuleItaAaCond rule_ITA_74_5_9 { facts := [.anotherTaxpayerBeneficiallyInterestedInTrust, .transferredOrLentPropertyToTrust] } = true := by decide
+theorem cond_aa_74_5_9_neg_1 : evalRuleItaAaCond rule_ITA_74_5_9 { facts := [.anotherTaxpayerBeneficiallyInterestedInTrust] } = false := by decide
+theorem cond_aa_74_5_9_neg_2 : evalRuleItaAaCond rule_ITA_74_5_9 { facts := [.transferredOrLentPropertyToTrust] } = false := by decide
+theorem cond_aa_74_5_11_pos_1 : evalRuleItaAaCond rule_ITA_74_5_11 { facts := [.mainReasonReducePartITaxOnPropertyIncomeAndGains] } = true := by decide
+theorem cond_aa_74_5_11_neg_1 : evalRuleItaAaCond rule_ITA_74_5_11 {} = false := by decide
+theorem cond_aa_74_5_12_pos_1 : evalRuleItaAaCond rule_ITA_74_5_12 { facts := [.isDeductiblePaymentIncludedInRecipientIncome] } = true := by decide
+theorem cond_aa_74_5_12_pos_2 : evalRuleItaAaCond rule_ITA_74_5_12 { facts := [.isDeductibleSpousalRrspPremium] } = true := by decide
+theorem cond_aa_74_5_12_pos_3 : evalRuleItaAaCond rule_ITA_74_5_12 { facts := [.isRdspContribution] } = true := by decide
+theorem cond_aa_74_5_12_pos_4 : evalRuleItaAaCond rule_ITA_74_5_12 { facts := [.isTfsaOrFhsaTransferWithoutExcessAmount] } = true := by decide
+theorem cond_aa_74_5_12_neg_1 : evalRuleItaAaCond rule_ITA_74_5_12 {} = false := by decide
+theorem cond_aa_74_5_13_pos_1 : evalRuleItaAaCond rule_ITA_74_5_13 { facts := [.amountIncludedInSpecifiedIndividualSplitIncome] } = true := by decide
+theorem cond_aa_74_5_13_neg_1 : evalRuleItaAaCond rule_ITA_74_5_13 {} = false := by decide
+theorem cond_aa_103_1_pos_1 : evalRuleItaAaCond rule_ITA_103_1 { facts := [.membersAgreedToShareInSpecifiedProportion, .principalReasonTaxReductionOrPostponement] } = true := by decide
+theorem cond_aa_103_1_neg_1 : evalRuleItaAaCond rule_ITA_103_1 { facts := [.membersAgreedToShareInSpecifiedProportion] } = false := by decide
+theorem cond_aa_103_1_neg_2 : evalRuleItaAaCond rule_ITA_103_1 { facts := [.principalReasonTaxReductionOrPostponement] } = false := by decide
+theorem cond_aa_103_1_1_pos_1 : evalRuleItaAaCond rule_ITA_103_1_1 { facts := [.agreedShareNotReasonable, .nonArmsLengthPartnersAgreedToShare] } = true := by decide
+theorem cond_aa_103_1_1_neg_1 : evalRuleItaAaCond rule_ITA_103_1_1 { facts := [.agreedShareNotReasonable] } = false := by decide
+theorem cond_aa_103_1_1_neg_2 : evalRuleItaAaCond rule_ITA_103_1_1 { facts := [.nonArmsLengthPartnersAgreedToShare] } = false := by decide
 
 end CaLaw.Rules.AntiAvoidance
 

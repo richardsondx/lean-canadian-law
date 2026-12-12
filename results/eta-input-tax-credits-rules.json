@@ -103,7 +103,21 @@
    "ITC-123-FMV",
    "ITC-123-CONSIDERATION",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "computingBasicTaxContentOfProperty"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "propertyBroughtIntoParticipatingProvinceUnderS220_05"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-BTC-SLFI-5",
@@ -157,7 +171,38 @@
    "ITC-123-TAXATION-YEAR",
    "ITC-123-TAX-RATE",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isSlfiWhenTaxBecameOrWouldBecomePayable"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "taxExemptUnderOtherActOrLaw"
+     }
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "includedInS225_2_2AForSlfiPeriod"
+     }
+    },
+    "right": {
+     "op": "yyyymmGe",
+     "value": 200801
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-BTC-SLFI-6",
@@ -211,7 +256,42 @@
    "ITC-123-TAXATION-YEAR",
    "ITC-123-TAX-RATE",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isSlfiWhenTaxBecameOrWouldBecomePayable"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "taxExemptUnderOtherActOrLaw"
+       }
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "includedInS225_2_2AForSlfiPeriod"
+     }
+    },
+    "right": {
+     "op": "yyyymmGe",
+     "value": 200607
+    }
+   },
+   "right": {
+    "op": "yyyymmLt",
+    "value": 200801
+   }
+  }
  },
  {
   "id": "ITC-123-BTC-SLFI-7",
@@ -265,7 +345,35 @@
    "ITC-123-TAXATION-YEAR",
    "ITC-123-TAX-RATE",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isSlfiWhenTaxBecameOrWouldBecomePayable"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "taxExemptUnderOtherActOrLaw"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "includedInS225_2_2AForSlfiPeriod"
+    }
+   },
+   "right": {
+    "op": "yyyymmLt",
+    "value": 200607
+   }
+  }
  },
  {
   "id": "ITC-123-BTC-B",
@@ -334,7 +442,18 @@
    "ITC-123-REPORTING-PERIOD",
    "ITC-123-FMV",
    "ITC-123-CONSIDERATION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "computingBasicTaxContentOfProperty"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "propertyBroughtIntoParticipatingProvinceUnderS220_05"
+   }
+  }
  },
  {
   "id": "ITC-123-BUSINESS",
@@ -354,7 +473,28 @@
    "ITC-123-SUPPLY",
    "ITC-123-PROPERTY",
    "ITC-123-OFFICE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "isProfessionCallingTradeManufactureOrUndertaking"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isRegularOrContinuousLeaseLicenceActivity"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isOfficeOrEmployment"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-CAPITAL-PROPERTY",
@@ -373,7 +513,21 @@
   "defLinks": [
    "ITC-123-PERSON",
    "ITC-123-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isOrWouldBeItaCapitalProperty"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isItaRegSchIIClass12_14_14_1Or44"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-CARRIER",
@@ -409,7 +563,28 @@
   "amounts": [],
   "defLinks": [
    "ITC-123-PUBLIC-INSTITUTION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "isItaRegisteredCharity"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isItaRegisteredCaaa"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isPublicInstitution"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-COMMERCIAL-ACTIVITY",
@@ -435,7 +610,75 @@
    "ITC-123-SUPPLY",
    "ITC-123-REAL-PROPERTY",
    "ITC-123-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isBusinessCarriedOnByPerson"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isNoReopByIndividualPersonalTrustOrAllIndivPartnership"
+       }
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "involvesMakingExemptSupplies"
+      }
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isAdventureOrConcernInNatureOfTrade"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isNoReopByIndividualPersonalTrustOrAllIndivPartnership"
+       }
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "involvesMakingExemptSupplies"
+      }
+     }
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isSupplyOfPersonsRealProperty"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isExemptSupply"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-COMMERCIAL-SERVICE",
@@ -458,7 +701,41 @@
    "ITC-123-CARRIER",
    "ITC-123-FINANCIAL-SERVICE",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isServiceInRespectOfTpp"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isShippingServiceSuppliedByCarrier"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isFinancialService"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isServiceForMiningActivityS188_2InCanada"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-CONSIDERATION",
@@ -535,7 +812,18 @@
   "amounts": [],
   "defLinks": [
    "ITC-123-OFFICER"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "isEmployee"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isOfficer"
+   }
+  }
  },
  {
   "id": "ITC-123-EMPLOYER",
@@ -554,7 +842,18 @@
   "defLinks": [
    "ITC-123-OFFICER",
    "ITC-123-PERSON"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isInRelationToOfficer"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "paysRemunerationToOfficer"
+   }
+  }
  },
  {
   "id": "ITC-123-EXCLUSIVE",
@@ -577,7 +876,35 @@
    "ITC-123-SERVICE",
    "ITC-123-PERSON",
    "ITC-123-FI"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isFinancialInstitution"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "allOrSubstantiallyAllConsumptionUseOrSupply"
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isFinancialInstitution"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "allConsumptionUseOrSupply"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-EXEMPT-SUPPLY",
@@ -654,7 +981,21 @@
    "ITC-123-CONSIDERATION",
    "ITC-123-INSURANCE-POLICY",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isListedFinancialActivityParasAToM"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isExcludedFinancialActivityParasNToT"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-FISCAL-QUARTER",
@@ -789,7 +1130,35 @@
    "ITC-123-PROPERTY",
    "ITC-123-SUPPLY",
    "ITC-123-PERSON"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isInsuranceContractIssuedByInsurer"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isTangiblePropertyWarrantyToNonReseller"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isAccidentAndSicknessInsuranceContract"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isConstructionBidPerformanceMaintenanceOrPaymentBond"
+   }
+  }
  },
  {
   "id": "ITC-123-LFI",
@@ -891,7 +1260,38 @@
    "ITC-123-PUBLIC-INSTITUTION",
    "ITC-123-MUNICIPALITY",
    "ITC-123-GOVERNMENT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isIndividualEstateTrustCharityPublicInstMunicipalityOrGov"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "organizedAndOperatedSolelyForNonProfitPurpose"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "incomePayableOrAvailableForPersonalBenefitOfMember"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "memberIsCanadianAmateurAthleticsPromotionClub"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-NON-RESIDENT",
@@ -926,7 +1326,48 @@
    "ITC-123-PERSON",
    "ITC-123-AMOUNT",
    "ITC-123-BUSINESS"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isItaS248_1Office"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isTrusteeInBankruptcy"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isReceiverIncludingS266_1"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isTrustTrusteeOrDeceasedPersonalRep"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "entitledToItaIncludedIncomeOrBusinessIncome"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-OFFICER",
@@ -1040,7 +1481,21 @@
   "quote": "property means any property, whether real or personal, movable or immovable, tangible or intangible, corporeal or incorporeal, and includes a right or interest of any kind, a share and a chose in action, but does not include money;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRealPersonalTangibleIntangibleRightShareOrChoseInAction"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isMoney"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-PROVINCE",
@@ -1126,7 +1581,25 @@
   "defLinks": [
    "ITC-123-PROPERTY",
    "ITC-123-PROVINCE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "isQuebecImmovablePropertyOrLease"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isNonQuebecCanadianLandEstateOrInterestInRealProperty"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isMobileOrFloatingHomeOrInterestTherein"
+   }
+  }
  },
  {
   "id": "ITC-123-RECIPIENT",
@@ -1236,7 +1709,73 @@
    "ITC-123-INDIVIDUAL",
    "ITC-123-SALE",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "or",
+      "left": {
+       "op": "or",
+       "left": {
+        "op": "fact",
+        "fact": "isBuildingPartWithResidentialUnits"
+       },
+       "right": {
+        "op": "fact",
+        "fact": "isSeparateParcelResidentialUnit"
+       }
+      },
+      "right": {
+       "op": "fact",
+       "fact": "isIndividualOwnedPrimaryResidenceBuilding"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isMobileHome"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isFloatingHome"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "isHotelMotelInnBoardingOrLodgingPremises"
+       },
+       "right": {
+        "op": "not",
+        "arg": {
+         "op": "fact",
+         "fact": "isIndividualOwnedPrimaryResidenceBuilding"
+        }
+       }
+      },
+      "right": {
+       "op": "fact",
+       "fact": "substantiallyAllLeasesProvideShortTermPossession"
+      }
+     },
+     "right": {
+      "op": "daysLt",
+      "value": 60
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-SALE",
@@ -1306,7 +1845,34 @@
    "ITC-123-PERSON",
    "ITC-123-EMPLOYEE",
    "ITC-123-OFFICE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isProperty"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isMoney"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isEmployeeSupplyToEmployerInOfficeOrEmployment"
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-SMALL-SUPPLIER",
@@ -1462,7 +2028,48 @@
    "ITC-123-MUNICIPALITY",
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "isRegulatedTaxiPassengerTransportBusinessInCanada"
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isPlatformArrangedAutomobilePassengerTransportInCanada"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isNonTaxableSupplyPartOfPlatformBusiness"
+       }
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isSightseeingOrSchoolTransportOperation"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isPrescribedExcludedTaxiBusinessOrActivity"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-123-USED-TPP",
@@ -1526,7 +2133,21 @@
    "ITC-123-PERSON",
    "ITC-123-FI",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isFinancialInstitution"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "substantiallyAllConsumptionOrUseInCommercialActivities"
+   }
+  }
  },
  {
   "id": "ITC-141-2",
@@ -1559,7 +2180,21 @@
    "ITC-123-SERVICE",
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isFinancialInstitution"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "substantiallyAllIntendedUseOnAcqImpBringInCommercial"
+   }
+  }
  },
  {
   "id": "ITC-141-3",
@@ -1590,7 +2225,21 @@
    "ITC-123-PERSON",
    "ITC-123-FI",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isFinancialInstitution"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "substantiallyAllConsumptionOrUseInNonCommercialActivities"
+   }
+  }
  },
  {
   "id": "ITC-141-4",
@@ -1623,7 +2272,21 @@
    "ITC-123-SERVICE",
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isFinancialInstitution"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "substantiallyAllIntendedUseOnAcqImpBringInNonCommercial"
+   }
+  }
  },
  {
   "id": "ITC-141-5",
@@ -1682,7 +2345,11 @@
    "ITC-123-SERVICE",
    "ITC-123-IMPORT",
    "ITC-123-PARTICIPATING-PROV"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "realPropertyIncludesResidentialComplexAndNonResidentialPart"
+  }
  },
  {
   "id": "ITC-141.01-1",
@@ -1753,7 +2420,25 @@
    "ITC-123-GOVERNMENT",
    "ITC-123-MUNICIPALITY",
    "ITC-123-TAXABLE-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "receivesNonConsiderationAssistanceFromQualifyingPublicBody"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "assistanceFundsActivityMakingTaxableSuppliesForNoConsideration"
+   }
+  }
  },
  {
   "id": "ITC-141.01-2",
@@ -1789,7 +2474,11 @@
    "ITC-123-CONSIDERATION",
    "ITC-141.01-1.1",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "acquiredImportedOrBroughtInForUseInEndeavour"
+  }
  },
  {
   "id": "ITC-141.01-3",
@@ -1823,7 +2512,11 @@
    "ITC-123-CONSIDERATION",
    "ITC-141.01-1.1",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "consumedOrUsedInCourseOfEndeavour"
+  }
  },
  {
   "id": "ITC-141.01-4",
@@ -1866,7 +2559,39 @@
    "ITC-123-PERSON",
    "ITC-123-IMPORT",
    "ITC-123-PARTICIPATING-PROV"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "makesTaxableSupplyForNoOrNominalConsiderationInEndeavour"
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "fact",
+      "fact": "purposeFacilitatesOtherPersonsPropertyOrService"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "purposeFacilitatesAnyPersonsEndeavour"
+     }
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "inputAcquiredForMakingFreeSupply"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "inputConsumedOrUsedForMakingFreeSupply"
+    }
+   }
+  }
  },
  {
   "id": "ITC-141.01-5",
@@ -1900,7 +2625,21 @@
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-CONSIDERATION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "determiningExtentOfCommercialOrOtherUseInFiscalYear"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s141_02FinancialInstitutionAllocationApplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-141.01-6",
@@ -1939,7 +2678,18 @@
    "ITC-123-IMPORT",
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "otherPartIXProvisionDeemsFactsBasedOnCommercialExtent"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "deemedCircumstanceAndAllOtherRequiredConditionsExist"
+   }
+  }
  },
  {
   "id": "ITC-141.01-7",
@@ -2092,7 +2842,25 @@
    "ITC-123-COMMERCIAL-ACTIVITY",
    "ITC-123-BUSINESS",
    "ITC-123-CAPITAL-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "acquiredImportedOrBroughtInPropertyOrService"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isRegistrantDuringReportingPeriod"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "taxBecomesPayableOrPaidWithoutBecomingPayableInPeriod"
+   }
+  }
  },
  {
   "id": "ITC-169-1.1A",
@@ -2130,7 +2898,11 @@
    "ITC-123-SERVICE",
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-CAPITAL-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther"
+  }
  },
  {
   "id": "ITC-169-1.1B",
@@ -2174,7 +2946,11 @@
    "ITC-123-PERSON",
    "ITC-123-CONSIDERATION",
    "ITC-123-GOODS"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther"
+  }
  },
  {
   "id": "ITC-169-1.1C",
@@ -2220,7 +2996,11 @@
    "ITC-123-SERVICE",
    "ITC-123-CAPITAL-PROPERTY",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther"
+  }
  },
  {
   "id": "ITC-169-2",
@@ -2281,7 +3061,32 @@
    "ITC-123-REPORTING-PERIOD",
    "ITC-123-TAX",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "importsGoodsOfUnregisteredNonResident"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "importedToMakeTaxableCommercialServiceSupplyToNonResident"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "importationTaxPayableOrPaidInPeriod"
+   }
+  }
  },
  {
   "id": "ITC-169-3",
@@ -2312,7 +3117,58 @@
    "ITC-123-TAX",
    "ITC-123-SLFI",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "isSlfi"
+       },
+       "right": {
+        "op": "fact",
+        "fact": "provincialTaxUnderS165_2OrS212_1Payable"
+       }
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isTaxDeemedPaidUnderS171_1Or171_1_2Or206Or208"
+       }
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isPrescribedTaxForS225_2_2Fa"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "itcPermittedUnderS193_1Or2"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isPrescribedAmountForS169_3c"
+    }
+   }
+  }
  },
  {
   "id": "ITC-169-4",
@@ -2347,7 +3203,38 @@
    "ITC-123-SUPPLY",
    "ITC-123-TAX",
    "ITC-123-MINISTER"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "obtainedSufficientDocumentaryEvidenceBeforeFiling"
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "requiredToSelfAssessOrReportSupplyTaxInReturn"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "reportedSelfAssessedSupplyTaxInReturn"
+      }
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-169-5",
@@ -2377,7 +3264,11 @@
    "ITC-123-SUPPLY",
    "ITC-123-TAX",
    "ITC-123-REGISTRANT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "ministerSatisfiedSufficientRecordsAvailableToEstablishParticularsAndTax"
+  }
  },
  {
   "id": "ITC-170-1A",
@@ -2410,7 +3301,28 @@
    "ITC-123-MEMBERSHIP",
    "ITC-123-EXCLUSIVE",
    "ITC-123-BUSINESS"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "supplyOfDiningRecreationalOrSportingClubMembership"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "acquiredExclusivelyForResupplyInOrdinaryCourseOfMembershipBusiness"
+    }
+   }
+  }
  },
  {
   "id": "ITC-170-1A1",
@@ -2446,7 +3358,45 @@
    "ITC-123-SCDE",
    "ITC-123-BUSINESS",
    "ITC-123-EXCLUSIVE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "workSpaceIsPrincipalPlaceOfBusiness"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "workSpaceUsedExclusivelyToEarnBusinessIncome"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "workSpaceUsedRegularlyAndContinuouslyToMeetClients"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-170-1B",
@@ -2487,7 +3437,38 @@
    "ITC-123-CONSIDERATION",
    "ITC-123-FMV",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "registrantMakesFmvTaxableSupplyToIndividualDueInPeriod"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "noItaS6IncomeInclusionEvenIfNothingPayable"
+    }
+   }
+  }
  },
  {
   "id": "ITC-170-1C",
@@ -2523,7 +3504,28 @@
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-CONSIDERATION",
    "ITC-123-FMV"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "leaseLicenceSupplyPrimarilyForPersonalBenefitOfInsiderOrRelated"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "registrantMakesFmvTaxableSupplyToIndividualDueInPeriod"
+    }
+   }
+  }
  },
  {
   "id": "ITC-170-2",
@@ -2558,7 +3560,31 @@
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-COMMERCIAL-ACTIVITY",
    "ITC-123-CONSIDERATION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "qualityNatureOrCostReasonableForCommercialActivities"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "taxCalculatedOnReasonableConsiderationOrValue"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-171-1",
@@ -2601,7 +3627,35 @@
    "ITC-123-COMMERCIAL-ACTIVITY",
    "ITC-123-TAX",
    "ITC-123-BTC-A"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "becomesRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "wasSmallSupplierImmediatelyBefore"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "propertyHeldImmediatelyBeforeForCommercialActivities"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s171_1Applies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-171-2A",
@@ -2666,7 +3720,42 @@
    "ITC-123-COMMERCIAL-ACTIVITY",
    "ITC-123-CONSIDERATION",
    "ITC-123-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "becomesRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "taxBecamePayableBeforeBecomingRegistrant"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "fact",
+      "fact": "forPostRegistrationCommercialServices"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "forPostRegistrationCommercialRentOrRoyaltyPeriod"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s171_1Applies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-171-2B",
@@ -2715,7 +3804,42 @@
    "ITC-123-SERVICE",
    "ITC-123-SUPPLY",
    "ITC-123-CONSIDERATION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "becomesRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "taxBecomesPayableAfterBecomingRegistrant"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "fact",
+      "fact": "forPreRegistrationServices"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "forPreRegistrationRentOrRoyaltyPeriod"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s171_1Applies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-171-3",
@@ -2766,7 +3890,45 @@
    "ITC-123-FMV",
    "ITC-123-SALE",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "ceasesToBeRegistrant"
+     },
+     "right": {
+      "op": "or",
+      "left": {
+       "op": "fact",
+       "fact": "nonCapitalPropertyHeldImmediatelyBeforeForCommercialActivities"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "capitalPropertyUsedImmediatelyBeforeInCommercialActivities"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s171_1Applies"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "directSellerProvisionAppliedEarlierToProperty"
+    }
+   }
+  }
  },
  {
   "id": "ITC-171-4A",
@@ -2794,7 +3956,49 @@
    "ITC-123-SUPPLY",
    "ITC-123-CONSIDERATION",
    "ITC-123-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "engagedInCommercialActivities"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "ceasesToBeRegistrant"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "taxBecomesPayableAfterCessation"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "fact",
+      "fact": "forPreCessationCommercialServices"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "forPreCessationCommercialRentOrRoyaltyPeriod"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s171_1Applies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-171-4B",
@@ -2821,7 +4025,35 @@
    "ITC-123-SERVICE",
    "ITC-123-SUPPLY",
    "ITC-123-CONSIDERATION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "engagedInCommercialActivities"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "ceasesToBeRegistrant"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "priorItcClaimedForPostCessationServicesOrRentRoyaltyPeriod"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s171_1Applies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-171-5",
@@ -2879,7 +4111,32 @@
    "ITC-123-PROPERTY",
    "ITC-123-PERSON",
    "ITC-123-REGISTRANT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "s171_1Applies"
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "ceasesToBeRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "propertyHeldImmediatelyBeforeCessation"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "directSellerProvisionAppliedEarlierToProperty"
+    }
+   }
+  }
  },
  {
   "id": "ITC-171.1-1",
@@ -2921,7 +4178,28 @@
    "ITC-123-REAL-PROPERTY",
    "ITC-123-REGISTRANT",
    "ITC-123-BUSINESS"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isSmallSupplier"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "registrationAppliesToOtherCommercialActivities"
+    }
+   }
+  }
  },
  {
   "id": "ITC-171.1-2A",
@@ -2965,7 +4243,25 @@
    "ITC-123-CAPITAL-PROPERTY",
    "ITC-123-TAX",
    "ITC-123-BTC-A"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "registrationBeginsToApplyToOtherCommercialActivities"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities"
+   }
+  }
  },
  {
   "id": "ITC-171.1-2B",
@@ -2992,7 +4288,25 @@
    "ITC-123-SERVICE",
    "ITC-123-PROPERTY",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "registrationBeginsToApplyToOtherCommercialActivities"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "preExpansionTaxForPostExpansionServicesOrRentInOtherActivities"
+   }
+  }
  },
  {
   "id": "ITC-171.1-3A",
@@ -3035,7 +4349,25 @@
    "ITC-123-FMV",
    "ITC-123-SALE",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "registrationCeasesToApplyToOtherCommercialActivities"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities"
+   }
+  }
  },
  {
   "id": "ITC-171.1-3B",
@@ -3062,7 +4394,25 @@
    "ITC-123-SERVICE",
    "ITC-123-PROPERTY",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "registrationCeasesToApplyToOtherCommercialActivities"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "postCessationTaxForPreCessationServicesOrRentInOtherActivities"
+   }
+  }
  },
  {
   "id": "ITC-171.1-3C",
@@ -3090,7 +4440,25 @@
    "ITC-123-SERVICE",
    "ITC-123-PROPERTY",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "registrationCeasesToApplyToOtherCommercialActivities"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "priorItcClaimedForPostCessationServicesOrLeaseInOtherActivities"
+   }
+  }
  },
  {
   "id": "ITC-172-1",
@@ -3134,7 +4502,38 @@
    "ITC-123-FMV",
    "ITC-123-EXEMPT-SUPPLY",
    "ITC-123-TAX"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isIndividualRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "appropriatesNonCapitalCommercialPropOrServiceForPersonalUse"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s170BarredItcOnLastAcqOrImp"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s173AppliesToAppropriatedPropertyOrService"
+    }
+   }
+  }
  },
  {
   "id": "ITC-172-2",
@@ -3182,7 +4581,38 @@
    "ITC-123-FMV",
    "ITC-123-EXEMPT-SUPPLY",
    "ITC-123-TAX"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isEntityRegistrantCorpPartnerTrustCharityPubInstOrNpo"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "appropriatesNonCapitalCommercialPropOrServiceForInsiderNonFmv"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s170BarredItcOnLastAcqOrImp"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s173AppliesToAppropriatedPropertyOrService"
+    }
+   }
+  }
  },
  {
   "id": "ITC-172-3",
@@ -3219,7 +4649,18 @@
    "ITC-123-SERVICE",
    "ITC-123-REGISTRANT",
    "ITC-123-PERSON"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "s170BarredItcOnLastAcqOrImp"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "s173AppliesToAppropriatedPropertyOrService"
+   }
+  }
  },
  {
   "id": "ITC-173-1C",
@@ -3268,7 +4709,42 @@
    "ITC-123-COMMERCIAL-ACTIVITY",
    "ITC-123-IMPORT",
    "ITC-123-PARTICIPATING-PROV"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "fact",
+      "fact": "givesRiseToItaS6_1aeklOrS15_1Benefit"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "automobileReimbursementReducesS6OrS15Benefit"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s173_2ElectionInEffect"
+    }
+   }
+  }
  },
  {
   "id": "ITC-173-1D-CONS",
@@ -3322,7 +4798,42 @@
    "ITC-123-EXCLUSIVE",
    "ITC-123-COMMERCIAL-ACTIVITY",
    "ITC-123-FI"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "fact",
+      "fact": "givesRiseToItaS6_1aeklOrS15_1Benefit"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "automobileReimbursementReducesS6OrS15Benefit"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s173_1dExclusionIToIVApplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-173-1D-AUTO",
@@ -3356,7 +4867,28 @@
    "ITC-123-EMPLOYEE",
    "ITC-123-REGISTRANT",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "benefitIsOrWouldBeItaS6_1kOrL"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s173_1dExclusionIToIVApplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-173-1D-NONPART",
@@ -3411,7 +4943,41 @@
    "ITC-123-TAX",
    "ITC-123-CONSIDERATION",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "benefitIsOrWouldBeItaS6_1kOrL"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isParticipatingProvinceBenefitUnderS173_1dviBI"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s173_1dExclusionIToIVApplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-173-1D-PART",
@@ -3457,7 +5023,45 @@
    "ITC-123-PRESCRIBED",
    "ITC-123-TAX-RATE",
    "ITC-123-CONSIDERATION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "benefitIsOrWouldBeItaS6_1kOrL"
+      }
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "fact",
+      "fact": "s6_1aOrEWithLastEstablishmentInParticipatingProvince"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "s15_1WithYearEndResidenceInParticipatingProvince"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s173_1dExclusionIToIVApplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-173-1D-TIME",
@@ -3490,7 +5094,59 @@
    "ITC-123-INDIVIDUAL",
    "ITC-123-PROPERTY",
    "ITC-123-SERVICE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s173_1dExclusionIToIVApplies"
+     }
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isOrWouldBeItaS15_1ShareholderBenefit"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "deemedCollectedOnLastDayOfRegistrantsTaxYear"
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isOrWouldBeItaS15_1ShareholderBenefit"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "deemedCollectedOnLastDayOfFollowingFebruary"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-173-2",
@@ -3513,7 +5169,42 @@
    "ITC-123-FI",
    "ITC-123-PASSENGER-VEHICLE",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isFinancialInstitution"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "leasedVehicleOrAircraftUsedOtherwiseThanPrimarilyCommercial"
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isFinancialInstitution"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "purchasedOrLeasedPassengerVehicleOrAircraft"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-173-3A",
@@ -3556,7 +5247,11 @@
    "ITC-123-PROPERTY",
    "ITC-123-EXCLUSIVE",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "s173_2ElectionBecomesEffectiveInPeriod"
+  }
  },
  {
   "id": "ITC-173-3B1",
@@ -3588,7 +5283,18 @@
    "ITC-123-REPORTING-PERIOD",
    "ITC-123-TAX",
    "ITC-123-CONSIDERATION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "s173_2ElectionBecomesEffectiveInPeriod"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "propertyLastSuppliedByLease"
+   }
+  }
  },
  {
   "id": "ITC-173-3B2",
@@ -3610,7 +5316,25 @@
    "ITC-123-TAX",
    "ITC-123-REGISTRANT",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "s173_2ElectionBecomesEffectiveInPeriod"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "propertyLastSuppliedByLease"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "postEffectiveLeaseTaxPreviouslyClaimedAsItc"
+   }
+  }
  },
  {
   "id": "ITC-173-3C1",
@@ -3654,7 +5378,32 @@
    "ITC-123-IMPROVEMENT",
    "ITC-123-IMPORT",
    "ITC-123-PARTICIPATING-PROV"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "s173_2ElectionBecomesEffectiveInPeriod"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isFinancialInstitution"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "propertyLastSuppliedBySale"
+    }
+   },
+   "right": {
+    "op": "costLe",
+    "value": 50000
+   }
+  }
  },
  {
   "id": "ITC-173-3C2",
@@ -3683,7 +5432,39 @@
    "ITC-123-REGISTRANT",
    "ITC-123-FI",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "s173_2ElectionBecomesEffectiveInPeriod"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "isFinancialInstitution"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "propertyLastSuppliedBySale"
+     }
+    },
+    "right": {
+     "op": "costLe",
+     "value": 50000
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "acquisitionOrImprovementTaxPreviouslyClaimedAsItc"
+   }
+  }
  },
  {
   "id": "ITC-173-3D",
@@ -3718,7 +5499,18 @@
    "ITC-123-IMPORT",
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-SERVICE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "s173_2ElectionBecomesEffectiveInPeriod"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "taxRelatesToPostEffectiveOperatingPropertyOrServices"
+   }
+  }
  },
  {
   "id": "ITC-173-3E",
@@ -3740,7 +5532,18 @@
    "ITC-123-TAX",
    "ITC-123-REGISTRANT",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "s173_2ElectionBecomesEffectiveInPeriod"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "postEffectiveOperatingTaxPreviouslyClaimedAsItc"
+   }
+  }
  },
  {
   "id": "ITC-173-4",
@@ -3826,7 +5629,52 @@
    "ITC-123-TAX",
    "ITC-123-PRESCRIBED",
    "ITC-123-PARTICIPATING-PROV"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "allowanceDeductibleOrWouldBeUnderIta"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isItaS6_1bvToVii1AllowanceType"
+      }
+     },
+     "right": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "payerConsideredAllowanceReasonableAtPayment"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "reasonableForPayerToHaveSoConsidered"
+      }
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "prescribedParticipatingProvinceAllowanceCircumstances"
+    }
+   }
+  }
  },
  {
   "id": "ITC-174-PART",
@@ -3885,7 +5733,49 @@
    "ITC-123-TAX",
    "ITC-123-PRESCRIBED",
    "ITC-123-PARTICIPATING-PROV"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "allowanceDeductibleOrWouldBeUnderIta"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isItaS6_1bvToVii1AllowanceType"
+      }
+     },
+     "right": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "payerConsideredAllowanceReasonableAtPayment"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "reasonableForPayerToHaveSoConsidered"
+      }
+     }
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "prescribedParticipatingProvinceAllowanceCircumstances"
+   }
+  }
  },
  {
   "id": "ITC-175-1",
@@ -3956,7 +5846,21 @@
    "ITC-123-AMOUNT",
    "ITC-123-SUPPLY",
    "ITC-123-PROVINCE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "workerPaidTaxOnInputForPersonsActivitiesAndReimbursed"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s175_2PartnershipReturnFilingExclusionApplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-175-2",
@@ -3988,7 +5892,25 @@
    "ITC-123-IMPORT",
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-MINISTER"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "reimbursementForPartnershipMemberInput"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "s272_1_2bAppliesToInput"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "reimbursementPaidAfterMemberFiledS238ReturnClaimingItc"
+   }
+  }
  },
  {
   "id": "ITC-175.1-C",
@@ -4016,7 +5938,25 @@
    "ITC-123-REGISTRANT",
    "ITC-123-AMOUNT",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "paysWarrantyReimbursementWithWrittenTaxIndication"
+   }
+  }
  },
  {
   "id": "ITC-175.1-D",
@@ -4049,7 +5989,18 @@
    "ITC-123-TAX",
    "ITC-123-SUPPLY",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "beneficiaryIsRegistrantEntitledToItcOrDivVIRebate"
+   }
+  }
  },
  {
   "id": "ITC-176-1-NONPART",
@@ -4136,7 +6087,45 @@
    "ITC-123-COMMERCIAL-ACTIVITY",
    "ITC-123-CONSIDERATION",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isRegistrant"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "considerationAtLeastRegistrantsChargePlusTax"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s167BusinessAssetElectionApplies"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "supplyMadeInParticipatingProvince"
+    }
+   }
+  }
  },
  {
   "id": "ITC-176-1-PART",
@@ -4217,7 +6206,42 @@
    "ITC-123-AMOUNT",
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-TAX-RATE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isRegistrant"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "considerationAtLeastRegistrantsChargePlusTax"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s167BusinessAssetElectionApplies"
+     }
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "supplyMadeInParticipatingProvince"
+   }
+  }
  },
  {
   "id": "ITC-176-2",
@@ -4259,7 +6283,18 @@
    "ITC-123-CONSIDERATION",
    "ITC-123-FMV",
    "ITC-123-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "supplierAndRegistrantNotAtArmsLength"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "considerationExceedsFmvAtOwnershipTransfer"
+   }
+  }
  },
  {
   "id": "ITC-177-1D",
@@ -4299,7 +6334,39 @@
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-SERVICE",
    "ITC-123-IMPORT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "registrantAgentActsInCommercialActivity"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "principalIsRegistrant"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "propertyLastUsedOrAcquiredInS141_01Endeavour"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "principalAndAgentJointlyElectInWriting"
+   }
+  }
  },
  {
   "id": "ITC-177-1E",
@@ -4343,7 +6410,42 @@
    "ITC-123-RECIPIENT",
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-SERVICE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "registrantAgentActsInCommercialActivity"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "principalIsRegistrant"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "propertyLastUsedOrAcquiredInS141_01Endeavour"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "principalAndAgentJointlyElectInWriting"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-177-1.1A",
@@ -4384,7 +6486,18 @@
    "ITC-123-PRESCRIBED",
    "ITC-123-AMOUNT",
    "ITC-123-CONSIDERATION"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "registrantActsAsNonAuctionAgentForTaxCollectingSupplierNon177_1d"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "jointS177_1_1ElectionInPrescribedForm"
+   }
+  }
  },
  {
   "id": "ITC-177-1.1B",
@@ -4407,7 +6520,11 @@
    "ITC-123-TAX",
    "ITC-123-AMOUNT",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "jointS177_1_1ElectionInPrescribedForm"
+  }
  },
  {
   "id": "ITC-177-1.11",
@@ -4437,7 +6554,11 @@
    "ITC-123-CONSIDERATION",
    "ITC-123-TAX",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "registrantActsAsBillingAgentChargingAndCollectingWithoutSupplyAgency"
+  }
  },
  {
   "id": "ITC-177-1.12",
@@ -4467,7 +6588,18 @@
    "ITC-123-SUPPLIER",
    "ITC-123-PRESCRIBED",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "jointS177_1_1ElectionInPrescribedForm"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "jointS177_1_12RevocationInPrescribedFormWithEffectiveDate"
+   }
+  }
  },
  {
   "id": "ITC-177-1.2",
@@ -4516,7 +6648,21 @@
    "ITC-123-RECIPIENT",
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-SERVICE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "registrantActsAsAuctioneerAndAgentInCommercialActivityForTppAuction"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s177_1_3PrescribedAuctionElectionApplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-177-1.3",
@@ -4550,7 +6696,25 @@
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-CONSIDERATION",
    "ITC-123-SERVICE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "auctionSupplyOfPrescribedPropertyForRegistrantOtherwiseTaxable"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "jointS177_1_3AuctionElectionInPrescribedForm"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "substantiallyAllDayAuctionConsiderationFromElectedPrescribedProp"
+   }
+  }
  },
  {
   "id": "ITC-177-2",
@@ -4612,7 +6776,11 @@
    "ITC-123-PROPERTY",
    "ITC-123-RECIPIENT",
    "ITC-123-SERVICE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "prescribedRegistrantInCommercialActivitySuppliesArtistIppOnBehalfOfOther"
+  }
  },
  {
   "id": "ITC-177.1-SOC",
@@ -4686,7 +6854,18 @@
    "ITC-123-CONSIDERATION",
    "ITC-123-TAX",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "collectingBodyOrCollectiveSocietyMakesTaxableSupplyToEligibleRecipient"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "supplyIncludesCopyrightActS82LevyCollectionOrDistribution"
+   }
+  }
  },
  {
   "id": "ITC-178.7-1",
@@ -4709,7 +6888,28 @@
    "ITC-123-PUBLIC-SECTOR-BODY",
    "ITC-123-GOVERNMENT",
    "ITC-123-MUNICIPALITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isService"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isDisabilityCareEmploymentTrainingPlacementOrInstructionService"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "recipientIsPublicSectorBodyOrGovBoard"
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-178.7-2",
@@ -4733,7 +6933,25 @@
    "ITC-123-INDIVIDUAL",
    "ITC-123-SUPPLY",
    "ITC-178.7-1"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isCharity"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "mainPurposeIsDisabilityEmploymentTrainingPlacementOrInstruction"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "regularlySuppliesSpecifiedServicesPerformedByIndividualsWithDisabilities"
+   }
+  }
  },
  {
   "id": "ITC-178.7-3",
@@ -4760,7 +6978,35 @@
    "ITC-123-CHARITY",
    "ITC-123-MINISTER",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "charityAppliedUnderS178_7_2"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "ministerSatisfiedS178_7_2ConditionsMet"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "hadPriorVoluntaryRevocationUnderS178_7_4"
+     },
+     "right": {
+      "op": "daysLe",
+      "value": 365
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-178.7-4",
@@ -4787,7 +7033,25 @@
    "ITC-123-MINISTER",
    "ITC-123-CHARITY",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "ministerSatisfiedS178_7_2ConditionsNoLongerMet"
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "charityRequestsRevocationInWriting"
+    },
+    "right": {
+     "op": "daysGt",
+     "value": 365
+    }
+   }
+  }
  },
  {
   "id": "ITC-178.8-1",
@@ -4862,7 +7126,38 @@
    "ITC-123-IMPORT",
    "ITC-123-AMOUNT",
    "ITC-123-TAX"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "recipientOfSpecifiedSupplyMadeOutsideCanada"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "recipientSuppliedGoodsOutsideCanadaBeforeRelease"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "goodsImportedForRecipientConsumptionUseOrSupply"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s178_8_4Or7Or8Or9DisappliesS178_8_2"
+    }
+   }
+  }
  },
  {
   "id": "ITC-178.8-3",
@@ -4891,7 +7186,32 @@
    "ITC-123-TAX",
    "ITC-123-PRESCRIBED",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "makesTaxableSpecifiedSupplyOutsideCanadaToConstructiveImporter"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "divIIITaxPaidOrPayableByRegistrantAbsentS178_8_2"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "partiesAgreeInPrescribedFormForS178_8_4"
+   }
+  }
  },
  {
   "id": "ITC-178.8-4A",
@@ -4926,7 +7246,21 @@
    "ITC-123-RELEASE",
    "ITC-123-AMOUNT",
    "ITC-123-TAX"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "s178_8_3AgreementInEffect"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s178_8_5AgreementInEffect"
+    }
+   }
+  }
  },
  {
   "id": "ITC-178.8-4B",
@@ -4983,7 +7317,31 @@
    "ITC-123-REGISTRANT",
    "ITC-123-TAX",
    "ITC-123-GOODS"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "s178_8_3AgreementInEffect"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s178_8_5AgreementInEffect"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s155_1NonArmsLengthFmvRuleApplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-178.8-4CD",
@@ -5025,7 +7383,21 @@
    "ITC-123-AMOUNT",
    "ITC-123-TAX",
    "ITC-123-PERSON"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "s178_8_3AgreementInEffect"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s178_8_5AgreementInEffect"
+    }
+   }
+  }
  },
  {
   "id": "ITC-178.8-5",
@@ -5050,7 +7422,28 @@
    "ITC-123-IMPORT",
    "ITC-123-AMOUNT",
    "ITC-123-TAX"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "deemedImporterUnderS178_8_2"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "specifiedImporterIdentifiedUnderCustomsActS32AndPaidDivIIITax"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s263_01WouldBarRebateToConstructiveImporter"
+    }
+   }
+  }
  },
  {
   "id": "ITC-178.8-6",
@@ -5079,7 +7472,11 @@
    "ITC-123-AMOUNT",
    "ITC-123-GOODS",
    "ITC-123-TAX"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "s263_01WouldBarRebateToConstructiveImporter"
+  }
  },
  {
   "id": "ITC-178.8-7AB",
@@ -5114,7 +7511,28 @@
    "ITC-123-PERSON",
    "ITC-123-IMPORT",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "s178_8_5AgreementInEffect"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s178_8_3AgreementInEffect"
+     }
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "specifiedImporterIssuesTaxAdjustmentNoteWithinReasonableTime"
+   }
+  }
  },
  {
   "id": "ITC-178.8-7C",
@@ -5164,7 +7582,28 @@
    "ITC-123-PROPERTY",
    "ITC-123-GOODS",
    "ITC-123-REGISTRANT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "s178_8_5AgreementInEffect"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s178_8_3AgreementInEffect"
+     }
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "constructiveImporterReceivesTaxAdjustmentNote"
+   }
+  }
  },
  {
   "id": "ITC-178.8-8",
@@ -5288,7 +7727,18 @@
    "ITC-123-TAX",
    "ITC-123-SUPPLY",
    "ITC-123-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "s169_2AppliesToImportedGoods"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "s180OrS211_23_1ciDeemsTaxPaidEqualToDivIIITax"
+   }
+  }
  },
  {
   "id": "ITC-178.8-10",
@@ -5325,7 +7775,11 @@
    "ITC-123-MINISTER",
    "ITC-123-ASSESSMENT",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "s178_8_3AgreementEnteredForPreviousImportation"
+  }
  },
  {
   "id": "ITC-180",
@@ -5373,7 +7827,39 @@
    "ITC-123-MINISTER",
    "ITC-123-EXCLUSIVE",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "nonResidentNotRegisteredUnderSubdivD"
+     },
+     "right": {
+      "op": "or",
+      "left": {
+       "op": "fact",
+       "fact": "nonResidentDeliversOrMakesTppAvailableInCanadaBeforeUse"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "nonResidentTransfersPossessionToRegistrantForCommercialService"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "nonResidentPaidDivIIIOrS179_1Tax"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "nonResidentProvidesSatisfactoryTaxPaymentEvidence"
+   }
+  }
  },
  {
   "id": "ITC-180.01",
@@ -5402,7 +7888,11 @@
    "ITC-123-PERSON",
    "ITC-123-TAX",
    "ITC-123-NON-RESIDENT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "particularPersonDeemedUnderS180dToHavePaidNonResidentTax"
+  }
  },
  {
   "id": "ITC-199-1",
@@ -5447,7 +7937,32 @@
    "ITC-123-PRESCRIBED",
    "ITC-123-PASSENGER-VEHICLE",
    "ITC-123-INDIVIDUAL"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "isFinancialInstitution"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isPrescribedRegistrantForS199"
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isIndividualOrPartnershipRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isPassengerVehicleOrAircraft"
+    }
+   }
+  }
  },
  {
   "id": "ITC-199-2A",
@@ -5482,7 +7997,38 @@
    "ITC-123-PROPERTY",
    "ITC-123-REPORTING-PERIOD",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "s199_1ExcludesProperty"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "capitalPersonalPropertyAcqImpOrBroughtIn"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "acquiredImportedOrBroughtInPrimarilyForCommercialUse"
+    }
+   }
+  }
  },
  {
   "id": "ITC-199-2B",
@@ -5512,7 +8058,35 @@
    "ITC-123-PROPERTY",
    "ITC-123-COMMERCIAL-ACTIVITY",
    "ITC-123-EXCLUSIVE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "s199_1ExcludesProperty"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "capitalPersonalPropertyAcqImpOrBroughtIn"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "acquiredImportedOrBroughtInPrimarilyForCommercialUse"
+   }
+  }
  },
  {
   "id": "ITC-199-3",
@@ -5557,7 +8131,45 @@
    "ITC-123-EXEMPT-SUPPLY",
    "ITC-123-TAX",
    "ITC-123-BTC-A"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isRegistrant"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "s199_1ExcludesProperty"
+       }
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "capitalPersonalPropLastAcqNotPrimarilyForCommercialUse"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "beginsToUsePrimarilyInCommercialActivities"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "becomesRegistrantAtParticularTime"
+    }
+   }
+  }
  },
  {
   "id": "ITC-199-4",
@@ -5591,7 +8203,38 @@
    "ITC-123-CAPITAL-PROPERTY",
    "ITC-123-TAX",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "s199_1ExcludesProperty"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "improvementToCapitalPersonalProperty"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "capitalPropertyUsedPrimarilyInCommercialWhenTaxPayable"
+    }
+   }
+  }
  },
  {
   "id": "ITC-199-5",
@@ -5621,7 +8264,18 @@
    "ITC-123-CAPITAL-PROPERTY",
    "ITC-123-BUSINESS",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isIndividualRegistrant"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "usesCapitalMusicalInstrumentInEmploymentOrPartnershipBusiness"
+   }
+  }
  },
  {
   "id": "ITC-201",
@@ -5690,7 +8344,18 @@
    "ITC-123-PROVINCE",
    "ITC-123-CONSIDERATION",
    "ITC-123-IMPROVEMENT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "passengerVehicleAcqImpOrBroughtInAsCapitalPropInCommercial"
+   }
+  }
  },
  {
   "id": "ITC-202-1",
@@ -5732,7 +8397,18 @@
    "ITC-123-AMOUNT",
    "ITC-123-TAX",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "passengerVehicleImprovementPushesCostAboveItaS13_7Ceiling"
+   }
+  }
  },
  {
   "id": "ITC-202-2",
@@ -5768,7 +8444,38 @@
    "ITC-123-TAX",
    "ITC-123-EXCLUSIVE",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isIndividualOrPartnershipRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isCapitalPassengerVehicleOrAircraft"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isTaxDeemedPayableUnderS202_4"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "acquiredImportedOrBroughtInExclusivelyForCommercialUse"
+    }
+   }
+  }
  },
  {
   "id": "ITC-202-3",
@@ -5804,7 +8511,28 @@
    "ITC-123-TAX",
    "ITC-123-EXCLUSIVE",
    "ITC-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isIndividualOrPartnershipRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "improvementToCapitalPassengerVehicleOrAircraft"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "usedExclusivelyInCommercialThroughoutPeriodUntilImprovementTax"
+    }
+   }
+  }
  },
  {
   "id": "ITC-202-4A",
@@ -5878,7 +8606,52 @@
    "ITC-123-TAX",
    "ITC-123-TAXATION-YEAR",
    "ITC-123-AMOUNT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "isIndividualOrPartnershipRegistrant"
+       },
+       "right": {
+        "op": "fact",
+        "fact": "isCapitalPassengerVehicleOrAircraft"
+       }
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "acquiredImportedOrBroughtInExclusivelyForCommercialUse"
+       }
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "gstOnlyTaxAppliesUnderS202_4Ai"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "itaS6_1eOrS15_1BenefitIncludedInIndivIncome"
+     }
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "onLastDayOfTaxationYearEndingAfterAcquisition"
+   }
+  }
  },
  {
   "id": "ITC-202-4B",
@@ -5945,7 +8718,42 @@
    "ITC-123-AMOUNT",
    "ITC-123-TAX-RATE",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isIndividualOrPartnershipRegistrant"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "isCapitalPassengerVehicleOrAircraft"
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "acquiredImportedOrBroughtInExclusivelyForCommercialUse"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "onLastDayOfTaxationYearEndingAfterAcquisition"
+   }
+  }
  },
  {
   "id": "ITC-202-4-NIL",
@@ -5989,7 +8797,11 @@
    "ITC-123-INDIVIDUAL",
    "ITC-123-TAXATION-YEAR",
    "ITC-123-REGISTRANT"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "itaS6_1eOrS15_1BenefitIncludedInIndivIncome"
+  }
  },
  {
   "id": "ITC-202-5",
@@ -6025,7 +8837,18 @@
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-PASSENGER-VEHICLE",
    "ITC-123-TAX"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "deemedUnderS203ToHaveMadeTaxableSupplyOfVehicleOrAircraft"
+   }
+  }
  },
  {
   "id": "ITC-225.1-1",
@@ -6049,7 +8872,51 @@
    "ITC-123-SALE",
    "ITC-123-REAL-PROPERTY",
    "ITC-123-CAPITAL-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isTaxableSupply"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isSaleOfRealOrCapitalProperty"
+       }
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isDeemedSupplyUnderS175_1Or181_1Or183_5To6"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isSupplyUnderS172_2OrS173_1"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isAgentDeemedSupplyUnderS177_1Or1_2"
+    }
+   }
+  }
  },
  {
   "id": "ITC-225.1-2",
@@ -6188,7 +9055,38 @@
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-IMPROVEMENT",
    "ITC-123-PROPERTY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isCharity"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "charityDesignatedUnderS178_7"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "charityS225_1_6OptOutElectionInEffect"
+    }
+   }
+  }
  },
  {
   "id": "ITC-225.1-3",
@@ -6216,7 +9114,18 @@
    "ITC-123-AMOUNT",
    "ITC-123-REPORTING-PERIOD",
    "ITC-123-CHARITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isCharity"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "amountAlreadyIncludedInS225_1_2AForPrecedingPeriod"
+   }
+  }
  },
  {
   "id": "ITC-225.1-4",
@@ -6252,7 +9161,59 @@
    "ITC-123-CHARITY",
    "ITC-123-MINISTER",
    "ITC-123-MONTH"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isCharity"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "amountAlreadyClaimedInS225_1_2BForPrecedingPeriod"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "priorDisentitlementSolelyForS169_4BeforeFiling"
+     },
+     "right": {
+      "op": "or",
+      "left": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "claimingWithoutMinisterialDisallowance"
+       }
+      },
+      "right": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "reportedPriorErrorInWritingAtOrBeforeFiling"
+       },
+       "right": {
+        "op": "or",
+        "left": {
+         "op": "fact",
+         "fact": "reportedAtLeast3MonthsBeforeS298_1Expiry"
+        },
+        "right": {
+         "op": "fact",
+         "fact": "paidAmountAndInterestAtOrBeforeFiling"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
  },
  {
   "id": "ITC-225.1-4.1",
@@ -6282,7 +9243,25 @@
    "ITC-123-CHARITY",
    "ITC-123-CREDIT-NOTE",
    "ITC-123-DEBIT-NOTE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isCharity"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "includedInS232_3CreditOrDebitNoteBeforePeriodEnd"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "otherwiseRebatedRefundedRemittedOrRecoveredBeforePeriodEnd"
+    }
+   }
+  }
  },
  {
   "id": "ITC-225.1-5",
@@ -6337,7 +9316,25 @@
    "ITC-123-BUSINESS",
    "ITC-123-TAXABLE-SUPPLY",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isCharity"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "makesSuppliesOutsideCanadaOrZeroRatedInOrdinaryBusiness"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "substantiallyAllSuppliesAreTaxableSupplies"
+    }
+   }
+  }
  },
  {
   "id": "ITC-225.1-7",
@@ -6360,7 +9357,18 @@
    "ITC-123-REPORTING-PERIOD",
    "ITC-123-FISCAL-YEAR",
    "ITC-123-FISCAL-QUARTER"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isCharity"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "makesS225_1_6OptOutElection"
+   }
+  }
  },
  {
   "id": "ITC-225.1-8",
@@ -6388,7 +9396,32 @@
    "ITC-123-REPORTING-PERIOD",
    "ITC-123-PRESCRIBED",
    "ITC-123-MINISTER"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isCharity"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "charityS225_1_6OptOutElectionInEffect"
+     }
+    },
+    "right": {
+     "op": "completedYearsGe",
+     "value": 1
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "filesPrescribedRevocationNoticeByLastPeriodReturnDueDate"
+   }
+  }
  },
  {
   "id": "ITC-225.1-9",
@@ -6419,7 +9452,28 @@
    "ITC-123-AMOUNT",
    "ITC-225.1-1",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "charityS225_1_6OptOutElectionBecomesEffective"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "unclaimedPreElectionItcOrSpecifiedSupplyDeduction"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "entitledToIncludeInS225_1_2BForPreElectionPeriod"
+    }
+   }
+  }
  },
  {
   "id": "ITC-225.1-10",
@@ -6447,7 +9501,18 @@
    "ITC-123-CHARITY",
    "ITC-123-PRESCRIBED",
    "ITC-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isCharity"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isPrescribedPersonForS259_12DuringPeriod"
+   }
+  }
  },
  {
   "id": "ITC-225.1-11",
@@ -6522,7 +9587,18 @@
   "amounts": [],
   "defLinks": [
    "ITC-123-CHARITY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isCharity"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "charityDesignatedUnderS178_7"
+   }
+  }
  },
  {
   "id": "ITC-225.2-1",
@@ -6546,7 +9622,18 @@
    "ITC-123-TAXATION-YEAR",
    "ITC-123-LFI",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isLfiS149_1aItoXDuringTaxationYear"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isPrescribedFiThroughoutReportingPeriod"
+   }
+  }
  },
  {
   "id": "ITC-225.2-2",
@@ -6633,7 +9720,11 @@
    "ITC-123-EMPLOYEE",
    "ITC-123-FINANCIAL-SERVICE",
    "ITC-123-TAX-RATE"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "isSlfiOfPrescribedClass"
+  }
  },
  {
   "id": "ITC-225.2-3",
@@ -6668,7 +9759,11 @@
    "ITC-123-PARTICIPATING-PROV",
    "ITC-123-SUPPLY",
    "ITC-141.01-1"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "determiningS225_2_2SamAdjustmentOfSlfi"
+  }
  },
  {
   "id": "ITC-225.2-4",
@@ -6692,7 +9787,35 @@
    "ITC-123-SLFI",
    "ITC-123-FI",
    "ITC-123-SUPPLY"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isSlfi"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "otherPersonIsPrescribedPersonOrClassForS225_2_4"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "jointS150ElectionInEffectWithOtherPerson"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "s225_2_4ElectionInPrescribedForm"
+   }
+  }
  },
  {
   "id": "ITC-225.2-6",
@@ -6714,7 +9837,11 @@
    "ITC-123-PERSON",
    "ITC-123-FI",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "fact",
+   "fact": "s225_2_4ElectionMadeBySlfi"
+  }
  },
  {
   "id": "ITC-225.2-6.1",
@@ -6740,7 +9867,25 @@
   "defLinks": [
    "ITC-123-SLFI",
    "ITC-123-PRESCRIBED"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "s225_2_4ElectionMadeBySlfi"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "s225_2_6_1RevocationInPrescribedForm"
+    }
+   },
+   "right": {
+    "op": "daysGe",
+    "value": 365
+   }
+  }
  },
  {
   "id": "ITC-225.2-6.2",
@@ -6761,7 +9906,18 @@
    "ITC-123-SUPPLY",
    "ITC-123-FI",
    "ITC-123-MINISTER"
-  ]
+  ],
+  "etaItcCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "s225_2_4ElectionMadeBySlfi"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "suppliesMadeByAnotherSlfi"
+   }
+  }
  },
  {
   "id": "ITC-225.2-7",

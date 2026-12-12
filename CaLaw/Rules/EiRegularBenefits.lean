@@ -86,6 +86,7 @@ def rule_EIA_7_1 : Rule := {
   ]
   overrides := []
   quote := "Unemployment benefits are payable as provided in this Part to an insured person who qualifies to receive them."
+  eiCond := some (EiCond.and (EiCond.fact .isInsuredPerson) (EiCond.fact .qualifiesUnderSection7Or7_1))
 }
 
 def rule_EIA_7_2 : Rule := {
@@ -106,6 +107,7 @@ def rule_EIA_7_2 : Rule := {
     ("420 required hours at >13% regional unemployment", ⟨420, 1⟩),
   ]
   defLinks := ["EIA-6-1-QP"]
+  eiCond := some (EiCond.and (EiCond.and (EiCond.fact .isInsuredPerson) (EiCond.fact .hadInterruptionOfEarnings)) (EiCond.meetsRegionalHoursTable))
 }
 
 def rule_EIA_7_6 : Rule := {
@@ -122,6 +124,7 @@ def rule_EIA_7_6 : Rule := {
     { kind := .exception, target := "7(2)", targetEncoded := true, words := "An insured person is not qualified to receive benefits if it is jointly determined", note := "Disqualifies an otherwise qualified insured person pending exhaustion of U.S. benefit rights under the 1942 Agreement." },
   ]
   quote := "An insured person is not qualified to receive benefits if it is jointly determined that the insured person must first exhaust or end benefit rights under the laws of another jurisdiction,"
+  eiCond := some (EiCond.fact .canadaUsArticleVIDeterminationRequiresOtherRights)
 }
 
 def rule_EIA_7_1_1 : Rule := {
@@ -144,6 +147,7 @@ def rule_EIA_7_1_1 : Rule := {
     ("1400 maximum required hours (subsequent violation at <=6%)", ⟨1400, 1⟩),
   ]
   defLinks := ["EIA-6-1-INIT"]
+  eiCond := some (EiCond.and (EiCond.fact .isInsuredPerson) (EiCond.violationWithinWeeks 260))
 }
 
 def rule_EIA_8_1 : Rule := {
@@ -179,6 +183,7 @@ def rule_EIA_8_2 : Rule := {
   overrides := []
   quote := "A qualifying period mentioned in paragraph (1)(a) is extended by the aggregate of any weeks during the qualifying period for which the person proves, in such manner as the Commission may direct, that throughout the week the person was not employed in insurable employment because the person was"
   defLinks := ["EIA-6-1-QP"]
+  eiCond := some (EiCond.and (EiCond.fact .qualifyingPeriodUnder8_1_a) (EiCond.fact .provedNonEmploymentWeekUnder8_2_a_to_d))
 }
 
 def rule_EIA_8_7 : Rule := {
@@ -214,6 +219,7 @@ def rule_EIA_9 : Rule := {
   overrides := []
   quote := "When an insured person who qualifies under section 7 or 7.1 makes an initial claim for benefits, a benefit period shall be established and, once it is established, benefits are payable to the person in accordance with this Part for each week of unemployment that falls in the benefit period."
   defLinks := ["EIA-6-1-INIT", "EIA-11-1"]
+  eiCond := some (EiCond.and (EiCond.and (EiCond.fact .isInsuredPerson) (EiCond.fact .qualifiesUnderSection7Or7_1)) (EiCond.fact .madeInitialClaim))
 }
 
 def rule_EIA_10_1 : Rule := {
@@ -259,6 +265,7 @@ def rule_EIA_10_10 : Rule := {
   ]
   overrides := []
   quote := "A claimant’s benefit period is extended by the aggregate of any weeks during the benefit period for which the claimant proves, in such manner as the Commission may direct, that the claimant was not entitled to benefits because the claimant was"
+  eiCond := some (EiCond.fact .provedNonEntitlementUnder10_10_a_to_d)
 }
 
 def rule_EIA_11_1 : Rule := {
@@ -289,6 +296,7 @@ def rule_EIA_12_1 : Rule := {
   ]
   quote := "If a benefit period has been established for a claimant, benefits may be paid to the claimant for each week of unemployment that falls in the benefit period, subject to the maximums established by this section."
   defLinks := ["EIA-11-1"]
+  eiCond := some (EiCond.fact .benefitPeriodEstablished)
 }
 
 def rule_EIA_12_2 : Rule := {
@@ -306,6 +314,7 @@ def rule_EIA_12_2 : Rule := {
   ]
   quote := "The maximum number of weeks for which benefits may be paid in a benefit period because of a reason other than those mentioned in subsection (3) shall be determined in accordance with the table in Schedule I by reference to the regional rate of unemployment that applies to the claimant and the number of hours of insurable employment of the claimant in their qualifying period."
   defLinks := ["EIA-6-1-QP"]
+  eiCond := some (EiCond.not (EiCond.fact .isSpecialBenefitReasonUnder12_3))
 }
 
 def rule_EIA_13 : Rule := {
@@ -326,6 +335,7 @@ def rule_EIA_13 : Rule := {
     ("1 week mandatory waiting period", ⟨1, 1⟩),
   ]
   defLinks := ["EIA-11-1"]
+  eiCond := some (EiCond.and (EiCond.fact .benefitPeriodEstablished) (EiCond.waitingPeriodWeeksAtLeast 1))
 }
 
 def rule_EIA_14_1 : Rule := {
@@ -406,6 +416,7 @@ def rule_EIA_16_1 : Rule := {
   ]
   overrides := []
   quote := "The rate of weekly benefits of a claimant who has one or more dependent children shall be increased by the amount of a family supplement determined in accordance with the regulations if the claimant establishes, in such manner as the Commission may direct, that the claimant meets the prescribed low-income family eligibility criteria."
+  eiCond := some (EiCond.and (EiCond.dependentChildrenAtLeast 1) (EiCond.fact .lowIncomeFamilyCriteriaEstablished))
 }
 
 def rule_EIA_16_4 : Rule := {
@@ -457,6 +468,7 @@ def rule_EIA_18_1 : Rule := {
   ]
   overrides := []
   quote := "A claimant is not entitled to be paid benefits for a working day in a benefit period for which the claimant fails to prove that on that day the claimant was"
+  eiCond := some (EiCond.not (EiCond.or (EiCond.or (EiCond.fact .provedCapableAvailableUnableToObtain) (EiCond.fact .provedIllnessInjuryQuarantineOtherwiseAvailable)) (EiCond.fact .provedJuryService)))
 }
 
 def rule_EIA_19_1 : Rule := {
@@ -474,6 +486,7 @@ def rule_EIA_19_1 : Rule := {
   amounts := [
     ("3 first payable weeks for waiting-period earnings deduction", ⟨3, 1⟩),
   ]
+  eiCond := some (EiCond.fact .hasEarningsInWaitingPeriod)
 }
 
 def rule_EIA_19_2 : Rule := {
@@ -498,6 +511,7 @@ def rule_EIA_19_2 : Rule := {
     ("100% clawback rate on earnings above 90% threshold", ⟨100, 100⟩),
   ]
   defLinks := ["EIA-11-1", "EIA-14-2"]
+  eiCond := some (EiCond.fact .hasEarningsInNonWaitingUnemploymentWeek)
 }
 
 def rule_EIA_20_1 : Rule := {
@@ -517,6 +531,7 @@ def rule_EIA_20_1 : Rule := {
     ("1/5 of weekly benefit rate per excluded waiting-period day", ⟨1, 5⟩),
     ("3 payable weeks recovery window (referencing s. 19(1))", ⟨3, 1⟩),
   ]
+  eiCond := some (EiCond.fact .notEntitledForWorkingDaysInWaitingPeriod)
 }
 
 def rule_EIA_25_1 : Rule := {
@@ -533,6 +548,7 @@ def rule_EIA_25_1 : Rule := {
     { kind := .deeming, target := "claimant in referred training or prescribed employment activity, deemed unemployed and capable of and available for work for Part I", targetEncoded := false, words := "For the purposes of this Part, a claimant is unemployed and capable of and available for work during a period when the claimant is", note := "Statutory deeming overriding s. 18(1) availability disentitlement during Commission-referred training." },
   ]
   quote := "For the purposes of this Part, a claimant is unemployed and capable of and available for work during a period when the claimant is"
+  eiCond := some (EiCond.fact .attendingReferredCourseOrActivity)
 }
 
 def rule_EIA_26 : Rule := {
@@ -562,6 +578,7 @@ def rule_EIA_27_1 : Rule := {
   ]
   overrides := []
   quote := "A claimant is disqualified from receiving benefits under this Part if, without good cause since the interruption of earnings giving rise to the claim, the claimant"
+  eiCond := some (EiCond.and (EiCond.fact .actedWithoutGoodCauseSinceInterruption) (EiCond.fact .conductWithin27_1_a_to_d))
 }
 
 def rule_EIA_28_1 : Rule := {
@@ -581,6 +598,7 @@ def rule_EIA_28_1 : Rule := {
     ("12 maximum disqualification weeks under s. 27(1)(a)-(b)", ⟨12, 1⟩),
     ("6 maximum disqualification weeks under s. 27(1)(c)-(d)/(1.1)", ⟨6, 1⟩),
   ]
+  eiCond := some (EiCond.fact .disqualifiedUnderSection27)
 }
 
 def rule_EIA_29 : Rule := {
@@ -617,6 +635,7 @@ def rule_EIA_30_1 : Rule := {
   ]
   quote := "A claimant is disqualified from receiving any benefits if the claimant lost any employment because of their misconduct or voluntarily left any employment without just cause, unless"
   defLinks := ["EIA-29"]
+  eiCond := some (EiCond.and (EiCond.or (EiCond.fact .lostEmploymentForMisconduct) (EiCond.fact .voluntarilyLeftWithoutJustCause)) (EiCond.not (EiCond.or (EiCond.fact .requalifiedHoursSinceLoss) (EiCond.fact .disentitledUnderSections31To33))))
 }
 
 def rule_EIA_30_2 : Rule := {
@@ -646,6 +665,7 @@ def rule_EIA_31 : Rule := {
   overrides := []
   quote := "A claimant who is suspended from their employment because of their misconduct is not entitled to receive benefits until"
   defLinks := ["EIA-29"]
+  eiCond := some (EiCond.and (EiCond.fact .suspendedForMisconduct) (EiCond.not (EiCond.fact .requalifiedHoursWithAnotherEmployerSinceSuspension)))
 }
 
 def rule_EIA_32_1 : Rule := {
@@ -662,6 +682,7 @@ def rule_EIA_32_1 : Rule := {
   overrides := []
   quote := "A claimant who voluntarily takes a period of leave from their employment without just cause is not entitled to receive benefits if,"
   defLinks := ["EIA-29"]
+  eiCond := some (EiCond.and (EiCond.fact .voluntarilyTookLeaveWithoutJustCause) (EiCond.fact .employerAuthorizedLeaveAndAgreedResumptionDay))
 }
 
 def rule_EIA_33_1 : Rule := {
@@ -680,6 +701,7 @@ def rule_EIA_33_1 : Rule := {
     ("3 weeks anticipated-loss disentitlement window", ⟨3, 1⟩),
   ]
   defLinks := ["EIA-29"]
+  eiCond := some (EiCond.and (EiCond.or (EiCond.fact .lostEmploymentForMisconduct) (EiCond.fact .voluntarilyLeftWithoutJustCause)) (EiCond.weeksBeforeExpiryAtMost 3))
 }
 
 def rule_EIA_36_1 : Rule := {
@@ -697,6 +719,7 @@ def rule_EIA_36_1 : Rule := {
     { kind := .subjectTo, target := "the regulations", targetEncoded := false, words := "Subject to the regulations", note := "Yields to EI Regulations on labour disputes (outside this slice)." },
   ]
   quote := "Subject to the regulations, if a claimant loses an employment, or is unable to resume an employment, because of a work stoppage attributable to a labour dispute at the factory, workshop or other premises at which the claimant was employed, the claimant is not entitled to receive benefits until the earlier of"
+  eiCond := some (EiCond.and (EiCond.fact .lostOrCannotResumeDueToLabourDispute) (EiCond.not (EiCond.or (EiCond.fact .workStoppageEnded) (EiCond.fact .regularlyEngagedElsewhereInInsurableEmployment))))
 }
 
 def rule_EIA_37 : Rule := {
@@ -714,6 +737,7 @@ def rule_EIA_37 : Rule := {
     { kind := .exception, target := "prescribed exceptions (EI Regulations)", targetEncoded := false, words := "Except as may otherwise be prescribed", note := "Yields to prescribed outside-Canada and inmate exceptions in the EI Regulations (outside this slice)." },
   ]
   quote := "Except as may otherwise be prescribed, a claimant is not entitled to receive benefits for any period during which the claimant (a) is an inmate of a prison or similar institution; or (b) is not in Canada."
+  eiCond := some (EiCond.and (EiCond.not (EiCond.fact .prescribedExceptionApplies)) (EiCond.or (EiCond.fact .isPrisonInmate) (EiCond.fact .isOutsideCanada)))
 }
 
 def rule_EIA_42_1 : Rule := {
@@ -746,6 +770,7 @@ def rule_EIA_48_1 : Rule := {
   ]
   quote := "No benefit period shall be established for a person unless the person makes an initial claim for benefits in accordance with section 50 and the regulations and proves that the person is qualified to receive benefits."
   defLinks := ["EIA-6-1-INIT"]
+  eiCond := some (EiCond.and (EiCond.fact .initialClaimMadePerSection50AndRegs) (EiCond.fact .provedQualificationToReceiveBenefits))
 }
 
 def rule_EIA_49_1 : Rule := {
@@ -764,6 +789,7 @@ def rule_EIA_49_1 : Rule := {
   ]
   quote := "A person is not entitled to receive benefits for a week of unemployment until the person makes a claim for benefits for that week in accordance with section 50 and the regulations and proves that"
   defLinks := ["EIA-11-1"]
+  eiCond := some (EiCond.and (EiCond.fact .weeklyClaimMadePerSection50AndRegs) (EiCond.fact .provedWeeklyEligibilityAndNoDisentitlement))
 }
 
 def rule_EIA_50_1 : Rule := {
@@ -778,6 +804,7 @@ def rule_EIA_50_1 : Rule := {
   ]
   overrides := []
   quote := "A claimant who fails to fulfil or comply with a condition or requirement under this section is not entitled to receive benefits for as long as the condition or requirement is not fulfilled or complied with."
+  eiCond := some (EiCond.fact .failedSection50ConditionOrRequirement)
 }
 
 def rules : List Rule := [rule_EIA_6_1_INIT, rule_EIA_6_1_MAJ, rule_EIA_6_1_MIN, rule_EIA_6_1_QP, rule_EIA_7_1, rule_EIA_7_2, rule_EIA_7_6, rule_EIA_7_1_1, rule_EIA_8_1, rule_EIA_8_2, rule_EIA_8_7, rule_EIA_9, rule_EIA_10_1, rule_EIA_10_2, rule_EIA_10_10, rule_EIA_11_1, rule_EIA_12_1, rule_EIA_12_2, rule_EIA_13, rule_EIA_14_1, rule_EIA_14_1_1, rule_EIA_14_2, rule_EIA_14_4, rule_EIA_16_1, rule_EIA_16_4, rule_EIA_17, rule_EIA_18_1, rule_EIA_19_1, rule_EIA_19_2, rule_EIA_20_1, rule_EIA_25_1, rule_EIA_26, rule_EIA_27_1, rule_EIA_28_1, rule_EIA_29, rule_EIA_30_1, rule_EIA_30_2, rule_EIA_31, rule_EIA_32_1, rule_EIA_33_1, rule_EIA_36_1, rule_EIA_37, rule_EIA_42_1, rule_EIA_48_1, rule_EIA_49_1, rule_EIA_50_1]
@@ -882,5 +909,161 @@ theorem fact_pattern_clawback_exhausts_benefit :
     let ded := (evalRule rule_EIA_19_2 [("earnings", ⟨1000, 1⟩), ("weeklyInsurableEarnings", ⟨1000, 1⟩)]).getD ⟨0, 1⟩
     amountEq (amountSub ben ded) ⟨0, 1⟩ = true := by
   decide
+
+/-! ## Lifted condition checks (Lift: ei-regular-benefits #802, kernel-checked by decide) -/
+
+def eiCondHolds (r : Rule) (c : EiClaimant) : Bool :=
+  match r.eiCond with
+  | some cond => evalEiCond c cond
+  | none => false
+
+-- EIA-7-1 & EIA-7-2 (exact s. 7(2) regional unemployment rate entrance table: 700h at <=6.0% down to 420h at >13.0%)
+def ei_7_1_ok : EiClaimant := { isInsuredPerson := true, qualifiesUnderSection7Or7_1 := true }
+def ei_7_1_no : EiClaimant := { isInsuredPerson := true, qualifiesUnderSection7Or7_1 := false }
+def ei_rate60_700h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 60, insurableHoursInQualifyingPeriod := 700 }
+def ei_rate60_699h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 60, insurableHoursInQualifyingPeriod := 699 }
+def ei_rate61_665h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 61, insurableHoursInQualifyingPeriod := 665 }
+def ei_rate130_455h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 130, insurableHoursInQualifyingPeriod := 455 }
+def ei_rate131_420h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 131, insurableHoursInQualifyingPeriod := 420 }
+def ei_rate131_419h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 131, insurableHoursInQualifyingPeriod := 419 }
+theorem cond_eia_7_1_ok : eiCondHolds rule_EIA_7_1 ei_7_1_ok = true := by decide
+theorem cond_eia_7_1_no : eiCondHolds rule_EIA_7_1 ei_7_1_no = false := by decide
+theorem cond_eia_7_2_rate60_700h : eiCondHolds rule_EIA_7_2 ei_rate60_700h = true := by decide
+theorem cond_eia_7_2_rate60_699h : eiCondHolds rule_EIA_7_2 ei_rate60_699h = false := by decide
+theorem cond_eia_7_2_rate61_665h : eiCondHolds rule_EIA_7_2 ei_rate61_665h = true := by decide
+theorem cond_eia_7_2_rate130_455h : eiCondHolds rule_EIA_7_2 ei_rate130_455h = true := by decide
+theorem cond_eia_7_2_rate131_420h : eiCondHolds rule_EIA_7_2 ei_rate131_420h = true := by decide
+def ei_uninsured_700h : EiClaimant := { isInsuredPerson := false, hadInterruptionOfEarnings := true, regionalRateTenths := 60, insurableHoursInQualifyingPeriod := 700 }
+theorem cond_eia_7_2_rate131_419h : eiCondHolds rule_EIA_7_2 ei_rate131_419h = false := by decide
+theorem cond_eia_7_2_uninsured : eiCondHolds rule_EIA_7_2 ei_uninsured_700h = false := by decide
+theorem cond_eia_7_2_all_nine_bands :
+    [60, 61, 70, 71, 80, 81, 90, 91, 100, 101, 110, 111, 120, 121, 130, 131].map eiRequiredHours =
+    [700, 665, 665, 630, 630, 595, 595, 560, 560, 525, 525, 490, 490, 455, 455, 420] := by decide
+
+-- EIA-7-6 & EIA-7.1-1 (Canada-US exhaust & 260-week violation lookback)
+def ei_7_6_yes : EiClaimant := { canadaUsArticleVIDeterminationRequiresOtherRights := true }
+def ei_7_6_no : EiClaimant := {}
+def ei_viol_260w : EiClaimant := { isInsuredPerson := true, violationCount := 1, violationWeeksBeforeClaim := 260 }
+def ei_viol_261w : EiClaimant := { isInsuredPerson := true, violationCount := 1, violationWeeksBeforeClaim := 261 }
+def ei_viol_zero : EiClaimant := { isInsuredPerson := true, violationCount := 0, violationWeeksBeforeClaim := 10 }
+theorem cond_eia_7_6_yes : eiCondHolds rule_EIA_7_6 ei_7_6_yes = true := by decide
+theorem cond_eia_7_6_no : eiCondHolds rule_EIA_7_6 ei_7_6_no = false := by decide
+theorem cond_eia_7_1_1_260w : eiCondHolds rule_EIA_7_1_1 ei_viol_260w = true := by decide
+theorem cond_eia_7_1_1_261w : eiCondHolds rule_EIA_7_1_1 ei_viol_261w = false := by decide
+def ei_viol_0w : EiClaimant := { isInsuredPerson := true, violationCount := 1, violationWeeksBeforeClaim := 0 }
+theorem cond_eia_7_1_1_0w : eiCondHolds rule_EIA_7_1_1 ei_viol_0w = true := by decide
+theorem cond_eia_7_1_1_zero : eiCondHolds rule_EIA_7_1_1 ei_viol_zero = false := by decide
+
+-- EIA-8-2, EIA-9, EIA-10-10, EIA-12-1, EIA-12-2, EIA-13, EIA-16-1
+def ei_8_2_yes : EiClaimant := { qualifyingPeriodUnder8_1_a := true, provedNonEmploymentWeekUnder8_2_a_to_d := true }
+def ei_8_2_no : EiClaimant := { qualifyingPeriodUnder8_1_a := true, provedNonEmploymentWeekUnder8_2_a_to_d := false }
+def ei_9_yes : EiClaimant := { isInsuredPerson := true, qualifiesUnderSection7Or7_1 := true, madeInitialClaim := true }
+def ei_9_no_claim : EiClaimant := { isInsuredPerson := true, qualifiesUnderSection7Or7_1 := true, madeInitialClaim := false }
+def ei_10_10_yes : EiClaimant := { provedNonEntitlementUnder10_10_a_to_d := true }
+def ei_12_1_yes : EiClaimant := { benefitPeriodEstablished := true }
+def ei_12_2_special : EiClaimant := { isSpecialBenefitReasonUnder12_3 := true }
+def ei_13_served : EiClaimant := { benefitPeriodEstablished := true, waitingPeriodWeeksServed := 1 }
+def ei_13_unserved : EiClaimant := { benefitPeriodEstablished := true, waitingPeriodWeeksServed := 0 }
+def ei_16_1_ok : EiClaimant := { dependentChildrenCount := 1, lowIncomeFamilyCriteriaEstablished := true }
+def ei_16_1_no_child : EiClaimant := { dependentChildrenCount := 0, lowIncomeFamilyCriteriaEstablished := true }
+theorem cond_eia_8_2_yes : eiCondHolds rule_EIA_8_2 ei_8_2_yes = true := by decide
+theorem cond_eia_8_2_no : eiCondHolds rule_EIA_8_2 ei_8_2_no = false := by decide
+theorem cond_eia_9_yes : eiCondHolds rule_EIA_9 ei_9_yes = true := by decide
+theorem cond_eia_9_no : eiCondHolds rule_EIA_9 ei_9_no_claim = false := by decide
+theorem cond_eia_10_10_yes : eiCondHolds rule_EIA_10_10 ei_10_10_yes = true := by decide
+theorem cond_eia_10_10_no : eiCondHolds rule_EIA_10_10 ei_7_6_no = false := by decide
+theorem cond_eia_12_1_yes : eiCondHolds rule_EIA_12_1 ei_12_1_yes = true := by decide
+theorem cond_eia_12_1_no : eiCondHolds rule_EIA_12_1 ei_7_6_no = false := by decide
+theorem cond_eia_12_2_regular : eiCondHolds rule_EIA_12_2 ei_7_6_no = true := by decide
+theorem cond_eia_12_2_special : eiCondHolds rule_EIA_12_2 ei_12_2_special = false := by decide
+theorem cond_eia_13_served : eiCondHolds rule_EIA_13 ei_13_served = true := by decide
+theorem cond_eia_13_unserved : eiCondHolds rule_EIA_13 ei_13_unserved = false := by decide
+theorem cond_eia_16_1_ok : eiCondHolds rule_EIA_16_1 ei_16_1_ok = true := by decide
+theorem cond_eia_16_1_no_child : eiCondHolds rule_EIA_16_1 ei_16_1_no_child = false := by decide
+
+-- EIA-18-1 (availability/illness/jury triple negation)
+def ei_18_available : EiClaimant := { provedCapableAvailableUnableToObtain := true }
+def ei_18_ill : EiClaimant := { provedIllnessInjuryQuarantineOtherwiseAvailable := true }
+def ei_18_jury : EiClaimant := { provedJuryService := true }
+theorem cond_eia_18_1_fails_all : eiCondHolds rule_EIA_18_1 ei_7_6_no = true := by decide
+theorem cond_eia_18_1_available : eiCondHolds rule_EIA_18_1 ei_18_available = false := by decide
+theorem cond_eia_18_1_ill : eiCondHolds rule_EIA_18_1 ei_18_ill = false := by decide
+theorem cond_eia_18_1_jury : eiCondHolds rule_EIA_18_1 ei_18_jury = false := by decide
+
+-- EIA-19-1, EIA-19-2, EIA-20-1, EIA-25-1, EIA-27-1, EIA-28-1
+def ei_19_1_yes : EiClaimant := { hasEarningsInWaitingPeriod := true }
+def ei_19_2_yes : EiClaimant := { hasEarningsInNonWaitingUnemploymentWeek := true }
+def ei_20_1_yes : EiClaimant := { notEntitledForWorkingDaysInWaitingPeriod := true }
+def ei_25_1_yes : EiClaimant := { attendingReferredCourseOrActivity := true }
+def ei_27_1_yes : EiClaimant := { actedWithoutGoodCauseSinceInterruption := true, conductWithin27_1_a_to_d := true }
+def ei_27_1_good_cause : EiClaimant := { actedWithoutGoodCauseSinceInterruption := false, conductWithin27_1_a_to_d := true }
+def ei_28_1_yes : EiClaimant := { disqualifiedUnderSection27 := true }
+theorem cond_eia_19_1_yes : eiCondHolds rule_EIA_19_1 ei_19_1_yes = true := by decide
+theorem cond_eia_19_1_no : eiCondHolds rule_EIA_19_1 ei_7_6_no = false := by decide
+theorem cond_eia_19_2_yes : eiCondHolds rule_EIA_19_2 ei_19_2_yes = true := by decide
+theorem cond_eia_19_2_no : eiCondHolds rule_EIA_19_2 ei_7_6_no = false := by decide
+theorem cond_eia_20_1_yes : eiCondHolds rule_EIA_20_1 ei_20_1_yes = true := by decide
+theorem cond_eia_20_1_no : eiCondHolds rule_EIA_20_1 ei_7_6_no = false := by decide
+theorem cond_eia_25_1_yes : eiCondHolds rule_EIA_25_1 ei_25_1_yes = true := by decide
+theorem cond_eia_25_1_no : eiCondHolds rule_EIA_25_1 ei_7_6_no = false := by decide
+theorem cond_eia_27_1_yes : eiCondHolds rule_EIA_27_1 ei_27_1_yes = true := by decide
+theorem cond_eia_27_1_good_cause : eiCondHolds rule_EIA_27_1 ei_27_1_good_cause = false := by decide
+theorem cond_eia_28_1_yes : eiCondHolds rule_EIA_28_1 ei_28_1_yes = true := by decide
+theorem cond_eia_28_1_no : eiCondHolds rule_EIA_28_1 ei_7_6_no = false := by decide
+
+-- EIA-30-1, EIA-31, EIA-32-1, EIA-33-1, EIA-36-1, EIA-37 (disqualifications & disentitlements)
+def ei_30_misconduct : EiClaimant := { lostEmploymentForMisconduct := true }
+def ei_30_quit : EiClaimant := { voluntarilyLeftWithoutJustCause := true }
+def ei_30_requalified : EiClaimant := { lostEmploymentForMisconduct := true, requalifiedHoursSinceLoss := true }
+def ei_30_disentitled : EiClaimant := { voluntarilyLeftWithoutJustCause := true, disentitledUnderSections31To33 := true }
+def ei_31_yes : EiClaimant := { suspendedForMisconduct := true }
+def ei_32_yes : EiClaimant := { voluntarilyTookLeaveWithoutJustCause := true, employerAuthorizedLeaveAndAgreedResumptionDay := true }
+def ei_32_unauth : EiClaimant := { voluntarilyTookLeaveWithoutJustCause := true, employerAuthorizedLeaveAndAgreedResumptionDay := false }
+def ei_33_3w : EiClaimant := { lostEmploymentForMisconduct := true, hasSetTermOrLayoffNotice := true, weeksBeforeExpiryOrLayoff := 3 }
+def ei_33_4w : EiClaimant := { lostEmploymentForMisconduct := true, hasSetTermOrLayoffNotice := true, weeksBeforeExpiryOrLayoff := 4 }
+def ei_36_yes : EiClaimant := { lostOrCannotResumeDueToLabourDispute := true }
+def ei_37_prison : EiClaimant := { isPrisonInmate := true }
+def ei_37_abroad : EiClaimant := { isOutsideCanada := true }
+def ei_37_abroad_excepted : EiClaimant := { isOutsideCanada := true, prescribedExceptionApplies := true }
+theorem cond_eia_30_1_misconduct : eiCondHolds rule_EIA_30_1 ei_30_misconduct = true := by decide
+theorem cond_eia_30_1_quit : eiCondHolds rule_EIA_30_1 ei_30_quit = true := by decide
+theorem cond_eia_30_1_requalified : eiCondHolds rule_EIA_30_1 ei_30_requalified = false := by decide
+theorem cond_eia_30_1_disentitled : eiCondHolds rule_EIA_30_1 ei_30_disentitled = false := by decide
+theorem cond_eia_30_1_no_trigger : eiCondHolds rule_EIA_30_1 ei_7_6_no = false := by decide
+theorem cond_eia_31_yes : eiCondHolds rule_EIA_31 ei_31_yes = true := by decide
+def ei_31_requal_elsewhere : EiClaimant := { suspendedForMisconduct := true, requalifiedHoursWithAnotherEmployerSinceSuspension := true }
+theorem cond_eia_31_no : eiCondHolds rule_EIA_31 ei_7_6_no = false := by decide
+theorem cond_eia_31_requalified_elsewhere : eiCondHolds rule_EIA_31 ei_31_requal_elsewhere = false := by decide
+theorem cond_eia_32_1_yes : eiCondHolds rule_EIA_32_1 ei_32_yes = true := by decide
+theorem cond_eia_32_1_no : eiCondHolds rule_EIA_32_1 ei_32_unauth = false := by decide
+theorem cond_eia_33_1_3w : eiCondHolds rule_EIA_33_1 ei_33_3w = true := by decide
+def ei_33_no_notice : EiClaimant := { lostEmploymentForMisconduct := true, hasSetTermOrLayoffNotice := false, weeksBeforeExpiryOrLayoff := 0 }
+def ei_33_quit_2w : EiClaimant := { voluntarilyLeftWithoutJustCause := true, hasSetTermOrLayoffNotice := true, weeksBeforeExpiryOrLayoff := 2 }
+theorem cond_eia_33_1_4w : eiCondHolds rule_EIA_33_1 ei_33_4w = false := by decide
+theorem cond_eia_33_1_no_notice : eiCondHolds rule_EIA_33_1 ei_33_no_notice = false := by decide
+theorem cond_eia_33_1_quit_2w : eiCondHolds rule_EIA_33_1 ei_33_quit_2w = true := by decide
+theorem cond_eia_36_1_yes : eiCondHolds rule_EIA_36_1 ei_36_yes = true := by decide
+def ei_36_ended : EiClaimant := { lostOrCannotResumeDueToLabourDispute := true, workStoppageEnded := true }
+def ei_36_elsewhere : EiClaimant := { lostOrCannotResumeDueToLabourDispute := true, regularlyEngagedElsewhereInInsurableEmployment := true }
+theorem cond_eia_36_1_no : eiCondHolds rule_EIA_36_1 ei_7_6_no = false := by decide
+theorem cond_eia_36_1_stoppage_ended : eiCondHolds rule_EIA_36_1 ei_36_ended = false := by decide
+theorem cond_eia_36_1_employed_elsewhere : eiCondHolds rule_EIA_36_1 ei_36_elsewhere = false := by decide
+theorem cond_eia_37_prison : eiCondHolds rule_EIA_37 ei_37_prison = true := by decide
+theorem cond_eia_37_abroad : eiCondHolds rule_EIA_37 ei_37_abroad = true := by decide
+theorem cond_eia_37_abroad_excepted : eiCondHolds rule_EIA_37 ei_37_abroad_excepted = false := by decide
+theorem cond_eia_37_in_canada_free : eiCondHolds rule_EIA_37 ei_7_6_no = false := by decide
+
+-- EIA-48-1, EIA-49-1, EIA-50-1 (claims & compliance gates)
+def ei_48_yes : EiClaimant := { initialClaimMadePerSection50AndRegs := true, provedQualificationToReceiveBenefits := true }
+def ei_48_no : EiClaimant := { initialClaimMadePerSection50AndRegs := true, provedQualificationToReceiveBenefits := false }
+def ei_49_yes : EiClaimant := { weeklyClaimMadePerSection50AndRegs := true, provedWeeklyEligibilityAndNoDisentitlement := true }
+def ei_49_no : EiClaimant := { weeklyClaimMadePerSection50AndRegs := true, provedWeeklyEligibilityAndNoDisentitlement := false }
+def ei_50_yes : EiClaimant := { failedSection50ConditionOrRequirement := true }
+theorem cond_eia_48_1_yes : eiCondHolds rule_EIA_48_1 ei_48_yes = true := by decide
+theorem cond_eia_48_1_no : eiCondHolds rule_EIA_48_1 ei_48_no = false := by decide
+theorem cond_eia_49_1_yes : eiCondHolds rule_EIA_49_1 ei_49_yes = true := by decide
+theorem cond_eia_49_1_no : eiCondHolds rule_EIA_49_1 ei_49_no = false := by decide
+theorem cond_eia_50_1_yes : eiCondHolds rule_EIA_50_1 ei_50_yes = true := by decide
+theorem cond_eia_50_1_no : eiCondHolds rule_EIA_50_1 ei_7_6_no = false := by decide
 
 end CaLaw.Rules.EiRegularBenefits

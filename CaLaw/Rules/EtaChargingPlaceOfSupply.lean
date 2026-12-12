@@ -54,7 +54,8 @@ def rule_ETA_123_BUSINESS : Rule :=
     quote := "business includes a profession, calling, trade, manufacture or undertaking of any kind whatever, whether the activity or undertaking is engaged in for profit, and any activity engaged in on a regular or continuous basis that involves the supply of property by way of lease, licence or similar arrangement, but does not include an office or employment;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isBusinessActivity) (EtaPosCond.not (EtaPosCond.fact .isOfficeOrEmployment))) }
 
 def rule_ETA_123_CAPITAL_PROPERTY : Rule :=
   { id := "ETA-123-CAPITAL-PROPERTY",
@@ -68,7 +69,8 @@ def rule_ETA_123_CAPITAL_PROPERTY : Rule :=
     quote := "capital property , in respect of a person, means property that is, or would be if the person were a taxpayer under the Income Tax Act , capital property of the person within the meaning of that Act, other than property described in Class 12, 14, 14.1 or 44 of Schedule II to the Income Tax Regulations ;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PERSON", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isItaCapitalProperty) (EtaPosCond.not (EtaPosCond.fact .isItrSch2Class12_14_14_1_or_44))) }
 
 def rule_ETA_123_CARRIER : Rule :=
   { id := "ETA-123-CARRIER",
@@ -96,7 +98,8 @@ def rule_ETA_123_COMMERCIAL_ACTIVITY : Rule :=
     quote := "commercial activity of a person means (a) a business carried on by the person (other than a business carried on without a reasonable expectation of profit by an individual, a personal trust or a partnership, all of the members of which are individuals), except to the extent to which the business involves the making of exempt supplies by the person,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PERSON", "ETA-123-BUSINESS", "ETA-123-INDIVIDUAL", "ETA-123-PERSONAL-TRUST", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-BUSINESS", "ETA-123-INDIVIDUAL", "ETA-123-PERSONAL-TRUST", "ETA-123-EXEMPT-SUPPLY", "ETA-123-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.or (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isBusinessCarriedOnByPerson) (EtaPosCond.not (EtaPosCond.fact .isNoReopByIndivTrustOrIndivPartnership))) (EtaPosCond.not (EtaPosCond.fact .involvesMakingExemptSupplies))) (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isAdventureInNatureOfTrade) (EtaPosCond.not (EtaPosCond.fact .isNoReopByIndivTrustOrIndivPartnership))) (EtaPosCond.not (EtaPosCond.fact .involvesMakingExemptSupplies)))) (EtaPosCond.and (EtaPosCond.fact .isSupplyOfRealPropertyOfPerson) (EtaPosCond.not (EtaPosCond.fact .isExemptSupply)))) }
 
 def rule_ETA_123_CONSIDERATION : Rule :=
   { id := "ETA-123-CONSIDERATION",
@@ -124,7 +127,8 @@ def rule_ETA_123_CONVENTION : Rule :=
     quote := "convention means a formal meeting or assembly that is not open to the general public, but does not include a meeting or assembly the principal purpose of which is (a) to provide any type of amusement, entertainment or recreation,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isFormalMeetingNotOpenToPublic) (EtaPosCond.not (EtaPosCond.fact .principalPurposeAmusementOrRec))) (EtaPosCond.not (EtaPosCond.fact .principalPurposeContestsOrChance))) (EtaPosCond.not (EtaPosCond.fact .principalPurposeTransactBusinessAtPublicTradeShow))) (EtaPosCond.not (EtaPosCond.fact .principalPurposeTransactBusinessOutsideTradeShow))) }
 
 def rule_ETA_123_CONV_FACILITY : Rule :=
   { id := "ETA-123-CONV-FACILITY",
@@ -138,7 +142,8 @@ def rule_ETA_123_CONV_FACILITY : Rule :=
     quote := "convention facility means real property that is acquired by way of lease, licence or similar arrangement by the sponsor or organizer of a convention for use exclusively as the site for the convention;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY", "ETA-123-SPONSOR", "ETA-123-CONVENTION", "ETA-123-EXCLUSIVE"] }
+    defLinks := ["ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY", "ETA-123-SPONSOR", "ETA-123-CONVENTION", "ETA-123-EXCLUSIVE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isRealPropLeaseLicenceByConventionSponsorOrOrg) (EtaPosCond.fact .usedExclusivelyAsConventionSite)) }
 
 def rule_ETA_123_COURIER : Rule :=
   { id := "ETA-123-COURIER",
@@ -166,7 +171,8 @@ def rule_ETA_123_DESIG_MUNI_PROP : Rule :=
     quote := "designated municipal property means property (a) that is property of a person who is at any time designated to be a municipality for the purposes of section 259,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-PERSON", "ETA-123-MUNICIPALITY", "ETA-123-SUPPLY", "ETA-123-IMPROVEMENT", "ETA-123-AMOUNT", "ETA-123-TAX", "ETA-123-PARTICIPATING-PROV", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-EXCLUSIVE"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-PERSON", "ETA-123-MUNICIPALITY", "ETA-123-SUPPLY", "ETA-123-IMPROVEMENT", "ETA-123-AMOUNT", "ETA-123-TAX", "ETA-123-PARTICIPATING-PROV", "ETA-123-REGISTRANT", "ETA-123-SERVICE", "ETA-123-EXCLUSIVE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isPropertyOfS259DesignatedMunicipality) (EtaPosCond.fact .intendedForDesignatedActivitiesNotExclNonDesignated)) (EtaPosCond.fact .hasS259NonCreditableTaxChargedEvent)) }
 
 def rule_ETA_123_EMISSION_ALLOWANCE : Rule :=
   { id := "ETA-123-EMISSION-ALLOWANCE",
@@ -180,7 +186,8 @@ def rule_ETA_123_EMISSION_ALLOWANCE : Rule :=
     quote := "emission allowance means (a) an allowance, credit or similar instrument (other than a prescribed allowance, credit or instrument) that (i) is issued or created by, or on behalf of,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-PRESCRIBED", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isAllowanceCreditOrInstrument) (EtaPosCond.not (EtaPosCond.fact .isPrescribedExcludedEmissionInstrument))) (EtaPosCond.fact .issuedByOrOnBehalfOfRegulator)) (EtaPosCond.fact .usableUnderGhgOrPrescribedScheme)) (EtaPosCond.fact .representsSpecificCo2eQuantity)) (EtaPosCond.fact .isPrescribedEmissionProperty)) }
 
 def rule_ETA_123_EXCLUSIVE : Rule :=
   { id := "ETA-123-EXCLUSIVE",
@@ -194,7 +201,8 @@ def rule_ETA_123_EXCLUSIVE : Rule :=
     quote := "exclusive means (a) in respect of the consumption, use or supply of property or a service by a person that is not a financial institution, all or substantially all of the consumption, use or supply of the property or service, and (b) in respect of the consumption, use or supply of property or a service by a financial institution, all of the consumption, use or supply of the property or service;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-PERSON"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .isFinancialInstitution)) (EtaPosCond.fact .isAllOrSubstantiallyAllUse)) (EtaPosCond.and (EtaPosCond.fact .isFinancialInstitution) (EtaPosCond.fact .isAllOfUse))) }
 
 def rule_ETA_123_EXEMPT_SUPPLY : Rule :=
   { id := "ETA-123-EXEMPT-SUPPLY",
@@ -222,7 +230,8 @@ def rule_ETA_123_FLOATING_HOME : Rule :=
     quote := "floating home means a structure that is composed of a floating platform and a building designed to be occupied as a place of residence for individuals that is permanently affixed to the platform, but does not include any freestanding appliances or furniture sold with the structure or any structure that has means of, or is capable of being readily adapted for, self-propulsion;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-INDIVIDUAL"] }
+    defLinks := ["ETA-123-INDIVIDUAL"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isFloatingPlatformWithAffixedResidentialBldg) (EtaPosCond.not (EtaPosCond.fact .isFreestandingApplianceOrFurniture))) (EtaPosCond.not (EtaPosCond.fact .isSelfPropelledOrReadilyAdaptable))) }
 
 def rule_ETA_123_IMPROVEMENT : Rule :=
   { id := "ETA-123-IMPROVEMENT",
@@ -292,7 +301,8 @@ def rule_ETA_123_MOBILE_HOME : Rule :=
     quote := "mobile home means a building, the manufacture and assembly of which is completed or substantially completed, that is equipped with complete plumbing, electrical and heating facilities and that is designed to be moved to a site for installation on a foundation and connection to service facilities and to be occupied as a place of residence, but does not include any travel trailer, motor home, camping trailer or other vehicle or trailer designed for recreational use;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isCompletedMoveableResidentialBldg) (EtaPosCond.not (EtaPosCond.fact .isTravelTrailerMotorHomeOrRecVehicle))) }
 
 def rule_ETA_123_MONTH : Rule :=
   { id := "ETA-123-MONTH",
@@ -306,7 +316,8 @@ def rule_ETA_123_MONTH : Rule :=
     quote := "month means a period beginning on a particular day in a calendar month and ending on (a) the day immediately before the day in the next calendar month that has the same calendar number as the particular day, or (b) where the next calendar month does not have a day that has the same calendar number as the particular day, the last day of that next calendar month;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .beginsOnParticularDayInCalendarMonth) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .nextMonthHasSameCalendarDay) (EtaPosCond.fact .endsOnDayBeforeSameCalendarDay)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .nextMonthHasSameCalendarDay)) (EtaPosCond.fact .endsOnLastDayOfNextMonth)))) }
 
 def rule_ETA_123_MUNICIPALITY : Rule :=
   { id := "ETA-123-MUNICIPALITY",
@@ -418,7 +429,8 @@ def rule_ETA_123_PARTICIPATING_PROV : Rule :=
     quote := "participating province means (a) a province or area referred to in Schedule VIII, but does not include the Nova Scotia offshore area or the Newfoundland offshore area except to the extent that offshore activities are carried on in that area, and (b) if there is a sales tax harmonization agreement with the government of a province relating to the new harmonized value-added tax system and the province is a prescribed province, that province;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROVINCE", "ETA-SCH8", "ETA-123-NS-OFFSHORE", "ETA-123-NL-OFFSHORE", "ETA-123-OFFSHORE-ACTIVITY", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PRESCRIBED"] }
+    defLinks := ["ETA-123-PROVINCE", "ETA-SCH8", "ETA-123-NS-OFFSHORE", "ETA-123-NL-OFFSHORE", "ETA-123-OFFSHORE-ACTIVITY", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PRESCRIBED"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .isInSchedule8ProvinceOrArea) (EtaPosCond.or (EtaPosCond.not (EtaPosCond.fact .isOffshoreArea)) (EtaPosCond.fact .offshoreActivitiesCarriedOn))) (EtaPosCond.and (EtaPosCond.fact .hasHarmonizationAgreement) (EtaPosCond.fact .isPrescribedParticipatingProvince))) }
 
 def rule_ETA_123_PE : Rule :=
   { id := "ETA-123-PE",
@@ -432,7 +444,8 @@ def rule_ETA_123_PE : Rule :=
     quote := "permanent establishment , in respect of a particular person, means (a) a fixed place of business of the particular person, including (i) a place of management, a branch, an office, a factory or a workshop,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PERSON", "ETA-123-BUSINESS", "ETA-123-SUPPLY", "ETA-123-2-CANADA"] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-BUSINESS", "ETA-123-SUPPLY", "ETA-123-2-CANADA"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.fact .isFixedPlaceOfBusinessMakingSupplies) (EtaPosCond.and (EtaPosCond.fact .isFixedPlaceOfAgentInCanadaMakingSupplies) (EtaPosCond.not (EtaPosCond.fact .isIndependentBrokerOrCommissionAgent)))) }
 
 def rule_ETA_123_PERSON : Rule :=
   { id := "ETA-123-PERSON",
@@ -516,7 +529,8 @@ def rule_ETA_123_PROPERTY : Rule :=
     quote := "property means any property, whether real or personal, movable or immovable, tangible or intangible, corporeal or incorporeal, and includes a right or interest of any kind, a share and a chose in action, but does not include money;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isPropertyAnyKind) (EtaPosCond.not (EtaPosCond.fact .isMoney))) }
 
 def rule_ETA_123_PROVINCE : Rule :=
   { id := "ETA-123-PROVINCE",
@@ -586,7 +600,8 @@ def rule_ETA_123_RELATED_CONV : Rule :=
     quote := "related convention supplies means property or services acquired, imported or brought into a participating province by a person exclusively for consumption, use or supply by the person in connection with a convention, but does not include",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-SUPPLY", "ETA-123-CONVENTION", "ETA-123-CONV-FACILITY", "ETA-123-BUSINESS", "ETA-123-CONSIDERATION", "ETA-123-RECIPIENT", "ETA-123-EXCLUSIVE"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-SUPPLY", "ETA-123-CONVENTION", "ETA-123-CONV-FACILITY", "ETA-123-BUSINESS", "ETA-123-CONSIDERATION", "ETA-123-RECIPIENT", "ETA-123-EXCLUSIVE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .acquiredExclusivelyForConvention) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .isTransportationService) (EtaPosCond.not (EtaPosCond.fact .isCharteredAttendeeShuttle))))) (EtaPosCond.not (EtaPosCond.fact .isEntertainment))) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .isFoodBeverageOrCatering) (EtaPosCond.not (EtaPosCond.fact .appliedForS167_2_1OrS252_4))))) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .suppliedForSeparateConsiderationFromAdmission) (EtaPosCond.not (EtaPosCond.fact .acquiredExclusivelyForConventionPromotion))))) }
 
 def rule_ETA_123_REPORTING_PERIOD : Rule :=
   { id := "ETA-123-REPORTING-PERIOD",
@@ -614,7 +629,8 @@ def rule_ETA_123_RES_COMPLEX : Rule :=
     quote := "residential complex means (a) that part of a building in which one or more residential units are located, together with",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE"] }
+    defLinks := ["ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.fact .isResComplexLimbA) (EtaPosCond.fact .isResComplexLimbB)) (EtaPosCond.fact .isResComplexLimbC)) (EtaPosCond.fact .isResComplexLimbD)) (EtaPosCond.fact .isResComplexLimbE)) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isHotelMotelOrSimilarPremises) (EtaPosCond.not (EtaPosCond.fact .isResComplexLimbC))) (EtaPosCond.leaseDaysLt 60)))) }
 
 def rule_ETA_123_RES_CONDO_UNIT : Rule :=
   { id := "ETA-123-RES-CONDO-UNIT",
@@ -684,7 +700,8 @@ def rule_ETA_123_SERVICE : Rule :=
     quote := "service means anything other than (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-SUPPLY", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-SUPPLY", "ETA-123-PERSON"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isAnythingSupplied) (EtaPosCond.not (EtaPosCond.fact .isPropertyAnyKind))) (EtaPosCond.not (EtaPosCond.fact .isMoney))) (EtaPosCond.not (EtaPosCond.fact .isEmployeeServiceToEmployer))) }
 
 def rule_ETA_123_SMALL_SUPPLIER : Rule :=
   { id := "ETA-123-SMALL-SUPPLIER",
@@ -784,7 +801,8 @@ def rule_ETA_123_TAX_RATE : Rule :=
     quote := "tax rate , for or in relation to a participating province, means (a) if there is a sales tax harmonization agreement with the government of the participating province relating to the new harmonized value-added tax system, the rate that is prescribed for the participating province,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PRESCRIBED", "ETA-SCH8"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-HARMONIZATION-AGMT", "ETA-123-NEW-HVAT-SYSTEM", "ETA-123-PRESCRIBED", "ETA-SCH8"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isParticipatingProvince) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .hasPrescribedRateForProvince) (EtaPosCond.or (EtaPosCond.fact .hasHarmonizationAgreement) (EtaPosCond.fact .isOffshoreArea))) (EtaPosCond.fact .usesPrescribedRate)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .hasPrescribedRateForProvince)) (EtaPosCond.fact .usesSchedule8Rate)))) }
 
 def rule_ETA_123_TAXABLE_SUPPLY : Rule :=
   { id := "ETA-123-TAXABLE-SUPPLY",
@@ -898,7 +916,8 @@ def rule_ETA_SCH8 : Rule :=
     quote := "Participating Provinces and Applicable Tax Rates Participating Province Tax Rate 1 Ontario 8% 2 Nova Scotia 8% 3 New Brunswick 8%",
     formula := some (Expr.lit ⟨8, 100⟩),
     amounts := [("sch8_default_prov_rate", ⟨8, 100⟩)],
-    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-TAX-RATE", "ETA-123-NS-OFFSHORE", "ETA-123-NL-OFFSHORE", "ETA-123-OFFSHORE-ACTIVITY"] }
+    defLinks := ["ETA-123-PARTICIPATING-PROV", "ETA-123-TAX-RATE", "ETA-123-NS-OFFSHORE", "ETA-123-NL-OFFSHORE", "ETA-123-OFFSHORE-ACTIVITY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isInSchedule8ProvinceOrArea) (EtaPosCond.not (EtaPosCond.fact .hasPrescribedRateForProvince))) (EtaPosCond.or (EtaPosCond.not (EtaPosCond.fact .isOffshoreArea)) (EtaPosCond.fact .offshoreActivitiesCarriedOn))) }
 
 def rule_ETA_142_1 : Rule :=
   { id := "ETA-142-1",
@@ -916,7 +935,8 @@ def rule_ETA_142_1 : Rule :=
     quote := "For the purposes of this Part, subject to sections 143, 144 and 179, a supply shall be deemed to be made in Canada if",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-REAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-PRESCRIBED", "ETA-142-3", "ETA-123-PROPERTY", "ETA-123-2-CANADA"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-REAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-PRESCRIBED", "ETA-142-3", "ETA-123-PROPERTY", "ETA-123-2-CANADA"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .isSaleOfTpp) (EtaPosCond.fact .tppDeliveredOrMadeAvailableInCanada)) (EtaPosCond.and (EtaPosCond.fact .isNonSaleTppSupply) (EtaPosCond.fact .tppPossessionOrUseInCanada))) (EtaPosCond.and (EtaPosCond.fact .isIppSupply) (EtaPosCond.or (EtaPosCond.fact .ippMayBeUsedInCanada) (EtaPosCond.fact .ippRelatesToCanadianPropertyOrService)))) (EtaPosCond.and (EtaPosCond.fact .isRealPropertyOrRealPropService) (EtaPosCond.fact .realPropertySituatedInCanada))) (EtaPosCond.fact .isPrescribedServiceS142_1f)) (EtaPosCond.and (EtaPosCond.fact .isOtherService) (EtaPosCond.fact .servicePerformedInWholeOrPartInCanada))) }
 
 def rule_ETA_142_2 : Rule :=
   { id := "ETA-142-2",
@@ -932,7 +952,8 @@ def rule_ETA_142_2 : Rule :=
     quote := "For the purposes of this Part, a supply shall be deemed to be made outside Canada if",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-REAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-PRESCRIBED", "ETA-142-3", "ETA-123-PROPERTY", "ETA-123-2-CANADA"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-REAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-PRESCRIBED", "ETA-142-3", "ETA-123-PROPERTY", "ETA-123-2-CANADA"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .isSaleOfTpp) (EtaPosCond.fact .tppDeliveredOrMadeAvailableOutsideCanada)) (EtaPosCond.and (EtaPosCond.fact .isNonSaleTppSupply) (EtaPosCond.fact .tppPossessionOrUseOutsideCanada))) (EtaPosCond.and (EtaPosCond.fact .isIppSupply) (EtaPosCond.or (EtaPosCond.fact .ippMayNotBeUsedInCanada) (EtaPosCond.fact .ippRelatesToForeignPropertyOrService)))) (EtaPosCond.and (EtaPosCond.fact .isRealPropertyOrRealPropService) (EtaPosCond.fact .realPropertySituatedOutsideCanada))) (EtaPosCond.fact .isPrescribedServiceS142_2f)) (EtaPosCond.and (EtaPosCond.fact .isOtherService) (EtaPosCond.fact .servicePerformedWhollyOutsideCanada))) }
 
 def rule_ETA_142_3 : Rule :=
   { id := "ETA-142-3",
@@ -949,7 +970,8 @@ def rule_ETA_142_3 : Rule :=
     quote := "For the purposes of this section, (a) a floating home, and (b) a mobile home that is not affixed to land shall each be deemed to be tangible personal property and not real property.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-FLOATING-HOME", "ETA-123-MOBILE-HOME", "ETA-123-PERSONAL-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-FLOATING-HOME", "ETA-123-MOBILE-HOME", "ETA-123-PERSONAL-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.fact .isFloatingHome) (EtaPosCond.fact .isMobileHomeNotAffixedToLand)) }
 
 def rule_ETA_143_1 : Rule :=
   { id := "ETA-143-1",
@@ -966,7 +988,8 @@ def rule_ETA_143_1 : Rule :=
     quote := "For the purposes of this Part, a supply of personal property or a service made in Canada by a non-resident person shall be deemed to be made outside Canada, unless",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-BUSINESS", "ETA-123-PROPERTY", "ETA-123-PLACE-OF-AMUSEMENT", "ETA-123-2-CANADA", "ETA-142-1"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-BUSINESS", "ETA-123-PROPERTY", "ETA-123-PLACE-OF-AMUSEMENT", "ETA-123-2-CANADA", "ETA-142-1"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isPersonalPropertyOrServiceMadeInCanadaByNonResident) (EtaPosCond.not (EtaPosCond.fact .madeInCourseOfBusinessCarriedOnInCanada))) (EtaPosCond.not (EtaPosCond.fact .supplierRegisteredUnderSubdivDAtSupplyTime))) (EtaPosCond.not (EtaPosCond.fact .isQualifyingTppSupplyS211_1AndRequiredRegS211_22))) (EtaPosCond.not (EtaPosCond.fact .isAdmissionNotAcquiredFromAnotherPerson))) }
 
 def rule_ETA_144_1 : Rule :=
   { id := "ETA-144.1",
@@ -984,7 +1007,8 @@ def rule_ETA_144_1 : Rule :=
     quote := "For the purposes of this Part, a supply is deemed to be made in a province if it is made in Canada and is, under the rules set out in Schedule IX, made in the province, but is deemed to be made outside the province in any other case and a supply made in Canada that is not made in any participating province is deemed to be made in a non-participating province.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROVINCE", "ETA-123-PARTICIPATING-PROV", "ETA-123-NON-PARTICIPATING", "ETA-123-2-CANADA", "ETA-142-1", "ETA-143-1"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROVINCE", "ETA-123-PARTICIPATING-PROV", "ETA-123-NON-PARTICIPATING", "ETA-123-2-CANADA", "ETA-142-1", "ETA-143-1"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .supplyMadeInCanada) (EtaPosCond.or (EtaPosCond.fact .supplyMadeInProvinceUnderSch9) (EtaPosCond.not (EtaPosCond.fact .supplyMadeInAnyParticipatingProvince)))) }
 
 def rule_ETA_SCH9_P1_1_LI : Rule :=
   { id := "ETA-SCH9-P1-1-LI",
@@ -1046,7 +1070,8 @@ def rule_ETA_SCH9_P1_3 : Rule :=
     quote := "For the purposes of this Schedule, where an agreement for the supply of property or a service is entered into but the property is never delivered to the recipient or the service is never performed, the property is deemed to have been delivered, or the service is deemed to have been performed, where the property or service was to be delivered or performed, as the case may be, under the terms of the agreement.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-RECIPIENT"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-RECIPIENT"],
+    etaPosCond := some (EtaPosCond.fact .agreementEnteredPropertyNeverDeliveredOrServiceNeverPerformed) }
 
 def rule_ETA_SCH9_P1_4 : Rule :=
   { id := "ETA-SCH9-P1-4",
@@ -1062,7 +1087,8 @@ def rule_ETA_SCH9_P1_4 : Rule :=
     quote := "Where, for the purpose of determining, under this Schedule, if a supply is made in a province, reference is made to the ordinary location of property and, from time to time, the supplier and recipient mutually agree upon what is to be the ordinary location of the property at a particular time, that location is deemed, for the purposes of this Schedule, to be the ordinary location of that property at the particular time.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROVINCE", "ETA-123-PROPERTY", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROVINCE", "ETA-123-PROPERTY", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .sch9RefersToOrdinaryLocationOfProperty) (EtaPosCond.fact .supplierAndRecipientAgreeOnOrdinaryLocation)) }
 
 def rule_ETA_SCH9_P1_5 : Rule :=
   { id := "ETA-SCH9-P1-5",
@@ -1094,7 +1120,8 @@ def rule_ETA_SCH9_P2_1 : Rule :=
     quote := "Subject to section 3 of Part VI, a supply by way of sale of tangible personal property is made in a province if the supplier delivers the property or makes it available in the province to the recipient of the supply.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-SCH9-P1-2", "ETA-SCH9-P1-3", "ETA-SCH9-P2-3", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-SCH9-P1-2", "ETA-SCH9-P1-3", "ETA-SCH9-P2-3", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isSaleOfTpp) (EtaPosCond.fact .tppDeliveredOrMadeAvailableInProvince)) }
 
 def rule_ETA_SCH9_P2_2 : Rule :=
   { id := "ETA-SCH9-P2-2",
@@ -1108,7 +1135,8 @@ def rule_ETA_SCH9_P2_2 : Rule :=
     quote := "A supply of tangible personal property otherwise than by way of sale is made in a province if (a) in the case of a supply made under an agreement under which continuous possession or use of the property is provided for a period of no more than three months, the supplier delivers the property or makes it available in the province to the recipient of the supply;",
     formula := none,
     amounts := [("short_term_lease_max_months", ⟨3, 1⟩)],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-MONTH", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-123-SPEC-MOTOR-VEH", "ETA-SCH9-P1-2", "ETA-SCH9-P1-3", "ETA-SCH9-P1-4", "ETA-SCH9-P2-3", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-MONTH", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-123-SPEC-MOTOR-VEH", "ETA-SCH9-P1-2", "ETA-SCH9-P1-3", "ETA-SCH9-P1-4", "ETA-SCH9-P2-3", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isNonSaleTppSupply) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.leaseMonthsLe 3) (EtaPosCond.fact .tppDeliveredOrMadeAvailableInProvince)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.leaseMonthsLe 3)) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .isSpecifiedMotorVehicle) (EtaPosCond.fact .motorVehicleRegRequiredInProvince)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .isSpecifiedMotorVehicle)) (EtaPosCond.fact .propertyOrdinaryLocationInProvince)))))) }
 
 def rule_ETA_SCH9_P2_3 : Rule :=
   { id := "ETA-SCH9-P2-3",
@@ -1125,7 +1153,8 @@ def rule_ETA_SCH9_P2_3 : Rule :=
     quote := "For the purposes of this Part and Part VII, property is deemed to be delivered in a particular province by a supplier and is deemed not to be delivered in any other province by the supplier where the supplier",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PROPERTY", "ETA-123-PROVINCE", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-123-CARRIER"] }
+    defLinks := ["ETA-123-PROPERTY", "ETA-123-PROVINCE", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-123-CARRIER"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.fact .shippedOrTransferredToCarrierForProvinceDestination) (EtaPosCond.fact .sentByMailOrCourierToProvinceAddress)) }
 
 def rule_ETA_SCH9_P2_4 : Rule :=
   { id := "ETA-SCH9-P2-4",
@@ -1139,7 +1168,8 @@ def rule_ETA_SCH9_P2_4 : Rule :=
     quote := "If (a) a supply of tangible personal property is made by way of lease, licence or similar arrangement under which continuous possession or use of the property is provided for a period of no more than three months,",
     formula := none,
     amounts := [("short_term_lease_max_months", ⟨3, 1⟩)],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-MONTH", "ETA-SCH9-P1-2", "ETA-SCH9-P2-2", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-MONTH", "ETA-SCH9-P1-2", "ETA-SCH9-P2-2", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isNonSaleTppSupply) (EtaPosCond.leaseMonthsLe 3)) (EtaPosCond.fact .s136_1_1aDeemsMultipleSupplies)) (EtaPosCond.fact .absentS136_1_1aSupplyMadeInProvince)) }
 
 def rule_ETA_SCH9_P3_1 : Rule :=
   { id := "ETA-SCH9-P3-1",
@@ -1167,7 +1197,8 @@ def rule_ETA_SCH9_P3_2 : Rule :=
     quote := "A supply of intangible personal property is made in a province if (a) in the case of property that relates to real property,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-REAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-EXCLUSIVE", "ETA-123-2-CANADA", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-4", "ETA-SCH9-P3-1", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-REAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-EXCLUSIVE", "ETA-123-2-CANADA", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-4", "ETA-SCH9-P3-1", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isIppSupply) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .ippRelatesToRealPropTppOrServices) (EtaPosCond.or (EtaPosCond.fact .allOrSubstAllCanadianSubjectInProvince) (EtaPosCond.and (EtaPosCond.fact .placeOfNegotiationInProvince) (EtaPosCond.not (EtaPosCond.fact .allOrSubstAllSubjectOutsideProvince))))) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .ippRelatesToRealPropTppOrServices)) (EtaPosCond.or (EtaPosCond.fact .allOrSubstAllCanadianRightsUsableOnlyInProvince) (EtaPosCond.and (EtaPosCond.fact .placeOfNegotiationInProvince) (EtaPosCond.fact .ippUsableOtherwiseThanExclusivelyOutsideProvince)))))) }
 
 def rule_ETA_SCH9_P3_3 : Rule :=
   { id := "ETA-SCH9-P3-3",
@@ -1183,7 +1214,8 @@ def rule_ETA_SCH9_P3_3 : Rule :=
     quote := "Subject to section 2, where a supply of intangible personal property is made and (a) in the case of intangible personal property that relates to real property,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-PARTICIPATING-PROV", "ETA-123-EXCLUSIVE", "ETA-123-2-CANADA", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-4", "ETA-SCH9-P3-1", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-PARTICIPATING-PROV", "ETA-123-EXCLUSIVE", "ETA-123-2-CANADA", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-4", "ETA-SCH9-P3-1", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isIppSupply) (EtaPosCond.fact .notCapturedBySch9PriorSection2)) (EtaPosCond.fact .canadianSubjectPrimarilyInParticipatingProvinces)) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .ippRelatesToRealPropTppOrServices) (EtaPosCond.or (EtaPosCond.not (EtaPosCond.fact .placeOfNegotiationOutsideCanada)) (EtaPosCond.fact .allOrSubstAllSubjectInCanada))) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .ippRelatesToRealPropTppOrServices)) (EtaPosCond.or (EtaPosCond.not (EtaPosCond.fact .placeOfNegotiationOutsideCanada)) (EtaPosCond.not (EtaPosCond.fact .ippUsableOtherwiseThanExclusivelyInCanada)))))) }
 
 def rule_ETA_SCH9_P4_1 : Rule :=
   { id := "ETA-SCH9-P4-1",
@@ -1197,7 +1229,8 @@ def rule_ETA_SCH9_P4_1 : Rule :=
     quote := "A supply of real property is made in a province if the property is situated in the province.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-PROVINCE", "ETA-SCH9-P1-2", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-PROVINCE", "ETA-SCH9-P1-2", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.fact .realPropertySituatedInProvince) }
 
 def rule_ETA_SCH9_P4_2 : Rule :=
   { id := "ETA-SCH9-P4-2",
@@ -1211,7 +1244,8 @@ def rule_ETA_SCH9_P4_2 : Rule :=
     quote := "A supply of a service in relation to real property is made in a province if (a) all or substantially all of the real property that is situated in Canada is situated in the province; or (b) the place of negotiation of the supply is in the province and it is not the case that all or substantially all of the real property is situated outside the province.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-REAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-2-CANADA", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-2", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-REAL-PROPERTY", "ETA-123-PROVINCE", "ETA-123-2-CANADA", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-2", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.fact .allOrSubstAllCanadianRealPropInProvince) (EtaPosCond.and (EtaPosCond.fact .placeOfNegotiationInProvince) (EtaPosCond.not (EtaPosCond.fact .allOrSubstAllRealPropOutsideProvince)))) }
 
 def rule_ETA_SCH9_P4_3 : Rule :=
   { id := "ETA-SCH9-P4-3",
@@ -1227,7 +1261,8 @@ def rule_ETA_SCH9_P4_3 : Rule :=
     quote := "Subject to section 2, where a supply of a service in relation to real property is made and the real property that is situated in Canada is situated primarily in participating provinces, the supply is made in the participating province in which the greatest proportion of the real property that is situated in the participating provinces is situated, unless the place of negotiation of the supply is outside Canada and it is not the case that all or substantially all of the property is situated in Canada.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-REAL-PROPERTY", "ETA-123-PARTICIPATING-PROV", "ETA-123-2-CANADA", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-2", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-REAL-PROPERTY", "ETA-123-PARTICIPATING-PROV", "ETA-123-2-CANADA", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-2", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .notCapturedBySch9PriorSection2) (EtaPosCond.fact .canadianRealPropPrimarilyInParticipatingProvinces)) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .placeOfNegotiationOutsideCanada) (EtaPosCond.not (EtaPosCond.fact .allOrSubstAllRealPropInCanada))))) }
 
 def rule_ETA_SCH9_P5_1 : Rule :=
   { id := "ETA-SCH9-P5-1",
@@ -1268,7 +1303,8 @@ def rule_ETA_SCH9_P5_2 : Rule :=
     quote := "Subject to Parts IV and VI to VIII, a supply of a service is made in a province if (a) all or substantially all of the Canadian element of the service is performed in the province; or (b) the place of negotiation of the supply is in the province and it is not the case that all or substantially all of the service is performed outside the province.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-SCH9-P5-1", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-3"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-SCH9-P5-1", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-3"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.fact .allOrSubstAllCanadianServiceInProvince) (EtaPosCond.and (EtaPosCond.fact .placeOfNegotiationInProvince) (EtaPosCond.not (EtaPosCond.fact .allOrSubstAllServiceOutsideProvince)))) }
 
 def rule_ETA_SCH9_P5_3 : Rule :=
   { id := "ETA-SCH9-P5-3",
@@ -1284,7 +1320,8 @@ def rule_ETA_SCH9_P5_3 : Rule :=
     quote := "Subject to section 2, where the Canadian element of a service is performed primarily in the participating provinces, the supply of the service is made in the participating province in which the greatest proportion of the Canadian element is performed, unless the place of negotiation of the supply is outside Canada and it is not the case that all or substantially all of the service is performed in Canada.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PARTICIPATING-PROV", "ETA-123-2-CANADA", "ETA-SCH9-P5-1", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-3"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PARTICIPATING-PROV", "ETA-123-2-CANADA", "ETA-SCH9-P5-1", "ETA-SCH9-P1-1-PON", "ETA-SCH9-P1-3"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .notCapturedBySch9PriorSection2) (EtaPosCond.fact .canadianServicePrimarilyInParticipatingProvinces)) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .placeOfNegotiationOutsideCanada) (EtaPosCond.not (EtaPosCond.fact .allOrSubstAllServiceInCanada))))) }
 
 def rule_ETA_SCH9_P6_1_CJ : Rule :=
   { id := "ETA-SCH9-P6-1-CJ",
@@ -1368,7 +1405,8 @@ def rule_ETA_SCH9_P6_1_STOPOVER : Rule :=
     quote := "stopover , in respect of a continuous journey, has the meaning assigned by section 1 of Part VII of Schedule VI except that it does not include, in the case of a continuous journey of an individual or group of individuals that does not include transportation by air and the origin and termination of which are in Canada, any place outside Canada where, at the time the journey begins, the individual or group is not scheduled to be outside Canada for an uninterrupted period of at least 24 hours during the course of the journey.",
     formula := none,
     amounts := [("non_air_stopover_min_hours", ⟨24, 1⟩)],
-    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-2-CANADA", "ETA-SCH9-P6-1-CJ", "ETA-SCH9-P6-1-ORIGIN", "ETA-SCH9-P6-1-TERM"] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-2-CANADA", "ETA-SCH9-P6-1-CJ", "ETA-SCH9-P6-1-ORIGIN", "ETA-SCH9-P6-1-TERM"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isSch6P7S1Stopover) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isPlaceOutsideCanada) (EtaPosCond.fact .isNonAirContinuousJourneyOfIndivOrGroup)) (EtaPosCond.fact .originAndTerminationInCanada)) (EtaPosCond.foreignStayHoursLt 24)))) }
 
 def rule_ETA_SCH9_P6_1_TERM : Rule :=
   { id := "ETA-SCH9-P6-1-TERM",
@@ -1396,7 +1434,8 @@ def rule_ETA_SCH9_P6_2 : Rule :=
     quote := "A supply of a passenger transportation service that is part of a continuous journey is made in a province if, (a) where the ticket or voucher issued in respect of the passenger transportation service included in the continuous journey that is provided first specifies the origin of the continuous journey, the origin is a place in the province and the termination, and all stopovers, in respect of the continuous journey are in Canada; and (b) in any other case, the place of negotiation of the supply is in the province.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-123-2-CANADA", "ETA-SCH9-P6-1-CJ", "ETA-SCH9-P6-1-ORIGIN", "ETA-SCH9-P6-1-TERM", "ETA-SCH9-P6-1-STOPOVER", "ETA-SCH9-P1-1-PON"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-123-2-CANADA", "ETA-SCH9-P6-1-CJ", "ETA-SCH9-P6-1-ORIGIN", "ETA-SCH9-P6-1-TERM", "ETA-SCH9-P6-1-STOPOVER", "ETA-SCH9-P1-1-PON"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isPassengerTransportInContinuousJourney) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .firstTicketSpecifiesOrigin) (EtaPosCond.fact .originInProvince)) (EtaPosCond.fact .terminationAndAllStopoversInCanada)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .firstTicketSpecifiesOrigin)) (EtaPosCond.fact .placeOfNegotiationInProvince)))) }
 
 def rule_ETA_SCH9_P6_3 : Rule :=
   { id := "ETA-SCH9-P6-3",
@@ -1410,7 +1449,8 @@ def rule_ETA_SCH9_P6_3 : Rule :=
     quote := "Where a supply by way of sale of tangible personal property or a service (other than a passenger transportation service) is made to an individual on board a conveyance in the course of a business of supplying passenger transportation services and physical possession of the property is transferred to the individual, or the service is wholly performed, on board the conveyance during any leg of the journey that begins in any participating province and ends in any participating province, the supply is made in the participating province in which that leg of the journey begins.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-INDIVIDUAL", "ETA-123-BUSINESS", "ETA-123-PARTICIPATING-PROV", "ETA-SCH9-P6-1-LEG", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-INDIVIDUAL", "ETA-123-BUSINESS", "ETA-123-PARTICIPATING-PROV", "ETA-SCH9-P6-1-LEG", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isOnBoardTppSaleOrNonPassengerServiceToIndiv) (EtaPosCond.fact .transferredOrWhollyPerformedOnParticipatingToParticipatingLeg)) }
 
 def rule_ETA_SCH9_P6_4 : Rule :=
   { id := "ETA-SCH9-P6-4",
@@ -1424,7 +1464,8 @@ def rule_ETA_SCH9_P6_4 : Rule :=
     quote := "A supply of any of the following services made by a person in connection with the supply by that person of a passenger transportation service is made in a province if the supply of the passenger transportation service is made in the province: (a) a service of transporting an individual’s baggage; and (b) a service of supervising an unaccompanied child.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSON", "ETA-123-INDIVIDUAL", "ETA-123-PROVINCE", "ETA-SCH9-P6-2"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSON", "ETA-123-INDIVIDUAL", "ETA-123-PROVINCE", "ETA-SCH9-P6-2"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .suppliedBySamePersonWithPassengerTransport) (EtaPosCond.or (EtaPosCond.fact .isBaggageTransportService) (EtaPosCond.fact .isUnaccompaniedChildSupervisionService))) }
 
 def rule_ETA_SCH9_P6_4_1 : Rule :=
   { id := "ETA-SCH9-P6-4.1",
@@ -1438,7 +1479,8 @@ def rule_ETA_SCH9_P6_4_1 : Rule :=
     quote := "A supply by a person of a service of issuing, delivering, amending, replacing or cancelling a ticket, voucher or reservation for a supply by that person of a passenger transportation service is made in a province if the supply of the passenger transportation service would, if it were completed in accordance with the agreement for that supply, be made in the province.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSON", "ETA-123-PROVINCE", "ETA-SCH9-P6-2"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSON", "ETA-123-PROVINCE", "ETA-SCH9-P6-2"],
+    etaPosCond := some (EtaPosCond.fact .isTicketingOrReservationServiceBySamePassengerSupplier) }
 
 def rule_ETA_SCH9_P6_5 : Rule :=
   { id := "ETA-SCH9-P6-5",
@@ -1456,7 +1498,8 @@ def rule_ETA_SCH9_P6_5 : Rule :=
     quote := "Subject to Part VII, a supply of a freight transportation service is made in a province if the destination of the service is in the province.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROVINCE", "ETA-SCH9-P6-1-FTS", "ETA-SCH9-P6-1-DEST", "ETA-123-SERVICE"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROVINCE", "ETA-SCH9-P6-1-FTS", "ETA-SCH9-P6-1-DEST", "ETA-123-SERVICE"],
+    etaPosCond := some (EtaPosCond.fact .freightDestinationInProvince) }
 
 def rule_ETA_SCH9_P7_1_STAMP : Rule :=
   { id := "ETA-SCH9-P7-1-STAMP",
@@ -1498,7 +1541,8 @@ def rule_ETA_SCH9_P7_2A : Rule :=
     quote := "A supply of a postage stamp or a postage-paid card, package or similar item (other than an item bearing a “business reply” indicia) that is authorized by the Canada Post Corporation is made in a province if the supplier delivers the stamp or item in the province to the recipient of the supply",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-SCH9-P7-1-STAMP", "ETA-123-PROVINCE", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-SCH9-P2-3"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-SCH9-P7-1-STAMP", "ETA-123-PROVINCE", "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-SCH9-P2-3"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isCanadaPostAuthorizedStampOrPrepaidItem) (EtaPosCond.not (EtaPosCond.fact .bearsBusinessReplyIndicia))) (EtaPosCond.fact .deliveredInProvinceToRecipient)) }
 
 def rule_ETA_SCH9_P7_2B : Rule :=
   { id := "ETA-SCH9-P7-2B",
@@ -1512,7 +1556,8 @@ def rule_ETA_SCH9_P7_2B : Rule :=
     quote := "where the stamp or item is used as evidence of the payment of postage for a mail delivery service, the supply of the service is made in that province, unless (a) the supply of the service is made pursuant to a bill of lading; or (b) the consideration for the supply of the service is $5 or more and the address to which the mail is sent is not in a participating province.",
     formula := none,
     amounts := [("postage_non_part_threshold_dollars", ⟨5, 1⟩)],
-    defLinks := ["ETA-123-SUPPLY", "ETA-SCH9-P7-1-STAMP", "ETA-SCH9-P7-2A", "ETA-123-PROVINCE", "ETA-123-SERVICE", "ETA-123-CONSIDERATION", "ETA-123-PARTICIPATING-PROV"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-SCH9-P7-1-STAMP", "ETA-SCH9-P7-2A", "ETA-123-PROVINCE", "ETA-123-SERVICE", "ETA-123-CONSIDERATION", "ETA-123-PARTICIPATING-PROV"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isCanadaPostAuthorizedStampOrPrepaidItem) (EtaPosCond.not (EtaPosCond.fact .bearsBusinessReplyIndicia))) (EtaPosCond.fact .deliveredInProvinceToRecipient)) (EtaPosCond.fact .usedAsEvidenceOfPostageForMailDelivery)) (EtaPosCond.not (EtaPosCond.fact .madePursuantToBillOfLading))) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.mailConsiderationCentsGe 500) (EtaPosCond.not (EtaPosCond.fact .mailDestinationInParticipatingProvince))))) }
 
 def rule_ETA_SCH9_P7_3 : Rule :=
   { id := "ETA-SCH9-P7-3",
@@ -1526,7 +1571,8 @@ def rule_ETA_SCH9_P7_3 : Rule :=
     quote := "Where the payment of postage for a mail delivery service supplied by the Canada Post Corporation is evidenced by a postage meter impression printed by a meter, the supply of the service is made in a province if the ordinary location of the meter, as determined at the time the recipient of the supply pays an amount to the Corporation for the purpose of paying that postage, is in the province, unless the supply is made pursuant to a bill of lading.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-123-RECIPIENT", "ETA-123-AMOUNT", "ETA-SCH9-P1-4"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-123-RECIPIENT", "ETA-123-AMOUNT", "ETA-SCH9-P1-4"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isCanadaPostMeterImpressionMailService) (EtaPosCond.not (EtaPosCond.fact .madePursuantToBillOfLading))) }
 
 def rule_ETA_SCH9_P7_4 : Rule :=
   { id := "ETA-SCH9-P7-4",
@@ -1540,7 +1586,8 @@ def rule_ETA_SCH9_P7_4 : Rule :=
     quote := "Where the payment of postage for a mail delivery service supplied by the Canada Post Corporation otherwise than pursuant to a bill of lading is evidenced by a permit imprint, the supply of the service is made in the province in which the recipient of the supply deposits the mail with the Corporation in accordance with the agreement between the recipient and the Corporation authorizing the use of the permit imprint.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-123-RECIPIENT", "ETA-SCH9-P7-1-IMPRINT"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PROVINCE", "ETA-123-RECIPIENT", "ETA-SCH9-P7-1-IMPRINT"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isCanadaPostPermitImprintMailService) (EtaPosCond.not (EtaPosCond.fact .madePursuantToBillOfLading))) }
 
 def rule_ETA_SCH9_P8_1 : Rule :=
   { id := "ETA-SCH9-P8-1",
@@ -1554,7 +1601,8 @@ def rule_ETA_SCH9_P8_1 : Rule :=
     quote := "For the purposes of this Part, the billing location for a telecommunication service supplied to a recipient is in a province if,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-TELECOM-SERVICE", "ETA-123-TELECOM-FACILITY", "ETA-123-SUPPLY", "ETA-123-RECIPIENT", "ETA-123-PROVINCE", "ETA-123-CONSIDERATION", "ETA-123-PERSON", "ETA-123-BUSINESS", "ETA-SCH9-P1-4", "ETA-123-SERVICE"] }
+    defLinks := ["ETA-123-TELECOM-SERVICE", "ETA-123-TELECOM-FACILITY", "ETA-123-SUPPLY", "ETA-123-RECIPIENT", "ETA-123-PROVINCE", "ETA-123-CONSIDERATION", "ETA-123-PERSON", "ETA-123-BUSINESS", "ETA-SCH9-P1-4", "ETA-123-SERVICE"],
+    etaPosCond := some (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .considerationChargedToRecipientTelecomFacilityAccount) (EtaPosCond.fact .allAccountTelecomFacilitiesOrdinarilyInProvince)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .considerationChargedToRecipientTelecomFacilityAccount)) (EtaPosCond.fact .initiatingTelecomFacilityInProvince))) }
 
 def rule_ETA_SCH9_P8_2 : Rule :=
   { id := "ETA-SCH9-P8-2",
@@ -1570,7 +1618,8 @@ def rule_ETA_SCH9_P8_2 : Rule :=
     quote := "A supply of a telecommunication service (other than a service referred to in section 3) is made in a province if,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-TELECOM-SERVICE", "ETA-123-TELECOM-FACILITY", "ETA-123-PROVINCE", "ETA-123-INVOICE", "ETA-SCH9-P8-1", "ETA-SCH9-P8-3", "ETA-SCH9-P1-4", "ETA-123-SERVICE"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-TELECOM-SERVICE", "ETA-123-TELECOM-FACILITY", "ETA-123-PROVINCE", "ETA-123-INVOICE", "ETA-SCH9-P8-1", "ETA-SCH9-P8-3", "ETA-SCH9-P1-4", "ETA-123-SERVICE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .isSoleAccessTelecomChannelS3)) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .isMakingTelecomFacilitiesAvailable) (EtaPosCond.or (EtaPosCond.fact .allTelecomFacilitiesOrdinarilyInProvince) (EtaPosCond.fact .invoiceSentToAddressInProvince))) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .isMakingTelecomFacilitiesAvailable)) (EtaPosCond.or (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .telecomEmittedInProvince) (EtaPosCond.fact .telecomReceivedInProvince)) (EtaPosCond.and (EtaPosCond.or (EtaPosCond.fact .telecomEmittedInProvince) (EtaPosCond.fact .telecomReceivedInProvince)) (EtaPosCond.fact .billingLocationInProvince))) (EtaPosCond.and (EtaPosCond.fact .telecomEmittedInProvince) (EtaPosCond.not (EtaPosCond.fact .billingLocationInEmittedOrReceivedProvince))))))) }
 
 def rule_ETA_SCH9_P8_3 : Rule :=
   { id := "ETA-SCH9-P8-3",
@@ -1693,7 +1742,8 @@ def rule_ETA_165_1 : Rule :=
     quote := "Subject to this Part, every recipient of a taxable supply made in Canada shall pay to Her Majesty in right of Canada tax in respect of the supply calculated at the rate of 5% on the value of the consideration for the supply.",
     formula := some (Expr.rate ⟨5, 100⟩ (Expr.var "consideration")),
     amounts := [("gst_rate", ⟨5, 100⟩)],
-    defLinks := ["ETA-123-RECIPIENT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-2-CANADA", "ETA-142-1", "ETA-143-1", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-RECIPIENT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-2-CANADA", "ETA-142-1", "ETA-143-1", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isTaxableSupply) (EtaPosCond.fact .supplyMadeInCanada)) }
 
 def rule_ETA_165_2 : Rule :=
   { id := "ETA-165-2",
@@ -1709,7 +1759,8 @@ def rule_ETA_165_2 : Rule :=
     quote := "Subject to this Part, every recipient of a taxable supply made in a participating province shall pay to Her Majesty in right of Canada, in addition to the tax imposed by subsection (1), tax in respect of the supply calculated at the tax rate for that province on the value of the consideration for the supply.",
     formula := some (Expr.mul (Expr.var "provRate") (Expr.var "consideration")),
     amounts := [],
-    defLinks := ["ETA-123-RECIPIENT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-TAX-RATE", "ETA-123-CONSIDERATION", "ETA-144.1", "ETA-SCH8", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-RECIPIENT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PARTICIPATING-PROV", "ETA-123-TAX", "ETA-123-TAX-RATE", "ETA-123-CONSIDERATION", "ETA-144.1", "ETA-SCH8", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isTaxableSupply) (EtaPosCond.fact .supplyMadeInAnyParticipatingProvince)) }
 
 def rule_ETA_165_3 : Rule :=
   { id := "ETA-165-3",
@@ -1726,7 +1777,8 @@ def rule_ETA_165_3 : Rule :=
     quote := "The tax rate in respect of a taxable supply that is a zero-rated supply is 0%.",
     formula := some (Expr.lit ⟨0, 1⟩),
     amounts := [("zero_rated_rate", ⟨0, 1⟩)],
-    defLinks := ["ETA-123-TAXABLE-SUPPLY", "ETA-123-ZERO-RATED", "ETA-123-SUPPLY", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-TAXABLE-SUPPLY", "ETA-123-ZERO-RATED", "ETA-123-SUPPLY", "ETA-123-TAX"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isTaxableSupply) (EtaPosCond.fact .isZeroRatedSupplySch6)) }
 
 def rule_ETA_165_4 : Rule :=
   { id := "ETA-165-4",
@@ -1742,7 +1794,8 @@ def rule_ETA_165_4 : Rule :=
     quote := "Subsection (2) does not apply to a supply of property or a service made in the Nova Scotia offshore area or the Newfoundland offshore area unless the supplier makes the supply in the course of an offshore activity or the recipient of the supply acquires the property or service for consumption, use or supply in the course of an offshore activity.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-NS-OFFSHORE", "ETA-123-NL-OFFSHORE", "ETA-123-SUPPLIER", "ETA-123-OFFSHORE-ACTIVITY", "ETA-123-RECIPIENT"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-NS-OFFSHORE", "ETA-123-NL-OFFSHORE", "ETA-123-SUPPLIER", "ETA-123-OFFSHORE-ACTIVITY", "ETA-123-RECIPIENT"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .supplyMadeInNsOrNlOffshoreArea) (EtaPosCond.not (EtaPosCond.fact .supplierMakesSupplyInOffshoreActivity))) (EtaPosCond.not (EtaPosCond.fact .recipientAcquiresForOffshoreActivity))) }
 
 def rule_ETA_165_1_1A : Rule :=
   { id := "ETA-165.1-1A",
@@ -1759,7 +1812,8 @@ def rule_ETA_165_1_1A : Rule :=
     quote := "Where the consideration for a supply of a telecommunication service is paid by depositing coins in a coin-operated telephone, the tax payable in respect of the supply is equal to (a) zero where the amount deposited for the supply does not exceed $0.25;",
     formula := some (Expr.lit ⟨0, 1⟩),
     amounts := [("payphone_zero_threshold_dollars", ⟨25, 100⟩)],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-SUPPLY", "ETA-123-TELECOM-SERVICE", "ETA-123-AMOUNT", "ETA-123-TAX", "ETA-123-SERVICE"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-SUPPLY", "ETA-123-TELECOM-SERVICE", "ETA-123-AMOUNT", "ETA-123-TAX", "ETA-123-SERVICE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .telecomPaidByCoinsInPayphone) (EtaPosCond.depositCentsLe 25)) }
 
 def rule_ETA_165_1_1B : Rule :=
   { id := "ETA-165.1-1B",
@@ -1777,7 +1831,8 @@ def rule_ETA_165_1_1B : Rule :=
     quote := "(b) in any other case, the total of the amounts computed in accordance with subsections 165(1) and (2), except that where that total is equal to a multiple of $0.05 plus a fraction of $0.05, the fraction (i) if less than $0.025, may be disregarded for the purposes of this Part, and (ii) if equal to or greater than $0.025, shall be deemed, for the purposes of this Part, to be an amount equal to $0.05.",
     formula := some (Expr.add (Expr.rate ⟨5, 100⟩ (Expr.var "consideration")) (Expr.mul (Expr.var "provRate") (Expr.var "consideration"))),
     amounts := [("payphone_rounding_unit_dollars", ⟨5, 100⟩), ("payphone_rounding_midpoint_dollars", ⟨25, 1000⟩), ("gst_rate", ⟨5, 100⟩)],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-SUPPLY", "ETA-123-TELECOM-SERVICE", "ETA-123-AMOUNT", "ETA-123-TAX", "ETA-123-TAX-RATE", "ETA-123-SERVICE"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-SUPPLY", "ETA-123-TELECOM-SERVICE", "ETA-123-AMOUNT", "ETA-123-TAX", "ETA-123-TAX-RATE", "ETA-123-SERVICE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .telecomPaidByCoinsInPayphone) (EtaPosCond.not (EtaPosCond.depositCentsLe 25))) }
 
 def rule_ETA_165_1_2 : Rule :=
   { id := "ETA-165.1-2",
@@ -1794,7 +1849,8 @@ def rule_ETA_165_1_2 : Rule :=
     quote := "Where the consideration for a supply of tangible personal property or a service is paid by depositing a single coin in a mechanical coin-operated device that is designed to accept only a single coin of twenty-five cents or less as the total consideration for the supply and the tangible personal property is dispensed from the device or the service is rendered through the operation of the device, the tax payable in respect of the supply is equal to zero.",
     formula := some (Expr.lit ⟨0, 1⟩),
     amounts := [("coin_device_max_dollars", ⟨25, 100⟩)],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-165.1-3", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-SUPPLY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX", "ETA-165.1-3", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .tppOrServicePaidBySingleCoinInMechanicalDevice) (EtaPosCond.maxCoinCentsLe 25)) (EtaPosCond.fact .tppDispensedOrServiceRenderedByDevice)) }
 
 def rule_ETA_165_1_3 : Rule :=
   { id := "ETA-165.1-3",
@@ -1824,7 +1880,8 @@ def rule_ETA_165_2_1 : Rule :=
     quote := "Where two or more taxable supplies are included in an invoice, receipt or agreement and tax under section 165 is imposed in respect of each of those supplies at the same rate or rates, the tax payable in respect of those supplies, calculated on the consideration for those supplies that is included in the invoice, receipt or agreement, may be calculated on the total of that consideration.",
     formula := some (Expr.mul (Expr.var "totalRate") (Expr.var "totalConsideration")),
     amounts := [],
-    defLinks := ["ETA-123-TAXABLE-SUPPLY", "ETA-123-SUPPLY", "ETA-123-INVOICE", "ETA-123-TAX", "ETA-123-CONSIDERATION"] }
+    defLinks := ["ETA-123-TAXABLE-SUPPLY", "ETA-123-SUPPLY", "ETA-123-INVOICE", "ETA-123-TAX", "ETA-123-CONSIDERATION"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .multipleTaxableSuppliesInOneInvoiceOrAgreement) (EtaPosCond.fact .taxImposedAtSameRateOrRates)) }
 
 def rule_ETA_165_2_2 : Rule :=
   { id := "ETA-165.2-2",
@@ -1840,7 +1897,8 @@ def rule_ETA_165_2_2 : Rule :=
     quote := "Where tax that is at any time payable under this Division in respect of one or more supplies included in an invoice, receipt or agreement is an amount that includes a fraction of a cent, the fraction (a) if less than half of a cent, may be disregarded for the purposes of this Part; and (b) if equal to or greater than half of a cent, shall be deemed, for the purposes of this Part, to be an amount equal to one cent.",
     formula := none,
     amounts := [("cent_rounding_midpoint_dollars", ⟨1, 200⟩), ("cent_rounding_unit_dollars", ⟨1, 100⟩)],
-    defLinks := ["ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-INVOICE", "ETA-123-AMOUNT"] }
+    defLinks := ["ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-INVOICE", "ETA-123-AMOUNT"],
+    etaPosCond := some (EtaPosCond.fact .div2TaxIncludesFractionOfCent) }
 
 def rule_ETA_166 : Rule :=
   { id := "ETA-166",
@@ -1857,7 +1915,8 @@ def rule_ETA_166 : Rule :=
     quote := "If a person makes a taxable supply and the consideration or a part of it for the supply becomes due, or is paid before it becomes due, at a time when the person is a small supplier who is not a registrant, that consideration or part, as the case may be, shall not be included in calculating the tax payable in respect of the supply except if the supply is",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-PERSON", "ETA-123-TAXABLE-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-SMALL-SUPPLIER", "ETA-123-REGISTRANT", "ETA-123-TAX", "ETA-123-SALE", "ETA-123-REAL-PROPERTY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-MUNICIPALITY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-DESIG-MUNI-PROP", "ETA-123-PROPERTY", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-PERSON", "ETA-123-TAXABLE-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-SMALL-SUPPLIER", "ETA-123-REGISTRANT", "ETA-123-TAX", "ETA-123-SALE", "ETA-123-REAL-PROPERTY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-MUNICIPALITY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-DESIG-MUNI-PROP", "ETA-123-PROPERTY", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isTaxableSupply) (EtaPosCond.fact .considerationDueOrPaidWhileSmallSupplierNonRegistrant)) (EtaPosCond.not (EtaPosCond.fact .isTaxableSaleOfRealProperty))) (EtaPosCond.not (EtaPosCond.fact .isMunicipalityCapitalPersonalPropertySale))) (EtaPosCond.not (EtaPosCond.fact .isDesignatedMunicipalityCapitalDesigMuniPropSale))) }
 
 def rule_ETA_167_1A : Rule :=
   { id := "ETA-167-1A",
@@ -1873,7 +1932,8 @@ def rule_ETA_167_1A : Rule :=
     quote := "Where a supplier makes a supply of a business or part of a business that was established or carried on by the supplier or that was established or carried on by another person and acquired by the supplier, and, under the agreement for the supply, the recipient is acquiring ownership, possession or use of all or substantially all of the property that can reasonably be regarded as being necessary for the recipient to be capable of carrying on the business or part as a business, (a) for the purposes of this Part, the supplier shall be deemed to have made a separate supply of each property and service that is supplied under the agreement",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-CONSIDERATION"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-CONSIDERATION"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isSupplyOfBusinessOrPartEstablishedOrAcquired) (EtaPosCond.fact .recipientAcquiresAllOrSubstAllNecessaryProperty)) }
 
 def rule_ETA_167_1B : Rule :=
   { id := "ETA-167-1B",
@@ -1887,7 +1947,8 @@ def rule_ETA_167_1B : Rule :=
     quote := "(b) except where the supplier is a registrant and the recipient is not a registrant, the supplier and the recipient may make a joint election in prescribed form containing prescribed information to have subsection (1.1) apply to those supplies.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-REGISTRANT", "ETA-123-RECIPIENT", "ETA-123-PRESCRIBED", "ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-CONSIDERATION", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-REGISTRANT", "ETA-123-RECIPIENT", "ETA-123-PRESCRIBED", "ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-CONSIDERATION", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SERVICE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isSupplyOfBusinessOrPartEstablishedOrAcquired) (EtaPosCond.fact .recipientAcquiresAllOrSubstAllNecessaryProperty)) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .supplierIsRegistrant) (EtaPosCond.not (EtaPosCond.fact .recipientIsRegistrant))))) (EtaPosCond.fact .jointElectionInPrescribedFormS167_1)) }
 
 def rule_ETA_167_1_1 : Rule :=
   { id := "ETA-167-1.1",
@@ -1906,7 +1967,8 @@ def rule_ETA_167_1_1 : Rule :=
     quote := "Where a supplier and a recipient make a joint election under subsection (1) in respect of a supply of a business or part of a business and the recipient, if a registrant, files the election with the Minister not later than the day on or before which the return under Division V is required to be filed for the recipient’s first reporting period in which tax would, but for this subsection, have become payable",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-123-BUSINESS", "ETA-123-REGISTRANT", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-EXCLUSIVE", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SALE", "ETA-123-REAL-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-123-BUSINESS", "ETA-123-REGISTRANT", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-EXCLUSIVE", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SALE", "ETA-123-REAL-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .jointElectionInPrescribedFormS167_1) (EtaPosCond.or (EtaPosCond.not (EtaPosCond.fact .recipientIsRegistrant)) (EtaPosCond.fact .s167ElectionFiledTimelyOrByMinisterDay))) (EtaPosCond.not (EtaPosCond.fact .isTaxableServiceRenderedBySupplier))) (EtaPosCond.not (EtaPosCond.fact .isTaxableLeaseLicenceArrangement))) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .recipientIsRegistrant)) (EtaPosCond.fact .isTaxableSaleOfRealProperty)))) }
 
 def rule_ETA_167_2 : Rule :=
   { id := "ETA-167-2",
@@ -1924,7 +1986,8 @@ def rule_ETA_167_2 : Rule :=
     quote := "Where (a) immediately before death, an individual held property for consumption, use or supply in the course of a business carried on immediately before the individual’s death,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-PROPERTY", "ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-REGISTRANT", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-EXCLUSIVE", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-INDIVIDUAL", "ETA-123-PROPERTY", "ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-REGISTRANT", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-EXCLUSIVE", "ETA-123-TAX"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .deceasedHeldPropertyForBusinessImmediatelyBeforeDeath) (EtaPosCond.fact .estateSuppliesUnderWillOrSuccessionToIndivRegistrant)) (EtaPosCond.fact .beneficiaryReceivesForCommercialActivities)) (EtaPosCond.fact .estateAndBeneficiaryJointlyElectS167_2)) }
 
 def rule_ETA_167_1 : Rule :=
   { id := "ETA-167.1",
@@ -1941,7 +2004,8 @@ def rule_ETA_167_1 : Rule :=
     quote := "For the purposes of this Part, where a supplier makes a supply of a business or part of a business that was established or carried on by the supplier or that was established or carried on by another person and acquired by the supplier, the recipient is acquiring ownership, possession or use of all or substantially all of the property that can reasonably be regarded as being necessary for the recipient to be capable of carrying on the business or part as a business, and part of the consideration for the supply can reasonably be attributed to goodwill of the business or part, that part of the consideration shall not be included in calculating the tax payable in respect of the supply.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-PROPERTY", "ETA-123-CONSIDERATION", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-SUPPLY", "ETA-123-BUSINESS", "ETA-123-PERSON", "ETA-123-RECIPIENT", "ETA-123-PROPERTY", "ETA-123-CONSIDERATION", "ETA-123-TAX"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isSupplyOfBusinessOrPartEstablishedOrAcquired) (EtaPosCond.fact .recipientAcquiresAllOrSubstAllNecessaryProperty)) (EtaPosCond.fact .considerationPartAttributableToGoodwill)) }
 
 def rule_ETA_167_11_1_AFB : Rule :=
   { id := "ETA-167.11-1-AFB",
@@ -1983,7 +2047,8 @@ def rule_ETA_167_11_1_QS : Rule :=
     quote := "qualifying supply means a supply of property or a service that is made in Canada under an agreement for the supply (other than an agreement between a supplier that is a registrant and a recipient that is not a registrant at the time the agreement is entered into)",
     formula := none,
     amounts := [("afb_window_years", ⟨1, 1⟩)],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-REGISTRANT", "ETA-123-RECIPIENT", "ETA-123-NON-RESIDENT", "ETA-123-BUSINESS", "ETA-123-BANK", "ETA-123-2-CANADA", "ETA-167.11-1-AFB", "ETA-167.11-1-FBB", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLIER", "ETA-123-REGISTRANT", "ETA-123-RECIPIENT", "ETA-123-NON-RESIDENT", "ETA-123-BUSINESS", "ETA-123-BANK", "ETA-123-2-CANADA", "ETA-167.11-1-AFB", "ETA-167.11-1-FBB", "ETA-123-PERSON"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .supplyMadeInCanadaUnderAgreement) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .supplierIsRegistrant) (EtaPosCond.not (EtaPosCond.fact .recipientIsRegistrant))))) (EtaPosCond.fact .madeByCanadianResidentCorpRelatedToRecipient)) (EtaPosCond.supplyDateGt 19990627)) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .bankActS534OrderMadeInPostAssentYear) (EtaPosCond.fact .supplyMadeBeforeOneYearAfterS534Order)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .bankActS534OrderMadeInPostAssentYear)) (EtaPosCond.fact .supplyMadeBeforeOneYearAfterRoyalAssent)))) (EtaPosCond.fact .recipientIsNonResident)) (EtaPosCond.fact .recipientIsOrAppliedToBeAuthorizedForeignBank)) (EtaPosCond.fact .acquiredForEstablishingForeignBankBranchInCanada)) }
 
 def rule_ETA_167_11_2 : Rule :=
   { id := "ETA-167.11-2",
@@ -2001,7 +2066,8 @@ def rule_ETA_167_11_2 : Rule :=
     quote := "For the purposes of this Part, if a supplier and a recipient of a qualifying supply make a joint election in accordance with subsection (7) in respect of the qualifying supply,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSONAL-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-PERSONAL-PROPERTY"],
+    etaPosCond := some (EtaPosCond.fact .jointElectionInAccordanceWithS167_11_7) }
 
 def rule_ETA_167_11_3A : Rule :=
   { id := "ETA-167.11-3A",
@@ -2018,7 +2084,8 @@ def rule_ETA_167_11_3A : Rule :=
     quote := "For the purposes of this Part, if a supplier and a recipient make a joint election referred to in subsection (2) in respect of a qualifying supply made at any time, (a) no tax is payable in respect of a supply of any property or service made under the agreement for the qualifying supply other than",
     formula := some (Expr.sub (Expr.var "pctSupplier") (Expr.var "pctRecipient")),
     amounts := [("ipp_commercial_use_drop_threshold", ⟨10, 100⟩)],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REGISTRANT", "ETA-123-SALE", "ETA-123-REAL-PROPERTY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-167-1A"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REGISTRANT", "ETA-123-SALE", "ETA-123-REAL-PROPERTY", "ETA-123-PERSONAL-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-167-1A"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .jointElectionUnderS167_11_2) (EtaPosCond.not (EtaPosCond.fact .isTaxableServiceRenderedBySupplier))) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .isTaxableService) (EtaPosCond.not (EtaPosCond.fact .s167_1aAppliesToQualifyingSupply))))) (EtaPosCond.not (EtaPosCond.fact .isTaxableLeaseLicenceArrangement))) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .recipientIsRegistrant)) (EtaPosCond.fact .isTaxableSaleOfRealProperty)))) (EtaPosCond.not (EtaPosCond.fact .previouslyRelievedUnderS167_11_3))) (EtaPosCond.not (EtaPosCond.and (EtaPosCond.fact .isTaxableNonCapitalIpp) (EtaPosCond.ippCommercialUseDropGt 10)))) }
 
 def rule_ETA_167_11_3B : Rule :=
   { id := "ETA-167.11-3B",
@@ -2034,7 +2101,8 @@ def rule_ETA_167_11_3B : Rule :=
     quote := "(b) if, in the absence of this subsection, tax would have been payable by the recipient in respect of a supply of property made under the agreement for the qualifying supply, the property was capital property of the supplier and the property is being acquired by the recipient for use as capital property of the recipient, the recipient is deemed to have so acquired the property for use exclusively in the course of commercial activities of the recipient;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-EXCLUSIVE"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-EXCLUSIVE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .jointElectionUnderS167_11_2) (EtaPosCond.fact .taxWouldHaveBeenPayableAbsentS167_11_3)) (EtaPosCond.fact .propertyWasCapitalPropertyOfSupplier)) (EtaPosCond.fact .acquiredAsCapitalPropertyOfRecipient)) }
 
 def rule_ETA_167_11_3C : Rule :=
   { id := "ETA-167.11-3C",
@@ -2050,7 +2118,8 @@ def rule_ETA_167_11_3C : Rule :=
     quote := "(c) if, despite this subsection, tax would not have been payable by the recipient in respect of a supply of property made under the agreement for the qualifying supply, the property was capital property of the supplier and the property is being acquired by the recipient for use as capital property of the recipient, the recipient is deemed to have so acquired the property for use exclusively in activities of the recipient that are not commercial activities;",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-EXCLUSIVE"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY", "ETA-123-EXCLUSIVE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .jointElectionUnderS167_11_2) (EtaPosCond.not (EtaPosCond.fact .taxWouldHaveBeenPayableAbsentS167_11_3))) (EtaPosCond.fact .propertyWasCapitalPropertyOfSupplier)) (EtaPosCond.fact .acquiredAsCapitalPropertyOfRecipient)) }
 
 def rule_ETA_167_11_3D : Rule :=
   { id := "ETA-167.11-3D",
@@ -2066,7 +2135,8 @@ def rule_ETA_167_11_3D : Rule :=
     quote := "(d) if the recipient acquires under the agreement for the qualifying supply property of the supplier that was used by the supplier immediately before that time otherwise than as capital property of the supplier and, in the absence of this paragraph, tax would have been payable by the recipient in respect of the supply of the property, the recipient is deemed to have acquired the property for consumption, use or supply in the course of commercial activities and otherwise than as capital property of the recipient.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-COMMERCIAL-ACTIVITY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .jointElectionUnderS167_11_2) (EtaPosCond.fact .propertyUsedBySupplierOtherwiseThanAsCapital)) (EtaPosCond.fact .taxWouldHaveBeenPayableAbsentS167_11_3)) }
 
 def rule_ETA_167_11_4 : Rule :=
   { id := "ETA-167.11-4",
@@ -2082,7 +2152,8 @@ def rule_ETA_167_11_4 : Rule :=
     quote := "For the purposes of this Part, if a supplier and a recipient make a joint election referred to in subsection (2) in respect of a qualifying supply and, under the agreement for the qualifying supply, the supplier makes a supply of property that is, immediately before the time the qualifying supply is made, capital property of the supplier and, by reason of subsection (3), no tax is payable in respect of the supply of the property, the basic tax content of the property of the recipient at any time shall be determined by applying the following rules:",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-AMOUNT", "ETA-123-TAX", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-CAPITAL-PROPERTY", "ETA-123-IMPROVEMENT", "ETA-123-AMOUNT", "ETA-123-TAX", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .jointElectionUnderS167_11_2) (EtaPosCond.fact .propertyWasCapitalPropertyOfSupplier)) (EtaPosCond.fact .noTaxPayableByReasonOfS167_11_3)) (EtaPosCond.or (EtaPosCond.or (EtaPosCond.fact .lastAcquisitionWasQualifyingSupply) (EtaPosCond.fact .lastSupplyWasQualifyingSupply)) (EtaPosCond.fact .priorActionInSupplierPeriodBeforeQualifyingSupply))) }
 
 def rule_ETA_167_11_5 : Rule :=
   { id := "ETA-167.11-5",
@@ -2100,7 +2171,8 @@ def rule_ETA_167_11_5 : Rule :=
     quote := "For the purposes of this Part, if a supplier and a recipient make a joint election referred to in subsection (2) in respect of a qualifying supply made before November 17, 2005 under an agreement for the qualifying supply and tax is paid by the recipient in respect of property or a service supplied under the agreement for the qualifying supply despite no tax being payable in respect of that supply as a result of subsection (3),",
     formula := some (Expr.sub (Expr.var "taxPaid") (Expr.add (Expr.add (Expr.var "itcEntitled") (Expr.var "otherNetTaxDeductions")) (Expr.var "otherRecoveries"))),
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-AMOUNT", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-AMOUNT", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .jointElectionUnderS167_11_2) (EtaPosCond.supplyDateLt 20051117)) (EtaPosCond.fact .taxPaidDespiteS167_11_3Relief)) (EtaPosCond.fact .deductionTakenInFilingReportingPeriod)) }
 
 def rule_ETA_167_11_6 : Rule :=
   { id := "ETA-167.11-6",
@@ -2116,7 +2188,8 @@ def rule_ETA_167_11_6 : Rule :=
     quote := "If a supplier and a recipient make a joint election referred to in subsection (2) in respect of a qualifying supply, section 298 applies to any assessment, reassessment or additional assessment of an amount payable by the recipient in respect of a supply of property or a service made under the agreement for the qualifying supply, but the Minister has until the day that is four years after the later of the day on which the election under subsection (2) is filed with the Minister and the day on which the qualifying supply is made,",
     formula := none,
     amounts := [("election_assessment_years", ⟨4, 1⟩)],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-MINISTER", "ETA-123-AMOUNT", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-MINISTER", "ETA-123-AMOUNT", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-TAX"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .jointElectionUnderS167_11_2) (EtaPosCond.fact .assessmentSolelyForElectedQualifyingSupply)) (EtaPosCond.fact .assessmentWithin4YearsOfLaterOfFilingOrSupply)) }
 
 def rule_ETA_167_11_7 : Rule :=
   { id := "ETA-167.11-7",
@@ -2132,7 +2205,8 @@ def rule_ETA_167_11_7 : Rule :=
     quote := "A joint election referred to in subsection (2) made by a supplier and a recipient in respect of a qualifying supply is valid only if",
     formula := none,
     amounts := [("non_registrant_filing_months", ⟨1, 1⟩), ("afb_election_royal_assent_years", ⟨1, 1⟩), ("afb_election_subsequent_supply_years", ⟨1, 1⟩)],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-MONTH", "ETA-123-PRESCRIBED", "ETA-123-REGISTRANT", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-MONTH", "ETA-123-PRESCRIBED", "ETA-123-REGISTRANT", "ETA-123-TAX", "ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-SERVICE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .filedInPrescribedFormAndInfoS167_11_7) (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .recipientIsRegistrant) (EtaPosCond.fact .filedByRegistrantReturnDueDate)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .recipientIsRegistrant)) (EtaPosCond.fact .filedWithinOneMonthOfPeriodEnd))) (EtaPosCond.fact .filedWithinOneYearOfRoyalAssent)) (EtaPosCond.fact .filedByMinisterDeterminedDay))) (EtaPosCond.fact .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply)) (EtaPosCond.not (EtaPosCond.fact .recipientMadeS167_1_1ElectionOnOrBeforeFilingDay))) }
 
 def rule_ETA_167_2_1 : Rule :=
   { id := "ETA-167.2-1",
@@ -2149,7 +2223,8 @@ def rule_ETA_167_2_1 : Rule :=
     quote := "If a sponsor of a convention makes a taxable supply of an admission to the convention to a non-resident person, the following shall not be included in calculating the tax payable in respect of the supply: (a) that portion of the consideration for the admission that is reasonably attributable to the provision of the convention facility or related convention supplies other than property or services that are food or beverages or are supplied under a contract for catering; and (b) 50% of that portion of the consideration for the admission that is reasonably attributable to the provision of related convention supplies that are food or beverages or are supplied under a contract for catering.",
     formula := some (Expr.add (Expr.var "facilityAndOtherConsideration") (Expr.rate ⟨1, 2⟩ (Expr.var "foodConsideration"))),
     amounts := [("convention_food_exclusion_rate", ⟨1, 2⟩)],
-    defLinks := ["ETA-123-SPONSOR", "ETA-123-CONVENTION", "ETA-123-CONV-FACILITY", "ETA-123-TAXABLE-SUPPLY", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-RELATED-CONV", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-SPONSOR", "ETA-123-CONVENTION", "ETA-123-CONV-FACILITY", "ETA-123-TAXABLE-SUPPLY", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-RELATED-CONV", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.fact .sponsorSuppliesConventionAdmissionToNonResident) }
 
 def rule_ETA_167_2_2 : Rule :=
   { id := "ETA-167.2-2",
@@ -2166,7 +2241,8 @@ def rule_ETA_167_2_2 : Rule :=
     quote := "Where a sponsor of a convention makes a taxable supply by way of lease, licence or similar arrangement to a non-resident person of real property that is acquired by the person exclusively for use as a site for the promotion, at the convention, of property or services supplied by, or of a business of, the person, no tax is payable in respect of that supply to the person or in respect of any supply by the sponsor to the person of property or services that are acquired by the person for consumption or use as related convention supplies in respect of the convention.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SPONSOR", "ETA-123-CONVENTION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-BUSINESS", "ETA-123-EXCLUSIVE", "ETA-123-TAX", "ETA-123-RELATED-CONV", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-SPONSOR", "ETA-123-CONVENTION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-REAL-PROPERTY", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-BUSINESS", "ETA-123-EXCLUSIVE", "ETA-123-TAX", "ETA-123-RELATED-CONV", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.fact .sponsorLeasesRealPropToNonResidentExclForConventionPromo) }
 
 def rule_ETA_168_1 : Rule :=
   { id := "ETA-168-1",
@@ -2196,7 +2272,8 @@ def rule_ETA_168_2 : Rule :=
     quote := "Notwithstanding subsection (1), where consideration for a taxable supply is paid or becomes due on more than one day, (a) tax under this Division in respect of the supply is payable on each day that is the earlier of the day a part of the consideration is paid and the day that part becomes due; and (b) the tax that is payable on each such day shall be calculated on the value of the part of the consideration that is paid or becomes due, as the case may be, on that day.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-TAX", "ETA-168-9", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-TAX", "ETA-168-9", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isTaxableSupply) (EtaPosCond.fact .considerationPaidOrDueOnMoreThanOneDay)) }
 
 def rule_ETA_168_3 : Rule :=
   { id := "ETA-168-3",
@@ -2213,7 +2290,8 @@ def rule_ETA_168_3 : Rule :=
     quote := "Notwithstanding subsections (1) and (2), where all or any part of the consideration for a taxable supply has not been paid or become due on or before the last day of the calendar month immediately following the first calendar month in which",
     formula := none,
     amounts := [("marine_vessel_construction_threshold_months", ⟨3, 1⟩)],
-    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-REAL-PROPERTY", "ETA-123-TAX", "ETA-123-MONTH", "ETA-168-8", "ETA-168-9", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SALE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-REAL-PROPERTY", "ETA-123-TAX", "ETA-123-MONTH", "ETA-168-8", "ETA-168-9", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isTaxableSupply) (EtaPosCond.fact .considerationNotPaidOrDueByEndOfFollowingMonth)) (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.and (EtaPosCond.fact .isStandardTppSale) (EtaPosCond.fact .tppOwnershipOrPossessionTransferred)) (EtaPosCond.and (EtaPosCond.fact .isApprovalOrConsignmentTppSale) (EtaPosCond.or (EtaPosCond.fact .recipientAcquiredOwnership) (EtaPosCond.fact .recipientSuppliedToThirdParty)))) (EtaPosCond.and (EtaPosCond.fact .isWrittenConstructionAgreementRealProperty) (EtaPosCond.fact .workSubstantiallyCompleted))) (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isWrittenConstructionAgreementShipOrVessel) (EtaPosCond.vesselDurationMonthsGt 3)) (EtaPosCond.fact .workSubstantiallyCompleted)))) }
 
 def rule_ETA_168_4 : Rule :=
   { id := "ETA-168-4",
@@ -2229,7 +2307,8 @@ def rule_ETA_168_4 : Rule :=
     quote := "Subsection (3) does not apply in respect of a supply of water, electricity, natural gas, steam or any other property where the property is delivered or made available to the recipient on a continuous basis by means of a wire, pipeline or other conduit and the supplier invoices the recipient in respect of that supply on a regular or periodic basis.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-INVOICE"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-PROPERTY", "ETA-123-RECIPIENT", "ETA-123-SUPPLIER", "ETA-123-INVOICE"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isContinuousConduitUtilitySupply) (EtaPosCond.fact .supplierInvoicesPeriodically)) }
 
 def rule_ETA_168_5 : Rule :=
   { id := "ETA-168-5",
@@ -2246,7 +2325,8 @@ def rule_ETA_168_5 : Rule :=
     quote := "Notwithstanding subsections (1) and (2), tax under this Division in respect of a taxable supply of real property by way of sale is payable",
     formula := none,
     amounts := [("condo_registration_grace_days", ⟨60, 1⟩)],
-    defLinks := ["ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-RES-CONDO-UNIT", "ETA-123-SALE", "ETA-123-RECIPIENT", "ETA-168-8", "ETA-123-PROPERTY", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-TAX", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-RES-CONDO-UNIT", "ETA-123-SALE", "ETA-123-RECIPIENT", "ETA-168-8", "ETA-123-PROPERTY", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .isTaxableSaleOfRealProperty) (EtaPosCond.or (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isResidentialCondoUnit) (EtaPosCond.fact .possessionTransferredBeforeCondoReg)) (EtaPosCond.possessionYearGt 1990)) (EtaPosCond.fact .timingIsOwnershipOr60DaysPostReg)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isResidentialCondoUnit) (EtaPosCond.fact .possessionTransferredBeforeCondoReg)) (EtaPosCond.possessionYearGt 1990))) (EtaPosCond.fact .timingIsOwnershipOrPossession)))) }
 
 def rule_ETA_168_6 : Rule :=
   { id := "ETA-168-6",
@@ -2263,7 +2343,8 @@ def rule_ETA_168_6 : Rule :=
     quote := "Where under subsection (3) or (5) tax is payable on a day and the value of the consideration, or any part thereof, for the taxable supply is not ascertainable on that day,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-TAX", "ETA-123-CONSIDERATION", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.fact .taxPayableUnderS168_3OrS168_5) (EtaPosCond.fact .considerationValueNotAscertainableOnDay)) }
 
 def rule_ETA_168_7 : Rule :=
   { id := "ETA-168-7",
@@ -2283,7 +2364,8 @@ def rule_ETA_168_7 : Rule :=
     quote := "Notwithstanding subsections (1), (2), (3), (5) and (6), where the recipient of a taxable supply retains, pursuant to (a) an Act of Parliament or of the legislature of a province, or (b) an agreement in writing for the construction, renovation or alteration of, or repair to, any real property or any ship or other marine vessel, a part of the consideration for the supply pending full and satisfactory performance of the supply, or any part thereof,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RECIPIENT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-CONSIDERATION", "ETA-123-TAX", "ETA-123-PROPERTY", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-RECIPIENT", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-CONSIDERATION", "ETA-123-TAX", "ETA-123-PROPERTY", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isTaxableSupply) (EtaPosCond.fact .recipientRetainsPartPendingFullPerformance)) (EtaPosCond.or (EtaPosCond.fact .retainedPursuantToFederalOrProvincialAct) (EtaPosCond.fact .retainedPursuantToWrittenRealPropOrVesselConstructionAgmt))) }
 
 def rule_ETA_168_8 : Rule :=
   { id := "ETA-168-8",
@@ -2300,7 +2382,8 @@ def rule_ETA_168_8 : Rule :=
     quote := "For the purposes of this section, where a supply of any combination of service, personal property or real property (each of which is in this subsection referred to as an “element”) is made and the consideration for each element is not separately identified,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-CONSIDERATION", "ETA-123-PROPERTY"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-CONSIDERATION", "ETA-123-PROPERTY"],
+    etaPosCond := some (EtaPosCond.fact .isCombinedSupplyUnallocatedConsideration) }
 
 def rule_ETA_168_9 : Rule :=
   { id := "ETA-168-9",
@@ -2314,7 +2397,8 @@ def rule_ETA_168_9 : Rule :=
     quote := "For the purposes of this section, a deposit (other than a deposit in respect of a covering or container in respect of which section 137 applies), whether refundable or not, given in respect of a supply shall not be considered as consideration paid for the supply unless and until the supplier applies the deposit as consideration for the supply.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-SUPPLIER"] }
+    defLinks := ["ETA-123-SUPPLY", "ETA-123-CONSIDERATION", "ETA-123-SUPPLIER"],
+    etaPosCond := some (EtaPosCond.fact .isDepositOtherThanS137ContainerDeposit) }
 
 def rule_ETA_221_1 : Rule :=
   { id := "ETA-221-1",
@@ -2344,7 +2428,8 @@ def rule_ETA_221_2 : Rule :=
     quote := "A supplier (other than a prescribed supplier) who makes a taxable supply of real property by way of sale is not required to collect tax under Division II payable by the recipient in respect of the supply where",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE", "ETA-123-TAX", "ETA-123-RECIPIENT", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX", "ETA-123-PROPERTY", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAXABLE-SUPPLY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE", "ETA-123-TAX", "ETA-123-RECIPIENT", "ETA-123-NON-RESIDENT", "ETA-123-PERSON", "ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX", "ETA-123-PROPERTY", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .isPrescribedSupplier)) (EtaPosCond.fact .isTaxableSaleOfRealProperty)) (EtaPosCond.or (EtaPosCond.or (EtaPosCond.or (EtaPosCond.fact .supplierNonResidentOrS132_2Only) (EtaPosCond.and (EtaPosCond.fact .recipientRegisteredUnderSubdivD) (EtaPosCond.or (EtaPosCond.not (EtaPosCond.fact .recipientIsIndividual)) (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .isResidentialComplex)) (EtaPosCond.not (EtaPosCond.fact .isCemeteryOrBurialPlot)))))) (EtaPosCond.fact .sch5Part1S2ElectionMade)) (EtaPosCond.fact .isPrescribedRecipient))) }
 
 def rule_ETA_221_2_1 : Rule :=
   { id := "ETA-221-2.1",
@@ -2360,7 +2445,8 @@ def rule_ETA_221_2_1 : Rule :=
     quote := "A supplier (other than a prescribed supplier) that makes a taxable supply of an emission allowance is not required to collect tax under Division II payable by the recipient in respect of the supply.",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAXABLE-SUPPLY", "ETA-123-EMISSION-ALLOWANCE", "ETA-123-TAX", "ETA-123-RECIPIENT", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-SUPPLIER", "ETA-123-PRESCRIBED", "ETA-123-TAXABLE-SUPPLY", "ETA-123-EMISSION-ALLOWANCE", "ETA-123-TAX", "ETA-123-RECIPIENT", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.not (EtaPosCond.fact .isPrescribedSupplier)) (EtaPosCond.fact .isTaxableSupplyOfEmissionAllowance)) }
 
 def rule_ETA_221_3 : Rule :=
   { id := "ETA-221-3",
@@ -2376,7 +2462,8 @@ def rule_ETA_221_3 : Rule :=
     quote := "Where a carrier who makes a particular taxable supply of a service of transporting tangible personal property (a) is provided with a declaration referred to in section 7 of Part VII of Schedule VI by the shipper,",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-CARRIER", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-TAX", "ETA-123-2-CANADA", "ETA-221-4-COFM", "ETA-221-4-SHIPPER", "ETA-123-PROPERTY", "ETA-123-SUPPLY"] }
+    defLinks := ["ETA-123-CARRIER", "ETA-123-TAXABLE-SUPPLY", "ETA-123-SERVICE", "ETA-123-PERSONAL-PROPERTY", "ETA-123-TAX", "ETA-123-2-CANADA", "ETA-221-4-COFM", "ETA-221-4-SHIPPER", "ETA-123-PROPERTY", "ETA-123-SUPPLY"],
+    etaPosCond := some (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.and (EtaPosCond.fact .isCarrierTppTransportService) (EtaPosCond.fact .shipperProvidedSch6P7S7Declaration)) (EtaPosCond.not (EtaPosCond.fact .carrierKnewOrShouldKnowNotForExport))) (EtaPosCond.not (EtaPosCond.fact .carrierKnewOrShouldKnowNotContinuousOutbound))) (EtaPosCond.not (EtaPosCond.fact .carrierKnewOrShouldKnowDiversionToCanada))) }
 
 def rule_ETA_221_4_COFM : Rule :=
   { id := "ETA-221-4-COFM",
@@ -2527,6 +2614,439 @@ theorem combo_ontario_hst_equals_invoice_13pct_on_100 : amountEq (hstCombined sc
 theorem combo_payphone_matches_combined_hst_at_100 : amountEq (payphoneTaxRaw sch8Rate (d 100)) (hstCombined sch8Rate (d 100)) = true := by decide
 theorem combo_ontario_hst_ge_federal_gst_on_100 : amountLe (gstFederal (d 100)) (hstCombined sch8Rate (d 100)) = true := by decide
 theorem combo_zero_rated_le_gst_on_100 : amountLe zeroRatedTax (gstFederal (d 100)) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.etaPosCond.isSome) = true := by decide
+theorem cond_etap_123_business_pos_1 : evalRuleEtaPosCond rule_ETA_123_BUSINESS { facts := [.isBusinessActivity] } = true := by decide
+theorem cond_etap_123_business_neg_1 : evalRuleEtaPosCond rule_ETA_123_BUSINESS {} = false := by decide
+theorem cond_etap_123_business_neg_2 : evalRuleEtaPosCond rule_ETA_123_BUSINESS { facts := [.isBusinessActivity, .isOfficeOrEmployment] } = false := by decide
+theorem cond_etap_123_capital_property_pos_1 : evalRuleEtaPosCond rule_ETA_123_CAPITAL_PROPERTY { facts := [.isItaCapitalProperty] } = true := by decide
+theorem cond_etap_123_capital_property_neg_1 : evalRuleEtaPosCond rule_ETA_123_CAPITAL_PROPERTY {} = false := by decide
+theorem cond_etap_123_capital_property_neg_2 : evalRuleEtaPosCond rule_ETA_123_CAPITAL_PROPERTY { facts := [.isItaCapitalProperty, .isItrSch2Class12_14_14_1_or_44] } = false := by decide
+theorem cond_etap_123_commercial_activity_pos_1 : evalRuleEtaPosCond rule_ETA_123_COMMERCIAL_ACTIVITY { facts := [.isAdventureInNatureOfTrade] } = true := by decide
+theorem cond_etap_123_commercial_activity_pos_2 : evalRuleEtaPosCond rule_ETA_123_COMMERCIAL_ACTIVITY { facts := [.isBusinessCarriedOnByPerson] } = true := by decide
+theorem cond_etap_123_commercial_activity_pos_3 : evalRuleEtaPosCond rule_ETA_123_COMMERCIAL_ACTIVITY { facts := [.involvesMakingExemptSupplies, .isAdventureInNatureOfTrade, .isBusinessCarriedOnByPerson, .isNoReopByIndivTrustOrIndivPartnership, .isSupplyOfRealPropertyOfPerson] } = true := by decide
+theorem cond_etap_123_commercial_activity_neg_1 : evalRuleEtaPosCond rule_ETA_123_COMMERCIAL_ACTIVITY { facts := [.involvesMakingExemptSupplies, .isAdventureInNatureOfTrade] } = false := by decide
+theorem cond_etap_123_commercial_activity_neg_2 : evalRuleEtaPosCond rule_ETA_123_COMMERCIAL_ACTIVITY { facts := [.involvesMakingExemptSupplies, .isBusinessCarriedOnByPerson] } = false := by decide
+theorem cond_etap_123_commercial_activity_neg_3 : evalRuleEtaPosCond rule_ETA_123_COMMERCIAL_ACTIVITY { facts := [.isAdventureInNatureOfTrade, .isNoReopByIndivTrustOrIndivPartnership] } = false := by decide
+theorem cond_etap_123_commercial_activity_neg_4 : evalRuleEtaPosCond rule_ETA_123_COMMERCIAL_ACTIVITY { facts := [.isBusinessCarriedOnByPerson, .isNoReopByIndivTrustOrIndivPartnership] } = false := by decide
+theorem cond_etap_123_commercial_activity_neg_5 : evalRuleEtaPosCond rule_ETA_123_COMMERCIAL_ACTIVITY { facts := [.isExemptSupply, .isSupplyOfRealPropertyOfPerson] } = false := by decide
+theorem cond_etap_123_convention_pos_1 : evalRuleEtaPosCond rule_ETA_123_CONVENTION { facts := [.isFormalMeetingNotOpenToPublic] } = true := by decide
+theorem cond_etap_123_convention_neg_1 : evalRuleEtaPosCond rule_ETA_123_CONVENTION {} = false := by decide
+theorem cond_etap_123_convention_neg_2 : evalRuleEtaPosCond rule_ETA_123_CONVENTION { facts := [.isFormalMeetingNotOpenToPublic, .principalPurposeAmusementOrRec] } = false := by decide
+theorem cond_etap_123_convention_neg_3 : evalRuleEtaPosCond rule_ETA_123_CONVENTION { facts := [.isFormalMeetingNotOpenToPublic, .principalPurposeContestsOrChance] } = false := by decide
+theorem cond_etap_123_convention_neg_4 : evalRuleEtaPosCond rule_ETA_123_CONVENTION { facts := [.isFormalMeetingNotOpenToPublic, .principalPurposeTransactBusinessAtPublicTradeShow] } = false := by decide
+theorem cond_etap_123_convention_neg_5 : evalRuleEtaPosCond rule_ETA_123_CONVENTION { facts := [.isFormalMeetingNotOpenToPublic, .principalPurposeTransactBusinessOutsideTradeShow] } = false := by decide
+theorem cond_etap_123_conv_facility_pos_1 : evalRuleEtaPosCond rule_ETA_123_CONV_FACILITY { facts := [.isRealPropLeaseLicenceByConventionSponsorOrOrg, .usedExclusivelyAsConventionSite] } = true := by decide
+theorem cond_etap_123_conv_facility_neg_1 : evalRuleEtaPosCond rule_ETA_123_CONV_FACILITY { facts := [.isRealPropLeaseLicenceByConventionSponsorOrOrg] } = false := by decide
+theorem cond_etap_123_conv_facility_neg_2 : evalRuleEtaPosCond rule_ETA_123_CONV_FACILITY { facts := [.usedExclusivelyAsConventionSite] } = false := by decide
+theorem cond_etap_123_desig_muni_prop_pos_1 : evalRuleEtaPosCond rule_ETA_123_DESIG_MUNI_PROP { facts := [.hasS259NonCreditableTaxChargedEvent, .intendedForDesignatedActivitiesNotExclNonDesignated, .isPropertyOfS259DesignatedMunicipality] } = true := by decide
+theorem cond_etap_123_desig_muni_prop_neg_1 : evalRuleEtaPosCond rule_ETA_123_DESIG_MUNI_PROP { facts := [.hasS259NonCreditableTaxChargedEvent, .intendedForDesignatedActivitiesNotExclNonDesignated] } = false := by decide
+theorem cond_etap_123_desig_muni_prop_neg_2 : evalRuleEtaPosCond rule_ETA_123_DESIG_MUNI_PROP { facts := [.hasS259NonCreditableTaxChargedEvent, .isPropertyOfS259DesignatedMunicipality] } = false := by decide
+theorem cond_etap_123_desig_muni_prop_neg_3 : evalRuleEtaPosCond rule_ETA_123_DESIG_MUNI_PROP { facts := [.intendedForDesignatedActivitiesNotExclNonDesignated, .isPropertyOfS259DesignatedMunicipality] } = false := by decide
+theorem cond_etap_123_emission_allowance_pos_1 : evalRuleEtaPosCond rule_ETA_123_EMISSION_ALLOWANCE { facts := [.isPrescribedEmissionProperty] } = true := by decide
+theorem cond_etap_123_emission_allowance_pos_2 : evalRuleEtaPosCond rule_ETA_123_EMISSION_ALLOWANCE { facts := [.isAllowanceCreditOrInstrument, .issuedByOrOnBehalfOfRegulator, .representsSpecificCo2eQuantity, .usableUnderGhgOrPrescribedScheme] } = true := by decide
+theorem cond_etap_123_emission_allowance_neg_1 : evalRuleEtaPosCond rule_ETA_123_EMISSION_ALLOWANCE { facts := [.isAllowanceCreditOrInstrument, .issuedByOrOnBehalfOfRegulator, .representsSpecificCo2eQuantity] } = false := by decide
+theorem cond_etap_123_emission_allowance_neg_2 : evalRuleEtaPosCond rule_ETA_123_EMISSION_ALLOWANCE { facts := [.isAllowanceCreditOrInstrument, .issuedByOrOnBehalfOfRegulator, .usableUnderGhgOrPrescribedScheme] } = false := by decide
+theorem cond_etap_123_emission_allowance_neg_3 : evalRuleEtaPosCond rule_ETA_123_EMISSION_ALLOWANCE { facts := [.isAllowanceCreditOrInstrument, .representsSpecificCo2eQuantity, .usableUnderGhgOrPrescribedScheme] } = false := by decide
+theorem cond_etap_123_emission_allowance_neg_4 : evalRuleEtaPosCond rule_ETA_123_EMISSION_ALLOWANCE { facts := [.issuedByOrOnBehalfOfRegulator, .representsSpecificCo2eQuantity, .usableUnderGhgOrPrescribedScheme] } = false := by decide
+theorem cond_etap_123_emission_allowance_neg_5 : evalRuleEtaPosCond rule_ETA_123_EMISSION_ALLOWANCE { facts := [.isAllowanceCreditOrInstrument, .isPrescribedExcludedEmissionInstrument, .issuedByOrOnBehalfOfRegulator, .representsSpecificCo2eQuantity, .usableUnderGhgOrPrescribedScheme] } = false := by decide
+theorem cond_etap_123_exclusive_pos_1 : evalRuleEtaPosCond rule_ETA_123_EXCLUSIVE { facts := [.isAllOrSubstantiallyAllUse] } = true := by decide
+theorem cond_etap_123_exclusive_pos_2 : evalRuleEtaPosCond rule_ETA_123_EXCLUSIVE { facts := [.isAllOfUse, .isFinancialInstitution] } = true := by decide
+theorem cond_etap_123_exclusive_neg_1 : evalRuleEtaPosCond rule_ETA_123_EXCLUSIVE { facts := [.isAllOfUse] } = false := by decide
+theorem cond_etap_123_exclusive_neg_2 : evalRuleEtaPosCond rule_ETA_123_EXCLUSIVE { facts := [.isAllOrSubstantiallyAllUse, .isFinancialInstitution] } = false := by decide
+theorem cond_etap_123_floating_home_pos_1 : evalRuleEtaPosCond rule_ETA_123_FLOATING_HOME { facts := [.isFloatingPlatformWithAffixedResidentialBldg] } = true := by decide
+theorem cond_etap_123_floating_home_neg_1 : evalRuleEtaPosCond rule_ETA_123_FLOATING_HOME {} = false := by decide
+theorem cond_etap_123_floating_home_neg_2 : evalRuleEtaPosCond rule_ETA_123_FLOATING_HOME { facts := [.isFloatingPlatformWithAffixedResidentialBldg, .isFreestandingApplianceOrFurniture] } = false := by decide
+theorem cond_etap_123_floating_home_neg_3 : evalRuleEtaPosCond rule_ETA_123_FLOATING_HOME { facts := [.isFloatingPlatformWithAffixedResidentialBldg, .isSelfPropelledOrReadilyAdaptable] } = false := by decide
+theorem cond_etap_123_mobile_home_pos_1 : evalRuleEtaPosCond rule_ETA_123_MOBILE_HOME { facts := [.isCompletedMoveableResidentialBldg] } = true := by decide
+theorem cond_etap_123_mobile_home_neg_1 : evalRuleEtaPosCond rule_ETA_123_MOBILE_HOME {} = false := by decide
+theorem cond_etap_123_mobile_home_neg_2 : evalRuleEtaPosCond rule_ETA_123_MOBILE_HOME { facts := [.isCompletedMoveableResidentialBldg, .isTravelTrailerMotorHomeOrRecVehicle] } = false := by decide
+theorem cond_etap_123_month_pos_1 : evalRuleEtaPosCond rule_ETA_123_MONTH { facts := [.beginsOnParticularDayInCalendarMonth, .endsOnLastDayOfNextMonth] } = true := by decide
+theorem cond_etap_123_month_pos_2 : evalRuleEtaPosCond rule_ETA_123_MONTH { facts := [.beginsOnParticularDayInCalendarMonth, .endsOnDayBeforeSameCalendarDay, .nextMonthHasSameCalendarDay] } = true := by decide
+theorem cond_etap_123_month_neg_1 : evalRuleEtaPosCond rule_ETA_123_MONTH { facts := [.endsOnLastDayOfNextMonth] } = false := by decide
+theorem cond_etap_123_month_neg_2 : evalRuleEtaPosCond rule_ETA_123_MONTH { facts := [.beginsOnParticularDayInCalendarMonth, .endsOnDayBeforeSameCalendarDay] } = false := by decide
+theorem cond_etap_123_month_neg_3 : evalRuleEtaPosCond rule_ETA_123_MONTH { facts := [.beginsOnParticularDayInCalendarMonth, .endsOnLastDayOfNextMonth, .nextMonthHasSameCalendarDay] } = false := by decide
+theorem cond_etap_123_participating_prov_pos_1 : evalRuleEtaPosCond rule_ETA_123_PARTICIPATING_PROV { facts := [.isInSchedule8ProvinceOrArea] } = true := by decide
+theorem cond_etap_123_participating_prov_pos_2 : evalRuleEtaPosCond rule_ETA_123_PARTICIPATING_PROV { facts := [.hasHarmonizationAgreement, .isPrescribedParticipatingProvince] } = true := by decide
+theorem cond_etap_123_participating_prov_pos_3 : evalRuleEtaPosCond rule_ETA_123_PARTICIPATING_PROV { facts := [.isInSchedule8ProvinceOrArea, .isOffshoreArea, .offshoreActivitiesCarriedOn] } = true := by decide
+theorem cond_etap_123_participating_prov_neg_1 : evalRuleEtaPosCond rule_ETA_123_PARTICIPATING_PROV {} = false := by decide
+theorem cond_etap_123_participating_prov_neg_2 : evalRuleEtaPosCond rule_ETA_123_PARTICIPATING_PROV { facts := [.hasHarmonizationAgreement, .isInSchedule8ProvinceOrArea, .isOffshoreArea] } = false := by decide
+theorem cond_etap_123_participating_prov_neg_3 : evalRuleEtaPosCond rule_ETA_123_PARTICIPATING_PROV { facts := [.isInSchedule8ProvinceOrArea, .isOffshoreArea, .isPrescribedParticipatingProvince] } = false := by decide
+theorem cond_etap_123_pe_pos_1 : evalRuleEtaPosCond rule_ETA_123_PE { facts := [.isFixedPlaceOfAgentInCanadaMakingSupplies] } = true := by decide
+theorem cond_etap_123_pe_pos_2 : evalRuleEtaPosCond rule_ETA_123_PE { facts := [.isFixedPlaceOfBusinessMakingSupplies] } = true := by decide
+theorem cond_etap_123_pe_neg_1 : evalRuleEtaPosCond rule_ETA_123_PE {} = false := by decide
+theorem cond_etap_123_pe_neg_2 : evalRuleEtaPosCond rule_ETA_123_PE { facts := [.isFixedPlaceOfAgentInCanadaMakingSupplies, .isIndependentBrokerOrCommissionAgent] } = false := by decide
+theorem cond_etap_123_property_pos_1 : evalRuleEtaPosCond rule_ETA_123_PROPERTY { facts := [.isPropertyAnyKind] } = true := by decide
+theorem cond_etap_123_property_neg_1 : evalRuleEtaPosCond rule_ETA_123_PROPERTY {} = false := by decide
+theorem cond_etap_123_property_neg_2 : evalRuleEtaPosCond rule_ETA_123_PROPERTY { facts := [.isMoney, .isPropertyAnyKind] } = false := by decide
+theorem cond_etap_123_related_conv_pos_1 : evalRuleEtaPosCond rule_ETA_123_RELATED_CONV { facts := [.acquiredExclusivelyForConvention, .acquiredExclusivelyForConventionPromotion, .suppliedForSeparateConsiderationFromAdmission] } = true := by decide
+theorem cond_etap_123_related_conv_pos_2 : evalRuleEtaPosCond rule_ETA_123_RELATED_CONV { facts := [.acquiredExclusivelyForConvention, .appliedForS167_2_1OrS252_4, .isFoodBeverageOrCatering] } = true := by decide
+theorem cond_etap_123_related_conv_pos_3 : evalRuleEtaPosCond rule_ETA_123_RELATED_CONV { facts := [.acquiredExclusivelyForConvention, .isCharteredAttendeeShuttle, .isTransportationService] } = true := by decide
+theorem cond_etap_123_related_conv_neg_1 : evalRuleEtaPosCond rule_ETA_123_RELATED_CONV {} = false := by decide
+theorem cond_etap_123_related_conv_neg_2 : evalRuleEtaPosCond rule_ETA_123_RELATED_CONV { facts := [.acquiredExclusivelyForConvention, .isEntertainment] } = false := by decide
+theorem cond_etap_123_related_conv_neg_3 : evalRuleEtaPosCond rule_ETA_123_RELATED_CONV { facts := [.acquiredExclusivelyForConvention, .isFoodBeverageOrCatering] } = false := by decide
+theorem cond_etap_123_related_conv_neg_4 : evalRuleEtaPosCond rule_ETA_123_RELATED_CONV { facts := [.acquiredExclusivelyForConvention, .isTransportationService] } = false := by decide
+theorem cond_etap_123_related_conv_neg_5 : evalRuleEtaPosCond rule_ETA_123_RELATED_CONV { facts := [.acquiredExclusivelyForConvention, .suppliedForSeparateConsiderationFromAdmission] } = false := by decide
+theorem cond_etap_123_res_complex_pos_1 : evalRuleEtaPosCond rule_ETA_123_RES_COMPLEX { facts := [.isResComplexLimbA], leaseDays := 60 } = true := by decide
+theorem cond_etap_123_res_complex_pos_2 : evalRuleEtaPosCond rule_ETA_123_RES_COMPLEX { facts := [.isResComplexLimbD], leaseDays := 60 } = true := by decide
+theorem cond_etap_123_res_complex_pos_3 : evalRuleEtaPosCond rule_ETA_123_RES_COMPLEX { facts := [.isResComplexLimbE], leaseDays := 59 } = true := by decide
+theorem cond_etap_123_res_complex_pos_4 : evalRuleEtaPosCond rule_ETA_123_RES_COMPLEX { facts := [.isHotelMotelOrSimilarPremises, .isResComplexLimbB], leaseDays := 60 } = true := by decide
+theorem cond_etap_123_res_complex_pos_5 : evalRuleEtaPosCond rule_ETA_123_RES_COMPLEX { facts := [.isHotelMotelOrSimilarPremises, .isResComplexLimbC], leaseDays := 59 } = true := by decide
+theorem cond_etap_123_res_complex_neg_1 : evalRuleEtaPosCond rule_ETA_123_RES_COMPLEX { facts := [.isHotelMotelOrSimilarPremises], leaseDays := 60 } = false := by decide
+theorem cond_etap_123_res_complex_neg_2 : evalRuleEtaPosCond rule_ETA_123_RES_COMPLEX { facts := [.isHotelMotelOrSimilarPremises, .isResComplexLimbE], leaseDays := 59 } = false := by decide
+theorem cond_etap_123_service_pos_1 : evalRuleEtaPosCond rule_ETA_123_SERVICE { facts := [.isAnythingSupplied] } = true := by decide
+theorem cond_etap_123_service_neg_1 : evalRuleEtaPosCond rule_ETA_123_SERVICE {} = false := by decide
+theorem cond_etap_123_service_neg_2 : evalRuleEtaPosCond rule_ETA_123_SERVICE { facts := [.isAnythingSupplied, .isEmployeeServiceToEmployer] } = false := by decide
+theorem cond_etap_123_service_neg_3 : evalRuleEtaPosCond rule_ETA_123_SERVICE { facts := [.isAnythingSupplied, .isMoney] } = false := by decide
+theorem cond_etap_123_service_neg_4 : evalRuleEtaPosCond rule_ETA_123_SERVICE { facts := [.isAnythingSupplied, .isPropertyAnyKind] } = false := by decide
+theorem cond_etap_123_tax_rate_pos_1 : evalRuleEtaPosCond rule_ETA_123_TAX_RATE { facts := [.isParticipatingProvince, .usesSchedule8Rate] } = true := by decide
+theorem cond_etap_123_tax_rate_pos_2 : evalRuleEtaPosCond rule_ETA_123_TAX_RATE { facts := [.hasHarmonizationAgreement, .hasPrescribedRateForProvince, .isParticipatingProvince, .usesPrescribedRate] } = true := by decide
+theorem cond_etap_123_tax_rate_pos_3 : evalRuleEtaPosCond rule_ETA_123_TAX_RATE { facts := [.hasPrescribedRateForProvince, .isOffshoreArea, .isParticipatingProvince, .usesPrescribedRate] } = true := by decide
+theorem cond_etap_123_tax_rate_neg_1 : evalRuleEtaPosCond rule_ETA_123_TAX_RATE { facts := [.usesSchedule8Rate] } = false := by decide
+theorem cond_etap_123_tax_rate_neg_2 : evalRuleEtaPosCond rule_ETA_123_TAX_RATE { facts := [.isOffshoreArea, .isParticipatingProvince, .usesPrescribedRate] } = false := by decide
+theorem cond_etap_123_tax_rate_neg_3 : evalRuleEtaPosCond rule_ETA_123_TAX_RATE { facts := [.hasPrescribedRateForProvince, .isOffshoreArea, .isParticipatingProvince, .usesSchedule8Rate] } = false := by decide
+theorem cond_etap_123_tax_rate_neg_4 : evalRuleEtaPosCond rule_ETA_123_TAX_RATE { facts := [.hasPrescribedRateForProvince, .isParticipatingProvince, .usesPrescribedRate, .usesSchedule8Rate] } = false := by decide
+theorem cond_etap_sch8_pos_1 : evalRuleEtaPosCond rule_ETA_SCH8 { facts := [.isInSchedule8ProvinceOrArea] } = true := by decide
+theorem cond_etap_sch8_pos_2 : evalRuleEtaPosCond rule_ETA_SCH8 { facts := [.isInSchedule8ProvinceOrArea, .isOffshoreArea, .offshoreActivitiesCarriedOn] } = true := by decide
+theorem cond_etap_sch8_neg_1 : evalRuleEtaPosCond rule_ETA_SCH8 {} = false := by decide
+theorem cond_etap_sch8_neg_2 : evalRuleEtaPosCond rule_ETA_SCH8 { facts := [.hasPrescribedRateForProvince, .isInSchedule8ProvinceOrArea] } = false := by decide
+theorem cond_etap_sch8_neg_3 : evalRuleEtaPosCond rule_ETA_SCH8 { facts := [.isInSchedule8ProvinceOrArea, .isOffshoreArea] } = false := by decide
+theorem cond_etap_142_1_pos_1 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.isPrescribedServiceS142_1f] } = true := by decide
+theorem cond_etap_142_1_pos_2 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.ippMayBeUsedInCanada, .isIppSupply] } = true := by decide
+theorem cond_etap_142_1_pos_3 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.ippRelatesToCanadianPropertyOrService, .isIppSupply] } = true := by decide
+theorem cond_etap_142_1_pos_4 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.isNonSaleTppSupply, .tppPossessionOrUseInCanada] } = true := by decide
+theorem cond_etap_142_1_pos_5 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.isOtherService, .servicePerformedInWholeOrPartInCanada] } = true := by decide
+theorem cond_etap_142_1_pos_6 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.isRealPropertyOrRealPropService, .realPropertySituatedInCanada] } = true := by decide
+theorem cond_etap_142_1_pos_7 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.isSaleOfTpp, .tppDeliveredOrMadeAvailableInCanada] } = true := by decide
+theorem cond_etap_142_1_neg_1 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.isIppSupply, .realPropertySituatedInCanada, .servicePerformedInWholeOrPartInCanada, .tppDeliveredOrMadeAvailableInCanada, .tppPossessionOrUseInCanada] } = false := by decide
+theorem cond_etap_142_1_neg_2 : evalRuleEtaPosCond rule_ETA_142_1 { facts := [.ippMayBeUsedInCanada, .ippRelatesToCanadianPropertyOrService, .isNonSaleTppSupply, .isOtherService, .isRealPropertyOrRealPropService, .isSaleOfTpp] } = false := by decide
+theorem cond_etap_142_2_pos_1 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.isPrescribedServiceS142_2f] } = true := by decide
+theorem cond_etap_142_2_pos_2 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.ippMayNotBeUsedInCanada, .isIppSupply] } = true := by decide
+theorem cond_etap_142_2_pos_3 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.ippRelatesToForeignPropertyOrService, .isIppSupply] } = true := by decide
+theorem cond_etap_142_2_pos_4 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.isNonSaleTppSupply, .tppPossessionOrUseOutsideCanada] } = true := by decide
+theorem cond_etap_142_2_pos_5 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.isOtherService, .servicePerformedWhollyOutsideCanada] } = true := by decide
+theorem cond_etap_142_2_pos_6 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.isRealPropertyOrRealPropService, .realPropertySituatedOutsideCanada] } = true := by decide
+theorem cond_etap_142_2_pos_7 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.isSaleOfTpp, .tppDeliveredOrMadeAvailableOutsideCanada] } = true := by decide
+theorem cond_etap_142_2_neg_1 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.isIppSupply, .realPropertySituatedOutsideCanada, .servicePerformedWhollyOutsideCanada, .tppDeliveredOrMadeAvailableOutsideCanada, .tppPossessionOrUseOutsideCanada] } = false := by decide
+theorem cond_etap_142_2_neg_2 : evalRuleEtaPosCond rule_ETA_142_2 { facts := [.ippMayNotBeUsedInCanada, .ippRelatesToForeignPropertyOrService, .isNonSaleTppSupply, .isOtherService, .isRealPropertyOrRealPropService, .isSaleOfTpp] } = false := by decide
+theorem cond_etap_142_3_pos_1 : evalRuleEtaPosCond rule_ETA_142_3 { facts := [.isFloatingHome] } = true := by decide
+theorem cond_etap_142_3_pos_2 : evalRuleEtaPosCond rule_ETA_142_3 { facts := [.isMobileHomeNotAffixedToLand] } = true := by decide
+theorem cond_etap_142_3_neg_1 : evalRuleEtaPosCond rule_ETA_142_3 {} = false := by decide
+theorem cond_etap_143_1_pos_1 : evalRuleEtaPosCond rule_ETA_143_1 { facts := [.isPersonalPropertyOrServiceMadeInCanadaByNonResident] } = true := by decide
+theorem cond_etap_143_1_neg_1 : evalRuleEtaPosCond rule_ETA_143_1 {} = false := by decide
+theorem cond_etap_143_1_neg_2 : evalRuleEtaPosCond rule_ETA_143_1 { facts := [.isAdmissionNotAcquiredFromAnotherPerson, .isPersonalPropertyOrServiceMadeInCanadaByNonResident] } = false := by decide
+theorem cond_etap_143_1_neg_3 : evalRuleEtaPosCond rule_ETA_143_1 { facts := [.isPersonalPropertyOrServiceMadeInCanadaByNonResident, .isQualifyingTppSupplyS211_1AndRequiredRegS211_22] } = false := by decide
+theorem cond_etap_143_1_neg_4 : evalRuleEtaPosCond rule_ETA_143_1 { facts := [.isPersonalPropertyOrServiceMadeInCanadaByNonResident, .madeInCourseOfBusinessCarriedOnInCanada] } = false := by decide
+theorem cond_etap_143_1_neg_5 : evalRuleEtaPosCond rule_ETA_143_1 { facts := [.isPersonalPropertyOrServiceMadeInCanadaByNonResident, .supplierRegisteredUnderSubdivDAtSupplyTime] } = false := by decide
+theorem cond_etap_144_1_pos_1 : evalRuleEtaPosCond rule_ETA_144_1 { facts := [.supplyMadeInCanada] } = true := by decide
+theorem cond_etap_144_1_pos_2 : evalRuleEtaPosCond rule_ETA_144_1 { facts := [.supplyMadeInAnyParticipatingProvince, .supplyMadeInCanada, .supplyMadeInProvinceUnderSch9] } = true := by decide
+theorem cond_etap_144_1_neg_1 : evalRuleEtaPosCond rule_ETA_144_1 {} = false := by decide
+theorem cond_etap_144_1_neg_2 : evalRuleEtaPosCond rule_ETA_144_1 { facts := [.supplyMadeInAnyParticipatingProvince, .supplyMadeInCanada] } = false := by decide
+theorem cond_etap_sch9_p1_3_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P1_3 { facts := [.agreementEnteredPropertyNeverDeliveredOrServiceNeverPerformed] } = true := by decide
+theorem cond_etap_sch9_p1_3_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P1_3 {} = false := by decide
+theorem cond_etap_sch9_p1_4_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P1_4 { facts := [.sch9RefersToOrdinaryLocationOfProperty, .supplierAndRecipientAgreeOnOrdinaryLocation] } = true := by decide
+theorem cond_etap_sch9_p1_4_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P1_4 { facts := [.sch9RefersToOrdinaryLocationOfProperty] } = false := by decide
+theorem cond_etap_sch9_p1_4_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P1_4 { facts := [.supplierAndRecipientAgreeOnOrdinaryLocation] } = false := by decide
+theorem cond_etap_sch9_p2_1_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P2_1 { facts := [.isSaleOfTpp, .tppDeliveredOrMadeAvailableInProvince] } = true := by decide
+theorem cond_etap_sch9_p2_1_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P2_1 { facts := [.isSaleOfTpp] } = false := by decide
+theorem cond_etap_sch9_p2_1_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P2_1 { facts := [.tppDeliveredOrMadeAvailableInProvince] } = false := by decide
+theorem cond_etap_sch9_p2_2_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P2_2 { facts := [.isNonSaleTppSupply, .propertyOrdinaryLocationInProvince], leaseMonths := 4 } = true := by decide
+theorem cond_etap_sch9_p2_2_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P2_2 { facts := [.isNonSaleTppSupply, .tppDeliveredOrMadeAvailableInProvince], leaseMonths := 3 } = true := by decide
+theorem cond_etap_sch9_p2_2_pos_3 : evalRuleEtaPosCond rule_ETA_SCH9_P2_2 { facts := [.isNonSaleTppSupply, .isSpecifiedMotorVehicle, .motorVehicleRegRequiredInProvince], leaseMonths := 4 } = true := by decide
+theorem cond_etap_sch9_p2_2_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P2_2 { facts := [.propertyOrdinaryLocationInProvince], leaseMonths := 4 } = false := by decide
+theorem cond_etap_sch9_p2_2_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P2_2 { facts := [.isNonSaleTppSupply, .motorVehicleRegRequiredInProvince], leaseMonths := 4 } = false := by decide
+theorem cond_etap_sch9_p2_2_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P2_2 { facts := [.isNonSaleTppSupply, .propertyOrdinaryLocationInProvince], leaseMonths := 3 } = false := by decide
+theorem cond_etap_sch9_p2_2_neg_4 : evalRuleEtaPosCond rule_ETA_SCH9_P2_2 { facts := [.isNonSaleTppSupply, .isSpecifiedMotorVehicle, .propertyOrdinaryLocationInProvince], leaseMonths := 4 } = false := by decide
+theorem cond_etap_sch9_p2_2_neg_5 : evalRuleEtaPosCond rule_ETA_SCH9_P2_2 { facts := [.isNonSaleTppSupply, .isSpecifiedMotorVehicle, .propertyOrdinaryLocationInProvince, .tppDeliveredOrMadeAvailableInProvince], leaseMonths := 4 } = false := by decide
+theorem cond_etap_sch9_p2_3_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P2_3 { facts := [.sentByMailOrCourierToProvinceAddress] } = true := by decide
+theorem cond_etap_sch9_p2_3_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P2_3 { facts := [.shippedOrTransferredToCarrierForProvinceDestination] } = true := by decide
+theorem cond_etap_sch9_p2_3_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P2_3 {} = false := by decide
+theorem cond_etap_sch9_p2_4_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P2_4 { facts := [.absentS136_1_1aSupplyMadeInProvince, .isNonSaleTppSupply, .s136_1_1aDeemsMultipleSupplies], leaseMonths := 3 } = true := by decide
+theorem cond_etap_sch9_p2_4_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P2_4 { facts := [.absentS136_1_1aSupplyMadeInProvince, .isNonSaleTppSupply], leaseMonths := 3 } = false := by decide
+theorem cond_etap_sch9_p2_4_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P2_4 { facts := [.absentS136_1_1aSupplyMadeInProvince, .s136_1_1aDeemsMultipleSupplies], leaseMonths := 3 } = false := by decide
+theorem cond_etap_sch9_p2_4_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P2_4 { facts := [.isNonSaleTppSupply, .s136_1_1aDeemsMultipleSupplies], leaseMonths := 3 } = false := by decide
+theorem cond_etap_sch9_p2_4_neg_4 : evalRuleEtaPosCond rule_ETA_SCH9_P2_4 { facts := [.absentS136_1_1aSupplyMadeInProvince, .isNonSaleTppSupply, .s136_1_1aDeemsMultipleSupplies], leaseMonths := 4 } = false := by decide
+theorem cond_etap_sch9_p3_2_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.allOrSubstAllCanadianRightsUsableOnlyInProvince, .allOrSubstAllSubjectOutsideProvince, .isIppSupply] } = true := by decide
+theorem cond_etap_sch9_p3_2_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.allOrSubstAllCanadianSubjectInProvince, .ippRelatesToRealPropTppOrServices, .isIppSupply] } = true := by decide
+theorem cond_etap_sch9_p3_2_pos_3 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.ippRelatesToRealPropTppOrServices, .isIppSupply, .placeOfNegotiationInProvince] } = true := by decide
+theorem cond_etap_sch9_p3_2_pos_4 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.ippUsableOtherwiseThanExclusivelyOutsideProvince, .isIppSupply, .placeOfNegotiationInProvince] } = true := by decide
+theorem cond_etap_sch9_p3_2_pos_5 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.ippRelatesToRealPropTppOrServices, .ippUsableOtherwiseThanExclusivelyOutsideProvince, .isIppSupply, .placeOfNegotiationInProvince] } = true := by decide
+theorem cond_etap_sch9_p3_2_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.allOrSubstAllCanadianRightsUsableOnlyInProvince] } = false := by decide
+theorem cond_etap_sch9_p3_2_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.ippUsableOtherwiseThanExclusivelyOutsideProvince, .isIppSupply] } = false := by decide
+theorem cond_etap_sch9_p3_2_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.allOrSubstAllCanadianRightsUsableOnlyInProvince, .ippRelatesToRealPropTppOrServices, .isIppSupply] } = false := by decide
+theorem cond_etap_sch9_p3_2_neg_4 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.allOrSubstAllCanadianSubjectInProvince, .allOrSubstAllSubjectOutsideProvince, .isIppSupply, .placeOfNegotiationInProvince] } = false := by decide
+theorem cond_etap_sch9_p3_2_neg_5 : evalRuleEtaPosCond rule_ETA_SCH9_P3_2 { facts := [.allOrSubstAllSubjectOutsideProvince, .ippRelatesToRealPropTppOrServices, .ippUsableOtherwiseThanExclusivelyOutsideProvince, .isIppSupply, .placeOfNegotiationInProvince] } = false := by decide
+theorem cond_etap_sch9_p3_3_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.canadianSubjectPrimarilyInParticipatingProvinces, .ippRelatesToRealPropTppOrServices, .isIppSupply, .notCapturedBySch9PriorSection2] } = true := by decide
+theorem cond_etap_sch9_p3_3_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.allOrSubstAllSubjectInCanada, .canadianSubjectPrimarilyInParticipatingProvinces, .ippUsableOtherwiseThanExclusivelyInCanada, .isIppSupply, .notCapturedBySch9PriorSection2] } = true := by decide
+theorem cond_etap_sch9_p3_3_pos_3 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.allOrSubstAllSubjectInCanada, .canadianSubjectPrimarilyInParticipatingProvinces, .isIppSupply, .notCapturedBySch9PriorSection2, .placeOfNegotiationOutsideCanada] } = true := by decide
+theorem cond_etap_sch9_p3_3_pos_4 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.allOrSubstAllSubjectInCanada, .canadianSubjectPrimarilyInParticipatingProvinces, .ippRelatesToRealPropTppOrServices, .isIppSupply, .notCapturedBySch9PriorSection2, .placeOfNegotiationOutsideCanada] } = true := by decide
+theorem cond_etap_sch9_p3_3_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.canadianSubjectPrimarilyInParticipatingProvinces, .isIppSupply] } = false := by decide
+theorem cond_etap_sch9_p3_3_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.canadianSubjectPrimarilyInParticipatingProvinces, .notCapturedBySch9PriorSection2] } = false := by decide
+theorem cond_etap_sch9_p3_3_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.isIppSupply, .notCapturedBySch9PriorSection2] } = false := by decide
+theorem cond_etap_sch9_p3_3_neg_4 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.canadianSubjectPrimarilyInParticipatingProvinces, .ippRelatesToRealPropTppOrServices, .isIppSupply, .notCapturedBySch9PriorSection2, .placeOfNegotiationOutsideCanada] } = false := by decide
+theorem cond_etap_sch9_p3_3_neg_5 : evalRuleEtaPosCond rule_ETA_SCH9_P3_3 { facts := [.allOrSubstAllSubjectInCanada, .canadianSubjectPrimarilyInParticipatingProvinces, .ippUsableOtherwiseThanExclusivelyInCanada, .isIppSupply, .notCapturedBySch9PriorSection2, .placeOfNegotiationOutsideCanada] } = false := by decide
+theorem cond_etap_sch9_p4_1_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P4_1 { facts := [.realPropertySituatedInProvince] } = true := by decide
+theorem cond_etap_sch9_p4_1_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P4_1 {} = false := by decide
+theorem cond_etap_sch9_p4_2_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P4_2 { facts := [.allOrSubstAllCanadianRealPropInProvince] } = true := by decide
+theorem cond_etap_sch9_p4_2_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P4_2 { facts := [.placeOfNegotiationInProvince] } = true := by decide
+theorem cond_etap_sch9_p4_2_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P4_2 {} = false := by decide
+theorem cond_etap_sch9_p4_2_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P4_2 { facts := [.allOrSubstAllRealPropOutsideProvince, .placeOfNegotiationInProvince] } = false := by decide
+theorem cond_etap_sch9_p4_3_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P4_3 { facts := [.canadianRealPropPrimarilyInParticipatingProvinces, .notCapturedBySch9PriorSection2] } = true := by decide
+theorem cond_etap_sch9_p4_3_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P4_3 { facts := [.allOrSubstAllRealPropInCanada, .canadianRealPropPrimarilyInParticipatingProvinces, .notCapturedBySch9PriorSection2, .placeOfNegotiationOutsideCanada] } = true := by decide
+theorem cond_etap_sch9_p4_3_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P4_3 { facts := [.canadianRealPropPrimarilyInParticipatingProvinces] } = false := by decide
+theorem cond_etap_sch9_p4_3_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P4_3 { facts := [.notCapturedBySch9PriorSection2] } = false := by decide
+theorem cond_etap_sch9_p4_3_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P4_3 { facts := [.canadianRealPropPrimarilyInParticipatingProvinces, .notCapturedBySch9PriorSection2, .placeOfNegotiationOutsideCanada] } = false := by decide
+theorem cond_etap_sch9_p5_2_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P5_2 { facts := [.allOrSubstAllCanadianServiceInProvince] } = true := by decide
+theorem cond_etap_sch9_p5_2_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P5_2 { facts := [.placeOfNegotiationInProvince] } = true := by decide
+theorem cond_etap_sch9_p5_2_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P5_2 {} = false := by decide
+theorem cond_etap_sch9_p5_2_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P5_2 { facts := [.allOrSubstAllServiceOutsideProvince, .placeOfNegotiationInProvince] } = false := by decide
+theorem cond_etap_sch9_p5_3_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P5_3 { facts := [.canadianServicePrimarilyInParticipatingProvinces, .notCapturedBySch9PriorSection2] } = true := by decide
+theorem cond_etap_sch9_p5_3_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P5_3 { facts := [.allOrSubstAllServiceInCanada, .canadianServicePrimarilyInParticipatingProvinces, .notCapturedBySch9PriorSection2, .placeOfNegotiationOutsideCanada] } = true := by decide
+theorem cond_etap_sch9_p5_3_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P5_3 { facts := [.canadianServicePrimarilyInParticipatingProvinces] } = false := by decide
+theorem cond_etap_sch9_p5_3_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P5_3 { facts := [.notCapturedBySch9PriorSection2] } = false := by decide
+theorem cond_etap_sch9_p5_3_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P5_3 { facts := [.canadianServicePrimarilyInParticipatingProvinces, .notCapturedBySch9PriorSection2, .placeOfNegotiationOutsideCanada] } = false := by decide
+theorem cond_etap_sch9_p6_1_stopover_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_1_STOPOVER { facts := [.isNonAirContinuousJourneyOfIndivOrGroup, .isPlaceOutsideCanada, .isSch6P7S1Stopover], foreignStayHours := 23 } = true := by decide
+theorem cond_etap_sch9_p6_1_stopover_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P6_1_STOPOVER { facts := [.isNonAirContinuousJourneyOfIndivOrGroup, .isSch6P7S1Stopover, .originAndTerminationInCanada], foreignStayHours := 23 } = true := by decide
+theorem cond_etap_sch9_p6_1_stopover_pos_3 : evalRuleEtaPosCond rule_ETA_SCH9_P6_1_STOPOVER { facts := [.isPlaceOutsideCanada, .isSch6P7S1Stopover, .originAndTerminationInCanada], foreignStayHours := 23 } = true := by decide
+theorem cond_etap_sch9_p6_1_stopover_pos_4 : evalRuleEtaPosCond rule_ETA_SCH9_P6_1_STOPOVER { facts := [.isNonAirContinuousJourneyOfIndivOrGroup, .isPlaceOutsideCanada, .isSch6P7S1Stopover, .originAndTerminationInCanada], foreignStayHours := 24 } = true := by decide
+theorem cond_etap_sch9_p6_1_stopover_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_1_STOPOVER { foreignStayHours := 24 } = false := by decide
+theorem cond_etap_sch9_p6_1_stopover_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P6_1_STOPOVER { facts := [.isNonAirContinuousJourneyOfIndivOrGroup, .isPlaceOutsideCanada, .isSch6P7S1Stopover, .originAndTerminationInCanada], foreignStayHours := 23 } = false := by decide
+theorem cond_etap_sch9_p6_2_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_2 { facts := [.isPassengerTransportInContinuousJourney, .placeOfNegotiationInProvince] } = true := by decide
+theorem cond_etap_sch9_p6_2_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P6_2 { facts := [.firstTicketSpecifiesOrigin, .isPassengerTransportInContinuousJourney, .originInProvince, .terminationAndAllStopoversInCanada] } = true := by decide
+theorem cond_etap_sch9_p6_2_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_2 { facts := [.placeOfNegotiationInProvince] } = false := by decide
+theorem cond_etap_sch9_p6_2_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P6_2 { facts := [.isPassengerTransportInContinuousJourney, .originInProvince, .terminationAndAllStopoversInCanada] } = false := by decide
+theorem cond_etap_sch9_p6_2_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P6_2 { facts := [.firstTicketSpecifiesOrigin, .isPassengerTransportInContinuousJourney, .originInProvince, .placeOfNegotiationInProvince] } = false := by decide
+theorem cond_etap_sch9_p6_2_neg_4 : evalRuleEtaPosCond rule_ETA_SCH9_P6_2 { facts := [.firstTicketSpecifiesOrigin, .isPassengerTransportInContinuousJourney, .placeOfNegotiationInProvince, .terminationAndAllStopoversInCanada] } = false := by decide
+theorem cond_etap_sch9_p6_3_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_3 { facts := [.isOnBoardTppSaleOrNonPassengerServiceToIndiv, .transferredOrWhollyPerformedOnParticipatingToParticipatingLeg] } = true := by decide
+theorem cond_etap_sch9_p6_3_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_3 { facts := [.isOnBoardTppSaleOrNonPassengerServiceToIndiv] } = false := by decide
+theorem cond_etap_sch9_p6_3_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P6_3 { facts := [.transferredOrWhollyPerformedOnParticipatingToParticipatingLeg] } = false := by decide
+theorem cond_etap_sch9_p6_4_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_4 { facts := [.isBaggageTransportService, .suppliedBySamePersonWithPassengerTransport] } = true := by decide
+theorem cond_etap_sch9_p6_4_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P6_4 { facts := [.isUnaccompaniedChildSupervisionService, .suppliedBySamePersonWithPassengerTransport] } = true := by decide
+theorem cond_etap_sch9_p6_4_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_4 { facts := [.isUnaccompaniedChildSupervisionService] } = false := by decide
+theorem cond_etap_sch9_p6_4_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P6_4 { facts := [.suppliedBySamePersonWithPassengerTransport] } = false := by decide
+theorem cond_etap_sch9_p6_4_1_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_4_1 { facts := [.isTicketingOrReservationServiceBySamePassengerSupplier] } = true := by decide
+theorem cond_etap_sch9_p6_4_1_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_4_1 {} = false := by decide
+theorem cond_etap_sch9_p6_5_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_5 { facts := [.freightDestinationInProvince] } = true := by decide
+theorem cond_etap_sch9_p6_5_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P6_5 {} = false := by decide
+theorem cond_etap_sch9_p7_2a_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2A { facts := [.deliveredInProvinceToRecipient, .isCanadaPostAuthorizedStampOrPrepaidItem] } = true := by decide
+theorem cond_etap_sch9_p7_2a_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2A { facts := [.deliveredInProvinceToRecipient] } = false := by decide
+theorem cond_etap_sch9_p7_2a_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2A { facts := [.isCanadaPostAuthorizedStampOrPrepaidItem] } = false := by decide
+theorem cond_etap_sch9_p7_2a_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2A { facts := [.bearsBusinessReplyIndicia, .deliveredInProvinceToRecipient, .isCanadaPostAuthorizedStampOrPrepaidItem] } = false := by decide
+theorem cond_etap_sch9_p7_2b_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2B { facts := [.deliveredInProvinceToRecipient, .isCanadaPostAuthorizedStampOrPrepaidItem, .usedAsEvidenceOfPostageForMailDelivery], mailConsiderationCents := 499 } = true := by decide
+theorem cond_etap_sch9_p7_2b_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2B { facts := [.deliveredInProvinceToRecipient, .isCanadaPostAuthorizedStampOrPrepaidItem, .mailDestinationInParticipatingProvince, .usedAsEvidenceOfPostageForMailDelivery], mailConsiderationCents := 500 } = true := by decide
+theorem cond_etap_sch9_p7_2b_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2B { facts := [.deliveredInProvinceToRecipient, .isCanadaPostAuthorizedStampOrPrepaidItem, .mailDestinationInParticipatingProvince], mailConsiderationCents := 499 } = false := by decide
+theorem cond_etap_sch9_p7_2b_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2B { facts := [.deliveredInProvinceToRecipient, .isCanadaPostAuthorizedStampOrPrepaidItem, .usedAsEvidenceOfPostageForMailDelivery], mailConsiderationCents := 500 } = false := by decide
+theorem cond_etap_sch9_p7_2b_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2B { facts := [.deliveredInProvinceToRecipient, .mailDestinationInParticipatingProvince, .usedAsEvidenceOfPostageForMailDelivery], mailConsiderationCents := 499 } = false := by decide
+theorem cond_etap_sch9_p7_2b_neg_4 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2B { facts := [.isCanadaPostAuthorizedStampOrPrepaidItem, .mailDestinationInParticipatingProvince, .usedAsEvidenceOfPostageForMailDelivery], mailConsiderationCents := 499 } = false := by decide
+theorem cond_etap_sch9_p7_2b_neg_5 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2B { facts := [.bearsBusinessReplyIndicia, .deliveredInProvinceToRecipient, .isCanadaPostAuthorizedStampOrPrepaidItem, .usedAsEvidenceOfPostageForMailDelivery], mailConsiderationCents := 499 } = false := by decide
+theorem cond_etap_sch9_p7_2b_neg_6 : evalRuleEtaPosCond rule_ETA_SCH9_P7_2B { facts := [.deliveredInProvinceToRecipient, .isCanadaPostAuthorizedStampOrPrepaidItem, .madePursuantToBillOfLading, .usedAsEvidenceOfPostageForMailDelivery], mailConsiderationCents := 499 } = false := by decide
+theorem cond_etap_sch9_p7_3_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P7_3 { facts := [.isCanadaPostMeterImpressionMailService] } = true := by decide
+theorem cond_etap_sch9_p7_3_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P7_3 {} = false := by decide
+theorem cond_etap_sch9_p7_3_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P7_3 { facts := [.isCanadaPostMeterImpressionMailService, .madePursuantToBillOfLading] } = false := by decide
+theorem cond_etap_sch9_p7_4_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P7_4 { facts := [.isCanadaPostPermitImprintMailService] } = true := by decide
+theorem cond_etap_sch9_p7_4_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P7_4 {} = false := by decide
+theorem cond_etap_sch9_p7_4_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P7_4 { facts := [.isCanadaPostPermitImprintMailService, .madePursuantToBillOfLading] } = false := by decide
+theorem cond_etap_sch9_p8_1_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P8_1 { facts := [.initiatingTelecomFacilityInProvince] } = true := by decide
+theorem cond_etap_sch9_p8_1_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P8_1 { facts := [.allAccountTelecomFacilitiesOrdinarilyInProvince, .considerationChargedToRecipientTelecomFacilityAccount] } = true := by decide
+theorem cond_etap_sch9_p8_1_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P8_1 { facts := [.allAccountTelecomFacilitiesOrdinarilyInProvince] } = false := by decide
+theorem cond_etap_sch9_p8_1_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P8_1 { facts := [.considerationChargedToRecipientTelecomFacilityAccount, .initiatingTelecomFacilityInProvince] } = false := by decide
+theorem cond_etap_sch9_p8_2_pos_1 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.allTelecomFacilitiesOrdinarilyInProvince, .isMakingTelecomFacilitiesAvailable] } = true := by decide
+theorem cond_etap_sch9_p8_2_pos_2 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.billingLocationInProvince, .telecomReceivedInProvince] } = true := by decide
+theorem cond_etap_sch9_p8_2_pos_3 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.invoiceSentToAddressInProvince, .isMakingTelecomFacilitiesAvailable] } = true := by decide
+theorem cond_etap_sch9_p8_2_pos_4 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.allTelecomFacilitiesOrdinarilyInProvince, .invoiceSentToAddressInProvince, .telecomEmittedInProvince] } = true := by decide
+theorem cond_etap_sch9_p8_2_pos_5 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.billingLocationInEmittedOrReceivedProvince, .telecomEmittedInProvince, .telecomReceivedInProvince] } = true := by decide
+theorem cond_etap_sch9_p8_2_pos_6 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.allTelecomFacilitiesOrdinarilyInProvince, .billingLocationInEmittedOrReceivedProvince, .billingLocationInProvince, .invoiceSentToAddressInProvince, .telecomEmittedInProvince] } = true := by decide
+theorem cond_etap_sch9_p8_2_neg_1 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.billingLocationInEmittedOrReceivedProvince, .billingLocationInProvince] } = false := by decide
+theorem cond_etap_sch9_p8_2_neg_2 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.billingLocationInEmittedOrReceivedProvince, .telecomReceivedInProvince] } = false := by decide
+theorem cond_etap_sch9_p8_2_neg_3 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.isSoleAccessTelecomChannelS3, .telecomEmittedInProvince] } = false := by decide
+theorem cond_etap_sch9_p8_2_neg_4 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.allTelecomFacilitiesOrdinarilyInProvince, .billingLocationInProvince, .invoiceSentToAddressInProvince] } = false := by decide
+theorem cond_etap_sch9_p8_2_neg_5 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.allTelecomFacilitiesOrdinarilyInProvince, .billingLocationInEmittedOrReceivedProvince, .invoiceSentToAddressInProvince, .telecomEmittedInProvince] } = false := by decide
+theorem cond_etap_sch9_p8_2_neg_6 : evalRuleEtaPosCond rule_ETA_SCH9_P8_2 { facts := [.billingLocationInEmittedOrReceivedProvince, .billingLocationInProvince, .isMakingTelecomFacilitiesAvailable, .telecomEmittedInProvince, .telecomReceivedInProvince] } = false := by decide
+theorem cond_etap_165_1_pos_1 : evalRuleEtaPosCond rule_ETA_165_1 { facts := [.isTaxableSupply, .supplyMadeInCanada] } = true := by decide
+theorem cond_etap_165_1_neg_1 : evalRuleEtaPosCond rule_ETA_165_1 { facts := [.isTaxableSupply] } = false := by decide
+theorem cond_etap_165_1_neg_2 : evalRuleEtaPosCond rule_ETA_165_1 { facts := [.supplyMadeInCanada] } = false := by decide
+theorem cond_etap_165_2_pos_1 : evalRuleEtaPosCond rule_ETA_165_2 { facts := [.isTaxableSupply, .supplyMadeInAnyParticipatingProvince] } = true := by decide
+theorem cond_etap_165_2_neg_1 : evalRuleEtaPosCond rule_ETA_165_2 { facts := [.isTaxableSupply] } = false := by decide
+theorem cond_etap_165_2_neg_2 : evalRuleEtaPosCond rule_ETA_165_2 { facts := [.supplyMadeInAnyParticipatingProvince] } = false := by decide
+theorem cond_etap_165_3_pos_1 : evalRuleEtaPosCond rule_ETA_165_3 { facts := [.isTaxableSupply, .isZeroRatedSupplySch6] } = true := by decide
+theorem cond_etap_165_3_neg_1 : evalRuleEtaPosCond rule_ETA_165_3 { facts := [.isTaxableSupply] } = false := by decide
+theorem cond_etap_165_3_neg_2 : evalRuleEtaPosCond rule_ETA_165_3 { facts := [.isZeroRatedSupplySch6] } = false := by decide
+theorem cond_etap_165_4_pos_1 : evalRuleEtaPosCond rule_ETA_165_4 { facts := [.supplyMadeInNsOrNlOffshoreArea] } = true := by decide
+theorem cond_etap_165_4_neg_1 : evalRuleEtaPosCond rule_ETA_165_4 {} = false := by decide
+theorem cond_etap_165_4_neg_2 : evalRuleEtaPosCond rule_ETA_165_4 { facts := [.recipientAcquiresForOffshoreActivity, .supplyMadeInNsOrNlOffshoreArea] } = false := by decide
+theorem cond_etap_165_4_neg_3 : evalRuleEtaPosCond rule_ETA_165_4 { facts := [.supplierMakesSupplyInOffshoreActivity, .supplyMadeInNsOrNlOffshoreArea] } = false := by decide
+theorem cond_etap_165_1_1a_pos_1 : evalRuleEtaPosCond rule_ETA_165_1_1A { facts := [.telecomPaidByCoinsInPayphone], depositCents := 25 } = true := by decide
+theorem cond_etap_165_1_1a_neg_1 : evalRuleEtaPosCond rule_ETA_165_1_1A { depositCents := 25 } = false := by decide
+theorem cond_etap_165_1_1a_neg_2 : evalRuleEtaPosCond rule_ETA_165_1_1A { facts := [.telecomPaidByCoinsInPayphone], depositCents := 26 } = false := by decide
+theorem cond_etap_165_1_1b_pos_1 : evalRuleEtaPosCond rule_ETA_165_1_1B { facts := [.telecomPaidByCoinsInPayphone], depositCents := 26 } = true := by decide
+theorem cond_etap_165_1_1b_neg_1 : evalRuleEtaPosCond rule_ETA_165_1_1B { depositCents := 26 } = false := by decide
+theorem cond_etap_165_1_1b_neg_2 : evalRuleEtaPosCond rule_ETA_165_1_1B { facts := [.telecomPaidByCoinsInPayphone], depositCents := 25 } = false := by decide
+theorem cond_etap_165_1_2_pos_1 : evalRuleEtaPosCond rule_ETA_165_1_2 { facts := [.tppDispensedOrServiceRenderedByDevice, .tppOrServicePaidBySingleCoinInMechanicalDevice], maxCoinCents := 25 } = true := by decide
+theorem cond_etap_165_1_2_neg_1 : evalRuleEtaPosCond rule_ETA_165_1_2 { facts := [.tppDispensedOrServiceRenderedByDevice], maxCoinCents := 25 } = false := by decide
+theorem cond_etap_165_1_2_neg_2 : evalRuleEtaPosCond rule_ETA_165_1_2 { facts := [.tppOrServicePaidBySingleCoinInMechanicalDevice], maxCoinCents := 25 } = false := by decide
+theorem cond_etap_165_1_2_neg_3 : evalRuleEtaPosCond rule_ETA_165_1_2 { facts := [.tppDispensedOrServiceRenderedByDevice, .tppOrServicePaidBySingleCoinInMechanicalDevice], maxCoinCents := 26 } = false := by decide
+theorem cond_etap_165_2_1_pos_1 : evalRuleEtaPosCond rule_ETA_165_2_1 { facts := [.multipleTaxableSuppliesInOneInvoiceOrAgreement, .taxImposedAtSameRateOrRates] } = true := by decide
+theorem cond_etap_165_2_1_neg_1 : evalRuleEtaPosCond rule_ETA_165_2_1 { facts := [.multipleTaxableSuppliesInOneInvoiceOrAgreement] } = false := by decide
+theorem cond_etap_165_2_1_neg_2 : evalRuleEtaPosCond rule_ETA_165_2_1 { facts := [.taxImposedAtSameRateOrRates] } = false := by decide
+theorem cond_etap_165_2_2_pos_1 : evalRuleEtaPosCond rule_ETA_165_2_2 { facts := [.div2TaxIncludesFractionOfCent] } = true := by decide
+theorem cond_etap_165_2_2_neg_1 : evalRuleEtaPosCond rule_ETA_165_2_2 {} = false := by decide
+theorem cond_etap_166_pos_1 : evalRuleEtaPosCond rule_ETA_166 { facts := [.considerationDueOrPaidWhileSmallSupplierNonRegistrant, .isTaxableSupply] } = true := by decide
+theorem cond_etap_166_neg_1 : evalRuleEtaPosCond rule_ETA_166 { facts := [.considerationDueOrPaidWhileSmallSupplierNonRegistrant] } = false := by decide
+theorem cond_etap_166_neg_2 : evalRuleEtaPosCond rule_ETA_166 { facts := [.isTaxableSupply] } = false := by decide
+theorem cond_etap_166_neg_3 : evalRuleEtaPosCond rule_ETA_166 { facts := [.considerationDueOrPaidWhileSmallSupplierNonRegistrant, .isDesignatedMunicipalityCapitalDesigMuniPropSale, .isTaxableSupply] } = false := by decide
+theorem cond_etap_166_neg_4 : evalRuleEtaPosCond rule_ETA_166 { facts := [.considerationDueOrPaidWhileSmallSupplierNonRegistrant, .isMunicipalityCapitalPersonalPropertySale, .isTaxableSupply] } = false := by decide
+theorem cond_etap_166_neg_5 : evalRuleEtaPosCond rule_ETA_166 { facts := [.considerationDueOrPaidWhileSmallSupplierNonRegistrant, .isTaxableSaleOfRealProperty, .isTaxableSupply] } = false := by decide
+theorem cond_etap_167_1a_pos_1 : evalRuleEtaPosCond rule_ETA_167_1A { facts := [.isSupplyOfBusinessOrPartEstablishedOrAcquired, .recipientAcquiresAllOrSubstAllNecessaryProperty] } = true := by decide
+theorem cond_etap_167_1a_neg_1 : evalRuleEtaPosCond rule_ETA_167_1A { facts := [.isSupplyOfBusinessOrPartEstablishedOrAcquired] } = false := by decide
+theorem cond_etap_167_1a_neg_2 : evalRuleEtaPosCond rule_ETA_167_1A { facts := [.recipientAcquiresAllOrSubstAllNecessaryProperty] } = false := by decide
+theorem cond_etap_167_1b_pos_1 : evalRuleEtaPosCond rule_ETA_167_1B { facts := [.isSupplyOfBusinessOrPartEstablishedOrAcquired, .jointElectionInPrescribedFormS167_1, .recipientAcquiresAllOrSubstAllNecessaryProperty] } = true := by decide
+theorem cond_etap_167_1b_pos_2 : evalRuleEtaPosCond rule_ETA_167_1B { facts := [.isSupplyOfBusinessOrPartEstablishedOrAcquired, .jointElectionInPrescribedFormS167_1, .recipientAcquiresAllOrSubstAllNecessaryProperty, .recipientIsRegistrant, .supplierIsRegistrant] } = true := by decide
+theorem cond_etap_167_1b_neg_1 : evalRuleEtaPosCond rule_ETA_167_1B { facts := [.isSupplyOfBusinessOrPartEstablishedOrAcquired, .jointElectionInPrescribedFormS167_1] } = false := by decide
+theorem cond_etap_167_1b_neg_2 : evalRuleEtaPosCond rule_ETA_167_1B { facts := [.isSupplyOfBusinessOrPartEstablishedOrAcquired, .recipientAcquiresAllOrSubstAllNecessaryProperty] } = false := by decide
+theorem cond_etap_167_1b_neg_3 : evalRuleEtaPosCond rule_ETA_167_1B { facts := [.jointElectionInPrescribedFormS167_1, .recipientAcquiresAllOrSubstAllNecessaryProperty] } = false := by decide
+theorem cond_etap_167_1b_neg_4 : evalRuleEtaPosCond rule_ETA_167_1B { facts := [.isSupplyOfBusinessOrPartEstablishedOrAcquired, .jointElectionInPrescribedFormS167_1, .recipientAcquiresAllOrSubstAllNecessaryProperty, .supplierIsRegistrant] } = false := by decide
+theorem cond_etap_167_1_1_pos_1 : evalRuleEtaPosCond rule_ETA_167_1_1 { facts := [.jointElectionInPrescribedFormS167_1] } = true := by decide
+theorem cond_etap_167_1_1_pos_2 : evalRuleEtaPosCond rule_ETA_167_1_1 { facts := [.isTaxableSaleOfRealProperty, .jointElectionInPrescribedFormS167_1, .recipientIsRegistrant, .s167ElectionFiledTimelyOrByMinisterDay] } = true := by decide
+theorem cond_etap_167_1_1_neg_1 : evalRuleEtaPosCond rule_ETA_167_1_1 {} = false := by decide
+theorem cond_etap_167_1_1_neg_2 : evalRuleEtaPosCond rule_ETA_167_1_1 { facts := [.isTaxableLeaseLicenceArrangement, .jointElectionInPrescribedFormS167_1] } = false := by decide
+theorem cond_etap_167_1_1_neg_3 : evalRuleEtaPosCond rule_ETA_167_1_1 { facts := [.isTaxableSaleOfRealProperty, .jointElectionInPrescribedFormS167_1] } = false := by decide
+theorem cond_etap_167_1_1_neg_4 : evalRuleEtaPosCond rule_ETA_167_1_1 { facts := [.isTaxableServiceRenderedBySupplier, .jointElectionInPrescribedFormS167_1] } = false := by decide
+theorem cond_etap_167_1_1_neg_5 : evalRuleEtaPosCond rule_ETA_167_1_1 { facts := [.jointElectionInPrescribedFormS167_1, .recipientIsRegistrant] } = false := by decide
+theorem cond_etap_167_1_1_neg_6 : evalRuleEtaPosCond rule_ETA_167_1_1 { facts := [.isTaxableSaleOfRealProperty, .jointElectionInPrescribedFormS167_1, .recipientIsRegistrant] } = false := by decide
+theorem cond_etap_167_1_1_neg_7 : evalRuleEtaPosCond rule_ETA_167_1_1 { facts := [.isTaxableSaleOfRealProperty, .jointElectionInPrescribedFormS167_1, .s167ElectionFiledTimelyOrByMinisterDay] } = false := by decide
+theorem cond_etap_167_2_pos_1 : evalRuleEtaPosCond rule_ETA_167_2 { facts := [.beneficiaryReceivesForCommercialActivities, .deceasedHeldPropertyForBusinessImmediatelyBeforeDeath, .estateAndBeneficiaryJointlyElectS167_2, .estateSuppliesUnderWillOrSuccessionToIndivRegistrant] } = true := by decide
+theorem cond_etap_167_2_neg_1 : evalRuleEtaPosCond rule_ETA_167_2 { facts := [.beneficiaryReceivesForCommercialActivities, .deceasedHeldPropertyForBusinessImmediatelyBeforeDeath, .estateAndBeneficiaryJointlyElectS167_2] } = false := by decide
+theorem cond_etap_167_2_neg_2 : evalRuleEtaPosCond rule_ETA_167_2 { facts := [.beneficiaryReceivesForCommercialActivities, .deceasedHeldPropertyForBusinessImmediatelyBeforeDeath, .estateSuppliesUnderWillOrSuccessionToIndivRegistrant] } = false := by decide
+theorem cond_etap_167_2_neg_3 : evalRuleEtaPosCond rule_ETA_167_2 { facts := [.beneficiaryReceivesForCommercialActivities, .estateAndBeneficiaryJointlyElectS167_2, .estateSuppliesUnderWillOrSuccessionToIndivRegistrant] } = false := by decide
+theorem cond_etap_167_2_neg_4 : evalRuleEtaPosCond rule_ETA_167_2 { facts := [.deceasedHeldPropertyForBusinessImmediatelyBeforeDeath, .estateAndBeneficiaryJointlyElectS167_2, .estateSuppliesUnderWillOrSuccessionToIndivRegistrant] } = false := by decide
+theorem cond_etap_167_1_pos_1 : evalRuleEtaPosCond rule_ETA_167_1 { facts := [.considerationPartAttributableToGoodwill, .isSupplyOfBusinessOrPartEstablishedOrAcquired, .recipientAcquiresAllOrSubstAllNecessaryProperty] } = true := by decide
+theorem cond_etap_167_1_neg_1 : evalRuleEtaPosCond rule_ETA_167_1 { facts := [.considerationPartAttributableToGoodwill, .isSupplyOfBusinessOrPartEstablishedOrAcquired] } = false := by decide
+theorem cond_etap_167_1_neg_2 : evalRuleEtaPosCond rule_ETA_167_1 { facts := [.considerationPartAttributableToGoodwill, .recipientAcquiresAllOrSubstAllNecessaryProperty] } = false := by decide
+theorem cond_etap_167_1_neg_3 : evalRuleEtaPosCond rule_ETA_167_1 { facts := [.isSupplyOfBusinessOrPartEstablishedOrAcquired, .recipientAcquiresAllOrSubstAllNecessaryProperty] } = false := by decide
+theorem cond_etap_167_11_1_qs_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplyMadeBeforeOneYearAfterRoyalAssent, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = true := by decide
+theorem cond_etap_167_11_1_qs_pos_2 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .bankActS534OrderMadeInPostAssentYear, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplyMadeBeforeOneYearAfterS534Order, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = true := by decide
+theorem cond_etap_167_11_1_qs_pos_3 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .bankActS534OrderMadeInPostAssentYear, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .recipientIsRegistrant, .supplierIsRegistrant, .supplyMadeBeforeOneYearAfterS534Order, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = true := by decide
+theorem cond_etap_167_11_1_qs_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplyMadeBeforeOneYearAfterRoyalAssent], supplyDateYmd := 19990628 } = false := by decide
+theorem cond_etap_167_11_1_qs_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .supplyMadeBeforeOneYearAfterRoyalAssent, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = false := by decide
+theorem cond_etap_167_11_1_qs_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplyMadeBeforeOneYearAfterRoyalAssent, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = false := by decide
+theorem cond_etap_167_11_1_qs_neg_4 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplyMadeBeforeOneYearAfterRoyalAssent, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = false := by decide
+theorem cond_etap_167_11_1_qs_neg_5 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplyMadeBeforeOneYearAfterRoyalAssent, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = false := by decide
+theorem cond_etap_167_11_1_qs_neg_6 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplyMadeBeforeOneYearAfterRoyalAssent, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990627 } = false := by decide
+theorem cond_etap_167_11_1_qs_neg_7 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .bankActS534OrderMadeInPostAssentYear, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplyMadeBeforeOneYearAfterRoyalAssent, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = false := by decide
+theorem cond_etap_167_11_1_qs_neg_8 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .bankActS534OrderMadeInPostAssentYear, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .supplierIsRegistrant, .supplyMadeBeforeOneYearAfterS534Order, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = false := by decide
+theorem cond_etap_167_11_1_qs_neg_9 : evalRuleEtaPosCond rule_ETA_167_11_1_QS { facts := [.acquiredForEstablishingForeignBankBranchInCanada, .madeByCanadianResidentCorpRelatedToRecipient, .recipientIsNonResident, .recipientIsOrAppliedToBeAuthorizedForeignBank, .recipientIsRegistrant, .supplierIsRegistrant, .supplyMadeBeforeOneYearAfterS534Order, .supplyMadeInCanadaUnderAgreement], supplyDateYmd := 19990628 } = false := by decide
+theorem cond_etap_167_11_2_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_2 { facts := [.jointElectionInAccordanceWithS167_11_7] } = true := by decide
+theorem cond_etap_167_11_2_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_2 {} = false := by decide
+theorem cond_etap_167_11_3a_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableNonCapitalIpp, .jointElectionUnderS167_11_2], recipientCommUsePct := 50, supplierCommUsePct := 60 } = true := by decide
+theorem cond_etap_167_11_3a_pos_2 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableSaleOfRealProperty, .jointElectionUnderS167_11_2, .recipientIsRegistrant], recipientCommUsePct := 50, supplierCommUsePct := 60 } = true := by decide
+theorem cond_etap_167_11_3a_pos_3 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableService, .jointElectionUnderS167_11_2, .s167_1aAppliesToQualifyingSupply], recipientCommUsePct := 50, supplierCommUsePct := 60 } = true := by decide
+theorem cond_etap_167_11_3a_pos_4 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableSaleOfRealProperty, .isTaxableService, .jointElectionUnderS167_11_2, .recipientIsRegistrant, .s167_1aAppliesToQualifyingSupply], recipientCommUsePct := 50, supplierCommUsePct := 61 } = true := by decide
+theorem cond_etap_167_11_3a_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_3A { recipientCommUsePct := 50, supplierCommUsePct := 60 } = false := by decide
+theorem cond_etap_167_11_3a_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableLeaseLicenceArrangement, .jointElectionUnderS167_11_2], recipientCommUsePct := 50, supplierCommUsePct := 60 } = false := by decide
+theorem cond_etap_167_11_3a_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableNonCapitalIpp, .jointElectionUnderS167_11_2], recipientCommUsePct := 50, supplierCommUsePct := 61 } = false := by decide
+theorem cond_etap_167_11_3a_neg_4 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableSaleOfRealProperty, .jointElectionUnderS167_11_2], recipientCommUsePct := 50, supplierCommUsePct := 60 } = false := by decide
+theorem cond_etap_167_11_3a_neg_5 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableService, .jointElectionUnderS167_11_2], recipientCommUsePct := 50, supplierCommUsePct := 60 } = false := by decide
+theorem cond_etap_167_11_3a_neg_6 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.isTaxableServiceRenderedBySupplier, .jointElectionUnderS167_11_2], recipientCommUsePct := 50, supplierCommUsePct := 60 } = false := by decide
+theorem cond_etap_167_11_3a_neg_7 : evalRuleEtaPosCond rule_ETA_167_11_3A { facts := [.jointElectionUnderS167_11_2, .previouslyRelievedUnderS167_11_3], recipientCommUsePct := 50, supplierCommUsePct := 60 } = false := by decide
+theorem cond_etap_167_11_3b_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_3B { facts := [.acquiredAsCapitalPropertyOfRecipient, .jointElectionUnderS167_11_2, .propertyWasCapitalPropertyOfSupplier, .taxWouldHaveBeenPayableAbsentS167_11_3] } = true := by decide
+theorem cond_etap_167_11_3b_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_3B { facts := [.acquiredAsCapitalPropertyOfRecipient, .jointElectionUnderS167_11_2, .propertyWasCapitalPropertyOfSupplier] } = false := by decide
+theorem cond_etap_167_11_3b_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_3B { facts := [.acquiredAsCapitalPropertyOfRecipient, .jointElectionUnderS167_11_2, .taxWouldHaveBeenPayableAbsentS167_11_3] } = false := by decide
+theorem cond_etap_167_11_3b_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_3B { facts := [.acquiredAsCapitalPropertyOfRecipient, .propertyWasCapitalPropertyOfSupplier, .taxWouldHaveBeenPayableAbsentS167_11_3] } = false := by decide
+theorem cond_etap_167_11_3b_neg_4 : evalRuleEtaPosCond rule_ETA_167_11_3B { facts := [.jointElectionUnderS167_11_2, .propertyWasCapitalPropertyOfSupplier, .taxWouldHaveBeenPayableAbsentS167_11_3] } = false := by decide
+theorem cond_etap_167_11_3c_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_3C { facts := [.acquiredAsCapitalPropertyOfRecipient, .jointElectionUnderS167_11_2, .propertyWasCapitalPropertyOfSupplier] } = true := by decide
+theorem cond_etap_167_11_3c_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_3C { facts := [.acquiredAsCapitalPropertyOfRecipient, .jointElectionUnderS167_11_2] } = false := by decide
+theorem cond_etap_167_11_3c_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_3C { facts := [.acquiredAsCapitalPropertyOfRecipient, .propertyWasCapitalPropertyOfSupplier] } = false := by decide
+theorem cond_etap_167_11_3c_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_3C { facts := [.jointElectionUnderS167_11_2, .propertyWasCapitalPropertyOfSupplier] } = false := by decide
+theorem cond_etap_167_11_3c_neg_4 : evalRuleEtaPosCond rule_ETA_167_11_3C { facts := [.acquiredAsCapitalPropertyOfRecipient, .jointElectionUnderS167_11_2, .propertyWasCapitalPropertyOfSupplier, .taxWouldHaveBeenPayableAbsentS167_11_3] } = false := by decide
+theorem cond_etap_167_11_3d_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_3D { facts := [.jointElectionUnderS167_11_2, .propertyUsedBySupplierOtherwiseThanAsCapital, .taxWouldHaveBeenPayableAbsentS167_11_3] } = true := by decide
+theorem cond_etap_167_11_3d_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_3D { facts := [.jointElectionUnderS167_11_2, .propertyUsedBySupplierOtherwiseThanAsCapital] } = false := by decide
+theorem cond_etap_167_11_3d_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_3D { facts := [.jointElectionUnderS167_11_2, .taxWouldHaveBeenPayableAbsentS167_11_3] } = false := by decide
+theorem cond_etap_167_11_3d_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_3D { facts := [.propertyUsedBySupplierOtherwiseThanAsCapital, .taxWouldHaveBeenPayableAbsentS167_11_3] } = false := by decide
+theorem cond_etap_167_11_4_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_4 { facts := [.jointElectionUnderS167_11_2, .lastAcquisitionWasQualifyingSupply, .noTaxPayableByReasonOfS167_11_3, .propertyWasCapitalPropertyOfSupplier] } = true := by decide
+theorem cond_etap_167_11_4_pos_2 : evalRuleEtaPosCond rule_ETA_167_11_4 { facts := [.jointElectionUnderS167_11_2, .lastSupplyWasQualifyingSupply, .noTaxPayableByReasonOfS167_11_3, .propertyWasCapitalPropertyOfSupplier] } = true := by decide
+theorem cond_etap_167_11_4_pos_3 : evalRuleEtaPosCond rule_ETA_167_11_4 { facts := [.jointElectionUnderS167_11_2, .noTaxPayableByReasonOfS167_11_3, .priorActionInSupplierPeriodBeforeQualifyingSupply, .propertyWasCapitalPropertyOfSupplier] } = true := by decide
+theorem cond_etap_167_11_4_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_4 { facts := [.jointElectionUnderS167_11_2, .noTaxPayableByReasonOfS167_11_3, .priorActionInSupplierPeriodBeforeQualifyingSupply] } = false := by decide
+theorem cond_etap_167_11_4_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_4 { facts := [.jointElectionUnderS167_11_2, .noTaxPayableByReasonOfS167_11_3, .propertyWasCapitalPropertyOfSupplier] } = false := by decide
+theorem cond_etap_167_11_4_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_4 { facts := [.jointElectionUnderS167_11_2, .priorActionInSupplierPeriodBeforeQualifyingSupply, .propertyWasCapitalPropertyOfSupplier] } = false := by decide
+theorem cond_etap_167_11_4_neg_4 : evalRuleEtaPosCond rule_ETA_167_11_4 { facts := [.lastSupplyWasQualifyingSupply, .noTaxPayableByReasonOfS167_11_3, .propertyWasCapitalPropertyOfSupplier] } = false := by decide
+theorem cond_etap_167_11_5_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_5 { facts := [.deductionTakenInFilingReportingPeriod, .jointElectionUnderS167_11_2, .taxPaidDespiteS167_11_3Relief], supplyDateYmd := 20051116 } = true := by decide
+theorem cond_etap_167_11_5_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_5 { facts := [.deductionTakenInFilingReportingPeriod, .jointElectionUnderS167_11_2], supplyDateYmd := 20051116 } = false := by decide
+theorem cond_etap_167_11_5_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_5 { facts := [.deductionTakenInFilingReportingPeriod, .taxPaidDespiteS167_11_3Relief], supplyDateYmd := 20051116 } = false := by decide
+theorem cond_etap_167_11_5_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_5 { facts := [.jointElectionUnderS167_11_2, .taxPaidDespiteS167_11_3Relief], supplyDateYmd := 20051116 } = false := by decide
+theorem cond_etap_167_11_5_neg_4 : evalRuleEtaPosCond rule_ETA_167_11_5 { facts := [.deductionTakenInFilingReportingPeriod, .jointElectionUnderS167_11_2, .taxPaidDespiteS167_11_3Relief], supplyDateYmd := 20051117 } = false := by decide
+theorem cond_etap_167_11_6_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_6 { facts := [.assessmentSolelyForElectedQualifyingSupply, .assessmentWithin4YearsOfLaterOfFilingOrSupply, .jointElectionUnderS167_11_2] } = true := by decide
+theorem cond_etap_167_11_6_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_6 { facts := [.assessmentSolelyForElectedQualifyingSupply, .assessmentWithin4YearsOfLaterOfFilingOrSupply] } = false := by decide
+theorem cond_etap_167_11_6_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_6 { facts := [.assessmentSolelyForElectedQualifyingSupply, .jointElectionUnderS167_11_2] } = false := by decide
+theorem cond_etap_167_11_6_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_6 { facts := [.assessmentWithin4YearsOfLaterOfFilingOrSupply, .jointElectionUnderS167_11_2] } = false := by decide
+theorem cond_etap_167_11_7_pos_1 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedByMinisterDeterminedDay, .filedInPrescribedFormAndInfoS167_11_7, .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply] } = true := by decide
+theorem cond_etap_167_11_7_pos_2 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedInPrescribedFormAndInfoS167_11_7, .filedWithinOneMonthOfPeriodEnd, .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply] } = true := by decide
+theorem cond_etap_167_11_7_pos_3 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedInPrescribedFormAndInfoS167_11_7, .filedWithinOneYearOfRoyalAssent, .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply] } = true := by decide
+theorem cond_etap_167_11_7_pos_4 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedByRegistrantReturnDueDate, .filedInPrescribedFormAndInfoS167_11_7, .recipientIsRegistrant, .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply] } = true := by decide
+theorem cond_etap_167_11_7_neg_1 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedByMinisterDeterminedDay, .filedInPrescribedFormAndInfoS167_11_7] } = false := by decide
+theorem cond_etap_167_11_7_neg_2 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedByMinisterDeterminedDay, .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply] } = false := by decide
+theorem cond_etap_167_11_7_neg_3 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedByRegistrantReturnDueDate, .filedInPrescribedFormAndInfoS167_11_7, .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply] } = false := by decide
+theorem cond_etap_167_11_7_neg_4 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedByMinisterDeterminedDay, .filedInPrescribedFormAndInfoS167_11_7, .recipientMadeS167_1_1ElectionOnOrBeforeFilingDay, .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply] } = false := by decide
+theorem cond_etap_167_11_7_neg_5 : evalRuleEtaPosCond rule_ETA_167_11_7 { facts := [.filedInPrescribedFormAndInfoS167_11_7, .filedWithinOneMonthOfPeriodEnd, .recipientIsRegistrant, .supplyMadeWithinOneYearOfFirstElectedQualifyingSupply] } = false := by decide
+theorem cond_etap_167_2_1_pos_1 : evalRuleEtaPosCond rule_ETA_167_2_1 { facts := [.sponsorSuppliesConventionAdmissionToNonResident] } = true := by decide
+theorem cond_etap_167_2_1_neg_1 : evalRuleEtaPosCond rule_ETA_167_2_1 {} = false := by decide
+theorem cond_etap_167_2_2_pos_1 : evalRuleEtaPosCond rule_ETA_167_2_2 { facts := [.sponsorLeasesRealPropToNonResidentExclForConventionPromo] } = true := by decide
+theorem cond_etap_167_2_2_neg_1 : evalRuleEtaPosCond rule_ETA_167_2_2 {} = false := by decide
+theorem cond_etap_168_2_pos_1 : evalRuleEtaPosCond rule_ETA_168_2 { facts := [.considerationPaidOrDueOnMoreThanOneDay, .isTaxableSupply] } = true := by decide
+theorem cond_etap_168_2_neg_1 : evalRuleEtaPosCond rule_ETA_168_2 { facts := [.considerationPaidOrDueOnMoreThanOneDay] } = false := by decide
+theorem cond_etap_168_2_neg_2 : evalRuleEtaPosCond rule_ETA_168_2 { facts := [.isTaxableSupply] } = false := by decide
+theorem cond_etap_168_3_pos_1 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isApprovalOrConsignmentTppSale, .isTaxableSupply, .recipientAcquiredOwnership], vesselDurationMonths := 3 } = true := by decide
+theorem cond_etap_168_3_pos_2 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isApprovalOrConsignmentTppSale, .isTaxableSupply, .recipientSuppliedToThirdParty], vesselDurationMonths := 3 } = true := by decide
+theorem cond_etap_168_3_pos_3 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isStandardTppSale, .isTaxableSupply, .tppOwnershipOrPossessionTransferred], vesselDurationMonths := 3 } = true := by decide
+theorem cond_etap_168_3_pos_4 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isTaxableSupply, .isWrittenConstructionAgreementRealProperty, .workSubstantiallyCompleted], vesselDurationMonths := 3 } = true := by decide
+theorem cond_etap_168_3_pos_5 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isTaxableSupply, .isWrittenConstructionAgreementShipOrVessel, .workSubstantiallyCompleted], vesselDurationMonths := 4 } = true := by decide
+theorem cond_etap_168_3_neg_1 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isWrittenConstructionAgreementShipOrVessel, .workSubstantiallyCompleted], vesselDurationMonths := 4 } = false := by decide
+theorem cond_etap_168_3_neg_2 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.isTaxableSupply, .isWrittenConstructionAgreementShipOrVessel, .workSubstantiallyCompleted], vesselDurationMonths := 4 } = false := by decide
+theorem cond_etap_168_3_neg_3 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isTaxableSupply, .isWrittenConstructionAgreementShipOrVessel, .workSubstantiallyCompleted], vesselDurationMonths := 3 } = false := by decide
+theorem cond_etap_168_3_neg_4 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isApprovalOrConsignmentTppSale, .isTaxableSupply, .isWrittenConstructionAgreementRealProperty, .isWrittenConstructionAgreementShipOrVessel, .tppOwnershipOrPossessionTransferred], vesselDurationMonths := 4 } = false := by decide
+theorem cond_etap_168_3_neg_5 : evalRuleEtaPosCond rule_ETA_168_3 { facts := [.considerationNotPaidOrDueByEndOfFollowingMonth, .isStandardTppSale, .isTaxableSupply, .recipientAcquiredOwnership, .recipientSuppliedToThirdParty, .workSubstantiallyCompleted], vesselDurationMonths := 4 } = false := by decide
+theorem cond_etap_168_4_pos_1 : evalRuleEtaPosCond rule_ETA_168_4 { facts := [.isContinuousConduitUtilitySupply, .supplierInvoicesPeriodically] } = true := by decide
+theorem cond_etap_168_4_neg_1 : evalRuleEtaPosCond rule_ETA_168_4 { facts := [.isContinuousConduitUtilitySupply] } = false := by decide
+theorem cond_etap_168_4_neg_2 : evalRuleEtaPosCond rule_ETA_168_4 { facts := [.supplierInvoicesPeriodically] } = false := by decide
+theorem cond_etap_168_5_pos_1 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.isResidentialCondoUnit, .isTaxableSaleOfRealProperty, .timingIsOwnershipOrPossession], possessionYear := 1991 } = true := by decide
+theorem cond_etap_168_5_pos_2 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.isTaxableSaleOfRealProperty, .possessionTransferredBeforeCondoReg, .timingIsOwnershipOrPossession], possessionYear := 1991 } = true := by decide
+theorem cond_etap_168_5_pos_3 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.isResidentialCondoUnit, .isTaxableSaleOfRealProperty, .possessionTransferredBeforeCondoReg, .timingIsOwnershipOr60DaysPostReg], possessionYear := 1991 } = true := by decide
+theorem cond_etap_168_5_pos_4 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.isResidentialCondoUnit, .isTaxableSaleOfRealProperty, .possessionTransferredBeforeCondoReg, .timingIsOwnershipOrPossession], possessionYear := 1990 } = true := by decide
+theorem cond_etap_168_5_neg_1 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.timingIsOwnershipOrPossession], possessionYear := 1990 } = false := by decide
+theorem cond_etap_168_5_neg_2 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.isResidentialCondoUnit, .isTaxableSaleOfRealProperty, .timingIsOwnershipOr60DaysPostReg], possessionYear := 1991 } = false := by decide
+theorem cond_etap_168_5_neg_3 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.isTaxableSaleOfRealProperty, .possessionTransferredBeforeCondoReg, .timingIsOwnershipOr60DaysPostReg], possessionYear := 1991 } = false := by decide
+theorem cond_etap_168_5_neg_4 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.isResidentialCondoUnit, .isTaxableSaleOfRealProperty, .possessionTransferredBeforeCondoReg, .timingIsOwnershipOr60DaysPostReg], possessionYear := 1990 } = false := by decide
+theorem cond_etap_168_5_neg_5 : evalRuleEtaPosCond rule_ETA_168_5 { facts := [.isResidentialCondoUnit, .isTaxableSaleOfRealProperty, .possessionTransferredBeforeCondoReg, .timingIsOwnershipOrPossession], possessionYear := 1991 } = false := by decide
+theorem cond_etap_168_6_pos_1 : evalRuleEtaPosCond rule_ETA_168_6 { facts := [.considerationValueNotAscertainableOnDay, .taxPayableUnderS168_3OrS168_5] } = true := by decide
+theorem cond_etap_168_6_neg_1 : evalRuleEtaPosCond rule_ETA_168_6 { facts := [.considerationValueNotAscertainableOnDay] } = false := by decide
+theorem cond_etap_168_6_neg_2 : evalRuleEtaPosCond rule_ETA_168_6 { facts := [.taxPayableUnderS168_3OrS168_5] } = false := by decide
+theorem cond_etap_168_7_pos_1 : evalRuleEtaPosCond rule_ETA_168_7 { facts := [.isTaxableSupply, .recipientRetainsPartPendingFullPerformance, .retainedPursuantToFederalOrProvincialAct] } = true := by decide
+theorem cond_etap_168_7_pos_2 : evalRuleEtaPosCond rule_ETA_168_7 { facts := [.isTaxableSupply, .recipientRetainsPartPendingFullPerformance, .retainedPursuantToWrittenRealPropOrVesselConstructionAgmt] } = true := by decide
+theorem cond_etap_168_7_neg_1 : evalRuleEtaPosCond rule_ETA_168_7 { facts := [.isTaxableSupply, .recipientRetainsPartPendingFullPerformance] } = false := by decide
+theorem cond_etap_168_7_neg_2 : evalRuleEtaPosCond rule_ETA_168_7 { facts := [.isTaxableSupply, .retainedPursuantToWrittenRealPropOrVesselConstructionAgmt] } = false := by decide
+theorem cond_etap_168_7_neg_3 : evalRuleEtaPosCond rule_ETA_168_7 { facts := [.recipientRetainsPartPendingFullPerformance, .retainedPursuantToWrittenRealPropOrVesselConstructionAgmt] } = false := by decide
+theorem cond_etap_168_8_pos_1 : evalRuleEtaPosCond rule_ETA_168_8 { facts := [.isCombinedSupplyUnallocatedConsideration] } = true := by decide
+theorem cond_etap_168_8_neg_1 : evalRuleEtaPosCond rule_ETA_168_8 {} = false := by decide
+theorem cond_etap_168_9_pos_1 : evalRuleEtaPosCond rule_ETA_168_9 { facts := [.isDepositOtherThanS137ContainerDeposit] } = true := by decide
+theorem cond_etap_168_9_neg_1 : evalRuleEtaPosCond rule_ETA_168_9 {} = false := by decide
+theorem cond_etap_221_2_pos_1 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isPrescribedRecipient, .isTaxableSaleOfRealProperty] } = true := by decide
+theorem cond_etap_221_2_pos_2 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isTaxableSaleOfRealProperty, .sch5Part1S2ElectionMade] } = true := by decide
+theorem cond_etap_221_2_pos_3 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isTaxableSaleOfRealProperty, .supplierNonResidentOrS132_2Only] } = true := by decide
+theorem cond_etap_221_2_pos_4 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isCemeteryOrBurialPlot, .isTaxableSaleOfRealProperty, .recipientRegisteredUnderSubdivD] } = true := by decide
+theorem cond_etap_221_2_pos_5 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isTaxableSaleOfRealProperty, .recipientIsIndividual, .recipientRegisteredUnderSubdivD] } = true := by decide
+theorem cond_etap_221_2_neg_1 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isPrescribedRecipient] } = false := by decide
+theorem cond_etap_221_2_neg_2 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isTaxableSaleOfRealProperty] } = false := by decide
+theorem cond_etap_221_2_neg_3 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isPrescribedSupplier, .isTaxableSaleOfRealProperty, .recipientRegisteredUnderSubdivD] } = false := by decide
+theorem cond_etap_221_2_neg_4 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isCemeteryOrBurialPlot, .isTaxableSaleOfRealProperty, .recipientIsIndividual, .recipientRegisteredUnderSubdivD] } = false := by decide
+theorem cond_etap_221_2_neg_5 : evalRuleEtaPosCond rule_ETA_221_2 { facts := [.isResidentialComplex, .isTaxableSaleOfRealProperty, .recipientIsIndividual, .recipientRegisteredUnderSubdivD] } = false := by decide
+theorem cond_etap_221_2_1_pos_1 : evalRuleEtaPosCond rule_ETA_221_2_1 { facts := [.isTaxableSupplyOfEmissionAllowance] } = true := by decide
+theorem cond_etap_221_2_1_neg_1 : evalRuleEtaPosCond rule_ETA_221_2_1 {} = false := by decide
+theorem cond_etap_221_2_1_neg_2 : evalRuleEtaPosCond rule_ETA_221_2_1 { facts := [.isPrescribedSupplier, .isTaxableSupplyOfEmissionAllowance] } = false := by decide
+theorem cond_etap_221_3_pos_1 : evalRuleEtaPosCond rule_ETA_221_3 { facts := [.isCarrierTppTransportService, .shipperProvidedSch6P7S7Declaration] } = true := by decide
+theorem cond_etap_221_3_neg_1 : evalRuleEtaPosCond rule_ETA_221_3 { facts := [.isCarrierTppTransportService] } = false := by decide
+theorem cond_etap_221_3_neg_2 : evalRuleEtaPosCond rule_ETA_221_3 { facts := [.shipperProvidedSch6P7S7Declaration] } = false := by decide
+theorem cond_etap_221_3_neg_3 : evalRuleEtaPosCond rule_ETA_221_3 { facts := [.carrierKnewOrShouldKnowDiversionToCanada, .isCarrierTppTransportService, .shipperProvidedSch6P7S7Declaration] } = false := by decide
+theorem cond_etap_221_3_neg_4 : evalRuleEtaPosCond rule_ETA_221_3 { facts := [.carrierKnewOrShouldKnowNotContinuousOutbound, .isCarrierTppTransportService, .shipperProvidedSch6P7S7Declaration] } = false := by decide
+theorem cond_etap_221_3_neg_5 : evalRuleEtaPosCond rule_ETA_221_3 { facts := [.carrierKnewOrShouldKnowNotForExport, .isCarrierTppTransportService, .shipperProvidedSch6P7S7Declaration] } = false := by decide
 
 end CaLaw.Rules.EtaChargingPlaceOfSupply
 

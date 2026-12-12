@@ -56,7 +56,8 @@ def rule_ITC_123_BTC_A : Rule :=
     quote := "basic tax content , at a particular time, of property of a person means (a) except where paragraph (b) applies, the amount determined by the formula (A - B) × C",
     formula := some (Expr.mul (Expr.sub (Expr.var "btcTaxTotalA") (Expr.var "btcRecoverableB")) (Expr.lesser (Expr.lit ⟨1, 1⟩) (Expr.var "fmvToCostRatio"))),
     amounts := [("depreciation factor cap", ⟨1, 1⟩)],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.fact .computingBasicTaxContentOfProperty) (.not (.fact .propertyBroughtIntoParticipatingProvinceUnderS220_05))) }
 
 def rule_ITC_123_BTC_SLFI_5 : Rule :=
   { id := "ITC-123-BTC-SLFI-5",
@@ -70,7 +71,8 @@ def rule_ITC_123_BTC_SLFI_5 : Rule :=
     quote := "all amounts determined by the formula D × E × F/G where D is an amount of tax (other than tax that the person was exempt from paying under any other Act or law) under subsection 165(1) or section 212 or 218",
     formula := some (Expr.rate ⟨20, 1⟩ (Expr.mul (Expr.var "slfiBaseTaxD") (Expr.mul (Expr.var "slfiProvPctE") (Expr.var "slfiProvRateF")))),
     amounts := [("branch (C) G/P rate", ⟨5, 100⟩)],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PERSON", "ITC-123-SLFI", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PERSON", "ITC-123-SLFI", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.and (.fact .isSlfiWhenTaxBecameOrWouldBecomePayable) (.not (.fact .taxExemptUnderOtherActOrLaw))) (.or (.not (.fact .includedInS225_2_2AForSlfiPeriod)) (.yyyymmGe 200801))) }
 
 def rule_ITC_123_BTC_SLFI_6 : Rule :=
   { id := "ITC-123-BTC-SLFI-6",
@@ -84,7 +86,8 @@ def rule_ITC_123_BTC_SLFI_6 : Rule :=
     quote := "(B) 6%, if the amount determined for D is included, or would be included if the tax became payable, in the description of A in subsection 225.2(2) for a reporting period of the selected listed financial institution that ends after June 30, 2006, but before January 1, 2008, and",
     formula := some (Expr.rate ⟨100, 6⟩ (Expr.mul (Expr.var "slfiBaseTaxD") (Expr.mul (Expr.var "slfiProvPctE") (Expr.var "slfiProvRateF")))),
     amounts := [("branch (B) G/P rate", ⟨6, 100⟩)],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PERSON", "ITC-123-SLFI", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PERSON", "ITC-123-SLFI", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .isSlfiWhenTaxBecameOrWouldBecomePayable) (.not (.fact .taxExemptUnderOtherActOrLaw))) (.fact .includedInS225_2_2AForSlfiPeriod)) (.yyyymmGe 200607)) (.yyyymmLt 200801)) }
 
 def rule_ITC_123_BTC_SLFI_7 : Rule :=
   { id := "ITC-123-BTC-SLFI-7",
@@ -98,7 +101,8 @@ def rule_ITC_123_BTC_SLFI_7 : Rule :=
     quote := "(A) 7%, if the amount determined for D is included, or would be included if the tax became payable, in the description of A in subsection 225.2(2) for a reporting period of the selected listed financial institution that ends before July 1, 2006,",
     formula := some (Expr.rate ⟨100, 7⟩ (Expr.mul (Expr.var "slfiBaseTaxD") (Expr.mul (Expr.var "slfiProvPctE") (Expr.var "slfiProvRateF")))),
     amounts := [("branch (A) G/P rate", ⟨7, 100⟩)],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PERSON", "ITC-123-SLFI", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PERSON", "ITC-123-SLFI", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.and (.and (.fact .isSlfiWhenTaxBecameOrWouldBecomePayable) (.not (.fact .taxExemptUnderOtherActOrLaw))) (.fact .includedInS225_2_2AForSlfiPeriod)) (.yyyymmLt 200607)) }
 
 def rule_ITC_123_BTC_B : Rule :=
   { id := "ITC-123-BTC-B",
@@ -112,7 +116,8 @@ def rule_ITC_123_BTC_B : Rule :=
     quote := "if the person brought the property into a participating province from another province for consumption, use or supply in the participating province in circumstances in which the person was required to pay tax in respect of the property under section 220.05",
     formula := some (Expr.mul (Expr.sub (Expr.var "btcProvTotalJ") (Expr.var "btcProvRecoverableK")) (Expr.lesser (Expr.lit ⟨1, 1⟩) (Expr.var "fmvToValueRatio"))),
     amounts := [("depreciation factor cap", ⟨1, 1⟩)],
-    defLinks := ["ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROVINCE", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-AMOUNT", "ITC-123-BTC-A", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROVINCE", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-AMOUNT", "ITC-123-BTC-A", "ITC-123-IMPORT", "ITC-123-IMPROVEMENT", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SUPPLIER", "ITC-123-SLFI", "ITC-123-TAXATION-YEAR", "ITC-123-TAX-RATE", "ITC-123-REPORTING-PERIOD", "ITC-123-FMV", "ITC-123-CONSIDERATION"],
+    etaItcCond := some (.and (.fact .computingBasicTaxContentOfProperty) (.fact .propertyBroughtIntoParticipatingProvinceUnderS220_05)) }
 
 def rule_ITC_123_BUSINESS : Rule :=
   { id := "ITC-123-BUSINESS",
@@ -126,7 +131,8 @@ def rule_ITC_123_BUSINESS : Rule :=
     quote := "business includes a profession, calling, trade, manufacture or undertaking of any kind whatever, whether the activity or undertaking is engaged in for profit, and any activity engaged in on a regular or continuous basis that involves the supply of property by way of lease, licence or similar arrangement, but does not include an office or employment;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-OFFICE"] }
+    defLinks := ["ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-OFFICE"],
+    etaItcCond := some (.and (.or (.fact .isProfessionCallingTradeManufactureOrUndertaking) (.fact .isRegularOrContinuousLeaseLicenceActivity)) (.not (.fact .isOfficeOrEmployment))) }
 
 def rule_ITC_123_CAPITAL_PROPERTY : Rule :=
   { id := "ITC-123-CAPITAL-PROPERTY",
@@ -140,7 +146,8 @@ def rule_ITC_123_CAPITAL_PROPERTY : Rule :=
     quote := "capital property , in respect of a person, means property that is, or would be if the person were a taxpayer under the Income Tax Act , capital property of the person within the meaning of that Act, other than property described in Class 12, 14, 14.1 or 44 of Schedule II to the Income Tax Regulations ;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-PROPERTY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-PROPERTY"],
+    etaItcCond := some (.and (.fact .isOrWouldBeItaCapitalProperty) (.not (.fact .isItaRegSchIIClass12_14_14_1Or44))) }
 
 def rule_ITC_123_CARRIER : Rule :=
   { id := "ITC-123-CARRIER",
@@ -168,7 +175,8 @@ def rule_ITC_123_CHARITY : Rule :=
     quote := "charity means a registered charity or registered Canadian amateur athletic association within the meaning assigned to those expressions by subsection 248(1) of the Income Tax Act , but does not include a public institution;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PUBLIC-INSTITUTION"] }
+    defLinks := ["ITC-123-PUBLIC-INSTITUTION"],
+    etaItcCond := some (.and (.or (.fact .isItaRegisteredCharity) (.fact .isItaRegisteredCaaa)) (.not (.fact .isPublicInstitution))) }
 
 def rule_ITC_123_COMMERCIAL_ACTIVITY : Rule :=
   { id := "ITC-123-COMMERCIAL-ACTIVITY",
@@ -182,7 +190,8 @@ def rule_ITC_123_COMMERCIAL_ACTIVITY : Rule :=
     quote := "commercial activity of a person means (a) a business carried on by the person (other than a business carried on without a reasonable expectation of profit by an individual, a personal trust or a partnership, all of the members of which are individuals), except to the extent to which the business involves the making of exempt supplies by the person,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-BUSINESS", "ITC-123-INDIVIDUAL", "ITC-123-EXEMPT-SUPPLY", "ITC-123-SUPPLY", "ITC-123-REAL-PROPERTY", "ITC-123-PROPERTY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-BUSINESS", "ITC-123-INDIVIDUAL", "ITC-123-EXEMPT-SUPPLY", "ITC-123-SUPPLY", "ITC-123-REAL-PROPERTY", "ITC-123-PROPERTY"],
+    etaItcCond := some (.or (.or (.and (.and (.fact .isBusinessCarriedOnByPerson) (.not (.fact .isNoReopByIndividualPersonalTrustOrAllIndivPartnership))) (.not (.fact .involvesMakingExemptSupplies))) (.and (.and (.fact .isAdventureOrConcernInNatureOfTrade) (.not (.fact .isNoReopByIndividualPersonalTrustOrAllIndivPartnership))) (.not (.fact .involvesMakingExemptSupplies)))) (.and (.fact .isSupplyOfPersonsRealProperty) (.not (.fact .isExemptSupply)))) }
 
 def rule_ITC_123_COMMERCIAL_SERVICE : Rule :=
   { id := "ITC-123-COMMERCIAL-SERVICE",
@@ -196,7 +205,8 @@ def rule_ITC_123_COMMERCIAL_SERVICE : Rule :=
     quote := "commercial service , in respect of tangible personal property, means any service in respect of the property other than (a) a service of shipping the property supplied by a carrier, (b) a financial service, and (c) a service that is acquired for consumption, use or supply in the course of, or in connection with, the performance of a mining activity (as defined in subsection 188.2(1)) in Canada;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-CARRIER", "ITC-123-FINANCIAL-SERVICE", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-CARRIER", "ITC-123-FINANCIAL-SERVICE", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.and (.and (.fact .isServiceInRespectOfTpp) (.not (.fact .isShippingServiceSuppliedByCarrier))) (.not (.fact .isFinancialService))) (.not (.fact .isServiceForMiningActivityS188_2InCanada))) }
 
 def rule_ITC_123_CONSIDERATION : Rule :=
   { id := "ITC-123-CONSIDERATION",
@@ -266,7 +276,8 @@ def rule_ITC_123_EMPLOYEE : Rule :=
     quote := "employee includes an officer;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-OFFICER"] }
+    defLinks := ["ITC-123-OFFICER"],
+    etaItcCond := some (.or (.fact .isEmployee) (.fact .isOfficer)) }
 
 def rule_ITC_123_EMPLOYER : Rule :=
   { id := "ITC-123-EMPLOYER",
@@ -280,7 +291,8 @@ def rule_ITC_123_EMPLOYER : Rule :=
     quote := "employer , in relation to an officer, means the person from whom the officer receives remuneration;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-OFFICER", "ITC-123-PERSON"] }
+    defLinks := ["ITC-123-OFFICER", "ITC-123-PERSON"],
+    etaItcCond := some (.and (.fact .isInRelationToOfficer) (.fact .paysRemunerationToOfficer)) }
 
 def rule_ITC_123_EXCLUSIVE : Rule :=
   { id := "ITC-123-EXCLUSIVE",
@@ -294,7 +306,8 @@ def rule_ITC_123_EXCLUSIVE : Rule :=
     quote := "exclusive means (a) in respect of the consumption, use or supply of property or a service by a person that is not a financial institution, all or substantially all of the consumption, use or supply of the property or service, and (b) in respect of the consumption, use or supply of property or a service by a financial institution, all of the consumption, use or supply of the property or service;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PERSON", "ITC-123-FI"] }
+    defLinks := ["ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PERSON", "ITC-123-FI"],
+    etaItcCond := some (.or (.and (.not (.fact .isFinancialInstitution)) (.fact .allOrSubstantiallyAllConsumptionUseOrSupply)) (.and (.fact .isFinancialInstitution) (.fact .allConsumptionUseOrSupply))) }
 
 def rule_ITC_123_EXEMPT_SUPPLY : Rule :=
   { id := "ITC-123-EXEMPT-SUPPLY",
@@ -350,7 +363,8 @@ def rule_ITC_123_FINANCIAL_SERVICE : Rule :=
     quote := "financial service means (a) the exchange, payment, issue, receipt or transfer of money, whether effected by the exchange of currency, by crediting or debiting accounts or otherwise,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PROPERTY", "ITC-123-CONSIDERATION", "ITC-123-INSURANCE-POLICY", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PROPERTY", "ITC-123-CONSIDERATION", "ITC-123-INSURANCE-POLICY", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.and (.fact .isListedFinancialActivityParasAToM) (.not (.fact .isExcludedFinancialActivityParasNToT))) }
 
 def rule_ITC_123_FISCAL_QUARTER : Rule :=
   { id := "ITC-123-FISCAL-QUARTER",
@@ -462,7 +476,8 @@ def rule_ITC_123_INSURANCE_POLICY : Rule :=
     quote := "insurance policy means (a) a policy or contract of insurance (other than a warranty in respect of the quality, fitness or performance of tangible property, where the warranty is supplied to a person who acquires the property otherwise than for resale)",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-SUPPLY", "ITC-123-PERSON"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-SUPPLY", "ITC-123-PERSON"],
+    etaItcCond := some (.or (.or (.and (.fact .isInsuranceContractIssuedByInsurer) (.not (.fact .isTangiblePropertyWarrantyToNonReseller))) (.fact .isAccidentAndSicknessInsuranceContract)) (.fact .isConstructionBidPerformanceMaintenanceOrPaymentBond)) }
 
 def rule_ITC_123_LFI : Rule :=
   { id := "ITC-123-LFI",
@@ -546,7 +561,8 @@ def rule_ITC_123_NPO : Rule :=
     quote := "non-profit organization means a person (other than an individual, an estate, a trust, a charity, a public institution, a municipality or a government) that was organized and is operated solely for a purpose other than profit,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-INDIVIDUAL", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-MUNICIPALITY", "ITC-123-GOVERNMENT"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-INDIVIDUAL", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-MUNICIPALITY", "ITC-123-GOVERNMENT"],
+    etaItcCond := some (.and (.and (.not (.fact .isIndividualEstateTrustCharityPublicInstMunicipalityOrGov)) (.fact .organizedAndOperatedSolelyForNonProfitPurpose)) (.or (.not (.fact .incomePayableOrAvailableForPersonalBenefitOfMember)) (.fact .memberIsCanadianAmateurAthleticsPromotionClub))) }
 
 def rule_ITC_123_NON_RESIDENT : Rule :=
   { id := "ITC-123-NON-RESIDENT",
@@ -574,7 +590,8 @@ def rule_ITC_123_OFFICE : Rule :=
     quote := "office has the meaning assigned by subsection 248(1) of the Income Tax Act , but does not include (a) the position of trustee in bankruptcy,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-INDIVIDUAL", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-BUSINESS"] }
+    defLinks := ["ITC-123-INDIVIDUAL", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-BUSINESS"],
+    etaItcCond := some (.and (.and (.and (.fact .isItaS248_1Office) (.not (.fact .isTrusteeInBankruptcy))) (.not (.fact .isReceiverIncludingS266_1))) (.not (.and (.fact .isTrustTrusteeOrDeceasedPersonalRep) (.fact .entitledToItaIncludedIncomeOrBusinessIncome)))) }
 
 def rule_ITC_123_OFFICER : Rule :=
   { id := "ITC-123-OFFICER",
@@ -672,7 +689,8 @@ def rule_ITC_123_PROPERTY : Rule :=
     quote := "property means any property, whether real or personal, movable or immovable, tangible or intangible, corporeal or incorporeal, and includes a right or interest of any kind, a share and a chose in action, but does not include money;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaItcCond := some (.and (.fact .isRealPersonalTangibleIntangibleRightShareOrChoseInAction) (.not (.fact .isMoney))) }
 
 def rule_ITC_123_PROVINCE : Rule :=
   { id := "ITC-123-PROVINCE",
@@ -742,7 +760,8 @@ def rule_ITC_123_REAL_PROPERTY : Rule :=
     quote := "real property includes (a) in respect of property in the Province of Quebec, immovable property and every lease thereof,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-PROVINCE"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-PROVINCE"],
+    etaItcCond := some (.or (.or (.fact .isQuebecImmovablePropertyOrLease) (.fact .isNonQuebecCanadianLandEstateOrInterestInRealProperty)) (.fact .isMobileOrFloatingHomeOrInterestTherein)) }
 
 def rule_ITC_123_RECIPIENT : Rule :=
   { id := "ITC-123-RECIPIENT",
@@ -826,7 +845,8 @@ def rule_ITC_123_RESIDENTIAL_COMPLEX : Rule :=
     quote := "residential complex means (a) that part of a building in which one or more residential units are located,",
     formula := none,
     amounts := [("short-term transient lodging threshold (days)", ⟨60, 1⟩)],
-    defLinks := ["ITC-123-REAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-INDIVIDUAL", "ITC-123-SALE", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-REAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-INDIVIDUAL", "ITC-123-SALE", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.or (.or (.or (.or (.fact .isBuildingPartWithResidentialUnits) (.fact .isSeparateParcelResidentialUnit)) (.fact .isIndividualOwnedPrimaryResidenceBuilding)) (.fact .isMobileHome)) (.fact .isFloatingHome)) (.not (.and (.and (.and (.fact .isHotelMotelInnBoardingOrLodgingPremises) (.not (.fact .isIndividualOwnedPrimaryResidenceBuilding))) (.fact .substantiallyAllLeasesProvideShortTermPossession)) (.daysLt 60)))) }
 
 def rule_ITC_123_SALE : Rule :=
   { id := "ITC-123-SALE",
@@ -882,7 +902,8 @@ def rule_ITC_123_SERVICE : Rule :=
     quote := "service means anything other than (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-SUPPLY", "ITC-123-EMPLOYER", "ITC-123-PERSON", "ITC-123-EMPLOYEE", "ITC-123-OFFICE"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-SUPPLY", "ITC-123-EMPLOYER", "ITC-123-PERSON", "ITC-123-EMPLOYEE", "ITC-123-OFFICE"],
+    etaItcCond := some (.and (.and (.not (.fact .isProperty)) (.not (.fact .isMoney))) (.not (.fact .isEmployeeSupplyToEmployerInOfficeOrEmployment))) }
 
 def rule_ITC_123_SMALL_SUPPLIER : Rule :=
   { id := "ITC-123-SMALL-SUPPLIER",
@@ -997,7 +1018,8 @@ def rule_ITC_123_TAXI_BUSINESS : Rule :=
     quote := "taxi business means (a) a business carried on in Canada of transporting passengers by taxi or other similar vehicle for fares that are regulated under the laws of Canada or a province,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-BUSINESS", "ITC-123-PROVINCE", "ITC-123-PERSON", "ITC-123-MUNICIPALITY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-123-BUSINESS", "ITC-123-PROVINCE", "ITC-123-PERSON", "ITC-123-MUNICIPALITY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.or (.fact .isRegulatedTaxiPassengerTransportBusinessInCanada) (.and (.and (.and (.fact .isPlatformArrangedAutomobilePassengerTransportInCanada) (.not (.fact .isNonTaxableSupplyPartOfPlatformBusiness))) (.not (.fact .isSightseeingOrSchoolTransportOperation))) (.not (.fact .isPrescribedExcludedTaxiBusinessOrActivity)))) }
 
 def rule_ITC_123_USED_TPP : Rule :=
   { id := "ITC-123-USED-TPP",
@@ -1041,7 +1063,8 @@ def rule_ITC_141_1 : Rule :=
     quote := "where substantially all of the consumption or use of property or a service by a person, other than a financial institution, is in the course of the person’s commercial activities, all of the consumption or use of the property or service by the person shall be deemed to be in the course of those activities.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PERSON", "ITC-123-FI", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PERSON", "ITC-123-FI", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.not (.fact .isFinancialInstitution)) (.fact .substantiallyAllConsumptionOrUseInCommercialActivities)) }
 
 def rule_ITC_141_2 : Rule :=
   { id := "ITC-141-2",
@@ -1057,7 +1080,8 @@ def rule_ITC_141_2 : Rule :=
     quote := "where substantially all of the consumption or use for which a person, other than a financial institution, acquires or imports property or a service or brings it into a participating province is in the course of the person’s commercial activities, all of the consumption or use for which the person acquired or imported the property or service or brought it into the province, as the case may be, is deemed to be in the course of those activities.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-FI", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-FI", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.not (.fact .isFinancialInstitution)) (.fact .substantiallyAllIntendedUseOnAcqImpBringInCommercial)) }
 
 def rule_ITC_141_3 : Rule :=
   { id := "ITC-141-3",
@@ -1073,7 +1097,8 @@ def rule_ITC_141_3 : Rule :=
     quote := "where substantially all of the consumption or use of property or a service by a person, other than a financial institution, is in the course of particular activities of the person that are not commercial activities, all of the consumption or use of the property or service by the person shall be deemed to be in the course of those particular activities.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PERSON", "ITC-123-FI", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PERSON", "ITC-123-FI", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.not (.fact .isFinancialInstitution)) (.fact .substantiallyAllConsumptionOrUseInNonCommercialActivities)) }
 
 def rule_ITC_141_4 : Rule :=
   { id := "ITC-141-4",
@@ -1089,7 +1114,8 @@ def rule_ITC_141_4 : Rule :=
     quote := "where substantially all of the consumption or use for which a person, other than a financial institution, acquires or imports property or a service or brings it into a participating province is in the course of particular activities of the person that are not commercial activities, all of the consumption or use for which the person acquired or imported the property or service or brought it into the province, as the case may be, is deemed to be in the course of those particular activities.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-FI", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-FI", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.not (.fact .isFinancialInstitution)) (.fact .substantiallyAllIntendedUseOnAcqImpBringInNonCommercial)) }
 
 def rule_ITC_141_5 : Rule :=
   { id := "ITC-141-5",
@@ -1109,7 +1135,8 @@ def rule_ITC_141_5 : Rule :=
     quote := "where real property includes a residential complex and another part that is not part of the residential complex, (a) the residential complex and the other part shall each be deemed to be a separate property; and",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-RESIDENTIAL-COMPLEX", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV"] }
+    defLinks := ["ITC-123-REAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-RESIDENTIAL-COMPLEX", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV"],
+    etaItcCond := some (.fact .realPropertyIncludesResidentialComplexAndNonResidentialPart) }
 
 def rule_ITC_141_01_1 : Rule :=
   { id := "ITC-141.01-1",
@@ -1153,7 +1180,8 @@ def rule_ITC_141_01_1_2 : Rule :=
     quote := "the assistance can reasonably be considered to be provided for the purpose of funding an activity of the registrant that involves the making of taxable supplies for no consideration, the amount is, for the purposes of this section, deemed to be consideration for those supplies.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-CONSIDERATION", "ITC-141.01-1.1", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-GOVERNMENT", "ITC-123-MUNICIPALITY", "ITC-123-TAXABLE-SUPPLY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-CONSIDERATION", "ITC-141.01-1.1", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-GOVERNMENT", "ITC-123-MUNICIPALITY", "ITC-123-TAXABLE-SUPPLY"],
+    etaItcCond := some (.and (.and (.fact .isRegistrant) (.fact .receivesNonConsiderationAssistanceFromQualifyingPublicBody)) (.fact .assistanceFundsActivityMakingTaxableSuppliesForNoConsideration)) }
 
 def rule_ITC_141_01_2 : Rule :=
   { id := "ITC-141.01-2",
@@ -1169,7 +1197,8 @@ def rule_ITC_141_01_2 : Rule :=
     quote := "Where a person acquires or imports property or a service or brings it into a participating province for consumption or use in the course of an endeavour of the person, the person shall, for the purposes of this Part, be deemed to have acquired or imported the property or service or brought it into the province, as the case may be,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-141.01-1", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-141.01-1.1", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-141.01-1", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-141.01-1.1", "ITC-123-SUPPLY"],
+    etaItcCond := some (.fact .acquiredImportedOrBroughtInForUseInEndeavour) }
 
 def rule_ITC_141_01_3 : Rule :=
   { id := "ITC-141.01-3",
@@ -1185,7 +1214,8 @@ def rule_ITC_141_01_3 : Rule :=
     quote := "Where a person consumes or uses property or a service in the course of an endeavour of the person, that consumption or use shall, for the purposes of this Part, be deemed to be",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-141.01-1", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-141.01-1.1", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-141.01-1", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-141.01-1.1", "ITC-123-SUPPLY"],
+    etaItcCond := some (.fact .consumedOrUsedInCourseOfEndeavour) }
 
 def rule_ITC_141_01_4 : Rule :=
   { id := "ITC-141.01-4",
@@ -1202,7 +1232,8 @@ def rule_ITC_141_01_4 : Rule :=
     quote := "the supplier shall be deemed, for the purposes of subsection (2), to have acquired or imported the particular property or service or brought it into the province, as the case may be,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-SUPPLIER", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-CONSIDERATION", "ITC-141.01-1", "ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV"] }
+    defLinks := ["ITC-123-SUPPLIER", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-CONSIDERATION", "ITC-141.01-1", "ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV"],
+    etaItcCond := some (.and (.and (.fact .makesTaxableSupplyForNoOrNominalConsiderationInEndeavour) (.or (.fact .purposeFacilitatesOtherPersonsPropertyOrService) (.fact .purposeFacilitatesAnyPersonsEndeavour))) (.or (.fact .inputAcquiredForMakingFreeSupply) (.fact .inputConsumedOrUsedForMakingFreeSupply))) }
 
 def rule_ITC_141_01_5 : Rule :=
   { id := "ITC-141.01-5",
@@ -1218,7 +1249,8 @@ def rule_ITC_141_01_5 : Rule :=
     quote := "Subject to section 141.02, the methods used by a person in a fiscal year to determine",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-FISCAL-YEAR", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-FISCAL-YEAR", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION"],
+    etaItcCond := some (.and (.fact .determiningExtentOfCommercialOrOtherUseInFiscalYear) (.not (.fact .s141_02FinancialInstitutionAllocationApplies))) }
 
 def rule_ITC_141_01_6 : Rule :=
   { id := "ITC-141.01-6",
@@ -1235,7 +1267,8 @@ def rule_ITC_141_01_6 : Rule :=
     quote := "the deeming by the particular provision shall apply notwithstanding subsections (2) and (3).",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.fact .otherPartIXProvisionDeemsFactsBasedOnCommercialExtent) (.fact .deemedCircumstanceAndAllOtherRequiredConditionsExist)) }
 
 def rule_ITC_141_01_7 : Rule :=
   { id := "ITC-141.01-7",
@@ -1278,7 +1311,8 @@ def rule_ITC_169_1 : Rule :=
     quote := "Subject to this Part, where a person acquires or imports property or a service or brings it into a participating province and, during a reporting period of the person during which the person is a registrant, tax in respect of the supply, importation or bringing in becomes payable by the person or is paid by the person without having become payable, the amount determined by the following formula is an input tax credit of the person in respect of the property or service for the period: A × B",
     formula := some (Expr.mul (Expr.var "taxPayableOrPaid") (Expr.var "commercialUsePct")),
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-REPORTING-PERIOD", "ITC-123-REGISTRANT", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-AMOUNT", "ITC-123-TAXATION-YEAR", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-BUSINESS", "ITC-123-CAPITAL-PROPERTY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-REPORTING-PERIOD", "ITC-123-REGISTRANT", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-AMOUNT", "ITC-123-TAXATION-YEAR", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-BUSINESS", "ITC-123-CAPITAL-PROPERTY"],
+    etaItcCond := some (.and (.and (.fact .acquiredImportedOrBroughtInPropertyOrService) (.fact .isRegistrantDuringReportingPeriod)) (.fact .taxBecomesPayableOrPaidWithoutBecomingPayableInPeriod)) }
 
 def rule_ITC_169_1_1A : Rule :=
   { id := "ITC-169-1.1A",
@@ -1295,7 +1329,8 @@ def rule_ITC_169_1_1A : Rule :=
     quote := "notwithstanding section 138, that part of the property or service that is for use in improving the capital property and the remaining part of the property or service are each deemed to be a separate property or service that does not form part of the other;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY"],
+    etaItcCond := some (.fact .acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther) }
 
 def rule_ITC_169_1_1B : Rule :=
   { id := "ITC-169-1.1B",
@@ -1311,7 +1346,8 @@ def rule_ITC_169_1_1B : Rule :=
     quote := "the tax payable in respect of the supply, importation or bringing in, as the case may be, of that part of the property or service that is for use in improving the capital property is deemed to be equal to the amount determined by the formula A × B",
     formula := some (Expr.mul (Expr.var "totalTaxPayable") (Expr.var "acbInclusionPct")),
     amounts := [],
-    defLinks := ["ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-AMOUNT", "ITC-123-PERSON", "ITC-123-CONSIDERATION", "ITC-123-GOODS"] }
+    defLinks := ["ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-AMOUNT", "ITC-123-PERSON", "ITC-123-CONSIDERATION", "ITC-123-GOODS"],
+    etaItcCond := some (.fact .acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther) }
 
 def rule_ITC_169_1_1C : Rule :=
   { id := "ITC-169-1.1C",
@@ -1327,7 +1363,8 @@ def rule_ITC_169_1_1C : Rule :=
     quote := "the tax payable in respect of that part of the property or service that is not for use in improving the capital property is deemed to be equal to the difference between the total tax payable and the amount determined under paragraph (b).",
     formula := some (Expr.sub (Expr.var "totalTaxPayable") (Expr.mul (Expr.var "totalTaxPayable") (Expr.var "acbInclusionPct"))),
     amounts := [],
-    defLinks := ["ITC-123-TAX", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-TAX", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-AMOUNT"],
+    etaItcCond := some (.fact .acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther) }
 
 def rule_ITC_169_2 : Rule :=
   { id := "ITC-169-2",
@@ -1346,7 +1383,8 @@ def rule_ITC_169_2 : Rule :=
     quote := "Subject to this Part, where a registrant imports goods of a non-resident person who is not registered under Subdivision D of Division V for the purpose of making a taxable supply to the non-resident person of a commercial service in respect of the goods",
     formula := some (Expr.var "importationTax"),
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-GOODS", "ITC-123-NON-RESIDENT", "ITC-123-PERSON", "ITC-123-TAXABLE-SUPPLY", "ITC-123-COMMERCIAL-SERVICE", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-GOODS", "ITC-123-NON-RESIDENT", "ITC-123-PERSON", "ITC-123-TAXABLE-SUPPLY", "ITC-123-COMMERCIAL-SERVICE", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .importsGoodsOfUnregisteredNonResident)) (.fact .importedToMakeTaxableCommercialServiceSupplyToNonResident)) (.fact .importationTaxPayableOrPaidInPeriod)) }
 
 def rule_ITC_169_3 : Rule :=
   { id := "ITC-169-3",
@@ -1362,7 +1400,8 @@ def rule_ITC_169_3 : Rule :=
     quote := "No amount shall be included in determining an input tax credit of a person in respect of tax that becomes payable by the person under subsection 165(2) or section 212.1 while the person is a selected listed financial institution unless",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-SLFI", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-SLFI", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.and (.and (.and (.and (.and (.fact .isSlfi) (.fact .provincialTaxUnderS165_2OrS212_1Payable)) (.not (.fact .isTaxDeemedPaidUnderS171_1Or171_1_2Or206Or208))) (.not (.fact .isPrescribedTaxForS225_2_2Fa))) (.not (.fact .itcPermittedUnderS193_1Or2))) (.not (.fact .isPrescribedAmountForS169_3c))) }
 
 def rule_ITC_169_4 : Rule :=
   { id := "ITC-169-4",
@@ -1378,7 +1417,8 @@ def rule_ITC_169_4 : Rule :=
     quote := "A registrant may not claim an input tax credit for a reporting period unless, before filing the return in which the credit is claimed,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-AMOUNT", "ITC-123-PRESCRIBED", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-MINISTER"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-AMOUNT", "ITC-123-PRESCRIBED", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-MINISTER"],
+    etaItcCond := some (.and (.fact .isRegistrant) (.or (.not (.fact .obtainedSufficientDocumentaryEvidenceBeforeFiling)) (.and (.fact .requiredToSelfAssessOrReportSupplyTaxInReturn) (.not (.fact .reportedSelfAssessedSupplyTaxInReturn))))) }
 
 def rule_ITC_169_5 : Rule :=
   { id := "ITC-169-5",
@@ -1394,7 +1434,8 @@ def rule_ITC_169_5 : Rule :=
     quote := "Where the Minister is satisfied that there are or will be sufficient records available to establish the particulars of any supply or importation or of any supply or importation of a specified class and the tax in respect of the supply or importation paid or payable under this Part, the Minister may",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-MINISTER", "ITC-123-RECORD", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-REGISTRANT"] }
+    defLinks := ["ITC-123-MINISTER", "ITC-123-RECORD", "ITC-123-SUPPLY", "ITC-123-TAX", "ITC-123-REGISTRANT"],
+    etaItcCond := some (.fact .ministerSatisfiedSufficientRecordsAvailableToEstablishParticularsAndTax) }
 
 def rule_ITC_170_1A : Rule :=
   { id := "ITC-170-1A",
@@ -1410,7 +1451,8 @@ def rule_ITC_170_1A : Rule :=
     quote := "In determining an input tax credit of a registrant, no amount shall be included in respect of the tax payable by the registrant in respect of (a) a supply of a membership, or a right to acquire a membership, in a club the main purpose of which is to provide dining, recreational or sporting facilities,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-MEMBERSHIP", "ITC-123-EXCLUSIVE", "ITC-123-BUSINESS"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-MEMBERSHIP", "ITC-123-EXCLUSIVE", "ITC-123-BUSINESS"],
+    etaItcCond := some (.and (.and (.fact .isRegistrant) (.fact .supplyOfDiningRecreationalOrSportingClubMembership)) (.not (.fact .acquiredExclusivelyForResupplyInOrdinaryCourseOfMembershipBusiness))) }
 
 def rule_ITC_170_1A1 : Rule :=
   { id := "ITC-170-1A1",
@@ -1426,7 +1468,8 @@ def rule_ITC_170_1A1 : Rule :=
     quote := "(a.1) a supply, importation or bringing into a participating province of property or a service that is acquired, imported or brought in by the registrant for consumption or use by the registrant (or, where the registrant is a partnership, an individual who is a member of the partnership) in relation to any part (in this paragraph referred to as the “work space”) of a self-contained domestic establishment",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-INDIVIDUAL", "ITC-123-SCDE", "ITC-123-BUSINESS", "ITC-123-EXCLUSIVE"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-INDIVIDUAL", "ITC-123-SCDE", "ITC-123-BUSINESS", "ITC-123-EXCLUSIVE"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding)) (.not (.fact .workSpaceIsPrincipalPlaceOfBusiness))) (.not (.and (.fact .workSpaceUsedExclusivelyToEarnBusinessIncome) (.fact .workSpaceUsedRegularlyAndContinuouslyToMeetClients)))) }
 
 def rule_ITC_170_1B : Rule :=
   { id := "ITC-170-1B",
@@ -1442,7 +1485,8 @@ def rule_ITC_170_1B : Rule :=
     quote := "(b) a supply, importation or bringing into a participating province of property or a service that is acquired, imported or brought in by the registrant at any time in or before a reporting period of the registrant exclusively for the personal consumption, use or enjoyment",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-REPORTING-PERIOD", "ITC-123-EXCLUSIVE", "ITC-123-INDIVIDUAL", "ITC-123-OFFICER", "ITC-123-EMPLOYEE", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-FMV", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-REPORTING-PERIOD", "ITC-123-EXCLUSIVE", "ITC-123-INDIVIDUAL", "ITC-123-OFFICER", "ITC-123-EMPLOYEE", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-FMV", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated)) (.not (.fact .registrantMakesFmvTaxableSupplyToIndividualDueInPeriod))) (.not (.fact .noItaS6IncomeInclusionEvenIfNothingPayable))) }
 
 def rule_ITC_170_1C : Rule :=
   { id := "ITC-170-1C",
@@ -1458,7 +1502,8 @@ def rule_ITC_170_1C : Rule :=
     quote := "(c) a supply made in or before a reporting period of the registrant of property, by way of lease, licence or similar arrangement, primarily for the personal consumption, use or enjoyment in that period of",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-REPORTING-PERIOD", "ITC-123-PROPERTY", "ITC-123-INDIVIDUAL", "ITC-123-EMPLOYEE", "ITC-123-OFFICER", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-FMV"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-REPORTING-PERIOD", "ITC-123-PROPERTY", "ITC-123-INDIVIDUAL", "ITC-123-EMPLOYEE", "ITC-123-OFFICER", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-FMV"],
+    etaItcCond := some (.and (.and (.fact .isRegistrant) (.fact .leaseLicenceSupplyPrimarilyForPersonalBenefitOfInsiderOrRelated)) (.not (.fact .registrantMakesFmvTaxableSupplyToIndividualDueInPeriod))) }
 
 def rule_ITC_170_2 : Rule :=
   { id := "ITC-170-2",
@@ -1474,7 +1519,8 @@ def rule_ITC_170_2 : Rule :=
     quote := "In determining an input tax credit of a registrant, no amount shall be included in respect of the tax payable by the registrant in respect of property or a service acquired, imported or brought into a participating province by the registrant, except to the extent that",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-CONSIDERATION"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-CONSIDERATION"],
+    etaItcCond := some (.and (.fact .isRegistrant) (.or (.not (.fact .qualityNatureOrCostReasonableForCommercialActivities)) (.not (.fact .taxCalculatedOnReasonableConsiderationOrValue)))) }
 
 def rule_ITC_171_1 : Rule :=
   { id := "ITC-171-1",
@@ -1491,7 +1537,8 @@ def rule_ITC_171_1 : Rule :=
     quote := "Where at any time a person becomes a registrant and immediately before that time the person was a small supplier, for the purpose of determining an input tax credit of the person, the person shall be deemed",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-SMALL-SUPPLIER", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-BTC-A"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-SMALL-SUPPLIER", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-BTC-A"],
+    etaItcCond := some (.and (.and (.and (.fact .becomesRegistrant) (.fact .wasSmallSupplierImmediatelyBefore)) (.fact .propertyHeldImmediatelyBeforeForCommercialActivities)) (.not (.fact .s171_1Applies))) }
 
 def rule_ITC_171_2A : Rule :=
   { id := "ITC-171-2A",
@@ -1511,7 +1558,8 @@ def rule_ITC_171_2A : Rule :=
     quote := "Subject to this Division, where at any time a person becomes a registrant, in determining the input tax credits of the person for the first reporting period of the person ending after that time, (a) there may be included the total of any tax that became payable by the person before that time,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-CONSIDERATION", "ITC-123-PROPERTY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-CONSIDERATION", "ITC-123-PROPERTY"],
+    etaItcCond := some (.and (.and (.and (.fact .becomesRegistrant) (.fact .taxBecamePayableBeforeBecomingRegistrant)) (.or (.fact .forPostRegistrationCommercialServices) (.fact .forPostRegistrationCommercialRentOrRoyaltyPeriod))) (.not (.fact .s171_1Applies))) }
 
 def rule_ITC_171_2B : Rule :=
   { id := "ITC-171-2B",
@@ -1529,7 +1577,8 @@ def rule_ITC_171_2B : Rule :=
     quote := "(b) there shall not be included any tax that becomes payable by the person after that time, to the extent that the tax is payable in respect of services supplied to the person before that time or is calculated on the value of consideration that is a rent, royalty or similar payment attributable to a period before that time.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-TAX", "ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION"] }
+    defLinks := ["ITC-123-TAX", "ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION"],
+    etaItcCond := some (.and (.and (.and (.fact .becomesRegistrant) (.fact .taxBecomesPayableAfterBecomingRegistrant)) (.or (.fact .forPreRegistrationServices) (.fact .forPreRegistrationRentOrRoyaltyPeriod))) (.not (.fact .s171_1Applies))) }
 
 def rule_ITC_171_3 : Rule :=
   { id := "ITC-171-3",
@@ -1547,7 +1596,8 @@ def rule_ITC_171_3 : Rule :=
     quote := "For the purposes of this Part, where a person ceases at any time to be a registrant, (a) the person shall be deemed (i) to have made, immediately before that time, a supply of each property of the person (other than capital property)",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-FMV", "ITC-123-SALE", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-FMV", "ITC-123-SALE", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.and (.and (.fact .ceasesToBeRegistrant) (.or (.fact .nonCapitalPropertyHeldImmediatelyBeforeForCommercialActivities) (.fact .capitalPropertyUsedImmediatelyBeforeInCommercialActivities))) (.not (.fact .s171_1Applies))) (.not (.fact .directSellerProvisionAppliedEarlierToProperty))) }
 
 def rule_ITC_171_4A : Rule :=
   { id := "ITC-171-4A",
@@ -1561,7 +1611,8 @@ def rule_ITC_171_4A : Rule :=
     quote := "Where a person who engages in commercial activities ceases at any time to be a registrant, (a) in determining the input tax credits of the person for the last reporting period of the person beginning before that time, there may be included the total of any tax that becomes payable by the person after that time,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-PROPERTY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-PROPERTY"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .engagedInCommercialActivities) (.fact .ceasesToBeRegistrant)) (.fact .taxBecomesPayableAfterCessation)) (.or (.fact .forPreCessationCommercialServices) (.fact .forPreCessationCommercialRentOrRoyaltyPeriod))) (.not (.fact .s171_1Applies))) }
 
 def rule_ITC_171_4B : Rule :=
   { id := "ITC-171-4B",
@@ -1575,7 +1626,8 @@ def rule_ITC_171_4B : Rule :=
     quote := "(b) in determining the net tax of the person for the last reporting period of the person beginning before that time, there shall be added to the total for A in the formula set out in subsection 225(1) any input tax credit claimed by the person before that time,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REPORTING-PERIOD", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REPORTING-PERIOD", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION"],
+    etaItcCond := some (.and (.and (.and (.fact .engagedInCommercialActivities) (.fact .ceasesToBeRegistrant)) (.fact .priorItcClaimedForPostCessationServicesOrRentRoyaltyPeriod)) (.not (.fact .s171_1Applies))) }
 
 def rule_ITC_171_5 : Rule :=
   { id := "ITC-171-5",
@@ -1595,7 +1647,8 @@ def rule_ITC_171_5 : Rule :=
     quote := "Subsections (1) to (4) do not apply where section 171.1 applies and subsection (3) does not apply to property held by a person immediately before the person ceases to be a registrant where subsection 178.3(1), 178.4(1) or 178.5(1) or (2) applied to that property at an earlier time.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-PERSON", "ITC-123-REGISTRANT"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-PERSON", "ITC-123-REGISTRANT"],
+    etaItcCond := some (.or (.fact .s171_1Applies) (.and (.and (.fact .ceasesToBeRegistrant) (.fact .propertyHeldImmediatelyBeforeCessation)) (.fact .directSellerProvisionAppliedEarlierToProperty))) }
 
 def rule_ITC_171_1_1 : Rule :=
   { id := "ITC-171.1-1",
@@ -1612,7 +1665,8 @@ def rule_ITC_171_1_1 : Rule :=
     quote := "Where at any time a person who is a small supplier is engaged in a taxi business and other commercial activities in Canada, other than the supply by way of sale of real property, and the registration of the person under this Part does not apply to those other activities,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-SMALL-SUPPLIER", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-REAL-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-BUSINESS"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-SMALL-SUPPLIER", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-REAL-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-BUSINESS"],
+    etaItcCond := some (.and (.and (.fact .isSmallSupplier) (.fact .engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale)) (.not (.fact .registrationAppliesToOtherCommercialActivities))) }
 
 def rule_ITC_171_1_2A : Rule :=
   { id := "ITC-171.1-2A",
@@ -1629,7 +1683,8 @@ def rule_ITC_171_1_2A : Rule :=
     quote := "the person is deemed to have received, at that time, a supply by way of sale of each property of the person, other than capital property, that was held immediately before that time for consumption, use or supply in the course of those other activities and to have paid, at that time, tax in respect of the supply equal to the basic tax content of the property at that time;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-REAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-BTC-A"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-REAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-BTC-A"],
+    etaItcCond := some (.and (.and (.fact .engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale) (.fact .registrationBeginsToApplyToOtherCommercialActivities)) (.fact .nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities)) }
 
 def rule_ITC_171_1_2B : Rule :=
   { id := "ITC-171.1-2B",
@@ -1643,7 +1698,8 @@ def rule_ITC_171_1_2B : Rule :=
     quote := "(b) for the purpose of determining the input tax credits of the person for the reporting period that includes that time, there may be included the total of any tax that became payable by the person before that time,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-SERVICE", "ITC-123-PROPERTY", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-SERVICE", "ITC-123-PROPERTY", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.and (.fact .engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale) (.fact .registrationBeginsToApplyToOtherCommercialActivities)) (.fact .preExpansionTaxForPostExpansionServicesOrRentInOtherActivities)) }
 
 def rule_ITC_171_1_3A : Rule :=
   { id := "ITC-171.1-3A",
@@ -1660,7 +1716,8 @@ def rule_ITC_171_1_3A : Rule :=
     quote := "(a) for the purposes of this Part, the person shall be deemed (i) to have made, immediately before that time, a supply of each property of the person, other than capital property, that was held immediately before that time for consumption, use or supply in the course of those other activities,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-FMV", "ITC-123-SALE", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-FMV", "ITC-123-SALE", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.and (.fact .engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale) (.fact .registrationCeasesToApplyToOtherCommercialActivities)) (.fact .nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities)) }
 
 def rule_ITC_171_1_3B : Rule :=
   { id := "ITC-171.1-3B",
@@ -1674,7 +1731,8 @@ def rule_ITC_171_1_3B : Rule :=
     quote := "(b) in determining the input tax credits of the person for the reporting period that includes that time, there may be included tax that becomes payable by the person after that time,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-SERVICE", "ITC-123-PROPERTY", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-SERVICE", "ITC-123-PROPERTY", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.and (.fact .engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale) (.fact .registrationCeasesToApplyToOtherCommercialActivities)) (.fact .postCessationTaxForPreCessationServicesOrRentInOtherActivities)) }
 
 def rule_ITC_171_1_3C : Rule :=
   { id := "ITC-171.1-3C",
@@ -1688,7 +1746,8 @@ def rule_ITC_171_1_3C : Rule :=
     quote := "(c) where, in determining an input tax credit claimed by the person in a return under section 238 for a reporting period of the person ending before that time, there was included an amount in respect of tax calculated on consideration,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REPORTING-PERIOD", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-SERVICE", "ITC-123-PROPERTY", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-TAXI-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-REPORTING-PERIOD", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-SERVICE", "ITC-123-PROPERTY", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.and (.fact .engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale) (.fact .registrationCeasesToApplyToOtherCommercialActivities)) (.fact .priorItcClaimedForPostCessationServicesOrLeaseInOtherActivities)) }
 
 def rule_ITC_172_1 : Rule :=
   { id := "ITC-172-1",
@@ -1705,7 +1764,8 @@ def rule_ITC_172_1 : Rule :=
     quote := "where a registrant who is an individual and who has, in the course of commercial activities of the registrant, acquired, manufactured or produced any property (other than capital property of the registrant) or acquired or performed any service appropriates the property or service,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-FMV", "ITC-123-EXEMPT-SUPPLY", "ITC-123-TAX"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SERVICE", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-FMV", "ITC-123-EXEMPT-SUPPLY", "ITC-123-TAX"],
+    etaItcCond := some (.and (.and (.and (.fact .isIndividualRegistrant) (.fact .appropriatesNonCapitalCommercialPropOrServiceForPersonalUse)) (.not (.fact .s170BarredItcOnLastAcqOrImp))) (.not (.fact .s173AppliesToAppropriatedPropertyOrService))) }
 
 def rule_ITC_172_2 : Rule :=
   { id := "ITC-172-2",
@@ -1722,7 +1782,8 @@ def rule_ITC_172_2 : Rule :=
     quote := "where at any time a registrant that is a corporation, partnership, trust, charity, public institution or non-profit organization appropriates any property (other than capital property of the registrant) that was acquired, manufactured or produced, or any service acquired or performed, in the course of commercial activities of the registrant,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-NPO", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SERVICE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-INDIVIDUAL", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-FMV", "ITC-123-EXEMPT-SUPPLY", "ITC-123-TAX"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-NPO", "ITC-123-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-SERVICE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-INDIVIDUAL", "ITC-123-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-FMV", "ITC-123-EXEMPT-SUPPLY", "ITC-123-TAX"],
+    etaItcCond := some (.and (.and (.and (.fact .isEntityRegistrantCorpPartnerTrustCharityPubInstOrNpo) (.fact .appropriatesNonCapitalCommercialPropOrServiceForInsiderNonFmv)) (.not (.fact .s170BarredItcOnLastAcqOrImp))) (.not (.fact .s173AppliesToAppropriatedPropertyOrService))) }
 
 def rule_ITC_172_3 : Rule :=
   { id := "ITC-172-3",
@@ -1739,7 +1800,8 @@ def rule_ITC_172_3 : Rule :=
     quote := "This section does not apply to property or a service appropriated by a registrant to or for the benefit of a person where (a) the registrant was, because of section 170, not entitled to claim an input tax credit",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-REGISTRANT", "ITC-123-PERSON"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-REGISTRANT", "ITC-123-PERSON"],
+    etaItcCond := some (.or (.fact .s170BarredItcOnLastAcqOrImp) (.fact .s173AppliesToAppropriatedPropertyOrService)) }
 
 def rule_ITC_173_1C : Rule :=
   { id := "ITC-173-1C",
@@ -1756,7 +1818,8 @@ def rule_ITC_173_1C : Rule :=
     quote := "(c) in the case of a supply of property otherwise than by way of sale, the use made by the registrant in so providing the property to the individual or person related to the individual is deemed, for the purposes of this Part, to be use in commercial activities of the registrant",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-EXEMPT-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-INDIVIDUAL", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-TAXATION-YEAR", "ITC-123-SALE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-EXEMPT-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-INDIVIDUAL", "ITC-123-PERSON", "ITC-123-AMOUNT", "ITC-123-TAXATION-YEAR", "ITC-123-SALE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated)) (.or (.fact .givesRiseToItaS6_1aeklOrS15_1Benefit) (.fact .automobileReimbursementReducesS6OrS15Benefit))) (.not (.fact .s173_2ElectionInEffect))) }
 
 def rule_ITC_173_1D_CONS : Rule :=
   { id := "ITC-173-1D-CONS",
@@ -1773,7 +1836,8 @@ def rule_ITC_173_1D_CONS : Rule :=
     quote := "(v) the total of the benefit amount and all reimbursements is deemed to be the total consideration payable in respect of the provision during the year of the property or service to the individual or person related to the individual,",
     formula := some (Expr.add (Expr.var "benefitAmount") (Expr.var "reimbursements")),
     amounts := [],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-CONSIDERATION", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-INDIVIDUAL", "ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-TAXATION-YEAR", "ITC-123-PASSENGER-VEHICLE", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-FI"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-CONSIDERATION", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-INDIVIDUAL", "ITC-123-PERSON", "ITC-123-REGISTRANT", "ITC-123-TAXATION-YEAR", "ITC-123-PASSENGER-VEHICLE", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-FI"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated)) (.or (.fact .givesRiseToItaS6_1aeklOrS15_1Benefit) (.fact .automobileReimbursementReducesS6OrS15Benefit))) (.not (.fact .s173_1dExclusionIToIVApplies))) }
 
 def rule_ITC_173_1D_AUTO : Rule :=
   { id := "ITC-173-1D-AUTO",
@@ -1789,7 +1853,8 @@ def rule_ITC_173_1D_AUTO : Rule :=
     quote := "(A) where the benefit amount is an amount that is or would, if the individual were an employee of the registrant and no reimbursements were paid, be required under paragraph 6(1)(k) or (l) of the Income Tax Act to be included in computing the individual’s income, the prescribed percentage of the total consideration,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-AMOUNT", "ITC-123-INDIVIDUAL", "ITC-123-EMPLOYEE", "ITC-123-REGISTRANT", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-AMOUNT", "ITC-123-INDIVIDUAL", "ITC-123-EMPLOYEE", "ITC-123-REGISTRANT", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.and (.and (.fact .isRegistrant) (.fact .benefitIsOrWouldBeItaS6_1kOrL)) (.not (.fact .s173_1dExclusionIToIVApplies))) }
 
 def rule_ITC_173_1D_NONPART : Rule :=
   { id := "ITC-173-1D-NONPART",
@@ -1805,7 +1870,8 @@ def rule_ITC_173_1D_NONPART : Rule :=
     quote := "(B) in any other case, the amount determined by the formula (A/B) × C where A is",
     formula := some (Expr.rate ⟨4, 104⟩ (Expr.add (Expr.var "benefitAmount") (Expr.var "reimbursements"))),
     amounts := [("non-participating numerator A", ⟨4, 100⟩), ("base percentage", ⟨100, 100⟩)],
-    defLinks := ["ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.not (.fact .benefitIsOrWouldBeItaS6_1kOrL))) (.not (.fact .isParticipatingProvinceBenefitUnderS173_1dviBI))) (.not (.fact .s173_1dExclusionIToIVApplies))) }
 
 def rule_ITC_173_1D_PART : Rule :=
   { id := "ITC-173-1D-PART",
@@ -1821,7 +1887,8 @@ def rule_ITC_173_1D_PART : Rule :=
     quote := "the total of 4% and the percentage determined in prescribed manner in respect of the participating province or, in the absence of a percentage determined in prescribed manner in respect of the participating province, the total of 4% and the tax rate for the participating province,",
     formula := none,
     amounts := [("federal benefit component", ⟨4, 100⟩), ("base percentage", ⟨100, 100⟩)],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-OFFICE", "ITC-123-EMPLOYER", "ITC-123-INDIVIDUAL", "ITC-123-PARTICIPATING-PROV", "ITC-123-PRESCRIBED", "ITC-123-TAX-RATE", "ITC-123-CONSIDERATION"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-OFFICE", "ITC-123-EMPLOYER", "ITC-123-INDIVIDUAL", "ITC-123-PARTICIPATING-PROV", "ITC-123-PRESCRIBED", "ITC-123-TAX-RATE", "ITC-123-CONSIDERATION"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.not (.fact .benefitIsOrWouldBeItaS6_1kOrL))) (.or (.fact .s6_1aOrEWithLastEstablishmentInParticipatingProvince) (.fact .s15_1WithYearEndResidenceInParticipatingProvince))) (.not (.fact .s173_1dExclusionIToIVApplies))) }
 
 def rule_ITC_173_1D_TIME : Rule :=
   { id := "ITC-173-1D-TIME",
@@ -1837,7 +1904,8 @@ def rule_ITC_173_1D_TIME : Rule :=
     quote := "(vii) that tax is deemed to have become collectible, and to have been collected, by the registrant (A) except where clause (B) applies, on the last day of February of the year following the taxation year,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-TAXATION-YEAR", "ITC-123-AMOUNT", "ITC-123-INDIVIDUAL", "ITC-123-PROPERTY", "ITC-123-SERVICE"] }
+    defLinks := ["ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-TAXATION-YEAR", "ITC-123-AMOUNT", "ITC-123-INDIVIDUAL", "ITC-123-PROPERTY", "ITC-123-SERVICE"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated)) (.not (.fact .s173_1dExclusionIToIVApplies))) (.or (.and (.fact .isOrWouldBeItaS15_1ShareholderBenefit) (.fact .deemedCollectedOnLastDayOfRegistrantsTaxYear)) (.and (.not (.fact .isOrWouldBeItaS15_1ShareholderBenefit)) (.fact .deemedCollectedOnLastDayOfFollowingFebruary)))) }
 
 def rule_ITC_173_2 : Rule :=
   { id := "ITC-173-2",
@@ -1851,7 +1919,8 @@ def rule_ITC_173_2 : Rule :=
     quote := "the registrant may make an election under this subsection in respect of the vehicle or aircraft to take effect on the first day of that reporting period of the registrant.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REPORTING-PERIOD", "ITC-123-REGISTRANT", "ITC-123-FI", "ITC-123-PASSENGER-VEHICLE", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-REPORTING-PERIOD", "ITC-123-REGISTRANT", "ITC-123-FI", "ITC-123-PASSENGER-VEHICLE", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.fact .isRegistrant) (.or (.and (.not (.fact .isFinancialInstitution)) (.fact .leasedVehicleOrAircraftUsedOtherwiseThanPrimarilyCommercial)) (.and (.fact .isFinancialInstitution) (.fact .purchasedOrLeasedPassengerVehicleOrAircraft)))) }
 
 def rule_ITC_173_3A : Rule :=
   { id := "ITC-173-3A",
@@ -1869,7 +1938,8 @@ def rule_ITC_173_3A : Rule :=
     quote := "(a) notwithstanding paragraph (1)(c), the registrant is deemed to have begun, on that day, to use the property exclusively in activities of the registrant that are not commercial activities",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-PROPERTY", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-PROPERTY", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.fact .s173_2ElectionBecomesEffectiveInPeriod) }
 
 def rule_ITC_173_3B1 : Rule :=
   { id := "ITC-173-3B1",
@@ -1885,7 +1955,8 @@ def rule_ITC_173_3B1 : Rule :=
     quote := "(b) where the property was last supplied to the registrant by way of lease, (i) there shall not be included, in determining an input tax credit claimed by the registrant in the return under section 238",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-CONSIDERATION"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-CONSIDERATION"],
+    etaItcCond := some (.and (.fact .s173_2ElectionBecomesEffectiveInPeriod) (.fact .propertyLastSuppliedByLease)) }
 
 def rule_ITC_173_3B2 : Rule :=
   { id := "ITC-173-3B2",
@@ -1899,7 +1970,8 @@ def rule_ITC_173_3B2 : Rule :=
     quote := "(ii) where an amount in respect of any tax referred to in subparagraph (i) was included in determining an input tax credit claimed by the registrant in a return under section 238 for a reporting period ending before the particular reporting period, that amount shall be added in determining the net tax of the registrant for the particular reporting period;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.and (.fact .s173_2ElectionBecomesEffectiveInPeriod) (.fact .propertyLastSuppliedByLease)) (.fact .postEffectiveLeaseTaxPreviouslyClaimedAsItc)) }
 
 def rule_ITC_173_3C1 : Rule :=
   { id := "ITC-173-3C1",
@@ -1915,7 +1987,8 @@ def rule_ITC_173_3C1 : Rule :=
     quote := "(c) where the property was last supplied to the registrant by way of sale, the registrant is a financial institution and the cost of the property to the registrant did not exceed $50,000,",
     formula := none,
     amounts := [("FI purchased vehicle/aircraft cost ceiling", ⟨50000, 1⟩)],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-FI", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-IMPROVEMENT", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-FI", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-CONSIDERATION", "ITC-123-IMPROVEMENT", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV"],
+    etaItcCond := some (.and (.and (.and (.fact .s173_2ElectionBecomesEffectiveInPeriod) (.fact .isFinancialInstitution)) (.fact .propertyLastSuppliedBySale)) (.costLe 50000)) }
 
 def rule_ITC_173_3C2 : Rule :=
   { id := "ITC-173-3C2",
@@ -1929,7 +2002,8 @@ def rule_ITC_173_3C2 : Rule :=
     quote := "(ii) where an amount in respect of any tax referred to in subparagraph (i) was included in determining an input tax credit claimed by the registrant in a return under section 238 for a reporting period of the registrant ending before the particular reporting period, that amount shall be added in determining the net tax of the registrant for the particular reporting period; and",
     formula := none,
     amounts := [("FI purchased vehicle/aircraft cost ceiling", ⟨50000, 1⟩)],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-FI", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-FI", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .s173_2ElectionBecomesEffectiveInPeriod) (.fact .isFinancialInstitution)) (.fact .propertyLastSuppliedBySale)) (.costLe 50000)) (.fact .acquisitionOrImprovementTaxPreviouslyClaimedAsItc)) }
 
 def rule_ITC_173_3D : Rule :=
   { id := "ITC-173-3D",
@@ -1945,7 +2019,8 @@ def rule_ITC_173_3D : Rule :=
     quote := "(d) there shall not be included, in determining an input tax credit claimed by the registrant in the return under section 238 for the particular or any subsequent reporting period, tax calculated on an amount of consideration, or a value determined under section 215 or subsection 220.05(1), 220.06(1) or 220.07(1),",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-CONSIDERATION", "ITC-123-PROPERTY", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-SERVICE"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-CONSIDERATION", "ITC-123-PROPERTY", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-SERVICE"],
+    etaItcCond := some (.and (.fact .s173_2ElectionBecomesEffectiveInPeriod) (.fact .taxRelatesToPostEffectiveOperatingPropertyOrServices)) }
 
 def rule_ITC_173_3E : Rule :=
   { id := "ITC-173-3E",
@@ -1959,7 +2034,8 @@ def rule_ITC_173_3E : Rule :=
     quote := "(e) where an amount in respect of any tax referred to in paragraph (d) was included in determining an input tax credit claimed by the registrant in a return under section 238 for a reporting period ending before the particular reporting period, that amount shall be added in determining the net tax of the registrant for the particular reporting period.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.fact .s173_2ElectionBecomesEffectiveInPeriod) (.fact .postEffectiveOperatingTaxPreviouslyClaimedAsItc)) }
 
 def rule_ITC_173_4 : Rule :=
   { id := "ITC-173-4",
@@ -1991,7 +2067,8 @@ def rule_ITC_174_NONPART : Rule :=
     quote := "the person is deemed to have paid, at the time the allowance is paid, tax in respect of the supply equal to the amount determined by the formula A × (B/C)",
     formula := some (Expr.rate ⟨5, 105⟩ (Expr.var "allowanceAmount")),
     amounts := [("base percentage", ⟨100, 100⟩)],
-    defLinks := ["ITC-123-PERSON", "ITC-123-EMPLOYEE", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-SUPPLY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-AMOUNT", "ITC-123-TAXATION-YEAR", "ITC-123-BUSINESS", "ITC-123-TAX", "ITC-123-PRESCRIBED", "ITC-123-PARTICIPATING-PROV"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-EMPLOYEE", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-SUPPLY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-AMOUNT", "ITC-123-TAXATION-YEAR", "ITC-123-BUSINESS", "ITC-123-TAX", "ITC-123-PRESCRIBED", "ITC-123-PARTICIPATING-PROV"],
+    etaItcCond := some (.and (.and (.and (.fact .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor) (.fact .allowanceDeductibleOrWouldBeUnderIta)) (.or (.not (.fact .isItaS6_1bvToVii1AllowanceType)) (.and (.fact .payerConsideredAllowanceReasonableAtPayment) (.fact .reasonableForPayerToHaveSoConsidered)))) (.not (.fact .prescribedParticipatingProvinceAllowanceCircumstances))) }
 
 def rule_ITC_174_PART : Rule :=
   { id := "ITC-174-PART",
@@ -2009,7 +2086,8 @@ def rule_ITC_174_PART : Rule :=
     quote := "(i) in prescribed circumstances relating to a participating province, the percentage determined in prescribed manner, and",
     formula := none,
     amounts := [("base percentage", ⟨100, 100⟩)],
-    defLinks := ["ITC-123-PERSON", "ITC-123-EMPLOYEE", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-SUPPLY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PRESCRIBED", "ITC-123-PARTICIPATING-PROV"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-EMPLOYEE", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-SUPPLY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PRESCRIBED", "ITC-123-PARTICIPATING-PROV"],
+    etaItcCond := some (.and (.and (.and (.fact .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor) (.fact .allowanceDeductibleOrWouldBeUnderIta)) (.or (.not (.fact .isItaS6_1bvToVii1AllowanceType)) (.and (.fact .payerConsideredAllowanceReasonableAtPayment) (.fact .reasonableForPayerToHaveSoConsidered)))) (.fact .prescribedParticipatingProvinceAllowanceCircumstances)) }
 
 def rule_ITC_175_1 : Rule :=
   { id := "ITC-175-1",
@@ -2027,7 +2105,8 @@ def rule_ITC_175_1 : Rule :=
     quote := "the person is deemed to have paid, at the time the reimbursement is paid, tax in respect of the supply equal to the amount determined by the formula A × B",
     formula := some (Expr.mul (Expr.var "workerTaxPaid") (Expr.lesser (Expr.var "reimbursedPct") (Expr.var "personActivitiesPct"))),
     amounts := [],
-    defLinks := ["ITC-123-EMPLOYEE", "ITC-123-EMPLOYER", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-SUPPLY", "ITC-123-PROVINCE"] }
+    defLinks := ["ITC-123-EMPLOYEE", "ITC-123-EMPLOYER", "ITC-123-CHARITY", "ITC-123-PUBLIC-INSTITUTION", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-SUPPLY", "ITC-123-PROVINCE"],
+    etaItcCond := some (.and (.fact .workerPaidTaxOnInputForPersonsActivitiesAndReimbursed) (.not (.fact .s175_2PartnershipReturnFilingExclusionApplies))) }
 
 def rule_ITC_175_2 : Rule :=
   { id := "ITC-175-2",
@@ -2043,7 +2122,8 @@ def rule_ITC_175_2 : Rule :=
     quote := "Subsection (1) does not apply to a reimbursement in respect of property or a service acquired, imported or brought into a participating province by a member of a partnership where paragraph 272.1(2)(b) applies",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-MINISTER"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-MINISTER"],
+    etaItcCond := some (.and (.and (.fact .reimbursementForPartnershipMemberInput) (.fact .s272_1_2bAppliesToInput)) (.fact .reimbursementPaidAfterMemberFiledS238ReturnClaimingItc)) }
 
 def rule_ITC_175_1_C : Rule :=
   { id := "ITC-175.1-C",
@@ -2057,7 +2137,8 @@ def rule_ITC_175_1_C : Rule :=
     quote := "(c) the registrant may claim an input tax credit, for the reporting period of the registrant in which the reimbursement is paid, equal to the amount (referred to in this section as the “tax reimbursed”) determined by the formula A × B/C",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-INSURANCE-POLICY", "ITC-123-PROPERTY", "ITC-123-IMPORT", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-INSURANCE-POLICY", "ITC-123-PROPERTY", "ITC-123-IMPORT", "ITC-123-SERVICE", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.and (.fact .beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax) (.fact .isRegistrant)) (.fact .paysWarrantyReimbursementWithWrittenTaxIndication)) }
 
 def rule_ITC_175_1_D : Rule :=
   { id := "ITC-175.1-D",
@@ -2073,7 +2154,8 @@ def rule_ITC_175_1_D : Rule :=
     quote := "(d) where the beneficiary is a registrant who was entitled to claim an input tax credit, or a rebate under Division VI, in respect of the property or service, the beneficiary is deemed, for the purposes of this Part, to have made a taxable supply and to have collected, at the time the reimbursement is paid, tax in respect of the supply equal to the amount determined by the formula A × B/C",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-TAXABLE-SUPPLY", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-TAXABLE-SUPPLY", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.fact .beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax) (.fact .beneficiaryIsRegistrantEntitledToItcOrDivVIRebate)) }
 
 def rule_ITC_176_1_NONPART : Rule :=
   { id := "ITC-176-1-NONPART",
@@ -2094,7 +2176,8 @@ def rule_ITC_176_1_NONPART : Rule :=
     quote := "Subject to this Division, if (a) a registrant is the recipient of a supply made in Canada by way of sale of used tangible personal property (other than a returnable container as defined in subsection 226(1))",
     formula := some (Expr.rate ⟨5, 105⟩ (Expr.var "containerConsideration")),
     amounts := [("base percentage", ⟨100, 100⟩)],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-RECIPIENT", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-USED-TPP", "ITC-123-PROPERTY", "ITC-123-ZERO-RATED", "ITC-123-TAX", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-CONSIDERATION", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-RECIPIENT", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-USED-TPP", "ITC-123-PROPERTY", "ITC-123-ZERO-RATED", "ITC-123-TAX", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-CONSIDERATION", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .isRegistrant) (.fact .buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial)) (.fact .considerationAtLeastRegistrantsChargePlusTax)) (.not (.fact .s167BusinessAssetElectionApplies))) (.not (.fact .supplyMadeInParticipatingProvince))) }
 
 def rule_ITC_176_1_PART : Rule :=
   { id := "ITC-176-1-PART",
@@ -2115,7 +2198,8 @@ def rule_ITC_176_1_PART : Rule :=
     quote := "(a) if the supply is made in a participating province, the total of the rate set out in subsection 165(1) and the tax rate for that province, and",
     formula := none,
     amounts := [("base percentage", ⟨100, 100⟩)],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-RECIPIENT", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-USED-TPP", "ITC-123-PROPERTY", "ITC-123-ZERO-RATED", "ITC-123-TAX", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-CONSIDERATION", "ITC-123-AMOUNT", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAX-RATE"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-RECIPIENT", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-USED-TPP", "ITC-123-PROPERTY", "ITC-123-ZERO-RATED", "ITC-123-TAX", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-CONSIDERATION", "ITC-123-AMOUNT", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAX-RATE"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .isRegistrant) (.fact .buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial)) (.fact .considerationAtLeastRegistrantsChargePlusTax)) (.not (.fact .s167BusinessAssetElectionApplies))) (.fact .supplyMadeInParticipatingProvince)) }
 
 def rule_ITC_176_2 : Rule :=
   { id := "ITC-176-2",
@@ -2131,7 +2215,8 @@ def rule_ITC_176_2 : Rule :=
     quote := "For the purposes of subsection (1), where a person makes a supply of used tangible personal property to a registrant with whom the person is not dealing at arm’s length for consideration that exceeds the fair market value of the property at the time ownership of the property is transferred to the registrant, the value of the consideration for the supply shall be deemed to be equal to the fair market value of the property at that time.",
     formula := some (Expr.lesser (Expr.var "considerationPaid") (Expr.var "fairMarketValue")),
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-SUPPLY", "ITC-123-USED-TPP", "ITC-123-REGISTRANT", "ITC-123-CONSIDERATION", "ITC-123-FMV", "ITC-123-PROPERTY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-SUPPLY", "ITC-123-USED-TPP", "ITC-123-REGISTRANT", "ITC-123-CONSIDERATION", "ITC-123-FMV", "ITC-123-PROPERTY"],
+    etaItcCond := some (.and (.fact .supplierAndRegistrantNotAtArmsLength) (.fact .considerationExceedsFmvAtOwnershipTransfer)) }
 
 def rule_ITC_177_1D : Rule :=
   { id := "ITC-177-1D",
@@ -2147,7 +2232,8 @@ def rule_ITC_177_1D : Rule :=
     quote := "(d) where the principal is a registrant and the property was last used, or acquired for consumption or use, by the principal in an endeavour of the principal, within the meaning of subsection 141.01(1), and the principal and agent jointly elect in writing, the supply of the property to the recipient is deemed to be a taxable supply",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-SUPPLY", "ITC-123-EXEMPT-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-RECIPIENT", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-141.01-1", "ITC-123-TAXABLE-SUPPLY", "ITC-123-SERVICE", "ITC-123-IMPORT"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-SUPPLY", "ITC-123-EXEMPT-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-RECIPIENT", "ITC-123-TAX", "ITC-123-REGISTRANT", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-141.01-1", "ITC-123-TAXABLE-SUPPLY", "ITC-123-SERVICE", "ITC-123-IMPORT"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting) (.fact .registrantAgentActsInCommercialActivity)) (.fact .principalIsRegistrant)) (.fact .propertyLastUsedOrAcquiredInS141_01Endeavour)) (.fact .principalAndAgentJointlyElectInWriting)) }
 
 def rule_ITC_177_1E : Rule :=
   { id := "ITC-177-1E",
@@ -2165,7 +2251,8 @@ def rule_ITC_177_1E : Rule :=
     quote := "(e) in any other case, the supply of the property to the recipient is deemed, for the purposes of this Part, to be a taxable supply made by the agent and not by the principal",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-RECIPIENT", "ITC-123-TAXABLE-SUPPLY", "ITC-123-SERVICE"] }
+    defLinks := ["ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-RECIPIENT", "ITC-123-TAXABLE-SUPPLY", "ITC-123-SERVICE"],
+    etaItcCond := some (.and (.and (.fact .nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting) (.fact .registrantAgentActsInCommercialActivity)) (.not (.and (.and (.fact .principalIsRegistrant) (.fact .propertyLastUsedOrAcquiredInS141_01Endeavour)) (.fact .principalAndAgentJointlyElectInWriting)))) }
 
 def rule_ITC_177_1_1A : Rule :=
   { id := "ITC-177-1.1A",
@@ -2182,7 +2269,8 @@ def rule_ITC_177_1_1A : Rule :=
     quote := "Where a registrant, in the course of a commercial activity of the registrant, acts as agent in making a supply (otherwise than by auction) on behalf of a person who is required to collect tax in respect of the supply otherwise than as a consequence of the application of paragraph (1)(d) and the registrant and the person jointly elect in prescribed form containing prescribed information,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-PRESCRIBED", "ITC-123-AMOUNT", "ITC-123-CONSIDERATION"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-PRESCRIBED", "ITC-123-AMOUNT", "ITC-123-CONSIDERATION"],
+    etaItcCond := some (.and (.fact .registrantActsAsNonAuctionAgentForTaxCollectingSupplierNon177_1d) (.fact .jointS177_1_1ElectionInPrescribedForm)) }
 
 def rule_ITC_177_1_1B : Rule :=
   { id := "ITC-177-1.1B",
@@ -2196,7 +2284,8 @@ def rule_ITC_177_1_1B : Rule :=
     quote := "(b) the registrant and the person are jointly and severally, or solidarily, liable for all obligations under this Part that arise upon or as a consequence of",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-SUPPLY"],
+    etaItcCond := some (.fact .jointS177_1_1ElectionInPrescribedForm) }
 
 def rule_ITC_177_1_11 : Rule :=
   { id := "ITC-177-1.11",
@@ -2212,7 +2301,8 @@ def rule_ITC_177_1_11 : Rule :=
     quote := "If a registrant acts as agent of a supplier in charging and collecting consideration and tax payable in respect of a supply made by the supplier but the registrant does not act as agent in making the supply, the registrant is deemed to have acted as agent of the supplier in making the supply",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLIER", "ITC-123-CONSIDERATION", "ITC-123-TAX", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLIER", "ITC-123-CONSIDERATION", "ITC-123-TAX", "ITC-123-SUPPLY"],
+    etaItcCond := some (.fact .registrantActsAsBillingAgentChargingAndCollectingWithoutSupplyAgency) }
 
 def rule_ITC_177_1_12 : Rule :=
   { id := "ITC-177-1.12",
@@ -2228,7 +2318,8 @@ def rule_ITC_177_1_12 : Rule :=
     quote := "A registrant and a supplier who have jointly made an election under subsection (1.1) may, in prescribed form containing prescribed information, jointly revoke the election with respect to any supply made on or after the effective date specified in the revocation,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLIER", "ITC-123-PRESCRIBED", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLIER", "ITC-123-PRESCRIBED", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.fact .jointS177_1_1ElectionInPrescribedForm) (.fact .jointS177_1_12RevocationInPrescribedFormWithEffectiveDate)) }
 
 def rule_ITC_177_1_2 : Rule :=
   { id := "ITC-177-1.2",
@@ -2246,7 +2337,8 @@ def rule_ITC_177_1_2 : Rule :=
     quote := "Where a registrant (in this subsection referred to as the “auctioneer”), acting as auctioneer and agent for another person (in this subsection referred to as the “principal”) in the course of a commercial activity of the auctioneer, makes on behalf of the principal a supply by auction of tangible personal property to a recipient,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-PERSON", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-RECIPIENT", "ITC-123-TAXABLE-SUPPLY", "ITC-123-SERVICE"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-PERSON", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-RECIPIENT", "ITC-123-TAXABLE-SUPPLY", "ITC-123-SERVICE"],
+    etaItcCond := some (.and (.fact .registrantActsAsAuctioneerAndAgentInCommercialActivityForTppAuction) (.not (.fact .s177_1_3PrescribedAuctionElectionApplies))) }
 
 def rule_ITC_177_1_3 : Rule :=
   { id := "ITC-177-1.3",
@@ -2262,7 +2354,8 @@ def rule_ITC_177_1_3 : Rule :=
     quote := "subsection (1.2) does not apply to the particular supply or to any supply made by the auctioneer to the principal of services relating to the particular supply.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-PRESCRIBED", "ITC-123-PROPERTY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-SERVICE"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-SUPPLY", "ITC-123-PRESCRIBED", "ITC-123-PROPERTY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-CONSIDERATION", "ITC-123-SERVICE"],
+    etaItcCond := some (.and (.and (.fact .auctionSupplyOfPrescribedPropertyForRegistrantOtherwiseTaxable) (.fact .jointS177_1_3AuctionElectionInPrescribedForm)) (.fact .substantiallyAllDayAuctionConsiderationFromElectedPrescribedProp)) }
 
 def rule_ITC_177_2 : Rule :=
   { id := "ITC-177-2",
@@ -2282,7 +2375,8 @@ def rule_ITC_177_2 : Rule :=
     quote := "For the purposes of this Part other than sections 148 and 249, where a prescribed registrant, acting in the course of a commercial activity, makes a supply on behalf of another person of intangible personal property in respect of a product of an author, performing artist, painter, sculptor or other artist,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PRESCRIBED", "ITC-123-REGISTRANT", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-RECIPIENT", "ITC-123-SERVICE"] }
+    defLinks := ["ITC-123-PRESCRIBED", "ITC-123-REGISTRANT", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-RECIPIENT", "ITC-123-SERVICE"],
+    etaItcCond := some (.fact .prescribedRegistrantInCommercialActivitySuppliesArtistIppOnBehalfOfOther) }
 
 def rule_ITC_177_1_SOC : Rule :=
   { id := "ITC-177.1-SOC",
@@ -2326,7 +2420,8 @@ def rule_ITC_177_1_LEVY : Rule :=
     quote := "the value of the consideration for the supply is, for the purpose of determining tax payable in respect of the supply, deemed to be equal to the amount determined by the formula: A – B",
     formula := some (Expr.sub (Expr.var "totalConsideration") (Expr.var "levyServiceConsideration")),
     amounts := [],
-    defLinks := ["ITC-177.1-SOC", "ITC-177.1-COPY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PERSON", "ITC-123-SUPPLY", "ITC-123-SERVICE", "ITC-123-CONSIDERATION", "ITC-123-TAX", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-177.1-SOC", "ITC-177.1-COPY", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PERSON", "ITC-123-SUPPLY", "ITC-123-SERVICE", "ITC-123-CONSIDERATION", "ITC-123-TAX", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.fact .collectingBodyOrCollectiveSocietyMakesTaxableSupplyToEligibleRecipient) (.fact .supplyIncludesCopyrightActS82LevyCollectionOrDistribution)) }
 
 def rule_ITC_178_7_1 : Rule :=
   { id := "ITC-178.7-1",
@@ -2340,7 +2435,8 @@ def rule_ITC_178_7_1 : Rule :=
     quote := "For the purposes of this section, specified service means any service, other than a service (a) that is (i) the care, employment or training for employment of individuals with disabilities,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-SERVICE", "ITC-123-INDIVIDUAL", "ITC-123-RECIPIENT", "ITC-123-PUBLIC-SECTOR-BODY", "ITC-123-GOVERNMENT", "ITC-123-MUNICIPALITY"] }
+    defLinks := ["ITC-123-SERVICE", "ITC-123-INDIVIDUAL", "ITC-123-RECIPIENT", "ITC-123-PUBLIC-SECTOR-BODY", "ITC-123-GOVERNMENT", "ITC-123-MUNICIPALITY"],
+    etaItcCond := some (.and (.fact .isService) (.not (.and (.fact .isDisabilityCareEmploymentTrainingPlacementOrInstructionService) (.fact .recipientIsPublicSectorBodyOrGovBoard)))) }
 
 def rule_ITC_178_7_2 : Rule :=
   { id := "ITC-178.7-2",
@@ -2354,7 +2450,8 @@ def rule_ITC_178_7_2 : Rule :=
     quote := "A charity may apply to the Minister, in prescribed form containing prescribed information, to be designated for the purposes of paragraph 1(d.1) of Part V.1 of Schedule V if",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-CHARITY", "ITC-123-MINISTER", "ITC-123-PRESCRIBED", "ITC-123-INDIVIDUAL", "ITC-123-SUPPLY", "ITC-178.7-1"] }
+    defLinks := ["ITC-123-CHARITY", "ITC-123-MINISTER", "ITC-123-PRESCRIBED", "ITC-123-INDIVIDUAL", "ITC-123-SUPPLY", "ITC-178.7-1"],
+    etaItcCond := some (.and (.and (.fact .isCharity) (.fact .mainPurposeIsDisabilityEmploymentTrainingPlacementOrInstruction)) (.fact .regularlySuppliesSpecifiedServicesPerformedByIndividualsWithDisabilities)) }
 
 def rule_ITC_178_7_3 : Rule :=
   { id := "ITC-178.7-3",
@@ -2368,7 +2465,8 @@ def rule_ITC_178_7_3 : Rule :=
     quote := "On application by a charity under subsection (2), the Minister may, by notice in writing, designate the charity for the purposes of paragraph 1(d.1) of Part V.1 of Schedule V, effective on the first day of a reporting period specified in the notice, if",
     formula := none,
     amounts := [("revocation cooldown period (days)", ⟨365, 1⟩)],
-    defLinks := ["ITC-123-CHARITY", "ITC-123-MINISTER", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-CHARITY", "ITC-123-MINISTER", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.and (.fact .charityAppliedUnderS178_7_2) (.fact .ministerSatisfiedS178_7_2ConditionsMet)) (.not (.and (.fact .hadPriorVoluntaryRevocationUnderS178_7_4) (.daysLe 365)))) }
 
 def rule_ITC_178_7_4 : Rule :=
   { id := "ITC-178.7-4",
@@ -2382,7 +2480,8 @@ def rule_ITC_178_7_4 : Rule :=
     quote := "The Minister may, by notice in writing, revoke a designation of a charity, effective on the first day of a reporting period specified in the notice, if",
     formula := none,
     amounts := [("minimum designation period before charity revocation (days)", ⟨365, 1⟩)],
-    defLinks := ["ITC-123-MINISTER", "ITC-123-CHARITY", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-MINISTER", "ITC-123-CHARITY", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.or (.fact .ministerSatisfiedS178_7_2ConditionsNoLongerMet) (.and (.fact .charityRequestsRevocationInWriting) (.daysGt 365))) }
 
 def rule_ITC_178_8_1 : Rule :=
   { id := "ITC-178.8-1",
@@ -2415,7 +2514,8 @@ def rule_ITC_178_8_2 : Rule :=
     quote := "Subject to subsections (4) and (7), if a recipient of a specified supply of goods made outside Canada does not, at any time before the release of the goods, supply the goods outside Canada",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-RECIPIENT", "ITC-178.8-1", "ITC-123-GOODS", "ITC-123-RELEASE", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-AMOUNT", "ITC-123-TAX"] }
+    defLinks := ["ITC-123-RECIPIENT", "ITC-178.8-1", "ITC-123-GOODS", "ITC-123-RELEASE", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-AMOUNT", "ITC-123-TAX"],
+    etaItcCond := some (.and (.and (.and (.fact .recipientOfSpecifiedSupplyMadeOutsideCanada) (.not (.fact .recipientSuppliedGoodsOutsideCanadaBeforeRelease))) (.fact .goodsImportedForRecipientConsumptionUseOrSupply)) (.not (.fact .s178_8_4Or7Or8Or9DisappliesS178_8_2))) }
 
 def rule_ITC_178_8_3 : Rule :=
   { id := "ITC-178.8-3",
@@ -2429,7 +2529,8 @@ def rule_ITC_178_8_3 : Rule :=
     quote := "the registrant and the recipient may at any time agree, in prescribed form containing prescribed information, to have subsection (4) apply in respect of the supply and importation.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-178.8-1", "ITC-178.8-2", "ITC-123-GOODS", "ITC-123-TAXABLE-SUPPLY", "ITC-123-RECIPIENT", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PRESCRIBED", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-178.8-1", "ITC-178.8-2", "ITC-123-GOODS", "ITC-123-TAXABLE-SUPPLY", "ITC-123-RECIPIENT", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PRESCRIBED", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .makesTaxableSpecifiedSupplyOutsideCanadaToConstructiveImporter)) (.fact .divIIITaxPaidOrPayableByRegistrantAbsentS178_8_2)) (.fact .partiesAgreeInPrescribedFormForS178_8_4)) }
 
 def rule_ITC_178_8_4A : Rule :=
   { id := "ITC-178.8-4A",
@@ -2445,7 +2546,8 @@ def rule_ITC_178_8_4A : Rule :=
     quote := "(a) the supply is deemed to have been made in Canada (i) in the case of a constructive importer who is an individual to whom the goods are shipped to a destination in Canada",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-178.8-2", "ITC-123-GOODS", "ITC-123-SUPPLY", "ITC-123-INDIVIDUAL", "ITC-123-PERSON", "ITC-123-COURIER", "ITC-123-RELEASE", "ITC-123-AMOUNT", "ITC-123-TAX"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-178.8-2", "ITC-123-GOODS", "ITC-123-SUPPLY", "ITC-123-INDIVIDUAL", "ITC-123-PERSON", "ITC-123-COURIER", "ITC-123-RELEASE", "ITC-123-AMOUNT", "ITC-123-TAX"],
+    etaItcCond := some (.and (.fact .s178_8_3AgreementInEffect) (.not (.fact .s178_8_5AgreementInEffect))) }
 
 def rule_ITC_178_8_4B : Rule :=
   { id := "ITC-178.8-4B",
@@ -2463,7 +2565,8 @@ def rule_ITC_178_8_4B : Rule :=
     quote := "(b) except if subsection 155(1) applies, the consideration for the supply is deemed to be equal to the amount otherwise determined for the purposes of this Part plus any amount (in this paragraph referred to as “additional consideration”)",
     formula := some (Expr.add (Expr.var "baseConsideration") (Expr.var "additionalConsideration")),
     amounts := [],
-    defLinks := ["ITC-178.8-2", "ITC-123-CONSIDERATION", "ITC-123-SUPPLY", "ITC-123-AMOUNT", "ITC-123-REGISTRANT", "ITC-123-TAX", "ITC-123-GOODS"] }
+    defLinks := ["ITC-178.8-2", "ITC-123-CONSIDERATION", "ITC-123-SUPPLY", "ITC-123-AMOUNT", "ITC-123-REGISTRANT", "ITC-123-TAX", "ITC-123-GOODS"],
+    etaItcCond := some (.and (.and (.fact .s178_8_3AgreementInEffect) (.not (.fact .s178_8_5AgreementInEffect))) (.not (.fact .s155_1NonArmsLengthFmvRuleApplies))) }
 
 def rule_ITC_178_8_4CD : Rule :=
   { id := "ITC-178.8-4CD",
@@ -2480,7 +2583,8 @@ def rule_ITC_178_8_4CD : Rule :=
     quote := "(c) the registrant is deemed to have imported the goods for the purpose of supply in the course of commercial activities of the registrant; and (d) any amount paid or payable as or on account of tax on the goods under Division III",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-178.8-2", "ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-GOODS", "ITC-123-SUPPLY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PERSON"] }
+    defLinks := ["ITC-178.8-2", "ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-GOODS", "ITC-123-SUPPLY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-PERSON"],
+    etaItcCond := some (.and (.fact .s178_8_3AgreementInEffect) (.not (.fact .s178_8_5AgreementInEffect))) }
 
 def rule_ITC_178_8_5 : Rule :=
   { id := "ITC-178.8-5",
@@ -2494,7 +2598,8 @@ def rule_ITC_178_8_5 : Rule :=
     quote := "the constructive importer and the specified importer may agree in writing to have subsection (7) apply in respect of that amount.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-178.8-2", "ITC-123-GOODS", "ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-AMOUNT", "ITC-123-TAX"] }
+    defLinks := ["ITC-178.8-2", "ITC-123-GOODS", "ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-AMOUNT", "ITC-123-TAX"],
+    etaItcCond := some (.and (.and (.fact .deemedImporterUnderS178_8_2) (.fact .specifiedImporterIdentifiedUnderCustomsActS32AndPaidDivIIITax)) (.not (.fact .s263_01WouldBarRebateToConstructiveImporter))) }
 
 def rule_ITC_178_8_6 : Rule :=
   { id := "ITC-178.8-6",
@@ -2510,7 +2615,8 @@ def rule_ITC_178_8_6 : Rule :=
     quote := "Subsection (5) does not apply to any amount in respect of which, because of section 263.01, the constructive importer of goods would not be entitled to a rebate referred to in that section",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-178.8-2", "ITC-123-AMOUNT", "ITC-123-GOODS", "ITC-123-TAX"] }
+    defLinks := ["ITC-178.8-2", "ITC-123-AMOUNT", "ITC-123-GOODS", "ITC-123-TAX"],
+    etaItcCond := some (.fact .s263_01WouldBarRebateToConstructiveImporter) }
 
 def rule_ITC_178_8_7AB : Rule :=
   { id := "ITC-178.8-7AB",
@@ -2526,7 +2632,8 @@ def rule_ITC_178_8_7AB : Rule :=
     quote := "(a) subsections 215.1(2) and (3) and 216(6) and (7) apply as if the specified importer and not the constructive importer were the person by whom the goods were imported",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-178.8-2", "ITC-123-GOODS", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-SUPPLIER", "ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-178.8-2", "ITC-123-GOODS", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-SUPPLIER", "ITC-123-PERSON", "ITC-123-IMPORT", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.and (.and (.fact .s178_8_5AgreementInEffect) (.not (.fact .s178_8_3AgreementInEffect))) (.fact .specifiedImporterIssuesTaxAdjustmentNoteWithinReasonableTime)) }
 
 def rule_ITC_178_8_7C : Rule :=
   { id := "ITC-178.8-7C",
@@ -2544,7 +2651,8 @@ def rule_ITC_178_8_7C : Rule :=
     quote := "(c) if the constructive importer receives a tax adjustment note indicating the amount of a rebate, abatement or refund,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-178.8-2", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-CREDIT-NOTE", "ITC-123-REPORTING-PERIOD", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-GOODS", "ITC-123-REGISTRANT"] }
+    defLinks := ["ITC-178.8-2", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-CREDIT-NOTE", "ITC-123-REPORTING-PERIOD", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-GOODS", "ITC-123-REGISTRANT"],
+    etaItcCond := some (.and (.and (.fact .s178_8_5AgreementInEffect) (.not (.fact .s178_8_3AgreementInEffect))) (.fact .constructiveImporterReceivesTaxAdjustmentNote)) }
 
 def rule_ITC_178_8_8 : Rule :=
   { id := "ITC-178.8-8",
@@ -2586,7 +2694,8 @@ def rule_ITC_178_8_9 : Rule :=
     quote := "Subsections (2) to (7) do not apply in respect of goods imported in circumstances in which subsection 169(2) applies or in which section 180 or subparagraph 211.23(1)(c)(i) deems a person to have paid tax",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-180", "ITC-123-GOODS", "ITC-123-IMPORT", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-PROPERTY"] }
+    defLinks := ["ITC-180", "ITC-123-GOODS", "ITC-123-IMPORT", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-PROPERTY"],
+    etaItcCond := some (.or (.fact .s169_2AppliesToImportedGoods) (.fact .s180OrS211_23_1ciDeemsTaxPaidEqualToDivIIITax)) }
 
 def rule_ITC_178_8_10 : Rule :=
   { id := "ITC-178.8-10",
@@ -2602,7 +2711,8 @@ def rule_ITC_178_8_10 : Rule :=
     quote := "the Minister has, despite section 298, until the day that is four years after the day on which the agreement under subsection (3) is entered into to make any assessment, reassessment or additional assessment",
     formula := none,
     amounts := [("retroactive agreement assessment window (years)", ⟨4, 1⟩)],
-    defLinks := ["ITC-178.8-2", "ITC-123-REGISTRANT", "ITC-123-GOODS", "ITC-123-MINISTER", "ITC-123-ASSESSMENT", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-178.8-2", "ITC-123-REGISTRANT", "ITC-123-GOODS", "ITC-123-MINISTER", "ITC-123-ASSESSMENT", "ITC-123-AMOUNT"],
+    etaItcCond := some (.fact .s178_8_3AgreementEnteredForPreviousImportation) }
 
 def rule_ITC_180 : Rule :=
   { id := "ITC-180",
@@ -2619,7 +2729,8 @@ def rule_ITC_180 : Rule :=
     quote := "For the purposes of determining an input tax credit of, or the amount of a rebate payable under section 259 or 260 to, a particular person, where a non-resident person who is not registered under Subdivision D of Division V",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-PERSON", "ITC-123-NON-RESIDENT", "ITC-123-SUPPLY", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-TAXABLE-SUPPLY", "ITC-123-COMMERCIAL-SERVICE", "ITC-123-TAX", "ITC-123-MINISTER", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-PERSON", "ITC-123-NON-RESIDENT", "ITC-123-SUPPLY", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-TAXABLE-SUPPLY", "ITC-123-COMMERCIAL-SERVICE", "ITC-123-TAX", "ITC-123-MINISTER", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.and (.and (.fact .nonResidentNotRegisteredUnderSubdivD) (.or (.fact .nonResidentDeliversOrMakesTppAvailableInCanadaBeforeUse) (.fact .nonResidentTransfersPossessionToRegistrantForCommercialService))) (.fact .nonResidentPaidDivIIIOrS179_1Tax)) (.fact .nonResidentProvidesSatisfactoryTaxPaymentEvidence)) }
 
 def rule_ITC_180_01 : Rule :=
   { id := "ITC-180.01",
@@ -2635,7 +2746,8 @@ def rule_ITC_180_01 : Rule :=
     quote := "If, under paragraph 180(d), a particular person is deemed to have paid tax equal to the tax paid by a non-resident person, the following rules apply: (a) subsection 232(3) does not apply",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-180", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-NON-RESIDENT"] }
+    defLinks := ["ITC-180", "ITC-123-PERSON", "ITC-123-TAX", "ITC-123-NON-RESIDENT"],
+    etaItcCond := some (.fact .particularPersonDeemedUnderS180dToHavePaidNonResidentTax) }
 
 def rule_ITC_199_1 : Rule :=
   { id := "ITC-199-1",
@@ -2653,7 +2765,8 @@ def rule_ITC_199_1 : Rule :=
     quote := "This section does not apply in respect of (a) property of a registrant that is a financial institution or a prescribed registrant; or (b) a passenger vehicle or an aircraft of a registrant who is an individual or a partnership.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-FI", "ITC-123-PRESCRIBED", "ITC-123-PASSENGER-VEHICLE", "ITC-123-INDIVIDUAL"] }
+    defLinks := ["ITC-123-PROPERTY", "ITC-123-REGISTRANT", "ITC-123-FI", "ITC-123-PRESCRIBED", "ITC-123-PASSENGER-VEHICLE", "ITC-123-INDIVIDUAL"],
+    etaItcCond := some (.or (.or (.fact .isFinancialInstitution) (.fact .isPrescribedRegistrantForS199)) (.and (.fact .isIndividualOrPartnershipRegistrant) (.fact .isPassengerVehicleOrAircraft))) }
 
 def rule_ITC_199_2A : Rule :=
   { id := "ITC-199-2A",
@@ -2669,7 +2782,8 @@ def rule_ITC_199_2A : Rule :=
     quote := "(a) the tax payable by the registrant in respect of the acquisition, importation or bringing in of the property shall not be included in determining an input tax credit of the registrant for any reporting period unless the property was acquired, imported or brought in, as the case may be, for use primarily in commercial activities of the registrant; and",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-PROPERTY", "ITC-123-REPORTING-PERIOD", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-PERSONAL-PROPERTY", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-PROPERTY", "ITC-123-REPORTING-PERIOD", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.not (.fact .s199_1ExcludesProperty))) (.fact .capitalPersonalPropertyAcqImpOrBroughtIn)) (.not (.fact .acquiredImportedOrBroughtInPrimarilyForCommercialUse))) }
 
 def rule_ITC_199_2B : Rule :=
   { id := "ITC-199-2B",
@@ -2685,7 +2799,8 @@ def rule_ITC_199_2B : Rule :=
     quote := "(b) where the registrant acquires, imports or brings in the property for use primarily in commercial activities of the registrant, the registrant is deemed, for the purposes of this Part, to have acquired, imported or brought in the property, as the case may be, for use exclusively in commercial activities of the registrant.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-EXCLUSIVE"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-EXCLUSIVE"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.not (.fact .s199_1ExcludesProperty))) (.fact .capitalPersonalPropertyAcqImpOrBroughtIn)) (.fact .acquiredImportedOrBroughtInPrimarilyForCommercialUse)) }
 
 def rule_ITC_199_3 : Rule :=
   { id := "ITC-199-3",
@@ -2702,7 +2817,8 @@ def rule_ITC_199_3 : Rule :=
     quote := "where a registrant last acquired or imported personal property for use as capital property of the registrant but not for use primarily in commercial activities of the registrant and the registrant begins, at a particular time, to use the property as capital property primarily in commercial activities",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-PERSONAL-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-SALE", "ITC-123-EXEMPT-SUPPLY", "ITC-123-TAX", "ITC-123-BTC-A"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-PERSONAL-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-SUPPLY", "ITC-123-PROPERTY", "ITC-123-SALE", "ITC-123-EXEMPT-SUPPLY", "ITC-123-TAX", "ITC-123-BTC-A"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .isRegistrant) (.not (.fact .s199_1ExcludesProperty))) (.fact .capitalPersonalPropLastAcqNotPrimarilyForCommercialUse)) (.fact .beginsToUsePrimarilyInCommercialActivities)) (.not (.fact .becomesRegistrantAtParticularTime))) }
 
 def rule_ITC_199_4 : Rule :=
   { id := "ITC-199-4",
@@ -2718,7 +2834,8 @@ def rule_ITC_199_4 : Rule :=
     quote := "Where a registrant acquires, imports or brings into a participating province an improvement to personal property that is capital property of the registrant, tax payable by the registrant in respect of the acquisition, importation or bringing in shall not be included in determining an input tax credit of the registrant unless,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-IMPROVEMENT", "ITC-123-PERSONAL-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-IMPROVEMENT", "ITC-123-PERSONAL-PROPERTY", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.not (.fact .s199_1ExcludesProperty))) (.fact .improvementToCapitalPersonalProperty)) (.not (.fact .capitalPropertyUsedPrimarilyInCommercialWhenTaxPayable))) }
 
 def rule_ITC_199_5 : Rule :=
   { id := "ITC-199-5",
@@ -2734,7 +2851,8 @@ def rule_ITC_199_5 : Rule :=
     quote := "where an individual who is a registrant uses a musical instrument that is capital property of the individual in an employment of the individual or in a business carried on by a partnership of which the individual is a member, that use is deemed to be use in commercial activities of the individual.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-INDIVIDUAL", "ITC-123-REGISTRANT", "ITC-123-CAPITAL-PROPERTY", "ITC-123-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-INDIVIDUAL", "ITC-123-REGISTRANT", "ITC-123-CAPITAL-PROPERTY", "ITC-123-BUSINESS", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.fact .isIndividualRegistrant) (.fact .usesCapitalMusicalInstrumentInEmploymentOrPartnershipBusiness)) }
 
 def rule_ITC_201 : Rule :=
   { id := "ITC-201",
@@ -2750,7 +2868,8 @@ def rule_ITC_201 : Rule :=
     quote := "the tax payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle is deemed to be the lesser of (a) the tax that was payable by the registrant in respect of the acquisition, importation or bringing in, as the case may be, of the vehicle; and (b) the amount determined by the formula (A × B) - C",
     formula := some (Expr.lesser (Expr.var "actualVehicleTax") (Expr.sub (Expr.mul (Expr.var "ceilingTaxA") (Expr.var "netRebateFactorB")) (Expr.var "priorVehicleItcsC"))),
     amounts := [("default B factor", ⟨100, 100⟩)],
-    defLinks := ["ITC-199-3", "ITC-123-REGISTRANT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-PROVINCE", "ITC-123-CONSIDERATION", "ITC-123-IMPROVEMENT"] }
+    defLinks := ["ITC-199-3", "ITC-123-REGISTRANT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-PROVINCE", "ITC-123-CONSIDERATION", "ITC-123-IMPROVEMENT"],
+    etaItcCond := some (.and (.fact .isRegistrant) (.fact .passengerVehicleAcqImpOrBroughtInAsCapitalPropInCommercial)) }
 
 def rule_ITC_202_1 : Rule :=
   { id := "ITC-202-1",
@@ -2766,7 +2885,8 @@ def rule_ITC_202_1 : Rule :=
     quote := "If the consideration paid or payable by a registrant for an improvement to a passenger vehicle of the registrant increases the cost to the registrant of the vehicle to an amount that exceeds",
     formula := some (Expr.excess (Expr.var "newVehicleCost") (Expr.var "capitalCostCeiling")),
     amounts := [],
-    defLinks := ["ITC-123-CONSIDERATION", "ITC-123-REGISTRANT", "ITC-123-IMPROVEMENT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-CONSIDERATION", "ITC-123-REGISTRANT", "ITC-123-IMPROVEMENT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.fact .isRegistrant) (.fact .passengerVehicleImprovementPushesCostAboveItaS13_7Ceiling)) }
 
 def rule_ITC_202_2 : Rule :=
   { id := "ITC-202-2",
@@ -2782,7 +2902,8 @@ def rule_ITC_202_2 : Rule :=
     quote := "Where a registrant who is an individual or a partnership acquires or imports a passenger vehicle or aircraft or brings it into a participating province for use as capital property of the registrant, the tax payable (other than tax deemed to be payable under subsection (4))",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-IMPORT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-IMPORT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.and (.and (.fact .isIndividualOrPartnershipRegistrant) (.fact .isCapitalPassengerVehicleOrAircraft)) (.not (.fact .isTaxDeemedPayableUnderS202_4))) (.not (.fact .acquiredImportedOrBroughtInExclusivelyForCommercialUse))) }
 
 def rule_ITC_202_3 : Rule :=
   { id := "ITC-202-3",
@@ -2798,7 +2919,8 @@ def rule_ITC_202_3 : Rule :=
     quote := "Where a registrant who is an individual or a partnership acquires, imports or brings into a participating province an improvement to a passenger vehicle or aircraft that is capital property of the registrant, the tax payable by the registrant in respect of the improvement shall not be included in determining an input tax credit",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-IMPROVEMENT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-IMPROVEMENT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-TAX", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY"],
+    etaItcCond := some (.and (.and (.fact .isIndividualOrPartnershipRegistrant) (.fact .improvementToCapitalPassengerVehicleOrAircraft)) (.not (.fact .usedExclusivelyInCommercialThroughoutPeriodUntilImprovementTax))) }
 
 def rule_ITC_202_4A : Rule :=
   { id := "ITC-202-4A",
@@ -2817,7 +2939,8 @@ def rule_ITC_202_4A : Rule :=
     quote := "Notwithstanding subsections (2) and (3), where a registrant who is an individual or a partnership at any time acquires or imports a passenger vehicle or aircraft, or brings it into a participating province, for use as capital property of the registrant but not for use exclusively in commercial activities",
     formula := some (Expr.rate ⟨5, 105⟩ (Expr.var "ccaDeducted")),
     amounts := [("base percentage", ⟨100, 100⟩)],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-IMPORT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-TAXATION-YEAR", "ITC-123-AMOUNT"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-IMPORT", "ITC-123-PASSENGER-VEHICLE", "ITC-123-PARTICIPATING-PROV", "ITC-123-CAPITAL-PROPERTY", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAX", "ITC-123-TAXATION-YEAR", "ITC-123-AMOUNT"],
+    etaItcCond := some (.and (.and (.and (.and (.and (.fact .isIndividualOrPartnershipRegistrant) (.fact .isCapitalPassengerVehicleOrAircraft)) (.not (.fact .acquiredImportedOrBroughtInExclusivelyForCommercialUse))) (.fact .gstOnlyTaxAppliesUnderS202_4Ai)) (.not (.fact .itaS6_1eOrS15_1BenefitIncludedInIndivIncome))) (.fact .onLastDayOfTaxationYearEndingAfterAcquisition)) }
 
 def rule_ITC_202_4B : Rule :=
   { id := "ITC-202-4B",
@@ -2836,7 +2959,8 @@ def rule_ITC_202_4B : Rule :=
     quote := "(ii) in the case of the bringing into a participating province of the vehicle or aircraft from a non-participating prov­ince and in the case of an acquisition in respect of which tax under section 220.06 is payable, the amount determined by the formula E/F",
     formula := none,
     amounts := [("base percentage", ⟨100, 100⟩)],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-PASSENGER-VEHICLE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAXATION-YEAR", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROVINCE", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-TAX-RATE", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-INDIVIDUAL", "ITC-123-PASSENGER-VEHICLE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-EXCLUSIVE", "ITC-123-COMMERCIAL-ACTIVITY", "ITC-123-TAXATION-YEAR", "ITC-123-PARTICIPATING-PROV", "ITC-123-PROVINCE", "ITC-123-TAX", "ITC-123-AMOUNT", "ITC-123-TAX-RATE", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .isIndividualOrPartnershipRegistrant) (.fact .isCapitalPassengerVehicleOrAircraft)) (.not (.fact .acquiredImportedOrBroughtInExclusivelyForCommercialUse))) (.fact .provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv)) (.fact .onLastDayOfTaxationYearEndingAfterAcquisition)) }
 
 def rule_ITC_202_4_NIL : Rule :=
   { id := "ITC-202-4-NIL",
@@ -2853,7 +2977,8 @@ def rule_ITC_202_4_NIL : Rule :=
     quote := "(i) where an amount in respect of the vehicle or aircraft is required by paragraph 6(1)(e) or subsection 15(1) of the Income Tax Act to be included in computing the income of an individual for a taxation year of the individual ending in that taxation year of the registrant, nil, and",
     formula := some (Expr.lit ⟨0, 1⟩),
     amounts := [("deemed tax when standby/shareholder benefit applies", ⟨0, 1⟩)],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-INDIVIDUAL", "ITC-123-TAXATION-YEAR", "ITC-123-REGISTRANT"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-INDIVIDUAL", "ITC-123-TAXATION-YEAR", "ITC-123-REGISTRANT"],
+    etaItcCond := some (.fact .itaS6_1eOrS15_1BenefitIncludedInIndivIncome) }
 
 def rule_ITC_202_5 : Rule :=
   { id := "ITC-202-5",
@@ -2870,7 +2995,8 @@ def rule_ITC_202_5 : Rule :=
     quote := "For the purpose of subsection (4), where at any time a registrant is deemed under section 203 to have made a taxable supply of a passenger vehicle or aircraft,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-REGISTRANT", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PASSENGER-VEHICLE", "ITC-123-TAX"] }
+    defLinks := ["ITC-123-REGISTRANT", "ITC-123-TAXABLE-SUPPLY", "ITC-123-PASSENGER-VEHICLE", "ITC-123-TAX"],
+    etaItcCond := some (.and (.fact .isRegistrant) (.fact .deemedUnderS203ToHaveMadeTaxableSupplyOfVehicleOrAircraft)) }
 
 def rule_ITC_225_1_1 : Rule :=
   { id := "ITC-225.1-1",
@@ -2884,7 +3010,8 @@ def rule_ITC_225_1_1 : Rule :=
     quote := "In this section, specified supply means a taxable supply other than (a) a supply by way of sale of real property or capital property;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-177-1E", "ITC-177-1.2", "ITC-123-TAXABLE-SUPPLY", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-REAL-PROPERTY", "ITC-123-CAPITAL-PROPERTY"] }
+    defLinks := ["ITC-177-1E", "ITC-177-1.2", "ITC-123-TAXABLE-SUPPLY", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-REAL-PROPERTY", "ITC-123-CAPITAL-PROPERTY"],
+    etaItcCond := some (.and (.and (.and (.and (.fact .isTaxableSupply) (.not (.fact .isSaleOfRealOrCapitalProperty))) (.not (.fact .isDeemedSupplyUnderS175_1Or181_1Or183_5To6))) (.not (.fact .isSupplyUnderS172_2OrS173_1))) (.not (.fact .isAgentDeemedSupplyUnderS177_1Or1_2))) }
 
 def rule_ITC_225_1_2 : Rule :=
   { id := "ITC-225.1-2",
@@ -2900,7 +3027,8 @@ def rule_ITC_225_1_2 : Rule :=
     quote := "Subject to subsection (7), the net tax for a particular reporting period of a charity that is a registrant is equal to the positive or negative amount determined by the formula A - B",
     formula := some (Expr.sub (Expr.add (Expr.add (Expr.add (Expr.rate ⟨60, 100⟩ (Expr.var "charitySpecSupplyTax")) (Expr.var "charityFullTaxB")) (Expr.add (Expr.var "charityMistakenTaxB1") (Expr.var "charityRecaptureC"))) (Expr.var "charityAdd238_1D")) (Expr.add (Expr.add (Expr.add (Expr.var "charityCapitalRealItcsA") (Expr.rate ⟨60, 100⟩ (Expr.var "charitySpecDedB"))) (Expr.add (Expr.rate ⟨60, 100⟩ (Expr.var "charitySpecDedB1")) (Expr.var "charityFull232_1DedB2"))) (Expr.add (Expr.var "charityCapitalRealDedC") (Expr.var "charityPriorNon225_1ItcsD")))),
     amounts := [("charity specified-supply remittance rate", ⟨60, 100⟩)],
-    defLinks := ["ITC-177-1E", "ITC-177-1.2", "ITC-180", "ITC-123-REPORTING-PERIOD", "ITC-123-CHARITY", "ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-225.1-1", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-REAL-PROPERTY", "ITC-123-PERSON", "ITC-123-PERSONAL-PROPERTY", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-IMPROVEMENT", "ITC-123-PROPERTY"] }
+    defLinks := ["ITC-177-1E", "ITC-177-1.2", "ITC-180", "ITC-123-REPORTING-PERIOD", "ITC-123-CHARITY", "ITC-123-REGISTRANT", "ITC-123-AMOUNT", "ITC-123-TAX", "ITC-225.1-1", "ITC-123-SUPPLY", "ITC-123-SALE", "ITC-123-CAPITAL-PROPERTY", "ITC-123-REAL-PROPERTY", "ITC-123-PERSON", "ITC-123-PERSONAL-PROPERTY", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-IMPROVEMENT", "ITC-123-PROPERTY"],
+    etaItcCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .isCharity)) (.not (.fact .charityDesignatedUnderS178_7))) (.not (.fact .charityS225_1_6OptOutElectionInEffect))) }
 
 def rule_ITC_225_1_3 : Rule :=
   { id := "ITC-225.1-3",
@@ -2916,7 +3044,8 @@ def rule_ITC_225_1_3 : Rule :=
     quote := "An amount shall not be included in determining a total under the description of A in subsection (2) for a reporting period of a charity to the extent that that amount was included in that total for a preceding reporting period of the charity.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-REPORTING-PERIOD", "ITC-123-CHARITY"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-REPORTING-PERIOD", "ITC-123-CHARITY"],
+    etaItcCond := some (.and (.fact .isCharity) (.fact .amountAlreadyIncludedInS225_1_2AForPrecedingPeriod)) }
 
 def rule_ITC_225_1_4 : Rule :=
   { id := "ITC-225.1-4",
@@ -2932,7 +3061,8 @@ def rule_ITC_225_1_4 : Rule :=
     quote := "An amount shall not be included in the total for B in the formula set out in subsection (2) for a particular reporting period of a charity to the extent that the amount was claimed or included as an input tax credit or deduction",
     formula := none,
     amounts := [("pre-limitation error-report threshold (months)", ⟨3, 1⟩)],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-REPORTING-PERIOD", "ITC-123-CHARITY", "ITC-123-MINISTER", "ITC-123-MONTH"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-REPORTING-PERIOD", "ITC-123-CHARITY", "ITC-123-MINISTER", "ITC-123-MONTH"],
+    etaItcCond := some (.and (.and (.fact .isCharity) (.fact .amountAlreadyClaimedInS225_1_2BForPrecedingPeriod)) (.not (.and (.fact .priorDisentitlementSolelyForS169_4BeforeFiling) (.or (.not (.fact .claimingWithoutMinisterialDisallowance)) (.and (.fact .reportedPriorErrorInWritingAtOrBeforeFiling) (.or (.fact .reportedAtLeast3MonthsBeforeS298_1Expiry) (.fact .paidAmountAndInterestAtOrBeforeFiling))))))) }
 
 def rule_ITC_225_1_4_1 : Rule :=
   { id := "ITC-225.1-4.1",
@@ -2948,7 +3078,8 @@ def rule_ITC_225_1_4_1 : Rule :=
     quote := "An amount is not to be included in the total for B in the formula set out in subsection (2) for a reporting period of a charity to the extent that, before the end of the period, the amount",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-REPORTING-PERIOD", "ITC-123-CHARITY", "ITC-123-CREDIT-NOTE", "ITC-123-DEBIT-NOTE"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-REPORTING-PERIOD", "ITC-123-CHARITY", "ITC-123-CREDIT-NOTE", "ITC-123-DEBIT-NOTE"],
+    etaItcCond := some (.and (.fact .isCharity) (.or (.fact .includedInS232_3CreditOrDebitNoteBeforePeriodEnd) (.fact .otherwiseRebatedRefundedRemittedOrRecoveredBeforePeriodEnd))) }
 
 def rule_ITC_225_1_5 : Rule :=
   { id := "ITC-225.1-5",
@@ -2980,7 +3111,8 @@ def rule_ITC_225_1_6 : Rule :=
     quote := "Where a charity that makes supplies outside Canada, or zero-rated supplies, in the ordinary course of a business or all or substantially all of whose supplies are taxable supplies elects not to determine its net tax in accordance with subsection (2),",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-CHARITY", "ITC-123-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-BUSINESS", "ITC-123-TAXABLE-SUPPLY", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-CHARITY", "ITC-123-SUPPLY", "ITC-123-ZERO-RATED", "ITC-123-BUSINESS", "ITC-123-TAXABLE-SUPPLY", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.fact .isCharity) (.or (.fact .makesSuppliesOutsideCanadaOrZeroRatedInOrdinaryBusiness) (.fact .substantiallyAllSuppliesAreTaxableSupplies))) }
 
 def rule_ITC_225_1_7 : Rule :=
   { id := "ITC-225.1-7",
@@ -2994,7 +3126,8 @@ def rule_ITC_225_1_7 : Rule :=
     quote := "An election under subsection (6) by a charity shall (a) be filed in prescribed manner with the Minister in prescribed form containing prescribed information;",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-CHARITY", "ITC-123-PRESCRIBED", "ITC-123-MINISTER", "ITC-123-REPORTING-PERIOD", "ITC-123-FISCAL-YEAR", "ITC-123-FISCAL-QUARTER"] }
+    defLinks := ["ITC-123-CHARITY", "ITC-123-PRESCRIBED", "ITC-123-MINISTER", "ITC-123-REPORTING-PERIOD", "ITC-123-FISCAL-YEAR", "ITC-123-FISCAL-QUARTER"],
+    etaItcCond := some (.and (.fact .isCharity) (.fact .makesS225_1_6OptOutElection)) }
 
 def rule_ITC_225_1_8 : Rule :=
   { id := "ITC-225.1-8",
@@ -3008,7 +3141,8 @@ def rule_ITC_225_1_8 : Rule :=
     quote := "An election under subsection (6) by a charity may be revoked, effective on the first day of a reporting period of the charity, provided that that day is not earlier than one year after the election became effective",
     formula := none,
     amounts := [("minimum opt-out election duration (years)", ⟨1, 1⟩)],
-    defLinks := ["ITC-123-CHARITY", "ITC-123-REPORTING-PERIOD", "ITC-123-PRESCRIBED", "ITC-123-MINISTER"] }
+    defLinks := ["ITC-123-CHARITY", "ITC-123-REPORTING-PERIOD", "ITC-123-PRESCRIBED", "ITC-123-MINISTER"],
+    etaItcCond := some (.and (.and (.and (.fact .isCharity) (.fact .charityS225_1_6OptOutElectionInEffect)) (.completedYearsGe 1)) (.fact .filesPrescribedRevocationNoticeByLastPeriodReturnDueDate)) }
 
 def rule_ITC_225_1_9 : Rule :=
   { id := "ITC-225.1-9",
@@ -3024,7 +3158,8 @@ def rule_ITC_225_1_9 : Rule :=
     quote := "Where an election under subsection (6) by a charity becomes effective on a day, an amount (a) that is an input tax credit of the charity,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-CHARITY", "ITC-123-AMOUNT", "ITC-225.1-1", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-CHARITY", "ITC-123-AMOUNT", "ITC-225.1-1", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.and (.fact .charityS225_1_6OptOutElectionBecomesEffective) (.fact .unclaimedPreElectionItcOrSpecifiedSupplyDeduction)) (.not (.fact .entitledToIncludeInS225_1_2BForPreElectionPeriod))) }
 
 def rule_ITC_225_1_10 : Rule :=
   { id := "ITC-225.1-10",
@@ -3040,7 +3175,8 @@ def rule_ITC_225_1_10 : Rule :=
     quote := "any input tax credit that the charity is entitled to claim in a return for that reporting period may be determined in accordance with Part V.1 of the Streamlined Accounting (GST/HST) Regulations",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-CHARITY", "ITC-123-PRESCRIBED", "ITC-123-REPORTING-PERIOD"] }
+    defLinks := ["ITC-123-CHARITY", "ITC-123-PRESCRIBED", "ITC-123-REPORTING-PERIOD"],
+    etaItcCond := some (.and (.fact .isCharity) (.fact .isPrescribedPersonForS259_12DuringPeriod)) }
 
 def rule_ITC_225_1_11 : Rule :=
   { id := "ITC-225.1-11",
@@ -3063,7 +3199,8 @@ def rule_ITC_225_1_11 : Rule :=
     quote := "This section does not apply to a charity that is designated under section 178.7.",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-CHARITY"] }
+    defLinks := ["ITC-123-CHARITY"],
+    etaItcCond := some (.and (.fact .isCharity) (.fact .charityDesignatedUnderS178_7)) }
 
 def rule_ITC_225_2_1 : Rule :=
   { id := "ITC-225.2-1",
@@ -3077,7 +3214,8 @@ def rule_ITC_225_2_1 : Rule :=
     quote := "For the purposes of this Part, a financial institution is a selected listed financial institution throughout a reporting period in a fiscal year that ends in a taxation year of the financial institution if",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-FI", "ITC-123-REPORTING-PERIOD", "ITC-123-FISCAL-YEAR", "ITC-123-TAXATION-YEAR", "ITC-123-LFI", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-123-FI", "ITC-123-REPORTING-PERIOD", "ITC-123-FISCAL-YEAR", "ITC-123-TAXATION-YEAR", "ITC-123-LFI", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.and (.fact .isLfiS149_1aItoXDuringTaxationYear) (.fact .isPrescribedFiThroughoutReportingPeriod)) }
 
 def rule_ITC_225_2_2 : Rule :=
   { id := "ITC-225.2-2",
@@ -3091,7 +3229,8 @@ def rule_ITC_225_2_2 : Rule :=
     quote := "the financial institution shall add all positive amounts, and may deduct all negative amounts, each of which is determined, for a participating province, by the formula [(A - B) × C × (D/E)] - F + G",
     formula := some (Expr.add (Expr.sub (Expr.mul (Expr.mul (Expr.sub (Expr.var "slfiFedTaxA") (Expr.var "slfiFedItcsB")) (Expr.var "slfiProvPctC")) (Expr.rate ⟨20, 1⟩ (Expr.var "slfiProvRateD"))) (Expr.var "slfiProvTaxF")) (Expr.var "slfiPrescribedG")),
     amounts := [("F prior-period lookback window (years)", ⟨2, 1⟩)],
-    defLinks := ["ITC-123-REPORTING-PERIOD", "ITC-123-FISCAL-YEAR", "ITC-123-TAXATION-YEAR", "ITC-123-SLFI", "ITC-123-PRESCRIBED", "ITC-123-FI", "ITC-123-AMOUNT", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-EMPLOYEE", "ITC-123-FINANCIAL-SERVICE", "ITC-123-TAX-RATE"] }
+    defLinks := ["ITC-123-REPORTING-PERIOD", "ITC-123-FISCAL-YEAR", "ITC-123-TAXATION-YEAR", "ITC-123-SLFI", "ITC-123-PRESCRIBED", "ITC-123-FI", "ITC-123-AMOUNT", "ITC-123-PARTICIPATING-PROV", "ITC-123-TAX", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-EMPLOYEE", "ITC-123-FINANCIAL-SERVICE", "ITC-123-TAX-RATE"],
+    etaItcCond := some (.fact .isSlfiOfPrescribedClass) }
 
 def rule_ITC_225_2_3 : Rule :=
   { id := "ITC-225.2-3",
@@ -3107,7 +3246,8 @@ def rule_ITC_225_2_3 : Rule :=
     quote := "In determining an amount that a selected listed financial institution is required to add or may deduct under subsection (2) in determining its net tax,",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-AMOUNT", "ITC-123-SLFI", "ITC-123-TAX", "ITC-123-FI", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-SUPPLY", "ITC-141.01-1"] }
+    defLinks := ["ITC-123-AMOUNT", "ITC-123-SLFI", "ITC-123-TAX", "ITC-123-FI", "ITC-123-PROPERTY", "ITC-123-SERVICE", "ITC-123-IMPORT", "ITC-123-PARTICIPATING-PROV", "ITC-123-SUPPLY", "ITC-141.01-1"],
+    etaItcCond := some (.fact .determiningS225_2_2SamAdjustmentOfSlfi) }
 
 def rule_ITC_225_2_4 : Rule :=
   { id := "ITC-225.2-4",
@@ -3121,7 +3261,8 @@ def rule_ITC_225_2_4 : Rule :=
     quote := "the financial institution may make an election, in prescribed form containing prescribed information, to have paragraph (c) of the description of A in subsection (2) apply",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-PERSON", "ITC-123-PRESCRIBED", "ITC-123-SLFI", "ITC-123-FI", "ITC-123-SUPPLY"] }
+    defLinks := ["ITC-123-PERSON", "ITC-123-PRESCRIBED", "ITC-123-SLFI", "ITC-123-FI", "ITC-123-SUPPLY"],
+    etaItcCond := some (.and (.and (.and (.fact .isSlfi) (.not (.fact .otherPersonIsPrescribedPersonOrClassForS225_2_4))) (.fact .jointS150ElectionInEffectWithOtherPerson)) (.fact .s225_2_4ElectionInPrescribedForm)) }
 
 def rule_ITC_225_2_6 : Rule :=
   { id := "ITC-225.2-6",
@@ -3135,7 +3276,8 @@ def rule_ITC_225_2_6 : Rule :=
     quote := "An election made under subsection (4) by a selected listed financial institution in respect of supplies made by a person to the financial institution shall be effective for the period beginning on the day specified in the election and ending on the earliest of",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-SLFI", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-FI", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-123-SLFI", "ITC-123-SUPPLY", "ITC-123-PERSON", "ITC-123-FI", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.fact .s225_2_4ElectionMadeBySlfi) }
 
 def rule_ITC_225_2_6_1 : Rule :=
   { id := "ITC-225.2-6.1",
@@ -3149,7 +3291,8 @@ def rule_ITC_225_2_6_1 : Rule :=
     quote := "A selected listed financial institution that has made an election under subsection (4) may revoke the election, in prescribed form containing prescribed information, effective on the day specified in the revocation, which day is at least 365 days after the day on which the election becomes effective.",
     formula := none,
     amounts := [("minimum s. 225.2(4) election duration (days)", ⟨365, 1⟩)],
-    defLinks := ["ITC-123-SLFI", "ITC-123-PRESCRIBED"] }
+    defLinks := ["ITC-123-SLFI", "ITC-123-PRESCRIBED"],
+    etaItcCond := some (.and (.and (.fact .s225_2_4ElectionMadeBySlfi) (.fact .s225_2_6_1RevocationInPrescribedForm)) (.daysGe 365)) }
 
 def rule_ITC_225_2_6_2 : Rule :=
   { id := "ITC-225.2-6.2",
@@ -3163,7 +3306,8 @@ def rule_ITC_225_2_6_2 : Rule :=
     quote := "the particular financial institution shall, in a manner satisfactory to the Minister, (a) notify the other financial institution of the election and of the day it becomes effective",
     formula := none,
     amounts := [],
-    defLinks := ["ITC-123-SLFI", "ITC-123-SUPPLY", "ITC-123-FI", "ITC-123-MINISTER"] }
+    defLinks := ["ITC-123-SLFI", "ITC-123-SUPPLY", "ITC-123-FI", "ITC-123-MINISTER"],
+    etaItcCond := some (.and (.fact .s225_2_4ElectionMadeBySlfi) (.fact .suppliesMadeByAnotherSlfi)) }
 
 def rule_ITC_225_2_7 : Rule :=
   { id := "ITC-225.2-7",
@@ -3349,6 +3493,608 @@ theorem combo_s175_le_general_itc : amountLe (reimbursementTax (d 500) (pct 50) 
 theorem combo_s174_recovers_exact_gst : amountEq (allowanceTaxGst (d 1050)) (d 50) = true := by decide
 theorem combo_s225_1_2_charity_retains_40pct : amountEq (amountAdd (charityNetTax (d 10000) (d 0) (d 0) (d 0) (d 0) (d 0) (d 0) (d 0) (d 0) (d 0) (d 0)) (d 4000)) (d 10000) = true := by decide
 theorem combo_s225_2_2_reproduces_prov_hst : amountEq (slfiSamAdjustment (d 5000) (d 0) (pct 100) (pct 8) (d 0) (d 0)) (d 8000) = true := by decide
+
+theorem cond_etaitc_123_btc_a_pos_1 : (rule_ITC_123_BTC_A.etaItcCond.map (evalEtaItcCond { facts := [.computingBasicTaxContentOfProperty] })) = some true := by decide
+theorem cond_etaitc_123_btc_a_neg_1 : (rule_ITC_123_BTC_A.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_btc_a_neg_2 : (rule_ITC_123_BTC_A.etaItcCond.map (evalEtaItcCond { facts := [.computingBasicTaxContentOfProperty, .propertyBroughtIntoParticipatingProvinceUnderS220_05] })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_5_pos_1 : (rule_ITC_123_BTC_SLFI_5.etaItcCond.map (evalEtaItcCond { facts := [.isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200800 })) = some true := by decide
+theorem cond_etaitc_123_btc_slfi_5_pos_2 : (rule_ITC_123_BTC_SLFI_5.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200801 })) = some true := by decide
+theorem cond_etaitc_123_btc_slfi_5_neg_1 : (rule_ITC_123_BTC_SLFI_5.etaItcCond.map (evalEtaItcCond { yyyymm := 200800 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_5_neg_2 : (rule_ITC_123_BTC_SLFI_5.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200800 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_5_neg_3 : (rule_ITC_123_BTC_SLFI_5.etaItcCond.map (evalEtaItcCond { facts := [.isSlfiWhenTaxBecameOrWouldBecomePayable, .taxExemptUnderOtherActOrLaw], yyyymm := 200800 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_6_pos_1 : (rule_ITC_123_BTC_SLFI_6.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200607 })) = some true := by decide
+theorem cond_etaitc_123_btc_slfi_6_pos_2 : (rule_ITC_123_BTC_SLFI_6.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200800 })) = some true := by decide
+theorem cond_etaitc_123_btc_slfi_6_neg_1 : (rule_ITC_123_BTC_SLFI_6.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod], yyyymm := 200607 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_6_neg_2 : (rule_ITC_123_BTC_SLFI_6.etaItcCond.map (evalEtaItcCond { facts := [.isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200607 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_6_neg_3 : (rule_ITC_123_BTC_SLFI_6.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200606 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_6_neg_4 : (rule_ITC_123_BTC_SLFI_6.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200801 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_6_neg_5 : (rule_ITC_123_BTC_SLFI_6.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable, .taxExemptUnderOtherActOrLaw], yyyymm := 200607 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_7_pos_1 : (rule_ITC_123_BTC_SLFI_7.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200606 })) = some true := by decide
+theorem cond_etaitc_123_btc_slfi_7_neg_1 : (rule_ITC_123_BTC_SLFI_7.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod], yyyymm := 200606 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_7_neg_2 : (rule_ITC_123_BTC_SLFI_7.etaItcCond.map (evalEtaItcCond { facts := [.isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200606 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_7_neg_3 : (rule_ITC_123_BTC_SLFI_7.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable], yyyymm := 200607 })) = some false := by decide
+theorem cond_etaitc_123_btc_slfi_7_neg_4 : (rule_ITC_123_BTC_SLFI_7.etaItcCond.map (evalEtaItcCond { facts := [.includedInS225_2_2AForSlfiPeriod, .isSlfiWhenTaxBecameOrWouldBecomePayable, .taxExemptUnderOtherActOrLaw], yyyymm := 200606 })) = some false := by decide
+theorem cond_etaitc_123_btc_b_pos_1 : (rule_ITC_123_BTC_B.etaItcCond.map (evalEtaItcCond { facts := [.computingBasicTaxContentOfProperty, .propertyBroughtIntoParticipatingProvinceUnderS220_05] })) = some true := by decide
+theorem cond_etaitc_123_btc_b_neg_1 : (rule_ITC_123_BTC_B.etaItcCond.map (evalEtaItcCond { facts := [.computingBasicTaxContentOfProperty] })) = some false := by decide
+theorem cond_etaitc_123_btc_b_neg_2 : (rule_ITC_123_BTC_B.etaItcCond.map (evalEtaItcCond { facts := [.propertyBroughtIntoParticipatingProvinceUnderS220_05] })) = some false := by decide
+theorem cond_etaitc_123_business_pos_1 : (rule_ITC_123_BUSINESS.etaItcCond.map (evalEtaItcCond { facts := [.isProfessionCallingTradeManufactureOrUndertaking] })) = some true := by decide
+theorem cond_etaitc_123_business_pos_2 : (rule_ITC_123_BUSINESS.etaItcCond.map (evalEtaItcCond { facts := [.isRegularOrContinuousLeaseLicenceActivity] })) = some true := by decide
+theorem cond_etaitc_123_business_neg_1 : (rule_ITC_123_BUSINESS.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_business_neg_2 : (rule_ITC_123_BUSINESS.etaItcCond.map (evalEtaItcCond { facts := [.isOfficeOrEmployment, .isProfessionCallingTradeManufactureOrUndertaking] })) = some false := by decide
+theorem cond_etaitc_123_capital_property_pos_1 : (rule_ITC_123_CAPITAL_PROPERTY.etaItcCond.map (evalEtaItcCond { facts := [.isOrWouldBeItaCapitalProperty] })) = some true := by decide
+theorem cond_etaitc_123_capital_property_neg_1 : (rule_ITC_123_CAPITAL_PROPERTY.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_capital_property_neg_2 : (rule_ITC_123_CAPITAL_PROPERTY.etaItcCond.map (evalEtaItcCond { facts := [.isItaRegSchIIClass12_14_14_1Or44, .isOrWouldBeItaCapitalProperty] })) = some false := by decide
+theorem cond_etaitc_123_charity_pos_1 : (rule_ITC_123_CHARITY.etaItcCond.map (evalEtaItcCond { facts := [.isItaRegisteredCaaa] })) = some true := by decide
+theorem cond_etaitc_123_charity_pos_2 : (rule_ITC_123_CHARITY.etaItcCond.map (evalEtaItcCond { facts := [.isItaRegisteredCharity] })) = some true := by decide
+theorem cond_etaitc_123_charity_neg_1 : (rule_ITC_123_CHARITY.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_charity_neg_2 : (rule_ITC_123_CHARITY.etaItcCond.map (evalEtaItcCond { facts := [.isItaRegisteredCaaa, .isPublicInstitution] })) = some false := by decide
+theorem cond_etaitc_123_commercial_activity_pos_1 : (rule_ITC_123_COMMERCIAL_ACTIVITY.etaItcCond.map (evalEtaItcCond { facts := [.isAdventureOrConcernInNatureOfTrade] })) = some true := by decide
+theorem cond_etaitc_123_commercial_activity_pos_2 : (rule_ITC_123_COMMERCIAL_ACTIVITY.etaItcCond.map (evalEtaItcCond { facts := [.isBusinessCarriedOnByPerson] })) = some true := by decide
+theorem cond_etaitc_123_commercial_activity_pos_3 : (rule_ITC_123_COMMERCIAL_ACTIVITY.etaItcCond.map (evalEtaItcCond { facts := [.involvesMakingExemptSupplies, .isAdventureOrConcernInNatureOfTrade, .isBusinessCarriedOnByPerson, .isSupplyOfPersonsRealProperty] })) = some true := by decide
+theorem cond_etaitc_123_commercial_activity_neg_1 : (rule_ITC_123_COMMERCIAL_ACTIVITY.etaItcCond.map (evalEtaItcCond { facts := [.isExemptSupply, .isSupplyOfPersonsRealProperty] })) = some false := by decide
+theorem cond_etaitc_123_commercial_activity_neg_2 : (rule_ITC_123_COMMERCIAL_ACTIVITY.etaItcCond.map (evalEtaItcCond { facts := [.involvesMakingExemptSupplies, .isAdventureOrConcernInNatureOfTrade] })) = some false := by decide
+theorem cond_etaitc_123_commercial_activity_neg_3 : (rule_ITC_123_COMMERCIAL_ACTIVITY.etaItcCond.map (evalEtaItcCond { facts := [.involvesMakingExemptSupplies, .isBusinessCarriedOnByPerson] })) = some false := by decide
+theorem cond_etaitc_123_commercial_activity_neg_4 : (rule_ITC_123_COMMERCIAL_ACTIVITY.etaItcCond.map (evalEtaItcCond { facts := [.isAdventureOrConcernInNatureOfTrade, .isNoReopByIndividualPersonalTrustOrAllIndivPartnership] })) = some false := by decide
+theorem cond_etaitc_123_commercial_activity_neg_5 : (rule_ITC_123_COMMERCIAL_ACTIVITY.etaItcCond.map (evalEtaItcCond { facts := [.isBusinessCarriedOnByPerson, .isNoReopByIndividualPersonalTrustOrAllIndivPartnership] })) = some false := by decide
+theorem cond_etaitc_123_commercial_service_pos_1 : (rule_ITC_123_COMMERCIAL_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isServiceInRespectOfTpp] })) = some true := by decide
+theorem cond_etaitc_123_commercial_service_neg_1 : (rule_ITC_123_COMMERCIAL_SERVICE.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_commercial_service_neg_2 : (rule_ITC_123_COMMERCIAL_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isServiceInRespectOfTpp, .isShippingServiceSuppliedByCarrier] })) = some false := by decide
+theorem cond_etaitc_123_commercial_service_neg_3 : (rule_ITC_123_COMMERCIAL_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialService, .isServiceInRespectOfTpp] })) = some false := by decide
+theorem cond_etaitc_123_commercial_service_neg_4 : (rule_ITC_123_COMMERCIAL_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isServiceForMiningActivityS188_2InCanada, .isServiceInRespectOfTpp] })) = some false := by decide
+theorem cond_etaitc_123_employee_pos_1 : (rule_ITC_123_EMPLOYEE.etaItcCond.map (evalEtaItcCond { facts := [.isEmployee] })) = some true := by decide
+theorem cond_etaitc_123_employee_pos_2 : (rule_ITC_123_EMPLOYEE.etaItcCond.map (evalEtaItcCond { facts := [.isOfficer] })) = some true := by decide
+theorem cond_etaitc_123_employee_neg_1 : (rule_ITC_123_EMPLOYEE.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_employer_pos_1 : (rule_ITC_123_EMPLOYER.etaItcCond.map (evalEtaItcCond { facts := [.isInRelationToOfficer, .paysRemunerationToOfficer] })) = some true := by decide
+theorem cond_etaitc_123_employer_neg_1 : (rule_ITC_123_EMPLOYER.etaItcCond.map (evalEtaItcCond { facts := [.isInRelationToOfficer] })) = some false := by decide
+theorem cond_etaitc_123_employer_neg_2 : (rule_ITC_123_EMPLOYER.etaItcCond.map (evalEtaItcCond { facts := [.paysRemunerationToOfficer] })) = some false := by decide
+theorem cond_etaitc_123_exclusive_pos_1 : (rule_ITC_123_EXCLUSIVE.etaItcCond.map (evalEtaItcCond { facts := [.allOrSubstantiallyAllConsumptionUseOrSupply] })) = some true := by decide
+theorem cond_etaitc_123_exclusive_pos_2 : (rule_ITC_123_EXCLUSIVE.etaItcCond.map (evalEtaItcCond { facts := [.allConsumptionUseOrSupply, .isFinancialInstitution] })) = some true := by decide
+theorem cond_etaitc_123_exclusive_neg_1 : (rule_ITC_123_EXCLUSIVE.etaItcCond.map (evalEtaItcCond { facts := [.allConsumptionUseOrSupply] })) = some false := by decide
+theorem cond_etaitc_123_exclusive_neg_2 : (rule_ITC_123_EXCLUSIVE.etaItcCond.map (evalEtaItcCond { facts := [.allOrSubstantiallyAllConsumptionUseOrSupply, .isFinancialInstitution] })) = some false := by decide
+theorem cond_etaitc_123_financial_service_pos_1 : (rule_ITC_123_FINANCIAL_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isListedFinancialActivityParasAToM] })) = some true := by decide
+theorem cond_etaitc_123_financial_service_neg_1 : (rule_ITC_123_FINANCIAL_SERVICE.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_financial_service_neg_2 : (rule_ITC_123_FINANCIAL_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isExcludedFinancialActivityParasNToT, .isListedFinancialActivityParasAToM] })) = some false := by decide
+theorem cond_etaitc_123_insurance_policy_pos_1 : (rule_ITC_123_INSURANCE_POLICY.etaItcCond.map (evalEtaItcCond { facts := [.isInsuranceContractIssuedByInsurer] })) = some true := by decide
+theorem cond_etaitc_123_insurance_policy_pos_2 : (rule_ITC_123_INSURANCE_POLICY.etaItcCond.map (evalEtaItcCond { facts := [.isAccidentAndSicknessInsuranceContract] })) = some true := by decide
+theorem cond_etaitc_123_insurance_policy_pos_3 : (rule_ITC_123_INSURANCE_POLICY.etaItcCond.map (evalEtaItcCond { facts := [.isConstructionBidPerformanceMaintenanceOrPaymentBond] })) = some true := by decide
+theorem cond_etaitc_123_insurance_policy_neg_1 : (rule_ITC_123_INSURANCE_POLICY.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_insurance_policy_neg_2 : (rule_ITC_123_INSURANCE_POLICY.etaItcCond.map (evalEtaItcCond { facts := [.isInsuranceContractIssuedByInsurer, .isTangiblePropertyWarrantyToNonReseller] })) = some false := by decide
+theorem cond_etaitc_123_npo_pos_1 : (rule_ITC_123_NPO.etaItcCond.map (evalEtaItcCond { facts := [.organizedAndOperatedSolelyForNonProfitPurpose] })) = some true := by decide
+theorem cond_etaitc_123_npo_pos_2 : (rule_ITC_123_NPO.etaItcCond.map (evalEtaItcCond { facts := [.incomePayableOrAvailableForPersonalBenefitOfMember, .memberIsCanadianAmateurAthleticsPromotionClub, .organizedAndOperatedSolelyForNonProfitPurpose] })) = some true := by decide
+theorem cond_etaitc_123_npo_neg_1 : (rule_ITC_123_NPO.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_npo_neg_2 : (rule_ITC_123_NPO.etaItcCond.map (evalEtaItcCond { facts := [.incomePayableOrAvailableForPersonalBenefitOfMember, .organizedAndOperatedSolelyForNonProfitPurpose] })) = some false := by decide
+theorem cond_etaitc_123_npo_neg_3 : (rule_ITC_123_NPO.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualEstateTrustCharityPublicInstMunicipalityOrGov, .organizedAndOperatedSolelyForNonProfitPurpose] })) = some false := by decide
+theorem cond_etaitc_123_office_pos_1 : (rule_ITC_123_OFFICE.etaItcCond.map (evalEtaItcCond { facts := [.entitledToItaIncludedIncomeOrBusinessIncome, .isItaS248_1Office] })) = some true := by decide
+theorem cond_etaitc_123_office_pos_2 : (rule_ITC_123_OFFICE.etaItcCond.map (evalEtaItcCond { facts := [.isItaS248_1Office, .isTrustTrusteeOrDeceasedPersonalRep] })) = some true := by decide
+theorem cond_etaitc_123_office_neg_1 : (rule_ITC_123_OFFICE.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_office_neg_2 : (rule_ITC_123_OFFICE.etaItcCond.map (evalEtaItcCond { facts := [.isItaS248_1Office, .isTrusteeInBankruptcy] })) = some false := by decide
+theorem cond_etaitc_123_office_neg_3 : (rule_ITC_123_OFFICE.etaItcCond.map (evalEtaItcCond { facts := [.isItaS248_1Office, .isReceiverIncludingS266_1] })) = some false := by decide
+theorem cond_etaitc_123_office_neg_4 : (rule_ITC_123_OFFICE.etaItcCond.map (evalEtaItcCond { facts := [.entitledToItaIncludedIncomeOrBusinessIncome, .isItaS248_1Office, .isTrustTrusteeOrDeceasedPersonalRep] })) = some false := by decide
+theorem cond_etaitc_123_property_pos_1 : (rule_ITC_123_PROPERTY.etaItcCond.map (evalEtaItcCond { facts := [.isRealPersonalTangibleIntangibleRightShareOrChoseInAction] })) = some true := by decide
+theorem cond_etaitc_123_property_neg_1 : (rule_ITC_123_PROPERTY.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_property_neg_2 : (rule_ITC_123_PROPERTY.etaItcCond.map (evalEtaItcCond { facts := [.isMoney, .isRealPersonalTangibleIntangibleRightShareOrChoseInAction] })) = some false := by decide
+theorem cond_etaitc_123_real_property_pos_1 : (rule_ITC_123_REAL_PROPERTY.etaItcCond.map (evalEtaItcCond { facts := [.isNonQuebecCanadianLandEstateOrInterestInRealProperty] })) = some true := by decide
+theorem cond_etaitc_123_real_property_pos_2 : (rule_ITC_123_REAL_PROPERTY.etaItcCond.map (evalEtaItcCond { facts := [.isMobileOrFloatingHomeOrInterestTherein] })) = some true := by decide
+theorem cond_etaitc_123_real_property_pos_3 : (rule_ITC_123_REAL_PROPERTY.etaItcCond.map (evalEtaItcCond { facts := [.isQuebecImmovablePropertyOrLease] })) = some true := by decide
+theorem cond_etaitc_123_real_property_neg_1 : (rule_ITC_123_REAL_PROPERTY.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_residential_complex_pos_1 : (rule_ITC_123_RESIDENTIAL_COMPLEX.etaItcCond.map (evalEtaItcCond { facts := [.isSeparateParcelResidentialUnit], days := 59 })) = some true := by decide
+theorem cond_etaitc_123_residential_complex_pos_2 : (rule_ITC_123_RESIDENTIAL_COMPLEX.etaItcCond.map (evalEtaItcCond { facts := [.isBuildingPartWithResidentialUnits, .isHotelMotelInnBoardingOrLodgingPremises], days := 59 })) = some true := by decide
+theorem cond_etaitc_123_residential_complex_pos_3 : (rule_ITC_123_RESIDENTIAL_COMPLEX.etaItcCond.map (evalEtaItcCond { facts := [.isFloatingHome, .substantiallyAllLeasesProvideShortTermPossession], days := 59 })) = some true := by decide
+theorem cond_etaitc_123_residential_complex_pos_4 : (rule_ITC_123_RESIDENTIAL_COMPLEX.etaItcCond.map (evalEtaItcCond { facts := [.isBuildingPartWithResidentialUnits, .substantiallyAllLeasesProvideShortTermPossession], days := 59 })) = some true := by decide
+theorem cond_etaitc_123_residential_complex_pos_5 : (rule_ITC_123_RESIDENTIAL_COMPLEX.etaItcCond.map (evalEtaItcCond { facts := [.isHotelMotelInnBoardingOrLodgingPremises, .isIndividualOwnedPrimaryResidenceBuilding, .substantiallyAllLeasesProvideShortTermPossession], days := 59 })) = some true := by decide
+theorem cond_etaitc_123_residential_complex_pos_6 : (rule_ITC_123_RESIDENTIAL_COMPLEX.etaItcCond.map (evalEtaItcCond { facts := [.isHotelMotelInnBoardingOrLodgingPremises, .isMobileHome, .substantiallyAllLeasesProvideShortTermPossession], days := 60 })) = some true := by decide
+theorem cond_etaitc_123_residential_complex_neg_1 : (rule_ITC_123_RESIDENTIAL_COMPLEX.etaItcCond.map (evalEtaItcCond { facts := [.isHotelMotelInnBoardingOrLodgingPremises, .substantiallyAllLeasesProvideShortTermPossession], days := 60 })) = some false := by decide
+theorem cond_etaitc_123_residential_complex_neg_2 : (rule_ITC_123_RESIDENTIAL_COMPLEX.etaItcCond.map (evalEtaItcCond { facts := [.isBuildingPartWithResidentialUnits, .isHotelMotelInnBoardingOrLodgingPremises, .substantiallyAllLeasesProvideShortTermPossession], days := 59 })) = some false := by decide
+theorem cond_etaitc_123_service_pos_1 : (rule_ITC_123_SERVICE.etaItcCond.map (evalEtaItcCond {})) = some true := by decide
+theorem cond_etaitc_123_service_neg_1 : (rule_ITC_123_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isMoney] })) = some false := by decide
+theorem cond_etaitc_123_service_neg_2 : (rule_ITC_123_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isEmployeeSupplyToEmployerInOfficeOrEmployment] })) = some false := by decide
+theorem cond_etaitc_123_service_neg_3 : (rule_ITC_123_SERVICE.etaItcCond.map (evalEtaItcCond { facts := [.isProperty] })) = some false := by decide
+theorem cond_etaitc_123_taxi_business_pos_1 : (rule_ITC_123_TAXI_BUSINESS.etaItcCond.map (evalEtaItcCond { facts := [.isPlatformArrangedAutomobilePassengerTransportInCanada] })) = some true := by decide
+theorem cond_etaitc_123_taxi_business_pos_2 : (rule_ITC_123_TAXI_BUSINESS.etaItcCond.map (evalEtaItcCond { facts := [.isRegulatedTaxiPassengerTransportBusinessInCanada] })) = some true := by decide
+theorem cond_etaitc_123_taxi_business_neg_1 : (rule_ITC_123_TAXI_BUSINESS.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_123_taxi_business_neg_2 : (rule_ITC_123_TAXI_BUSINESS.etaItcCond.map (evalEtaItcCond { facts := [.isNonTaxableSupplyPartOfPlatformBusiness, .isPlatformArrangedAutomobilePassengerTransportInCanada] })) = some false := by decide
+theorem cond_etaitc_123_taxi_business_neg_3 : (rule_ITC_123_TAXI_BUSINESS.etaItcCond.map (evalEtaItcCond { facts := [.isPlatformArrangedAutomobilePassengerTransportInCanada, .isPrescribedExcludedTaxiBusinessOrActivity] })) = some false := by decide
+theorem cond_etaitc_123_taxi_business_neg_4 : (rule_ITC_123_TAXI_BUSINESS.etaItcCond.map (evalEtaItcCond { facts := [.isPlatformArrangedAutomobilePassengerTransportInCanada, .isSightseeingOrSchoolTransportOperation] })) = some false := by decide
+theorem cond_etaitc_141_1_pos_1 : (rule_ITC_141_1.etaItcCond.map (evalEtaItcCond { facts := [.substantiallyAllConsumptionOrUseInCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_141_1_neg_1 : (rule_ITC_141_1.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_141_1_neg_2 : (rule_ITC_141_1.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .substantiallyAllConsumptionOrUseInCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_141_2_pos_1 : (rule_ITC_141_2.etaItcCond.map (evalEtaItcCond { facts := [.substantiallyAllIntendedUseOnAcqImpBringInCommercial] })) = some true := by decide
+theorem cond_etaitc_141_2_neg_1 : (rule_ITC_141_2.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_141_2_neg_2 : (rule_ITC_141_2.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .substantiallyAllIntendedUseOnAcqImpBringInCommercial] })) = some false := by decide
+theorem cond_etaitc_141_3_pos_1 : (rule_ITC_141_3.etaItcCond.map (evalEtaItcCond { facts := [.substantiallyAllConsumptionOrUseInNonCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_141_3_neg_1 : (rule_ITC_141_3.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_141_3_neg_2 : (rule_ITC_141_3.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .substantiallyAllConsumptionOrUseInNonCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_141_4_pos_1 : (rule_ITC_141_4.etaItcCond.map (evalEtaItcCond { facts := [.substantiallyAllIntendedUseOnAcqImpBringInNonCommercial] })) = some true := by decide
+theorem cond_etaitc_141_4_neg_1 : (rule_ITC_141_4.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_141_4_neg_2 : (rule_ITC_141_4.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .substantiallyAllIntendedUseOnAcqImpBringInNonCommercial] })) = some false := by decide
+theorem cond_etaitc_141_5_pos_1 : (rule_ITC_141_5.etaItcCond.map (evalEtaItcCond { facts := [.realPropertyIncludesResidentialComplexAndNonResidentialPart] })) = some true := by decide
+theorem cond_etaitc_141_5_neg_1 : (rule_ITC_141_5.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_141_01_1_2_pos_1 : (rule_ITC_141_01_1_2.etaItcCond.map (evalEtaItcCond { facts := [.assistanceFundsActivityMakingTaxableSuppliesForNoConsideration, .isRegistrant, .receivesNonConsiderationAssistanceFromQualifyingPublicBody] })) = some true := by decide
+theorem cond_etaitc_141_01_1_2_neg_1 : (rule_ITC_141_01_1_2.etaItcCond.map (evalEtaItcCond { facts := [.assistanceFundsActivityMakingTaxableSuppliesForNoConsideration, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_141_01_1_2_neg_2 : (rule_ITC_141_01_1_2.etaItcCond.map (evalEtaItcCond { facts := [.assistanceFundsActivityMakingTaxableSuppliesForNoConsideration, .receivesNonConsiderationAssistanceFromQualifyingPublicBody] })) = some false := by decide
+theorem cond_etaitc_141_01_1_2_neg_3 : (rule_ITC_141_01_1_2.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .receivesNonConsiderationAssistanceFromQualifyingPublicBody] })) = some false := by decide
+theorem cond_etaitc_141_01_2_pos_1 : (rule_ITC_141_01_2.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInForUseInEndeavour] })) = some true := by decide
+theorem cond_etaitc_141_01_2_neg_1 : (rule_ITC_141_01_2.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_141_01_3_pos_1 : (rule_ITC_141_01_3.etaItcCond.map (evalEtaItcCond { facts := [.consumedOrUsedInCourseOfEndeavour] })) = some true := by decide
+theorem cond_etaitc_141_01_3_neg_1 : (rule_ITC_141_01_3.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_141_01_4_pos_1 : (rule_ITC_141_01_4.etaItcCond.map (evalEtaItcCond { facts := [.inputAcquiredForMakingFreeSupply, .makesTaxableSupplyForNoOrNominalConsiderationInEndeavour, .purposeFacilitatesAnyPersonsEndeavour] })) = some true := by decide
+theorem cond_etaitc_141_01_4_pos_2 : (rule_ITC_141_01_4.etaItcCond.map (evalEtaItcCond { facts := [.inputConsumedOrUsedForMakingFreeSupply, .makesTaxableSupplyForNoOrNominalConsiderationInEndeavour, .purposeFacilitatesOtherPersonsPropertyOrService] })) = some true := by decide
+theorem cond_etaitc_141_01_4_neg_1 : (rule_ITC_141_01_4.etaItcCond.map (evalEtaItcCond { facts := [.inputAcquiredForMakingFreeSupply, .purposeFacilitatesAnyPersonsEndeavour] })) = some false := by decide
+theorem cond_etaitc_141_01_4_neg_2 : (rule_ITC_141_01_4.etaItcCond.map (evalEtaItcCond { facts := [.inputAcquiredForMakingFreeSupply, .inputConsumedOrUsedForMakingFreeSupply, .makesTaxableSupplyForNoOrNominalConsiderationInEndeavour] })) = some false := by decide
+theorem cond_etaitc_141_01_4_neg_3 : (rule_ITC_141_01_4.etaItcCond.map (evalEtaItcCond { facts := [.makesTaxableSupplyForNoOrNominalConsiderationInEndeavour, .purposeFacilitatesAnyPersonsEndeavour, .purposeFacilitatesOtherPersonsPropertyOrService] })) = some false := by decide
+theorem cond_etaitc_141_01_5_pos_1 : (rule_ITC_141_01_5.etaItcCond.map (evalEtaItcCond { facts := [.determiningExtentOfCommercialOrOtherUseInFiscalYear] })) = some true := by decide
+theorem cond_etaitc_141_01_5_neg_1 : (rule_ITC_141_01_5.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_141_01_5_neg_2 : (rule_ITC_141_01_5.etaItcCond.map (evalEtaItcCond { facts := [.determiningExtentOfCommercialOrOtherUseInFiscalYear, .s141_02FinancialInstitutionAllocationApplies] })) = some false := by decide
+theorem cond_etaitc_141_01_6_pos_1 : (rule_ITC_141_01_6.etaItcCond.map (evalEtaItcCond { facts := [.deemedCircumstanceAndAllOtherRequiredConditionsExist, .otherPartIXProvisionDeemsFactsBasedOnCommercialExtent] })) = some true := by decide
+theorem cond_etaitc_141_01_6_neg_1 : (rule_ITC_141_01_6.etaItcCond.map (evalEtaItcCond { facts := [.deemedCircumstanceAndAllOtherRequiredConditionsExist] })) = some false := by decide
+theorem cond_etaitc_141_01_6_neg_2 : (rule_ITC_141_01_6.etaItcCond.map (evalEtaItcCond { facts := [.otherPartIXProvisionDeemsFactsBasedOnCommercialExtent] })) = some false := by decide
+theorem cond_etaitc_169_1_pos_1 : (rule_ITC_169_1.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPropertyOrService, .isRegistrantDuringReportingPeriod, .taxBecomesPayableOrPaidWithoutBecomingPayableInPeriod] })) = some true := by decide
+theorem cond_etaitc_169_1_neg_1 : (rule_ITC_169_1.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPropertyOrService, .taxBecomesPayableOrPaidWithoutBecomingPayableInPeriod] })) = some false := by decide
+theorem cond_etaitc_169_1_neg_2 : (rule_ITC_169_1.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPropertyOrService, .isRegistrantDuringReportingPeriod] })) = some false := by decide
+theorem cond_etaitc_169_1_neg_3 : (rule_ITC_169_1.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrantDuringReportingPeriod, .taxBecomesPayableOrPaidWithoutBecomingPayableInPeriod] })) = some false := by decide
+theorem cond_etaitc_169_1_1a_pos_1 : (rule_ITC_169_1_1A.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther] })) = some true := by decide
+theorem cond_etaitc_169_1_1a_neg_1 : (rule_ITC_169_1_1A.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_169_1_1b_pos_1 : (rule_ITC_169_1_1B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther] })) = some true := by decide
+theorem cond_etaitc_169_1_1b_neg_1 : (rule_ITC_169_1_1B.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_169_1_1c_pos_1 : (rule_ITC_169_1_1C.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPartlyToImproveCapitalPropertyAndPartlyOther] })) = some true := by decide
+theorem cond_etaitc_169_1_1c_neg_1 : (rule_ITC_169_1_1C.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_169_2_pos_1 : (rule_ITC_169_2.etaItcCond.map (evalEtaItcCond { facts := [.importationTaxPayableOrPaidInPeriod, .importedToMakeTaxableCommercialServiceSupplyToNonResident, .importsGoodsOfUnregisteredNonResident, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_169_2_neg_1 : (rule_ITC_169_2.etaItcCond.map (evalEtaItcCond { facts := [.importationTaxPayableOrPaidInPeriod, .importedToMakeTaxableCommercialServiceSupplyToNonResident, .importsGoodsOfUnregisteredNonResident] })) = some false := by decide
+theorem cond_etaitc_169_2_neg_2 : (rule_ITC_169_2.etaItcCond.map (evalEtaItcCond { facts := [.importationTaxPayableOrPaidInPeriod, .importedToMakeTaxableCommercialServiceSupplyToNonResident, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_169_2_neg_3 : (rule_ITC_169_2.etaItcCond.map (evalEtaItcCond { facts := [.importationTaxPayableOrPaidInPeriod, .importsGoodsOfUnregisteredNonResident, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_169_2_neg_4 : (rule_ITC_169_2.etaItcCond.map (evalEtaItcCond { facts := [.importedToMakeTaxableCommercialServiceSupplyToNonResident, .importsGoodsOfUnregisteredNonResident, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_169_3_pos_1 : (rule_ITC_169_3.etaItcCond.map (evalEtaItcCond { facts := [.isSlfi, .provincialTaxUnderS165_2OrS212_1Payable] })) = some true := by decide
+theorem cond_etaitc_169_3_neg_1 : (rule_ITC_169_3.etaItcCond.map (evalEtaItcCond { facts := [.isSlfi] })) = some false := by decide
+theorem cond_etaitc_169_3_neg_2 : (rule_ITC_169_3.etaItcCond.map (evalEtaItcCond { facts := [.provincialTaxUnderS165_2OrS212_1Payable] })) = some false := by decide
+theorem cond_etaitc_169_3_neg_3 : (rule_ITC_169_3.etaItcCond.map (evalEtaItcCond { facts := [.isSlfi, .isTaxDeemedPaidUnderS171_1Or171_1_2Or206Or208, .provincialTaxUnderS165_2OrS212_1Payable] })) = some false := by decide
+theorem cond_etaitc_169_3_neg_4 : (rule_ITC_169_3.etaItcCond.map (evalEtaItcCond { facts := [.isPrescribedAmountForS169_3c, .isSlfi, .provincialTaxUnderS165_2OrS212_1Payable] })) = some false := by decide
+theorem cond_etaitc_169_3_neg_5 : (rule_ITC_169_3.etaItcCond.map (evalEtaItcCond { facts := [.isPrescribedTaxForS225_2_2Fa, .isSlfi, .provincialTaxUnderS165_2OrS212_1Payable] })) = some false := by decide
+theorem cond_etaitc_169_3_neg_6 : (rule_ITC_169_3.etaItcCond.map (evalEtaItcCond { facts := [.isSlfi, .itcPermittedUnderS193_1Or2, .provincialTaxUnderS165_2OrS212_1Payable] })) = some false := by decide
+theorem cond_etaitc_169_4_pos_1 : (rule_ITC_169_4.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some true := by decide
+theorem cond_etaitc_169_4_pos_2 : (rule_ITC_169_4.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .obtainedSufficientDocumentaryEvidenceBeforeFiling, .requiredToSelfAssessOrReportSupplyTaxInReturn] })) = some true := by decide
+theorem cond_etaitc_169_4_neg_1 : (rule_ITC_169_4.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_169_4_neg_2 : (rule_ITC_169_4.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .obtainedSufficientDocumentaryEvidenceBeforeFiling] })) = some false := by decide
+theorem cond_etaitc_169_4_neg_3 : (rule_ITC_169_4.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .obtainedSufficientDocumentaryEvidenceBeforeFiling, .reportedSelfAssessedSupplyTaxInReturn, .requiredToSelfAssessOrReportSupplyTaxInReturn] })) = some false := by decide
+theorem cond_etaitc_169_5_pos_1 : (rule_ITC_169_5.etaItcCond.map (evalEtaItcCond { facts := [.ministerSatisfiedSufficientRecordsAvailableToEstablishParticularsAndTax] })) = some true := by decide
+theorem cond_etaitc_169_5_neg_1 : (rule_ITC_169_5.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_170_1a_pos_1 : (rule_ITC_170_1A.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .supplyOfDiningRecreationalOrSportingClubMembership] })) = some true := by decide
+theorem cond_etaitc_170_1a_neg_1 : (rule_ITC_170_1A.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_170_1a_neg_2 : (rule_ITC_170_1A.etaItcCond.map (evalEtaItcCond { facts := [.supplyOfDiningRecreationalOrSportingClubMembership] })) = some false := by decide
+theorem cond_etaitc_170_1a_neg_3 : (rule_ITC_170_1A.etaItcCond.map (evalEtaItcCond { facts := [.acquiredExclusivelyForResupplyInOrdinaryCourseOfMembershipBusiness, .isRegistrant, .supplyOfDiningRecreationalOrSportingClubMembership] })) = some false := by decide
+theorem cond_etaitc_170_1a1_pos_1 : (rule_ITC_170_1A1.etaItcCond.map (evalEtaItcCond { facts := [.forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding, .isRegistrant, .workSpaceUsedExclusivelyToEarnBusinessIncome] })) = some true := by decide
+theorem cond_etaitc_170_1a1_pos_2 : (rule_ITC_170_1A1.etaItcCond.map (evalEtaItcCond { facts := [.forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding, .isRegistrant, .workSpaceUsedRegularlyAndContinuouslyToMeetClients] })) = some true := by decide
+theorem cond_etaitc_170_1a1_neg_1 : (rule_ITC_170_1A1.etaItcCond.map (evalEtaItcCond { facts := [.forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding] })) = some false := by decide
+theorem cond_etaitc_170_1a1_neg_2 : (rule_ITC_170_1A1.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_170_1a1_neg_3 : (rule_ITC_170_1A1.etaItcCond.map (evalEtaItcCond { facts := [.forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding, .isRegistrant, .workSpaceIsPrincipalPlaceOfBusiness] })) = some false := by decide
+theorem cond_etaitc_170_1a1_neg_4 : (rule_ITC_170_1A1.etaItcCond.map (evalEtaItcCond { facts := [.forWorkSpaceInSelfContainedDomesticEstablishmentWhereResiding, .isRegistrant, .workSpaceUsedExclusivelyToEarnBusinessIncome, .workSpaceUsedRegularlyAndContinuouslyToMeetClients] })) = some false := by decide
+theorem cond_etaitc_170_1b_pos_1 : (rule_ITC_170_1B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_170_1b_neg_1 : (rule_ITC_170_1B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated] })) = some false := by decide
+theorem cond_etaitc_170_1b_neg_2 : (rule_ITC_170_1B.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_170_1b_neg_3 : (rule_ITC_170_1B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated, .isRegistrant, .registrantMakesFmvTaxableSupplyToIndividualDueInPeriod] })) = some false := by decide
+theorem cond_etaitc_170_1b_neg_4 : (rule_ITC_170_1B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredExclusivelyForPersonalBenefitOfEmployeeOfficerOrRelated, .isRegistrant, .noItaS6IncomeInclusionEvenIfNothingPayable] })) = some false := by decide
+theorem cond_etaitc_170_1c_pos_1 : (rule_ITC_170_1C.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .leaseLicenceSupplyPrimarilyForPersonalBenefitOfInsiderOrRelated] })) = some true := by decide
+theorem cond_etaitc_170_1c_neg_1 : (rule_ITC_170_1C.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_170_1c_neg_2 : (rule_ITC_170_1C.etaItcCond.map (evalEtaItcCond { facts := [.leaseLicenceSupplyPrimarilyForPersonalBenefitOfInsiderOrRelated] })) = some false := by decide
+theorem cond_etaitc_170_1c_neg_3 : (rule_ITC_170_1C.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .leaseLicenceSupplyPrimarilyForPersonalBenefitOfInsiderOrRelated, .registrantMakesFmvTaxableSupplyToIndividualDueInPeriod] })) = some false := by decide
+theorem cond_etaitc_170_2_pos_1 : (rule_ITC_170_2.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .qualityNatureOrCostReasonableForCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_170_2_pos_2 : (rule_ITC_170_2.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .taxCalculatedOnReasonableConsiderationOrValue] })) = some true := by decide
+theorem cond_etaitc_170_2_neg_1 : (rule_ITC_170_2.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_170_2_neg_2 : (rule_ITC_170_2.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .qualityNatureOrCostReasonableForCommercialActivities, .taxCalculatedOnReasonableConsiderationOrValue] })) = some false := by decide
+theorem cond_etaitc_171_1_pos_1 : (rule_ITC_171_1.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .propertyHeldImmediatelyBeforeForCommercialActivities, .wasSmallSupplierImmediatelyBefore] })) = some true := by decide
+theorem cond_etaitc_171_1_neg_1 : (rule_ITC_171_1.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .propertyHeldImmediatelyBeforeForCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_neg_2 : (rule_ITC_171_1.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .wasSmallSupplierImmediatelyBefore] })) = some false := by decide
+theorem cond_etaitc_171_1_neg_3 : (rule_ITC_171_1.etaItcCond.map (evalEtaItcCond { facts := [.propertyHeldImmediatelyBeforeForCommercialActivities, .wasSmallSupplierImmediatelyBefore] })) = some false := by decide
+theorem cond_etaitc_171_1_neg_4 : (rule_ITC_171_1.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .propertyHeldImmediatelyBeforeForCommercialActivities, .s171_1Applies, .wasSmallSupplierImmediatelyBefore] })) = some false := by decide
+theorem cond_etaitc_171_2a_pos_1 : (rule_ITC_171_2A.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .forPostRegistrationCommercialRentOrRoyaltyPeriod, .taxBecamePayableBeforeBecomingRegistrant] })) = some true := by decide
+theorem cond_etaitc_171_2a_pos_2 : (rule_ITC_171_2A.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .forPostRegistrationCommercialServices, .taxBecamePayableBeforeBecomingRegistrant] })) = some true := by decide
+theorem cond_etaitc_171_2a_neg_1 : (rule_ITC_171_2A.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .taxBecamePayableBeforeBecomingRegistrant] })) = some false := by decide
+theorem cond_etaitc_171_2a_neg_2 : (rule_ITC_171_2A.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .forPostRegistrationCommercialRentOrRoyaltyPeriod] })) = some false := by decide
+theorem cond_etaitc_171_2a_neg_3 : (rule_ITC_171_2A.etaItcCond.map (evalEtaItcCond { facts := [.forPostRegistrationCommercialRentOrRoyaltyPeriod, .taxBecamePayableBeforeBecomingRegistrant] })) = some false := by decide
+theorem cond_etaitc_171_2a_neg_4 : (rule_ITC_171_2A.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .forPostRegistrationCommercialRentOrRoyaltyPeriod, .s171_1Applies, .taxBecamePayableBeforeBecomingRegistrant] })) = some false := by decide
+theorem cond_etaitc_171_2b_pos_1 : (rule_ITC_171_2B.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .forPreRegistrationRentOrRoyaltyPeriod, .taxBecomesPayableAfterBecomingRegistrant] })) = some true := by decide
+theorem cond_etaitc_171_2b_pos_2 : (rule_ITC_171_2B.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .forPreRegistrationServices, .taxBecomesPayableAfterBecomingRegistrant] })) = some true := by decide
+theorem cond_etaitc_171_2b_neg_1 : (rule_ITC_171_2B.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .taxBecomesPayableAfterBecomingRegistrant] })) = some false := by decide
+theorem cond_etaitc_171_2b_neg_2 : (rule_ITC_171_2B.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .forPreRegistrationRentOrRoyaltyPeriod] })) = some false := by decide
+theorem cond_etaitc_171_2b_neg_3 : (rule_ITC_171_2B.etaItcCond.map (evalEtaItcCond { facts := [.forPreRegistrationRentOrRoyaltyPeriod, .taxBecomesPayableAfterBecomingRegistrant] })) = some false := by decide
+theorem cond_etaitc_171_2b_neg_4 : (rule_ITC_171_2B.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrant, .forPreRegistrationRentOrRoyaltyPeriod, .s171_1Applies, .taxBecomesPayableAfterBecomingRegistrant] })) = some false := by decide
+theorem cond_etaitc_171_3_pos_1 : (rule_ITC_171_3.etaItcCond.map (evalEtaItcCond { facts := [.capitalPropertyUsedImmediatelyBeforeInCommercialActivities, .ceasesToBeRegistrant] })) = some true := by decide
+theorem cond_etaitc_171_3_pos_2 : (rule_ITC_171_3.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .nonCapitalPropertyHeldImmediatelyBeforeForCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_171_3_neg_1 : (rule_ITC_171_3.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant] })) = some false := by decide
+theorem cond_etaitc_171_3_neg_2 : (rule_ITC_171_3.etaItcCond.map (evalEtaItcCond { facts := [.capitalPropertyUsedImmediatelyBeforeInCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_3_neg_3 : (rule_ITC_171_3.etaItcCond.map (evalEtaItcCond { facts := [.capitalPropertyUsedImmediatelyBeforeInCommercialActivities, .ceasesToBeRegistrant, .s171_1Applies] })) = some false := by decide
+theorem cond_etaitc_171_3_neg_4 : (rule_ITC_171_3.etaItcCond.map (evalEtaItcCond { facts := [.capitalPropertyUsedImmediatelyBeforeInCommercialActivities, .ceasesToBeRegistrant, .directSellerProvisionAppliedEarlierToProperty] })) = some false := by decide
+theorem cond_etaitc_171_4a_pos_1 : (rule_ITC_171_4A.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .engagedInCommercialActivities, .forPreCessationCommercialRentOrRoyaltyPeriod, .taxBecomesPayableAfterCessation] })) = some true := by decide
+theorem cond_etaitc_171_4a_pos_2 : (rule_ITC_171_4A.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .engagedInCommercialActivities, .forPreCessationCommercialServices, .taxBecomesPayableAfterCessation] })) = some true := by decide
+theorem cond_etaitc_171_4a_neg_1 : (rule_ITC_171_4A.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .engagedInCommercialActivities, .taxBecomesPayableAfterCessation] })) = some false := by decide
+theorem cond_etaitc_171_4a_neg_2 : (rule_ITC_171_4A.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .forPreCessationCommercialRentOrRoyaltyPeriod, .taxBecomesPayableAfterCessation] })) = some false := by decide
+theorem cond_etaitc_171_4a_neg_3 : (rule_ITC_171_4A.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .engagedInCommercialActivities, .forPreCessationCommercialRentOrRoyaltyPeriod] })) = some false := by decide
+theorem cond_etaitc_171_4a_neg_4 : (rule_ITC_171_4A.etaItcCond.map (evalEtaItcCond { facts := [.engagedInCommercialActivities, .forPreCessationCommercialRentOrRoyaltyPeriod, .taxBecomesPayableAfterCessation] })) = some false := by decide
+theorem cond_etaitc_171_4a_neg_5 : (rule_ITC_171_4A.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .engagedInCommercialActivities, .forPreCessationCommercialRentOrRoyaltyPeriod, .s171_1Applies, .taxBecomesPayableAfterCessation] })) = some false := by decide
+theorem cond_etaitc_171_4b_pos_1 : (rule_ITC_171_4B.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .engagedInCommercialActivities, .priorItcClaimedForPostCessationServicesOrRentRoyaltyPeriod] })) = some true := by decide
+theorem cond_etaitc_171_4b_neg_1 : (rule_ITC_171_4B.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .priorItcClaimedForPostCessationServicesOrRentRoyaltyPeriod] })) = some false := by decide
+theorem cond_etaitc_171_4b_neg_2 : (rule_ITC_171_4B.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .engagedInCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_4b_neg_3 : (rule_ITC_171_4B.etaItcCond.map (evalEtaItcCond { facts := [.engagedInCommercialActivities, .priorItcClaimedForPostCessationServicesOrRentRoyaltyPeriod] })) = some false := by decide
+theorem cond_etaitc_171_4b_neg_4 : (rule_ITC_171_4B.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .engagedInCommercialActivities, .priorItcClaimedForPostCessationServicesOrRentRoyaltyPeriod, .s171_1Applies] })) = some false := by decide
+theorem cond_etaitc_171_5_pos_1 : (rule_ITC_171_5.etaItcCond.map (evalEtaItcCond { facts := [.s171_1Applies] })) = some true := by decide
+theorem cond_etaitc_171_5_pos_2 : (rule_ITC_171_5.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .directSellerProvisionAppliedEarlierToProperty, .propertyHeldImmediatelyBeforeCessation] })) = some true := by decide
+theorem cond_etaitc_171_5_neg_1 : (rule_ITC_171_5.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .directSellerProvisionAppliedEarlierToProperty] })) = some false := by decide
+theorem cond_etaitc_171_5_neg_2 : (rule_ITC_171_5.etaItcCond.map (evalEtaItcCond { facts := [.ceasesToBeRegistrant, .propertyHeldImmediatelyBeforeCessation] })) = some false := by decide
+theorem cond_etaitc_171_5_neg_3 : (rule_ITC_171_5.etaItcCond.map (evalEtaItcCond { facts := [.directSellerProvisionAppliedEarlierToProperty, .propertyHeldImmediatelyBeforeCessation] })) = some false := by decide
+theorem cond_etaitc_171_1_1_pos_1 : (rule_ITC_171_1_1.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .isSmallSupplier] })) = some true := by decide
+theorem cond_etaitc_171_1_1_neg_1 : (rule_ITC_171_1_1.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale] })) = some false := by decide
+theorem cond_etaitc_171_1_1_neg_2 : (rule_ITC_171_1_1.etaItcCond.map (evalEtaItcCond { facts := [.isSmallSupplier] })) = some false := by decide
+theorem cond_etaitc_171_1_1_neg_3 : (rule_ITC_171_1_1.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .isSmallSupplier, .registrationAppliesToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_2a_pos_1 : (rule_ITC_171_1_2A.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities, .registrationBeginsToApplyToOtherCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_171_1_2a_neg_1 : (rule_ITC_171_1_2A.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_2a_neg_2 : (rule_ITC_171_1_2A.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .registrationBeginsToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_2a_neg_3 : (rule_ITC_171_1_2A.etaItcCond.map (evalEtaItcCond { facts := [.nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities, .registrationBeginsToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_2b_pos_1 : (rule_ITC_171_1_2B.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .preExpansionTaxForPostExpansionServicesOrRentInOtherActivities, .registrationBeginsToApplyToOtherCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_171_1_2b_neg_1 : (rule_ITC_171_1_2B.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .preExpansionTaxForPostExpansionServicesOrRentInOtherActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_2b_neg_2 : (rule_ITC_171_1_2B.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .registrationBeginsToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_2b_neg_3 : (rule_ITC_171_1_2B.etaItcCond.map (evalEtaItcCond { facts := [.preExpansionTaxForPostExpansionServicesOrRentInOtherActivities, .registrationBeginsToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3a_pos_1 : (rule_ITC_171_1_3A.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities, .registrationCeasesToApplyToOtherCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_171_1_3a_neg_1 : (rule_ITC_171_1_3A.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3a_neg_2 : (rule_ITC_171_1_3A.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .registrationCeasesToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3a_neg_3 : (rule_ITC_171_1_3A.etaItcCond.map (evalEtaItcCond { facts := [.nonCapitalPropertyHeldImmediatelyBeforeForOtherActivities, .registrationCeasesToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3b_pos_1 : (rule_ITC_171_1_3B.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .postCessationTaxForPreCessationServicesOrRentInOtherActivities, .registrationCeasesToApplyToOtherCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_171_1_3b_neg_1 : (rule_ITC_171_1_3B.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .postCessationTaxForPreCessationServicesOrRentInOtherActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3b_neg_2 : (rule_ITC_171_1_3B.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .registrationCeasesToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3b_neg_3 : (rule_ITC_171_1_3B.etaItcCond.map (evalEtaItcCond { facts := [.postCessationTaxForPreCessationServicesOrRentInOtherActivities, .registrationCeasesToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3c_pos_1 : (rule_ITC_171_1_3C.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .priorItcClaimedForPostCessationServicesOrLeaseInOtherActivities, .registrationCeasesToApplyToOtherCommercialActivities] })) = some true := by decide
+theorem cond_etaitc_171_1_3c_neg_1 : (rule_ITC_171_1_3C.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .priorItcClaimedForPostCessationServicesOrLeaseInOtherActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3c_neg_2 : (rule_ITC_171_1_3C.etaItcCond.map (evalEtaItcCond { facts := [.engagedInTaxiAndOtherCanadianCommercialActivitiesNonRealPropSale, .registrationCeasesToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_171_1_3c_neg_3 : (rule_ITC_171_1_3C.etaItcCond.map (evalEtaItcCond { facts := [.priorItcClaimedForPostCessationServicesOrLeaseInOtherActivities, .registrationCeasesToApplyToOtherCommercialActivities] })) = some false := by decide
+theorem cond_etaitc_172_1_pos_1 : (rule_ITC_172_1.etaItcCond.map (evalEtaItcCond { facts := [.appropriatesNonCapitalCommercialPropOrServiceForPersonalUse, .isIndividualRegistrant] })) = some true := by decide
+theorem cond_etaitc_172_1_neg_1 : (rule_ITC_172_1.etaItcCond.map (evalEtaItcCond { facts := [.appropriatesNonCapitalCommercialPropOrServiceForPersonalUse] })) = some false := by decide
+theorem cond_etaitc_172_1_neg_2 : (rule_ITC_172_1.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualRegistrant] })) = some false := by decide
+theorem cond_etaitc_172_1_neg_3 : (rule_ITC_172_1.etaItcCond.map (evalEtaItcCond { facts := [.appropriatesNonCapitalCommercialPropOrServiceForPersonalUse, .isIndividualRegistrant, .s170BarredItcOnLastAcqOrImp] })) = some false := by decide
+theorem cond_etaitc_172_1_neg_4 : (rule_ITC_172_1.etaItcCond.map (evalEtaItcCond { facts := [.appropriatesNonCapitalCommercialPropOrServiceForPersonalUse, .isIndividualRegistrant, .s173AppliesToAppropriatedPropertyOrService] })) = some false := by decide
+theorem cond_etaitc_172_2_pos_1 : (rule_ITC_172_2.etaItcCond.map (evalEtaItcCond { facts := [.appropriatesNonCapitalCommercialPropOrServiceForInsiderNonFmv, .isEntityRegistrantCorpPartnerTrustCharityPubInstOrNpo] })) = some true := by decide
+theorem cond_etaitc_172_2_neg_1 : (rule_ITC_172_2.etaItcCond.map (evalEtaItcCond { facts := [.appropriatesNonCapitalCommercialPropOrServiceForInsiderNonFmv] })) = some false := by decide
+theorem cond_etaitc_172_2_neg_2 : (rule_ITC_172_2.etaItcCond.map (evalEtaItcCond { facts := [.isEntityRegistrantCorpPartnerTrustCharityPubInstOrNpo] })) = some false := by decide
+theorem cond_etaitc_172_2_neg_3 : (rule_ITC_172_2.etaItcCond.map (evalEtaItcCond { facts := [.appropriatesNonCapitalCommercialPropOrServiceForInsiderNonFmv, .isEntityRegistrantCorpPartnerTrustCharityPubInstOrNpo, .s170BarredItcOnLastAcqOrImp] })) = some false := by decide
+theorem cond_etaitc_172_2_neg_4 : (rule_ITC_172_2.etaItcCond.map (evalEtaItcCond { facts := [.appropriatesNonCapitalCommercialPropOrServiceForInsiderNonFmv, .isEntityRegistrantCorpPartnerTrustCharityPubInstOrNpo, .s173AppliesToAppropriatedPropertyOrService] })) = some false := by decide
+theorem cond_etaitc_172_3_pos_1 : (rule_ITC_172_3.etaItcCond.map (evalEtaItcCond { facts := [.s170BarredItcOnLastAcqOrImp] })) = some true := by decide
+theorem cond_etaitc_172_3_pos_2 : (rule_ITC_172_3.etaItcCond.map (evalEtaItcCond { facts := [.s173AppliesToAppropriatedPropertyOrService] })) = some true := by decide
+theorem cond_etaitc_172_3_neg_1 : (rule_ITC_172_3.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_173_1c_pos_1 : (rule_ITC_173_1C.etaItcCond.map (evalEtaItcCond { facts := [.automobileReimbursementReducesS6OrS15Benefit, .isRegistrant, .nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated] })) = some true := by decide
+theorem cond_etaitc_173_1c_pos_2 : (rule_ITC_173_1C.etaItcCond.map (evalEtaItcCond { facts := [.givesRiseToItaS6_1aeklOrS15_1Benefit, .isRegistrant, .nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated] })) = some true := by decide
+theorem cond_etaitc_173_1c_neg_1 : (rule_ITC_173_1C.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated] })) = some false := by decide
+theorem cond_etaitc_173_1c_neg_2 : (rule_ITC_173_1C.etaItcCond.map (evalEtaItcCond { facts := [.automobileReimbursementReducesS6OrS15Benefit, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_173_1c_neg_3 : (rule_ITC_173_1C.etaItcCond.map (evalEtaItcCond { facts := [.automobileReimbursementReducesS6OrS15Benefit, .nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated] })) = some false := by decide
+theorem cond_etaitc_173_1c_neg_4 : (rule_ITC_173_1C.etaItcCond.map (evalEtaItcCond { facts := [.automobileReimbursementReducesS6OrS15Benefit, .isRegistrant, .nonExemptNonZeroRatedNonSaleSupplyToIndivOrRelated, .s173_2ElectionInEffect] })) = some false := by decide
+theorem cond_etaitc_173_1d_cons_pos_1 : (rule_ITC_173_1D_CONS.etaItcCond.map (evalEtaItcCond { facts := [.automobileReimbursementReducesS6OrS15Benefit, .isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some true := by decide
+theorem cond_etaitc_173_1d_cons_pos_2 : (rule_ITC_173_1D_CONS.etaItcCond.map (evalEtaItcCond { facts := [.givesRiseToItaS6_1aeklOrS15_1Benefit, .isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some true := by decide
+theorem cond_etaitc_173_1d_cons_neg_1 : (rule_ITC_173_1D_CONS.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some false := by decide
+theorem cond_etaitc_173_1d_cons_neg_2 : (rule_ITC_173_1D_CONS.etaItcCond.map (evalEtaItcCond { facts := [.automobileReimbursementReducesS6OrS15Benefit, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_173_1d_cons_neg_3 : (rule_ITC_173_1D_CONS.etaItcCond.map (evalEtaItcCond { facts := [.automobileReimbursementReducesS6OrS15Benefit, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some false := by decide
+theorem cond_etaitc_173_1d_cons_neg_4 : (rule_ITC_173_1D_CONS.etaItcCond.map (evalEtaItcCond { facts := [.automobileReimbursementReducesS6OrS15Benefit, .isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated, .s173_1dExclusionIToIVApplies] })) = some false := by decide
+theorem cond_etaitc_173_1d_auto_pos_1 : (rule_ITC_173_1D_AUTO.etaItcCond.map (evalEtaItcCond { facts := [.benefitIsOrWouldBeItaS6_1kOrL, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_173_1d_auto_neg_1 : (rule_ITC_173_1D_AUTO.etaItcCond.map (evalEtaItcCond { facts := [.benefitIsOrWouldBeItaS6_1kOrL] })) = some false := by decide
+theorem cond_etaitc_173_1d_auto_neg_2 : (rule_ITC_173_1D_AUTO.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_173_1d_auto_neg_3 : (rule_ITC_173_1D_AUTO.etaItcCond.map (evalEtaItcCond { facts := [.benefitIsOrWouldBeItaS6_1kOrL, .isRegistrant, .s173_1dExclusionIToIVApplies] })) = some false := by decide
+theorem cond_etaitc_173_1d_nonpart_pos_1 : (rule_ITC_173_1D_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some true := by decide
+theorem cond_etaitc_173_1d_nonpart_neg_1 : (rule_ITC_173_1D_NONPART.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_173_1d_nonpart_neg_2 : (rule_ITC_173_1D_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.benefitIsOrWouldBeItaS6_1kOrL, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_173_1d_nonpart_neg_3 : (rule_ITC_173_1D_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.isParticipatingProvinceBenefitUnderS173_1dviBI, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_173_1d_nonpart_neg_4 : (rule_ITC_173_1D_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .s173_1dExclusionIToIVApplies] })) = some false := by decide
+theorem cond_etaitc_173_1d_part_pos_1 : (rule_ITC_173_1D_PART.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .s15_1WithYearEndResidenceInParticipatingProvince] })) = some true := by decide
+theorem cond_etaitc_173_1d_part_pos_2 : (rule_ITC_173_1D_PART.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .s6_1aOrEWithLastEstablishmentInParticipatingProvince] })) = some true := by decide
+theorem cond_etaitc_173_1d_part_neg_1 : (rule_ITC_173_1D_PART.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_173_1d_part_neg_2 : (rule_ITC_173_1D_PART.etaItcCond.map (evalEtaItcCond { facts := [.s15_1WithYearEndResidenceInParticipatingProvince] })) = some false := by decide
+theorem cond_etaitc_173_1d_part_neg_3 : (rule_ITC_173_1D_PART.etaItcCond.map (evalEtaItcCond { facts := [.benefitIsOrWouldBeItaS6_1kOrL, .isRegistrant, .s15_1WithYearEndResidenceInParticipatingProvince] })) = some false := by decide
+theorem cond_etaitc_173_1d_part_neg_4 : (rule_ITC_173_1D_PART.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .s15_1WithYearEndResidenceInParticipatingProvince, .s173_1dExclusionIToIVApplies] })) = some false := by decide
+theorem cond_etaitc_173_1d_time_pos_1 : (rule_ITC_173_1D_TIME.etaItcCond.map (evalEtaItcCond { facts := [.deemedCollectedOnLastDayOfFollowingFebruary, .isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some true := by decide
+theorem cond_etaitc_173_1d_time_pos_2 : (rule_ITC_173_1D_TIME.etaItcCond.map (evalEtaItcCond { facts := [.deemedCollectedOnLastDayOfRegistrantsTaxYear, .isOrWouldBeItaS15_1ShareholderBenefit, .isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some true := by decide
+theorem cond_etaitc_173_1d_time_neg_1 : (rule_ITC_173_1D_TIME.etaItcCond.map (evalEtaItcCond { facts := [.deemedCollectedOnLastDayOfFollowingFebruary, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_173_1d_time_neg_2 : (rule_ITC_173_1D_TIME.etaItcCond.map (evalEtaItcCond { facts := [.deemedCollectedOnLastDayOfFollowingFebruary, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some false := by decide
+theorem cond_etaitc_173_1d_time_neg_3 : (rule_ITC_173_1D_TIME.etaItcCond.map (evalEtaItcCond { facts := [.deemedCollectedOnLastDayOfRegistrantsTaxYear, .isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some false := by decide
+theorem cond_etaitc_173_1d_time_neg_4 : (rule_ITC_173_1D_TIME.etaItcCond.map (evalEtaItcCond { facts := [.deemedCollectedOnLastDayOfFollowingFebruary, .isOrWouldBeItaS15_1ShareholderBenefit, .isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated] })) = some false := by decide
+theorem cond_etaitc_173_1d_time_neg_5 : (rule_ITC_173_1D_TIME.etaItcCond.map (evalEtaItcCond { facts := [.deemedCollectedOnLastDayOfFollowingFebruary, .isRegistrant, .nonExemptNonZeroRatedSupplyOfPropertyOrServiceToIndivOrRelated, .s173_1dExclusionIToIVApplies] })) = some false := by decide
+theorem cond_etaitc_173_2_pos_1 : (rule_ITC_173_2.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .leasedVehicleOrAircraftUsedOtherwiseThanPrimarilyCommercial] })) = some true := by decide
+theorem cond_etaitc_173_2_pos_2 : (rule_ITC_173_2.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .isRegistrant, .purchasedOrLeasedPassengerVehicleOrAircraft] })) = some true := by decide
+theorem cond_etaitc_173_2_neg_1 : (rule_ITC_173_2.etaItcCond.map (evalEtaItcCond { facts := [.leasedVehicleOrAircraftUsedOtherwiseThanPrimarilyCommercial] })) = some false := by decide
+theorem cond_etaitc_173_2_neg_2 : (rule_ITC_173_2.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .purchasedOrLeasedPassengerVehicleOrAircraft] })) = some false := by decide
+theorem cond_etaitc_173_2_neg_3 : (rule_ITC_173_2.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .isRegistrant, .leasedVehicleOrAircraftUsedOtherwiseThanPrimarilyCommercial] })) = some false := by decide
+theorem cond_etaitc_173_3a_pos_1 : (rule_ITC_173_3A.etaItcCond.map (evalEtaItcCond { facts := [.s173_2ElectionBecomesEffectiveInPeriod] })) = some true := by decide
+theorem cond_etaitc_173_3a_neg_1 : (rule_ITC_173_3A.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_173_3b1_pos_1 : (rule_ITC_173_3B1.etaItcCond.map (evalEtaItcCond { facts := [.propertyLastSuppliedByLease, .s173_2ElectionBecomesEffectiveInPeriod] })) = some true := by decide
+theorem cond_etaitc_173_3b1_neg_1 : (rule_ITC_173_3B1.etaItcCond.map (evalEtaItcCond { facts := [.propertyLastSuppliedByLease] })) = some false := by decide
+theorem cond_etaitc_173_3b1_neg_2 : (rule_ITC_173_3B1.etaItcCond.map (evalEtaItcCond { facts := [.s173_2ElectionBecomesEffectiveInPeriod] })) = some false := by decide
+theorem cond_etaitc_173_3b2_pos_1 : (rule_ITC_173_3B2.etaItcCond.map (evalEtaItcCond { facts := [.postEffectiveLeaseTaxPreviouslyClaimedAsItc, .propertyLastSuppliedByLease, .s173_2ElectionBecomesEffectiveInPeriod] })) = some true := by decide
+theorem cond_etaitc_173_3b2_neg_1 : (rule_ITC_173_3B2.etaItcCond.map (evalEtaItcCond { facts := [.postEffectiveLeaseTaxPreviouslyClaimedAsItc, .propertyLastSuppliedByLease] })) = some false := by decide
+theorem cond_etaitc_173_3b2_neg_2 : (rule_ITC_173_3B2.etaItcCond.map (evalEtaItcCond { facts := [.postEffectiveLeaseTaxPreviouslyClaimedAsItc, .s173_2ElectionBecomesEffectiveInPeriod] })) = some false := by decide
+theorem cond_etaitc_173_3b2_neg_3 : (rule_ITC_173_3B2.etaItcCond.map (evalEtaItcCond { facts := [.propertyLastSuppliedByLease, .s173_2ElectionBecomesEffectiveInPeriod] })) = some false := by decide
+theorem cond_etaitc_173_3c1_pos_1 : (rule_ITC_173_3C1.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .propertyLastSuppliedBySale, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50000 })) = some true := by decide
+theorem cond_etaitc_173_3c1_neg_1 : (rule_ITC_173_3C1.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .propertyLastSuppliedBySale], cost := 50000 })) = some false := by decide
+theorem cond_etaitc_173_3c1_neg_2 : (rule_ITC_173_3C1.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50000 })) = some false := by decide
+theorem cond_etaitc_173_3c1_neg_3 : (rule_ITC_173_3C1.etaItcCond.map (evalEtaItcCond { facts := [.propertyLastSuppliedBySale, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50000 })) = some false := by decide
+theorem cond_etaitc_173_3c1_neg_4 : (rule_ITC_173_3C1.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .propertyLastSuppliedBySale, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50001 })) = some false := by decide
+theorem cond_etaitc_173_3c2_pos_1 : (rule_ITC_173_3C2.etaItcCond.map (evalEtaItcCond { facts := [.acquisitionOrImprovementTaxPreviouslyClaimedAsItc, .isFinancialInstitution, .propertyLastSuppliedBySale, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50000 })) = some true := by decide
+theorem cond_etaitc_173_3c2_neg_1 : (rule_ITC_173_3C2.etaItcCond.map (evalEtaItcCond { facts := [.acquisitionOrImprovementTaxPreviouslyClaimedAsItc, .isFinancialInstitution, .propertyLastSuppliedBySale], cost := 50000 })) = some false := by decide
+theorem cond_etaitc_173_3c2_neg_2 : (rule_ITC_173_3C2.etaItcCond.map (evalEtaItcCond { facts := [.acquisitionOrImprovementTaxPreviouslyClaimedAsItc, .isFinancialInstitution, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50000 })) = some false := by decide
+theorem cond_etaitc_173_3c2_neg_3 : (rule_ITC_173_3C2.etaItcCond.map (evalEtaItcCond { facts := [.acquisitionOrImprovementTaxPreviouslyClaimedAsItc, .propertyLastSuppliedBySale, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50000 })) = some false := by decide
+theorem cond_etaitc_173_3c2_neg_4 : (rule_ITC_173_3C2.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution, .propertyLastSuppliedBySale, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50000 })) = some false := by decide
+theorem cond_etaitc_173_3c2_neg_5 : (rule_ITC_173_3C2.etaItcCond.map (evalEtaItcCond { facts := [.acquisitionOrImprovementTaxPreviouslyClaimedAsItc, .isFinancialInstitution, .propertyLastSuppliedBySale, .s173_2ElectionBecomesEffectiveInPeriod], cost := 50001 })) = some false := by decide
+theorem cond_etaitc_173_3d_pos_1 : (rule_ITC_173_3D.etaItcCond.map (evalEtaItcCond { facts := [.s173_2ElectionBecomesEffectiveInPeriod, .taxRelatesToPostEffectiveOperatingPropertyOrServices] })) = some true := by decide
+theorem cond_etaitc_173_3d_neg_1 : (rule_ITC_173_3D.etaItcCond.map (evalEtaItcCond { facts := [.s173_2ElectionBecomesEffectiveInPeriod] })) = some false := by decide
+theorem cond_etaitc_173_3d_neg_2 : (rule_ITC_173_3D.etaItcCond.map (evalEtaItcCond { facts := [.taxRelatesToPostEffectiveOperatingPropertyOrServices] })) = some false := by decide
+theorem cond_etaitc_173_3e_pos_1 : (rule_ITC_173_3E.etaItcCond.map (evalEtaItcCond { facts := [.postEffectiveOperatingTaxPreviouslyClaimedAsItc, .s173_2ElectionBecomesEffectiveInPeriod] })) = some true := by decide
+theorem cond_etaitc_173_3e_neg_1 : (rule_ITC_173_3E.etaItcCond.map (evalEtaItcCond { facts := [.postEffectiveOperatingTaxPreviouslyClaimedAsItc] })) = some false := by decide
+theorem cond_etaitc_173_3e_neg_2 : (rule_ITC_173_3E.etaItcCond.map (evalEtaItcCond { facts := [.s173_2ElectionBecomesEffectiveInPeriod] })) = some false := by decide
+theorem cond_etaitc_174_nonpart_pos_1 : (rule_ITC_174_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor] })) = some true := by decide
+theorem cond_etaitc_174_nonpart_pos_2 : (rule_ITC_174_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .isItaS6_1bvToVii1AllowanceType, .payerConsideredAllowanceReasonableAtPayment, .reasonableForPayerToHaveSoConsidered] })) = some true := by decide
+theorem cond_etaitc_174_nonpart_neg_1 : (rule_ITC_174_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta] })) = some false := by decide
+theorem cond_etaitc_174_nonpart_neg_2 : (rule_ITC_174_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor] })) = some false := by decide
+theorem cond_etaitc_174_nonpart_neg_3 : (rule_ITC_174_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .prescribedParticipatingProvinceAllowanceCircumstances] })) = some false := by decide
+theorem cond_etaitc_174_nonpart_neg_4 : (rule_ITC_174_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .isItaS6_1bvToVii1AllowanceType, .payerConsideredAllowanceReasonableAtPayment] })) = some false := by decide
+theorem cond_etaitc_174_nonpart_neg_5 : (rule_ITC_174_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .isItaS6_1bvToVii1AllowanceType, .reasonableForPayerToHaveSoConsidered] })) = some false := by decide
+theorem cond_etaitc_174_part_pos_1 : (rule_ITC_174_PART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .prescribedParticipatingProvinceAllowanceCircumstances] })) = some true := by decide
+theorem cond_etaitc_174_part_pos_2 : (rule_ITC_174_PART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .isItaS6_1bvToVii1AllowanceType, .payerConsideredAllowanceReasonableAtPayment, .prescribedParticipatingProvinceAllowanceCircumstances, .reasonableForPayerToHaveSoConsidered] })) = some true := by decide
+theorem cond_etaitc_174_part_neg_1 : (rule_ITC_174_PART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .prescribedParticipatingProvinceAllowanceCircumstances] })) = some false := by decide
+theorem cond_etaitc_174_part_neg_2 : (rule_ITC_174_PART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor] })) = some false := by decide
+theorem cond_etaitc_174_part_neg_3 : (rule_ITC_174_PART.etaItcCond.map (evalEtaItcCond { facts := [.allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .prescribedParticipatingProvinceAllowanceCircumstances] })) = some false := by decide
+theorem cond_etaitc_174_part_neg_4 : (rule_ITC_174_PART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .isItaS6_1bvToVii1AllowanceType, .payerConsideredAllowanceReasonableAtPayment, .prescribedParticipatingProvinceAllowanceCircumstances] })) = some false := by decide
+theorem cond_etaitc_174_part_neg_5 : (rule_ITC_174_PART.etaItcCond.map (evalEtaItcCond { facts := [.allowanceDeductibleOrWouldBeUnderIta, .allowancePaidToEmployeePartnerOrCharityVolunteerForCanadianTaxableOrMotor, .isItaS6_1bvToVii1AllowanceType, .prescribedParticipatingProvinceAllowanceCircumstances, .reasonableForPayerToHaveSoConsidered] })) = some false := by decide
+theorem cond_etaitc_175_1_pos_1 : (rule_ITC_175_1.etaItcCond.map (evalEtaItcCond { facts := [.workerPaidTaxOnInputForPersonsActivitiesAndReimbursed] })) = some true := by decide
+theorem cond_etaitc_175_1_neg_1 : (rule_ITC_175_1.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_175_1_neg_2 : (rule_ITC_175_1.etaItcCond.map (evalEtaItcCond { facts := [.s175_2PartnershipReturnFilingExclusionApplies, .workerPaidTaxOnInputForPersonsActivitiesAndReimbursed] })) = some false := by decide
+theorem cond_etaitc_175_2_pos_1 : (rule_ITC_175_2.etaItcCond.map (evalEtaItcCond { facts := [.reimbursementForPartnershipMemberInput, .reimbursementPaidAfterMemberFiledS238ReturnClaimingItc, .s272_1_2bAppliesToInput] })) = some true := by decide
+theorem cond_etaitc_175_2_neg_1 : (rule_ITC_175_2.etaItcCond.map (evalEtaItcCond { facts := [.reimbursementForPartnershipMemberInput, .reimbursementPaidAfterMemberFiledS238ReturnClaimingItc] })) = some false := by decide
+theorem cond_etaitc_175_2_neg_2 : (rule_ITC_175_2.etaItcCond.map (evalEtaItcCond { facts := [.reimbursementForPartnershipMemberInput, .s272_1_2bAppliesToInput] })) = some false := by decide
+theorem cond_etaitc_175_2_neg_3 : (rule_ITC_175_2.etaItcCond.map (evalEtaItcCond { facts := [.reimbursementPaidAfterMemberFiledS238ReturnClaimingItc, .s272_1_2bAppliesToInput] })) = some false := by decide
+theorem cond_etaitc_175_1_c_pos_1 : (rule_ITC_175_1_C.etaItcCond.map (evalEtaItcCond { facts := [.beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax, .isRegistrant, .paysWarrantyReimbursementWithWrittenTaxIndication] })) = some true := by decide
+theorem cond_etaitc_175_1_c_neg_1 : (rule_ITC_175_1_C.etaItcCond.map (evalEtaItcCond { facts := [.beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax, .paysWarrantyReimbursementWithWrittenTaxIndication] })) = some false := by decide
+theorem cond_etaitc_175_1_c_neg_2 : (rule_ITC_175_1_C.etaItcCond.map (evalEtaItcCond { facts := [.beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_175_1_c_neg_3 : (rule_ITC_175_1_C.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .paysWarrantyReimbursementWithWrittenTaxIndication] })) = some false := by decide
+theorem cond_etaitc_175_1_d_pos_1 : (rule_ITC_175_1_D.etaItcCond.map (evalEtaItcCond { facts := [.beneficiaryIsRegistrantEntitledToItcOrDivVIRebate, .beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax] })) = some true := by decide
+theorem cond_etaitc_175_1_d_neg_1 : (rule_ITC_175_1_D.etaItcCond.map (evalEtaItcCond { facts := [.beneficiaryIsRegistrantEntitledToItcOrDivVIRebate] })) = some false := by decide
+theorem cond_etaitc_175_1_d_neg_2 : (rule_ITC_175_1_D.etaItcCond.map (evalEtaItcCond { facts := [.beneficiaryOfNonInsuranceTangibleWarrantyIncurredTax] })) = some false := by decide
+theorem cond_etaitc_176_1_nonpart_pos_1 : (rule_ITC_176_1_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .considerationAtLeastRegistrantsChargePlusTax, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_176_1_nonpart_neg_1 : (rule_ITC_176_1_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .considerationAtLeastRegistrantsChargePlusTax] })) = some false := by decide
+theorem cond_etaitc_176_1_nonpart_neg_2 : (rule_ITC_176_1_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_176_1_nonpart_neg_3 : (rule_ITC_176_1_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.considerationAtLeastRegistrantsChargePlusTax, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_176_1_nonpart_neg_4 : (rule_ITC_176_1_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .considerationAtLeastRegistrantsChargePlusTax, .isRegistrant, .s167BusinessAssetElectionApplies] })) = some false := by decide
+theorem cond_etaitc_176_1_nonpart_neg_5 : (rule_ITC_176_1_NONPART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .considerationAtLeastRegistrantsChargePlusTax, .isRegistrant, .supplyMadeInParticipatingProvince] })) = some false := by decide
+theorem cond_etaitc_176_1_part_pos_1 : (rule_ITC_176_1_PART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .considerationAtLeastRegistrantsChargePlusTax, .isRegistrant, .supplyMadeInParticipatingProvince] })) = some true := by decide
+theorem cond_etaitc_176_1_part_neg_1 : (rule_ITC_176_1_PART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .considerationAtLeastRegistrantsChargePlusTax, .supplyMadeInParticipatingProvince] })) = some false := by decide
+theorem cond_etaitc_176_1_part_neg_2 : (rule_ITC_176_1_PART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .considerationAtLeastRegistrantsChargePlusTax, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_176_1_part_neg_3 : (rule_ITC_176_1_PART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .isRegistrant, .supplyMadeInParticipatingProvince] })) = some false := by decide
+theorem cond_etaitc_176_1_part_neg_4 : (rule_ITC_176_1_PART.etaItcCond.map (evalEtaItcCond { facts := [.considerationAtLeastRegistrantsChargePlusTax, .isRegistrant, .supplyMadeInParticipatingProvince] })) = some false := by decide
+theorem cond_etaitc_176_1_part_neg_5 : (rule_ITC_176_1_PART.etaItcCond.map (evalEtaItcCond { facts := [.buysUsedTppUsualContainerNonReturnableInCanadaTaxFreeForCommercial, .considerationAtLeastRegistrantsChargePlusTax, .isRegistrant, .s167BusinessAssetElectionApplies, .supplyMadeInParticipatingProvince] })) = some false := by decide
+theorem cond_etaitc_176_2_pos_1 : (rule_ITC_176_2.etaItcCond.map (evalEtaItcCond { facts := [.considerationExceedsFmvAtOwnershipTransfer, .supplierAndRegistrantNotAtArmsLength] })) = some true := by decide
+theorem cond_etaitc_176_2_neg_1 : (rule_ITC_176_2.etaItcCond.map (evalEtaItcCond { facts := [.considerationExceedsFmvAtOwnershipTransfer] })) = some false := by decide
+theorem cond_etaitc_176_2_neg_2 : (rule_ITC_176_2.etaItcCond.map (evalEtaItcCond { facts := [.supplierAndRegistrantNotAtArmsLength] })) = some false := by decide
+theorem cond_etaitc_177_1d_pos_1 : (rule_ITC_177_1D.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalAndAgentJointlyElectInWriting, .principalIsRegistrant, .propertyLastUsedOrAcquiredInS141_01Endeavour, .registrantAgentActsInCommercialActivity] })) = some true := by decide
+theorem cond_etaitc_177_1d_neg_1 : (rule_ITC_177_1D.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalAndAgentJointlyElectInWriting, .principalIsRegistrant, .propertyLastUsedOrAcquiredInS141_01Endeavour] })) = some false := by decide
+theorem cond_etaitc_177_1d_neg_2 : (rule_ITC_177_1D.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalAndAgentJointlyElectInWriting, .principalIsRegistrant, .registrantAgentActsInCommercialActivity] })) = some false := by decide
+theorem cond_etaitc_177_1d_neg_3 : (rule_ITC_177_1D.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalAndAgentJointlyElectInWriting, .propertyLastUsedOrAcquiredInS141_01Endeavour, .registrantAgentActsInCommercialActivity] })) = some false := by decide
+theorem cond_etaitc_177_1d_neg_4 : (rule_ITC_177_1D.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalIsRegistrant, .propertyLastUsedOrAcquiredInS141_01Endeavour, .registrantAgentActsInCommercialActivity] })) = some false := by decide
+theorem cond_etaitc_177_1d_neg_5 : (rule_ITC_177_1D.etaItcCond.map (evalEtaItcCond { facts := [.principalAndAgentJointlyElectInWriting, .principalIsRegistrant, .propertyLastUsedOrAcquiredInS141_01Endeavour, .registrantAgentActsInCommercialActivity] })) = some false := by decide
+theorem cond_etaitc_177_1e_pos_1 : (rule_ITC_177_1E.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalAndAgentJointlyElectInWriting, .principalIsRegistrant, .registrantAgentActsInCommercialActivity] })) = some true := by decide
+theorem cond_etaitc_177_1e_pos_2 : (rule_ITC_177_1E.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalAndAgentJointlyElectInWriting, .propertyLastUsedOrAcquiredInS141_01Endeavour, .registrantAgentActsInCommercialActivity] })) = some true := by decide
+theorem cond_etaitc_177_1e_pos_3 : (rule_ITC_177_1E.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalIsRegistrant, .propertyLastUsedOrAcquiredInS141_01Endeavour, .registrantAgentActsInCommercialActivity] })) = some true := by decide
+theorem cond_etaitc_177_1e_neg_1 : (rule_ITC_177_1E.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting] })) = some false := by decide
+theorem cond_etaitc_177_1e_neg_2 : (rule_ITC_177_1E.etaItcCond.map (evalEtaItcCond { facts := [.registrantAgentActsInCommercialActivity] })) = some false := by decide
+theorem cond_etaitc_177_1e_neg_3 : (rule_ITC_177_1E.etaItcCond.map (evalEtaItcCond { facts := [.nonExemptNonZeroRatedNonAuctionTppSupplyPrincipalNotCollecting, .principalAndAgentJointlyElectInWriting, .principalIsRegistrant, .propertyLastUsedOrAcquiredInS141_01Endeavour, .registrantAgentActsInCommercialActivity] })) = some false := by decide
+theorem cond_etaitc_177_1_1a_pos_1 : (rule_ITC_177_1_1A.etaItcCond.map (evalEtaItcCond { facts := [.jointS177_1_1ElectionInPrescribedForm, .registrantActsAsNonAuctionAgentForTaxCollectingSupplierNon177_1d] })) = some true := by decide
+theorem cond_etaitc_177_1_1a_neg_1 : (rule_ITC_177_1_1A.etaItcCond.map (evalEtaItcCond { facts := [.jointS177_1_1ElectionInPrescribedForm] })) = some false := by decide
+theorem cond_etaitc_177_1_1a_neg_2 : (rule_ITC_177_1_1A.etaItcCond.map (evalEtaItcCond { facts := [.registrantActsAsNonAuctionAgentForTaxCollectingSupplierNon177_1d] })) = some false := by decide
+theorem cond_etaitc_177_1_1b_pos_1 : (rule_ITC_177_1_1B.etaItcCond.map (evalEtaItcCond { facts := [.jointS177_1_1ElectionInPrescribedForm] })) = some true := by decide
+theorem cond_etaitc_177_1_1b_neg_1 : (rule_ITC_177_1_1B.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_177_1_11_pos_1 : (rule_ITC_177_1_11.etaItcCond.map (evalEtaItcCond { facts := [.registrantActsAsBillingAgentChargingAndCollectingWithoutSupplyAgency] })) = some true := by decide
+theorem cond_etaitc_177_1_11_neg_1 : (rule_ITC_177_1_11.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_177_1_12_pos_1 : (rule_ITC_177_1_12.etaItcCond.map (evalEtaItcCond { facts := [.jointS177_1_12RevocationInPrescribedFormWithEffectiveDate, .jointS177_1_1ElectionInPrescribedForm] })) = some true := by decide
+theorem cond_etaitc_177_1_12_neg_1 : (rule_ITC_177_1_12.etaItcCond.map (evalEtaItcCond { facts := [.jointS177_1_12RevocationInPrescribedFormWithEffectiveDate] })) = some false := by decide
+theorem cond_etaitc_177_1_12_neg_2 : (rule_ITC_177_1_12.etaItcCond.map (evalEtaItcCond { facts := [.jointS177_1_1ElectionInPrescribedForm] })) = some false := by decide
+theorem cond_etaitc_177_1_2_pos_1 : (rule_ITC_177_1_2.etaItcCond.map (evalEtaItcCond { facts := [.registrantActsAsAuctioneerAndAgentInCommercialActivityForTppAuction] })) = some true := by decide
+theorem cond_etaitc_177_1_2_neg_1 : (rule_ITC_177_1_2.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_177_1_2_neg_2 : (rule_ITC_177_1_2.etaItcCond.map (evalEtaItcCond { facts := [.registrantActsAsAuctioneerAndAgentInCommercialActivityForTppAuction, .s177_1_3PrescribedAuctionElectionApplies] })) = some false := by decide
+theorem cond_etaitc_177_1_3_pos_1 : (rule_ITC_177_1_3.etaItcCond.map (evalEtaItcCond { facts := [.auctionSupplyOfPrescribedPropertyForRegistrantOtherwiseTaxable, .jointS177_1_3AuctionElectionInPrescribedForm, .substantiallyAllDayAuctionConsiderationFromElectedPrescribedProp] })) = some true := by decide
+theorem cond_etaitc_177_1_3_neg_1 : (rule_ITC_177_1_3.etaItcCond.map (evalEtaItcCond { facts := [.auctionSupplyOfPrescribedPropertyForRegistrantOtherwiseTaxable, .substantiallyAllDayAuctionConsiderationFromElectedPrescribedProp] })) = some false := by decide
+theorem cond_etaitc_177_1_3_neg_2 : (rule_ITC_177_1_3.etaItcCond.map (evalEtaItcCond { facts := [.auctionSupplyOfPrescribedPropertyForRegistrantOtherwiseTaxable, .jointS177_1_3AuctionElectionInPrescribedForm] })) = some false := by decide
+theorem cond_etaitc_177_1_3_neg_3 : (rule_ITC_177_1_3.etaItcCond.map (evalEtaItcCond { facts := [.jointS177_1_3AuctionElectionInPrescribedForm, .substantiallyAllDayAuctionConsiderationFromElectedPrescribedProp] })) = some false := by decide
+theorem cond_etaitc_177_2_pos_1 : (rule_ITC_177_2.etaItcCond.map (evalEtaItcCond { facts := [.prescribedRegistrantInCommercialActivitySuppliesArtistIppOnBehalfOfOther] })) = some true := by decide
+theorem cond_etaitc_177_2_neg_1 : (rule_ITC_177_2.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_177_1_levy_pos_1 : (rule_ITC_177_1_LEVY.etaItcCond.map (evalEtaItcCond { facts := [.collectingBodyOrCollectiveSocietyMakesTaxableSupplyToEligibleRecipient, .supplyIncludesCopyrightActS82LevyCollectionOrDistribution] })) = some true := by decide
+theorem cond_etaitc_177_1_levy_neg_1 : (rule_ITC_177_1_LEVY.etaItcCond.map (evalEtaItcCond { facts := [.collectingBodyOrCollectiveSocietyMakesTaxableSupplyToEligibleRecipient] })) = some false := by decide
+theorem cond_etaitc_177_1_levy_neg_2 : (rule_ITC_177_1_LEVY.etaItcCond.map (evalEtaItcCond { facts := [.supplyIncludesCopyrightActS82LevyCollectionOrDistribution] })) = some false := by decide
+theorem cond_etaitc_178_7_1_pos_1 : (rule_ITC_178_7_1.etaItcCond.map (evalEtaItcCond { facts := [.isDisabilityCareEmploymentTrainingPlacementOrInstructionService, .isService] })) = some true := by decide
+theorem cond_etaitc_178_7_1_pos_2 : (rule_ITC_178_7_1.etaItcCond.map (evalEtaItcCond { facts := [.isService, .recipientIsPublicSectorBodyOrGovBoard] })) = some true := by decide
+theorem cond_etaitc_178_7_1_neg_1 : (rule_ITC_178_7_1.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_178_7_1_neg_2 : (rule_ITC_178_7_1.etaItcCond.map (evalEtaItcCond { facts := [.isDisabilityCareEmploymentTrainingPlacementOrInstructionService, .isService, .recipientIsPublicSectorBodyOrGovBoard] })) = some false := by decide
+theorem cond_etaitc_178_7_2_pos_1 : (rule_ITC_178_7_2.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .mainPurposeIsDisabilityEmploymentTrainingPlacementOrInstruction, .regularlySuppliesSpecifiedServicesPerformedByIndividualsWithDisabilities] })) = some true := by decide
+theorem cond_etaitc_178_7_2_neg_1 : (rule_ITC_178_7_2.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .regularlySuppliesSpecifiedServicesPerformedByIndividualsWithDisabilities] })) = some false := by decide
+theorem cond_etaitc_178_7_2_neg_2 : (rule_ITC_178_7_2.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .mainPurposeIsDisabilityEmploymentTrainingPlacementOrInstruction] })) = some false := by decide
+theorem cond_etaitc_178_7_2_neg_3 : (rule_ITC_178_7_2.etaItcCond.map (evalEtaItcCond { facts := [.mainPurposeIsDisabilityEmploymentTrainingPlacementOrInstruction, .regularlySuppliesSpecifiedServicesPerformedByIndividualsWithDisabilities] })) = some false := by decide
+theorem cond_etaitc_178_7_3_pos_1 : (rule_ITC_178_7_3.etaItcCond.map (evalEtaItcCond { facts := [.charityAppliedUnderS178_7_2, .ministerSatisfiedS178_7_2ConditionsMet], days := 364 })) = some true := by decide
+theorem cond_etaitc_178_7_3_pos_2 : (rule_ITC_178_7_3.etaItcCond.map (evalEtaItcCond { facts := [.charityAppliedUnderS178_7_2, .hadPriorVoluntaryRevocationUnderS178_7_4, .ministerSatisfiedS178_7_2ConditionsMet], days := 366 })) = some true := by decide
+theorem cond_etaitc_178_7_3_neg_1 : (rule_ITC_178_7_3.etaItcCond.map (evalEtaItcCond { facts := [.charityAppliedUnderS178_7_2], days := 364 })) = some false := by decide
+theorem cond_etaitc_178_7_3_neg_2 : (rule_ITC_178_7_3.etaItcCond.map (evalEtaItcCond { facts := [.ministerSatisfiedS178_7_2ConditionsMet], days := 364 })) = some false := by decide
+theorem cond_etaitc_178_7_3_neg_3 : (rule_ITC_178_7_3.etaItcCond.map (evalEtaItcCond { facts := [.charityAppliedUnderS178_7_2, .hadPriorVoluntaryRevocationUnderS178_7_4, .ministerSatisfiedS178_7_2ConditionsMet], days := 365 })) = some false := by decide
+theorem cond_etaitc_178_7_4_pos_1 : (rule_ITC_178_7_4.etaItcCond.map (evalEtaItcCond { facts := [.ministerSatisfiedS178_7_2ConditionsNoLongerMet], days := 364 })) = some true := by decide
+theorem cond_etaitc_178_7_4_pos_2 : (rule_ITC_178_7_4.etaItcCond.map (evalEtaItcCond { facts := [.charityRequestsRevocationInWriting], days := 366 })) = some true := by decide
+theorem cond_etaitc_178_7_4_neg_1 : (rule_ITC_178_7_4.etaItcCond.map (evalEtaItcCond { days := 366 })) = some false := by decide
+theorem cond_etaitc_178_7_4_neg_2 : (rule_ITC_178_7_4.etaItcCond.map (evalEtaItcCond { facts := [.charityRequestsRevocationInWriting], days := 365 })) = some false := by decide
+theorem cond_etaitc_178_8_2_pos_1 : (rule_ITC_178_8_2.etaItcCond.map (evalEtaItcCond { facts := [.goodsImportedForRecipientConsumptionUseOrSupply, .recipientOfSpecifiedSupplyMadeOutsideCanada] })) = some true := by decide
+theorem cond_etaitc_178_8_2_neg_1 : (rule_ITC_178_8_2.etaItcCond.map (evalEtaItcCond { facts := [.goodsImportedForRecipientConsumptionUseOrSupply] })) = some false := by decide
+theorem cond_etaitc_178_8_2_neg_2 : (rule_ITC_178_8_2.etaItcCond.map (evalEtaItcCond { facts := [.recipientOfSpecifiedSupplyMadeOutsideCanada] })) = some false := by decide
+theorem cond_etaitc_178_8_2_neg_3 : (rule_ITC_178_8_2.etaItcCond.map (evalEtaItcCond { facts := [.goodsImportedForRecipientConsumptionUseOrSupply, .recipientOfSpecifiedSupplyMadeOutsideCanada, .recipientSuppliedGoodsOutsideCanadaBeforeRelease] })) = some false := by decide
+theorem cond_etaitc_178_8_2_neg_4 : (rule_ITC_178_8_2.etaItcCond.map (evalEtaItcCond { facts := [.goodsImportedForRecipientConsumptionUseOrSupply, .recipientOfSpecifiedSupplyMadeOutsideCanada, .s178_8_4Or7Or8Or9DisappliesS178_8_2] })) = some false := by decide
+theorem cond_etaitc_178_8_3_pos_1 : (rule_ITC_178_8_3.etaItcCond.map (evalEtaItcCond { facts := [.divIIITaxPaidOrPayableByRegistrantAbsentS178_8_2, .isRegistrant, .makesTaxableSpecifiedSupplyOutsideCanadaToConstructiveImporter, .partiesAgreeInPrescribedFormForS178_8_4] })) = some true := by decide
+theorem cond_etaitc_178_8_3_neg_1 : (rule_ITC_178_8_3.etaItcCond.map (evalEtaItcCond { facts := [.divIIITaxPaidOrPayableByRegistrantAbsentS178_8_2, .isRegistrant, .partiesAgreeInPrescribedFormForS178_8_4] })) = some false := by decide
+theorem cond_etaitc_178_8_3_neg_2 : (rule_ITC_178_8_3.etaItcCond.map (evalEtaItcCond { facts := [.divIIITaxPaidOrPayableByRegistrantAbsentS178_8_2, .isRegistrant, .makesTaxableSpecifiedSupplyOutsideCanadaToConstructiveImporter] })) = some false := by decide
+theorem cond_etaitc_178_8_3_neg_3 : (rule_ITC_178_8_3.etaItcCond.map (evalEtaItcCond { facts := [.divIIITaxPaidOrPayableByRegistrantAbsentS178_8_2, .makesTaxableSpecifiedSupplyOutsideCanadaToConstructiveImporter, .partiesAgreeInPrescribedFormForS178_8_4] })) = some false := by decide
+theorem cond_etaitc_178_8_3_neg_4 : (rule_ITC_178_8_3.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .makesTaxableSpecifiedSupplyOutsideCanadaToConstructiveImporter, .partiesAgreeInPrescribedFormForS178_8_4] })) = some false := by decide
+theorem cond_etaitc_178_8_4a_pos_1 : (rule_ITC_178_8_4A.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_3AgreementInEffect] })) = some true := by decide
+theorem cond_etaitc_178_8_4a_neg_1 : (rule_ITC_178_8_4A.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_178_8_4a_neg_2 : (rule_ITC_178_8_4A.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_3AgreementInEffect, .s178_8_5AgreementInEffect] })) = some false := by decide
+theorem cond_etaitc_178_8_4b_pos_1 : (rule_ITC_178_8_4B.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_3AgreementInEffect] })) = some true := by decide
+theorem cond_etaitc_178_8_4b_neg_1 : (rule_ITC_178_8_4B.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_178_8_4b_neg_2 : (rule_ITC_178_8_4B.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_3AgreementInEffect, .s178_8_5AgreementInEffect] })) = some false := by decide
+theorem cond_etaitc_178_8_4b_neg_3 : (rule_ITC_178_8_4B.etaItcCond.map (evalEtaItcCond { facts := [.s155_1NonArmsLengthFmvRuleApplies, .s178_8_3AgreementInEffect] })) = some false := by decide
+theorem cond_etaitc_178_8_4cd_pos_1 : (rule_ITC_178_8_4CD.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_3AgreementInEffect] })) = some true := by decide
+theorem cond_etaitc_178_8_4cd_neg_1 : (rule_ITC_178_8_4CD.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_178_8_4cd_neg_2 : (rule_ITC_178_8_4CD.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_3AgreementInEffect, .s178_8_5AgreementInEffect] })) = some false := by decide
+theorem cond_etaitc_178_8_5_pos_1 : (rule_ITC_178_8_5.etaItcCond.map (evalEtaItcCond { facts := [.deemedImporterUnderS178_8_2, .specifiedImporterIdentifiedUnderCustomsActS32AndPaidDivIIITax] })) = some true := by decide
+theorem cond_etaitc_178_8_5_neg_1 : (rule_ITC_178_8_5.etaItcCond.map (evalEtaItcCond { facts := [.deemedImporterUnderS178_8_2] })) = some false := by decide
+theorem cond_etaitc_178_8_5_neg_2 : (rule_ITC_178_8_5.etaItcCond.map (evalEtaItcCond { facts := [.specifiedImporterIdentifiedUnderCustomsActS32AndPaidDivIIITax] })) = some false := by decide
+theorem cond_etaitc_178_8_5_neg_3 : (rule_ITC_178_8_5.etaItcCond.map (evalEtaItcCond { facts := [.deemedImporterUnderS178_8_2, .s263_01WouldBarRebateToConstructiveImporter, .specifiedImporterIdentifiedUnderCustomsActS32AndPaidDivIIITax] })) = some false := by decide
+theorem cond_etaitc_178_8_6_pos_1 : (rule_ITC_178_8_6.etaItcCond.map (evalEtaItcCond { facts := [.s263_01WouldBarRebateToConstructiveImporter] })) = some true := by decide
+theorem cond_etaitc_178_8_6_neg_1 : (rule_ITC_178_8_6.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_178_8_7ab_pos_1 : (rule_ITC_178_8_7AB.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_5AgreementInEffect, .specifiedImporterIssuesTaxAdjustmentNoteWithinReasonableTime] })) = some true := by decide
+theorem cond_etaitc_178_8_7ab_neg_1 : (rule_ITC_178_8_7AB.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_5AgreementInEffect] })) = some false := by decide
+theorem cond_etaitc_178_8_7ab_neg_2 : (rule_ITC_178_8_7AB.etaItcCond.map (evalEtaItcCond { facts := [.specifiedImporterIssuesTaxAdjustmentNoteWithinReasonableTime] })) = some false := by decide
+theorem cond_etaitc_178_8_7ab_neg_3 : (rule_ITC_178_8_7AB.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_3AgreementInEffect, .s178_8_5AgreementInEffect, .specifiedImporterIssuesTaxAdjustmentNoteWithinReasonableTime] })) = some false := by decide
+theorem cond_etaitc_178_8_7c_pos_1 : (rule_ITC_178_8_7C.etaItcCond.map (evalEtaItcCond { facts := [.constructiveImporterReceivesTaxAdjustmentNote, .s178_8_5AgreementInEffect] })) = some true := by decide
+theorem cond_etaitc_178_8_7c_neg_1 : (rule_ITC_178_8_7C.etaItcCond.map (evalEtaItcCond { facts := [.constructiveImporterReceivesTaxAdjustmentNote] })) = some false := by decide
+theorem cond_etaitc_178_8_7c_neg_2 : (rule_ITC_178_8_7C.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_5AgreementInEffect] })) = some false := by decide
+theorem cond_etaitc_178_8_7c_neg_3 : (rule_ITC_178_8_7C.etaItcCond.map (evalEtaItcCond { facts := [.constructiveImporterReceivesTaxAdjustmentNote, .s178_8_3AgreementInEffect, .s178_8_5AgreementInEffect] })) = some false := by decide
+theorem cond_etaitc_178_8_9_pos_1 : (rule_ITC_178_8_9.etaItcCond.map (evalEtaItcCond { facts := [.s169_2AppliesToImportedGoods] })) = some true := by decide
+theorem cond_etaitc_178_8_9_pos_2 : (rule_ITC_178_8_9.etaItcCond.map (evalEtaItcCond { facts := [.s180OrS211_23_1ciDeemsTaxPaidEqualToDivIIITax] })) = some true := by decide
+theorem cond_etaitc_178_8_9_neg_1 : (rule_ITC_178_8_9.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_178_8_10_pos_1 : (rule_ITC_178_8_10.etaItcCond.map (evalEtaItcCond { facts := [.s178_8_3AgreementEnteredForPreviousImportation] })) = some true := by decide
+theorem cond_etaitc_178_8_10_neg_1 : (rule_ITC_178_8_10.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_180_pos_1 : (rule_ITC_180.etaItcCond.map (evalEtaItcCond { facts := [.nonResidentDeliversOrMakesTppAvailableInCanadaBeforeUse, .nonResidentNotRegisteredUnderSubdivD, .nonResidentPaidDivIIIOrS179_1Tax, .nonResidentProvidesSatisfactoryTaxPaymentEvidence] })) = some true := by decide
+theorem cond_etaitc_180_pos_2 : (rule_ITC_180.etaItcCond.map (evalEtaItcCond { facts := [.nonResidentNotRegisteredUnderSubdivD, .nonResidentPaidDivIIIOrS179_1Tax, .nonResidentProvidesSatisfactoryTaxPaymentEvidence, .nonResidentTransfersPossessionToRegistrantForCommercialService] })) = some true := by decide
+theorem cond_etaitc_180_neg_1 : (rule_ITC_180.etaItcCond.map (evalEtaItcCond { facts := [.nonResidentNotRegisteredUnderSubdivD, .nonResidentPaidDivIIIOrS179_1Tax, .nonResidentProvidesSatisfactoryTaxPaymentEvidence] })) = some false := by decide
+theorem cond_etaitc_180_neg_2 : (rule_ITC_180.etaItcCond.map (evalEtaItcCond { facts := [.nonResidentDeliversOrMakesTppAvailableInCanadaBeforeUse, .nonResidentNotRegisteredUnderSubdivD, .nonResidentPaidDivIIIOrS179_1Tax] })) = some false := by decide
+theorem cond_etaitc_180_neg_3 : (rule_ITC_180.etaItcCond.map (evalEtaItcCond { facts := [.nonResidentDeliversOrMakesTppAvailableInCanadaBeforeUse, .nonResidentNotRegisteredUnderSubdivD, .nonResidentProvidesSatisfactoryTaxPaymentEvidence] })) = some false := by decide
+theorem cond_etaitc_180_neg_4 : (rule_ITC_180.etaItcCond.map (evalEtaItcCond { facts := [.nonResidentDeliversOrMakesTppAvailableInCanadaBeforeUse, .nonResidentPaidDivIIIOrS179_1Tax, .nonResidentProvidesSatisfactoryTaxPaymentEvidence] })) = some false := by decide
+theorem cond_etaitc_180_01_pos_1 : (rule_ITC_180_01.etaItcCond.map (evalEtaItcCond { facts := [.particularPersonDeemedUnderS180dToHavePaidNonResidentTax] })) = some true := by decide
+theorem cond_etaitc_180_01_neg_1 : (rule_ITC_180_01.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_199_1_pos_1 : (rule_ITC_199_1.etaItcCond.map (evalEtaItcCond { facts := [.isFinancialInstitution] })) = some true := by decide
+theorem cond_etaitc_199_1_pos_2 : (rule_ITC_199_1.etaItcCond.map (evalEtaItcCond { facts := [.isPrescribedRegistrantForS199] })) = some true := by decide
+theorem cond_etaitc_199_1_pos_3 : (rule_ITC_199_1.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualOrPartnershipRegistrant, .isPassengerVehicleOrAircraft] })) = some true := by decide
+theorem cond_etaitc_199_1_neg_1 : (rule_ITC_199_1.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualOrPartnershipRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_1_neg_2 : (rule_ITC_199_1.etaItcCond.map (evalEtaItcCond { facts := [.isPassengerVehicleOrAircraft] })) = some false := by decide
+theorem cond_etaitc_199_2a_pos_1 : (rule_ITC_199_2A.etaItcCond.map (evalEtaItcCond { facts := [.capitalPersonalPropertyAcqImpOrBroughtIn, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_199_2a_neg_1 : (rule_ITC_199_2A.etaItcCond.map (evalEtaItcCond { facts := [.capitalPersonalPropertyAcqImpOrBroughtIn] })) = some false := by decide
+theorem cond_etaitc_199_2a_neg_2 : (rule_ITC_199_2A.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_2a_neg_3 : (rule_ITC_199_2A.etaItcCond.map (evalEtaItcCond { facts := [.capitalPersonalPropertyAcqImpOrBroughtIn, .isRegistrant, .s199_1ExcludesProperty] })) = some false := by decide
+theorem cond_etaitc_199_2a_neg_4 : (rule_ITC_199_2A.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPrimarilyForCommercialUse, .capitalPersonalPropertyAcqImpOrBroughtIn, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_2b_pos_1 : (rule_ITC_199_2B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPrimarilyForCommercialUse, .capitalPersonalPropertyAcqImpOrBroughtIn, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_199_2b_neg_1 : (rule_ITC_199_2B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPrimarilyForCommercialUse, .capitalPersonalPropertyAcqImpOrBroughtIn] })) = some false := by decide
+theorem cond_etaitc_199_2b_neg_2 : (rule_ITC_199_2B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPrimarilyForCommercialUse, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_2b_neg_3 : (rule_ITC_199_2B.etaItcCond.map (evalEtaItcCond { facts := [.capitalPersonalPropertyAcqImpOrBroughtIn, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_2b_neg_4 : (rule_ITC_199_2B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInPrimarilyForCommercialUse, .capitalPersonalPropertyAcqImpOrBroughtIn, .isRegistrant, .s199_1ExcludesProperty] })) = some false := by decide
+theorem cond_etaitc_199_3_pos_1 : (rule_ITC_199_3.etaItcCond.map (evalEtaItcCond { facts := [.beginsToUsePrimarilyInCommercialActivities, .capitalPersonalPropLastAcqNotPrimarilyForCommercialUse, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_199_3_neg_1 : (rule_ITC_199_3.etaItcCond.map (evalEtaItcCond { facts := [.beginsToUsePrimarilyInCommercialActivities, .capitalPersonalPropLastAcqNotPrimarilyForCommercialUse] })) = some false := by decide
+theorem cond_etaitc_199_3_neg_2 : (rule_ITC_199_3.etaItcCond.map (evalEtaItcCond { facts := [.beginsToUsePrimarilyInCommercialActivities, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_3_neg_3 : (rule_ITC_199_3.etaItcCond.map (evalEtaItcCond { facts := [.capitalPersonalPropLastAcqNotPrimarilyForCommercialUse, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_3_neg_4 : (rule_ITC_199_3.etaItcCond.map (evalEtaItcCond { facts := [.beginsToUsePrimarilyInCommercialActivities, .capitalPersonalPropLastAcqNotPrimarilyForCommercialUse, .isRegistrant, .s199_1ExcludesProperty] })) = some false := by decide
+theorem cond_etaitc_199_3_neg_5 : (rule_ITC_199_3.etaItcCond.map (evalEtaItcCond { facts := [.becomesRegistrantAtParticularTime, .beginsToUsePrimarilyInCommercialActivities, .capitalPersonalPropLastAcqNotPrimarilyForCommercialUse, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_4_pos_1 : (rule_ITC_199_4.etaItcCond.map (evalEtaItcCond { facts := [.improvementToCapitalPersonalProperty, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_199_4_neg_1 : (rule_ITC_199_4.etaItcCond.map (evalEtaItcCond { facts := [.improvementToCapitalPersonalProperty] })) = some false := by decide
+theorem cond_etaitc_199_4_neg_2 : (rule_ITC_199_4.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_4_neg_3 : (rule_ITC_199_4.etaItcCond.map (evalEtaItcCond { facts := [.improvementToCapitalPersonalProperty, .isRegistrant, .s199_1ExcludesProperty] })) = some false := by decide
+theorem cond_etaitc_199_4_neg_4 : (rule_ITC_199_4.etaItcCond.map (evalEtaItcCond { facts := [.capitalPropertyUsedPrimarilyInCommercialWhenTaxPayable, .improvementToCapitalPersonalProperty, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_5_pos_1 : (rule_ITC_199_5.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualRegistrant, .usesCapitalMusicalInstrumentInEmploymentOrPartnershipBusiness] })) = some true := by decide
+theorem cond_etaitc_199_5_neg_1 : (rule_ITC_199_5.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualRegistrant] })) = some false := by decide
+theorem cond_etaitc_199_5_neg_2 : (rule_ITC_199_5.etaItcCond.map (evalEtaItcCond { facts := [.usesCapitalMusicalInstrumentInEmploymentOrPartnershipBusiness] })) = some false := by decide
+theorem cond_etaitc_201_pos_1 : (rule_ITC_201.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .passengerVehicleAcqImpOrBroughtInAsCapitalPropInCommercial] })) = some true := by decide
+theorem cond_etaitc_201_neg_1 : (rule_ITC_201.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_201_neg_2 : (rule_ITC_201.etaItcCond.map (evalEtaItcCond { facts := [.passengerVehicleAcqImpOrBroughtInAsCapitalPropInCommercial] })) = some false := by decide
+theorem cond_etaitc_202_1_pos_1 : (rule_ITC_202_1.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant, .passengerVehicleImprovementPushesCostAboveItaS13_7Ceiling] })) = some true := by decide
+theorem cond_etaitc_202_1_neg_1 : (rule_ITC_202_1.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_202_1_neg_2 : (rule_ITC_202_1.etaItcCond.map (evalEtaItcCond { facts := [.passengerVehicleImprovementPushesCostAboveItaS13_7Ceiling] })) = some false := by decide
+theorem cond_etaitc_202_2_pos_1 : (rule_ITC_202_2.etaItcCond.map (evalEtaItcCond { facts := [.isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant] })) = some true := by decide
+theorem cond_etaitc_202_2_neg_1 : (rule_ITC_202_2.etaItcCond.map (evalEtaItcCond { facts := [.isCapitalPassengerVehicleOrAircraft] })) = some false := by decide
+theorem cond_etaitc_202_2_neg_2 : (rule_ITC_202_2.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualOrPartnershipRegistrant] })) = some false := by decide
+theorem cond_etaitc_202_2_neg_3 : (rule_ITC_202_2.etaItcCond.map (evalEtaItcCond { facts := [.isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .isTaxDeemedPayableUnderS202_4] })) = some false := by decide
+theorem cond_etaitc_202_2_neg_4 : (rule_ITC_202_2.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInExclusivelyForCommercialUse, .isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant] })) = some false := by decide
+theorem cond_etaitc_202_3_pos_1 : (rule_ITC_202_3.etaItcCond.map (evalEtaItcCond { facts := [.improvementToCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant] })) = some true := by decide
+theorem cond_etaitc_202_3_neg_1 : (rule_ITC_202_3.etaItcCond.map (evalEtaItcCond { facts := [.improvementToCapitalPassengerVehicleOrAircraft] })) = some false := by decide
+theorem cond_etaitc_202_3_neg_2 : (rule_ITC_202_3.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualOrPartnershipRegistrant] })) = some false := by decide
+theorem cond_etaitc_202_3_neg_3 : (rule_ITC_202_3.etaItcCond.map (evalEtaItcCond { facts := [.improvementToCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .usedExclusivelyInCommercialThroughoutPeriodUntilImprovementTax] })) = some false := by decide
+theorem cond_etaitc_202_4a_pos_1 : (rule_ITC_202_4A.etaItcCond.map (evalEtaItcCond { facts := [.gstOnlyTaxAppliesUnderS202_4Ai, .isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .onLastDayOfTaxationYearEndingAfterAcquisition] })) = some true := by decide
+theorem cond_etaitc_202_4a_neg_1 : (rule_ITC_202_4A.etaItcCond.map (evalEtaItcCond { facts := [.gstOnlyTaxAppliesUnderS202_4Ai, .isCapitalPassengerVehicleOrAircraft, .onLastDayOfTaxationYearEndingAfterAcquisition] })) = some false := by decide
+theorem cond_etaitc_202_4a_neg_2 : (rule_ITC_202_4A.etaItcCond.map (evalEtaItcCond { facts := [.gstOnlyTaxAppliesUnderS202_4Ai, .isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant] })) = some false := by decide
+theorem cond_etaitc_202_4a_neg_3 : (rule_ITC_202_4A.etaItcCond.map (evalEtaItcCond { facts := [.gstOnlyTaxAppliesUnderS202_4Ai, .isIndividualOrPartnershipRegistrant, .onLastDayOfTaxationYearEndingAfterAcquisition] })) = some false := by decide
+theorem cond_etaitc_202_4a_neg_4 : (rule_ITC_202_4A.etaItcCond.map (evalEtaItcCond { facts := [.isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .onLastDayOfTaxationYearEndingAfterAcquisition] })) = some false := by decide
+theorem cond_etaitc_202_4a_neg_5 : (rule_ITC_202_4A.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInExclusivelyForCommercialUse, .gstOnlyTaxAppliesUnderS202_4Ai, .isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .onLastDayOfTaxationYearEndingAfterAcquisition] })) = some false := by decide
+theorem cond_etaitc_202_4a_neg_6 : (rule_ITC_202_4A.etaItcCond.map (evalEtaItcCond { facts := [.gstOnlyTaxAppliesUnderS202_4Ai, .isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .itaS6_1eOrS15_1BenefitIncludedInIndivIncome, .onLastDayOfTaxationYearEndingAfterAcquisition] })) = some false := by decide
+theorem cond_etaitc_202_4b_pos_1 : (rule_ITC_202_4B.etaItcCond.map (evalEtaItcCond { facts := [.isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .onLastDayOfTaxationYearEndingAfterAcquisition, .provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv] })) = some true := by decide
+theorem cond_etaitc_202_4b_neg_1 : (rule_ITC_202_4B.etaItcCond.map (evalEtaItcCond { facts := [.isCapitalPassengerVehicleOrAircraft, .onLastDayOfTaxationYearEndingAfterAcquisition, .provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv] })) = some false := by decide
+theorem cond_etaitc_202_4b_neg_2 : (rule_ITC_202_4B.etaItcCond.map (evalEtaItcCond { facts := [.isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .onLastDayOfTaxationYearEndingAfterAcquisition] })) = some false := by decide
+theorem cond_etaitc_202_4b_neg_3 : (rule_ITC_202_4B.etaItcCond.map (evalEtaItcCond { facts := [.isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv] })) = some false := by decide
+theorem cond_etaitc_202_4b_neg_4 : (rule_ITC_202_4B.etaItcCond.map (evalEtaItcCond { facts := [.isIndividualOrPartnershipRegistrant, .onLastDayOfTaxationYearEndingAfterAcquisition, .provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv] })) = some false := by decide
+theorem cond_etaitc_202_4b_neg_5 : (rule_ITC_202_4B.etaItcCond.map (evalEtaItcCond { facts := [.acquiredImportedOrBroughtInExclusivelyForCommercialUse, .isCapitalPassengerVehicleOrAircraft, .isIndividualOrPartnershipRegistrant, .onLastDayOfTaxationYearEndingAfterAcquisition, .provincialHstOrPrescribedTaxAppliesUnderS202_4AiiToIv] })) = some false := by decide
+theorem cond_etaitc_202_4_nil_pos_1 : (rule_ITC_202_4_NIL.etaItcCond.map (evalEtaItcCond { facts := [.itaS6_1eOrS15_1BenefitIncludedInIndivIncome] })) = some true := by decide
+theorem cond_etaitc_202_4_nil_neg_1 : (rule_ITC_202_4_NIL.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_202_5_pos_1 : (rule_ITC_202_5.etaItcCond.map (evalEtaItcCond { facts := [.deemedUnderS203ToHaveMadeTaxableSupplyOfVehicleOrAircraft, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_202_5_neg_1 : (rule_ITC_202_5.etaItcCond.map (evalEtaItcCond { facts := [.deemedUnderS203ToHaveMadeTaxableSupplyOfVehicleOrAircraft] })) = some false := by decide
+theorem cond_etaitc_202_5_neg_2 : (rule_ITC_202_5.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_225_1_1_pos_1 : (rule_ITC_225_1_1.etaItcCond.map (evalEtaItcCond { facts := [.isTaxableSupply] })) = some true := by decide
+theorem cond_etaitc_225_1_1_neg_1 : (rule_ITC_225_1_1.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_225_1_1_neg_2 : (rule_ITC_225_1_1.etaItcCond.map (evalEtaItcCond { facts := [.isSaleOfRealOrCapitalProperty, .isTaxableSupply] })) = some false := by decide
+theorem cond_etaitc_225_1_1_neg_3 : (rule_ITC_225_1_1.etaItcCond.map (evalEtaItcCond { facts := [.isAgentDeemedSupplyUnderS177_1Or1_2, .isTaxableSupply] })) = some false := by decide
+theorem cond_etaitc_225_1_1_neg_4 : (rule_ITC_225_1_1.etaItcCond.map (evalEtaItcCond { facts := [.isDeemedSupplyUnderS175_1Or181_1Or183_5To6, .isTaxableSupply] })) = some false := by decide
+theorem cond_etaitc_225_1_1_neg_5 : (rule_ITC_225_1_1.etaItcCond.map (evalEtaItcCond { facts := [.isSupplyUnderS172_2OrS173_1, .isTaxableSupply] })) = some false := by decide
+theorem cond_etaitc_225_1_2_pos_1 : (rule_ITC_225_1_2.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .isRegistrant] })) = some true := by decide
+theorem cond_etaitc_225_1_2_neg_1 : (rule_ITC_225_1_2.etaItcCond.map (evalEtaItcCond { facts := [.isCharity] })) = some false := by decide
+theorem cond_etaitc_225_1_2_neg_2 : (rule_ITC_225_1_2.etaItcCond.map (evalEtaItcCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etaitc_225_1_2_neg_3 : (rule_ITC_225_1_2.etaItcCond.map (evalEtaItcCond { facts := [.charityDesignatedUnderS178_7, .isCharity, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_225_1_2_neg_4 : (rule_ITC_225_1_2.etaItcCond.map (evalEtaItcCond { facts := [.charityS225_1_6OptOutElectionInEffect, .isCharity, .isRegistrant] })) = some false := by decide
+theorem cond_etaitc_225_1_3_pos_1 : (rule_ITC_225_1_3.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyIncludedInS225_1_2AForPrecedingPeriod, .isCharity] })) = some true := by decide
+theorem cond_etaitc_225_1_3_neg_1 : (rule_ITC_225_1_3.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyIncludedInS225_1_2AForPrecedingPeriod] })) = some false := by decide
+theorem cond_etaitc_225_1_3_neg_2 : (rule_ITC_225_1_3.etaItcCond.map (evalEtaItcCond { facts := [.isCharity] })) = some false := by decide
+theorem cond_etaitc_225_1_4_pos_1 : (rule_ITC_225_1_4.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyClaimedInS225_1_2BForPrecedingPeriod, .isCharity] })) = some true := by decide
+theorem cond_etaitc_225_1_4_pos_2 : (rule_ITC_225_1_4.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyClaimedInS225_1_2BForPrecedingPeriod, .claimingWithoutMinisterialDisallowance, .isCharity, .priorDisentitlementSolelyForS169_4BeforeFiling, .reportedPriorErrorInWritingAtOrBeforeFiling] })) = some true := by decide
+theorem cond_etaitc_225_1_4_pos_3 : (rule_ITC_225_1_4.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyClaimedInS225_1_2BForPrecedingPeriod, .claimingWithoutMinisterialDisallowance, .isCharity, .paidAmountAndInterestAtOrBeforeFiling, .priorDisentitlementSolelyForS169_4BeforeFiling] })) = some true := by decide
+theorem cond_etaitc_225_1_4_neg_1 : (rule_ITC_225_1_4.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyClaimedInS225_1_2BForPrecedingPeriod] })) = some false := by decide
+theorem cond_etaitc_225_1_4_neg_2 : (rule_ITC_225_1_4.etaItcCond.map (evalEtaItcCond { facts := [.isCharity] })) = some false := by decide
+theorem cond_etaitc_225_1_4_neg_3 : (rule_ITC_225_1_4.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyClaimedInS225_1_2BForPrecedingPeriod, .isCharity, .priorDisentitlementSolelyForS169_4BeforeFiling] })) = some false := by decide
+theorem cond_etaitc_225_1_4_neg_4 : (rule_ITC_225_1_4.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyClaimedInS225_1_2BForPrecedingPeriod, .claimingWithoutMinisterialDisallowance, .isCharity, .paidAmountAndInterestAtOrBeforeFiling, .priorDisentitlementSolelyForS169_4BeforeFiling, .reportedPriorErrorInWritingAtOrBeforeFiling] })) = some false := by decide
+theorem cond_etaitc_225_1_4_neg_5 : (rule_ITC_225_1_4.etaItcCond.map (evalEtaItcCond { facts := [.amountAlreadyClaimedInS225_1_2BForPrecedingPeriod, .claimingWithoutMinisterialDisallowance, .isCharity, .priorDisentitlementSolelyForS169_4BeforeFiling, .reportedAtLeast3MonthsBeforeS298_1Expiry, .reportedPriorErrorInWritingAtOrBeforeFiling] })) = some false := by decide
+theorem cond_etaitc_225_1_4_1_pos_1 : (rule_ITC_225_1_4_1.etaItcCond.map (evalEtaItcCond { facts := [.includedInS232_3CreditOrDebitNoteBeforePeriodEnd, .isCharity] })) = some true := by decide
+theorem cond_etaitc_225_1_4_1_pos_2 : (rule_ITC_225_1_4_1.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .otherwiseRebatedRefundedRemittedOrRecoveredBeforePeriodEnd] })) = some true := by decide
+theorem cond_etaitc_225_1_4_1_neg_1 : (rule_ITC_225_1_4_1.etaItcCond.map (evalEtaItcCond { facts := [.isCharity] })) = some false := by decide
+theorem cond_etaitc_225_1_4_1_neg_2 : (rule_ITC_225_1_4_1.etaItcCond.map (evalEtaItcCond { facts := [.includedInS232_3CreditOrDebitNoteBeforePeriodEnd] })) = some false := by decide
+theorem cond_etaitc_225_1_6_pos_1 : (rule_ITC_225_1_6.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .makesSuppliesOutsideCanadaOrZeroRatedInOrdinaryBusiness] })) = some true := by decide
+theorem cond_etaitc_225_1_6_pos_2 : (rule_ITC_225_1_6.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .substantiallyAllSuppliesAreTaxableSupplies] })) = some true := by decide
+theorem cond_etaitc_225_1_6_neg_1 : (rule_ITC_225_1_6.etaItcCond.map (evalEtaItcCond { facts := [.isCharity] })) = some false := by decide
+theorem cond_etaitc_225_1_6_neg_2 : (rule_ITC_225_1_6.etaItcCond.map (evalEtaItcCond { facts := [.makesSuppliesOutsideCanadaOrZeroRatedInOrdinaryBusiness] })) = some false := by decide
+theorem cond_etaitc_225_1_7_pos_1 : (rule_ITC_225_1_7.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .makesS225_1_6OptOutElection] })) = some true := by decide
+theorem cond_etaitc_225_1_7_neg_1 : (rule_ITC_225_1_7.etaItcCond.map (evalEtaItcCond { facts := [.isCharity] })) = some false := by decide
+theorem cond_etaitc_225_1_7_neg_2 : (rule_ITC_225_1_7.etaItcCond.map (evalEtaItcCond { facts := [.makesS225_1_6OptOutElection] })) = some false := by decide
+theorem cond_etaitc_225_1_8_pos_1 : (rule_ITC_225_1_8.etaItcCond.map (evalEtaItcCond { facts := [.charityS225_1_6OptOutElectionInEffect, .filesPrescribedRevocationNoticeByLastPeriodReturnDueDate, .isCharity], completedYears := 1 })) = some true := by decide
+theorem cond_etaitc_225_1_8_neg_1 : (rule_ITC_225_1_8.etaItcCond.map (evalEtaItcCond { facts := [.charityS225_1_6OptOutElectionInEffect, .filesPrescribedRevocationNoticeByLastPeriodReturnDueDate], completedYears := 1 })) = some false := by decide
+theorem cond_etaitc_225_1_8_neg_2 : (rule_ITC_225_1_8.etaItcCond.map (evalEtaItcCond { facts := [.charityS225_1_6OptOutElectionInEffect, .isCharity], completedYears := 1 })) = some false := by decide
+theorem cond_etaitc_225_1_8_neg_3 : (rule_ITC_225_1_8.etaItcCond.map (evalEtaItcCond { facts := [.filesPrescribedRevocationNoticeByLastPeriodReturnDueDate, .isCharity], completedYears := 1 })) = some false := by decide
+theorem cond_etaitc_225_1_8_neg_4 : (rule_ITC_225_1_8.etaItcCond.map (evalEtaItcCond { facts := [.charityS225_1_6OptOutElectionInEffect, .filesPrescribedRevocationNoticeByLastPeriodReturnDueDate, .isCharity] })) = some false := by decide
+theorem cond_etaitc_225_1_9_pos_1 : (rule_ITC_225_1_9.etaItcCond.map (evalEtaItcCond { facts := [.charityS225_1_6OptOutElectionBecomesEffective, .unclaimedPreElectionItcOrSpecifiedSupplyDeduction] })) = some true := by decide
+theorem cond_etaitc_225_1_9_neg_1 : (rule_ITC_225_1_9.etaItcCond.map (evalEtaItcCond { facts := [.charityS225_1_6OptOutElectionBecomesEffective] })) = some false := by decide
+theorem cond_etaitc_225_1_9_neg_2 : (rule_ITC_225_1_9.etaItcCond.map (evalEtaItcCond { facts := [.unclaimedPreElectionItcOrSpecifiedSupplyDeduction] })) = some false := by decide
+theorem cond_etaitc_225_1_9_neg_3 : (rule_ITC_225_1_9.etaItcCond.map (evalEtaItcCond { facts := [.charityS225_1_6OptOutElectionBecomesEffective, .entitledToIncludeInS225_1_2BForPreElectionPeriod, .unclaimedPreElectionItcOrSpecifiedSupplyDeduction] })) = some false := by decide
+theorem cond_etaitc_225_1_10_pos_1 : (rule_ITC_225_1_10.etaItcCond.map (evalEtaItcCond { facts := [.isCharity, .isPrescribedPersonForS259_12DuringPeriod] })) = some true := by decide
+theorem cond_etaitc_225_1_10_neg_1 : (rule_ITC_225_1_10.etaItcCond.map (evalEtaItcCond { facts := [.isCharity] })) = some false := by decide
+theorem cond_etaitc_225_1_10_neg_2 : (rule_ITC_225_1_10.etaItcCond.map (evalEtaItcCond { facts := [.isPrescribedPersonForS259_12DuringPeriod] })) = some false := by decide
+theorem cond_etaitc_225_1_11_pos_1 : (rule_ITC_225_1_11.etaItcCond.map (evalEtaItcCond { facts := [.charityDesignatedUnderS178_7, .isCharity] })) = some true := by decide
+theorem cond_etaitc_225_1_11_neg_1 : (rule_ITC_225_1_11.etaItcCond.map (evalEtaItcCond { facts := [.charityDesignatedUnderS178_7] })) = some false := by decide
+theorem cond_etaitc_225_1_11_neg_2 : (rule_ITC_225_1_11.etaItcCond.map (evalEtaItcCond { facts := [.isCharity] })) = some false := by decide
+theorem cond_etaitc_225_2_1_pos_1 : (rule_ITC_225_2_1.etaItcCond.map (evalEtaItcCond { facts := [.isLfiS149_1aItoXDuringTaxationYear, .isPrescribedFiThroughoutReportingPeriod] })) = some true := by decide
+theorem cond_etaitc_225_2_1_neg_1 : (rule_ITC_225_2_1.etaItcCond.map (evalEtaItcCond { facts := [.isLfiS149_1aItoXDuringTaxationYear] })) = some false := by decide
+theorem cond_etaitc_225_2_1_neg_2 : (rule_ITC_225_2_1.etaItcCond.map (evalEtaItcCond { facts := [.isPrescribedFiThroughoutReportingPeriod] })) = some false := by decide
+theorem cond_etaitc_225_2_2_pos_1 : (rule_ITC_225_2_2.etaItcCond.map (evalEtaItcCond { facts := [.isSlfiOfPrescribedClass] })) = some true := by decide
+theorem cond_etaitc_225_2_2_neg_1 : (rule_ITC_225_2_2.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_225_2_3_pos_1 : (rule_ITC_225_2_3.etaItcCond.map (evalEtaItcCond { facts := [.determiningS225_2_2SamAdjustmentOfSlfi] })) = some true := by decide
+theorem cond_etaitc_225_2_3_neg_1 : (rule_ITC_225_2_3.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_225_2_4_pos_1 : (rule_ITC_225_2_4.etaItcCond.map (evalEtaItcCond { facts := [.isSlfi, .jointS150ElectionInEffectWithOtherPerson, .s225_2_4ElectionInPrescribedForm] })) = some true := by decide
+theorem cond_etaitc_225_2_4_neg_1 : (rule_ITC_225_2_4.etaItcCond.map (evalEtaItcCond { facts := [.isSlfi, .jointS150ElectionInEffectWithOtherPerson] })) = some false := by decide
+theorem cond_etaitc_225_2_4_neg_2 : (rule_ITC_225_2_4.etaItcCond.map (evalEtaItcCond { facts := [.isSlfi, .s225_2_4ElectionInPrescribedForm] })) = some false := by decide
+theorem cond_etaitc_225_2_4_neg_3 : (rule_ITC_225_2_4.etaItcCond.map (evalEtaItcCond { facts := [.jointS150ElectionInEffectWithOtherPerson, .s225_2_4ElectionInPrescribedForm] })) = some false := by decide
+theorem cond_etaitc_225_2_4_neg_4 : (rule_ITC_225_2_4.etaItcCond.map (evalEtaItcCond { facts := [.isSlfi, .jointS150ElectionInEffectWithOtherPerson, .otherPersonIsPrescribedPersonOrClassForS225_2_4, .s225_2_4ElectionInPrescribedForm] })) = some false := by decide
+theorem cond_etaitc_225_2_6_pos_1 : (rule_ITC_225_2_6.etaItcCond.map (evalEtaItcCond { facts := [.s225_2_4ElectionMadeBySlfi] })) = some true := by decide
+theorem cond_etaitc_225_2_6_neg_1 : (rule_ITC_225_2_6.etaItcCond.map (evalEtaItcCond {})) = some false := by decide
+theorem cond_etaitc_225_2_6_1_pos_1 : (rule_ITC_225_2_6_1.etaItcCond.map (evalEtaItcCond { facts := [.s225_2_4ElectionMadeBySlfi, .s225_2_6_1RevocationInPrescribedForm], days := 365 })) = some true := by decide
+theorem cond_etaitc_225_2_6_1_neg_1 : (rule_ITC_225_2_6_1.etaItcCond.map (evalEtaItcCond { facts := [.s225_2_4ElectionMadeBySlfi], days := 365 })) = some false := by decide
+theorem cond_etaitc_225_2_6_1_neg_2 : (rule_ITC_225_2_6_1.etaItcCond.map (evalEtaItcCond { facts := [.s225_2_6_1RevocationInPrescribedForm], days := 365 })) = some false := by decide
+theorem cond_etaitc_225_2_6_1_neg_3 : (rule_ITC_225_2_6_1.etaItcCond.map (evalEtaItcCond { facts := [.s225_2_4ElectionMadeBySlfi, .s225_2_6_1RevocationInPrescribedForm], days := 364 })) = some false := by decide
+theorem cond_etaitc_225_2_6_2_pos_1 : (rule_ITC_225_2_6_2.etaItcCond.map (evalEtaItcCond { facts := [.s225_2_4ElectionMadeBySlfi, .suppliesMadeByAnotherSlfi] })) = some true := by decide
+theorem cond_etaitc_225_2_6_2_neg_1 : (rule_ITC_225_2_6_2.etaItcCond.map (evalEtaItcCond { facts := [.s225_2_4ElectionMadeBySlfi] })) = some false := by decide
+theorem cond_etaitc_225_2_6_2_neg_2 : (rule_ITC_225_2_6_2.etaItcCond.map (evalEtaItcCond { facts := [.suppliesMadeByAnotherSlfi] })) = some false := by decide
+theorem all_conditional_rules_lifted : (rules.all (fun r => r.conditions.isEmpty || r.etaItcCond.isSome)) = true := by decide
 
 end CaLaw.Rules.EtaInputTaxCredits
 

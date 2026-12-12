@@ -10,6 +10,13 @@ information s. 231.2(1)).
 Block id: ita-administration (docs/rules-blocks.json). Claim issue #90.
 Statement hash: stmt-0da2d4c1.
 
+Design Plan v2 (docs/design-plan.md) notice:
+- Stage: logic-lifted (Lift claim issue #815).
+- Typed predicates: all 20 conditional rules carry typed `AdminCond`
+  predicates over `AdminCase` (0 conditional rules remaining as prose
+  debt; the 3 unconditional rules `ITA-152-3-1`, `ITA-152-7`, `ITA-152-8`
+  carry `conditions: []` and `adminCond: none`).
+
 Depends on: pilot-ita (which encoded ss. 152(1), 153(1), 163(1)-(2), 230(1),
 231.1(1)/(1)(c), and 241(1)-(3)). This block extends those provisions without
 redoing them (for example, s. 163(1.1) supplies the penalty calculation that
@@ -1116,6 +1123,628 @@ INTERACTIONS = [
 ]
 
 
+# ----------------------------------------------------------------
+# Lift: ita-administration (Claim #815, Design Plan v2 Stage 4a / Stage 7)
+# Typed AdminCond AST for all 20 conditional rules in ita-administration
+# (0 conditional rules remaining as prose debt; the 3 unconditional rules
+# ITA-152-3-1, ITA-152-7, ITA-152-8 carry conditions: [] and adminCond: none).
+# ----------------------------------------------------------------
+
+def af(name):
+    return {"fact": name}
+
+def aek(kind):
+    return {"entityKindIs": kind}
+
+def aassess_le(d):
+    return {"daysSinceAssessmentNoticeAtMost": d}
+
+def aconf_le(d):
+    return {"daysSinceConfirmationNoticeAtMost": d}
+
+def aobj_ge(d):
+    return {"completeDaysElapsedSinceObjectionAtLeast": d}
+
+def amin_years_le(y):
+    return {"ministerActionYearsAtMost": y}
+
+def aapp_years_le(y):
+    return {"reliefApplicationYearsAtMost": y}
+
+def aand(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"and": [acc, x]}
+    return acc
+
+def aor(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"or": [acc, x]}
+    return acc
+
+def anot(x):
+    return {"not": x}
+
+
+ADMIN_CONDS = {
+    # s. 150(1): subject to s. 150(1.1), return required for (a) corp meeting trigger, (b)/(d) individual (plain or deceased), (c) estate/trust (including charitable trust), or (e) designated person
+    "ITA-150-1": aand(
+        anot(af("exemptUnderS150_1_1")),
+        aor(
+            aand(aor(aek("corporation"), aek("registeredCharityCorp")), af("corpMeetsS150_1_aTrigger")),
+            aek("individual"),
+            aor(aek("graduatedRateEstate"), aek("otherEstateOrTrust"), aek("registeredCharityTrust")),
+            af("designatedPersonUnderS150_1_e"),
+        ),
+    ),
+    # s. 150(1.1): subject to s. 150(1.2), filing exemption if (a) corporation that was a registered charity throughout the year OR (b) individual (s. 248(1): person other than a corporation, including trusts/estates unless excluded by s. 150(1.2)) not meeting any of (b)(i)-(iv)
+    "ITA-150-1-1": aand(
+        anot(af("s150_1_2OverrideApplies")),
+        aor(
+            aand(aek("registeredCharityCorp"), af("registeredCharityThroughoutYear")),
+            aand(
+                aor(
+                    aek("individual"),
+                    aek("graduatedRateEstate"),
+                    aek("otherEstateOrTrust"),
+                    aek("registeredCharityTrust"),
+                ),
+                anot(
+                    aor(
+                        af("partITaxPayableForYear"),
+                        af("residentWithGainOrCapitalDisposition"),
+                        af("nonResidentWithNonExcludedGainOrTcpDisposition"),
+                        af("positiveHbpOrLlpBalanceAtYearEnd"),
+                    )
+                ),
+            ),
+        ),
+    ),
+    # s. 150(2): Minister sent a demand for a return
+    "ITA-150-2": af("ministerSentDemandForReturn"),
+    # s. 152(2): Minister examined the return
+    "ITA-152-2": af("ministerExaminedReturn"),
+    # s. 152(4): nil-tax notification (at any time), OR within normal reassessment period, OR one of paras. (a), (b)-(b.95), (c)-(c.1), (d) applies
+    "ITA-152-4": aor(
+        af("ministerNotifyingNoTaxPayable"),
+        af("withinNormalReassessmentPeriod"),
+        af("s152_4_a_MisrepFraudOrWaiver"),
+        af("s152_4_b_to_b95_ExtendedException"),
+        af("s152_4_c_or_c1_AdditionalWaiver"),
+        af("s152_4_d_ProvincialReassessment"),
+    ),
+    # s. 158: Minister mailed notice of assessment of an amount payable
+    "ITA-158": af("ministerMailedNoticeOfAssessmentPayable"),
+    # s. 161(1): after balance-due day AND total taxes payable exceed amounts paid and applied
+    "ITA-161-1": aand(
+        af("afterBalanceDueDay"),
+        af("totalTaxesPayableExceedAmountsPaidAndApplied"),
+    ),
+    # s. 162(1): fails to file return as and when required by s. 150(1)
+    "ITA-162-1": af("failedToFileAsRequiredByS150_1"),
+    # s. 162(2): (a) fails to file under s. 150(1) AND (b) demand sent under s. 150(2) AND (c) prior penalty under s. 162(1)/(2) in 3 preceding years
+    "ITA-162-2": aand(
+        af("failedToFileAsRequiredByS150_1"),
+        af("ministerSentDemandForReturn"),
+        af("priorS162_1Or2PenaltyIn3PrecedingYears"),
+    ),
+    # s. 162(7): person (other than registered charity) or partnership failing (a) info return OR (b) statutory duty, unless another provision (outside ss. 162(10)/(10.1)/163(2.22)) sets a penalty
+    "ITA-162-7": aand(
+        anot(aor(aek("registeredCharityCorp"), aek("registeredCharityTrust"))),
+        aor(af("failedToFileRequiredInfoReturn"), af("failedToComplyWithStatutoryDuty")),
+        anot(af("otherPenaltyProvisionAppliesOutsideCarveout")),
+    ),
+    # s. 163(1.1): person is liable to penalty under s. 163(1)
+    "ITA-163-1-1": af("liableToPenaltyUnderS163_1"),
+    # s. 164(1)(b) mandatory refund duty: return filed within 3 years from end of year AND notice of assessment sent AND written application within s. 152(4) period (excluding para (4)(a))
+    "ITA-164-1": aand(
+        af("returnFiledWithin3YearsOfYearEnd"),
+        af("noticeOfAssessmentSent"),
+        af("writtenRefundApplicationWithinS152_4Excl4a"),
+    ),
+    # s. 165(1): written notice of objection setting out reasons & facts, served within 90 days of assessment OR (individual/GRE taxation-year assessment within 1 year after filing-due date)
+    "ITA-165-1": aand(
+        af("noticeOfObjectionInWritingWithReasonsAndFacts"),
+        aor(
+            aassess_le(90),
+            aand(
+                af("assessmentIsForTaxationYear"),
+                aor(aek("individual"), aek("graduatedRateEstate")),
+                af("withinOneYearAfterFilingDueDate"),
+            ),
+        ),
+    ),
+    # s. 165(3): Minister received notice of objection under s. 165
+    "ITA-165-3": af("ministerReceivedNoticeOfObjectionUnderS165"),
+    # s. 166.1(1): time limited by s. 165 or s. 245(6) expired without service/request
+    "ITA-166.1-1": af("timeExpiredWithoutS165ObjectionOrS245_6Request"),
+    # s. 166.1(7): (a) within 1 year of expiry AND (b)(i)(A) unable to act/instruct OR (B) bona fide intention, AND (b)(ii) just & equitable, AND (b)(iii) as soon as circumstances permitted
+    "ITA-166.1-7": aand(
+        af("extensionAppWithinOneYearOfExpiry"),
+        aor(af("unableToActOrInstructWithinLimit"), af("hadBonaFideIntentionWithinLimit")),
+        af("justAndEquitableToGrantExtension"),
+        af("extensionAppMadeAsSoonAsPermitted"),
+    ),
+    # s. 169(1): served notice of objection under s. 165 AND ((a) Minister confirmed/reassessed AND <=90 days since confirmation notice sent, OR (b) >=90 complete days elapsed since objection AND Minister has not notified disposition)
+    "ITA-169-1": aand(
+        af("servedNoticeOfObjectionUnderS165"),
+        aor(
+            aand(af("ministerConfirmedOrReassessed"), aconf_le(90)),
+            aand(
+                aobj_ge(90),
+                anot(aor(af("ministerConfirmedOrReassessed"), af("ministerNotifiedDispositionOfObjection"))),
+            ),
+        ),
+    ),
+    # s. 220(3.1): (Minister acts on own initiative <=10 calendar years after year end) OR (taxpayer/partnership applied <=10 calendar years after year end, even if decided later)
+    "ITA-220-3-1": aor(
+        aand(af("ministerActsOnOwnInitiative"), amin_years_le(10)),
+        aand(af("taxpayerOrPartnershipAppliedForRelief"), aapp_years_le(10)),
+    ),
+    # s. 230(4): person is required by s. 230 to keep records and books of account
+    "ITA-230-4": af("requiredByS230ToKeepRecords"),
+    # s. 231.2(1): (unnamed persons require s. 231.2(3) judicial authorization per s. 231.2(2)) AND purpose relates to Act admin/enforcement, listed international agreement, or tax treaty
+    "ITA-231.2-1": aand(
+        aor(anot(af("relatesToUnnamedPersons")), af("hasS231_2_3JudicialAuthorization")),
+        aor(
+            af("purposeIsActAdminOrEnforcement"),
+            af("purposeIsListedInternationalAgreement"),
+            af("purposeIsTaxTreaty"),
+        ),
+    ),
+}
+
+
+def render_admin_cond(c):
+    if "entityKindIs" in c:
+        return f".entityKindIs .{c['entityKindIs']}"
+    if "fact" in c:
+        return f".hasFact .{c['fact']}"
+    if "daysSinceAssessmentNoticeAtMost" in c:
+        return f".daysSinceAssessmentNoticeAtMost {c['daysSinceAssessmentNoticeAtMost']}"
+    if "daysSinceConfirmationNoticeAtMost" in c:
+        return f".daysSinceConfirmationNoticeAtMost {c['daysSinceConfirmationNoticeAtMost']}"
+    if "completeDaysElapsedSinceObjectionAtLeast" in c:
+        return f".completeDaysElapsedSinceObjectionAtLeast {c['completeDaysElapsedSinceObjectionAtLeast']}"
+    if "ministerActionYearsAtMost" in c:
+        return f".ministerActionYearsAtMost {c['ministerActionYearsAtMost']}"
+    if "reliefApplicationYearsAtMost" in c:
+        return f".reliefApplicationYearsAtMost {c['reliefApplicationYearsAtMost']}"
+    if "and" in c:
+        a, b = c["and"]
+        return f".and ({render_admin_cond(a)}) ({render_admin_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f".or ({render_admin_cond(a)}) ({render_admin_cond(b)})"
+    if "not" in c:
+        return f".not ({render_admin_cond(c['not'])})"
+    raise ValueError(f"unknown AdminCond: {c}")
+
+
+LIFT_THEOREMS_LEAN = """/-! ## Lifted condition theorems (Lift claim #815, Stage 4a / Stage 7, kernel-checked by decide) -/
+
+/-- Evaluate a rule's lifted `AdminCond` against a concrete `AdminCase`. -/
+def adminCondHolds (r : Rule) (c : AdminCase) : Bool :=
+  match r.adminCond with
+  | some cond => evalAdminCond c cond
+  | none => false
+
+-- Structural guarantee: every conditional rule in ita-administration is lifted (0 prose debt)
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.adminCond.isSome) = true := by
+  decide
+
+-- 1. ITA-150-1 (s. 150(1)): mandatory return filing (all paras (a)-(e) + s. 150(1.1) exemption)
+theorem cond_adm_150_1_corp_trigger :
+    adminCondHolds rule_ITA_150_1 { entityKind := .corporation, facts := [.corpMeetsS150_1_aTrigger] } = true := by
+  decide
+
+theorem cond_adm_150_1_charity_corp_nonexempt_trigger :
+    adminCondHolds rule_ITA_150_1 { entityKind := .registeredCharityCorp, facts := [.corpMeetsS150_1_aTrigger] } = true := by
+  decide
+
+theorem cond_adm_150_1_individual_residual :
+    adminCondHolds rule_ITA_150_1 { entityKind := .individual } = true := by
+  decide
+
+theorem cond_adm_150_1_graduated_rate_estate :
+    adminCondHolds rule_ITA_150_1 { entityKind := .graduatedRateEstate } = true := by
+  decide
+
+theorem cond_adm_150_1_other_trust :
+    adminCondHolds rule_ITA_150_1 { entityKind := .otherEstateOrTrust } = true := by
+  decide
+
+theorem cond_adm_150_1_charity_trust :
+    adminCondHolds rule_ITA_150_1 { entityKind := .registeredCharityTrust } = true := by
+  decide
+
+theorem cond_adm_150_1_designated_person :
+    adminCondHolds rule_ITA_150_1 { entityKind := .corporation, facts := [.designatedPersonUnderS150_1_e] } = true := by
+  decide
+
+theorem cond_adm_150_1_exempt_under_150_1_1_fails :
+    adminCondHolds rule_ITA_150_1 { entityKind := .corporation, facts := [.exemptUnderS150_1_1, .corpMeetsS150_1_aTrigger] } = false := by
+  decide
+
+theorem cond_adm_150_1_corp_without_trigger_fails :
+    adminCondHolds rule_ITA_150_1 { entityKind := .corporation } = false := by
+  decide
+
+theorem cond_adm_150_1_partnership_with_corp_trigger_fails :
+    adminCondHolds rule_ITA_150_1 { entityKind := .partnership, facts := [.corpMeetsS150_1_aTrigger] } = false := by
+  decide
+
+-- 2. ITA-150-1-1 (s. 150(1.1)): filing exemption (para (a) charity corp throughout year, para (b) individual excl. (i)-(iv), subject to s. 150(1.2))
+theorem cond_adm_150_1_1_charity_corp_exempt :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityCorp, facts := [.registeredCharityThroughoutYear] } = true := by
+  decide
+
+theorem cond_adm_150_1_1_part_year_charity_corp_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityCorp } = false := by
+  decide
+
+theorem cond_adm_150_1_1_charity_trust_exempt_under_para_b :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityTrust } = true := by
+  decide
+
+theorem cond_adm_150_1_1_charity_trust_not_para_a_when_tax_payable :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityTrust, facts := [.registeredCharityThroughoutYear, .partITaxPayableForYear] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_gre_exempt_under_para_b :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .graduatedRateEstate } = true := by
+  decide
+
+theorem cond_adm_150_1_1_other_trust_exempt_under_para_b :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .otherEstateOrTrust } = true := by
+  decide
+
+theorem cond_adm_150_1_1_trust_excluded_by_s150_1_2 :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .otherEstateOrTrust, facts := [.s150_1_2OverrideApplies] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_partnership_not_exempt :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .partnership } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_no_triggers_exempt :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual } = true := by
+  decide
+
+theorem cond_adm_150_1_1_s150_1_2_overrides :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityCorp, facts := [.registeredCharityThroughoutYear, .s150_1_2OverrideApplies] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_tax_payable_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual, facts := [.partITaxPayableForYear] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_resident_gain_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual, facts := [.residentWithGainOrCapitalDisposition] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_nonresident_tcp_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual, facts := [.nonResidentWithNonExcludedGainOrTcpDisposition] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_hbp_llp_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual, facts := [.positiveHbpOrLlpBalanceAtYearEnd] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_ordinary_corp_not_exempt :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .corporation, facts := [.registeredCharityThroughoutYear] } = false := by
+  decide
+
+-- 3. ITA-150-2 (s. 150(2)): demand for return
+theorem cond_adm_150_2_demand_sent :
+    adminCondHolds rule_ITA_150_2 { facts := [.ministerSentDemandForReturn] } = true := by
+  decide
+
+theorem cond_adm_150_2_no_demand :
+    adminCondHolds rule_ITA_150_2 {} = false := by
+  decide
+
+-- 4. ITA-152-2 (s. 152(2)): notice of assessment after examination
+theorem cond_adm_152_2_examined :
+    adminCondHolds rule_ITA_152_2 { facts := [.ministerExaminedReturn] } = true := by
+  decide
+
+theorem cond_adm_152_2_not_examined :
+    adminCondHolds rule_ITA_152_2 {} = false := by
+  decide
+
+-- 5. ITA-152-4 (s. 152(4)): assessment / reassessment power (nil-tax notice at any time + normal period + all 4 statutory exception groups)
+theorem cond_adm_152_4_nil_tax_notification_at_any_time :
+    adminCondHolds rule_ITA_152_4 { facts := [.ministerNotifyingNoTaxPayable] } = true := by
+  decide
+
+theorem cond_adm_152_4_normal_period :
+    adminCondHolds rule_ITA_152_4 { facts := [.withinNormalReassessmentPeriod] } = true := by
+  decide
+
+theorem cond_adm_152_4_para_a :
+    adminCondHolds rule_ITA_152_4 { facts := [.s152_4_a_MisrepFraudOrWaiver] } = true := by
+  decide
+
+theorem cond_adm_152_4_para_b :
+    adminCondHolds rule_ITA_152_4 { facts := [.s152_4_b_to_b95_ExtendedException] } = true := by
+  decide
+
+theorem cond_adm_152_4_para_c :
+    adminCondHolds rule_ITA_152_4 { facts := [.s152_4_c_or_c1_AdditionalWaiver] } = true := by
+  decide
+
+theorem cond_adm_152_4_para_d :
+    adminCondHolds rule_ITA_152_4 { facts := [.s152_4_d_ProvincialReassessment] } = true := by
+  decide
+
+theorem cond_adm_152_4_statute_barred :
+    adminCondHolds rule_ITA_152_4 {} = false := by
+  decide
+
+-- 6. ITA-158 (s. 158): payment of remainder forthwith
+theorem cond_adm_158_notice_mailed :
+    adminCondHolds rule_ITA_158 { facts := [.ministerMailedNoticeOfAssessmentPayable] } = true := by
+  decide
+
+theorem cond_adm_158_not_mailed :
+    adminCondHolds rule_ITA_158 {} = false := by
+  decide
+
+-- 7. ITA-161-1 (s. 161(1)): arrears interest
+theorem cond_adm_161_1_interest_accrues :
+    adminCondHolds rule_ITA_161_1 { facts := [.afterBalanceDueDay, .totalTaxesPayableExceedAmountsPaidAndApplied] } = true := by
+  decide
+
+theorem cond_adm_161_1_before_balance_due_day :
+    adminCondHolds rule_ITA_161_1 { facts := [.totalTaxesPayableExceedAmountsPaidAndApplied] } = false := by
+  decide
+
+theorem cond_adm_161_1_no_unpaid_excess :
+    adminCondHolds rule_ITA_161_1 { facts := [.afterBalanceDueDay] } = false := by
+  decide
+
+-- 8. ITA-162-1 (s. 162(1)): late-filing penalty
+theorem cond_adm_162_1_late :
+    adminCondHolds rule_ITA_162_1 { facts := [.failedToFileAsRequiredByS150_1] } = true := by
+  decide
+
+theorem cond_adm_162_1_on_time :
+    adminCondHolds rule_ITA_162_1 {} = false := by
+  decide
+
+-- 9. ITA-162-2 (s. 162(2)): repeated late-filing penalty
+theorem cond_adm_162_2_all_three_met :
+    adminCondHolds rule_ITA_162_2 { facts := [.failedToFileAsRequiredByS150_1, .ministerSentDemandForReturn, .priorS162_1Or2PenaltyIn3PrecedingYears] } = true := by
+  decide
+
+theorem cond_adm_162_2_no_failure :
+    adminCondHolds rule_ITA_162_2 { facts := [.ministerSentDemandForReturn, .priorS162_1Or2PenaltyIn3PrecedingYears] } = false := by
+  decide
+
+theorem cond_adm_162_2_no_demand :
+    adminCondHolds rule_ITA_162_2 { facts := [.failedToFileAsRequiredByS150_1, .priorS162_1Or2PenaltyIn3PrecedingYears] } = false := by
+  decide
+
+theorem cond_adm_162_2_no_prior_penalty :
+    adminCondHolds rule_ITA_162_2 { facts := [.failedToFileAsRequiredByS150_1, .ministerSentDemandForReturn] } = false := by
+  decide
+
+-- 10. ITA-162-7 (s. 162(7)): failure to file info return or comply with duty (both registered charity forms exempt)
+theorem cond_adm_162_7_info_return_failure :
+    adminCondHolds rule_ITA_162_7 { entityKind := .partnership, facts := [.failedToFileRequiredInfoReturn] } = true := by
+  decide
+
+theorem cond_adm_162_7_duty_failure :
+    adminCondHolds rule_ITA_162_7 { entityKind := .corporation, facts := [.failedToComplyWithStatutoryDuty] } = true := by
+  decide
+
+theorem cond_adm_162_7_charity_corp_exempt :
+    adminCondHolds rule_ITA_162_7 { entityKind := .registeredCharityCorp, facts := [.failedToFileRequiredInfoReturn] } = false := by
+  decide
+
+theorem cond_adm_162_7_charity_trust_exempt :
+    adminCondHolds rule_ITA_162_7 { entityKind := .registeredCharityTrust, facts := [.failedToFileRequiredInfoReturn] } = false := by
+  decide
+
+theorem cond_adm_162_7_no_failure :
+    adminCondHolds rule_ITA_162_7 { entityKind := .corporation } = false := by
+  decide
+
+theorem cond_adm_162_7_other_penalty_displaces :
+    adminCondHolds rule_ITA_162_7 { entityKind := .corporation, facts := [.failedToFileRequiredInfoReturn, .otherPenaltyProvisionAppliesOutsideCarveout] } = false := by
+  decide
+
+-- 11. ITA-163-1-1 (s. 163(1.1)): repeated failure-to-report penalty calculation
+theorem cond_adm_163_1_1_liable :
+    adminCondHolds rule_ITA_163_1_1 { facts := [.liableToPenaltyUnderS163_1] } = true := by
+  decide
+
+theorem cond_adm_163_1_1_not_liable :
+    adminCondHolds rule_ITA_163_1_1 {} = false := by
+  decide
+
+-- 12. ITA-164-1 (s. 164(1)(b)): mandatory overpayment refund duty
+theorem cond_adm_164_1_mandatory_para_b :
+    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = true := by
+  decide
+
+theorem cond_adm_164_1_return_past_3_years_fails :
+    adminCondHolds rule_ITA_164_1 { facts := [.noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1_para_b_no_assessment_fails :
+    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1_para_b_no_application_fails :
+    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent] } = false := by
+  decide
+
+-- 13. ITA-165-1 (s. 165(1)): notice of objection (90-day boundary + individual/GRE 1-year rule)
+theorem cond_adm_165_1_corp_day_90 :
+    adminCondHolds rule_ITA_165_1 { entityKind := .corporation, daysSinceAssessmentNotice := 90, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts] } = true := by
+  decide
+
+theorem cond_adm_165_1_corp_day_91_fails :
+    adminCondHolds rule_ITA_165_1 { entityKind := .corporation, daysSinceAssessmentNotice := 91, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .assessmentIsForTaxationYear, .withinOneYearAfterFilingDueDate] } = false := by
+  decide
+
+theorem cond_adm_165_1_individual_within_1_year :
+    adminCondHolds rule_ITA_165_1 { entityKind := .individual, daysSinceAssessmentNotice := 120, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .assessmentIsForTaxationYear, .withinOneYearAfterFilingDueDate] } = true := by
+  decide
+
+theorem cond_adm_165_1_gre_within_1_year :
+    adminCondHolds rule_ITA_165_1 { entityKind := .graduatedRateEstate, daysSinceAssessmentNotice := 120, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .assessmentIsForTaxationYear, .withinOneYearAfterFilingDueDate] } = true := by
+  decide
+
+theorem cond_adm_165_1_individual_non_tax_year_assessment_fails :
+    adminCondHolds rule_ITA_165_1 { entityKind := .individual, daysSinceAssessmentNotice := 120, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .withinOneYearAfterFilingDueDate] } = false := by
+  decide
+
+theorem cond_adm_165_1_individual_past_both_deadlines_fails :
+    adminCondHolds rule_ITA_165_1 { entityKind := .individual, daysSinceAssessmentNotice := 91, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .assessmentIsForTaxationYear] } = false := by
+  decide
+
+theorem cond_adm_165_1_not_in_writing_fails :
+    adminCondHolds rule_ITA_165_1 { entityKind := .individual, daysSinceAssessmentNotice := 10 } = false := by
+  decide
+
+-- 14. ITA-165-3 (s. 165(3)): Minister duty to reconsider on receipt of objection
+theorem cond_adm_165_3_received :
+    adminCondHolds rule_ITA_165_3 { facts := [.ministerReceivedNoticeOfObjectionUnderS165] } = true := by
+  decide
+
+theorem cond_adm_165_3_not_received :
+    adminCondHolds rule_ITA_165_3 {} = false := by
+  decide
+
+-- 15. ITA-166.1-1 (s. 166.1(1)): application to extend time
+theorem cond_adm_166_1_1_expired :
+    adminCondHolds rule_ITA_166_1_1 { facts := [.timeExpiredWithoutS165ObjectionOrS245_6Request] } = true := by
+  decide
+
+theorem cond_adm_166_1_1_not_expired :
+    adminCondHolds rule_ITA_166_1_1 {} = false := by
+  decide
+
+-- 16. ITA-166.1-7 (s. 166.1(7)): extension-of-time application gate (all prongs)
+theorem cond_adm_166_1_7_unable_to_act :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .unableToActOrInstructWithinLimit, .justAndEquitableToGrantExtension, .extensionAppMadeAsSoonAsPermitted] } = true := by
+  decide
+
+theorem cond_adm_166_1_7_bona_fide_intention :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .hadBonaFideIntentionWithinLimit, .justAndEquitableToGrantExtension, .extensionAppMadeAsSoonAsPermitted] } = true := by
+  decide
+
+theorem cond_adm_166_1_7_past_one_year_fails :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.unableToActOrInstructWithinLimit, .justAndEquitableToGrantExtension, .extensionAppMadeAsSoonAsPermitted] } = false := by
+  decide
+
+theorem cond_adm_166_1_7_no_prong_bi_fails :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .justAndEquitableToGrantExtension, .extensionAppMadeAsSoonAsPermitted] } = false := by
+  decide
+
+theorem cond_adm_166_1_7_not_just_equitable_fails :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .unableToActOrInstructWithinLimit, .extensionAppMadeAsSoonAsPermitted] } = false := by
+  decide
+
+theorem cond_adm_166_1_7_not_prompt_fails :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .unableToActOrInstructWithinLimit, .justAndEquitableToGrantExtension] } = false := by
+  decide
+
+-- 17. ITA-169-1 (s. 169(1)): appeal to Tax Court of Canada (90-day confirmation & 90-day wait boundaries)
+theorem cond_adm_169_1_confirmed_day_90 :
+    adminCondHolds rule_ITA_169_1 { daysSinceConfirmationNotice := 90, facts := [.servedNoticeOfObjectionUnderS165, .ministerConfirmedOrReassessed] } = true := by
+  decide
+
+theorem cond_adm_169_1_confirmed_day_91_barred :
+    adminCondHolds rule_ITA_169_1 { daysSinceConfirmationNotice := 91, completeDaysElapsedSinceObjection := 200, facts := [.servedNoticeOfObjectionUnderS165, .ministerConfirmedOrReassessed] } = false := by
+  decide
+
+theorem cond_adm_169_1_wait_90_days_no_notice :
+    adminCondHolds rule_ITA_169_1 { completeDaysElapsedSinceObjection := 90, facts := [.servedNoticeOfObjectionUnderS165] } = true := by
+  decide
+
+theorem cond_adm_169_1_wait_89_days_premature :
+    adminCondHolds rule_ITA_169_1 { completeDaysElapsedSinceObjection := 89, facts := [.servedNoticeOfObjectionUnderS165] } = false := by
+  decide
+
+theorem cond_adm_169_1_notified_vacated_bars_wait_branch :
+    adminCondHolds rule_ITA_169_1 { completeDaysElapsedSinceObjection := 120, facts := [.servedNoticeOfObjectionUnderS165, .ministerNotifiedDispositionOfObjection] } = false := by
+  decide
+
+theorem cond_adm_169_1_no_objection_served_fails :
+    adminCondHolds rule_ITA_169_1 { daysSinceConfirmationNotice := 10, facts := [.ministerConfirmedOrReassessed] } = false := by
+  decide
+
+theorem cond_adm_169_1_unconfirmed_premature_fails :
+    adminCondHolds rule_ITA_169_1 { daysSinceConfirmationNotice := 10, completeDaysElapsedSinceObjection := 10, facts := [.servedNoticeOfObjectionUnderS165] } = false := by
+  decide
+
+-- 18. ITA-220-3-1 (s. 220(3.1)): 10-calendar-year taxpayer relief window (separate Minister-action and taxpayer-application counters)
+theorem cond_adm_220_3_1_minister_year_10 :
+    adminCondHolds rule_ITA_220_3_1 { ministerActionYearsAfterYearEnd := 10, facts := [.ministerActsOnOwnInitiative] } = true := by
+  decide
+
+theorem cond_adm_220_3_1_minister_year_11_barred :
+    adminCondHolds rule_ITA_220_3_1 { ministerActionYearsAfterYearEnd := 11, facts := [.ministerActsOnOwnInitiative] } = false := by
+  decide
+
+theorem cond_adm_220_3_1_taxpayer_app_year_9_decided_year_11 :
+    adminCondHolds rule_ITA_220_3_1 { ministerActionYearsAfterYearEnd := 11, reliefApplicationYearsAfterYearEnd := 9, facts := [.taxpayerOrPartnershipAppliedForRelief] } = true := by
+  decide
+
+theorem cond_adm_220_3_1_taxpayer_app_year_10 :
+    adminCondHolds rule_ITA_220_3_1 { reliefApplicationYearsAfterYearEnd := 10, facts := [.taxpayerOrPartnershipAppliedForRelief] } = true := by
+  decide
+
+theorem cond_adm_220_3_1_taxpayer_app_year_11_barred :
+    adminCondHolds rule_ITA_220_3_1 { reliefApplicationYearsAfterYearEnd := 11, facts := [.taxpayerOrPartnershipAppliedForRelief] } = false := by
+  decide
+
+theorem cond_adm_220_3_1_no_initiative_or_app_fails :
+    adminCondHolds rule_ITA_220_3_1 { ministerActionYearsAfterYearEnd := 5, reliefApplicationYearsAfterYearEnd := 5 } = false := by
+  decide
+
+-- 19. ITA-230-4 (s. 230(4)): record retention duty
+theorem cond_adm_230_4_required :
+    adminCondHolds rule_ITA_230_4 { facts := [.requiredByS230ToKeepRecords] } = true := by
+  decide
+
+theorem cond_adm_230_4_not_required :
+    adminCondHolds rule_ITA_230_4 {} = false := by
+  decide
+
+-- 20. ITA-231.2-1 (s. 231.2(1)): requirement to provide information or documents (unnamed-persons gate + 3 purposes)
+theorem cond_adm_231_2_1_named_person_act_purpose :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.purposeIsActAdminOrEnforcement] } = true := by
+  decide
+
+theorem cond_adm_231_2_1_named_person_intl_agreement :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.purposeIsListedInternationalAgreement] } = true := by
+  decide
+
+theorem cond_adm_231_2_1_named_person_tax_treaty :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.purposeIsTaxTreaty] } = true := by
+  decide
+
+theorem cond_adm_231_2_1_unnamed_with_judicial_auth :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.relatesToUnnamedPersons, .hasS231_2_3JudicialAuthorization, .purposeIsActAdminOrEnforcement] } = true := by
+  decide
+
+theorem cond_adm_231_2_1_unnamed_without_judicial_auth_fails :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.relatesToUnnamedPersons, .purposeIsActAdminOrEnforcement] } = false := by
+  decide
+
+theorem cond_adm_231_2_1_no_valid_purpose_fails :
+    adminCondHolds rule_ITA_231_2_1 {} = false := by
+  decide
+"""
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_ita-administration.py from its "
@@ -1178,7 +1807,12 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        ac = ADMIN_CONDS.get(r["id"])
+        if ac is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    adminCond := some ({render_admin_cond(ac)}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1203,6 +1837,7 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.append(LIFT_THEOREMS_LEAN)
     lines.append("end CaLaw.Rules.Administration")
     lines.append("")
     lines.append("namespace CaLaw.Rules")
@@ -1256,10 +1891,22 @@ def main():
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    cond_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(ADMIN_CONDS.keys()) != cond_ids:
+        failures.append(
+            f"ADMIN_CONDS mismatch: missing={cond_ids - set(ADMIN_CONDS)}, "
+            f"extra={set(ADMIN_CONDS) - cond_ids}"
+        )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
+    out_rules = []
+    for r in rules:
+        entry = dict(r)
+        if r["id"] in ADMIN_CONDS:
+            entry["adminCond"] = ADMIN_CONDS[r["id"]]
+        out_rules.append(entry)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
-        json.dump(rules, f, indent=1, ensure_ascii=False)
+        json.dump(out_rules, f, indent=1, ensure_ascii=False)
     total_edges = sum(len(r["overrides"]) for r in rules)
     encoded_edges = sum(1 for r in rules for o in r["overrides"] if o["targetEncoded"])
     unencoded_edges = total_edges - encoded_edges

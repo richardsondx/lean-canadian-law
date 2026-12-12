@@ -80,6 +80,17 @@
    "ITA-245-1-TR",
    "ITA-245-3",
    "ITA-248-10"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "isAvoidanceTransactionS245_3"
+   ],
+   [
+    "fact",
+    "misuseOrAbuseGateSatisfiedS245_4"
+   ]
   ]
  },
  {
@@ -100,6 +111,27 @@
    "ITA-245-1-TB",
    "ITA-245-1-TR",
    "ITA-248-10"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "or",
+    [
+     "fact",
+     "resultsInTaxBenefitAlone"
+    ],
+    [
+     "fact",
+     "partOfSeriesResultingInTaxBenefit"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "obtainingTaxBenefitNotOneOfMainPurposes"
+    ]
+   ]
   ]
  },
  {
@@ -126,6 +158,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-245-1-TR"
+  ],
+  "itaAaCond": [
+   "or",
+   [
+    "fact",
+    "resultsInMisuseOfEnactment"
+   ],
+   [
+    "fact",
+    "resultsInAbuseOfProvisionsAsWhole"
+   ]
   ]
  },
  {
@@ -146,6 +189,17 @@
    "ITA-245-1-TR",
    "ITA-245-3",
    "ITA-248-10"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "isAvoidanceTransactionS245_3"
+   ],
+   [
+    "fact",
+    "significantlyLackingEconomicSubstance"
+   ]
   ]
  },
  {
@@ -166,6 +220,31 @@
    "ITA-245-1-TB",
    "ITA-245-1-TR",
    "ITA-248-10"
+  ],
+  "itaAaCond": [
+   "or",
+   [
+    "or",
+    [
+     "or",
+     [
+      "fact",
+      "opportunityForGainAndRiskUnchanged"
+     ],
+     [
+      "fact",
+      "expectedTaxBenefitExceedsNonTaxReturn"
+     ]
+    ],
+    [
+     "fact",
+     "entireOrAlmostEntirePurposeTaxBenefit"
+    ]
+   ],
+   [
+    "fact",
+    "otherEconomicSubstanceLackFactor"
+   ]
   ]
  },
  {
@@ -202,6 +281,10 @@
    "ITA-245-1-TC",
    "ITA-245-1-TR",
    "ITA-245-3"
+  ],
+  "itaAaCond": [
+   "fact",
+   "s245_2AppliesToAvoidanceTransaction"
   ]
  },
  {
@@ -251,6 +334,30 @@
    "ITA-245-1-TC",
    "ITA-245-1-TR",
    "ITA-248-10"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "s245_2AppliesToAvoidanceTransaction"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "disclosedUnderS237_3Or237_4"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s245_5_2RelianceExceptionApplies"
+    ]
+   ]
   ]
  },
  {
@@ -279,6 +386,24 @@
   "defLinks": [
    "ITA-245-1-TR",
    "ITA-248-10"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "reasonableToConcludeS245_2WouldNotApply"
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "reliedOnPublishedAdminGuidance"
+    ],
+    [
+     "fact",
+     "reliedOnCourtDecisions"
+    ]
+   ]
   ]
  },
  {
@@ -318,6 +443,24 @@
   ],
   "defLinks": [
    "ITA-245-1-TR"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "gaarNoticeOrS152_1_11SentToOtherPerson"
+    ],
+    [
+     "fact",
+     "requestMadeInWriting"
+    ]
+   ],
+   [
+    "daysLe",
+    180
+   ]
   ]
  },
  {
@@ -376,6 +519,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-245-1-TR"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "requestReceivedUnderS245_6"
+   ],
+   [
+    "fact",
+    "reasonablyRelatesToS245_6Transaction"
+   ]
   ]
  },
  {
@@ -402,7 +556,28 @@
   "quote": "Where at any time a person confers a benefit, either directly or indirectly, by any means whatever, on a taxpayer, the amount of the benefit shall",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "personConfersBenefitOnTaxpayer"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "amountOtherwiseIncludedUnderPartI"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "wouldBeIncludedIfPaidDirectlyToResident"
+   ]
+  ]
  },
  {
   "id": "ITA-246-2",
@@ -429,7 +604,38 @@
   "quote": "Where it is established that a transaction was entered into by persons dealing at arm’s length, bona fide and not pursuant to, or as part of, any other transaction and not to effect payment, in whole or in part, of an existing or future obligation, no party thereto shall be regarded, for the purpose of this section, as having conferred a benefit on a party with whom the first-mentioned party was so dealing.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "partiesDealAtArmsLength"
+     ],
+     [
+      "fact",
+      "transactionIsBonaFide"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "enteredIntoAsPartOfOtherTransaction"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "enteredIntoToEffectObligationPayment"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-248-10",
@@ -526,7 +732,25 @@
   "quote": "it can reasonably be considered that one of the main reasons for making the loan or incurring the indebtedness was to reduce or avoid tax by causing income from",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust"
+    ],
+    [
+     "fact",
+     "mainReasonTaxReductionByIncomeSplitting"
+    ]
+   ],
+   [
+    "fact",
+    "creditorResidentAndNonArmsLengthDuringPeriod"
+   ]
+  ]
  },
  {
   "id": "ITA-56-4-2",
@@ -565,7 +789,25 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "interestChargedAtLeastPrescribedOrArmsLengthRate"
+    ],
+    [
+     "daysLe",
+     30
+    ]
+   ],
+   [
+    "fact",
+    "priorYearsInterestPaidWithin30Days"
+   ]
+  ]
  },
  {
   "id": "ITA-56-4-3",
@@ -589,7 +831,11 @@
   "quote": "For the purposes of subsection 56(4.1), where at any time a particular property is used to repay, in whole or in part, a loan or indebtedness that enabled or assisted an individual to acquire another property",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "propertyUsedToRepayAcquisitionLoan"
+  ]
  },
  {
   "id": "ITA-67",
@@ -614,7 +860,18 @@
   "quote": "In computing income, no deduction shall be made in respect of an outlay or expense in respect of which any amount is otherwise deductible under this Act, except to the extent that the outlay or expense was reasonable in the circumstances.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "outlayOrExpenseOtherwiseDeductible"
+   ],
+   [
+    "fact",
+    "exceedsReasonableInCircumstances"
+   ]
+  ]
  },
  {
   "id": "ITA-68",
@@ -673,7 +930,25 @@
   "quote": "If an amount received or receivable from a person can reasonably be regarded as being in part the consideration for the disposition of a particular property of a taxpayer, for the provision of particular services by a taxpayer or for a restrictive covenant as defined by subsection 56.4(1) granted by a taxpayer,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "or",
+   [
+    "or",
+    [
+     "fact",
+     "considerationForPropertyDisposition"
+    ],
+    [
+     "fact",
+     "considerationForServices"
+    ]
+   ],
+   [
+    "fact",
+    "considerationForRestrictiveCovenant"
+   ]
+  ]
  },
  {
   "id": "ITA-69-1",
@@ -718,7 +993,35 @@
   "quote": "Except as expressly otherwise provided in this Act,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "expressContraryProvisionApplies"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "fact",
+      "acquiredNonArmsLengthAboveFmv"
+     ],
+     [
+      "fact",
+      "disposedNonArmsLengthGiftOrNoChangeTrustBelowFmv"
+     ]
+    ],
+    [
+     "fact",
+     "acquiredByGiftBequestInheritanceOrNoChangeTrust"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-69-1-1",
@@ -749,7 +1052,11 @@
   "quote": "Where a taxpayer has acquired property that is a right or thing to which subsection 70(3) applies, the following rules apply:",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "propertyIsS70_3RightOrThing"
+  ]
  },
  {
   "id": "ITA-69-1-2",
@@ -783,7 +1090,18 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "actualProceedsGeFmv"
+   ],
+   [
+    "fact",
+    "nonArmsLengthBelowMarketUseAgreementExisted"
+   ]
+  ]
  },
  {
   "id": "ITA-69-4",
@@ -808,7 +1126,18 @@
   "quote": "the corporation shall be deemed to have disposed of the property, and to have received proceeds of disposition therefor equal to its fair market value, at that time.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "corporatePropertyAppropriatedToShareholderBelowFmv"
+   ],
+   [
+    "fact",
+    "fmvSaleWouldIncreaseIncomeOrReduceLoss"
+   ]
+  ]
  },
  {
   "id": "ITA-69-5",
@@ -853,7 +1182,11 @@
   "quote": "Where in a taxation year of a corporation property of the corporation has been appropriated in any manner whatever to, or for the benefit of, a shareholder, on the winding-up of the corporation, the following rules apply:",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "corporatePropertyAppropriatedToShareholderOnWindingUp"
+  ]
  },
  {
   "id": "ITA-69-11",
@@ -894,6 +1227,31 @@
   ],
   "defLinks": [
    "ITA-248-10"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "disposedBelowFmvAsPartOfSeries"
+    ],
+    [
+     "or",
+     [
+      "fact",
+      "mainPurposeUnaffiliatedDeductionBenefit"
+     ],
+     [
+      "fact",
+      "mainPurposeTaxExemptionOnSubsequentDisposition"
+     ]
+    ]
+   ],
+   [
+    "yearsLt",
+    3
+   ]
   ]
  },
  {
@@ -918,7 +1276,11 @@
   "quote": "Notwithstanding subsections 152(4) to 152(5), the Minister may at any time make any assessments or reassessments of the tax, interest and penalties payable by the taxpayer that are necessary to give effect to subsection 69(11).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "necessaryToGiveEffectToS69_11"
+  ]
  },
  {
   "id": "ITA-69-13",
@@ -943,7 +1305,11 @@
   "quote": "each property of the corporation that becomes property of the new corporation as a result of the amalgamation or merger is deemed, for the purpose of determining whether subsection 69(11) applies to the amalgamation or merger, to have been disposed of by the corporation immediately before the amalgamation or merger for proceeds equal to",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "corporateAmalgamationOrMergerFormsNewEntity"
+  ]
  },
  {
   "id": "ITA-69-14",
@@ -977,6 +1343,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-248-10"
+  ],
+  "itaAaCond": [
+   "fact",
+   "taxpayerComesIntoExistenceDuringSeries"
   ]
  },
  {
@@ -1002,7 +1372,35 @@
   "quote": "any income or loss, as the case may be, of that person for a taxation year from the property or from property substituted therefor, that relates to the period in the year throughout which the individual is resident in Canada and that person is the individual’s spouse or common-law partner, is deemed to be income or a loss, as the case may be, of the individual for the year and not of that person.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "transferredOrLentPropertyToSpouseOrClp"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isCppOrProvincialPensionAssignment"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "individualResidentInCanadaDuringPeriod"
+    ]
+   ],
+   [
+    "fact",
+    "recipientIsSpouseOrClpDuringPeriod"
+   ]
+  ]
  },
  {
   "id": "ITA-74.1-2",
@@ -1035,7 +1433,49 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "transferredOrLentPropertyToMinor"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "isCcbOrUccbAmount"
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "fact",
+       "recipientNonArmsLength"
+      ],
+      [
+       "fact",
+       "recipientIsNieceOrNephew"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "individualResidentInCanadaDuringPeriod"
+    ]
+   ],
+   [
+    "ageLt",
+    18
+   ]
+  ]
  },
  {
   "id": "ITA-74.1-3",
@@ -1066,7 +1506,11 @@
   "quote": "For the purposes of subsections 74.1(1) and (2), where, at any time, an individual has lent or transferred property",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "lentOrTransferredPropUsedToRepayOtherPropDebt"
+  ]
  },
  {
   "id": "ITA-74.2-1",
@@ -1119,7 +1563,18 @@
   "quote": "Where an individual has lent or transferred property (in this section referred to as “lent or transferred property”), either directly or indirectly, by means of a trust or by any other means whatever, to or for the benefit of a person (in this subsection referred to as the “recipient”) who is the individual’s spouse or common-law partner",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "transferredOrLentPropertyToSpouseOrClp"
+   ],
+   [
+    "fact",
+    "dispositionsDuringSpousalAttributionPeriod"
+   ]
+  ]
  },
  {
   "id": "ITA-74.2-2",
@@ -1150,7 +1605,11 @@
   "quote": "Where an amount is deemed by subsection 74.2(1) or 75(2) or section 75.1 of this Act",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "amountDeemedGainOrLossUnderAttributionRule"
+  ]
  },
  {
   "id": "ITA-74.2-3",
@@ -1175,7 +1634,21 @@
   "quote": "Subsection (1) does not apply to a disposition at any particular time (in this subsection referred to as the “emigration disposition”) under paragraph 128.1(4)(b)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "isEmigrationDispositionS128_1_4b"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s74_2_3JointElectionFiled"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-74.2-4",
@@ -1206,7 +1679,11 @@
   "quote": "For the purpose of applying subsection (3) and notwithstanding subsections 152(4) to (5), any assessment of tax payable under this Act by the recipient or the individual referred to in subsection (1) shall be made that is necessary to take an election under subsection (3) into account",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "s74_2_3JointElectionFiled"
+  ]
  },
  {
   "id": "ITA-74.3-1",
@@ -1241,6 +1718,17 @@
   "defLinks": [
    "ITA-74.3-2",
    "ITA-74.5-5"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "transferredOrLentPropertyToTrust"
+   ],
+   [
+    "fact",
+    "designatedPersonBeneficiallyInterestedInTrust"
+   ]
   ]
  },
  {
@@ -1341,6 +1829,41 @@
    "ITA-74.4-1-EC",
    "ITA-74.4-3",
    "ITA-74.5-5"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "transferredOrLentPropertyToCorporation"
+      ],
+      [
+       "fact",
+       "mainPurposeReduceIncomeAndBenefitDesignatedPerson"
+      ]
+     ],
+     [
+      "fact",
+      "designatedPersonIsModifiedSpecifiedShareholder"
+     ]
+    ],
+    [
+     "fact",
+     "individualResidentInCanadaDuringPeriod"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "corporationIsSmallBusinessCorporation"
+    ]
+   ]
   ]
  },
  {
@@ -1386,6 +1909,24 @@
   "defLinks": [
    "ITA-74.4-1-DP",
    "ITA-74.5-5"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "onlyInterestIsBeneficialInterestInTrustShares"
+    ],
+    [
+     "fact",
+     "trustTermsBarReceiptOrUseWhileDesignatedPerson"
+    ]
+   ],
+   [
+    "fact",
+    "noReceiptUseOrS104_6Or12DeductionOccurred"
+   ]
   ]
  },
  {
@@ -1439,7 +1980,59 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "transferredFmvLeConsiderationFmv"
+    ],
+    [
+     "or",
+     [
+      "not",
+      [
+       "fact",
+       "considerationIncludesIndebtedness"
+      ]
+     ],
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "interestChargedAtLeastPrescribedOrArmsLengthRate"
+       ],
+       [
+        "daysLe",
+        30
+       ]
+      ],
+      [
+       "fact",
+       "priorYearsInterestPaidWithin30Days"
+      ]
+     ]
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     [
+      "fact",
+      "isSpousalTransfer"
+     ]
+    ],
+    [
+     "fact",
+     "transferorElectedOutOfS73_1"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-74.5-2",
@@ -1491,7 +2084,25 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "interestChargedAtLeastPrescribedOrArmsLengthRate"
+    ],
+    [
+     "daysLe",
+     30
+    ]
+   ],
+   [
+    "fact",
+    "priorYearsInterestPaidWithin30Days"
+   ]
+  ]
  },
  {
   "id": "ITA-74.5-3",
@@ -1537,7 +2148,32 @@
   "quote": "Notwithstanding subsection 74.1(1) and section 74.2, where an individual has lent or transferred property",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "livingSeparateAndApartDueToBreakdown"
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "isS74_1IncomeAttributionContext"
+    ],
+    [
+     "and",
+     [
+      "fact",
+      "isS74_2CapitalGainAttributionContext"
+     ],
+     [
+      "fact",
+      "s74_5_3JointElectionFiled"
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-74.5-4",
@@ -1564,6 +2200,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-74.5-5"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "designatedPersonIsSpouseOrClp"
+   ],
+   [
+    "fact",
+    "livingSeparateAndApartDueToBreakdown"
+   ]
   ]
  },
  {
@@ -1617,6 +2264,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-74.5-8"
+  ],
+  "itaAaCond": [
+   "fact",
+   "backToBackOrConditionalThirdPartyLoanOrTransfer"
   ]
  },
  {
@@ -1650,6 +2301,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-74.5-8"
+  ],
+  "itaAaCond": [
+   "fact",
+   "obligatedUnderGuaranteeForThirdPartyLoanToSpecifiedPerson"
   ]
  },
  {
@@ -1690,7 +2345,18 @@
   "quote": "Where a taxpayer has lent or transferred property, either directly or indirectly, by means of a trust or by any other means whatever, to a trust in which another taxpayer is beneficially interested, the taxpayer shall, for the purposes of this section and sections 74.1 to 74.4, be deemed to have lent or transferred the property, as the case may be, to or for the benefit of the other taxpayer.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "transferredOrLentPropertyToTrust"
+   ],
+   [
+    "fact",
+    "anotherTaxpayerBeneficiallyInterestedInTrust"
+   ]
+  ]
  },
  {
   "id": "ITA-74.5-11",
@@ -1749,7 +2415,11 @@
   "quote": "Notwithstanding any other provision of this Act, sections 74.1 to 74.4 do not apply to a transfer or loan of property where it may reasonably be concluded that one of the main reasons for the transfer or loan was to reduce the amount of tax that would, but for this subsection, be payable under this Part on the income and gains derived from the property or from property substituted therefor.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "mainReasonReducePartITaxOnPropertyIncomeAndGains"
+  ]
  },
  {
   "id": "ITA-74.5-12",
@@ -1800,7 +2470,32 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "or",
+   [
+    "or",
+    [
+     "or",
+     [
+      "fact",
+      "isDeductibleSpousalRrspPremium"
+     ],
+     [
+      "fact",
+      "isRdspContribution"
+     ]
+    ],
+    [
+     "fact",
+     "isDeductiblePaymentIncludedInRecipientIncome"
+    ]
+   ],
+   [
+    "fact",
+    "isTfsaOrFhsaTransferWithoutExcessAmount"
+   ]
+  ]
  },
  {
   "id": "ITA-74.5-13",
@@ -1852,7 +2547,11 @@
   "quote": "Subsections 74.1(1) and (2), 74.3(1) and 75(2) of this Act and section 74 of the Income Tax Act , chapter 148 of the Revised Statutes of Canada, 1952, do not apply to any amount that is included in computing a specified individual’s split income for a taxation year.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "fact",
+   "amountIncludedInSpecifiedIndividualSplitIncome"
+  ]
  },
  {
   "id": "ITA-103-1",
@@ -1871,6 +2570,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-103-2"
+  ],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "membersAgreedToShareInSpecifiedProportion"
+   ],
+   [
+    "fact",
+    "principalReasonTaxReductionOrPostponement"
+   ]
   ]
  },
  {
@@ -1903,7 +2613,18 @@
   "quote": "that share shall, notwithstanding any agreement, be deemed to be the amount that is reasonable in the circumstances.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaAaCond": [
+   "and",
+   [
+    "fact",
+    "nonArmsLengthPartnersAgreedToShare"
+   ],
+   [
+    "fact",
+    "agreedShareNotReasonable"
+   ]
+  ]
  },
  {
   "id": "ITA-103-2",

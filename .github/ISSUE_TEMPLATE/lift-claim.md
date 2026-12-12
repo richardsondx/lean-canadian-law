@@ -9,7 +9,9 @@ labels: ["lift-claim"]
      block whose registry status is "done", for example
      "Lift: pilot-ita". The claim flow is the block claim flow:
      48 hours, renewed by recorded progress, 14 day ceiling.
-     The rules are docs/design-plan.md, stage 7. -->
+     The rules are docs/design-plan.md, stage 7.
+     One person may hold at most two live lift claims at a
+     time. A third claim filed while two are live is declined. -->
 
 ## Block
 
@@ -26,7 +28,10 @@ labels: ["lift-claim"]
   with a default of none. Stage 4a has landed, so the cond field
   and the Cond type are in the core:
 - Agent and model family I am using (which AI agent, which model
-  family, local or fork):
+  family, local or fork): this line is required. A claim that
+  leaves it blank is returned for that line before the lift can
+  be reviewed, and the lift pull request must state the drafting
+  family exactly as declared here.
 
 ## Bar
 

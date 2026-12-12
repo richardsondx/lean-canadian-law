@@ -10,6 +10,27 @@
 // (commits per day), and the GitHub API with the Action's own token
 // (pull requests, Steward review comments, check runs, claim issues,
 // and the other jurisdiction repos).
+//
+// Two sections exist for the Activity section on each block page:
+// - claimHistory: a map from block ID to that block's claim events,
+//   oldest first, each {claimant, issue, opened, closed, state, pr,
+//   reason}. opened is the date the claim was filed (every entry
+//   shows when the block was claimed); closed is the date the claim
+//   issue closed, or null while it stands open. state is one of
+//   held, completed, released, duplicate, closed; pr is the merged
+//   pull request that completed the claim, else null; reason is one
+//   sentence from the Steward comment that released or duplicated
+//   the claim, else null. The derivation is documented above the
+//   claimHistory code below.
+// - judgingHistory: a map from block ID to that block's judging
+//   events, oldest first, each {judge, pr, date, kind, cleared}.
+//   kind is second-reading or cross-family, from the registry
+//   verification's layer; judge is the GitHub login named in the
+//   verification's who text, else null; pr is the merged
+//   verification pull request for the block merged on the entry's
+//   date (or the block's only verification pull request), else
+//   null; cleared is true only on the earliest cross-family entry
+//   of a block that no longer stands in the judgement queue.
 // Run: node tools/make-site-data.mjs [out-path]
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -104,6 +125,11 @@ const blockFromText = (title, body) => {
 };
 const kindOf = title => /verification/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
 const claimFromBody = body => { const m = (body || "").match(/[Cc]laim(?:\s+issue)?\s*#(\d+)/); return m ? parseInt(m[1], 10) : null; };
+// The open pull request filed under a claim issue, for the claim
+// card's pull request icon: the earliest-filed open pull request
+// whose body names the claim, else null. Defined once here; the
+// open list itself is built below, so this only runs after it.
+const openPrForClaim = n => { const ps = open.filter(p => p.claimIssue === n); return ps.length ? Math.min(...ps.map(p => p.number)) : null; };
 async function checksState(sha) {
   const d = await get(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${sha}/check-runs?per_page=100`);
   const runs = d?.check_runs || [];
@@ -134,7 +160,7 @@ const mergedRecent = (closedPrs || []).filter(p => p.merged_at).slice(0, 10).map
 const issues = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=open&per_page=100`);
 const claims = (issues || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
-  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url };
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, avatar: i.user.avatar_url, createdAt: i.created_at.slice(0, 10), url: i.html_url, pr: openPrForClaim(i.number) };
 }).filter(c => c.block);
 // Lift claims, recognized the same way as block claims: the lift
 // claim template (.github/ISSUE_TEMPLATE/lift-claim.md) files an
@@ -147,6 +173,93 @@ const liftClaims = (issues || []).filter(i => !i.pull_request && /^Lift:/i.test(
 }).filter(c => c.block && knownBlocks.has(c.block));
 const liftClaimByBlock = new Map();
 for (const lc of liftClaims) if (!liftClaimByBlock.has(lc.block)) liftClaimByBlock.set(lc.block, lc);
+// Closed lift claims, for the lifter record below: merging a lift
+// closes its claim, so the person who lifted a block is found on the
+// closed claim, not the open one. Fetched with getAll like the open
+// issues list; a single page would silently drop older claims.
+const closedIssuesForLifts = await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=closed&per_page=100`);
+const closedLiftClaims = (closedIssuesForLifts || []).filter(i => !i.pull_request && /^Lift:/i.test(i.title)).map(i => {
+  const m = i.title.match(/Lift:\s*`?([a-z0-9-]+)`?\s*$/i);
+  return { number: i.number, block: m ? m[1] : null, closedAt: i.closed_at };
+}).filter(c => c.block && knownBlocks.has(c.block));
+// Merged pull requests, for resolving which PR closed a lift claim.
+// The contributors section below fetches its own capped list; this
+// derivation needs every merged PR, so it paginates with getAll.
+const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/${REPO}/pulls?state=closed&per_page=100`)).filter(p => p.merged_at);
+// The PR that closed a lift claim: a merged PR whose body closes,
+// fixes, or resolves the issue, or whose claim reference names it
+// (the same claimFromBody match the open PR list uses). A pull
+// request body can mention a claim for many reasons, including
+// documenting a generator change (PR #876 named claim #670 as a
+// fixture case), without being the PR that closed it. So when
+// several merged PRs resolve to the same claim, the winner is the
+// one whose merged_at sits closest to the claim's closed_at: the
+// merge is what closes the claim, so the closing PR merged at the
+// moment the claim closed, while later mentions merged later.
+const closingPrFor = claim => {
+  const matches = mergedPrsForLifts.filter(p =>
+    new RegExp(`(?:Closes?|Fixes|Resolves?)\\s+#${claim.number}\\b`, "i").test(p.body || "") ||
+    claimFromBody(p.body) === claim.number);
+  if (!matches.length) return null;
+  const closedMs = Date.parse(claim.closedAt);
+  matches.sort((a, b) =>
+    Math.abs(Date.parse(a.merged_at) - closedMs) - Math.abs(Date.parse(b.merged_at) - closedMs) ||
+    Date.parse(a.merged_at) - Date.parse(b.merged_at));
+  return matches[0];
+};
+// The stage overlay's note text, for the fallback below: a block
+// lifted before the lift claim track opened (ita-cwb, PR #652) has
+// no lift claim at all, closed or open, but its paragraph in the
+// overlay note names the pull request that lifted it.
+let overlayNote = "";
+try { overlayNote = readJson("tools/federal-picture.json").note || ""; } catch { /* no overlay file: no fallback text */ }
+// A block's paragraph in the overlay note: paragraphs begin with the
+// block ID at a sentence start, so a block's paragraph runs from its
+// own sentence-start mention to the next block's, or to the end.
+const noteParagraphOf = blockId => {
+  const starts = [];
+  for (const id of knownBlocks) {
+    let idx = overlayNote.indexOf(id);
+    while (idx !== -1) {
+      const atStart = idx === 0 || overlayNote.slice(idx - 2, idx) === ". ";
+      const after = overlayNote[idx + id.length] || "";
+      if (atStart && !/[a-z0-9-]/.test(after)) starts.push({ id, idx });
+      idx = overlayNote.indexOf(id, idx + 1);
+    }
+  }
+  starts.sort((a, b) => a.idx - b.idx);
+  const mine = starts.find(s => s.id === blockId);
+  if (!mine) return "";
+  const next = starts.find(s => s.idx > mine.idx);
+  return overlayNote.slice(mine.idx, next ? next.idx : undefined);
+};
+// Lifter per block: the author of the merged PR that closed the
+// block's lift claim. When a block carries several closed lift
+// claims, the one whose closing PR merged holds the record; failing
+// that, the latest closed claim, with no person attached. A block
+// with no closed lift claim falls back to the PR its overlay note
+// paragraph names. No resolvable PR, no person: the fields stay null
+// rather than guess.
+const lifterByBlock = new Map();
+{
+  const byBlock = new Map();
+  for (const c of closedLiftClaims) {
+    if (!byBlock.has(c.block)) byBlock.set(c.block, []);
+    byBlock.get(c.block).push(c);
+  }
+  for (const b of blocks) {
+    const claimsForBlock = byBlock.get(b.id);
+    let rec = null;
+    if (claimsForBlock && claimsForBlock.length) {
+      const sorted = claimsForBlock.slice().sort((a, b) => (a.closedAt < b.closedAt ? 1 : -1));
+      for (const c of sorted) { const pr = closingPrFor(c); if (pr) { rec = { lifter: pr.user.login, liftPr: pr.number }; break; } }
+    } else {
+      const m = noteParagraphOf(b.id).match(/PR #(\d+)/);
+      if (m) { const pr = mergedPrsForLifts.find(p => p.number === parseInt(m[1], 10)); if (pr) rec = { lifter: pr.user.login, liftPr: pr.number }; }
+    }
+    lifterByBlock.set(b.id, rec || { lifter: null, liftPr: null });
+  }
+}
 // The summary counts a block as taken the way the site shows it: a
 // block with an open claim issue or an open pull request against it
 // is taken, even while the registry still calls it unclaimed.
@@ -173,15 +286,24 @@ for (const b of blocks) blockStages[b.id] = stageOf(b);
 // Lift state per block, for the Layer 3 cards: a block at a lifted
 // stage reports lifted even if a lift claim still stands open against
 // it; a block with an open lift claim reports claimed, with the
-// claimant and the issue; every other block is unclaimed.
+// claimant and the issue; every other block is unclaimed. A lifted
+// entry also carries lifter and liftPr, the author and number of the
+// merged PR that closed the block's lift claim, both null when no
+// closing PR can be resolved. Every entry carries pr, the open pull
+// request filed under the block's lift claim, for the card's pull
+// request icon: null when no such pull request stands open (a
+// lifted block's pull request has merged, and liftPr names it).
 const liftedStage = s => s === "logic-lifted" || s === "bilingual-m3-verified";
 const blockLiftClaims = {};
 for (const b of blocks) {
   const lc = liftClaimByBlock.get(b.id) || null;
+  const lifted = liftedStage(stageOf(b));
   blockLiftClaims[b.id] = {
-    state: liftedStage(stageOf(b)) ? "lifted" : lc ? "claimed" : "unclaimed",
+    state: lifted ? "lifted" : lc ? "claimed" : "unclaimed",
     claimant: lc ? lc.author : null,
     issue: lc ? lc.number : null,
+    pr: lc ? openPrForClaim(lc.number) : null,
+    ...(lifted ? (lifterByBlock.get(b.id) || { lifter: null, liftPr: null }) : {}),
   };
 }
 const blocksLiftClaimed = blocks.filter(b => b.status === "done" && !liftedStage(stageOf(b)) && liftClaimByBlock.has(b.id)).length;
@@ -224,6 +346,135 @@ const federalPicture = {
   blockLiftClaims,
 };
 const submissions = { counts: { open: open.length, unreviewed: open.filter(p => !p.stewardReviewed).length, reviewed: open.filter(p => p.stewardReviewed).length, mergedRecent: mergedRecent.length, openClaims: claims.length }, open, mergedRecent, claims };
+
+// --- claim history, for the Activity section on each block page ---
+// One entry per claim issue per block, oldest first, so a change of
+// hands has a clear record: who claimed the block, when, and how the
+// claim ended. The derivation is mechanical, in this order:
+// (1) An open claim issue is a claim that stands: state held, with
+//     closed, pr, and reason all null.
+// (2) A closed claim issue first looks for a Steward ruling on the
+//     issue itself: a comment by the repo owner carrying one of the
+//     tight ruling forms below, latest first, duplicate tested
+//     before released. A Steward ruling on the issue is the
+//     authority for released and duplicate claims, so this step
+//     runs before the closing pull request step: a pull request
+//     body can reference a claim for many reasons (a registry
+//     update, a history change) without completing it, and claims
+//     #129 and #26 were first published as completed that way, by
+//     pull requests #869 and #877 naming them, though both claims
+//     were released on their issues. The ruling forms are tight on
+//     purpose: the loose word tests this step replaces read a
+//     waitlist sentence about a possible future release as a
+//     release ruling (claims #605 and #650). The duplicate forms
+//     are "closed as the duplicate", "is the duplicate",
+//     "duplicate of #N", and "this claim cannot stand" (the
+//     Dec 11, 2026 duplicate closures ruled a later claim dead in
+//     those words when an earlier claim already held its block).
+//     The release forms are "this claim is released", "releasing
+//     this claim", "claim releases on", "release the claims that
+//     have no code", and "released under the 48". A comment counts
+//     as a ruling comment when its author is the repo owner and it
+//     carries a ruling form, or carries the Steward mark (both
+//     forms on the record, "I'm Steward." and "I am Steward.",
+//     count; the mark alone assigns no state, and requiring the
+//     first form lost claim #152, whose ruling comment opens with
+//     the second). The first comment carrying a ruling form
+//     decides, and reason is the single sentence of that comment
+//     containing the matched form, trimmed and capped at 200
+//     characters, taken from the record only.
+// (3) With no ruling, the issue looks for its closing pull
+//     request: a merged pull request whose body closes, fixes, or
+//     resolves the issue, or whose claim reference names it (the
+//     closingPrFor match the lift record uses), with merged_at on
+//     the issue's closing date. Found, the state is completed and
+//     pr is that pull request's number.
+// (4) A closed claim with neither a ruling nor a closing pull
+//     request is state closed, with pr and reason null. (Claim
+//     #649 stands here: its claimant closed it with no comment on
+//     the issue, so no ruling exists for any scan to find.)
+// Closed claim issues come from the paginated closed-issues list
+// the lifter record already fetched (closedIssuesForLifts); the
+// block is parsed with the same title match the open claims use,
+// and claims for names outside the registry (the jurisdiction
+// claims, like "Claim: lean-yukon-law") never enter. The merged
+// pull request list is mergedPrsForLifts, the same paginated list;
+// the capped contributors list further down stays untouched.
+const stewardClaimMarks = ["I'm Steward.", "I am Steward."];
+const duplicateRulings = [/closed as (?:the |a )?duplicate/i, /is the duplicate/i, /duplicate of #\d+/i, /this claim cannot stand/i];
+const releaseRulings = [/this claim is released/i, /releasing this claim/i, /claim releases on/i, /release the claims that have no code/i, /released under the 48/i];
+const closedClaimIssues = (closedIssuesForLifts || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
+  const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, createdAt: i.created_at.slice(0, 10), closedAt: i.closed_at ? i.closed_at.slice(0, 10) : null };
+}).filter(c => c.block && knownBlocks.has(c.block));
+const claimHistory = {};
+for (const b of blocks) claimHistory[b.id] = [];
+for (const c of claims) {
+  if (claimHistory[c.block]) claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: null, state: "held", pr: null, reason: null });
+}
+for (const c of closedClaimIssues) {
+  let state = "closed", pr = null, reason = null;
+  const comments = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues/${c.number}/comments?per_page=100`) || [];
+  const rulingComments = comments.filter(x => x.user && x.user.login === OWNER && x.body &&
+    (stewardClaimMarks.some(m => x.body.includes(m)) || duplicateRulings.some(p => p.test(x.body)) || releaseRulings.some(p => p.test(x.body))))
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+  for (const cm of rulingComments) {
+    let kw = null;
+    for (const p of duplicateRulings) if (p.test(cm.body)) { state = "duplicate"; kw = p; break; }
+    if (!kw) for (const p of releaseRulings) if (p.test(cm.body)) { state = "released"; kw = p; break; }
+    if (!kw) continue;
+    const sentence = cm.body.split(/(?<=[.!?])\s+/).find(s => kw.test(s)) || "";
+    reason = sentence.trim().slice(0, 200) || null;
+    break;
+  }
+  if (state === "closed") {
+    const closer = closingPrFor(c);
+    if (closer && closer.merged_at.slice(0, 10) === c.closedAt) { state = "completed"; pr = closer.number; }
+  }
+  claimHistory[c.block].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: c.closedAt, state, pr, reason });
+}
+for (const b of blocks) claimHistory[b.id].sort((a, b) => (a.opened < b.opened ? -1 : a.opened > b.opened ? 1 : a.issue - b.issue));
+
+// --- judging history, for the same Activity section: who judged
+// each block, from the registry verifications the blocks payload
+// already carries. The raw verification text names the judge in
+// prose and carries no pull request or cleared flag, so the site
+// cannot render a judging line from it; this list derives one.
+// Only the two judging layers count: second-reading and
+// cross-family-judge (the registry's other layers are
+// adjudications and pipeline passes, not judgings). judge is the
+// GitHub login the who text names, as "@login" or as the
+// contributed run's runner, else null. pr is the merged
+// verification pull request for the block merged on the entry's
+// date, else the block's only verification pull request, else
+// null. cleared follows the judgement queue's own rule (a block
+// stands on the queue while no cross-family verification is
+// recorded): the earliest cross-family entry of a block that no
+// longer stands on the queue is the one that cleared it, and no
+// other entry clears.
+const judgementIds = new Set(judgementQueue.map(it => it.id));
+const judgingHistory = {};
+for (const b of blocks) {
+  const judged = (b.verifications || []).filter(v => v.layer === "second-reading" || v.layer === "cross-family-judge");
+  const firstCross = judged.filter(v => v.layer === "cross-family-judge" && v.date).map(v => v.date).sort()[0] || null;
+  const entries = judged.map(v => {
+    const kind = v.layer === "cross-family-judge" ? "cross-family" : "second-reading";
+    const who = v.who || "";
+    const at = who.match(/@([A-Za-z0-9-]+)/);
+    const runner = who.match(/contributed run,?\s*(?:by\s+)?@?([A-Za-z0-9-]+)/i);
+    const cands = mergedPrsForLifts.filter(p => blockFromText(p.title, p.body) === b.id && kindOf(p.title) === "verification");
+    const exact = v.date ? cands.filter(p => p.merged_at.slice(0, 10) === v.date).sort((a, b) => a.number - b.number) : [];
+    return {
+      judge: at ? at[1] : runner ? runner[1] : null,
+      pr: exact.length ? exact[0].number : cands.length === 1 ? cands[0].number : null,
+      date: v.date ?? null,
+      kind,
+      cleared: kind === "cross-family" && v.date === firstCross && !judgementIds.has(b.id),
+    };
+  });
+  entries.sort((a, b) => ((a.date || "") < (b.date || "") ? -1 : (a.date || "") > (b.date || "") ? 1 : 0));
+  judgingHistory[b.id] = entries;
+}
 
 // --- contributors with work waiting (landed work is recorded on the site) ---
 const byAuthor = new Map();
@@ -481,7 +732,7 @@ const challenges = {
     completed: completedChallenges.length,
   },
 };
-const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture, challenges };
+const data = { note: "Generated by tools/make-site-data.mjs in richardsondx/lean-canadian-law, published to the site-data branch. The site reads this file at page load and falls back to its baked in values if the read fails.", generatedAt: new Date().toISOString(), counts, blocksSummary, blocks, judgementQueue, challenge, activity, submissions, waitingContributors, jurisdictions, agentsLive, finishedEvents, learned, contributors, findings, federalPicture, challenges, claimHistory, judgingHistory };
 const outPath = process.argv[2] || join(root, "site-data.json");
 writeFileSync(outPath, JSON.stringify(data, null, 2) + "\n");
 console.log(`Wrote ${outPath}: ${open.length} open PRs, ${claims.length} claims, blocks ${blocksSummary.done}/${blocksSummary.total} done, ${activity.total} commits`);

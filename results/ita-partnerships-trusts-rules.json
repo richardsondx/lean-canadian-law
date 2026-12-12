@@ -103,6 +103,10 @@
    "ITA-96-2.01",
    "ITA-102-2",
    "ITA-96-1.1"
+  ],
+  "itaPtCond": [
+   "fact",
+   "taxpayerIsPartner"
   ]
  },
  {
@@ -145,6 +149,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-96-2.01"
+  ],
+  "itaPtCond": [
+   "fact",
+   "taxpayerCeasedToBePartnerInFiscalPeriod"
   ]
  },
  {
@@ -181,6 +189,38 @@
   "amounts": [],
   "defLinks": [
    "ITA-96-2.01"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "principalActivityBusinessInCanada"
+     ],
+     [
+      "fact",
+      "membersAgreedToAllocateShare"
+     ]
+    ],
+    [
+     "or",
+     [
+      "fact",
+      "retiringPartnerOfThisPartnership"
+     ],
+     [
+      "fact",
+      "retiringPartnerOfPredecessorWithAllocationAgreement"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "recipientIsRetiringPartnerSpouseEstateHeirsOrS96_1_3Person"
+   ]
   ]
  },
  {
@@ -223,7 +263,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "isSiftPartnershipLiableUnderPartIX1"
+  ]
  },
  {
   "id": "ITA-96-1.2",
@@ -248,7 +292,18 @@
   "quote": "Where in a taxation year a taxpayer who has a right to a share of the income or loss of a partnership under an agreement referred to in subsection 96(1.1) disposes of that right",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "hasS96_1_1IncomeShareRight"
+   ],
+   [
+    "fact",
+    "disposesOfRightInTaxationYear"
+   ]
+  ]
  },
  {
   "id": "ITA-96-1.3",
@@ -283,6 +338,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-96-1.1"
+  ],
+  "itaPtCond": [
+   "fact",
+   "amountIncludedUnderS96_1_1OrS96_1_2"
   ]
  },
  {
@@ -307,7 +366,11 @@
   "quote": "For the purposes of this Act, a right to a share of the income or loss of a partnership under an agreement referred to in subsection 96(1.1) shall be deemed not to be capital property.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "hasS96_1_1IncomeShareRight"
+  ]
  },
  {
   "id": "ITA-96-1.5",
@@ -323,7 +386,11 @@
   "quote": "Where, at the time of a taxpayer’s death, the taxpayer has a right to a share of the income or loss of a partnership under an agreement referred to in subsection 96(1.1), subsections 70(2) to 70(4) apply.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "hasS96_1_1RightAtDeath"
+  ]
  },
  {
   "id": "ITA-96-1.6",
@@ -357,6 +424,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-96-1.1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "partnershipCarriesOnBusinessInCanada"
+   ],
+   [
+    "fact",
+    "deemedMemberUnderS96_1_1a"
+   ]
   ]
  },
  {
@@ -394,6 +472,17 @@
   "defLinks": [
    "ITA-96-1.71",
    "ITA-96-2.01"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "taxpayerIsPartner"
+   ],
+   [
+    "fact",
+    "fiscalPeriodEndsInTaxationYear"
+   ]
   ]
  },
  {
@@ -438,7 +527,83 @@
     2
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "fractionCCannotBeDetermined"
+    ],
+    [
+     "fact",
+     "fiscalPeriodEndedBeforeOrIncludes2000TransitionDates"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "and",
+      [
+       "fact",
+       "periodEndedOrBeganBefore20000228"
+      ],
+      [
+       "fact",
+       "deemedFractionIsThreeFourths"
+      ]
+     ],
+     [
+      "and",
+      [
+       "and",
+       [
+        "not",
+        [
+         "fact",
+         "periodEndedOrBeganBefore20000228"
+        ]
+       ],
+       [
+        "fact",
+        "periodBeganIn20000228To20001017"
+       ]
+      ],
+      [
+       "fact",
+       "deemedFractionIsTwoThirds"
+      ]
+     ]
+    ],
+    [
+     "and",
+     [
+      "and",
+      [
+       "not",
+       [
+        "fact",
+        "periodEndedOrBeganBefore20000228"
+       ]
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "periodBeganIn20000228To20001017"
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "deemedFractionIsOneHalf"
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-96-1.8",
@@ -464,7 +629,25 @@
   "quote": "For the purposes of subsection 56(4.1) and sections 74.1 and 74.3, where an individual has transferred or lent property, either directly or indirectly, by means of a trust or by any other means whatever, to a person",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "individualTransferredOrLentPropertyToPerson"
+    ],
+    [
+     "fact",
+     "propertyOrSubstitutedPropertyIsPartnershipInterest"
+    ]
+   ],
+   [
+    "fact",
+    "personWasSpecifiedMemberInFiscalPeriod"
+   ]
+  ]
  },
  {
   "id": "ITA-96-2",
@@ -566,6 +749,27 @@
   "defLinks": [
    "ITA-96-2.2",
    "ITA-96-2.4"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isLimitedPartnerInYear"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "taxpayerIsPartnership"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "lossFromNonFarmingBusinessOrProperty"
+   ]
   ]
  },
  {
@@ -625,6 +829,24 @@
    "ITA-96-2.01",
    "ITA-96-2.2",
    "ITA-96-2.4"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isLimitedPartnerInYear"
+    ],
+    [
+     "fact",
+     "taxpayerIsPartnership"
+    ]
+   ],
+   [
+    "fact",
+    "lossFromNonFarmingBusinessOrProperty"
+   ]
   ]
  },
  {
@@ -654,6 +876,10 @@
   "defLinks": [
    "ITA-96-2.01",
    "ITA-96-2.1-F"
+  ],
+  "itaPtCond": [
+   "dateGt",
+   20180226
   ]
  },
  {
@@ -725,6 +951,10 @@
    "ITA-96-2.4",
    "ITA-96-2.6",
    "ITA-96-2.7"
+  ],
+  "itaPtCond": [
+   "fact",
+   "isLimitedPartnerAtParticularTime"
   ]
  },
  {
@@ -775,6 +1005,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-96-2.2"
+  ],
+  "itaPtCond": [
+   "fact",
+   "acquiredInterestFromNonPartnershipTransferor"
   ]
  },
  {
@@ -813,6 +1047,58 @@
   "defLinks": [
    "ITA-96-2.2",
    "ITA-96-2.5"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "not",
+     [
+      "fact",
+      "isExemptPartnershipInterestS96_2_5"
+     ]
+    ],
+    [
+     "fact",
+     "appliesAtTimeOrWithin3YearsAfter"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "and",
+       [
+        "fact",
+        "liabilityLimitedByGoverningLaw"
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "llpShieldOnlyForOthersFault"
+        ]
+       ]
+      ],
+      [
+       "fact",
+       "entitledToS96_2_2dBenefit"
+      ]
+     ],
+     [
+      "fact",
+      "existenceReasonLimitingLiabilityNotEffectiveBusiness"
+     ]
+    ],
+    [
+     "fact",
+     "dispositionArrangementToAvoidS96_2_4"
+    ]
+   ]
   ]
  },
  {
@@ -840,7 +1126,35 @@
   "quote": "For the purposes of subsection 96(2.4), an exempt interest in a partnership at any time means a prescribed partnership interest or an interest in a partnership that was actively carrying on business on a regular and a continuous basis immediately before February 26, 1986",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "or",
+   [
+    "fact",
+    "isPrescribedPartnershipInterest"
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "activeBusinessOrRentalSinceBefore19860226"
+    ],
+    [
+     "or",
+     [
+      "not",
+      [
+       "fact",
+       "substantialPost19860225CapitalOrDebtIncrease"
+      ]
+     ],
+     [
+      "fact",
+      "meetsS96_2_5SafeHarbourAToC"
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-96-2.6",
@@ -865,7 +1179,18 @@
   "quote": "For the purposes of paragraph 96(2.2)(c), where at any time an amount owing by a taxpayer or a person with whom the taxpayer does not deal at arm’s length is repaid",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "amountOwingRepaid"
+   ],
+   [
+    "fact",
+    "partOfSeriesOfLoansAndRepayments"
+   ]
+  ]
  },
  {
   "id": "ITA-96-2.7",
@@ -892,7 +1217,25 @@
   "quote": "For the purposes of paragraph 96(2.2)(a), where at any time a taxpayer makes a contribution of capital to a partnership",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "taxpayerContributedCapitalToPartnership"
+    ],
+    [
+     "fact",
+     "partnershipOrNonArmsLengthMakesLoanOrRepaysCapital"
+    ]
+   ],
+   [
+    "fact",
+    "partOfSeriesOfLoansAndRepayments"
+   ]
+  ]
  },
  {
   "id": "ITA-96-3",
@@ -933,7 +1276,32 @@
   "quote": "If a taxpayer who was a member of a partnership at any time in a fiscal period has, for any purpose relevant to the computation of the taxpayer’s income from the partnership for the fiscal period, made or executed an agreement, designation or election",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "taxpayerIsPartner"
+     ],
+     [
+      "fact",
+      "isEnumeratedPartnershipElectionS96_3"
+     ]
+    ],
+    [
+     "fact",
+     "executedOnBehalfOfAllFiscalPeriodMembers"
+    ]
+   ],
+   [
+    "fact",
+    "taxpayerHasAuthorityToActForPartnership"
+   ]
+  ]
  },
  {
   "id": "ITA-96-4",
@@ -950,7 +1318,11 @@
   "quote": "Any election under subsection 97(2) or 98(3) shall be made on or before the day that is the earliest of the days on or before which any taxpayer making the election is required to file a return of income pursuant to section 150",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "isS97_2OrS98_3Election"
+  ]
  },
  {
   "id": "ITA-96-5",
@@ -983,7 +1355,49 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "isS97_2OrS98_3Election"
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "madeByS96_4Deadline"
+        ]
+       ]
+      ],
+      [
+       "dateGt",
+       19740506
+      ]
+     ],
+     [
+      "monthsLe",
+      36
+     ]
+    ],
+    [
+     "fact",
+     "madeInPrescribedForm"
+    ]
+   ],
+   [
+    "fact",
+    "penaltyEstimatePaidWhenMade"
+   ]
+  ]
  },
  {
   "id": "ITA-96-5.1",
@@ -1023,7 +1437,49 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "ministerConsidersJustAndEquitable"
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "fact",
+        "isS97_2OrS98_3Election"
+       ],
+       [
+        "not",
+        [
+         "monthsLe",
+         36
+        ]
+       ]
+      ],
+      [
+       "fact",
+       "isAmendmentOfS97_2Election"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "madeInPrescribedForm"
+    ]
+   ],
+   [
+    "fact",
+    "penaltyEstimatePaidWhenMade"
+   ]
+  ]
  },
  {
   "id": "ITA-96-6-A",
@@ -1098,7 +1554,11 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "isLateOrAmendedS97_2ElectionUnderS96_5Or5_1"
+  ]
  },
  {
   "id": "ITA-96-6-B",
@@ -1173,7 +1633,11 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "isLateS98_3ElectionUnderS96_5Or5_1"
+  ]
  },
  {
   "id": "ITA-96-7-MIN",
@@ -1189,7 +1653,18 @@
   "quote": "The Minister shall, with all due dispatch, examine each election and amended election referred to in paragraph 96(5)(a) or 96(5.1)(c), assess the penalty payable and send a notice of assessment to the taxpayer or persons, as the case may be",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "or",
+   [
+    "fact",
+    "isLateOrAmendedS97_2ElectionUnderS96_5Or5_1"
+   ],
+   [
+    "fact",
+    "isLateS98_3ElectionUnderS96_5Or5_1"
+   ]
+  ]
  },
  {
   "id": "ITA-96-7-PAY",
@@ -1214,7 +1689,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "penaltyAssessedUnderS96_7"
+  ]
  },
  {
   "id": "ITA-96-8",
@@ -1264,7 +1743,18 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "canadianResidentBecomesPartnerOrMemberBecomesResident"
+   ],
+   [
+    "fact",
+    "noMemberResidentInCanadaImmediatelyBefore"
+   ]
+  ]
  },
  {
   "id": "ITA-96-9",
@@ -1296,7 +1786,18 @@
   "quote": "For the purposes of applying subsection (8) and this subsection",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "or",
+   [
+    "fact",
+    "mainReasonPartnerResidentInCanadaIsAvoidS96_8"
+   ],
+   [
+    "fact",
+    "upperTierPartnershipIsMemberOfLowerTierPartnership"
+   ]
+  ]
  },
  {
   "id": "ITA-97-1",
@@ -1321,7 +1822,18 @@
   "quote": "Where at any time after 1971 a partnership has acquired property from a taxpayer who was, immediately after that time, a member of the partnership",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "yearGt",
+    1971
+   ],
+   [
+    "fact",
+    "transferorIsPartnerImmediatelyAfter"
+   ]
+  ]
  },
  {
   "id": "ITA-97-2",
@@ -1384,6 +1896,41 @@
   ],
   "defLinks": [
    "ITA-102-1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isCapitalOrResourcePropertyOrInventory"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "isExcludedS10_1EligibleDerivative"
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "isCanadianPartnershipImmediatelyAfter"
+     ]
+    ],
+    [
+     "fact",
+     "transferorIsPartnerImmediatelyAfter"
+    ]
+   ],
+   [
+    "fact",
+    "allMembersJointlyElectTimelyS96_4"
+   ]
   ]
  },
  {
@@ -1409,7 +1956,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "validS97_2ElectionApplies"
+  ]
  },
  {
   "id": "ITA-97-2-B2",
@@ -1434,7 +1985,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "validS97_2ElectionApplies"
+  ]
  },
  {
   "id": "ITA-97-3",
@@ -1461,7 +2016,32 @@
   "quote": "Subsection (2) does not apply to a disposition of a property by a taxpayer to a particular partnership if",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "seriesIncludesControlAcqWindUpAnd88_1dBump"
+     ],
+     [
+      "fact",
+      "dispositionAfterSubsidiaryControlAcquisition"
+     ]
+    ],
+    [
+     "fact",
+     "propertyIs88_1dClauseAToCOrHoldingPartnership"
+    ]
+   ],
+   [
+    "fact",
+    "subsidiaryIsOrHoldsInterestInTaxpayer"
+   ]
+  ]
  },
  {
   "id": "ITA-97-4",
@@ -1493,7 +2073,25 @@
   "quote": "Where subsection 97(2) has been applicable in respect of the acquisition of any depreciable property by a partnership from a taxpayer who was, immediately after the taxpayer disposed of the property, a member of the partnership",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "validS97_2ElectionApplies"
+    ],
+    [
+     "fact",
+     "isDepreciableProperty"
+    ]
+   ],
+   [
+    "fact",
+    "capitalCostExceedsProceedsOfDisposition"
+   ]
+  ]
  },
  {
   "id": "ITA-97-5",
@@ -1526,7 +2124,39 @@
   "quote": "If subsection (2) has applied in respect of the acquisition at any particular time of any depreciable property by a partnership from an individual, the cost of the property to the individual was included in computing an amount under paragraph 8(1)(r) or (s)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "validS97_2ElectionApplies"
+      ],
+      [
+       "fact",
+       "isDepreciableProperty"
+      ]
+     ],
+     [
+      "fact",
+      "transferorIsIndividual"
+     ]
+    ],
+    [
+     "fact",
+     "costIncludedInS8_1rOrSToolDeduction"
+    ]
+   ],
+   [
+    "fact",
+    "capitalCostExceedsProceedsOfDisposition"
+   ]
+  ]
  },
  {
   "id": "ITA-98-1",
@@ -1558,7 +2188,25 @@
   "quote": "For the purposes of this Act, where, but for this subsection, at any time after 1971 a partnership would be regarded as having ceased to exist, the following rules apply:",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "yearGt",
+     1971
+    ],
+    [
+     "fact",
+     "partnershipWouldCeaseToExist"
+    ]
+   ],
+   [
+    "fact",
+    "allPropertyNotYetDistributed"
+   ]
+  ]
  },
  {
   "id": "ITA-98-1-C",
@@ -1607,7 +2255,25 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "partnershipContinuedUnderS98_1"
+    ],
+    [
+     "fact",
+     "atEndOfPartnershipFiscalPeriod"
+    ]
+   ],
+   [
+    "fact",
+    "s53_2DeductionsExceedCostPlusS53_1Additions"
+   ]
+  ]
  },
  {
   "id": "ITA-98-2",
@@ -1653,7 +2319,18 @@
   "quote": "Subject to subsections 98(3) and 98(5) and 85(3), where at any time after 1971 a partnership has disposed of property to a taxpayer who was, immediately before that time, a member of the partnership",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "yearGt",
+    1971
+   ],
+   [
+    "fact",
+    "acquiringTaxpayerWasPartnerImmediatelyBefore"
+   ]
+  ]
  },
  {
   "id": "ITA-98-3",
@@ -1727,6 +2404,51 @@
   "amounts": [],
   "defLinks": [
    "ITA-102-1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "yearGt",
+        1971
+       ],
+       [
+        "fact",
+        "canadianPartnershipCeasesToExist"
+       ]
+      ],
+      [
+       "fact",
+       "allPropertyDistributedToFormerMembersEqually"
+      ]
+     ],
+     [
+      "fact",
+      "allMembersJointlyElectTimelyS96_4"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "s98_5Applies"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s85_3Applies"
+    ]
+   ]
   ]
  },
  {
@@ -1765,6 +2487,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-98-7"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "s98_3RolloverApplies"
+   ],
+   [
+    "fact",
+    "isNonDepreciableCapitalProperty"
+   ]
   ]
  },
  {
@@ -1789,7 +2522,18 @@
   "quote": "Subsection 98(3) is not applicable in any case in which subsection 98(5) or 85(3) is applicable.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "or",
+   [
+    "fact",
+    "s98_5Applies"
+   ],
+   [
+    "fact",
+    "s85_3Applies"
+   ]
+  ]
  },
  {
   "id": "ITA-98-5",
@@ -1874,6 +2618,38 @@
   ],
   "defLinks": [
    "ITA-102-1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "yearGt",
+       1971
+      ],
+      [
+       "fact",
+       "canadianPartnershipCeasesToExist"
+      ]
+     ],
+     [
+      "monthsLe",
+      3
+     ]
+    ],
+    [
+     "fact",
+     "singleFormerMemberCarriesOnBusinessAlone"
+    ]
+   ],
+   [
+    "fact",
+    "proprietorContinuesUsingReceivedPartnershipProperty"
+   ]
   ]
  },
  {
@@ -1912,6 +2688,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-98-7"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "s98_5RolloverApplies"
+   ],
+   [
+    "fact",
+    "isNonDepreciableCapitalProperty"
+   ]
   ]
  },
  {
@@ -1940,6 +2727,31 @@
   "amounts": [],
   "defLinks": [
    "ITA-102-1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "yearGt",
+      1971
+     ],
+     [
+      "fact",
+      "canadianPartnershipCeasesToExist"
+     ]
+    ],
+    [
+     "fact",
+     "allPropertyTransferredToSuccessorCanadianPartnership"
+    ]
+   ],
+   [
+    "fact",
+    "newPartnershipOnlyHasPredecessorMembers"
+   ]
   ]
  },
  {
@@ -2030,7 +2842,25 @@
   "quote": "Where, but for this subsection, at any time after 1971 a taxpayer has ceased to be a member of a partnership of which the taxpayer was a member immediately before that time",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "yearGt",
+     1971
+    ],
+    [
+     "fact",
+     "taxpayerCeasedToBePartnerInFiscalPeriod"
+    ]
+   ],
+   [
+    "fact",
+    "isRightOtherThanS96_1_1IncomeShare"
+   ]
+  ]
  },
  {
   "id": "ITA-98.1-1-C",
@@ -2078,7 +2908,18 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "holdsResidualInterestUnderS98_1"
+   ],
+   [
+    "fact",
+    "atEndOfPartnershipFiscalPeriod"
+   ]
+  ]
  },
  {
   "id": "ITA-98.1-2",
@@ -2106,6 +2947,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-98.1-1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "originalPartnershipCeasedOrWouldHaveButForS98_1"
+    ],
+    [
+     "fact",
+     "taxpayerHeldS98_1_1aRightsAtTime"
+    ]
+   ],
+   [
+    "fact",
+    "otherPartnershipMembersAgreeToSatisfyRights"
+   ]
   ]
  },
  {
@@ -2145,7 +3004,18 @@
   "quote": "Where by virtue of the death of an individual a taxpayer has acquired a property that was an interest in a partnership to which, immediately before the individual’s death, section 98.1 applied",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "acquisitionByVirtueOfIndividualDeath"
+   ],
+   [
+    "fact",
+    "s98_1AppliedImmediatelyBeforeDeath"
+   ]
+  ]
  },
  {
   "id": "ITA-99-1",
@@ -2176,7 +3046,11 @@
   "quote": "Subject to subsection (2), if, at any particular time in a fiscal period of a partnership, the partnership would, if this Act were read without reference to subsection 98(1), have ceased to exist",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "partnershipWouldCeaseToExist"
+  ]
  },
  {
   "id": "ITA-99-2",
@@ -2203,7 +3077,28 @@
   "quote": "Where an individual was a member of a partnership that, at any time in a fiscal period of a partnership, has or would have, but for subsection 98(1), ceased to exist",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "taxpayerIsIndividual"
+    ],
+    [
+     "fact",
+     "originalPartnershipCeasedOrWouldHaveButForS98_1"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s249_1_4AppliesToPartnership"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-99-3",
@@ -2227,7 +3122,21 @@
   "quote": "An election under subsection 99(2) is not valid unless the individual was resident in Canada at the time when the fiscal period of the partnership would, if the election were valid, be deemed to have ended.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isS99_2Election"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "individualResidentInCanadaAtDeemedEnd"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-99-4",
@@ -2251,7 +3160,18 @@
   "quote": "An election under subsection 99(2) is not valid if, for the individual’s taxation year in which a fiscal period of the partnership would not, if the election were valid, be deemed to have ended",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isS99_2Election"
+   ],
+   [
+    "fact",
+    "individualElectsItarMultiFiscalPeriod"
+   ]
+  ]
  },
  {
   "id": "ITA-100-1",
@@ -2306,6 +3226,37 @@
   ],
   "defLinks": [
    "ITA-100-1.5"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "taxpayerDisposesOfPartnershipInterest"
+     ],
+     [
+      "fact",
+      "interestAcquiredByS100_1_1aToD"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "s100_1_2DeMinimisApplies"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s100_1_3CanadianPeExceptionApplies"
+    ]
+   ]
   ]
  },
  {
@@ -2349,6 +3300,31 @@
   ],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "or",
+   [
+    "or",
+    [
+     "or",
+     [
+      "fact",
+      "acquirerIsS149TaxExempt"
+     ],
+     [
+      "fact",
+      "acquirerIsNonResident"
+     ]
+    ],
+    [
+     "fact",
+     "acquirerIsS100_1_1cLookThroughPartnership"
+    ]
+   ],
+   [
+    "fact",
+    "acquirerIsS100_1_1dLookThroughNonMftTrust"
+   ]
   ]
  },
  {
@@ -2383,6 +3359,34 @@
   ],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "or",
+     [
+      "fact",
+      "acquirerIsS100_1_1cLookThroughPartnership"
+     ],
+     [
+      "fact",
+      "acquirerIsS100_1_1dLookThroughNonMftTrust"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "acquirerIsDiscretionaryTrust"
+     ]
+    ]
+   ],
+   [
+    "pctLe",
+    10
+   ]
   ]
  },
  {
@@ -2415,7 +3419,25 @@
     100
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "acquirerIsNonResident"
+    ],
+    [
+     "fact",
+     "propertyUsedInCanadianPeBeforeAndAfter"
+    ]
+   ],
+   [
+    "pctGe",
+    90
+   ]
+  ]
  },
  {
   "id": "ITA-100-1.4",
@@ -2440,7 +3462,18 @@
   "quote": "Subsection (1.5) applies in respect of a taxpayer’s interest in a partnership if",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "purposeOfDilutionOrAlterationIsAvoidS100_1"
+   ],
+   [
+    "fact",
+    "sameSeriesIncludesS100_1_1aToDAcquisitionOrAlteration"
+   ]
+  ]
  },
  {
   "id": "ITA-100-1.5",
@@ -2488,7 +3521,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "triggeredByS100_1_4"
+  ]
  },
  {
   "id": "ITA-100-2",
@@ -2521,7 +3558,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "taxpayerDisposesOfPartnershipInterest"
+  ]
  },
  {
   "id": "ITA-100-2.1",
@@ -2553,7 +3594,21 @@
   "quote": "Where, as a result of an amalgamation or merger, an interest in a partnership owned by a predecessor corporation has become property of the new corporation formed as a result of the amalgamation or merger",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "interestPassesToNewCorpOnAmalgamationOrMerger"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "predecessorRelatedToNewCorp"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-100-3",
@@ -2595,6 +3650,37 @@
   "amounts": [],
   "defLinks": [
    "ITA-98.1-1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "acquisitionByVirtueOfIndividualDeath"
+     ],
+     [
+      "fact",
+      "propertyWasPartnershipInterestBeforeDeath"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "s98_1AppliedImmediatelyBeforeDeath"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "taxpayerIsOrBecomesPartner"
+    ]
+   ]
   ]
  },
  {
@@ -2637,7 +3723,18 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "taxpayerDisposesOfPartnershipInterest"
+   ],
+   [
+    "fact",
+    "partnershipHoldsCorporateShareDirectlyOrIndirectly"
+   ]
+  ]
  },
  {
   "id": "ITA-100-5",
@@ -2666,6 +3763,31 @@
   "amounts": [],
   "defLinks": [
    "ITA-100-3"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "previouslyDisposedInterestOrAcquiredS100_3Right"
+     ],
+     [
+      "fact",
+      "paymentMadeAfterPriorDispositionOrAcquisition"
+     ]
+    ],
+    [
+     "fact",
+     "amountWouldBeS53_1eIvContribution"
+    ]
+   ],
+   [
+    "fact",
+    "paidPursuantToLegalObligation"
+   ]
   ]
  },
  {
@@ -2700,7 +3822,39 @@
     2
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "yearGt",
+       1971
+      ],
+      [
+       "fact",
+       "partnerAtEndOfFarmlandDispositionYear"
+      ]
+     ],
+     [
+      "fact",
+      "lossNotDeductibleUnderS31"
+     ]
+    ],
+    [
+     "fact",
+     "lossNotDeductedInThatOrPrecedingYear"
+    ]
+   ],
+   [
+    "fact",
+    "withinS101cAndDCaps"
+   ]
+  ]
  },
  {
   "id": "ITA-102-1",
@@ -2747,6 +3901,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-103-2"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "membersAgreedToShareInSpecifiedProportion"
+   ],
+   [
+    "fact",
+    "principalReasonIsTaxReductionOrPostponement"
+   ]
   ]
  },
  {
@@ -2780,7 +3945,18 @@
   "quote": "Where two or more members of a partnership who are not dealing with each other at arm’s length agree to share any income or loss of the partnership or any other amount",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "nonArmsLengthPartnersAgreedToShare"
+   ],
+   [
+    "fact",
+    "agreedShareIsNotReasonable"
+   ]
+  ]
  },
  {
   "id": "ITA-103-2",
@@ -2831,6 +4007,40 @@
    "ITA-108-1-TRUST",
    "ITA-108-1-BEN",
    "ITA-104-1.1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "trustOrEstateReferenceApplies"
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isBareTrustAgentForAllBeneficiaries"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "isExceptionProvisionForBareTrust"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isS108_1ParaAToE1Trust"
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -2865,6 +4075,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "fact",
+   "beneficiallyInterestedSolelyViaS104_1_1aToE"
   ]
  },
  {
@@ -2903,6 +4117,69 @@
    "ITA-108-1-TRUST",
    "ITA-108-1-EXEMPT",
    "ITA-108-1-PRE72"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isTrustForS104_4"
+    ],
+    [
+     "fact",
+     "isNonExemptNonDepreciableCapPropOrInventoryLand"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "fact",
+       "isPost1971SpousalOrClpTrust"
+      ],
+      [
+       "and",
+       [
+        "and",
+        [
+         "fact",
+         "isAlterEgoTrustPost1999"
+        ],
+        [
+         "ageGe",
+         65
+        ]
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "electedOutOfAlterEgoInFirstReturn"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "fact",
+       "isJointSpousalOrClpTrustPost1999"
+      ],
+      [
+       "ageGe",
+       65
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "isQualifyingPre1972SpousalTrust"
+    ]
+   ]
   ]
  },
  {
@@ -2941,6 +4218,45 @@
    "ITA-108-1-EXEMPT",
    "ITA-108-1-CI",
    "ITA-104-1.1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isTrustForS104_4"
+    ],
+    [
+     "fact",
+     "isNonExemptNonDepreciableCapPropOrInventoryLand"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "fact",
+      "isLiabilityFinancedCapitalDistToAvoidDeathTax"
+     ],
+     [
+      "and",
+      [
+       "fact",
+       "isPreEmigrationS73_1TransferAndCeasedResidence"
+      ],
+      [
+       "dateGt",
+       19991217
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "isS73Or107_4IndividualNoChangeBeneficialTransfer"
+    ]
+   ]
   ]
  },
  {
@@ -2976,6 +4292,24 @@
   "defLinks": [
    "ITA-108-1-TRUST",
    "ITA-108-1-EXEMPT"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isTrustForS104_4"
+    ],
+    [
+     "fact",
+     "isNonExemptNonDepreciableCapPropOrInventoryLand"
+    ]
+   ],
+   [
+    "fact",
+    "is21YearDeemedDispositionDay"
+   ]
   ]
  },
  {
@@ -3027,6 +4361,17 @@
   "defLinks": [
    "ITA-108-1-TRUST",
    "ITA-108-1-EXEMPT"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isS104_4DeemedDispositionDay"
+   ],
+   [
+    "fact",
+    "isNonExemptDepreciablePropertyOfTrust"
+   ]
   ]
  },
  {
@@ -3052,7 +4397,18 @@
   "quote": "Every trust that holds an interest in a NISA Fund No. 2 that was transferred to it in circumstances to which paragraph 70(6.1)(b) applied",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "trustHoldsNisaFundNo2UnderS70_6_1b"
+   ],
+   [
+    "fact",
+    "spouseOrClpDiesOnDay"
+   ]
+  ]
  },
  {
   "id": "ITA-104-5.2",
@@ -3102,6 +4458,17 @@
   "defLinks": [
    "ITA-108-1-TRUST",
    "ITA-108-1-EXEMPT"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isS104_4DeemedDispositionDay"
+   ],
+   [
+    "fact",
+    "trustOwnsNonExemptResourceProperty"
+   ]
   ]
  },
  {
@@ -3190,6 +4557,20 @@
    "ITA-104-4-A",
    "ITA-104-4-AA",
    "ITA-104-4-21YR"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "qualifyingPropertyTransferredTrustToTrustUnder107_2Or107_4Or248_1f"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isExemptMatchingCategoryTrustTransferWhileAlive"
+    ]
+   ]
   ]
  },
  {
@@ -3242,6 +4623,10 @@
   "defLinks": [
    "ITA-104-24",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "fact",
+   "isSpecializedTrustS104_6aToA4"
   ]
  },
  {
@@ -3313,6 +4698,13 @@
    "ITA-104-4-AA",
    "ITA-104-13.4",
    "ITA-104-18"
+  ],
+  "itaPtCond": [
+   "not",
+   [
+    "fact",
+    "isSpecializedTrustS104_6aToA4"
+   ]
   ]
  },
  {
@@ -3347,6 +4739,20 @@
   "amounts": [],
   "defLinks": [
    "ITA-104-24"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "beneficiaryIsDesignatedBeneficiaryS210_3"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "trustResidentInCanadaThroughoutYear"
+    ]
+   ]
   ]
  },
  {
@@ -3390,6 +4796,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-104-24"
+  ],
+  "itaPtCond": [
+   "fact",
+   "trustDeemedResidentUnderS94_3"
   ]
  },
  {
@@ -3422,6 +4832,24 @@
   ],
   "defLinks": [
    "ITA-104-24"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "trustDeemedResidentUnderS94_3"
+    ],
+    [
+     "fact",
+     "isPartXIIIAmountPayableToNonResidentBeneficiary"
+    ]
+   ],
+   [
+    "fact",
+    "treatyLimitationEstablishedToMinister"
+   ]
   ]
  },
  {
@@ -3454,6 +4882,27 @@
   ],
   "defLinks": [
    "ITA-104-24"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "trustDeemedResidentUnderS94_3"
+    ],
+    [
+     "fact",
+     "isPartXIIIAmountPayableToNonResidentBeneficiary"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "treatyLimitationEstablishedToMinister"
+    ]
+   ]
   ]
  },
  {
@@ -3479,7 +4928,18 @@
   "quote": "No deduction may be made under subsection (6) in computing the income for a taxation year of an estate that arose on and as a consequence of an individual’s death in respect of a payment to the extent that the payment is a gift",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isEstateArisingOnIndividualDeath"
+   ],
+   [
+    "fact",
+    "paymentIsGiftDeductedUnderS118_1"
+   ]
+  ]
  },
  {
   "id": "ITA-104-7.1",
@@ -3504,7 +4964,21 @@
   "quote": "Where it is reasonable to consider that one of the main purposes for the existence of any term, condition, right or other attribute of an interest in a trust (other than a personal trust) is to give a beneficiary a percentage interest in the property of the trust that is greater than the beneficiary’s percentage interest in the income of the trust",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "isPersonalTrust"
+    ]
+   ],
+   [
+    "fact",
+    "mainPurposePropertyPctExceedsIncomePct"
+   ]
+  ]
  },
  {
   "id": "ITA-104-7.2",
@@ -3539,7 +5013,25 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "acquiredRightToTrustInterestOrProperty"
+    ],
+    [
+     "fact",
+     "mainPurposeOfAcquisitionAvoidS104_7_1"
+    ]
+   ],
+   [
+    "fact",
+    "disposesRightNotByExerciseOrDisposesInterestOrProp"
+   ]
+  ]
  },
  {
   "id": "ITA-104-12",
@@ -3566,6 +5058,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-ACCINC"
+  ],
+  "itaPtCond": [
+   "fact",
+   "hasS104_14PreferredBeneficiaryDesignations"
   ]
  },
  {
@@ -3588,6 +5084,17 @@
    "ITA-104-24",
    "ITA-108-1-BEN",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "or",
+   [
+    "fact",
+    "isNonParaAS108_1TrustWithAmountPayable"
+   ],
+   [
+    "fact",
+    "isEbpTrustEmployerBeneficiaryPaidInYear"
+   ]
   ]
  },
  {
@@ -3615,7 +5122,42 @@
   "quote": "Where a trust, in its return of income under this Part for a taxation year throughout which it was resident in Canada and not exempt from tax under Part I by reason of subsection 149(1), designates an amount in respect of a beneficiary under the trust, not exceeding the amount determined by the formula",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "trustResidentInCanadaThroughoutYear"
+      ],
+      [
+       "fact",
+       "trustNotExemptUnderS149_1ThroughoutYear"
+      ]
+     ],
+     [
+      "fact",
+      "designatedInTrustPartIReturn"
+     ]
+    ],
+    [
+     "fact",
+     "withinS104_13_1Limit"
+    ]
+   ],
+   [
+    "not",
+    [
+     "amountCentsGt",
+     0
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-104-13.2",
@@ -3653,6 +5195,41 @@
    "ITA-108-1-BEN",
    "ITA-104-24",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "trustResidentInCanadaThroughoutYear"
+      ],
+      [
+       "fact",
+       "trustNotExemptUnderS149_1ThroughoutYear"
+      ]
+     ],
+     [
+      "fact",
+      "designatedInTrustPartIReturn"
+     ]
+    ],
+    [
+     "fact",
+     "withinS104_13_2Limit"
+    ]
+   ],
+   [
+    "not",
+    [
+     "amountCentsGt",
+     0
+    ]
+   ]
   ]
  },
  {
@@ -3684,7 +5261,18 @@
   "quote": "Any designation made under subsection (13.1) or (13.2) by a trust in its return of income under this Part for a taxation year is invalid if the trust’s taxable income for the year, determined without reference to this subsection, is greater than nil.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isS104_13_1Or13_2Designation"
+   ],
+   [
+    "amountCentsGt",
+    0
+   ]
+  ]
  },
  {
   "id": "ITA-104-13.4",
@@ -3749,6 +5337,10 @@
    "ITA-104-4-AA",
    "ITA-104-24",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "fact",
+   "deathIsMeasuringDeathUnderS104_4aA1OrA4"
   ]
  },
  {
@@ -3780,6 +5372,17 @@
    "ITA-108-1-ACCINC",
    "ITA-104-15",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "trustAndPreferredBeneficiaryJointlyElect"
+   ],
+   [
+    "fact",
+    "withinS104_15AllocableAmount"
+   ]
   ]
  },
  {
@@ -3804,6 +5407,37 @@
    "ITA-108-1-PRE72",
    "ITA-108-1-CI",
    "ITA-108-1-II"
+  ],
+  "itaPtCond": [
+   "or",
+   [
+    "and",
+    [
+     "fact",
+     "isSpousalOrAlterEgoOrJointTrustWithMeasuringAlive"
+    ],
+    [
+     "fact",
+     "preferredBeneficiaryIsMeasuringBeneficiary"
+    ]
+   ],
+   [
+    "and",
+    [
+     "not",
+     [
+      "fact",
+      "isSpousalOrAlterEgoOrJointTrustWithMeasuringAlive"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "interestSolelyContingentOnCapitalBeneficiaryDeath"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -3845,6 +5479,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-104-24"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "siftTrustHasNonDeductibleDistributionsAmount"
+   ],
+   [
+    "fact",
+    "amountBecamePayableToBeneficiaryInYear"
+   ]
   ]
  },
  {
@@ -3891,7 +5536,49 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "trustResidentInCanadaThroughoutYear"
+       ],
+       [
+        "fact",
+        "incomeNotPayableInYear"
+       ]
+      ],
+      [
+       "ageLt",
+       21
+      ]
+     ],
+     [
+      "fact",
+      "rightVestedNonDiscretionarily"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "hasFutureConditionOtherThanSurvivalToMaxAge"
+     ]
+    ]
+   ],
+   [
+    "survivalAgeLe",
+    40
+   ]
+  ]
  },
  {
   "id": "ITA-104-19",
@@ -3920,6 +5607,38 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "trustResidentInCanadaThroughoutYear"
+      ],
+      [
+       "fact",
+       "taxpayerIsBeneficiaryInTrustYear"
+      ]
+     ],
+     [
+      "fact",
+      "designatedInTrustPartIReturn"
+     ]
+    ],
+    [
+     "fact",
+     "reasonablyPartOfBeneficiaryTrustIncome"
+    ]
+   ],
+   [
+    "fact",
+    "withinTotalTaxableCanadianDividendsReceived"
+   ]
   ]
  },
  {
@@ -3941,6 +5660,24 @@
   "defLinks": [
    "ITA-104-24",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "nonTaxableDividendFromCanadianCorp"
+    ],
+    [
+     "fact",
+     "trustResidentInCanadaThroughoutYear"
+    ]
+   ],
+   [
+    "fact",
+    "amountBecamePayableToBeneficiaryInYear"
+   ]
   ]
  },
  {
@@ -3978,6 +5715,52 @@
   "defLinks": [
    "ITA-104-21.3",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "trustResidentInCanadaThroughoutYear"
+       ],
+       [
+        "fact",
+        "taxpayerIsBeneficiaryInTrustYear"
+       ]
+      ],
+      [
+       "or",
+       [
+        "fact",
+        "beneficiaryResidentInCanada"
+       ],
+       [
+        "fact",
+        "trustIsMutualFundTrustThroughoutYear"
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "designatedInTrustPartIReturn"
+     ]
+    ],
+    [
+     "fact",
+     "reasonablyPartOfBeneficiaryTrustIncome"
+    ]
+   ],
+   [
+    "fact",
+    "withinNetTaxableCapitalGains"
+   ]
   ]
  },
  {
@@ -3998,6 +5781,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-104-21.3"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "filedReturnFor19940222Year"
+    ],
+    [
+     "fact",
+     "solelyDueToS110_6_25To27ElectionOrRevocation"
+    ]
+   ],
+   [
+    "fact",
+    "filedWithAmendedReturnAtSameTime"
+   ]
   ]
  },
  {
@@ -4023,7 +5824,18 @@
   "quote": "A designation, amendment or revocation under subsection 104(21.01) that affects an amount determined in respect of a beneficiary under subsection 104(21.2) may be made only where the trust",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "s104_21_01ActionAffectsS104_21_2"
+   ],
+   [
+    "fact",
+    "makesAndFilesMatchingS104_21_2Action"
+   ]
+  ]
  },
  {
   "id": "ITA-104-21.03",
@@ -4054,7 +5866,11 @@
   "quote": "Where a trust designates an amount, or amends or revokes a designation, under subsection 104(21) or 104(21.2) in accordance with subsection 104(21.01)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "actionUnderS104_21Or21_2PerS104_21_01"
+  ]
  },
  {
   "id": "ITA-104-21.2-A",
@@ -4075,6 +5891,17 @@
    "ITA-108-1-ETCG",
    "ITA-104-21.3",
    "ITA-104-21.2-B"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isPersonalOrS7_2Trust"
+   ],
+   [
+    "fact",
+    "trustDesignatesUnderS104_21"
+   ]
   ]
  },
  {
@@ -4136,6 +5963,17 @@
   "defLinks": [
    "ITA-108-1-ETCG",
    "ITA-104-21.3"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isPersonalOrS7_2Trust"
+   ],
+   [
+    "fact",
+    "trustDesignatesUnderS104_21"
+   ]
   ]
  },
  {
@@ -4164,6 +6002,31 @@
   "amounts": [],
   "defLinks": [
    "ITA-104-21.2-B"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "deemedQffpGainUnderS104_21_2bIiA"
+     ],
+     [
+      "dateGe",
+      20240625
+     ]
+    ],
+    [
+     "yearLt",
+     2025
+    ]
+   ],
+   [
+    "fact",
+    "trustCompliesWithS104_21_22"
+   ]
   ]
  },
  {
@@ -4210,6 +6073,41 @@
   "defLinks": [
    "ITA-104-21.2-B",
    "ITA-104-21.21"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "deemedQsbcGainUnderS104_21_2bIiB"
+      ],
+      [
+       "dateGe",
+       20240625
+      ]
+     ],
+     [
+      "yearLt",
+      2025
+     ]
+    ],
+    [
+     "fact",
+     "trustCompliesWithS104_21_24"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "excludedAlreadyInS104_21_21Qffp"
+    ]
+   ]
   ]
  },
  {
@@ -4268,7 +6166,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "trustComputesNetTaxableCapitalGains"
+  ]
  },
  {
   "id": "ITA-104-22",
@@ -4297,6 +6199,38 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "trustResidentInCanadaThroughoutYear"
+      ],
+      [
+       "fact",
+       "taxpayerIsBeneficiaryInTrustYear"
+      ]
+     ],
+     [
+      "fact",
+      "designatedInTrustPartIReturn"
+     ]
+    ],
+    [
+     "fact",
+     "reasonablyPartOfBeneficiaryTrustIncome"
+    ]
+   ],
+   [
+    "fact",
+    "withinTrustForeignSourceIncome"
+   ]
   ]
  },
  {
@@ -4324,6 +6258,10 @@
   "defLinks": [
    "ITA-104-22.4",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "fact",
+   "beneficiaryHasS104_22ForeignSourceDesignation"
   ]
  },
  {
@@ -4415,7 +6353,11 @@
   "quote": "In the case of a trust that is a graduated rate estate",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "trustIsGraduatedRateEstate"
+  ]
  },
  {
   "id": "ITA-104-24",
@@ -4441,6 +6383,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "or",
+   [
+    "fact",
+    "amountPaidInYearToBeneficiary"
+   ],
+   [
+    "fact",
+    "beneficiaryEntitledToEnforcePaymentInYear"
+   ]
   ]
  },
  {
@@ -4492,6 +6445,66 @@
   ],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "trustResidentInCanada"
+      ],
+      [
+       "fact",
+       "trustIsGraduatedRateEstate"
+      ]
+     ],
+     [
+      "fact",
+      "greReceivesPensionOrForeignRetirementBenefit"
+     ]
+    ],
+    [
+     "fact",
+     "designatedSolelyToThisBeneficiaryInReturn"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "fact",
+       "beneficiaryIsSpouseOrClp"
+      ],
+      [
+       "fact",
+       "benefitWouldBeS60jAmountForBeneficiary"
+      ]
+     ],
+     [
+      "fact",
+      "beneficiaryIsInfirmDependantChildOrGrandchild"
+     ]
+    ],
+    [
+     "and",
+     [
+      "fact",
+      "beneficiaryIsChildOrGrandchild"
+     ],
+     [
+      "ageLt",
+      18
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -4513,6 +6526,38 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "trustResidentInCanada"
+      ],
+      [
+       "fact",
+       "trustIsGraduatedRateEstate"
+      ]
+     ],
+     [
+      "fact",
+      "greReceivesNonPeriodicDpspDeathLumpSum"
+     ]
+    ],
+    [
+     "fact",
+     "deceasedWasParticipatingEmployerEmployee"
+    ]
+   ],
+   [
+    "fact",
+    "includedInTrustIncomeUnderS147_10AndDesignated"
+   ]
   ]
  },
  {
@@ -4540,6 +6585,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "trustIsGraduatedRateEstate"
+   ],
+   [
+    "fact",
+    "greReceivesDeathBenefitInRecognitionOfService"
+   ]
   ]
  },
  {
@@ -4580,6 +6636,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "fact",
+   "amountDeemedPaidUnderS210_2_3"
   ]
  },
  {
@@ -4608,6 +6668,30 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "receivedBenefitFromOrUnderTrust"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "valueOtherwiseRequiredInIncome"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "valueDeductedUnderS53_2h"
+    ]
+   ]
   ]
  },
  {
@@ -4629,6 +6713,17 @@
   "defLinks": [
    "ITA-108-1-TRUST",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "trustPaidOutOfIncomeForPropertyUpkeepOrTaxes"
+   ],
+   [
+    "fact",
+    "propertyRequiredMaintainedForBeneficiaryUse"
+   ]
   ]
  },
  {
@@ -4667,6 +6762,20 @@
    "ITA-108-1-II",
    "ITA-106-1.1",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "incomeInterestAmountIncludedUnderS106_2Or104_13"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "deductedUnderS112_1Or138_6"
+    ]
+   ]
   ]
  },
  {
@@ -4696,6 +6805,23 @@
   "defLinks": [
    "ITA-108-1-II",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "acquiredFromImmediatePriorBeneficiary"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "nonNilCostUnderS128_1_1cOr4c"
+    ]
+   ]
   ]
  },
  {
@@ -4747,6 +6873,10 @@
   "defLinks": [
    "ITA-108-1-II",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "fact",
+   "taxpayerDisposesOfIncomeInterest"
   ]
  },
  {
@@ -4782,6 +6912,17 @@
   "defLinks": [
    "ITA-108-1-II",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "trustDistributesPropertyToBeneficiary"
+   ],
+   [
+    "fact",
+    "inSatisfactionOfIncomeInterest"
+   ]
   ]
  },
  {
@@ -4827,6 +6968,34 @@
   "defLinks": [
    "ITA-108-1-CI",
    "ITA-108-1-CA"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isPersonalOrPrescribedTrust"
+    ],
+    [
+     "fact",
+     "disposesOfCapitalInterestForGain"
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "interestEverAcquiredForConsideration"
+     ],
+     [
+      "fact",
+      "trustIsNonResidentAtDisposition"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -4872,6 +7041,27 @@
    "ITA-108-1-CI",
    "ITA-108-2",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "not",
+     [
+      "fact",
+      "taxpayerIsMutualFundTrust"
+     ]
+    ],
+    [
+     "fact",
+     "disposesOfCapitalInterest"
+    ]
+   ],
+   [
+    "fact",
+    "hasRelevantPriorS104_19Or20Dividends"
+   ]
   ]
  },
  {
@@ -4917,6 +7107,34 @@
    "ITA-108-1-CI",
    "ITA-108-2",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "taxpayerIsPartnership"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "partnerIsPartnershipOrMft"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "disposesOfCapitalInterest"
+    ]
+   ],
+   [
+    "fact",
+    "hasRelevantPriorS104_19Or20Dividends"
+   ]
   ]
  },
  {
@@ -4961,6 +7179,13 @@
    "ITA-108-1-CI",
    "ITA-108-1-CA",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "not",
+   [
+    "fact",
+    "capitalInterestIsCapitalProperty"
+   ]
   ]
  },
  {
@@ -4990,6 +7215,37 @@
   "defLinks": [
    "ITA-108-1-CI",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isPersonalOrPrescribedTrust"
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "elected1994S110_6_19OnInterestAndTrustDidNot"
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "fact",
+       "acquiredFromImmediatePriorBeneficiary"
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "nonNilCostUnderPre1993S48Or111_4eOr128_1"
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -5025,6 +7281,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-CI"
+  ],
+  "itaPtCond": [
+   "fact",
+   "s10InventoryValuationOfCapitalInterest"
   ]
  },
  {
@@ -5111,6 +7371,34 @@
    "ITA-108-1-CI",
    "ITA-108-1-BEN",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isPersonalOrPrescribedTrust"
+     ],
+     [
+      "fact",
+      "trustDistributesPropertyToBeneficiary"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isSiftTrustWindUpEvent"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "distributionInSatisfactionOfCapitalInterest"
+   ]
   ]
  },
  {
@@ -5168,6 +7456,17 @@
   "defLinks": [
    "ITA-108-1-CI",
    "ITA-108-1-CA"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "s107_2RolloverApplies"
+   ],
+   [
+    "fact",
+    "isNonDepreciableCapitalProperty"
+   ]
   ]
  },
  {
@@ -5231,6 +7530,20 @@
    "ITA-108-1-CI",
    "ITA-108-1-CA",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "s107_2RolloverApplies"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isNonDepreciableCapitalProperty"
+    ]
+   ]
   ]
  },
  {
@@ -5283,6 +7596,10 @@
    "ITA-108-1-CA",
    "ITA-108-1-EO",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "fact",
+   "s107_2RolloverApplies"
   ]
  },
  {
@@ -5311,6 +7628,38 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-CI"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "distributionInSatisfactionOfCapitalInterest"
+    ],
+    [
+     "fact",
+     "trustElectsInPrescribedFormS107_2_001"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "fact",
+      "trustResidentInCanada"
+     ],
+     [
+      "fact",
+      "propertyIsTaxableCanadianProperty"
+     ]
+    ],
+    [
+     "fact",
+     "propertyIsCanadianPeBusinessCapPropOrInventory"
+    ]
+   ]
   ]
  },
  {
@@ -5347,6 +7696,37 @@
   "defLinks": [
    "ITA-108-1-CI",
    "ITA-108-1-CA"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "trustIsNonResidentAtDisposition"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "propertyIsTaxableCanadianProperty"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "propertyIsCanadianPeBusinessCapPropOrInventory"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "beneficiaryElectsInPrescribedFormS107_2_002"
+   ]
   ]
  },
  {
@@ -5380,7 +7760,25 @@
   "quote": "Where property that would, if a personal trust had designated the property under paragraph (c.1) of the definition principal residence in section 54, be a principal residence",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "qualifiesAsPersonalTrustPrincipalResidence"
+    ],
+    [
+     "fact",
+     "s107_2RolloverApplies"
+    ]
+   ],
+   [
+    "fact",
+    "trustElectsInReturnS107_2_01"
+   ]
+  ]
  },
  {
   "id": "ITA-107-2.1",
@@ -5462,6 +7860,30 @@
    "ITA-108-1-EO",
    "ITA-108-1-BEN",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "distributionInSatisfactionOfCapitalInterest"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "s107_2RolloverApplies"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s107_3_1Or88_1Or132_2Applies"
+    ]
+   ]
   ]
  },
  {
@@ -5483,6 +7905,34 @@
   "amounts": [],
   "defLinks": [
    "ITA-102-1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "trustResidentInCanada"
+     ],
+     [
+      "fact",
+      "makesS107_2_1DistributionsInYear"
+     ]
+    ],
+    [
+     "fact",
+     "electsInPrescribedFormS107_2_11"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isCanadianDollarCashDistribution"
+    ]
+   ]
   ]
  },
  {
@@ -5509,7 +7959,25 @@
   "quote": "An election made under subsection (2.11) by a mutual fund trust is deemed, for the trust’s 2003 and subsequent taxation years, not to have been made if",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "trustIsMutualFundTrustThroughoutYear"
+    ],
+    [
+     "fact",
+     "s107_2_11ElectionMadePost20001220Pre2003"
+    ]
+   ],
+   [
+    "fact",
+    "beneficiaryProceedsDeterminedUnderS107_2_1e"
+   ]
+  ]
  },
  {
   "id": "ITA-107-2.2",
@@ -5576,7 +8044,35 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "yearLt",
+      2005
+     ],
+     [
+      "fact",
+      "fromS39_1FlowThroughEntityTrust"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "propertyIsMoney"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "timelyPrescribedElectionS107_2_2"
+   ]
+  ]
  },
  {
   "id": "ITA-107-3",
@@ -5608,7 +8104,45 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isSiftTrustWindUpEvent"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "s88_1Applies"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "isSingleClassShareOfTaxableCanadianCorp"
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     [
+      "fact",
+      "trustIsSiftWindUpEntity"
+     ]
+    ],
+    [
+     "daysLe",
+     60
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-107-3.1",
@@ -5671,6 +8205,10 @@
   ],
   "defLinks": [
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "fact",
+   "triggeredByS107_3"
   ]
  },
  {
@@ -5700,6 +8238,27 @@
   "defLinks": [
    "ITA-104-4-A",
    "ITA-108-1-TRUST"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isPara104_4aTrust"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "recipientIsMeasuringBeneficiary"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "distributionOnOrBeforeDeathReacquisitionOrCessation"
+   ]
   ]
  },
  {
@@ -5730,6 +8289,51 @@
   "defLinks": [
    "ITA-108-1-EXCL",
    "ITA-108-1-CI"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "isPersonalOrPrescribedTrust"
+       ],
+       [
+        "fact",
+        "distributionInSatisfactionOfCapitalInterest"
+       ]
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "propertyIsExcludedProperty"
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "s75_2Or94_8_2AttributionAppliedWithoutFmvDisp"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "recipientIsContributorOrS73_1Eligible"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "contributorInExistenceAtDistribution"
+   ]
   ]
  },
  {
@@ -5758,6 +8362,34 @@
   "amounts": [],
   "defLinks": [
    "ITA-107.4-QD-1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isPersonalOrPrescribedTrust"
+     ],
+     [
+      "dateGt",
+      20021220
+     ]
+    ],
+    [
+     "fact",
+     "pre20021221S107_4QualifyingDispByCorpOrPartnership"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "beneficiaryIsThatCorpOrPartnership"
+    ]
+   ]
   ]
  },
  {
@@ -5787,6 +8419,27 @@
   "defLinks": [
    "ITA-102-1",
    "ITA-108-1-CI"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "recipientIsNonResidentOrNonCanadianPartnership"
+    ],
+    [
+     "fact",
+     "distributionInSatisfactionOfCapitalInterest"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isNroSharesOrS128_1_4bProperty"
+    ]
+   ]
   ]
  },
  {
@@ -5821,7 +8474,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "s107_2DisappliedSolelyByS107_5OnTcp"
+  ]
  },
  {
   "id": "ITA-107-6",
@@ -5858,6 +8515,41 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-CI"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "vendorWouldOtherwiseHaveLoss"
+    ],
+    [
+     "fact",
+     "lossAccruedWhileHeldByTrust"
+    ]
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "fact",
+      "trustIsNonResidentAtDisposition"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "propertyIsTaxableCanadianProperty"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "neitherVendorNorAffiliatedHeldCapitalInterest"
+    ]
+   ]
   ]
  },
  {
@@ -5940,6 +8632,17 @@
   "defLinks": [
    "ITA-108-1-TRUST",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isElhtEmployeeEbpOrParaA1Trust"
+   ],
+   [
+    "fact",
+    "trustDistributesPropertyToBeneficiary"
+   ]
   ]
  },
  {
@@ -6000,7 +8703,18 @@
   "quote": "Where, at any time, any property of a trust governed by a retirement compensation arrangement has been distributed by the trust to a taxpayer who was a beneficiary under the trust",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isRcaTrust"
+   ],
+   [
+    "fact",
+    "trustDistributesPropertyToBeneficiary"
+   ]
+  ]
  },
  {
   "id": "ITA-107.3-QET-1",
@@ -6039,7 +8753,11 @@
   "quote": "Where a taxpayer is a beneficiary under a qualifying environmental trust in a taxation year of the trust (in this subsection referred to as the “trust’s year”)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "isBeneficiaryUnderQet"
+  ]
  },
  {
   "id": "ITA-107.3-QET-2",
@@ -6070,7 +8788,11 @@
   "quote": "Where property of a qualifying environmental trust is transferred at any time to a beneficiary under the trust in satisfaction of all or any part of the beneficiary’s interest",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "propertyOfQetTransferredForInterest"
+  ]
  },
  {
   "id": "ITA-107.3-QET-3",
@@ -6108,7 +8830,11 @@
   "quote": "If at any time a trust ceases to be a qualifying environmental trust",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "trustCeasesToBeQet"
+  ]
  },
  {
   "id": "ITA-107.3-QET-4",
@@ -6153,7 +8879,11 @@
   "quote": "Subsection 104(13) and sections 105 to 107 do not apply to a trust with respect to a taxation year during which it is a qualifying environmental trust.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "trustIsQetDuringTaxationYear"
+  ]
  },
  {
   "id": "ITA-107.4-QD-1",
@@ -6175,6 +8905,116 @@
    "ITA-108-1-TRUST",
    "ITA-108-1-CI",
    "ITA-108-1-II"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "and",
+        [
+         "and",
+         [
+          "and",
+          [
+           "and",
+           [
+            "or",
+            [
+             "and",
+             [
+              "not",
+              [
+               "dateGt",
+               20021220
+              ]
+             ],
+             [
+              "fact",
+              "transferorIsPersonOrPartnership"
+             ]
+            ],
+            [
+             "and",
+             [
+              "dateGt",
+              20021220
+             ],
+             [
+              "fact",
+              "transferorIsIndividual"
+             ]
+            ]
+           ],
+           [
+            "fact",
+            "noChangeInBeneficialOwnership"
+           ]
+          ],
+          [
+           "fact",
+           "proceedsNotOtherwiseDetermined"
+          ]
+         ],
+         [
+          "fact",
+          "transfereeTrustResidentInCanada"
+         ]
+        ],
+        [
+         "or",
+         [
+          "fact",
+          "transferorIsTrust"
+         ],
+         [
+          "fact",
+          "noOtherBeneficiaryRightS104_1_1"
+         ]
+        ]
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "prohibitedNonParaAE1ToParaAE1Transfer"
+        ]
+       ]
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "partOfProhibitedS107_4_1gSeries"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "prohibitedPost19991217Consideration"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "s73_1AppliesOrWouldApply"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "sameSpecialTrustTypeIfListedS107_4_1j"
+   ]
   ]
  },
  {
@@ -6215,6 +9055,31 @@
   ],
   "defLinks": [
    "ITA-107.4-QD-1"
+  ],
+  "itaPtCond": [
+   "or",
+   [
+    "and",
+    [
+     "and",
+     [
+      "daysLe",
+      1
+     ],
+     [
+      "fact",
+      "noConsiderationForTrustSplit"
+     ]
+    ],
+    [
+     "fact",
+     "identicalBeneficiaryValuePerProperty"
+    ]
+   ],
+   [
+    "fact",
+    "isSameAnnuitantFhsaRrspRrifTransfer"
+   ]
   ]
  },
  {
@@ -6250,6 +9115,31 @@
   ],
   "defLinks": [
    "ITA-107.4-QD-2"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isPara107_4_2aTransferWithShareAndMoney"
+     ],
+     [
+      "fact",
+      "substitutesForFractionalShareInterest"
+     ]
+    ],
+    [
+     "amountCentsLe",
+     20000
+    ]
+   ],
+   [
+    "fact",
+    "valueNotExceedingFractionalShareFmv"
+   ]
   ]
  },
  {
@@ -6277,6 +9167,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-107.4-QD-1"
+  ],
+  "itaPtCond": [
+   "fact",
+   "isQualifyingDispositionS107_4_1"
   ]
  },
  {
@@ -6317,6 +9211,10 @@
    "ITA-100-4",
    "ITA-107-1-C",
    "ITA-107-1-D"
+  ],
+  "itaPtCond": [
+   "fact",
+   "isQualifyingDispositionS107_4_1"
   ]
  },
  {
@@ -6399,6 +9297,10 @@
    "ITA-107.4-QD-3-B",
    "ITA-107-3.1",
    "ITA-107-2"
+  ],
+  "itaPtCond": [
+   "fact",
+   "isQualifyingDispositionS107_4_1"
   ]
  },
  {
@@ -6455,6 +9357,10 @@
    "ITA-107-1-D",
    "ITA-108-1-CI",
    "ITA-108-1-II"
+  ],
+  "itaPtCond": [
+   "fact",
+   "isQualifyingDispositionS107_4_1"
   ]
  },
  {
@@ -6485,6 +9391,30 @@
    "ITA-108-1-CI",
    "ITA-108-1-TRUST",
    "ITA-108-1-BEN"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "capitalInterestVestedIndefeasibly"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isS108_1ParaAToE1Trust"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "interestsOrdinarilyDisposedAtNetAssetFmv"
+    ]
+   ]
   ]
  },
  {
@@ -6511,7 +9441,11 @@
   "quote": "accumulating income of a trust for a taxation year means the amount that would be the income of the trust for the year if that amount were computed",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "computingTrustAccumulatingIncome"
+  ]
  },
  {
   "id": "ITA-108-1-BEN",
@@ -6545,6 +9479,44 @@
   "defLinks": [
    "ITA-108-1-BEN",
    "ITA-108-1-II"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "or",
+    [
+     "fact",
+     "isBeneficiaryRightUnderTrust"
+    ],
+    [
+     "and",
+     [
+      "and",
+      [
+       "yearGt",
+       1999
+      ],
+      [
+       "fact",
+       "isRightToEnforcePayment"
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "acquiredPre2000AndDisposedPre200003"
+      ]
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isIncomeInterestInTrust"
+    ]
+   ]
   ]
  },
  {
@@ -6603,6 +9575,13 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-CI"
+  ],
+  "itaPtCond": [
+   "not",
+   [
+    "fact",
+    "forS107_3_1Or107_4OrForeignAffiliateTrust"
+   ]
   ]
  },
  {
@@ -6623,6 +9602,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-CI"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "assumedDebtApplicableToDistributedProperty"
+   ],
+   [
+    "fact",
+    "distributionConditionalOnDebtAssumption"
+   ]
   ]
  },
  {
@@ -6656,7 +9646,11 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "computingEligibleTaxableCapitalGains"
+  ]
  },
  {
   "id": "ITA-108-1-EXCL",
@@ -6674,7 +9668,28 @@
   "quote": "excluded property , of a trust, means property owned by the trust at, and distributed by the trust after, the end of 2016",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "ownedByTrustAtEndOf2016AndDistributedAfter2016"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isEligiblePrTrustUnderS54c1Iii1Post2016"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "wouldQualifyAsPrincipalResidenceIgnoringIii1"
+   ]
+  ]
  },
  {
   "id": "ITA-108-1-EXEMPT",
@@ -6709,6 +9724,41 @@
   "defLinks": [
    "ITA-108-1-BEN",
    "ITA-108-3"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isPersonalTrust"
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "isBeneficiaryRightToIncomeUnderPersonalTrust"
+    ],
+    [
+     "and",
+     [
+      "and",
+      [
+       "yearGt",
+       1999
+      ],
+      [
+       "fact",
+       "isRightToEnforcePayment"
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "acquiredPre2000AndDisposedPre200003"
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -6745,6 +9795,24 @@
   "defLinks": [
    "ITA-108-3",
    "ITA-108-4"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "or",
+    [
+     "fact",
+     "createdByWillOfPre1972Decedent"
+    ],
+    [
+     "fact",
+     "createdInterVivosPre19710618"
+    ]
+   ],
+   [
+    "fact",
+    "spouseExclusiveIncomeAndNoOtherUseThroughoutPeriod"
+   ]
   ]
  },
  {
@@ -6772,6 +9840,45 @@
   "defLinks": [
    "ITA-108-1-BEN",
    "ITA-108-1-SET"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "beneficiaryAtTrustYearEndResidentInCanada"
+    ],
+    [
+     "or",
+     [
+      "fact",
+      "isDtcEligibleS118_3"
+     ],
+     [
+      "and",
+      [
+       "and",
+       [
+        "ageGe",
+        18
+       ],
+       [
+        "fact",
+        "isInfirmDependantS118_6"
+       ]
+      ],
+      [
+       "fact",
+       "pre104_14IncomeLeS118_1_1F"
+      ]
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "isSettlorOrQualifyingFamilyMember"
+   ]
   ]
  },
  {
@@ -6793,6 +9900,24 @@
   "defLinks": [
    "ITA-108-1-TT",
    "ITA-108-1-IVT"
+  ],
+  "itaPtCond": [
+   "or",
+   [
+    "or",
+    [
+     "fact",
+     "isTestamentaryTrust"
+    ],
+    [
+     "fact",
+     "soleCreatorContributedMajorityFmv"
+    ]
+   ],
+   [
+    "fact",
+    "jointSpouseClpCreatorsContributedMajorityFmv"
+   ]
   ]
  },
  {
@@ -6818,6 +9943,20 @@
   ],
   "defLinks": [
    "ITA-108-1.1"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "aroseOnAndAsConsequenceOfIndividualDeath"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "disqualifiedUnderS108_1TestamentaryTrustAToD"
+    ]
+   ]
   ]
  },
  {
@@ -6845,6 +9984,44 @@
    "ITA-108-1-IVT",
    "ITA-108-1-TT",
    "ITA-108-2"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isInterVivosOrTestamentaryTrust"
+    ],
+    [
+     "not",
+     [
+      "and",
+      [
+       "fact",
+       "forS104_4To15Or105To107Context"
+      ],
+      [
+       "fact",
+       "isS108_1ParaAToE1Trust"
+      ]
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "forS104_4To15OnlyContext"
+     ],
+     [
+      "fact",
+      "isS108_1ParaFToHTrust"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -6864,6 +10041,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-TT"
+  ],
+  "itaPtCond": [
+   "or",
+   [
+    "fact",
+    "isQualifyingRenovationExpenditureS118_04Or041Or122_92"
+   ],
+   [
+    "fact",
+    "isDeathYearTaxPaymentUnderS104_13_4bJointElection"
+   ]
   ]
  },
  {
@@ -6906,6 +10094,38 @@
   ],
   "defLinks": [
    "ITA-108-1-IVT"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "isInterVivosUnitTrust"
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "pctGe",
+      95
+     ],
+     [
+      "and",
+      [
+       "fact",
+       "trustResidentInCanadaThroughoutYear"
+      ],
+      [
+       "fact",
+       "passiveOrRealEstateUndertakingWithClosedEndTests"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "isPre1994GrandfatheredRealEstateUnitTrust"
+    ]
+   ]
   ]
  },
  {
@@ -6932,6 +10152,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-2"
+  ],
+  "itaPtCond": [
+   "fact",
+   "isInterestRateHedgeOnS108_2bIiiDebt"
   ]
  },
  {
@@ -6961,6 +10185,10 @@
   "defLinks": [
    "ITA-108-1-II",
    "ITA-108-1-PRE72"
+  ],
+  "itaPtCond": [
+   "fact",
+   "isTrustLawIncomeContext"
   ]
  },
  {
@@ -6989,6 +10217,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-108-1-PRE72"
+  ],
+  "itaPtCond": [
+   "and",
+   [
+    "fact",
+    "trustCreatedByTaxpayer"
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "safeHarbourDeathDutiesOrTrustTaxes"
+    ],
+    [
+     "fact",
+     "safeHarbourPrincipalResidenceOccupation"
+    ]
+   ]
   ]
  },
  {
@@ -7028,7 +10274,11 @@
   "quote": "Except as otherwise provided in this Part, (a) an amount included in computing the income for a taxation year of a beneficiary of a trust under subsection 104(13) or (14) or section 105",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "beneficiaryIncomeInclusionOrTrustDeductionUnderPartI"
+  ]
  },
  {
   "id": "ITA-108-6",
@@ -7066,7 +10316,11 @@
   "quote": "Where at any time the terms of a trust are varied",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "fact",
+   "termsOfTrustVaried"
+  ]
  },
  {
   "id": "ITA-108-7",
@@ -7098,6 +10352,17 @@
   "quote": "For the purposes of paragraph 53(2)(h), subparagraph (c)(i) of the definition exempt amount in subsection 94(1), subsection 107(1)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaPtCond": [
+   "or",
+   [
+    "fact",
+    "acquiredSolelyInSatisfactionOfEnforcePaymentRight"
+   ],
+   [
+    "fact",
+    "allPropertyTransferInterestsAcquiredByOneOrRelatedPersons"
+   ]
+  ]
  }
 ]

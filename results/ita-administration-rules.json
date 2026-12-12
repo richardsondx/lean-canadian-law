@@ -34,7 +34,68 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "exemptUnderS150_1_1"
+     }
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "or": [
+          {
+           "and": [
+            {
+             "or": [
+              {
+               "entityKindIs": "corporation"
+              },
+              {
+               "entityKindIs": "registeredCharityCorp"
+              }
+             ]
+            },
+            {
+             "fact": "corpMeetsS150_1_aTrigger"
+            }
+           ]
+          },
+          {
+           "entityKindIs": "individual"
+          }
+         ]
+        },
+        {
+         "or": [
+          {
+           "or": [
+            {
+             "entityKindIs": "graduatedRateEstate"
+            },
+            {
+             "entityKindIs": "otherEstateOrTrust"
+            }
+           ]
+          },
+          {
+           "entityKindIs": "registeredCharityTrust"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fact": "designatedPersonUnderS150_1_e"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-150-1-1",
@@ -66,7 +127,84 @@
   "quote": "Subject to subsection (1.2), subsection (1) does not apply to a taxation year of a taxpayer if",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "s150_1_2OverrideApplies"
+     }
+    },
+    {
+     "or": [
+      {
+       "and": [
+        {
+         "entityKindIs": "registeredCharityCorp"
+        },
+        {
+         "fact": "registeredCharityThroughoutYear"
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "or": [
+          {
+           "or": [
+            {
+             "or": [
+              {
+               "entityKindIs": "individual"
+              },
+              {
+               "entityKindIs": "graduatedRateEstate"
+              }
+             ]
+            },
+            {
+             "entityKindIs": "otherEstateOrTrust"
+            }
+           ]
+          },
+          {
+           "entityKindIs": "registeredCharityTrust"
+          }
+         ]
+        },
+        {
+         "not": {
+          "or": [
+           {
+            "or": [
+             {
+              "or": [
+               {
+                "fact": "partITaxPayableForYear"
+               },
+               {
+                "fact": "residentWithGainOrCapitalDisposition"
+               }
+              ]
+             },
+             {
+              "fact": "nonResidentWithNonExcludedGainOrTcpDisposition"
+             }
+            ]
+           },
+           {
+            "fact": "positiveHbpOrLlpBalanceAtYearEnd"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-150-2",
@@ -82,7 +220,10 @@
   "quote": "Every person, whether or not the person is liable to pay tax under this Part for a taxation year and whether or not a return has been filed under subsection (1) or (3), shall, on demand sent by the Minister, file, within such reasonable time stipulated in the demand, with the Minister in prescribed form and containing prescribed information a return of the income for the taxation year designated in the demand.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "ministerSentDemandForReturn"
+  }
  },
  {
   "id": "ITA-152-2",
@@ -98,7 +239,10 @@
   "quote": "After examination of a return, the Minister shall send a notice of assessment to the person by whom the return was filed.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "ministerExaminedReturn"
+  }
  },
  {
   "id": "ITA-152-3-1",
@@ -185,7 +329,45 @@
   ],
   "defLinks": [
    "ITA-152-3-1"
-  ]
+  ],
+  "adminCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "or": [
+          {
+           "or": [
+            {
+             "fact": "ministerNotifyingNoTaxPayable"
+            },
+            {
+             "fact": "withinNormalReassessmentPeriod"
+            }
+           ]
+          },
+          {
+           "fact": "s152_4_a_MisrepFraudOrWaiver"
+          }
+         ]
+        },
+        {
+         "fact": "s152_4_b_to_b95_ExtendedException"
+        }
+       ]
+      },
+      {
+       "fact": "s152_4_c_or_c1_AdditionalWaiver"
+      }
+     ]
+    },
+    {
+     "fact": "s152_4_d_ProvincialReassessment"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-152-7",
@@ -280,7 +462,10 @@
   "quote": "Where the Minister mails a notice of assessment of any amount payable by a taxpayer, that part of the amount assessed then remaining unpaid is payable forthwith by the taxpayer to the Receiver General.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "ministerMailedNoticeOfAssessmentPayable"
+  }
  },
  {
   "id": "ITA-161-1",
@@ -297,7 +482,17 @@
   "quote": "the taxpayer shall pay to the Receiver General interest at the prescribed rate on the excess, computed for the period during which that excess is outstanding.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "fact": "afterBalanceDueDay"
+    },
+    {
+     "fact": "totalTaxesPayableExceedAmountsPaidAndApplied"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-162-1",
@@ -363,7 +558,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "failedToFileAsRequiredByS150_1"
+  }
  },
  {
   "id": "ITA-162-2",
@@ -435,7 +633,24 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "failedToFileAsRequiredByS150_1"
+      },
+      {
+       "fact": "ministerSentDemandForReturn"
+      }
+     ]
+    },
+    {
+     "fact": "priorS162_1Or2PenaltyIn3PrecedingYears"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-162-7",
@@ -500,7 +715,42 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "not": {
+        "or": [
+         {
+          "entityKindIs": "registeredCharityCorp"
+         },
+         {
+          "entityKindIs": "registeredCharityTrust"
+         }
+        ]
+       }
+      },
+      {
+       "or": [
+        {
+         "fact": "failedToFileRequiredInfoReturn"
+        },
+        {
+         "fact": "failedToComplyWithStatutoryDuty"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "otherPenaltyProvisionAppliesOutsideCarveout"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-163-1-1",
@@ -553,7 +803,10 @@
     10
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "liableToPenaltyUnderS163_1"
+  }
  },
  {
   "id": "ITA-164-1",
@@ -584,7 +837,24 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "returnFiledWithin3YearsOfYearEnd"
+      },
+      {
+       "fact": "noticeOfAssessmentSent"
+      }
+     ]
+    },
+    {
+     "fact": "writtenRefundApplicationWithinS152_4Excl4a"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-165-1",
@@ -612,7 +882,45 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "fact": "noticeOfObjectionInWritingWithReasonsAndFacts"
+    },
+    {
+     "or": [
+      {
+       "daysSinceAssessmentNoticeAtMost": 90
+      },
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "assessmentIsForTaxationYear"
+          },
+          {
+           "or": [
+            {
+             "entityKindIs": "individual"
+            },
+            {
+             "entityKindIs": "graduatedRateEstate"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fact": "withinOneYearAfterFilingDueDate"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-165-3",
@@ -628,7 +936,10 @@
   "quote": "On receipt of a notice of objection under this section, the Minister shall, with all due dispatch, reconsider the assessment and vacate, confirm or vary the assessment or reassess, and shall thereupon notify the taxpayer in writing of the Minister’s action.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "ministerReceivedNoticeOfObjectionUnderS165"
+  }
  },
  {
   "id": "ITA-166.1-1",
@@ -644,7 +955,10 @@
   "quote": "Where no notice of objection to an assessment has been served under section 165, nor any request under subsection 245(6) made, within the time limited by those provisions for doing so, the taxpayer may apply to the Minister to extend the time for serving the notice of objection or making the request.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "timeExpiredWithoutS165ObjectionOrS245_6Request"
+  }
  },
  {
   "id": "ITA-166.1-7",
@@ -675,7 +989,38 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "extensionAppWithinOneYearOfExpiry"
+        },
+        {
+         "or": [
+          {
+           "fact": "unableToActOrInstructWithinLimit"
+          },
+          {
+           "fact": "hadBonaFideIntentionWithinLimit"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fact": "justAndEquitableToGrantExtension"
+      }
+     ]
+    },
+    {
+     "fact": "extensionAppMadeAsSoonAsPermitted"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-169-1",
@@ -704,7 +1049,47 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "fact": "servedNoticeOfObjectionUnderS165"
+    },
+    {
+     "or": [
+      {
+       "and": [
+        {
+         "fact": "ministerConfirmedOrReassessed"
+        },
+        {
+         "daysSinceConfirmationNoticeAtMost": 90
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "completeDaysElapsedSinceObjectionAtLeast": 90
+        },
+        {
+         "not": {
+          "or": [
+           {
+            "fact": "ministerConfirmedOrReassessed"
+           },
+           {
+            "fact": "ministerNotifiedDispositionOfObjection"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-220-3-1",
@@ -748,7 +1133,31 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "or": [
+    {
+     "and": [
+      {
+       "fact": "ministerActsOnOwnInitiative"
+      },
+      {
+       "ministerActionYearsAtMost": 10
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "fact": "taxpayerOrPartnershipAppliedForRelief"
+      },
+      {
+       "reliefApplicationYearsAtMost": 10
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-230-4",
@@ -770,7 +1179,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "fact": "requiredByS230ToKeepRecords"
+  }
  },
  {
   "id": "ITA-231.2-1",
@@ -809,6 +1221,39 @@
   "quote": "Notwithstanding any other provision of this Act, the Minister may, subject to subsection (2), for any purpose related to the administration or enforcement of this Act",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "or": [
+      {
+       "not": {
+        "fact": "relatesToUnnamedPersons"
+       }
+      },
+      {
+       "fact": "hasS231_2_3JudicialAuthorization"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "fact": "purposeIsActAdminOrEnforcement"
+        },
+        {
+         "fact": "purposeIsListedInternationalAgreement"
+        }
+       ]
+      },
+      {
+       "fact": "purposeIsTaxTreaty"
+      }
+     ]
+    }
+   ]
+  }
  }
 ]

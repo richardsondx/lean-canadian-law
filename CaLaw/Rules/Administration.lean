@@ -28,7 +28,8 @@ def rule_ITA_150_1 : Rule :=
     quote := "Subject to subsection (1.1), a return of income that is in prescribed form and that contains prescribed information shall be filed with the Minister, without notice or demand for the return, for each taxation year of a taxpayer,",
     formula := none,
     amounts := [("6 months after year-end corporate/death filing deadline", ⟨6, 1⟩), ("90 days after year-end estate/trust filing deadline", ⟨90, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.not (.hasFact .exemptUnderS150_1_1)) (.or (.or (.or (.and (.or (.entityKindIs .corporation) (.entityKindIs .registeredCharityCorp)) (.hasFact .corpMeetsS150_1_aTrigger)) (.entityKindIs .individual)) (.or (.or (.entityKindIs .graduatedRateEstate) (.entityKindIs .otherEstateOrTrust)) (.entityKindIs .registeredCharityTrust))) (.hasFact .designatedPersonUnderS150_1_e))) }
 
 def rule_ITA_150_1_1 : Rule :=
   { id := "ITA-150-1-1",
@@ -45,7 +46,8 @@ def rule_ITA_150_1_1 : Rule :=
     quote := "Subject to subsection (1.2), subsection (1) does not apply to a taxation year of a taxpayer if",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.not (.hasFact .s150_1_2OverrideApplies)) (.or (.and (.entityKindIs .registeredCharityCorp) (.hasFact .registeredCharityThroughoutYear)) (.and (.or (.or (.or (.entityKindIs .individual) (.entityKindIs .graduatedRateEstate)) (.entityKindIs .otherEstateOrTrust)) (.entityKindIs .registeredCharityTrust)) (.not (.or (.or (.or (.hasFact .partITaxPayableForYear) (.hasFact .residentWithGainOrCapitalDisposition)) (.hasFact .nonResidentWithNonExcludedGainOrTcpDisposition)) (.hasFact .positiveHbpOrLlpBalanceAtYearEnd)))))) }
 
 def rule_ITA_150_2 : Rule :=
   { id := "ITA-150-2",
@@ -59,7 +61,8 @@ def rule_ITA_150_2 : Rule :=
     quote := "Every person, whether or not the person is liable to pay tax under this Part for a taxation year and whether or not a return has been filed under subsection (1) or (3), shall, on demand sent by the Minister, file, within such reasonable time stipulated in the demand, with the Minister in prescribed form and containing prescribed information a return of the income for the taxation year designated in the demand.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.hasFact .ministerSentDemandForReturn) }
 
 def rule_ITA_152_2 : Rule :=
   { id := "ITA-152-2",
@@ -73,7 +76,8 @@ def rule_ITA_152_2 : Rule :=
     quote := "After examination of a return, the Minister shall send a notice of assessment to the person by whom the return was filed.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.hasFact .ministerExaminedReturn) }
 
 def rule_ITA_152_3_1 : Rule :=
   { id := "ITA-152-3-1",
@@ -103,7 +107,8 @@ def rule_ITA_152_4 : Rule :=
     quote := "The Minister may at any time make an assessment, reassessment or additional assessment of tax for a taxation year, interest or penalties, if any, payable under this Part by a taxpayer or notify in writing any person by whom a return of income for a taxation year has been filed that no tax is payable for the year, except that an assessment, reassessment or additional assessment may be made after the taxpayer’s normal reassessment period in respect of the year only if",
     formula := none,
     amounts := [("3 years extended reassessment window in para (b)", ⟨3, 1⟩), ("4 years extended window for para (3.1)(a) taxpayers in paras (b.5)-(b.8), (b.91)-(b.93), (b.95)", ⟨4, 1⟩), ("6 years extended window in para (b.4)", ⟨6, 1⟩), ("10 years extended window in subpara (b.9)(ii)", ⟨10, 1⟩), ("36 months extended window in paras (b.94)-(b.941)", ⟨36, 1⟩), ("1 year consequential provincial reassessment window in para (d)", ⟨1, 1⟩), ("90 days notice period in subpara (d)(ii)", ⟨90, 1⟩)],
-    defLinks := ["ITA-152-3-1"] }
+    defLinks := ["ITA-152-3-1"],
+    adminCond := some (.or (.or (.or (.or (.or (.hasFact .ministerNotifyingNoTaxPayable) (.hasFact .withinNormalReassessmentPeriod)) (.hasFact .s152_4_a_MisrepFraudOrWaiver)) (.hasFact .s152_4_b_to_b95_ExtendedException)) (.hasFact .s152_4_c_or_c1_AdditionalWaiver)) (.hasFact .s152_4_d_ProvincialReassessment)) }
 
 def rule_ITA_152_7 : Rule :=
   { id := "ITA-152-7",
@@ -154,7 +159,8 @@ def rule_ITA_158 : Rule :=
     quote := "Where the Minister mails a notice of assessment of any amount payable by a taxpayer, that part of the amount assessed then remaining unpaid is payable forthwith by the taxpayer to the Receiver General.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.hasFact .ministerMailedNoticeOfAssessmentPayable) }
 
 def rule_ITA_161_1 : Rule :=
   { id := "ITA-161-1",
@@ -168,7 +174,8 @@ def rule_ITA_161_1 : Rule :=
     quote := "the taxpayer shall pay to the Receiver General interest at the prescribed rate on the excess, computed for the period during which that excess is outstanding.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.hasFact .afterBalanceDueDay) (.hasFact .totalTaxesPayableExceedAmountsPaidAndApplied)) }
 
 def rule_ITA_162_1 : Rule :=
   { id := "ITA-162-1",
@@ -182,7 +189,8 @@ def rule_ITA_162_1 : Rule :=
     quote := "Every person who fails to file a return of income for a taxation year as and when required by subsection 150(1) is liable to a penalty equal to the total of (a) an amount equal to 5% of the person’s tax payable under this Part for the year that was unpaid when the return was required to be filed, and (b) the product obtained when 1% of the person’s tax payable under this Part for the year that was unpaid when the return was required to be filed is multiplied by the number of complete months, not exceeding 12",
     formula := some (Expr.add (Expr.rate ⟨5, 100⟩ (Expr.var "unpaidTax")) (Expr.mul (Expr.rate ⟨1, 100⟩ (Expr.var "unpaidTax")) (Expr.lesser (Expr.var "months") (Expr.lit ⟨12, 1⟩)))),
     amounts := [("5% base late-filing penalty rate in para (a)", ⟨5, 100⟩), ("1% per complete month late rate in para (b)", ⟨1, 100⟩), ("12 complete months maximum in para (b)", ⟨12, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.hasFact .failedToFileAsRequiredByS150_1) }
 
 def rule_ITA_162_2 : Rule :=
   { id := "ITA-162-2",
@@ -196,7 +204,8 @@ def rule_ITA_162_2 : Rule :=
     quote := "is liable to a penalty equal to the total of (d) an amount equal to 10% of the person’s tax payable under this Part for the year that was unpaid when the return was required to be filed, and (e) the product obtained when 2% of the person’s tax payable under this Part for the year that was unpaid when the return was required to be filed is multiplied by the number of complete months, not exceeding 20",
     formula := some (Expr.add (Expr.rate ⟨10, 100⟩ (Expr.var "unpaidTax")) (Expr.mul (Expr.rate ⟨2, 100⟩ (Expr.var "unpaidTax")) (Expr.lesser (Expr.var "months") (Expr.lit ⟨20, 1⟩)))),
     amounts := [("3 preceding taxation years lookback in para (c)", ⟨3, 1⟩), ("10% base repeated late-filing rate in para (d)", ⟨10, 100⟩), ("2% per complete month late rate in para (e)", ⟨2, 100⟩), ("20 complete months maximum in para (e)", ⟨20, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.and (.hasFact .failedToFileAsRequiredByS150_1) (.hasFact .ministerSentDemandForReturn)) (.hasFact .priorS162_1Or2PenaltyIn3PrecedingYears)) }
 
 def rule_ITA_162_7 : Rule :=
   { id := "ITA-162-7",
@@ -212,7 +221,8 @@ def rule_ITA_162_7 : Rule :=
     quote := "to a penalty equal to the greater of $100 and the product obtained when $25 is multiplied by the number of days, not exceeding 100, during which the failure continues.",
     formula := some (Expr.greater (Expr.lit ⟨100, 1⟩) (Expr.mul (Expr.lit ⟨25, 1⟩) (Expr.lesser (Expr.var "days") (Expr.lit ⟨100, 1⟩)))),
     amounts := [("$100 minimum penalty floor", ⟨100, 1⟩), ("$25 per day penalty rate", ⟨25, 1⟩), ("100 days maximum duration ($2,500 cap)", ⟨100, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.and (.not (.or (.entityKindIs .registeredCharityCorp) (.entityKindIs .registeredCharityTrust))) (.or (.hasFact .failedToFileRequiredInfoReturn) (.hasFact .failedToComplyWithStatutoryDuty))) (.not (.hasFact .otherPenaltyProvisionAppliesOutsideCarveout))) }
 
 def rule_ITA_163_1_1 : Rule :=
   { id := "ITA-163-1-1",
@@ -226,7 +236,8 @@ def rule_ITA_163_1_1 : Rule :=
     quote := "The amount of the penalty to which the person is liable under subsection (1) is equal to the lesser of (a) 10% of the unreported amount, and (b) the amount determined by the formula 0.5 × (A – B)",
     formula := some (Expr.lesser (Expr.rate ⟨10, 100⟩ (Expr.var "unreported")) (Expr.rate ⟨5, 10⟩ (Expr.sub (Expr.var "understatedTax") (Expr.var "withheldTax")))),
     amounts := [("10% of unreported amount in para (a)", ⟨10, 100⟩), ("0.5 (50%) factor in para (b) formula", ⟨5, 10⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.hasFact .liableToPenaltyUnderS163_1) }
 
 def rule_ITA_164_1 : Rule :=
   { id := "ITA-164-1",
@@ -242,7 +253,8 @@ def rule_ITA_164_1 : Rule :=
     quote := "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister",
     formula := none,
     amounts := [("3 years from year-end filing deadline for refunds", ⟨3, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.and (.hasFact .returnFiledWithin3YearsOfYearEnd) (.hasFact .noticeOfAssessmentSent)) (.hasFact .writtenRefundApplicationWithinS152_4Excl4a)) }
 
 def rule_ITA_165_1 : Rule :=
   { id := "ITA-165-1",
@@ -256,7 +268,8 @@ def rule_ITA_165_1 : Rule :=
     quote := "A taxpayer who objects to an assessment under this Part may serve on the Minister a notice of objection, in writing, setting out the reasons for the objection and all relevant facts,",
     formula := none,
     amounts := [("1 year after filing-due date alternative for individuals/GREs", ⟨1, 1⟩), ("90 days after sending of notice of assessment", ⟨90, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.hasFact .noticeOfObjectionInWritingWithReasonsAndFacts) (.or (.daysSinceAssessmentNoticeAtMost 90) (.and (.and (.hasFact .assessmentIsForTaxationYear) (.or (.entityKindIs .individual) (.entityKindIs .graduatedRateEstate))) (.hasFact .withinOneYearAfterFilingDueDate)))) }
 
 def rule_ITA_165_3 : Rule :=
   { id := "ITA-165-3",
@@ -270,7 +283,8 @@ def rule_ITA_165_3 : Rule :=
     quote := "On receipt of a notice of objection under this section, the Minister shall, with all due dispatch, reconsider the assessment and vacate, confirm or vary the assessment or reassess, and shall thereupon notify the taxpayer in writing of the Minister’s action.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.hasFact .ministerReceivedNoticeOfObjectionUnderS165) }
 
 def rule_ITA_166_1_1 : Rule :=
   { id := "ITA-166.1-1",
@@ -284,7 +298,8 @@ def rule_ITA_166_1_1 : Rule :=
     quote := "Where no notice of objection to an assessment has been served under section 165, nor any request under subsection 245(6) made, within the time limited by those provisions for doing so, the taxpayer may apply to the Minister to extend the time for serving the notice of objection or making the request.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.hasFact .timeExpiredWithoutS165ObjectionOrS245_6Request) }
 
 def rule_ITA_166_1_7 : Rule :=
   { id := "ITA-166.1-7",
@@ -300,7 +315,8 @@ def rule_ITA_166_1_7 : Rule :=
     quote := "No application shall be granted under this section unless (a) the application is made within one year after the expiration of the time otherwise limited by this Act for serving a notice of objection or making a request, as the case may be;",
     formula := none,
     amounts := [("1 year maximum extension window after original deadline", ⟨1, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.and (.and (.hasFact .extensionAppWithinOneYearOfExpiry) (.or (.hasFact .unableToActOrInstructWithinLimit) (.hasFact .hadBonaFideIntentionWithinLimit))) (.hasFact .justAndEquitableToGrantExtension)) (.hasFact .extensionAppMadeAsSoonAsPermitted)) }
 
 def rule_ITA_169_1 : Rule :=
   { id := "ITA-169-1",
@@ -314,7 +330,8 @@ def rule_ITA_169_1 : Rule :=
     quote := "Where a taxpayer has served notice of objection to an assessment under section 165, the taxpayer may appeal to the Tax Court of Canada to have the assessment vacated or varied after either",
     formula := none,
     amounts := [("90 days waiting period without Ministerial notice in para (b)", ⟨90, 1⟩), ("90 days appeal deadline after confirmation/reassessment", ⟨90, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.hasFact .servedNoticeOfObjectionUnderS165) (.or (.and (.hasFact .ministerConfirmedOrReassessed) (.daysSinceConfirmationNoticeAtMost 90)) (.and (.completeDaysElapsedSinceObjectionAtLeast 90) (.not (.or (.hasFact .ministerConfirmedOrReassessed) (.hasFact .ministerNotifiedDispositionOfObjection)))))) }
 
 def rule_ITA_220_3_1 : Rule :=
   { id := "ITA-220-3-1",
@@ -332,7 +349,8 @@ def rule_ITA_220_3_1 : Rule :=
     quote := "The Minister may, on or before the day that is ten calendar years after the end of a taxation year of a taxpayer (or in the case of a partnership, a fiscal period of the partnership) or on application by the taxpayer or partnership on or before that day, waive or cancel all or any portion of any penalty or interest otherwise payable under this Act",
     formula := none,
     amounts := [("10 calendar years taxpayer relief limitation period", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.or (.and (.hasFact .ministerActsOnOwnInitiative) (.ministerActionYearsAtMost 10)) (.and (.hasFact .taxpayerOrPartnershipAppliedForRelief) (.reliefApplicationYearsAtMost 10))) }
 
 def rule_ITA_230_4 : Rule :=
   { id := "ITA-230-4",
@@ -346,7 +364,8 @@ def rule_ITA_230_4 : Rule :=
     quote := "Every person required by this section to keep records and books of account shall retain",
     formula := none,
     amounts := [("6 years general record retention period in para (b)", ⟨6, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.hasFact .requiredByS230ToKeepRecords) }
 
 def rule_ITA_231_2_1 : Rule :=
   { id := "ITA-231.2-1",
@@ -364,7 +383,8 @@ def rule_ITA_231_2_1 : Rule :=
     quote := "Notwithstanding any other provision of this Act, the Minister may, subject to subsection (2), for any purpose related to the administration or enforcement of this Act",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    adminCond := some (.and (.or (.not (.hasFact .relatesToUnnamedPersons)) (.hasFact .hasS231_2_3JudicialAuthorization)) (.or (.or (.hasFact .purposeIsActAdminOrEnforcement) (.hasFact .purposeIsListedInternationalAgreement)) (.hasFact .purposeIsTaxTreaty))) }
 
 def rules : List Rule := [rule_ITA_150_1, rule_ITA_150_1_1, rule_ITA_150_2, rule_ITA_152_2, rule_ITA_152_3_1, rule_ITA_152_4, rule_ITA_152_7, rule_ITA_152_8, rule_ITA_158, rule_ITA_161_1, rule_ITA_162_1, rule_ITA_162_2, rule_ITA_162_7, rule_ITA_163_1_1, rule_ITA_164_1, rule_ITA_165_1, rule_ITA_165_3, rule_ITA_166_1_1, rule_ITA_166_1_7, rule_ITA_169_1, rule_ITA_220_3_1, rule_ITA_230_4, rule_ITA_231_2_1]
 
@@ -427,6 +447,427 @@ theorem fp1_first_time_late_capped : amountEq (lateFilingPenalty (d 20000) (d 15
 theorem fp1_repeat_late_15_months : amountEq (repeatedLateFilingPenalty (d 20000) (d 15)) (d 8000) = true := by decide
 theorem fp2_info_return_45_days : amountEq (infoReturnPenalty (d 45)) (d 1125) = true := by decide
 theorem fp2_repeated_omission_10pct_binds : amountEq (repeatedOmissionPenalty (d 5000) (d 1500) (d 300)) (d 500) = true := by decide
+
+/-! ## Lifted condition theorems (Lift claim #815, Stage 4a / Stage 7, kernel-checked by decide) -/
+
+/-- Evaluate a rule's lifted `AdminCond` against a concrete `AdminCase`. -/
+def adminCondHolds (r : Rule) (c : AdminCase) : Bool :=
+  match r.adminCond with
+  | some cond => evalAdminCond c cond
+  | none => false
+
+-- Structural guarantee: every conditional rule in ita-administration is lifted (0 prose debt)
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.adminCond.isSome) = true := by
+  decide
+
+-- 1. ITA-150-1 (s. 150(1)): mandatory return filing (all paras (a)-(e) + s. 150(1.1) exemption)
+theorem cond_adm_150_1_corp_trigger :
+    adminCondHolds rule_ITA_150_1 { entityKind := .corporation, facts := [.corpMeetsS150_1_aTrigger] } = true := by
+  decide
+
+theorem cond_adm_150_1_charity_corp_nonexempt_trigger :
+    adminCondHolds rule_ITA_150_1 { entityKind := .registeredCharityCorp, facts := [.corpMeetsS150_1_aTrigger] } = true := by
+  decide
+
+theorem cond_adm_150_1_individual_residual :
+    adminCondHolds rule_ITA_150_1 { entityKind := .individual } = true := by
+  decide
+
+theorem cond_adm_150_1_graduated_rate_estate :
+    adminCondHolds rule_ITA_150_1 { entityKind := .graduatedRateEstate } = true := by
+  decide
+
+theorem cond_adm_150_1_other_trust :
+    adminCondHolds rule_ITA_150_1 { entityKind := .otherEstateOrTrust } = true := by
+  decide
+
+theorem cond_adm_150_1_charity_trust :
+    adminCondHolds rule_ITA_150_1 { entityKind := .registeredCharityTrust } = true := by
+  decide
+
+theorem cond_adm_150_1_designated_person :
+    adminCondHolds rule_ITA_150_1 { entityKind := .corporation, facts := [.designatedPersonUnderS150_1_e] } = true := by
+  decide
+
+theorem cond_adm_150_1_exempt_under_150_1_1_fails :
+    adminCondHolds rule_ITA_150_1 { entityKind := .corporation, facts := [.exemptUnderS150_1_1, .corpMeetsS150_1_aTrigger] } = false := by
+  decide
+
+theorem cond_adm_150_1_corp_without_trigger_fails :
+    adminCondHolds rule_ITA_150_1 { entityKind := .corporation } = false := by
+  decide
+
+theorem cond_adm_150_1_partnership_with_corp_trigger_fails :
+    adminCondHolds rule_ITA_150_1 { entityKind := .partnership, facts := [.corpMeetsS150_1_aTrigger] } = false := by
+  decide
+
+-- 2. ITA-150-1-1 (s. 150(1.1)): filing exemption (para (a) charity corp throughout year, para (b) individual excl. (i)-(iv), subject to s. 150(1.2))
+theorem cond_adm_150_1_1_charity_corp_exempt :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityCorp, facts := [.registeredCharityThroughoutYear] } = true := by
+  decide
+
+theorem cond_adm_150_1_1_part_year_charity_corp_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityCorp } = false := by
+  decide
+
+theorem cond_adm_150_1_1_charity_trust_exempt_under_para_b :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityTrust } = true := by
+  decide
+
+theorem cond_adm_150_1_1_charity_trust_not_para_a_when_tax_payable :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityTrust, facts := [.registeredCharityThroughoutYear, .partITaxPayableForYear] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_gre_exempt_under_para_b :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .graduatedRateEstate } = true := by
+  decide
+
+theorem cond_adm_150_1_1_other_trust_exempt_under_para_b :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .otherEstateOrTrust } = true := by
+  decide
+
+theorem cond_adm_150_1_1_trust_excluded_by_s150_1_2 :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .otherEstateOrTrust, facts := [.s150_1_2OverrideApplies] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_partnership_not_exempt :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .partnership } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_no_triggers_exempt :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual } = true := by
+  decide
+
+theorem cond_adm_150_1_1_s150_1_2_overrides :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .registeredCharityCorp, facts := [.registeredCharityThroughoutYear, .s150_1_2OverrideApplies] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_tax_payable_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual, facts := [.partITaxPayableForYear] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_resident_gain_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual, facts := [.residentWithGainOrCapitalDisposition] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_nonresident_tcp_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual, facts := [.nonResidentWithNonExcludedGainOrTcpDisposition] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_individual_hbp_llp_fails :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .individual, facts := [.positiveHbpOrLlpBalanceAtYearEnd] } = false := by
+  decide
+
+theorem cond_adm_150_1_1_ordinary_corp_not_exempt :
+    adminCondHolds rule_ITA_150_1_1 { entityKind := .corporation, facts := [.registeredCharityThroughoutYear] } = false := by
+  decide
+
+-- 3. ITA-150-2 (s. 150(2)): demand for return
+theorem cond_adm_150_2_demand_sent :
+    adminCondHolds rule_ITA_150_2 { facts := [.ministerSentDemandForReturn] } = true := by
+  decide
+
+theorem cond_adm_150_2_no_demand :
+    adminCondHolds rule_ITA_150_2 {} = false := by
+  decide
+
+-- 4. ITA-152-2 (s. 152(2)): notice of assessment after examination
+theorem cond_adm_152_2_examined :
+    adminCondHolds rule_ITA_152_2 { facts := [.ministerExaminedReturn] } = true := by
+  decide
+
+theorem cond_adm_152_2_not_examined :
+    adminCondHolds rule_ITA_152_2 {} = false := by
+  decide
+
+-- 5. ITA-152-4 (s. 152(4)): assessment / reassessment power (nil-tax notice at any time + normal period + all 4 statutory exception groups)
+theorem cond_adm_152_4_nil_tax_notification_at_any_time :
+    adminCondHolds rule_ITA_152_4 { facts := [.ministerNotifyingNoTaxPayable] } = true := by
+  decide
+
+theorem cond_adm_152_4_normal_period :
+    adminCondHolds rule_ITA_152_4 { facts := [.withinNormalReassessmentPeriod] } = true := by
+  decide
+
+theorem cond_adm_152_4_para_a :
+    adminCondHolds rule_ITA_152_4 { facts := [.s152_4_a_MisrepFraudOrWaiver] } = true := by
+  decide
+
+theorem cond_adm_152_4_para_b :
+    adminCondHolds rule_ITA_152_4 { facts := [.s152_4_b_to_b95_ExtendedException] } = true := by
+  decide
+
+theorem cond_adm_152_4_para_c :
+    adminCondHolds rule_ITA_152_4 { facts := [.s152_4_c_or_c1_AdditionalWaiver] } = true := by
+  decide
+
+theorem cond_adm_152_4_para_d :
+    adminCondHolds rule_ITA_152_4 { facts := [.s152_4_d_ProvincialReassessment] } = true := by
+  decide
+
+theorem cond_adm_152_4_statute_barred :
+    adminCondHolds rule_ITA_152_4 {} = false := by
+  decide
+
+-- 6. ITA-158 (s. 158): payment of remainder forthwith
+theorem cond_adm_158_notice_mailed :
+    adminCondHolds rule_ITA_158 { facts := [.ministerMailedNoticeOfAssessmentPayable] } = true := by
+  decide
+
+theorem cond_adm_158_not_mailed :
+    adminCondHolds rule_ITA_158 {} = false := by
+  decide
+
+-- 7. ITA-161-1 (s. 161(1)): arrears interest
+theorem cond_adm_161_1_interest_accrues :
+    adminCondHolds rule_ITA_161_1 { facts := [.afterBalanceDueDay, .totalTaxesPayableExceedAmountsPaidAndApplied] } = true := by
+  decide
+
+theorem cond_adm_161_1_before_balance_due_day :
+    adminCondHolds rule_ITA_161_1 { facts := [.totalTaxesPayableExceedAmountsPaidAndApplied] } = false := by
+  decide
+
+theorem cond_adm_161_1_no_unpaid_excess :
+    adminCondHolds rule_ITA_161_1 { facts := [.afterBalanceDueDay] } = false := by
+  decide
+
+-- 8. ITA-162-1 (s. 162(1)): late-filing penalty
+theorem cond_adm_162_1_late :
+    adminCondHolds rule_ITA_162_1 { facts := [.failedToFileAsRequiredByS150_1] } = true := by
+  decide
+
+theorem cond_adm_162_1_on_time :
+    adminCondHolds rule_ITA_162_1 {} = false := by
+  decide
+
+-- 9. ITA-162-2 (s. 162(2)): repeated late-filing penalty
+theorem cond_adm_162_2_all_three_met :
+    adminCondHolds rule_ITA_162_2 { facts := [.failedToFileAsRequiredByS150_1, .ministerSentDemandForReturn, .priorS162_1Or2PenaltyIn3PrecedingYears] } = true := by
+  decide
+
+theorem cond_adm_162_2_no_failure :
+    adminCondHolds rule_ITA_162_2 { facts := [.ministerSentDemandForReturn, .priorS162_1Or2PenaltyIn3PrecedingYears] } = false := by
+  decide
+
+theorem cond_adm_162_2_no_demand :
+    adminCondHolds rule_ITA_162_2 { facts := [.failedToFileAsRequiredByS150_1, .priorS162_1Or2PenaltyIn3PrecedingYears] } = false := by
+  decide
+
+theorem cond_adm_162_2_no_prior_penalty :
+    adminCondHolds rule_ITA_162_2 { facts := [.failedToFileAsRequiredByS150_1, .ministerSentDemandForReturn] } = false := by
+  decide
+
+-- 10. ITA-162-7 (s. 162(7)): failure to file info return or comply with duty (both registered charity forms exempt)
+theorem cond_adm_162_7_info_return_failure :
+    adminCondHolds rule_ITA_162_7 { entityKind := .partnership, facts := [.failedToFileRequiredInfoReturn] } = true := by
+  decide
+
+theorem cond_adm_162_7_duty_failure :
+    adminCondHolds rule_ITA_162_7 { entityKind := .corporation, facts := [.failedToComplyWithStatutoryDuty] } = true := by
+  decide
+
+theorem cond_adm_162_7_charity_corp_exempt :
+    adminCondHolds rule_ITA_162_7 { entityKind := .registeredCharityCorp, facts := [.failedToFileRequiredInfoReturn] } = false := by
+  decide
+
+theorem cond_adm_162_7_charity_trust_exempt :
+    adminCondHolds rule_ITA_162_7 { entityKind := .registeredCharityTrust, facts := [.failedToFileRequiredInfoReturn] } = false := by
+  decide
+
+theorem cond_adm_162_7_no_failure :
+    adminCondHolds rule_ITA_162_7 { entityKind := .corporation } = false := by
+  decide
+
+theorem cond_adm_162_7_other_penalty_displaces :
+    adminCondHolds rule_ITA_162_7 { entityKind := .corporation, facts := [.failedToFileRequiredInfoReturn, .otherPenaltyProvisionAppliesOutsideCarveout] } = false := by
+  decide
+
+-- 11. ITA-163-1-1 (s. 163(1.1)): repeated failure-to-report penalty calculation
+theorem cond_adm_163_1_1_liable :
+    adminCondHolds rule_ITA_163_1_1 { facts := [.liableToPenaltyUnderS163_1] } = true := by
+  decide
+
+theorem cond_adm_163_1_1_not_liable :
+    adminCondHolds rule_ITA_163_1_1 {} = false := by
+  decide
+
+-- 12. ITA-164-1 (s. 164(1)(b)): mandatory overpayment refund duty
+theorem cond_adm_164_1_mandatory_para_b :
+    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = true := by
+  decide
+
+theorem cond_adm_164_1_return_past_3_years_fails :
+    adminCondHolds rule_ITA_164_1 { facts := [.noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1_para_b_no_assessment_fails :
+    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1_para_b_no_application_fails :
+    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent] } = false := by
+  decide
+
+-- 13. ITA-165-1 (s. 165(1)): notice of objection (90-day boundary + individual/GRE 1-year rule)
+theorem cond_adm_165_1_corp_day_90 :
+    adminCondHolds rule_ITA_165_1 { entityKind := .corporation, daysSinceAssessmentNotice := 90, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts] } = true := by
+  decide
+
+theorem cond_adm_165_1_corp_day_91_fails :
+    adminCondHolds rule_ITA_165_1 { entityKind := .corporation, daysSinceAssessmentNotice := 91, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .assessmentIsForTaxationYear, .withinOneYearAfterFilingDueDate] } = false := by
+  decide
+
+theorem cond_adm_165_1_individual_within_1_year :
+    adminCondHolds rule_ITA_165_1 { entityKind := .individual, daysSinceAssessmentNotice := 120, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .assessmentIsForTaxationYear, .withinOneYearAfterFilingDueDate] } = true := by
+  decide
+
+theorem cond_adm_165_1_gre_within_1_year :
+    adminCondHolds rule_ITA_165_1 { entityKind := .graduatedRateEstate, daysSinceAssessmentNotice := 120, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .assessmentIsForTaxationYear, .withinOneYearAfterFilingDueDate] } = true := by
+  decide
+
+theorem cond_adm_165_1_individual_non_tax_year_assessment_fails :
+    adminCondHolds rule_ITA_165_1 { entityKind := .individual, daysSinceAssessmentNotice := 120, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .withinOneYearAfterFilingDueDate] } = false := by
+  decide
+
+theorem cond_adm_165_1_individual_past_both_deadlines_fails :
+    adminCondHolds rule_ITA_165_1 { entityKind := .individual, daysSinceAssessmentNotice := 91, facts := [.noticeOfObjectionInWritingWithReasonsAndFacts, .assessmentIsForTaxationYear] } = false := by
+  decide
+
+theorem cond_adm_165_1_not_in_writing_fails :
+    adminCondHolds rule_ITA_165_1 { entityKind := .individual, daysSinceAssessmentNotice := 10 } = false := by
+  decide
+
+-- 14. ITA-165-3 (s. 165(3)): Minister duty to reconsider on receipt of objection
+theorem cond_adm_165_3_received :
+    adminCondHolds rule_ITA_165_3 { facts := [.ministerReceivedNoticeOfObjectionUnderS165] } = true := by
+  decide
+
+theorem cond_adm_165_3_not_received :
+    adminCondHolds rule_ITA_165_3 {} = false := by
+  decide
+
+-- 15. ITA-166.1-1 (s. 166.1(1)): application to extend time
+theorem cond_adm_166_1_1_expired :
+    adminCondHolds rule_ITA_166_1_1 { facts := [.timeExpiredWithoutS165ObjectionOrS245_6Request] } = true := by
+  decide
+
+theorem cond_adm_166_1_1_not_expired :
+    adminCondHolds rule_ITA_166_1_1 {} = false := by
+  decide
+
+-- 16. ITA-166.1-7 (s. 166.1(7)): extension-of-time application gate (all prongs)
+theorem cond_adm_166_1_7_unable_to_act :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .unableToActOrInstructWithinLimit, .justAndEquitableToGrantExtension, .extensionAppMadeAsSoonAsPermitted] } = true := by
+  decide
+
+theorem cond_adm_166_1_7_bona_fide_intention :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .hadBonaFideIntentionWithinLimit, .justAndEquitableToGrantExtension, .extensionAppMadeAsSoonAsPermitted] } = true := by
+  decide
+
+theorem cond_adm_166_1_7_past_one_year_fails :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.unableToActOrInstructWithinLimit, .justAndEquitableToGrantExtension, .extensionAppMadeAsSoonAsPermitted] } = false := by
+  decide
+
+theorem cond_adm_166_1_7_no_prong_bi_fails :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .justAndEquitableToGrantExtension, .extensionAppMadeAsSoonAsPermitted] } = false := by
+  decide
+
+theorem cond_adm_166_1_7_not_just_equitable_fails :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .unableToActOrInstructWithinLimit, .extensionAppMadeAsSoonAsPermitted] } = false := by
+  decide
+
+theorem cond_adm_166_1_7_not_prompt_fails :
+    adminCondHolds rule_ITA_166_1_7 { facts := [.extensionAppWithinOneYearOfExpiry, .unableToActOrInstructWithinLimit, .justAndEquitableToGrantExtension] } = false := by
+  decide
+
+-- 17. ITA-169-1 (s. 169(1)): appeal to Tax Court of Canada (90-day confirmation & 90-day wait boundaries)
+theorem cond_adm_169_1_confirmed_day_90 :
+    adminCondHolds rule_ITA_169_1 { daysSinceConfirmationNotice := 90, facts := [.servedNoticeOfObjectionUnderS165, .ministerConfirmedOrReassessed] } = true := by
+  decide
+
+theorem cond_adm_169_1_confirmed_day_91_barred :
+    adminCondHolds rule_ITA_169_1 { daysSinceConfirmationNotice := 91, completeDaysElapsedSinceObjection := 200, facts := [.servedNoticeOfObjectionUnderS165, .ministerConfirmedOrReassessed] } = false := by
+  decide
+
+theorem cond_adm_169_1_wait_90_days_no_notice :
+    adminCondHolds rule_ITA_169_1 { completeDaysElapsedSinceObjection := 90, facts := [.servedNoticeOfObjectionUnderS165] } = true := by
+  decide
+
+theorem cond_adm_169_1_wait_89_days_premature :
+    adminCondHolds rule_ITA_169_1 { completeDaysElapsedSinceObjection := 89, facts := [.servedNoticeOfObjectionUnderS165] } = false := by
+  decide
+
+theorem cond_adm_169_1_notified_vacated_bars_wait_branch :
+    adminCondHolds rule_ITA_169_1 { completeDaysElapsedSinceObjection := 120, facts := [.servedNoticeOfObjectionUnderS165, .ministerNotifiedDispositionOfObjection] } = false := by
+  decide
+
+theorem cond_adm_169_1_no_objection_served_fails :
+    adminCondHolds rule_ITA_169_1 { daysSinceConfirmationNotice := 10, facts := [.ministerConfirmedOrReassessed] } = false := by
+  decide
+
+theorem cond_adm_169_1_unconfirmed_premature_fails :
+    adminCondHolds rule_ITA_169_1 { daysSinceConfirmationNotice := 10, completeDaysElapsedSinceObjection := 10, facts := [.servedNoticeOfObjectionUnderS165] } = false := by
+  decide
+
+-- 18. ITA-220-3-1 (s. 220(3.1)): 10-calendar-year taxpayer relief window (separate Minister-action and taxpayer-application counters)
+theorem cond_adm_220_3_1_minister_year_10 :
+    adminCondHolds rule_ITA_220_3_1 { ministerActionYearsAfterYearEnd := 10, facts := [.ministerActsOnOwnInitiative] } = true := by
+  decide
+
+theorem cond_adm_220_3_1_minister_year_11_barred :
+    adminCondHolds rule_ITA_220_3_1 { ministerActionYearsAfterYearEnd := 11, facts := [.ministerActsOnOwnInitiative] } = false := by
+  decide
+
+theorem cond_adm_220_3_1_taxpayer_app_year_9_decided_year_11 :
+    adminCondHolds rule_ITA_220_3_1 { ministerActionYearsAfterYearEnd := 11, reliefApplicationYearsAfterYearEnd := 9, facts := [.taxpayerOrPartnershipAppliedForRelief] } = true := by
+  decide
+
+theorem cond_adm_220_3_1_taxpayer_app_year_10 :
+    adminCondHolds rule_ITA_220_3_1 { reliefApplicationYearsAfterYearEnd := 10, facts := [.taxpayerOrPartnershipAppliedForRelief] } = true := by
+  decide
+
+theorem cond_adm_220_3_1_taxpayer_app_year_11_barred :
+    adminCondHolds rule_ITA_220_3_1 { reliefApplicationYearsAfterYearEnd := 11, facts := [.taxpayerOrPartnershipAppliedForRelief] } = false := by
+  decide
+
+theorem cond_adm_220_3_1_no_initiative_or_app_fails :
+    adminCondHolds rule_ITA_220_3_1 { ministerActionYearsAfterYearEnd := 5, reliefApplicationYearsAfterYearEnd := 5 } = false := by
+  decide
+
+-- 19. ITA-230-4 (s. 230(4)): record retention duty
+theorem cond_adm_230_4_required :
+    adminCondHolds rule_ITA_230_4 { facts := [.requiredByS230ToKeepRecords] } = true := by
+  decide
+
+theorem cond_adm_230_4_not_required :
+    adminCondHolds rule_ITA_230_4 {} = false := by
+  decide
+
+-- 20. ITA-231.2-1 (s. 231.2(1)): requirement to provide information or documents (unnamed-persons gate + 3 purposes)
+theorem cond_adm_231_2_1_named_person_act_purpose :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.purposeIsActAdminOrEnforcement] } = true := by
+  decide
+
+theorem cond_adm_231_2_1_named_person_intl_agreement :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.purposeIsListedInternationalAgreement] } = true := by
+  decide
+
+theorem cond_adm_231_2_1_named_person_tax_treaty :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.purposeIsTaxTreaty] } = true := by
+  decide
+
+theorem cond_adm_231_2_1_unnamed_with_judicial_auth :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.relatesToUnnamedPersons, .hasS231_2_3JudicialAuthorization, .purposeIsActAdminOrEnforcement] } = true := by
+  decide
+
+theorem cond_adm_231_2_1_unnamed_without_judicial_auth_fails :
+    adminCondHolds rule_ITA_231_2_1 { facts := [.relatesToUnnamedPersons, .purposeIsActAdminOrEnforcement] } = false := by
+  decide
+
+theorem cond_adm_231_2_1_no_valid_purpose_fails :
+    adminCondHolds rule_ITA_231_2_1 {} = false := by
+  decide
 
 end CaLaw.Rules.Administration
 

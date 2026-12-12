@@ -47,6 +47,20 @@
   "defLinks": [
    "ETA-123-SUPPLY",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isBusinessActivity"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isOfficeOrEmployment"
+    ]
+   ]
   ]
  },
  {
@@ -66,6 +80,20 @@
   "defLinks": [
    "ETA-123-PERSON",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isItaCapitalProperty"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isItrSch2Class12_14_14_1_or_44"
+    ]
+   ]
   ]
  },
  {
@@ -111,6 +139,74 @@
    "ETA-123-SUPPLY",
    "ETA-123-REAL-PROPERTY",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "or",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isBusinessCarriedOnByPerson"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "isNoReopByIndivTrustOrIndivPartnership"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "involvesMakingExemptSupplies"
+      ]
+     ]
+    ],
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isAdventureInNatureOfTrade"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "isNoReopByIndivTrustOrIndivPartnership"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "involvesMakingExemptSupplies"
+      ]
+     ]
+    ]
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "isSupplyOfRealPropertyOfPerson"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isExemptSupply"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -145,7 +241,51 @@
   "quote": "convention means a formal meeting or assembly that is not open to the general public, but does not include a meeting or assembly the principal purpose of which is (a) to provide any type of amusement, entertainment or recreation,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isFormalMeetingNotOpenToPublic"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "principalPurposeAmusementOrRec"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "principalPurposeContestsOrChance"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "principalPurposeTransactBusinessAtPublicTradeShow"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "principalPurposeTransactBusinessOutsideTradeShow"
+    ]
+   ]
+  ]
  },
  {
   "id": "ETA-123-CONV-FACILITY",
@@ -168,6 +308,17 @@
    "ETA-123-SPONSOR",
    "ETA-123-CONVENTION",
    "ETA-123-EXCLUSIVE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isRealPropLeaseLicenceByConventionSponsorOrOrg"
+   ],
+   [
+    "fact",
+    "usedExclusivelyAsConventionSite"
+   ]
   ]
  },
  {
@@ -212,6 +363,24 @@
    "ETA-123-REGISTRANT",
    "ETA-123-SERVICE",
    "ETA-123-EXCLUSIVE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isPropertyOfS259DesignatedMunicipality"
+    ],
+    [
+     "fact",
+     "intendedForDesignatedActivitiesNotExclNonDesignated"
+    ]
+   ],
+   [
+    "fact",
+    "hasS259NonCreditableTaxChargedEvent"
+   ]
   ]
  },
  {
@@ -232,6 +401,48 @@
   "defLinks": [
    "ETA-123-PRESCRIBED",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "isAllowanceCreditOrInstrument"
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "isPrescribedExcludedEmissionInstrument"
+        ]
+       ]
+      ],
+      [
+       "fact",
+       "issuedByOrOnBehalfOfRegulator"
+      ]
+     ],
+     [
+      "fact",
+      "usableUnderGhgOrPrescribedScheme"
+     ]
+    ],
+    [
+     "fact",
+     "representsSpecificCo2eQuantity"
+    ]
+   ],
+   [
+    "fact",
+    "isPrescribedEmissionProperty"
+   ]
   ]
  },
  {
@@ -254,6 +465,34 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-PERSON"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "and",
+    [
+     "not",
+     [
+      "fact",
+      "isFinancialInstitution"
+     ]
+    ],
+    [
+     "fact",
+     "isAllOrSubstantiallyAllUse"
+    ]
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "isFinancialInstitution"
+    ],
+    [
+     "fact",
+     "isAllOfUse"
+    ]
+   ]
   ]
  },
  {
@@ -288,6 +527,30 @@
   "amounts": [],
   "defLinks": [
    "ETA-123-INDIVIDUAL"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isFloatingPlatformWithAffixedResidentialBldg"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isFreestandingApplianceOrFurniture"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isSelfPropelledOrReadilyAdaptable"
+    ]
+   ]
   ]
  },
  {
@@ -367,7 +630,21 @@
   "quote": "mobile home means a building, the manufacture and assembly of which is completed or substantially completed, that is equipped with complete plumbing, electrical and heating facilities and that is designed to be moved to a site for installation on a foundation and connection to service facilities and to be occupied as a place of residence, but does not include any travel trailer, motor home, camping trailer or other vehicle or trailer designed for recreational use;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isCompletedMoveableResidentialBldg"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isTravelTrailerMotorHomeOrRecVehicle"
+    ]
+   ]
+  ]
  },
  {
   "id": "ETA-123-MONTH",
@@ -384,7 +661,42 @@
   "quote": "month means a period beginning on a particular day in a calendar month and ending on (a) the day immediately before the day in the next calendar month that has the same calendar number as the particular day, or (b) where the next calendar month does not have a day that has the same calendar number as the particular day, the last day of that next calendar month;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "beginsOnParticularDayInCalendarMonth"
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "fact",
+      "nextMonthHasSameCalendarDay"
+     ],
+     [
+      "fact",
+      "endsOnDayBeforeSameCalendarDay"
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "fact",
+       "nextMonthHasSameCalendarDay"
+      ]
+     ],
+     [
+      "fact",
+      "endsOnLastDayOfNextMonth"
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ETA-123-MUNICIPALITY",
@@ -519,6 +831,41 @@
    "ETA-123-HARMONIZATION-AGMT",
    "ETA-123-NEW-HVAT-SYSTEM",
    "ETA-123-PRESCRIBED"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "and",
+    [
+     "fact",
+     "isInSchedule8ProvinceOrArea"
+    ],
+    [
+     "or",
+     [
+      "not",
+      [
+       "fact",
+       "isOffshoreArea"
+      ]
+     ],
+     [
+      "fact",
+      "offshoreActivitiesCarriedOn"
+     ]
+    ]
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "hasHarmonizationAgreement"
+    ],
+    [
+     "fact",
+     "isPrescribedParticipatingProvince"
+    ]
+   ]
   ]
  },
  {
@@ -541,6 +888,27 @@
    "ETA-123-BUSINESS",
    "ETA-123-SUPPLY",
    "ETA-123-2-CANADA"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "fact",
+    "isFixedPlaceOfBusinessMakingSupplies"
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "isFixedPlaceOfAgentInCanadaMakingSupplies"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isIndependentBrokerOrCommissionAgent"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -636,7 +1004,21 @@
   "quote": "property means any property, whether real or personal, movable or immovable, tangible or intangible, corporeal or incorporeal, and includes a right or interest of any kind, a share and a chose in action, but does not include money;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isPropertyAnyKind"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isMoney"
+    ]
+   ]
+  ]
  },
  {
   "id": "ETA-123-PROVINCE",
@@ -739,6 +1121,80 @@
    "ETA-123-CONSIDERATION",
    "ETA-123-RECIPIENT",
    "ETA-123-EXCLUSIVE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "acquiredExclusivelyForConvention"
+      ],
+      [
+       "not",
+       [
+        "and",
+        [
+         "fact",
+         "isTransportationService"
+        ],
+        [
+         "not",
+         [
+          "fact",
+          "isCharteredAttendeeShuttle"
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isEntertainment"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "and",
+      [
+       "fact",
+       "isFoodBeverageOrCatering"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "appliedForS167_2_1OrS252_4"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "suppliedForSeparateConsiderationFromAdmission"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "acquiredExclusivelyForConventionPromotion"
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -781,6 +1237,65 @@
    "ETA-123-PROPERTY",
    "ETA-123-REAL-PROPERTY",
    "ETA-123-SALE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "or",
+       [
+        "fact",
+        "isResComplexLimbA"
+       ],
+       [
+        "fact",
+        "isResComplexLimbB"
+       ]
+      ],
+      [
+       "fact",
+       "isResComplexLimbC"
+      ]
+     ],
+     [
+      "fact",
+      "isResComplexLimbD"
+     ]
+    ],
+    [
+     "fact",
+     "isResComplexLimbE"
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isHotelMotelOrSimilarPremises"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "isResComplexLimbC"
+       ]
+      ]
+     ],
+     [
+      "leaseDaysLt",
+      60
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -867,6 +1382,40 @@
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLY",
    "ETA-123-PERSON"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isAnythingSupplied"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isPropertyAnyKind"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isMoney"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isEmployeeServiceToEmployer"
+    ]
+   ]
   ]
  },
  {
@@ -998,6 +1547,55 @@
    "ETA-123-NEW-HVAT-SYSTEM",
    "ETA-123-PRESCRIBED",
    "ETA-SCH8"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isParticipatingProvince"
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "hasPrescribedRateForProvince"
+      ],
+      [
+       "or",
+       [
+        "fact",
+        "hasHarmonizationAgreement"
+       ],
+       [
+        "fact",
+        "isOffshoreArea"
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "usesPrescribedRate"
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "fact",
+       "hasPrescribedRateForProvince"
+      ]
+     ],
+     [
+      "fact",
+      "usesSchedule8Rate"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -1152,6 +1750,37 @@
    "ETA-123-NS-OFFSHORE",
    "ETA-123-NL-OFFSHORE",
    "ETA-123-OFFSHORE-ACTIVITY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isInSchedule8ProvinceOrArea"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "hasPrescribedRateForProvince"
+     ]
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     [
+      "fact",
+      "isOffshoreArea"
+     ]
+    ],
+    [
+     "fact",
+     "offshoreActivitiesCarriedOn"
+    ]
+   ]
   ]
  },
  {
@@ -1206,6 +1835,87 @@
    "ETA-142-3",
    "ETA-123-PROPERTY",
    "ETA-123-2-CANADA"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "or",
+       [
+        "and",
+        [
+         "fact",
+         "isSaleOfTpp"
+        ],
+        [
+         "fact",
+         "tppDeliveredOrMadeAvailableInCanada"
+        ]
+       ],
+       [
+        "and",
+        [
+         "fact",
+         "isNonSaleTppSupply"
+        ],
+        [
+         "fact",
+         "tppPossessionOrUseInCanada"
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "fact",
+        "isIppSupply"
+       ],
+       [
+        "or",
+        [
+         "fact",
+         "ippMayBeUsedInCanada"
+        ],
+        [
+         "fact",
+         "ippRelatesToCanadianPropertyOrService"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "fact",
+       "isRealPropertyOrRealPropService"
+      ],
+      [
+       "fact",
+       "realPropertySituatedInCanada"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "isPrescribedServiceS142_1f"
+    ]
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "isOtherService"
+    ],
+    [
+     "fact",
+     "servicePerformedInWholeOrPartInCanada"
+    ]
+   ]
   ]
  },
  {
@@ -1246,6 +1956,87 @@
    "ETA-142-3",
    "ETA-123-PROPERTY",
    "ETA-123-2-CANADA"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "or",
+       [
+        "and",
+        [
+         "fact",
+         "isSaleOfTpp"
+        ],
+        [
+         "fact",
+         "tppDeliveredOrMadeAvailableOutsideCanada"
+        ]
+       ],
+       [
+        "and",
+        [
+         "fact",
+         "isNonSaleTppSupply"
+        ],
+        [
+         "fact",
+         "tppPossessionOrUseOutsideCanada"
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "fact",
+        "isIppSupply"
+       ],
+       [
+        "or",
+        [
+         "fact",
+         "ippMayNotBeUsedInCanada"
+        ],
+        [
+         "fact",
+         "ippRelatesToForeignPropertyOrService"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "fact",
+       "isRealPropertyOrRealPropService"
+      ],
+      [
+       "fact",
+       "realPropertySituatedOutsideCanada"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "isPrescribedServiceS142_2f"
+    ]
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "isOtherService"
+    ],
+    [
+     "fact",
+     "servicePerformedWhollyOutsideCanada"
+    ]
+   ]
   ]
  },
  {
@@ -1283,6 +2074,17 @@
    "ETA-123-PERSONAL-PROPERTY",
    "ETA-123-REAL-PROPERTY",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "fact",
+    "isFloatingHome"
+   ],
+   [
+    "fact",
+    "isMobileHomeNotAffixedToLand"
+   ]
   ]
  },
  {
@@ -1326,6 +2128,50 @@
    "ETA-123-PLACE-OF-AMUSEMENT",
    "ETA-123-2-CANADA",
    "ETA-142-1"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isPersonalPropertyOrServiceMadeInCanadaByNonResident"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "madeInCourseOfBusinessCarriedOnInCanada"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "supplierRegisteredUnderSubdivDAtSupplyTime"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isQualifyingTppSupplyS211_1AndRequiredRegS211_22"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isAdmissionNotAcquiredFromAnotherPerson"
+    ]
+   ]
   ]
  },
  {
@@ -1374,6 +2220,27 @@
    "ETA-123-2-CANADA",
    "ETA-142-1",
    "ETA-143-1"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "supplyMadeInCanada"
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "supplyMadeInProvinceUnderSch9"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "supplyMadeInAnyParticipatingProvince"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -1480,6 +2347,10 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-RECIPIENT"
+  ],
+  "etaPosCond": [
+   "fact",
+   "agreementEnteredPropertyNeverDeliveredOrServiceNeverPerformed"
   ]
  },
  {
@@ -1511,6 +2382,17 @@
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLIER",
    "ETA-123-RECIPIENT"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "sch9RefersToOrdinaryLocationOfProperty"
+   ],
+   [
+    "fact",
+    "supplierAndRecipientAgreeOnOrdinaryLocation"
+   ]
   ]
  },
  {
@@ -1570,6 +2452,17 @@
    "ETA-SCH9-P1-3",
    "ETA-SCH9-P2-3",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isSaleOfTpp"
+   ],
+   [
+    "fact",
+    "tppDeliveredOrMadeAvailableInProvince"
+   ]
   ]
  },
  {
@@ -1608,6 +2501,65 @@
    "ETA-SCH9-P1-4",
    "ETA-SCH9-P2-3",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isNonSaleTppSupply"
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "leaseMonthsLe",
+      3
+     ],
+     [
+      "fact",
+      "tppDeliveredOrMadeAvailableInProvince"
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "leaseMonthsLe",
+       3
+      ]
+     ],
+     [
+      "or",
+      [
+       "and",
+       [
+        "fact",
+        "isSpecifiedMotorVehicle"
+       ],
+       [
+        "fact",
+        "motorVehicleRegRequiredInProvince"
+       ]
+      ],
+      [
+       "and",
+       [
+        "not",
+        [
+         "fact",
+         "isSpecifiedMotorVehicle"
+        ]
+       ],
+       [
+        "fact",
+        "propertyOrdinaryLocationInProvince"
+       ]
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -1646,6 +2598,17 @@
    "ETA-123-SUPPLIER",
    "ETA-123-RECIPIENT",
    "ETA-123-CARRIER"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "fact",
+    "shippedOrTransferredToCarrierForProvinceDestination"
+   ],
+   [
+    "fact",
+    "sentByMailOrCourierToProvinceAddress"
+   ]
   ]
  },
  {
@@ -1678,6 +2641,31 @@
    "ETA-SCH9-P1-2",
    "ETA-SCH9-P2-2",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isNonSaleTppSupply"
+     ],
+     [
+      "leaseMonthsLe",
+      3
+     ]
+    ],
+    [
+     "fact",
+     "s136_1_1aDeemsMultipleSupplies"
+    ]
+   ],
+   [
+    "fact",
+    "absentS136_1_1aSupplyMadeInProvince"
+   ]
   ]
  },
  {
@@ -1725,6 +2713,72 @@
    "ETA-SCH9-P1-4",
    "ETA-SCH9-P3-1",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isIppSupply"
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "fact",
+      "ippRelatesToRealPropTppOrServices"
+     ],
+     [
+      "or",
+      [
+       "fact",
+       "allOrSubstAllCanadianSubjectInProvince"
+      ],
+      [
+       "and",
+       [
+        "fact",
+        "placeOfNegotiationInProvince"
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "allOrSubstAllSubjectOutsideProvince"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "fact",
+       "ippRelatesToRealPropTppOrServices"
+      ]
+     ],
+     [
+      "or",
+      [
+       "fact",
+       "allOrSubstAllCanadianRightsUsableOnlyInProvince"
+      ],
+      [
+       "and",
+       [
+        "fact",
+        "placeOfNegotiationInProvince"
+       ],
+       [
+        "fact",
+        "ippUsableOtherwiseThanExclusivelyOutsideProvince"
+       ]
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -1763,6 +2817,78 @@
    "ETA-SCH9-P1-4",
    "ETA-SCH9-P3-1",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isIppSupply"
+     ],
+     [
+      "fact",
+      "notCapturedBySch9PriorSection2"
+     ]
+    ],
+    [
+     "fact",
+     "canadianSubjectPrimarilyInParticipatingProvinces"
+    ]
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "fact",
+      "ippRelatesToRealPropTppOrServices"
+     ],
+     [
+      "or",
+      [
+       "not",
+       [
+        "fact",
+        "placeOfNegotiationOutsideCanada"
+       ]
+      ],
+      [
+       "fact",
+       "allOrSubstAllSubjectInCanada"
+      ]
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "fact",
+       "ippRelatesToRealPropTppOrServices"
+      ]
+     ],
+     [
+      "or",
+      [
+       "not",
+       [
+        "fact",
+        "placeOfNegotiationOutsideCanada"
+       ]
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "ippUsableOtherwiseThanExclusivelyInCanada"
+       ]
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -1785,6 +2911,10 @@
    "ETA-123-PROVINCE",
    "ETA-SCH9-P1-2",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "fact",
+   "realPropertySituatedInProvince"
   ]
  },
  {
@@ -1811,6 +2941,27 @@
    "ETA-SCH9-P1-1-PON",
    "ETA-SCH9-P1-2",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "fact",
+    "allOrSubstAllCanadianRealPropInProvince"
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "placeOfNegotiationInProvince"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "allOrSubstAllRealPropOutsideProvince"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -1846,6 +2997,37 @@
    "ETA-SCH9-P1-1-PON",
    "ETA-SCH9-P1-2",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "notCapturedBySch9PriorSection2"
+    ],
+    [
+     "fact",
+     "canadianRealPropPrimarilyInParticipatingProvinces"
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "placeOfNegotiationOutsideCanada"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "allOrSubstAllRealPropInCanada"
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -1972,6 +3154,27 @@
    "ETA-SCH9-P5-1",
    "ETA-SCH9-P1-1-PON",
    "ETA-SCH9-P1-3"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "fact",
+    "allOrSubstAllCanadianServiceInProvince"
+   ],
+   [
+    "and",
+    [
+     "fact",
+     "placeOfNegotiationInProvince"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "allOrSubstAllServiceOutsideProvince"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -2006,6 +3209,37 @@
    "ETA-SCH9-P5-1",
    "ETA-SCH9-P1-1-PON",
    "ETA-SCH9-P1-3"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "notCapturedBySch9PriorSection2"
+    ],
+    [
+     "fact",
+     "canadianServicePrimarilyInParticipatingProvinces"
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "placeOfNegotiationOutsideCanada"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "allOrSubstAllServiceInCanada"
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -2110,6 +3344,41 @@
    "ETA-SCH9-P6-1-CJ",
    "ETA-SCH9-P6-1-ORIGIN",
    "ETA-SCH9-P6-1-TERM"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isSch6P7S1Stopover"
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "isPlaceOutsideCanada"
+       ],
+       [
+        "fact",
+        "isNonAirContinuousJourneyOfIndivOrGroup"
+       ]
+      ],
+      [
+       "fact",
+       "originAndTerminationInCanada"
+      ]
+     ],
+     [
+      "foreignStayHoursLt",
+      24
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -2153,6 +3422,48 @@
    "ETA-SCH9-P6-1-TERM",
    "ETA-SCH9-P6-1-STOPOVER",
    "ETA-SCH9-P1-1-PON"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isPassengerTransportInContinuousJourney"
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "firstTicketSpecifiesOrigin"
+      ],
+      [
+       "fact",
+       "originInProvince"
+      ]
+     ],
+     [
+      "fact",
+      "terminationAndAllStopoversInCanada"
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "fact",
+       "firstTicketSpecifiesOrigin"
+      ]
+     ],
+     [
+      "fact",
+      "placeOfNegotiationInProvince"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -2180,6 +3491,17 @@
    "ETA-123-PARTICIPATING-PROV",
    "ETA-SCH9-P6-1-LEG",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isOnBoardTppSaleOrNonPassengerServiceToIndiv"
+   ],
+   [
+    "fact",
+    "transferredOrWhollyPerformedOnParticipatingToParticipatingLeg"
+   ]
   ]
  },
  {
@@ -2203,6 +3525,24 @@
    "ETA-123-INDIVIDUAL",
    "ETA-123-PROVINCE",
    "ETA-SCH9-P6-2"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "suppliedBySamePersonWithPassengerTransport"
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "isBaggageTransportService"
+    ],
+    [
+     "fact",
+     "isUnaccompaniedChildSupervisionService"
+    ]
+   ]
   ]
  },
  {
@@ -2225,6 +3565,10 @@
    "ETA-123-PERSON",
    "ETA-123-PROVINCE",
    "ETA-SCH9-P6-2"
+  ],
+  "etaPosCond": [
+   "fact",
+   "isTicketingOrReservationServiceBySamePassengerSupplier"
   ]
  },
  {
@@ -2269,6 +3613,10 @@
    "ETA-SCH9-P6-1-FTS",
    "ETA-SCH9-P6-1-DEST",
    "ETA-123-SERVICE"
+  ],
+  "etaPosCond": [
+   "fact",
+   "freightDestinationInProvince"
   ]
  },
  {
@@ -2326,6 +3674,27 @@
    "ETA-123-SUPPLIER",
    "ETA-123-RECIPIENT",
    "ETA-SCH9-P2-3"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isCanadaPostAuthorizedStampOrPrepaidItem"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "bearsBusinessReplyIndicia"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "deliveredInProvinceToRecipient"
+   ]
   ]
  },
  {
@@ -2357,6 +3726,64 @@
    "ETA-123-SERVICE",
    "ETA-123-CONSIDERATION",
    "ETA-123-PARTICIPATING-PROV"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "isCanadaPostAuthorizedStampOrPrepaidItem"
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "bearsBusinessReplyIndicia"
+        ]
+       ]
+      ],
+      [
+       "fact",
+       "deliveredInProvinceToRecipient"
+      ]
+     ],
+     [
+      "fact",
+      "usedAsEvidenceOfPostageForMailDelivery"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "madePursuantToBillOfLading"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "mailConsiderationCentsGe",
+      500
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "mailDestinationInParticipatingProvince"
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -2380,6 +3807,20 @@
    "ETA-123-RECIPIENT",
    "ETA-123-AMOUNT",
    "ETA-SCH9-P1-4"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isCanadaPostMeterImpressionMailService"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "madePursuantToBillOfLading"
+    ]
+   ]
   ]
  },
  {
@@ -2402,6 +3843,20 @@
    "ETA-123-PROVINCE",
    "ETA-123-RECIPIENT",
    "ETA-SCH9-P7-1-IMPRINT"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isCanadaPostPermitImprintMailService"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "madePursuantToBillOfLading"
+    ]
+   ]
   ]
  },
  {
@@ -2430,6 +3885,34 @@
    "ETA-123-BUSINESS",
    "ETA-SCH9-P1-4",
    "ETA-123-SERVICE"
+  ],
+  "etaPosCond": [
+   "or",
+   [
+    "and",
+    [
+     "fact",
+     "considerationChargedToRecipientTelecomFacilityAccount"
+    ],
+    [
+     "fact",
+     "allAccountTelecomFacilitiesOrdinarilyInProvince"
+    ]
+   ],
+   [
+    "and",
+    [
+     "not",
+     [
+      "fact",
+      "considerationChargedToRecipientTelecomFacilityAccount"
+     ]
+    ],
+    [
+     "fact",
+     "initiatingTelecomFacilityInProvince"
+    ]
+   ]
   ]
  },
  {
@@ -2466,6 +3949,96 @@
    "ETA-SCH9-P8-3",
    "ETA-SCH9-P1-4",
    "ETA-123-SERVICE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "isSoleAccessTelecomChannelS3"
+    ]
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "fact",
+      "isMakingTelecomFacilitiesAvailable"
+     ],
+     [
+      "or",
+      [
+       "fact",
+       "allTelecomFacilitiesOrdinarilyInProvince"
+      ],
+      [
+       "fact",
+       "invoiceSentToAddressInProvince"
+      ]
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "fact",
+       "isMakingTelecomFacilitiesAvailable"
+      ]
+     ],
+     [
+      "or",
+      [
+       "or",
+       [
+        "and",
+        [
+         "fact",
+         "telecomEmittedInProvince"
+        ],
+        [
+         "fact",
+         "telecomReceivedInProvince"
+        ]
+       ],
+       [
+        "and",
+        [
+         "or",
+         [
+          "fact",
+          "telecomEmittedInProvince"
+         ],
+         [
+          "fact",
+          "telecomReceivedInProvince"
+         ]
+        ],
+        [
+         "fact",
+         "billingLocationInProvince"
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "fact",
+        "telecomEmittedInProvince"
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "billingLocationInEmittedOrReceivedProvince"
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -2927,6 +4500,17 @@
    "ETA-142-1",
    "ETA-143-1",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isTaxableSupply"
+   ],
+   [
+    "fact",
+    "supplyMadeInCanada"
+   ]
   ]
  },
  {
@@ -2970,6 +4554,17 @@
    "ETA-144.1",
    "ETA-SCH8",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isTaxableSupply"
+   ],
+   [
+    "fact",
+    "supplyMadeInAnyParticipatingProvince"
+   ]
   ]
  },
  {
@@ -3014,6 +4609,17 @@
    "ETA-123-ZERO-RATED",
    "ETA-123-SUPPLY",
    "ETA-123-TAX"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isTaxableSupply"
+   ],
+   [
+    "fact",
+    "isZeroRatedSupplySch6"
+   ]
   ]
  },
  {
@@ -3048,6 +4654,30 @@
    "ETA-123-SUPPLIER",
    "ETA-123-OFFSHORE-ACTIVITY",
    "ETA-123-RECIPIENT"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "supplyMadeInNsOrNlOffshoreArea"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "supplierMakesSupplyInOffshoreActivity"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "recipientAcquiresForOffshoreActivity"
+    ]
+   ]
   ]
  },
  {
@@ -3095,6 +4725,17 @@
    "ETA-123-AMOUNT",
    "ETA-123-TAX",
    "ETA-123-SERVICE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "telecomPaidByCoinsInPayphone"
+   ],
+   [
+    "depositCentsLe",
+    25
+   ]
   ]
  },
  {
@@ -3180,6 +4821,20 @@
    "ETA-123-TAX",
    "ETA-123-TAX-RATE",
    "ETA-123-SERVICE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "telecomPaidByCoinsInPayphone"
+   ],
+   [
+    "not",
+    [
+     "depositCentsLe",
+     25
+    ]
+   ]
   ]
  },
  {
@@ -3229,6 +4884,24 @@
    "ETA-123-TAX",
    "ETA-165.1-3",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "tppOrServicePaidBySingleCoinInMechanicalDevice"
+    ],
+    [
+     "maxCoinCentsLe",
+     25
+    ]
+   ],
+   [
+    "fact",
+    "tppDispensedOrServiceRenderedByDevice"
+   ]
   ]
  },
  {
@@ -3287,6 +4960,17 @@
    "ETA-123-INVOICE",
    "ETA-123-TAX",
    "ETA-123-CONSIDERATION"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "multipleTaxableSuppliesInOneInvoiceOrAgreement"
+   ],
+   [
+    "fact",
+    "taxImposedAtSameRateOrRates"
+   ]
   ]
  },
  {
@@ -3329,6 +5013,10 @@
    "ETA-123-SUPPLY",
    "ETA-123-INVOICE",
    "ETA-123-AMOUNT"
+  ],
+  "etaPosCond": [
+   "fact",
+   "div2TaxIncludesFractionOfCent"
   ]
  },
  {
@@ -3376,6 +5064,47 @@
    "ETA-123-DESIG-MUNI-PROP",
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isTaxableSupply"
+      ],
+      [
+       "fact",
+       "considerationDueOrPaidWhileSmallSupplierNonRegistrant"
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isTaxableSaleOfRealProperty"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isMunicipalityCapitalPersonalPropertySale"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isDesignatedMunicipalityCapitalDesigMuniPropSale"
+    ]
+   ]
   ]
  },
  {
@@ -3410,6 +5139,17 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-CONSIDERATION"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isSupplyOfBusinessOrPartEstablishedOrAcquired"
+   ],
+   [
+    "fact",
+    "recipientAcquiresAllOrSubstAllNecessaryProperty"
+   ]
   ]
  },
  {
@@ -3439,6 +5179,44 @@
    "ETA-123-PERSON",
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isSupplyOfBusinessOrPartEstablishedOrAcquired"
+     ],
+     [
+      "fact",
+      "recipientAcquiresAllOrSubstAllNecessaryProperty"
+     ]
+    ],
+    [
+     "not",
+     [
+      "and",
+      [
+       "fact",
+       "supplierIsRegistrant"
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "recipientIsRegistrant"
+       ]
+      ]
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "jointElectionInPrescribedFormS167_1"
+   ]
   ]
  },
  {
@@ -3505,6 +5283,67 @@
    "ETA-123-REAL-PROPERTY",
    "ETA-123-CAPITAL-PROPERTY",
    "ETA-123-COMMERCIAL-ACTIVITY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "jointElectionInPrescribedFormS167_1"
+      ],
+      [
+       "or",
+       [
+        "not",
+        [
+         "fact",
+         "recipientIsRegistrant"
+        ]
+       ],
+       [
+        "fact",
+        "s167ElectionFiledTimelyOrByMinisterDay"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isTaxableServiceRenderedBySupplier"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isTaxableLeaseLicenceArrangement"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "not",
+      [
+       "fact",
+       "recipientIsRegistrant"
+      ]
+     ],
+     [
+      "fact",
+      "isTaxableSaleOfRealProperty"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -3555,6 +5394,31 @@
    "ETA-123-COMMERCIAL-ACTIVITY",
    "ETA-123-EXCLUSIVE",
    "ETA-123-TAX"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "deceasedHeldPropertyForBusinessImmediatelyBeforeDeath"
+     ],
+     [
+      "fact",
+      "estateSuppliesUnderWillOrSuccessionToIndivRegistrant"
+     ]
+    ],
+    [
+     "fact",
+     "beneficiaryReceivesForCommercialActivities"
+    ]
+   ],
+   [
+    "fact",
+    "estateAndBeneficiaryJointlyElectS167_2"
+   ]
   ]
  },
  {
@@ -3597,6 +5461,24 @@
    "ETA-123-PROPERTY",
    "ETA-123-CONSIDERATION",
    "ETA-123-TAX"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isSupplyOfBusinessOrPartEstablishedOrAcquired"
+    ],
+    [
+     "fact",
+     "recipientAcquiresAllOrSubstAllNecessaryProperty"
+    ]
+   ],
+   [
+    "fact",
+    "considerationPartAttributableToGoodwill"
+   ]
   ]
  },
  {
@@ -3664,6 +5546,96 @@
    "ETA-167.11-1-AFB",
    "ETA-167.11-1-FBB",
    "ETA-123-PERSON"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "and",
+        [
+         "and",
+         [
+          "fact",
+          "supplyMadeInCanadaUnderAgreement"
+         ],
+         [
+          "not",
+          [
+           "and",
+           [
+            "fact",
+            "supplierIsRegistrant"
+           ],
+           [
+            "not",
+            [
+             "fact",
+             "recipientIsRegistrant"
+            ]
+           ]
+          ]
+         ]
+        ],
+        [
+         "fact",
+         "madeByCanadianResidentCorpRelatedToRecipient"
+        ]
+       ],
+       [
+        "supplyDateGt",
+        19990627
+       ]
+      ],
+      [
+       "or",
+       [
+        "and",
+        [
+         "fact",
+         "bankActS534OrderMadeInPostAssentYear"
+        ],
+        [
+         "fact",
+         "supplyMadeBeforeOneYearAfterS534Order"
+        ]
+       ],
+       [
+        "and",
+        [
+         "not",
+         [
+          "fact",
+          "bankActS534OrderMadeInPostAssentYear"
+         ]
+        ],
+        [
+         "fact",
+         "supplyMadeBeforeOneYearAfterRoyalAssent"
+        ]
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "recipientIsNonResident"
+     ]
+    ],
+    [
+     "fact",
+     "recipientIsOrAppliedToBeAuthorizedForeignBank"
+    ]
+   ],
+   [
+    "fact",
+    "acquiredForEstablishingForeignBankBranchInCanada"
+   ]
   ]
  },
  {
@@ -3713,6 +5685,10 @@
    "ETA-123-CONSIDERATION",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-PERSONAL-PROPERTY"
+  ],
+  "etaPosCond": [
+   "fact",
+   "jointElectionInAccordanceWithS167_11_7"
   ]
  },
  {
@@ -3777,6 +5753,97 @@
    "ETA-123-CAPITAL-PROPERTY",
    "ETA-123-COMMERCIAL-ACTIVITY",
    "ETA-167-1A"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "and",
+        [
+         "fact",
+         "jointElectionUnderS167_11_2"
+        ],
+        [
+         "not",
+         [
+          "fact",
+          "isTaxableServiceRenderedBySupplier"
+         ]
+        ]
+       ],
+       [
+        "not",
+        [
+         "and",
+         [
+          "fact",
+          "isTaxableService"
+         ],
+         [
+          "not",
+          [
+           "fact",
+           "s167_1aAppliesToQualifyingSupply"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "isTaxableLeaseLicenceArrangement"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "and",
+       [
+        "not",
+        [
+         "fact",
+         "recipientIsRegistrant"
+        ]
+       ],
+       [
+        "fact",
+        "isTaxableSaleOfRealProperty"
+       ]
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "previouslyRelievedUnderS167_11_3"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "isTaxableNonCapitalIpp"
+     ],
+     [
+      "ippCommercialUseDropGt",
+      10
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -3814,6 +5881,31 @@
    "ETA-123-CAPITAL-PROPERTY",
    "ETA-123-COMMERCIAL-ACTIVITY",
    "ETA-123-EXCLUSIVE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "jointElectionUnderS167_11_2"
+     ],
+     [
+      "fact",
+      "taxWouldHaveBeenPayableAbsentS167_11_3"
+     ]
+    ],
+    [
+     "fact",
+     "propertyWasCapitalPropertyOfSupplier"
+    ]
+   ],
+   [
+    "fact",
+    "acquiredAsCapitalPropertyOfRecipient"
+   ]
   ]
  },
  {
@@ -3851,6 +5943,34 @@
    "ETA-123-CAPITAL-PROPERTY",
    "ETA-123-COMMERCIAL-ACTIVITY",
    "ETA-123-EXCLUSIVE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "jointElectionUnderS167_11_2"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "taxWouldHaveBeenPayableAbsentS167_11_3"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "propertyWasCapitalPropertyOfSupplier"
+    ]
+   ],
+   [
+    "fact",
+    "acquiredAsCapitalPropertyOfRecipient"
+   ]
   ]
  },
  {
@@ -3887,6 +6007,24 @@
    "ETA-123-PROPERTY",
    "ETA-123-CAPITAL-PROPERTY",
    "ETA-123-COMMERCIAL-ACTIVITY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "jointElectionUnderS167_11_2"
+    ],
+    [
+     "fact",
+     "propertyUsedBySupplierOtherwiseThanAsCapital"
+    ]
+   ],
+   [
+    "fact",
+    "taxWouldHaveBeenPayableAbsentS167_11_3"
+   ]
   ]
  },
  {
@@ -3927,6 +6065,45 @@
    "ETA-123-TAX",
    "ETA-123-PARTICIPATING-PROV",
    "ETA-123-PERSON"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "jointElectionUnderS167_11_2"
+     ],
+     [
+      "fact",
+      "propertyWasCapitalPropertyOfSupplier"
+     ]
+    ],
+    [
+     "fact",
+     "noTaxPayableByReasonOfS167_11_3"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "fact",
+      "lastAcquisitionWasQualifyingSupply"
+     ],
+     [
+      "fact",
+      "lastSupplyWasQualifyingSupply"
+     ]
+    ],
+    [
+     "fact",
+     "priorActionInSupplierPeriodBeforeQualifyingSupply"
+    ]
+   ]
   ]
  },
  {
@@ -4002,6 +6179,31 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "jointElectionUnderS167_11_2"
+     ],
+     [
+      "supplyDateLt",
+      20051117
+     ]
+    ],
+    [
+     "fact",
+     "taxPaidDespiteS167_11_3Relief"
+    ]
+   ],
+   [
+    "fact",
+    "deductionTakenInFilingReportingPeriod"
+   ]
   ]
  },
  {
@@ -4045,6 +6247,24 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-TAX"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "jointElectionUnderS167_11_2"
+    ],
+    [
+     "fact",
+     "assessmentSolelyForElectedQualifyingSupply"
+    ]
+   ],
+   [
+    "fact",
+    "assessmentWithin4YearsOfLaterOfFilingOrSupply"
+   ]
   ]
  },
  {
@@ -4101,6 +6321,72 @@
    "ETA-123-SUPPLY",
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "filedInPrescribedFormAndInfoS167_11_7"
+     ],
+     [
+      "or",
+      [
+       "or",
+       [
+        "or",
+        [
+         "and",
+         [
+          "fact",
+          "recipientIsRegistrant"
+         ],
+         [
+          "fact",
+          "filedByRegistrantReturnDueDate"
+         ]
+        ],
+        [
+         "and",
+         [
+          "not",
+          [
+           "fact",
+           "recipientIsRegistrant"
+          ]
+         ],
+         [
+          "fact",
+          "filedWithinOneMonthOfPeriodEnd"
+         ]
+        ]
+       ],
+       [
+        "fact",
+        "filedWithinOneYearOfRoyalAssent"
+       ]
+      ],
+      [
+       "fact",
+       "filedByMinisterDeterminedDay"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "supplyMadeWithinOneYearOfFirstElectedQualifyingSupply"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "recipientMadeS167_1_1ElectionOnOrBeforeFilingDay"
+    ]
+   ]
   ]
  },
  {
@@ -4166,6 +6452,10 @@
    "ETA-123-PROPERTY",
    "ETA-123-SERVICE",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "fact",
+   "sponsorSuppliesConventionAdmissionToNonResident"
   ]
  },
  {
@@ -4213,6 +6503,10 @@
    "ETA-123-TAX",
    "ETA-123-RELATED-CONV",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "fact",
+   "sponsorLeasesRealPropToNonResidentExclForConventionPromo"
   ]
  },
  {
@@ -4264,6 +6558,17 @@
    "ETA-123-TAX",
    "ETA-168-9",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isTaxableSupply"
+   ],
+   [
+    "fact",
+    "considerationPaidOrDueOnMoreThanOneDay"
+   ]
   ]
  },
  {
@@ -4320,6 +6625,87 @@
    "ETA-123-PERSON",
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isTaxableSupply"
+    ],
+    [
+     "fact",
+     "considerationNotPaidOrDueByEndOfFollowingMonth"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "and",
+       [
+        "fact",
+        "isStandardTppSale"
+       ],
+       [
+        "fact",
+        "tppOwnershipOrPossessionTransferred"
+       ]
+      ],
+      [
+       "and",
+       [
+        "fact",
+        "isApprovalOrConsignmentTppSale"
+       ],
+       [
+        "or",
+        [
+         "fact",
+         "recipientAcquiredOwnership"
+        ],
+        [
+         "fact",
+         "recipientSuppliedToThirdParty"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "fact",
+       "isWrittenConstructionAgreementRealProperty"
+      ],
+      [
+       "fact",
+       "workSubstantiallyCompleted"
+      ]
+     ]
+    ],
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isWrittenConstructionAgreementShipOrVessel"
+      ],
+      [
+       "vesselDurationMonthsGt",
+       3
+      ]
+     ],
+     [
+      "fact",
+      "workSubstantiallyCompleted"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -4351,6 +6737,17 @@
    "ETA-123-RECIPIENT",
    "ETA-123-SUPPLIER",
    "ETA-123-INVOICE"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isContinuousConduitUtilitySupply"
+   ],
+   [
+    "fact",
+    "supplierInvoicesPeriodically"
+   ]
   ]
  },
  {
@@ -4399,6 +6796,69 @@
    "ETA-168-8",
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "isTaxableSaleOfRealProperty"
+   ],
+   [
+    "or",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "isResidentialCondoUnit"
+       ],
+       [
+        "fact",
+        "possessionTransferredBeforeCondoReg"
+       ]
+      ],
+      [
+       "possessionYearGt",
+       1990
+      ]
+     ],
+     [
+      "fact",
+      "timingIsOwnershipOr60DaysPostReg"
+     ]
+    ],
+    [
+     "and",
+     [
+      "not",
+      [
+       "and",
+       [
+        "and",
+        [
+         "fact",
+         "isResidentialCondoUnit"
+        ],
+        [
+         "fact",
+         "possessionTransferredBeforeCondoReg"
+        ]
+       ],
+       [
+        "possessionYearGt",
+        1990
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "timingIsOwnershipOrPossession"
+     ]
+    ]
+   ]
   ]
  },
  {
@@ -4435,6 +6895,17 @@
    "ETA-123-CONSIDERATION",
    "ETA-123-TAXABLE-SUPPLY",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "fact",
+    "taxPayableUnderS168_3OrS168_5"
+   ],
+   [
+    "fact",
+    "considerationValueNotAscertainableOnDay"
+   ]
   ]
  },
  {
@@ -4495,6 +6966,31 @@
    "ETA-123-TAX",
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isTaxableSupply"
+    ],
+    [
+     "fact",
+     "recipientRetainsPartPendingFullPerformance"
+    ]
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "retainedPursuantToFederalOrProvincialAct"
+    ],
+    [
+     "fact",
+     "retainedPursuantToWrittenRealPropOrVesselConstructionAgmt"
+    ]
+   ]
   ]
  },
  {
@@ -4533,6 +7029,10 @@
    "ETA-123-REAL-PROPERTY",
    "ETA-123-CONSIDERATION",
    "ETA-123-PROPERTY"
+  ],
+  "etaPosCond": [
+   "fact",
+   "isCombinedSupplyUnallocatedConsideration"
   ]
  },
  {
@@ -4553,6 +7053,10 @@
    "ETA-123-SUPPLY",
    "ETA-123-CONSIDERATION",
    "ETA-123-SUPPLIER"
+  ],
+  "etaPosCond": [
+   "fact",
+   "isDepositOtherThanS137ContainerDeposit"
   ]
  },
  {
@@ -4613,6 +7117,78 @@
    "ETA-123-RES-COMPLEX",
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "not",
+     [
+      "fact",
+      "isPrescribedSupplier"
+     ]
+    ],
+    [
+     "fact",
+     "isTaxableSaleOfRealProperty"
+    ]
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "fact",
+       "supplierNonResidentOrS132_2Only"
+      ],
+      [
+       "and",
+       [
+        "fact",
+        "recipientRegisteredUnderSubdivD"
+       ],
+       [
+        "or",
+        [
+         "not",
+         [
+          "fact",
+          "recipientIsIndividual"
+         ]
+        ],
+        [
+         "and",
+         [
+          "not",
+          [
+           "fact",
+           "isResidentialComplex"
+          ]
+         ],
+         [
+          "not",
+          [
+           "fact",
+           "isCemeteryOrBurialPlot"
+          ]
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "sch5Part1S2ElectionMade"
+     ]
+    ],
+    [
+     "fact",
+     "isPrescribedRecipient"
+    ]
+   ]
   ]
  },
  {
@@ -4646,6 +7222,20 @@
    "ETA-123-TAX",
    "ETA-123-RECIPIENT",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "isPrescribedSupplier"
+    ]
+   ],
+   [
+    "fact",
+    "isTaxableSupplyOfEmissionAllowance"
+   ]
   ]
  },
  {
@@ -4682,6 +7272,47 @@
    "ETA-221-4-SHIPPER",
    "ETA-123-PROPERTY",
    "ETA-123-SUPPLY"
+  ],
+  "etaPosCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "isCarrierTppTransportService"
+      ],
+      [
+       "fact",
+       "shipperProvidedSch6P7S7Declaration"
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "carrierKnewOrShouldKnowNotForExport"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "carrierKnewOrShouldKnowNotContinuousOutbound"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "carrierKnewOrShouldKnowDiversionToCanada"
+    ]
+   ]
   ]
  },
  {

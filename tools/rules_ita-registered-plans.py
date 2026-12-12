@@ -40,6 +40,45 @@ OKINDS = {
     "exception", "deeming",
 }
 
+FACTS = {
+    "ineligibleIndividual",
+    "filesReturn",
+    "hasCohabitingSpouseOrPartner",
+    "isParentOfResidentChild",
+    "hasEligibleSpouse",
+    "hasEligibleDependant",
+    "mayDeductDisabilityAmount",
+    "spouseMayDeductDisabilityAmount",
+}
+
+
+def c_fact(f):
+    return {"fact": f}
+
+
+def c_resident_throughout():
+    return {"residentThroughout": True}
+
+
+def c_age_at_least(n):
+    return {"ageAtLeast": n}
+
+
+def c_age_below(n):
+    return {"ageBelow": n}
+
+
+def c_and(a, b):
+    return {"and": [a, b]}
+
+
+def c_or(a, b):
+    return {"or": [a, b]}
+
+
+def c_not(a):
+    return {"not": a}
+
 
 def lit(x):
     return {"lit": str(x)}
@@ -83,7 +122,7 @@ def edge(kind, target, words, note=""):
 
 def rule(rid, provision, section, kind, actor, statement, *,
          conditions=(), overrides=(), quote="",
-         formula=None, amounts=(), def_links=()):
+         formula=None, amounts=(), def_links=(), cond=None):
     return {
         "id": rid,
         "provision": provision,
@@ -97,6 +136,7 @@ def rule(rid, provision, section, kind, actor, statement, *,
         "formula": formula,
         "amounts": list(amounts),
         "defLinks": list(def_links),
+        "cond": cond,
     }
 
 
@@ -1222,7 +1262,8 @@ DATA += [
                         excess(var("hbpEligibleAmountsReceivedByYearEnd"),
                                add(var("hbpDesignatedForPrecedingYears"),
                                    var("hbpIncludedForPrecedingYears")))),
-         def_links=["ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-EA", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"]),
+         def_links=["ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-EA", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"],
+         cond=c_fact("filesReturn")),
     rule("ITA-146.01-4", "146.01(4)", "146.01", "duty", "an individual with a taxation year included in a participation period",
          "Subject to subsection (4.1), an individual must include in computing income for a taxation year included in a participation period the amount given by the formula [(A - B - C) / (15 - D)] - E, where A, B, C, D and E are described in the subsection by reference to eligible amounts received, completion dates, amounts designated under subsection (3), earlier inclusions, and a count of taxation years capped at 14. The computation is carried in prose.",
          conditions=[
@@ -1296,7 +1337,8 @@ DATA += [
              "The spouse or common-law partner and the individual's legal representatives jointly elect in writing in the individual's return of income for the year",
          ],
          overrides=[edge("exception", "146.01(6)", "subsection (6) does not apply to the individual", "")],
-         quote="the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual"),
+         quote="the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual",
+         cond=c_fact("filesReturn")),
     rule("ITA-146.01-7-B", "146.01(7)(b)", "146.01", "definition", "a spouse or common-law partner who joins in the election",
          "Where the election under subsection (7) is made, the spouse or common-law partner is deemed to have received a particular eligible amount at the particular time (the time of death) equal to the amount that, but for this subsection, would be determined under subsection (6) in respect of the individual.",
          conditions=["The election described in the chapeau of subsection (7) is made"],
@@ -1456,7 +1498,8 @@ DATA += [
          ],
          quote="An individual may designate a single amount for a taxation year in prescribed form filed with the individual’s return of income for the year if the amount does not exceed the lesser of",
          formula=lesser(var("llpRepaymentsPaid"), var("llpBalanceAtYearEnd")),
-         def_links=["ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-LLPB", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"]),
+         def_links=["ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-LLPB", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"],
+         cond=c_fact("filesReturn")),
     rule("ITA-146.02-4", "146.02(4)", "146.02", "duty", "an individual with a taxation year that begins after 2000",
          "An individual must include in computing income for a particular taxation year that begins after 2000 the amount given by the formula [(A - B - C) / (10 - D)] - E, where A, B, C, D and E are described in the subsection by reference to repayment periods, eligible amounts received, amounts designated under subsection (3), earlier inclusions, and a count of taxation years capped at nine. The computation is carried in prose.",
          conditions=[
@@ -1494,7 +1537,8 @@ DATA += [
              "The spouse or common-law partner and the individual's legal representatives jointly elect in writing in the individual's return of income for the year",
          ],
          overrides=[edge("exception", "146.02(6)", "subsection (6) does not apply to the individual", "")],
-         quote="the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual"),
+         quote="the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual",
+         cond=c_fact("filesReturn")),
     rule("ITA-146.02-7-B", "146.02(7)(b)", "146.02", "definition", "a spouse or common-law partner who joins in the election",
          "Where the election under subsection (7) is made, the spouse or common-law partner is deemed to have received a particular eligible amount at the particular time (the time of death) equal to the amount that, but for this subsection, would be determined under subsection (6) in respect of the individual.",
          conditions=["The election described in the chapeau of subsection (7) is made"],
@@ -4355,6 +4399,53 @@ INTERACTIONS = [
      "amountEq (evalExpr [(\"efaPriorYearExcess\", d 0), (\"efaContributions\", d 0), (\"efaTransfersIn\", d 0), (\"efaCarryforwardAsAdjusted\", d 0), (\"efaPriorDeductionsG\", d 0), (\"efaDesignatedAndIncluded\", d 0), (\"efaPriorInclusionsNotReducing\", d 0)] (ruleFormula rule_ITA_207_01_1_EFA_A)) (d 0) = true"),
 ]
 
+# Stage 4a typed condition evaluation cases (zero string atoms).
+# The 4 lifted rules carry Rule.cond over Taxpayer / TaxpayerFact;
+# the remaining 396 rules (including ITA-146.6-1-QIND, whose point-in-time
+# age-18 test cannot be reduced to ageAtYearEnd without false positives)
+# and all unlifted limbs (prescribed forms, repayment ceilings, death
+# chapeau, surviving-spouse residency immediately before death, and joint
+# written elections) remain marked prose debt for Stage 4b+.
+COND_TAXPAYERS = """
+def evalRuleCond (t : Taxpayer) (r : Rule) : Option Bool :=
+  r.cond.map (evalCond t)
+
+def tpFiler : Taxpayer :=
+  { taxYear := ⟨2025⟩
+    ageAtYearEnd := 35
+    residency := .residentThroughout
+    ineligibleIndividual := false
+    filesReturn := true
+    hasCohabitingSpouseOrPartner := false
+    isParentOfResidentChild := false
+    hasEligibleSpouse := false
+    hasEligibleDependant := false
+    mayDeductDisabilityAmount := false
+    spouseMayDeductDisabilityAmount := false }
+
+def tpNonFiler : Taxpayer :=
+  { tpFiler with filesReturn := false }
+"""
+
+COND_CASES = [
+    ("cond_hbp_repayment_filer",
+     "evalRuleCond tpFiler rule_ITA_146_01_3 = some true"),
+    ("cond_hbp_repayment_non_filer",
+     "evalRuleCond tpNonFiler rule_ITA_146_01_3 = some false"),
+    ("cond_hbp_death_election_filer",
+     "evalRuleCond tpFiler rule_ITA_146_01_7_A = some true"),
+    ("cond_hbp_death_election_non_filer",
+     "evalRuleCond tpNonFiler rule_ITA_146_01_7_A = some false"),
+    ("cond_llp_repayment_filer",
+     "evalRuleCond tpFiler rule_ITA_146_02_3 = some true"),
+    ("cond_llp_repayment_non_filer",
+     "evalRuleCond tpNonFiler rule_ITA_146_02_3 = some false"),
+    ("cond_llp_death_election_filer",
+     "evalRuleCond tpFiler rule_ITA_146_02_7_A = some true"),
+    ("cond_llp_death_election_non_filer",
+     "evalRuleCond tpNonFiler rule_ITA_146_02_7_A = some false"),
+]
+
 
 def strip_tags(s):
     s = re.sub(r"<[^>]+>", " ", s)
@@ -4444,6 +4535,48 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+def render_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"Cond.fact .{v}"
+    if k == "residentThroughout":
+        return "Cond.residentThroughout"
+    if k == "ageAtLeast":
+        return f"Cond.ageAtLeast {v}"
+    if k == "ageBelow":
+        return f"Cond.ageBelow {v}"
+    if k == "not":
+        return f"Cond.not ({render_cond(v)})"
+    a, b = v
+    return f"Cond.{k} ({render_cond(a)}) ({render_cond(b)})"
+
+
+def check_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: unknown TaxpayerFact {v!r}")
+    elif k == "residentThroughout":
+        if v is not True:
+            failures.append(f"{rid}: residentThroughout must be True, got {v!r}")
+    elif k in ("ageAtLeast", "ageBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad age bound {v!r}")
+    elif k == "not":
+        check_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_cond(v[0], rid, failures)
+        check_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cond node {k!r}")
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -4497,7 +4630,11 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("cond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    cond := some ({render_cond(r['cond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     # The id-uniqueness check is proved in three parts. idsUnique
     # compares ids pairwise, and by `decide` over all 400 rules the
@@ -4550,6 +4687,9 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append(COND_TAXPAYERS)
+    for name, stmt in COND_CASES:
+        lines.append(f"theorem {name} : {stmt} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -4601,6 +4741,8 @@ def main():
                 failures.append(f"{r['id']}: defLink {link} is not an encoded definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
+        if r.get("cond") is not None:
+            check_cond(r["cond"], r["id"], failures)
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
@@ -4619,12 +4761,14 @@ def main():
         f.write("\n")
     edges = [o for r in rules for o in r["overrides"]]
     resolved = sum(1 for o in edges if o["targetEncoded"])
+    lifted = sum(1 for r in rules if r.get("cond") is not None)
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
-        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems"
+        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems, "
+        f"{lifted} lifted conditions ({len(COND_CASES)} cond cases)"
     )
-    print("all quote, override-words and section checks pass")
+    print("all quote, override-words, section and cond checks pass")
 
 
 if __name__ == "__main__":

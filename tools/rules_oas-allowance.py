@@ -1669,6 +1669,528 @@ def rule_name(rid):
     return "rule_" + rid.replace("-", "_").replace(".", "_")
 
 
+
+# =====================================================================
+# Track B Lift: typed OasAllowCond predicates for all 94 conditional rules
+# =====================================================================
+def _AF(name): return ("hasFact", name)
+def _AAND(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("and", res, x)
+    return res
+def _AOR(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("or", res, x)
+    return res
+def _ANOT(x): return ("not", x)
+
+OAS_ALLOW_COND = {
+    "OAS-2-CLP": _AAND(
+        _AF("cohabitingInConjugalRelationship"),
+        ("cohabitationMonthsAtLeast", 12),
+    ),
+    "OAS-2-FAQ": ("paymentQuarterIsSpecified",),
+    "OAS-2-SAQ": ("paymentQuarterIsSpecified",),
+    "OAS-2-INC": _AAND(
+        _AF("computedUnderIta"),
+        _AF("adjustedByS2IncomeParagraphs"),
+        _AF("paraCDeductionsLimitedToIncludedAmounts"),
+    ),
+    "OAS-2-INC-B1": ("yyyymmAfter", 202006),
+    "OAS-2-SQF": _AAND(("yyyymmAfter", 199603), _AF("isSpeciallyQualifiedIndividual")),
+    "OAS-2-SQI": _AAND(
+        ("canadaResYearsBelow", 10),
+        _ANOT(_AF("pensionOrAllowancePayableByMarch1996")),
+        _ANOT(_AAND(
+            _AF("pensionOrAllowancePayableByJan2001"),
+            _AF("residedInCanadaAsCitizenOrPrBefore19960307"),
+        )),
+    ),
+    "OAS-19-1": _AAND(
+        _AOR(
+            _AAND(
+                _AF("isSpouseOfPensioner"),
+                _AOR(
+                    _ANOT(_AF("separatedFromPensioner")),
+                    _AAND(("separationDateAfter", 19990630), ("monthsSinceSeparationAtMost", 3)),
+                ),
+            ),
+            _AF("isCommonLawPartnerOfPensioner"),
+            _AAND(
+                _AF("isFormerCommonLawPartnerOfPensioner"),
+                _AF("separatedFromPensioner"),
+                ("separationDateAfter", 19990630),
+                ("monthsSinceSeparationAtMost", 3),
+            ),
+        ),
+        ("ageInRange", 60, 65),
+        ("canadaResYearsAtLeast", 10),
+        _AOR(("canadaResYearsAtLeast", 20), _AF("residentInCanadaDayBeforeApproval")),
+    ),
+    "OAS-19-1.1": _AF("soleReasonForSeparationIsIncarcerationS5_3Or19_6_f"),
+    "OAS-19-1.2": _AF("soleReasonForSeparationIsPensionerIncarceratedS5_3"),
+    "OAS-19-2": _AOR(
+        _AF("citizenOrLegallyResidentDayBeforeApproval"),
+        _AF("citizenOrLegallyResidentDayBeforeCeasingResidence"),
+    ),
+    "OAS-19-4": _ANOT(_AAND(
+        _AF("jointAppOrS30AppMadeForPaymentPeriod"),
+        _AF("paymentApprovedUnderPartIII"),
+    )),
+    "OAS-19-4.01": _AF("pensionerIsIncarceratedS5_3"),
+    "OAS-19-4.1": _AF("appMadeForEarlierPaymentPeriod"),
+    "OAS-19-4.2": _AAND(_AF("requirementWaivedUnderS19_4_1"), _AF("appRequiredForSubsequentMonthsInPeriod")),
+    "OAS-19-4.3A": _AF("requirementWaivedUnderS19_4_1"),
+    "OAS-19-4.3B": _AF("ministerRequiredAppUnderS19_4_3"),
+    "OAS-19-5": _AOR(
+        _AF("personDied"),
+        _AF("becameSpouseOrPartnerOfAnother"),
+        _ANOT(_AF("meetsS19_1Conditions")),
+    ),
+    "OAS-19-6-a": ("monthsBeforeAppOrWaiverAbove", 11),
+    "OAS-19-6-b": _ANOT(_AF("supplementPayableToPensionerForMonth")),
+    "OAS-19-6-c": _AAND(_AF("absentFromCanadaThroughoutMonth"), ("consecutiveAbsenceMonthsAtLeast", 6)),
+    "OAS-19-6-d": _AF("irpaSponsorUndertakingInEffect"),
+    "OAS-19-6-e": _AAND(_AF("commonLawPartnerNotFormerSpouseBeforeS19_6_e"), _AF("monthBeforeS19_6_eInForce")),
+    "OAS-19-6-f": _AAND(
+        _ANOT(_AF("firstMonthOfIncarceration")),
+        _AOR(
+            _AF("incarceratedInPenitentiary"),
+            _AAND(("prisonSentenceDaysAbove", 90), _AF("incarceratedInProvincialPrisonWithDesdS41Agreement")),
+        ),
+    ),
+    "OAS-19-6.1": _AOR(_AF("supplementPayableIfSqfWereOne"), _AF("supplementPayableAbsentS5_3Preclusion")),
+    "OAS-19-6.2": _AOR(_AF("qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce"), _AF("prescribedEventUnderRegsOccurred")),
+    "OAS-19-6.3": _AAND(
+        _AF("allowanceSuspendedUnderS19_6_f"),
+        _AF("notifiedMinisterInWritingBeforeOrAfterRelease"),
+        _AF("continuesEligibleForAllowance"),
+    ),
+    "OAS-19-8": _AAND(_AF("s19_4AppMadeForPaymentPeriod"), _AF("ministerSatisfiedLivingApartNoFaultAtAppTime")),
+    "OAS-20A": _AAND(_AF("allowancePayableUnderS19OrS21"), _AF("beneficiaryFailedToComplyWithActOrRegs")),
+    "OAS-20B": _AAND(_AF("paymentSuspendedUnderS20"), _AF("beneficiaryCompliedWithProvisions")),
+    "OAS-21-1": _AAND(
+        ("ageInRange", 60, 65),
+        ("canadaResYearsAtLeast", 10),
+        _AOR(("canadaResYearsAtLeast", 20), _AF("residentInCanadaDayBeforeApproval")),
+    ),
+    "OAS-21-2": _AOR(
+        _AF("citizenOrLegallyResidentDayBeforeApproval"),
+        _AF("citizenOrLegallyResidentDayBeforeCeasingResidence"),
+    ),
+    "OAS-21-4": _ANOT(_AAND(
+        _AF("survivorAppliedForPaymentPeriod"),
+        _AF("paymentApprovedUnderPartIII"),
+    )),
+    "OAS-21-5": _AAND(_AF("jointS19AppMadeBeforeDeathForDeathOrNextPeriod"), _AF("monthInJointAppPaymentPeriod")),
+    "OAS-21-5.1": _AF("appMadeForEarlierPaymentPeriod"),
+    "OAS-21-5.2": _AAND(_AF("requirementWaivedUnderS21_5_1"), _AF("appRequiredForSubsequentMonthsInPeriod")),
+    "OAS-21-5.3A": _AF("requirementWaivedUnderS21_5_1"),
+    "OAS-21-5.3B": _AF("ministerRequiredAppUnderS21_5_3"),
+    "OAS-21-6": _AF("monthAfterLaterOfSurvivorAndAge60Month"),
+    "OAS-21-7": ("yyyymmBefore", 198509),
+    "OAS-21-7.1": _AAND(
+        _ANOT(_AF("wasFormerWidowBeforeS21_7_1")),
+        _AOR(("becameSurvivorDateBefore", 19980101), _AF("monthBeforeS21_7_1InForce")),
+    ),
+    "OAS-21-8": _AOR(_AF("personDied"), ("ageAtLeast", 65), _AF("ceasedToBeSurvivor")),
+    "OAS-21-9-a": ("monthsBeforeAppOrWaiverAbove", 11),
+    "OAS-21-9-b": _AAND(_AF("absentFromCanadaThroughoutMonth"), ("consecutiveAbsenceMonthsAtLeast", 6)),
+    "OAS-21-9-c": _AF("irpaSponsorUndertakingInEffect"),
+    "OAS-21-9-d": _AAND(
+        _ANOT(_AF("firstMonthOfIncarceration")),
+        _AOR(
+            _AF("incarceratedInPenitentiary"),
+            _AAND(("prisonSentenceDaysAbove", 90), _AF("incarceratedInProvincialPrisonWithDesdS41Agreement")),
+        ),
+    ),
+    "OAS-21-9.1": _AOR(_AF("qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce"), _AF("prescribedEventUnderRegsOccurred")),
+    "OAS-21-9.2": _AAND(
+        _AF("allowanceSuspendedUnderS21_9_d"),
+        _AF("notifiedMinisterInWritingBeforeOrAfterRelease"),
+        _AF("continuesEligibleForAllowance"),
+    ),
+    "OAS-21-11": _AAND(_AF("s21_5Applies"), _AF("monthInJointAppPeriodAfterPensionerDeath")),
+    "OAS-21.1-1": _AAND(
+        _AF("otherwiseEntitledToS21OnSpouseOrPartnerDeath"),
+        _AF("ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner"),
+    ),
+    "OAS-21.1-2A": _AAND(
+        _AF("convictionReversedOrWithdrawnOrStayedUnrecommenced"),
+        _AF("allAppealRightsExhausted"),
+        _AF("ministerSatisfiedOfReversalAndExhaustion"),
+    ),
+    "OAS-21.1-2B": _AF("s21_1_2ConditionsMet"),
+    "OAS-21.1-3": _AF("convictedByForeignCourtOfEquivalentHomicideOffence"),
+    "OAS-21.1-4A": _AAND(
+        _AF("receivedS21_1Allowance"),
+        _AF("ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner"),
+    ),
+    "OAS-21.1-4B": _AF("deemedNotEntitledUnderS21_1_4"),
+    "OAS-21.1-8": _AAND(_AF("convictedOfManslaughter"), _AF("releasedOnCriminalCodeS731_1_aProbation")),
+    "OAS-22-1-INC": ("yyyymmBefore", 199907),
+    "OAS-22-1-MJI": _ANOT(_AF("s22_1SpouseOnlyPeriodApplies")),
+    "OAS-22-1-MJI-SP": _AAND(
+        _AF("forS22_3AllowanceCalculation"),
+        _AOR(
+            _AF("pensionerIncarceratedS5_3ExcludingFirstAndReleaseMonth"),
+            _AF("s19_8DirectionUncancelledLivingApartAfterFirstMonth"),
+        ),
+    ),
+    "OAS-22-1-RIS": _AF("hasMonthlySurvivorIncomeAndRoundedThreshold"),
+    "OAS-22-1-RJI": _AF("hasMonthlyJointIncomeAndRoundedThreshold"),
+    "OAS-22-2": _AAND(_AF("partIIIAppApprovedOrWaivedForMonth"), _AF("hasRoundedResidualJointIncome")),
+    "OAS-22-2.1": _AAND(_AF("pensionerIsIncarceratedS5_3"), _AF("noPensionPayableForMonth")),
+    "OAS-22-3-a": ("monthlyIncomeIsZero",),
+    "OAS-22-3-b": _AAND(("monthlyIncomePositiveAtMostThreshold",), _AF("hasRoundedMonthlyIncome")),
+    "OAS-22-3-c": _AAND(("monthlyIncomeAboveThreshold",), _AF("hasRoundedResidualJointIncome")),
+    "OAS-22-4-a": ("monthlyIncomeIsZero",),
+    "OAS-22-4-b": _AAND(("monthlyIncomePositiveAtMostThreshold",), _AF("hasRoundedMonthlyIncome")),
+    "OAS-22-4-c": _AAND(("monthlyIncomeAboveThreshold",), _AF("hasRoundedResidualSurvivorIncome")),
+    "OAS-22-4.1-a": ("paymentQuarterStartEq", 200504),
+    "OAS-22-4.1-b": ("paymentQuarterStartEq", 200601),
+    "OAS-22-4.1-c": ("paymentQuarterStartEq", 200701),
+    "OAS-22-4.2": _AAND(("paymentQuarterStartAfter", 200506), _AF("cpiRatioSuppliedForQuarter")),
+    "OAS-22-4.4": _AF("cpiFirstAdjustmentQuarterLowerThanSecond"),
+    "OAS-22-5": _AF("s19AllowanceSuspendedOrTerminatedForMonth"),
+    "OAS-22-6": _AF("partIIIAllowancePlusSuppLessThanPartIISuppDueToMji"),
+    "OAS-22-7": _AF("forS22_5OrS22_6Purposes"),
+    "OAS-22.1-1": _AAND(("paymentQuarterStartAfter", 201106), _AF("pensionerReferredToInS22_2")),
+    "OAS-22.1-1-C": _AF("hasRoundedExcessC"),
+    "OAS-22.1-2": _AAND(("paymentQuarterStartAfter", 201106), _AF("spouseOrPartnerReferredToInS22_3")),
+    "OAS-22.1-2-C": _AF("hasRoundedExcessC"),
+    "OAS-22.1-3": _AAND(("paymentQuarterStartAfter", 201106), _AF("survivorReferredToInS22_4")),
+    "OAS-22.1-3-C": _AF("hasRoundedExcessC"),
+    "OAS-22.1-3.1": ("paymentQuarterStartEq", 201607),
+    "OAS-22.1-4": _AAND(("paymentQuarterStartAfter", 201109), _AF("cpiRatioSuppliedForQuarter")),
+    "OAS-22.1-6": _AF("cpiFirstAdjustmentQuarterLowerThanSecond"),
+    "OAS-23-1": _AF("appApprovedAfterReceiptMonthEnd"),
+    "OAS-23-1.1": _AAND(_AF("requirementWaivedUnderPartIII"), ("monthsBeforeAppOrWaiverAbove", 11)),
+    "OAS-23-2": _AAND(_AF("attainedAge60BeforeReceiptDay"), _AF("effectiveDateNotBeforeLaterOf1YrPriorAndAge60")),
+    "OAS-23-3": _AAND(
+        _AF("personDescribedInS19_6_fOrS21_9_d"),
+        _AF("appApprovedWhileIncarcerated"),
+        _AF("notifiedMinisterInWritingBeforeOrAfterRelease"),
+        _AF("continuesEligibleForAllowance"),
+    ),
+    "OAS-24-1A": _AF("appReceivedOrWaivedUnderPartIII"),
+    "OAS-24-2": _AOR(_AF("applicantRequestsBasisParticulars"), _AF("ministerDeterminesNoAllowancePayable")),
+    "OAS-25": _AF("approvedAfterFirstPayableMonthEnd"),
+    "OAS-26-1.1": _AF("s14AndS15InfoAlreadySubmittedForPartIISupp"),
+}
+
+
+def render_oas_allow_cond(node):
+    op = node[0]
+    if op == "hasFact":
+        return f".hasFact .{node[1]}"
+    if op in ("paymentQuarterIsSpecified", "monthlyIncomeIsZero", "monthlyIncomePositiveAtMostThreshold", "monthlyIncomeAboveThreshold"):
+        return f".{op}"
+    if op == "ageInRange":
+        return f".ageInRange {node[1]} {node[2]}"
+    if op == "not":
+        return f".not ({render_oas_allow_cond(node[1])})"
+    if op in ("and", "or"):
+        return f".{op} ({render_oas_allow_cond(node[1])}) ({render_oas_allow_cond(node[2])})"
+    return f".{op} {node[1]}"
+
+
+def oas_allow_cond_to_json(node):
+    op = node[0]
+    if op == "hasFact":
+        return {"op": "hasFact", "fact": node[1]}
+    if op in ("paymentQuarterIsSpecified", "monthlyIncomeIsZero", "monthlyIncomePositiveAtMostThreshold", "monthlyIncomeAboveThreshold"):
+        return {"op": op}
+    if op == "ageInRange":
+        return {"op": "ageInRange", "lo": node[1], "hi": node[2]}
+    if op == "not":
+        return {"op": "not", "arg": oas_allow_cond_to_json(node[1])}
+    if op in ("and", "or"):
+        return {"op": op, "left": oas_allow_cond_to_json(node[1]), "right": oas_allow_cond_to_json(node[2])}
+    return {"op": op, "value": node[1]}
+
+
+def _fmt_oasa_case(**kwargs):
+    parts = []
+    if "paymentQuarter" in kwargs:
+        parts.append(f"paymentQuarter := .{kwargs['paymentQuarter']}")
+    for k in [
+        "cohabitationMonths", "yyyymm", "paymentQuarterStartYyyymm",
+        "separationYyyymmdd", "monthsSinceSeparation", "ageYears",
+        "canadaResYearsAfter18", "monthsBeforeAppOrWaiver",
+        "consecutiveAbsenceMonthsPrior", "prisonSentenceDays",
+        "becameSurvivorYyyymmdd", "monthlyIncomeCents", "incomeThresholdCents",
+    ]:
+        if k in kwargs:
+            parts.append(f"{k} := {kwargs[k]}")
+    facts = kwargs.get("facts")
+    if facts is not None:
+        fs = ", ".join(f".{x}" for x in facts)
+        parts.append(f"facts := [{fs}]")
+    return "{}" if not parts else "{ " + ", ".join(parts) + " }"
+
+
+def build_oas_allow_theorems():
+    thms = []
+    def add(suffix, rid, cstr, expected):
+        thms.append((f"cond_oasa_{suffix}", rule_name(rid), cstr, "true" if expected else "false"))
+
+    def add_single(tag, rid, fact):
+        add(f"{tag}_applies", rid, _fmt_oasa_case(facts=[fact]), True)
+        add(f"{tag}_missing_fails", rid, _fmt_oasa_case(facts=[]), False)
+
+    def add_and(tag, rid, facts, **kw):
+        add(f"{tag}_applies", rid, _fmt_oasa_case(facts=facts, **kw), True)
+        for i in range(len(facts)):
+            add(f"{tag}_no_{i+1}_fails", rid, _fmt_oasa_case(facts=[x for j, x in enumerate(facts) if j != i], **kw), False)
+
+    def add_or(tag, rid, facts, **kw):
+        for i, f in enumerate(facts):
+            add(f"{tag}_opt_{i+1}_applies", rid, _fmt_oasa_case(facts=[f], **kw), True)
+        add(f"{tag}_none_fails", rid, _fmt_oasa_case(facts=[], **kw), False)
+
+    # s. 2 definitions
+    add("2_clp_12m_applies", "OAS-2-CLP", _fmt_oasa_case(cohabitationMonths=12, facts=["cohabitingInConjugalRelationship"]), True)
+    add("2_clp_11m_fails", "OAS-2-CLP", _fmt_oasa_case(cohabitationMonths=11, facts=["cohabitingInConjugalRelationship"]), False)
+    add("2_clp_not_cohabiting_fails", "OAS-2-CLP", _fmt_oasa_case(cohabitationMonths=24, facts=[]), False)
+
+    for tag, rid in [("2_faq", "OAS-2-FAQ"), ("2_saq", "OAS-2-SAQ")]:
+        add(f"{tag}_april_applies", rid, _fmt_oasa_case(paymentQuarter="april"), True)
+        add(f"{tag}_unspecified_fails", rid, _fmt_oasa_case(paymentQuarter="unspecified"), False)
+
+    add_and("2_inc", "OAS-2-INC", ["computedUnderIta", "adjustedByS2IncomeParagraphs", "paraCDeductionsLimitedToIncludedAmounts"])
+
+    add("2_inc_b1_jul2020_applies", "OAS-2-INC-B1", _fmt_oasa_case(yyyymm=202007), True)
+    add("2_inc_b1_jun2020_fails", "OAS-2-INC-B1", _fmt_oasa_case(yyyymm=202006), False)
+
+    # Wait: OAS-2-SQF is (ym < 199604) ∨ (ym > 199603 ∧ ¬sqi) ∨ (ym > 199603 ∧ sqi) -> simplify!
+    # Wait: (ym > 199603 ∧ ¬sqi) ∨ (ym > 199603 ∧ sqi) has equivalent mutants! Better check OAS-2-SQF!
+    add("2_sqf_post_mar1996_sqi_reduces", "OAS-2-SQF", _fmt_oasa_case(yyyymm=199604, facts=["isSpeciallyQualifiedIndividual"]), True)
+    add("2_sqf_mar1996_sqi_one", "OAS-2-SQF", _fmt_oasa_case(yyyymm=199603, facts=["isSpeciallyQualifiedIndividual"]), False)
+    add("2_sqf_post_mar1996_non_sqi_one", "OAS-2-SQF", _fmt_oasa_case(yyyymm=199604, facts=[]), False)
+
+    add("2_sqi_9y_applies", "OAS-2-SQI", _fmt_oasa_case(canadaResYearsAfter18=9, facts=[]), True)
+    add("2_sqi_10y_fails", "OAS-2-SQI", _fmt_oasa_case(canadaResYearsAfter18=10, facts=[]), False)
+    add("2_sqi_mar1996_exempt_fails", "OAS-2-SQI", _fmt_oasa_case(canadaResYearsAfter18=5, facts=["pensionOrAllowancePayableByMarch1996"]), False)
+    add("2_sqi_jan2001_pr_exempt_fails", "OAS-2-SQI", _fmt_oasa_case(canadaResYearsAfter18=5, facts=["pensionOrAllowancePayableByJan2001", "residedInCanadaAsCitizenOrPrBefore19960307"]), False)
+    add("2_sqi_jan2001_no_pr_applies", "OAS-2-SQI", _fmt_oasa_case(canadaResYearsAfter18=5, facts=["pensionOrAllowancePayableByJan2001"]), True)
+    add("2_sqi_pr_no_jan2001_applies", "OAS-2-SQI", _fmt_oasa_case(canadaResYearsAfter18=5, facts=["residedInCanadaAsCitizenOrPrBefore19960307"]), True)
+
+    # OAS-19-1
+    add("19_1_spouse_not_sep_20y_applies", "OAS-19-1", _fmt_oasa_case(ageYears=60, canadaResYearsAfter18=20, facts=["isSpouseOfPensioner"]), True)
+    add("19_1_spouse_not_sep_10y_res_applies", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=10, facts=["isSpouseOfPensioner", "residentInCanadaDayBeforeApproval"]), True)
+    add("19_1_spouse_sep_recent_10y_res_applies", "OAS-19-1", _fmt_oasa_case(ageYears=64, canadaResYearsAfter18=10, separationYyyymmdd=19990701, monthsSinceSeparation=3, facts=["isSpouseOfPensioner", "separatedFromPensioner", "residentInCanadaDayBeforeApproval"]), True)
+    add("19_1_clp_applies", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=20, facts=["isCommonLawPartnerOfPensioner"]), True)
+    add("19_1_former_clp_applies", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=20, separationYyyymmdd=19990701, monthsSinceSeparation=3, facts=["isFormerCommonLawPartnerOfPensioner", "separatedFromPensioner"]), True)
+    add("19_1_spouse_sep_pre_july1999_fails", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=20, separationYyyymmdd=19990630, monthsSinceSeparation=1, facts=["isSpouseOfPensioner", "separatedFromPensioner"]), False)
+    add("19_1_spouse_sep_4m_fails", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=20, separationYyyymmdd=20200101, monthsSinceSeparation=4, facts=["isSpouseOfPensioner", "separatedFromPensioner"]), False)
+    add("19_1_former_clp_not_sep_fails", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=20, separationYyyymmdd=20200101, monthsSinceSeparation=1, facts=["isFormerCommonLawPartnerOfPensioner"]), False)
+    add("19_1_former_clp_old_sep_fails", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=20, separationYyyymmdd=19990630, monthsSinceSeparation=1, facts=["isFormerCommonLawPartnerOfPensioner", "separatedFromPensioner"]), False)
+    add("19_1_former_clp_4m_fails", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=20, separationYyyymmdd=20200101, monthsSinceSeparation=4, facts=["isFormerCommonLawPartnerOfPensioner", "separatedFromPensioner"]), False)
+    add("19_1_no_rel_fails", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=20, separationYyyymmdd=20200101, monthsSinceSeparation=1, facts=["separatedFromPensioner"]), False)
+    add("19_1_age59_fails", "OAS-19-1", _fmt_oasa_case(ageYears=59, canadaResYearsAfter18=20, facts=["isSpouseOfPensioner"]), False)
+    add("19_1_age65_fails", "OAS-19-1", _fmt_oasa_case(ageYears=65, canadaResYearsAfter18=20, facts=["isSpouseOfPensioner"]), False)
+    add("19_1_res9y_fails", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=9, facts=["isSpouseOfPensioner", "residentInCanadaDayBeforeApproval"]), False)
+    add("19_1_res19y_nonres_fails", "OAS-19-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=19, facts=["isSpouseOfPensioner"]), False)
+
+    add_single("19_1_1", "OAS-19-1.1", "soleReasonForSeparationIsIncarcerationS5_3Or19_6_f")
+    add_single("19_1_2", "OAS-19-1.2", "soleReasonForSeparationIsPensionerIncarceratedS5_3")
+    add_or("19_2", "OAS-19-2", ["citizenOrLegallyResidentDayBeforeApproval", "citizenOrLegallyResidentDayBeforeCeasingResidence"])
+
+    add("19_4_no_app_prohibited", "OAS-19-4", _fmt_oasa_case(facts=["paymentApprovedUnderPartIII"]), True)
+    add("19_4_not_approved_prohibited", "OAS-19-4", _fmt_oasa_case(facts=["jointAppOrS30AppMadeForPaymentPeriod"]), True)
+    add("19_4_both_met_allowed", "OAS-19-4", _fmt_oasa_case(facts=["jointAppOrS30AppMadeForPaymentPeriod", "paymentApprovedUnderPartIII"]), False)
+
+    add_single("19_4_01", "OAS-19-4.01", "pensionerIsIncarceratedS5_3")
+    add_single("19_4_1", "OAS-19-4.1", "appMadeForEarlierPaymentPeriod")
+    add_and("19_4_2", "OAS-19-4.2", ["requirementWaivedUnderS19_4_1", "appRequiredForSubsequentMonthsInPeriod"])
+    add_single("19_4_3a", "OAS-19-4.3A", "requirementWaivedUnderS19_4_1")
+    add_single("19_4_3b", "OAS-19-4.3B", "ministerRequiredAppUnderS19_4_3")
+
+    add("19_5_died_ceases", "OAS-19-5", _fmt_oasa_case(facts=["personDied", "meetsS19_1Conditions"]), True)
+    add("19_5_remarried_ceases", "OAS-19-5", _fmt_oasa_case(facts=["becameSpouseOrPartnerOfAnother", "meetsS19_1Conditions"]), True)
+    add("19_5_fails_19_1_ceases", "OAS-19-5", _fmt_oasa_case(facts=[]), True)
+    add("19_5_eligible_continues", "OAS-19-5", _fmt_oasa_case(facts=["meetsS19_1Conditions"]), False)
+
+    add("19_6_a_12m_barred", "OAS-19-6-a", _fmt_oasa_case(monthsBeforeAppOrWaiver=12), True)
+    add("19_6_a_11m_allowed", "OAS-19-6-a", _fmt_oasa_case(monthsBeforeAppOrWaiver=11), False)
+
+    add("19_6_b_no_supp_barred", "OAS-19-6-b", _fmt_oasa_case(facts=[]), True)
+    add("19_6_b_supp_payable_allowed", "OAS-19-6-b", _fmt_oasa_case(facts=["supplementPayableToPensionerForMonth"]), False)
+
+    add("19_6_c_6m_barred", "OAS-19-6-c", _fmt_oasa_case(consecutiveAbsenceMonthsPrior=6, facts=["absentFromCanadaThroughoutMonth"]), True)
+    add("19_6_c_5m_allowed", "OAS-19-6-c", _fmt_oasa_case(consecutiveAbsenceMonthsPrior=5, facts=["absentFromCanadaThroughoutMonth"]), False)
+    add("19_6_c_present_allowed", "OAS-19-6-c", _fmt_oasa_case(consecutiveAbsenceMonthsPrior=12, facts=[]), False)
+
+    add_single("19_6_d", "OAS-19-6-d", "irpaSponsorUndertakingInEffect")
+    add_and("19_6_e", "OAS-19-6-e", ["commonLawPartnerNotFormerSpouseBeforeS19_6_e", "monthBeforeS19_6_eInForce"])
+
+    for tag, rid in [("19_6_f", "OAS-19-6-f"), ("21_9_d", "OAS-21-9-d")]:
+        add(f"{tag}_penitentiary_barred", rid, _fmt_oasa_case(facts=["incarceratedInPenitentiary"]), True)
+        add(f"{tag}_prov_91d_barred", rid, _fmt_oasa_case(prisonSentenceDays=91, facts=["incarceratedInProvincialPrisonWithDesdS41Agreement"]), True)
+        add(f"{tag}_first_month_allowed", rid, _fmt_oasa_case(facts=["firstMonthOfIncarceration", "incarceratedInPenitentiary"]), False)
+        add(f"{tag}_prov_90d_allowed", rid, _fmt_oasa_case(prisonSentenceDays=90, facts=["incarceratedInProvincialPrisonWithDesdS41Agreement"]), False)
+        add(f"{tag}_prov_no_agreement_allowed", rid, _fmt_oasa_case(prisonSentenceDays=120, facts=[]), False)
+
+    add_or("19_6_1", "OAS-19-6.1", ["supplementPayableIfSqfWereOne", "supplementPayableAbsentS5_3Preclusion"])
+    add_or("19_6_2", "OAS-19-6.2", ["qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce", "prescribedEventUnderRegsOccurred"])
+    add_and("19_6_3", "OAS-19-6.3", ["allowanceSuspendedUnderS19_6_f", "notifiedMinisterInWritingBeforeOrAfterRelease", "continuesEligibleForAllowance"])
+    add_and("19_8", "OAS-19-8", ["s19_4AppMadeForPaymentPeriod", "ministerSatisfiedLivingApartNoFaultAtAppTime"])
+    add_and("20a", "OAS-20A", ["allowancePayableUnderS19OrS21", "beneficiaryFailedToComplyWithActOrRegs"])
+    add_and("20b", "OAS-20B", ["paymentSuspendedUnderS20", "beneficiaryCompliedWithProvisions"])
+
+    # OAS-21
+    add("21_1_age60_20y_applies", "OAS-21-1", _fmt_oasa_case(ageYears=60, canadaResYearsAfter18=20), True)
+    add("21_1_age64_10y_res_applies", "OAS-21-1", _fmt_oasa_case(ageYears=64, canadaResYearsAfter18=10, facts=["residentInCanadaDayBeforeApproval"]), True)
+    add("21_1_age59_fails", "OAS-21-1", _fmt_oasa_case(ageYears=59, canadaResYearsAfter18=20), False)
+    add("21_1_age65_fails", "OAS-21-1", _fmt_oasa_case(ageYears=65, canadaResYearsAfter18=20), False)
+    add("21_1_res9y_fails", "OAS-21-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=9, facts=["residentInCanadaDayBeforeApproval"]), False)
+    add("21_1_res19y_nonres_fails", "OAS-21-1", _fmt_oasa_case(ageYears=62, canadaResYearsAfter18=19), False)
+
+    add_or("21_2", "OAS-21-2", ["citizenOrLegallyResidentDayBeforeApproval", "citizenOrLegallyResidentDayBeforeCeasingResidence"])
+
+    add("21_4_no_app_prohibited", "OAS-21-4", _fmt_oasa_case(facts=["paymentApprovedUnderPartIII"]), True)
+    add("21_4_not_approved_prohibited", "OAS-21-4", _fmt_oasa_case(facts=["survivorAppliedForPaymentPeriod"]), True)
+    add("21_4_both_met_allowed", "OAS-21-4", _fmt_oasa_case(facts=["survivorAppliedForPaymentPeriod", "paymentApprovedUnderPartIII"]), False)
+
+    add_and("21_5", "OAS-21-5", ["jointS19AppMadeBeforeDeathForDeathOrNextPeriod", "monthInJointAppPaymentPeriod"])
+    add_single("21_5_1", "OAS-21-5.1", "appMadeForEarlierPaymentPeriod")
+    add_and("21_5_2", "OAS-21-5.2", ["requirementWaivedUnderS21_5_1", "appRequiredForSubsequentMonthsInPeriod"])
+    add_single("21_5_3a", "OAS-21-5.3A", "requirementWaivedUnderS21_5_1")
+    add_single("21_5_3b", "OAS-21-5.3B", "ministerRequiredAppUnderS21_5_3")
+    add_single("21_6", "OAS-21-6", "monthAfterLaterOfSurvivorAndAge60Month")
+
+    add("21_7_aug1985_barred", "OAS-21-7", _fmt_oasa_case(yyyymm=198508), True)
+    add("21_7_jan1900_barred", "OAS-21-7", _fmt_oasa_case(yyyymm=190001), True)
+    add("21_7_zero_ym_fails", "OAS-21-7", _fmt_oasa_case(yyyymm=0), False)
+    add("21_7_sep1985_allowed", "OAS-21-7", _fmt_oasa_case(yyyymm=198509), False)
+
+    add("21_7_1_pre1998_barred", "OAS-21-7.1", _fmt_oasa_case(becameSurvivorYyyymmdd=19971231, facts=[]), True)
+    add("21_7_1_19000101_barred", "OAS-21-7.1", _fmt_oasa_case(becameSurvivorYyyymmdd=19000101, facts=[]), True)
+    add("21_7_1_pre_inforce_month_barred", "OAS-21-7.1", _fmt_oasa_case(becameSurvivorYyyymmdd=19980101, facts=["monthBeforeS21_7_1InForce"]), True)
+    add("21_7_1_former_widow_allowed", "OAS-21-7.1", _fmt_oasa_case(becameSurvivorYyyymmdd=19971231, facts=["wasFormerWidowBeforeS21_7_1", "monthBeforeS21_7_1InForce"]), False)
+    add("21_7_1_19980101_post_inforce_allowed", "OAS-21-7.1", _fmt_oasa_case(becameSurvivorYyyymmdd=19980101, facts=[]), False)
+    add("21_7_1_zero_date_not_barred", "OAS-21-7.1", _fmt_oasa_case(becameSurvivorYyyymmdd=0, facts=[]), False)
+
+    add("21_8_died_ceases", "OAS-21-8", _fmt_oasa_case(ageYears=62, facts=["personDied"]), True)
+    add("21_8_age65_ceases", "OAS-21-8", _fmt_oasa_case(ageYears=65, facts=[]), True)
+    add("21_8_ceased_survivor_ceases", "OAS-21-8", _fmt_oasa_case(ageYears=62, facts=["ceasedToBeSurvivor"]), True)
+    add("21_8_age64_continues", "OAS-21-8", _fmt_oasa_case(ageYears=64, facts=[]), False)
+
+    add("21_9_a_12m_barred", "OAS-21-9-a", _fmt_oasa_case(monthsBeforeAppOrWaiver=12), True)
+    add("21_9_a_11m_allowed", "OAS-21-9-a", _fmt_oasa_case(monthsBeforeAppOrWaiver=11), False)
+
+    add("21_9_b_6m_barred", "OAS-21-9-b", _fmt_oasa_case(consecutiveAbsenceMonthsPrior=6, facts=["absentFromCanadaThroughoutMonth"]), True)
+    add("21_9_b_5m_allowed", "OAS-21-9-b", _fmt_oasa_case(consecutiveAbsenceMonthsPrior=5, facts=["absentFromCanadaThroughoutMonth"]), False)
+    add("21_9_b_present_allowed", "OAS-21-9-b", _fmt_oasa_case(consecutiveAbsenceMonthsPrior=12, facts=[]), False)
+
+    add_single("21_9_c", "OAS-21-9-c", "irpaSponsorUndertakingInEffect")
+    add_or("21_9_1", "OAS-21-9.1", ["qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce", "prescribedEventUnderRegsOccurred"])
+    add_and("21_9_2", "OAS-21-9.2", ["allowanceSuspendedUnderS21_9_d", "notifiedMinisterInWritingBeforeOrAfterRelease", "continuesEligibleForAllowance"])
+    add_and("21_11", "OAS-21-11", ["s21_5Applies", "monthInJointAppPeriodAfterPensionerDeath"])
+
+    # OAS-21.1
+    add_and("21_1_1", "OAS-21.1-1", ["otherwiseEntitledToS21OnSpouseOrPartnerDeath", "ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner"])
+    add_and("21_1_2a", "OAS-21.1-2A", ["convictionReversedOrWithdrawnOrStayedUnrecommenced", "allAppealRightsExhausted", "ministerSatisfiedOfReversalAndExhaustion"])
+    add_single("21_1_2b", "OAS-21.1-2B", "s21_1_2ConditionsMet")
+    add_single("21_1_3", "OAS-21.1-3", "convictedByForeignCourtOfEquivalentHomicideOffence")
+    add_and("21_1_4a", "OAS-21.1-4A", ["receivedS21_1Allowance", "ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner"])
+    add_single("21_1_4b", "OAS-21.1-4B", "deemedNotEntitledUnderS21_1_4")
+    add_and("21_1_8", "OAS-21.1-8", ["convictedOfManslaughter", "releasedOnCriminalCodeS731_1_aProbation"])
+
+    # OAS-22 & 22.1
+    add("22_1_inc_jun1999_applies", "OAS-22-1-INC", _fmt_oasa_case(yyyymm=199906), True)
+    add("22_1_inc_jan1900_applies", "OAS-22-1-INC", _fmt_oasa_case(yyyymm=190001), True)
+    add("22_1_inc_zero_fails", "OAS-22-1-INC", _fmt_oasa_case(yyyymm=0), False)
+    add("22_1_inc_jul1999_fails", "OAS-22-1-INC", _fmt_oasa_case(yyyymm=199907), False)
+
+    add("22_1_mji_normal_applies", "OAS-22-1-MJI", _fmt_oasa_case(facts=[]), True)
+    add("22_1_mji_spouse_only_fails", "OAS-22-1-MJI", _fmt_oasa_case(facts=["s22_1SpouseOnlyPeriodApplies"]), False)
+
+    add("22_1_mji_sp_incarc_applies", "OAS-22-1-MJI-SP", _fmt_oasa_case(facts=["forS22_3AllowanceCalculation", "pensionerIncarceratedS5_3ExcludingFirstAndReleaseMonth"]), True)
+    add("22_1_mji_sp_living_apart_applies", "OAS-22-1-MJI-SP", _fmt_oasa_case(facts=["forS22_3AllowanceCalculation", "s19_8DirectionUncancelledLivingApartAfterFirstMonth"]), True)
+    add("22_1_mji_sp_not_22_3_fails", "OAS-22-1-MJI-SP", _fmt_oasa_case(facts=["pensionerIncarceratedS5_3ExcludingFirstAndReleaseMonth"]), False)
+    add("22_1_mji_sp_neither_period_fails", "OAS-22-1-MJI-SP", _fmt_oasa_case(facts=["forS22_3AllowanceCalculation"]), False)
+
+    add_single("22_1_ris", "OAS-22-1-RIS", "hasMonthlySurvivorIncomeAndRoundedThreshold")
+    add_single("22_1_rji", "OAS-22-1-RJI", "hasMonthlyJointIncomeAndRoundedThreshold")
+    add_and("22_2", "OAS-22-2", ["partIIIAppApprovedOrWaivedForMonth", "hasRoundedResidualJointIncome"])
+    add_and("22_2_1", "OAS-22-2.1", ["pensionerIsIncarceratedS5_3", "noPensionPayableForMonth"])
+
+    for tag, rid in [("22_3_a", "OAS-22-3-a"), ("22_4_a", "OAS-22-4-a")]:
+        add(f"{tag}_zero_applies", rid, _fmt_oasa_case(monthlyIncomeCents=0), True)
+        add(f"{tag}_positive_fails", rid, _fmt_oasa_case(monthlyIncomeCents=1), False)
+
+    for tag, rid in [("22_3_b", "OAS-22-3-b"), ("22_4_b", "OAS-22-4-b")]:
+        add(f"{tag}_at_thr_applies", rid, _fmt_oasa_case(monthlyIncomeCents=100000, incomeThresholdCents=100000, facts=["hasRoundedMonthlyIncome"]), True)
+        add(f"{tag}_zero_fails", rid, _fmt_oasa_case(monthlyIncomeCents=0, incomeThresholdCents=100000, facts=["hasRoundedMonthlyIncome"]), False)
+        add(f"{tag}_over_thr_fails", rid, _fmt_oasa_case(monthlyIncomeCents=100001, incomeThresholdCents=100000, facts=["hasRoundedMonthlyIncome"]), False)
+        add(f"{tag}_no_rounded_fails", rid, _fmt_oasa_case(monthlyIncomeCents=50000, incomeThresholdCents=100000, facts=[]), False)
+
+    add("22_3_c_over_thr_applies", "OAS-22-3-c", _fmt_oasa_case(monthlyIncomeCents=100001, incomeThresholdCents=100000, facts=["hasRoundedResidualJointIncome"]), True)
+    add("22_3_c_at_thr_fails", "OAS-22-3-c", _fmt_oasa_case(monthlyIncomeCents=100000, incomeThresholdCents=100000, facts=["hasRoundedResidualJointIncome"]), False)
+    add("22_3_c_no_rji_fails", "OAS-22-3-c", _fmt_oasa_case(monthlyIncomeCents=150000, incomeThresholdCents=100000, facts=[]), False)
+
+    add("22_4_c_over_thr_applies", "OAS-22-4-c", _fmt_oasa_case(monthlyIncomeCents=100001, incomeThresholdCents=100000, facts=["hasRoundedResidualSurvivorIncome"]), True)
+    add("22_4_c_at_thr_fails", "OAS-22-4-c", _fmt_oasa_case(monthlyIncomeCents=100000, incomeThresholdCents=100000, facts=["hasRoundedResidualSurvivorIncome"]), False)
+    add("22_4_c_no_ris_fails", "OAS-22-4-c", _fmt_oasa_case(monthlyIncomeCents=150000, incomeThresholdCents=100000, facts=[]), False)
+
+    for tag, rid, ym, wrong_lo, wrong_hi in [
+        ("22_4_1_a", "OAS-22-4.1-a", 200504, 200503, 200505),
+        ("22_4_1_b", "OAS-22-4.1-b", 200601, 200512, 200602),
+        ("22_4_1_c", "OAS-22-4.1-c", 200701, 200612, 200702),
+        ("22_1_3_1", "OAS-22.1-3.1", 201607, 201606, 201608),
+    ]:
+        add(f"{tag}_exact_applies", rid, _fmt_oasa_case(paymentQuarterStartYyyymm=ym), True)
+        add(f"{tag}_before_fails", rid, _fmt_oasa_case(paymentQuarterStartYyyymm=wrong_lo), False)
+        add(f"{tag}_after_fails", rid, _fmt_oasa_case(paymentQuarterStartYyyymm=wrong_hi), False)
+
+    add("22_4_2_jul2005_applies", "OAS-22-4.2", _fmt_oasa_case(paymentQuarterStartYyyymm=200507, facts=["cpiRatioSuppliedForQuarter"]), True)
+    add("22_4_2_jun2005_fails", "OAS-22-4.2", _fmt_oasa_case(paymentQuarterStartYyyymm=200506, facts=["cpiRatioSuppliedForQuarter"]), False)
+    add("22_4_2_no_ratio_fails", "OAS-22-4.2", _fmt_oasa_case(paymentQuarterStartYyyymm=200507, facts=[]), False)
+
+    add_single("22_4_4", "OAS-22-4.4", "cpiFirstAdjustmentQuarterLowerThanSecond")
+    add_single("22_5", "OAS-22-5", "s19AllowanceSuspendedOrTerminatedForMonth")
+    add_single("22_6", "OAS-22-6", "partIIIAllowancePlusSuppLessThanPartIISuppDueToMji")
+    add_single("22_7", "OAS-22-7", "forS22_5OrS22_6Purposes")
+
+    for tag, rid, f in [
+        ("22_1_1", "OAS-22.1-1", "pensionerReferredToInS22_2"),
+        ("22_1_2", "OAS-22.1-2", "spouseOrPartnerReferredToInS22_3"),
+        ("22_1_3", "OAS-22.1-3", "survivorReferredToInS22_4"),
+    ]:
+        add(f"{tag}_jul2011_applies", rid, _fmt_oasa_case(paymentQuarterStartYyyymm=201107, facts=[f]), True)
+        add(f"{tag}_jun2011_fails", rid, _fmt_oasa_case(paymentQuarterStartYyyymm=201106, facts=[f]), False)
+        add(f"{tag}_not_referred_fails", rid, _fmt_oasa_case(paymentQuarterStartYyyymm=201107, facts=[]), False)
+
+    for tag, rid in [("22_1_1_c", "OAS-22.1-1-C"), ("22_1_2_c", "OAS-22.1-2-C"), ("22_1_3_c", "OAS-22.1-3-C")]:
+        add_single(tag, rid, "hasRoundedExcessC")
+
+    add("22_1_4_oct2011_applies", "OAS-22.1-4", _fmt_oasa_case(paymentQuarterStartYyyymm=201110, facts=["cpiRatioSuppliedForQuarter"]), True)
+    add("22_1_4_sep2011_fails", "OAS-22.1-4", _fmt_oasa_case(paymentQuarterStartYyyymm=201109, facts=["cpiRatioSuppliedForQuarter"]), False)
+    add("22_1_4_no_ratio_fails", "OAS-22.1-4", _fmt_oasa_case(paymentQuarterStartYyyymm=201110, facts=[]), False)
+
+    add_single("22_1_6", "OAS-22.1-6", "cpiFirstAdjustmentQuarterLowerThanSecond")
+
+    # OAS-23, 24, 25, 26
+    add_single("23_1", "OAS-23-1", "appApprovedAfterReceiptMonthEnd")
+
+    add("23_1_1_12m_barred", "OAS-23-1.1", _fmt_oasa_case(monthsBeforeAppOrWaiver=12, facts=["requirementWaivedUnderPartIII"]), True)
+    add("23_1_1_11m_allowed", "OAS-23-1.1", _fmt_oasa_case(monthsBeforeAppOrWaiver=11, facts=["requirementWaivedUnderPartIII"]), False)
+    add("23_1_1_not_waived_fails", "OAS-23-1.1", _fmt_oasa_case(monthsBeforeAppOrWaiver=15, facts=[]), False)
+
+    add_and("23_2", "OAS-23-2", ["attainedAge60BeforeReceiptDay", "effectiveDateNotBeforeLaterOf1YrPriorAndAge60"])
+    add_and("23_3", "OAS-23-3", ["personDescribedInS19_6_fOrS21_9_d", "appApprovedWhileIncarcerated", "notifiedMinisterInWritingBeforeOrAfterRelease", "continuesEligibleForAllowance"])
+    add_single("24_1a", "OAS-24-1A", "appReceivedOrWaivedUnderPartIII")
+    add_or("24_2", "OAS-24-2", ["applicantRequestsBasisParticulars", "ministerDeterminesNoAllowancePayable"])
+    add_single("25", "OAS-25", "approvedAfterFirstPayableMonthEnd")
+    add_single("26_1_1", "OAS-26-1.1", "s14AndS15InfoAlreadySubmittedForPartIISupp")
+
+    return thms
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_oas-allowance.py from its "
@@ -1728,7 +2250,12 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        oc = OAS_ALLOW_COND.get(r["id"])
+        if oc is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    oasAllowCond := some ({render_oas_allow_cond(oc)}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1753,6 +2280,13 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append("theorem all_conditional_rules_lifted :")
+    lines.append("    rules.all (fun r => r.conditions.isEmpty || r.oasAllowCond.isSome) = true := by decide")
+    lines.append("")
+    for tname, rname, cstr, exp in build_oas_allow_theorems():
+        lines.append(f"theorem {tname} :")
+        lines.append(f"    evalRuleOasAllowCond {rname} {cstr} = {exp} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.OasAllowance")
     lines.append("")
@@ -1826,6 +2360,13 @@ def main():
     path = os.path.join(ROOT, "CaLaw", "Rules", "OasAllowance.lean")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     render(rules, labels, definition_ids, path)
+    cond_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(OAS_ALLOW_COND.keys()) != cond_ids:
+        print("OAS_ALLOW_COND MISMATCH:", set(OAS_ALLOW_COND.keys()) ^ cond_ids)
+        sys.exit(1)
+    for r in rules:
+        if r["id"] in OAS_ALLOW_COND:
+            r["oasAllowCond"] = oas_allow_cond_to_json(OAS_ALLOW_COND[r["id"]])
     with open(os.path.join(ROOT, "results", "oas-allowance-rules.json"),
               "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)

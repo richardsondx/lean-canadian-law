@@ -22,7 +22,19 @@
     "railway equipment is excluded from the definition"
    ],
    "overrides": [],
-   "quote": "motor vehicle means a vehicle that is drawn, propelled or driven by any means other than muscular power, but does not include railway equipment"
+   "quote": "motor vehicle means a vehicle that is drawn, propelled or driven by any means other than muscular power, but does not include railway equipment",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "drawnByNonMuscularPower"
+     },
+     {
+      "not": {
+       "fact": "isRailwayEquipment"
+      }
+     }
+    ]
+   }
   },
   {
    "id": "CC-2-IND",
@@ -166,7 +178,24 @@
     "the person knew or ought to have known the offence would be a probable consequence of carrying out the common purpose"
    ],
    "overrides": [],
-   "quote": "Where two or more persons form an intention in common to carry out an unlawful purpose and to assist each other therein and any one of them, in carrying out the common purpose, commits an offence, each of them who knew or ought to have known that the commission of the offence would be a probable consequence of carrying out the common purpose is a party to that offence."
+   "quote": "Where two or more persons form an intention in common to carry out an unlawful purpose and to assist each other therein and any one of them, in carrying out the common purpose, commits an offence, each of them who knew or ought to have known that the commission of the offence would be a probable consequence of carrying out the common purpose is a party to that offence.",
+   "criminalCond": {
+    "and": [
+     {
+      "and": [
+       {
+        "fact": "commonUnlawfulIntention"
+       },
+       {
+        "fact": "offenceCommittedInCommonPurpose"
+       }
+      ]
+     },
+     {
+      "fact": "knewOrOughtToKnowProbableConsequence"
+     }
+    ]
+   }
   },
   {
    "id": "CC-22-1",
@@ -187,7 +216,17 @@
      "targetEncoded": false
     }
    ],
-   "quote": "Where a person counsels another person to be a party to an offence and that other person is afterwards a party to that offence, the person who counselled is a party to that offence, notwithstanding that the offence was committed in a way different from that which was counselled."
+   "quote": "Where a person counsels another person to be a party to an offence and that other person is afterwards a party to that offence, the person who counselled is a party to that offence, notwithstanding that the offence was committed in a way different from that which was counselled.",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "counselledOtherToBeParty"
+     },
+     {
+      "fact": "personCounselledIsParty"
+     }
+    ]
+   }
   },
   {
    "id": "CC-22-3",
@@ -212,7 +251,24 @@
     "the force used is no more than is necessary for that purpose"
    ],
    "overrides": [],
-   "quote": "is, if he acts on reasonable grounds, justified in doing what he is required or authorized to do and in using as much force as is necessary for that purpose"
+   "quote": "is, if he acts on reasonable grounds, justified in doing what he is required or authorized to do and in using as much force as is necessary for that purpose",
+   "criminalCond": {
+    "and": [
+     {
+      "and": [
+       {
+        "fact": "requiredOrAuthorizedByLaw"
+       },
+       {
+        "fact": "actsOnReasonableGrounds"
+       }
+      ]
+     },
+     {
+      "fact": "forceNoMoreThanNecessary"
+     }
+    ]
+   }
   },
   {
    "id": "CC-25-3",
@@ -240,7 +296,19 @@
      "targetEncoded": true
     }
    ],
-   "quote": "Subject to subsections (4) and (5), a person is not justified for the purposes of subsection (1) in using force that is intended or is likely to cause death or grievous bodily harm unless the person believes on reasonable grounds that it is necessary for the self-preservation of the person or the preservation of any one under that person’s protection from death or grievous bodily harm."
+   "quote": "Subject to subsections (4) and (5), a person is not justified for the purposes of subsection (1) in using force that is intended or is likely to cause death or grievous bodily harm unless the person believes on reasonable grounds that it is necessary for the self-preservation of the person or the preservation of any one under that person’s protection from death or grievous bodily harm.",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "forceIntendedOrLikelyDeathOrGBH"
+     },
+     {
+      "not": {
+       "fact": "believesForceNecessaryForPreservation"
+      }
+     }
+    ]
+   }
   },
   {
    "id": "CC-25-4",
@@ -257,7 +325,52 @@
     "the flight cannot be prevented by reasonable means in a less violent manner"
    ],
    "overrides": [],
-   "quote": "A peace officer, and every person lawfully assisting the peace officer, is justified in using force that is intended or is likely to cause death or grievous bodily harm to a person to be arrested, if (a) the peace officer is proceeding lawfully to arrest, with or without warrant, the person to be arrested;"
+   "quote": "A peace officer, and every person lawfully assisting the peace officer, is justified in using force that is intended or is likely to cause death or grievous bodily harm to a person to be arrested, if (a) the peace officer is proceeding lawfully to arrest, with or without warrant, the person to be arrested;",
+   "criminalCond": {
+    "and": [
+     {
+      "and": [
+       {
+        "and": [
+         {
+          "and": [
+           {
+            "and": [
+             {
+              "or": [
+               {
+                "fact": "isPeaceOfficer"
+               },
+               {
+                "fact": "isLawfullyAssistingPeaceOfficer"
+               }
+              ]
+             },
+             {
+              "fact": "proceedingLawfullyToArrest"
+             }
+            ]
+           },
+           {
+            "fact": "offenceArrestableWithoutWarrant"
+           }
+          ]
+         },
+         {
+          "fact": "personTakesFlightToAvoidArrest"
+         }
+        ]
+       },
+       {
+        "fact": "believesForceNecessaryFromImminentOrFutureGBH"
+       }
+      ]
+     },
+     {
+      "fact": "lessViolentMeansUnavailable"
+     }
+    ]
+   }
   },
   {
    "id": "CC-25-5",
@@ -271,7 +384,31 @@
     "the escape cannot be prevented by reasonable means in a less violent manner"
    ],
    "overrides": [],
-   "quote": "A peace officer is justified in using force that is intended or is likely to cause death or grievous bodily harm against an inmate who is escaping from a penitentiary within the meaning of subsection 2(1) of the Corrections and Conditional Release Act, if (a) the peace officer believes on reasonable grounds that any of the inmates of the penitentiary poses a threat of death or grievous bodily harm to the peace officer or any other person;"
+   "quote": "A peace officer is justified in using force that is intended or is likely to cause death or grievous bodily harm against an inmate who is escaping from a penitentiary within the meaning of subsection 2(1) of the Corrections and Conditional Release Act, if (a) the peace officer believes on reasonable grounds that any of the inmates of the penitentiary poses a threat of death or grievous bodily harm to the peace officer or any other person;",
+   "criminalCond": {
+    "and": [
+     {
+      "and": [
+       {
+        "and": [
+         {
+          "fact": "isPeaceOfficer"
+         },
+         {
+          "fact": "inmateEscapingPenitentiary"
+         }
+        ]
+       },
+       {
+        "fact": "believesInmatePosesDeathOrGBHThreat"
+       }
+      ]
+     },
+     {
+      "fact": "lessViolentMeansUnavailable"
+     }
+    ]
+   }
   },
   {
    "id": "CC-34-1",
@@ -286,7 +423,24 @@
     "the act committed is reasonable in the circumstances"
    ],
    "overrides": [],
-   "quote": "A person is not guilty of an offence if (a) they believe on reasonable grounds that force is being used against them or another person or that a threat of force is being made against them or another person; (b) the act that constitutes the offence is committed for the purpose of defending or protecting themselves or the other person from that use or threat of force; and (c) the act committed is reasonable in the circumstances."
+   "quote": "A person is not guilty of an offence if (a) they believe on reasonable grounds that force is being used against them or another person or that a threat of force is being made against them or another person; (b) the act that constitutes the offence is committed for the purpose of defending or protecting themselves or the other person from that use or threat of force; and (c) the act committed is reasonable in the circumstances.",
+   "criminalCond": {
+    "and": [
+     {
+      "and": [
+       {
+        "fact": "believesForceUsedOrThreatened"
+       },
+       {
+        "fact": "purposeToDefendOrProtect"
+       }
+      ]
+     },
+     {
+      "fact": "actReasonableInCircumstances"
+     }
+    ]
+   }
   },
   {
    "id": "CC-34-3",
@@ -308,7 +462,19 @@
      "targetEncoded": true
     }
    ],
-   "quote": "Subsection (1) does not apply if the force is used or threatened by another person for the purpose of doing something that they are required or authorized by law to do in the administration or enforcement of the law, unless the person who commits the act that constitutes the offence believes on reasonable grounds that the other person is acting unlawfully."
+   "quote": "Subsection (1) does not apply if the force is used or threatened by another person for the purpose of doing something that they are required or authorized by law to do in the administration or enforcement of the law, unless the person who commits the act that constitutes the offence believes on reasonable grounds that the other person is acting unlawfully.",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "otherPersonLawEnforcementAct"
+     },
+     {
+      "not": {
+       "fact": "believesOtherActingUnlawfully"
+      }
+     }
+    ]
+   }
   },
   {
    "id": "CC-46-1",
@@ -321,7 +487,17 @@
     "the act is done in Canada"
    ],
    "overrides": [],
-   "quote": "Every one commits high treason who, in Canada, (a) kills or attempts to kill Her Majesty, or does her any bodily harm tending to death or destruction, maims or wounds her, or imprisons or restrains her; (b) levies war against Canada or does any act preparatory thereto; or (c) assists an enemy at war with Canada, or any armed forces against whom Canadian Forces are engaged in hostilities, whether or not a state of war exists between Canada and the country whose forces they are."
+   "quote": "Every one commits high treason who, in Canada, (a) kills or attempts to kill Her Majesty, or does her any bodily harm tending to death or destruction, maims or wounds her, or imprisons or restrains her; (b) levies war against Canada or does any act preparatory thereto; or (c) assists an enemy at war with Canada, or any armed forces against whom Canadian Forces are engaged in hostilities, whether or not a state of war exists between Canada and the country whose forces they are.",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "doneInCanada"
+     },
+     {
+      "fact": "highTreasonAct"
+     }
+    ]
+   }
   },
   {
    "id": "CC-46-2",
@@ -334,7 +510,17 @@
     "the act is done in Canada"
    ],
    "overrides": [],
-   "quote": "Every one commits treason who, in Canada, (a) uses force or violence for the purpose of overthrowing the government of Canada or a province;"
+   "quote": "Every one commits treason who, in Canada, (a) uses force or violence for the purpose of overthrowing the government of Canada or a province;",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "doneInCanada"
+     },
+     {
+      "fact": "treasonAct"
+     }
+    ]
+   }
   },
   {
    "id": "CC-46-3",
@@ -362,7 +548,31 @@
      "targetEncoded": true
     }
    ],
-   "quote": "Notwithstanding subsection (1) or (2), a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada, (a) commits high treason if, while in or out of Canada, he does anything mentioned in subsection (1); or (b) commits treason if, while in or out of Canada, he does anything mentioned in subsection (2)."
+   "quote": "Notwithstanding subsection (1) or (2), a Canadian citizen or a person who owes allegiance to Her Majesty in right of Canada, (a) commits high treason if, while in or out of Canada, he does anything mentioned in subsection (1); or (b) commits treason if, while in or out of Canada, he does anything mentioned in subsection (2).",
+   "criminalCond": {
+    "and": [
+     {
+      "or": [
+       {
+        "fact": "isCanadianCitizen"
+       },
+       {
+        "fact": "owesAllegianceToCrown"
+       }
+      ]
+     },
+     {
+      "or": [
+       {
+        "fact": "highTreasonAct"
+       },
+       {
+        "fact": "treasonAct"
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "CC-47-1",
@@ -386,7 +596,19 @@
     "unless the one witness's evidence is corroborated in a material particular by evidence that implicates the accused"
    ],
    "overrides": [],
-   "quote": "No person shall be convicted of high treason or treason on the evidence of only one witness, unless the evidence of that witness is corroborated in a material particular by evidence that implicates the accused."
+   "quote": "No person shall be convicted of high treason or treason on the evidence of only one witness, unless the evidence of that witness is corroborated in a material particular by evidence that implicates the accused.",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "singleWitnessOnly"
+     },
+     {
+      "not": {
+       "fact": "corroboratedInMaterialParticular"
+      }
+     }
+    ]
+   }
   },
   {
    "id": "CC-235-1",
@@ -413,7 +635,47 @@
     "the conduct could reasonably be expected to cause the other person to believe that their safety, or the safety of anyone known to them, is threatened"
    ],
    "overrides": [],
-   "quote": "Everyone commits an offence who, with intent to harass another person or knowing that, or being reckless as to whether, they would be harassing another person, engages without lawful authority in conduct referred to in subsection (2) if, in all the circumstances, the conduct could reasonably be expected to cause that other person to believe that the other person’s safety, or the safety of anyone known to the other person, is threatened."
+   "quote": "Everyone commits an offence who, with intent to harass another person or knowing that, or being reckless as to whether, they would be harassing another person, engages without lawful authority in conduct referred to in subsection (2) if, in all the circumstances, the conduct could reasonably be expected to cause that other person to believe that the other person’s safety, or the safety of anyone known to the other person, is threatened.",
+   "criminalCond": {
+    "and": [
+     {
+      "and": [
+       {
+        "and": [
+         {
+          "or": [
+           {
+            "or": [
+             {
+              "fact": "intentToHarass"
+             },
+             {
+              "fact": "knowsWouldHarass"
+             }
+            ]
+           },
+           {
+            "fact": "recklessAsToHarassment"
+           }
+          ]
+         },
+         {
+          "not": {
+           "fact": "hasLawfulAuthority"
+          }
+         }
+        ]
+       },
+       {
+        "fact": "prohibitedHarassmentConduct"
+       }
+      ]
+     },
+     {
+      "fact": "conductReasonablyExpectedToCauseSafetyBelief"
+     }
+    ]
+   }
   },
   {
    "id": "CC-264-3",
@@ -457,7 +719,17 @@
     "the subject-matter is property, money, a valuable security or a service"
    ],
    "overrides": [],
-   "quote": "Every one who, by deceit, falsehood or other fraudulent means, whether or not it is a false pretence within the meaning of this Act, defrauds the public or any person, whether ascertained or not, of any property, money or valuable security or any service"
+   "quote": "Every one who, by deceit, falsehood or other fraudulent means, whether or not it is a false pretence within the meaning of this Act, defrauds the public or any person, whether ascertained or not, of any property, money or valuable security or any service",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "byFraudulentMeans"
+     },
+     {
+      "fact": "defraudsOfCoveredSubjectMatter"
+     }
+    ]
+   }
   },
   {
    "id": "CC-380-1A",
@@ -470,7 +742,17 @@
     "the subject-matter is a testamentary instrument, or its value exceeds five thousand dollars"
    ],
    "overrides": [],
-   "quote": "is guilty of an indictable offence and liable to a term of imprisonment not exceeding fourteen years, where the subject-matter of the offence is a testamentary instrument or the value of the subject-matter of the offence exceeds five thousand dollars"
+   "quote": "is guilty of an indictable offence and liable to a term of imprisonment not exceeding fourteen years, where the subject-matter of the offence is a testamentary instrument or the value of the subject-matter of the offence exceeds five thousand dollars",
+   "criminalCond": {
+    "or": [
+     {
+      "fact": "isTestamentaryInstrument"
+     },
+     {
+      "valueExceeds": 5000
+     }
+    ]
+   }
   },
   {
    "id": "CC-380-1B",
@@ -483,7 +765,10 @@
     "the value of the subject-matter does not exceed five thousand dollars"
    ],
    "overrides": [],
-   "quote": "(b) is guilty (i) of an indictable offence and is liable to imprisonment for a term not exceeding two years, or (ii) of an offence punishable on summary conviction, where the value of the subject-matter of the offence does not exceed five thousand dollars."
+   "quote": "(b) is guilty (i) of an indictable offence and is liable to imprisonment for a term not exceeding two years, or (ii) of an offence punishable on summary conviction, where the value of the subject-matter of the offence does not exceed five thousand dollars.",
+   "criminalCond": {
+    "valueAtMost": 5000
+   }
   },
   {
    "id": "CC-380-11",
@@ -497,7 +782,17 @@
     "the total value of the subject-matter of the offences exceeds one million dollars"
    ],
    "overrides": [],
-   "quote": "When a person is prosecuted on indictment and convicted of one or more offences referred to in subsection (1), the court that imposes the sentence shall impose a minimum punishment of imprisonment for a term of two years if the total value of the subject-matter of the offences exceeds one million dollars."
+   "quote": "When a person is prosecuted on indictment and convicted of one or more offences referred to in subsection (1), the court that imposes the sentence shall impose a minimum punishment of imprisonment for a term of two years if the total value of the subject-matter of the offences exceeds one million dollars.",
+   "criminalCond": {
+    "and": [
+     {
+      "fact": "prosecutedOnIndictment"
+     },
+     {
+      "totalValueExceeds": 1000000
+     }
+    ]
+   }
   },
   {
    "id": "CC-718",

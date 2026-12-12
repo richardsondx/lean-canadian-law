@@ -22,7 +22,39 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "relocationForBusinessEmploymentOrFullTimePostSecondary"
+     ],
+     [
+      "fact",
+      "ordinarilyResidedAtOldBeforeAndNewAfter"
+     ]
+    ],
+    [
+     "or",
+     [
+      "fact",
+      "absentFromButResidentInCanada"
+     ],
+     [
+      "fact",
+      "bothOldAndNewResidencesInCanada"
+     ]
+    ]
+   ],
+   [
+    "distanceReductionKmGe",
+    40
+   ]
+  ]
  },
  {
   "id": "ITA-248-EMPL",
@@ -108,7 +140,45 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isQualifyingMovingExpenseAToH"
+    ],
+    [
+     "or",
+     [
+      "not",
+      [
+       "fact",
+       "isMealsAndLodgingNearResidenceParaC"
+      ]
+     ],
+     [
+      "daysLe",
+      15
+     ]
+    ]
+   ],
+   [
+    "or",
+    [
+     "not",
+     [
+      "fact",
+      "isOldResidenceCarryingCostsParaG"
+     ]
+    ],
+    [
+     "fact",
+     "oldResidenceVacantUnrentedAndListedForSale"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-63-3-ACCEA",
@@ -142,7 +212,76 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "isEligibleChild"
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "and",
+      [
+       "fact",
+       "isDtcEligibleS118_3"
+      ],
+      [
+       "fact",
+       "tierIs11000"
+      ]
+     ],
+     [
+      "and",
+      [
+       "and",
+       [
+        "not",
+        [
+         "fact",
+         "isDtcEligibleS118_3"
+        ]
+       ],
+       [
+        "ageLt",
+        7
+       ]
+      ],
+      [
+       "fact",
+       "tierIs8000"
+      ]
+     ]
+    ],
+    [
+     "and",
+     [
+      "and",
+      [
+       "not",
+       [
+        "fact",
+        "isDtcEligibleS118_3"
+       ]
+      ],
+      [
+       "not",
+       [
+        "ageLt",
+        7
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "tierIs5000"
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-63-3-CCE",
@@ -164,6 +303,92 @@
    "ITA-63-3-ELIG",
    "ITA-63-3-SUPP",
    "ITA-63-3-PCCEA"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "and",
+        [
+         "fact",
+         "servicesProvidedInCanadaForEligibleChild"
+        ],
+        [
+         "or",
+         [
+          "fact",
+          "purposeIsWorkBusinessOrResearch"
+         ],
+         [
+          "and",
+          [
+           "and",
+           [
+            "fact",
+            "purposeIsQualifyingSchoolProgram"
+           ],
+           [
+            "programWeeksGe",
+            3
+           ]
+          ],
+          [
+           "or",
+           [
+            "programHoursPerWeekGe",
+            10
+           ],
+           [
+            "programHoursPerMonthGe",
+            12
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "fact",
+        "providerIsResidentOfCanada"
+       ]
+      ],
+      [
+       "not",
+       [
+        "fact",
+        "providerIsParentOrSupportingPerson"
+       ]
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "providerIsRelatedPersonUnder18"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "providerIsS118DependantOfTaxpayerOrSupporting"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isExcludedMedicalClothingTransportEducationOrBoardExpense"
+    ]
+   ]
   ]
  },
  {
@@ -201,7 +426,39 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "or",
+    [
+     "fact",
+     "isChildOfTaxpayerOrSpouseClp"
+    ],
+    [
+     "and",
+     [
+      "fact",
+      "isDependentChildForSupport"
+     ],
+     [
+      "fact",
+      "childIncomeLeS118_1_1F"
+     ]
+    ]
+   ],
+   [
+    "or",
+    [
+     "ageLt",
+     16
+    ],
+    [
+     "fact",
+     "isDependentWithMentalOrPhysicalInfirmity"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-63-3-PCCEA",
@@ -245,7 +502,53 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "personOtherThanTaxpayer"
+      ],
+      [
+       "or",
+       [
+        "or",
+        [
+         "fact",
+         "isParentOfChild"
+        ],
+        [
+         "fact",
+         "isSpouseOrClpOfTaxpayer"
+        ]
+       ],
+       [
+        "fact",
+        "deductedS118ForChild"
+       ]
+      ]
+     ],
+     [
+      "fact",
+      "residedWithTaxpayerDuringYear"
+     ]
+    ],
+    [
+     "fact",
+     "residedWithTaxpayerAfterYearEnd"
+    ]
+   ],
+   [
+    "daysLe",
+    60
+   ]
+  ]
  },
  {
   "id": "ITA-3",
@@ -271,7 +574,11 @@
   "quote": "The income of a taxpayer for a taxation year for the purposes of this Part is the taxpayer’s income for the year determined by the following rules:",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "computingPartIIncomeUnderS3"
+  ]
  },
  {
   "id": "ITA-5-1",
@@ -334,6 +641,27 @@
   "defLinks": [
    "ITA-248-EMPL",
    "ITA-248-OFFICE"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "benefitReceivedOrEnjoyedInYear"
+    ],
+    [
+     "fact",
+     "inCourseOfOrByVirtueOfEmployment"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "derivedFromExceptedEmployerPlanOrCarveOut"
+    ]
+   ]
   ]
  },
  {
@@ -354,6 +682,20 @@
   "defLinks": [
    "ITA-248-EMPL",
    "ITA-248-OFFICE"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "receivedAsAllowanceInYear"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isExceptedAllowanceS6_1bItoIx"
+    ]
+   ]
   ]
  },
  {
@@ -403,7 +745,11 @@
   "quote": "if at any time in the year an automobile is made available to the taxpayer, or to a particular person who does not deal at arm’s length with the taxpayer, by another person (referred to in this paragraph as “the employer”) because of or as a consequence of a previous, the current or an intended office or employment of the taxpayer, the amount, if any, by which",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "autoMadeAvailableByEmployerForEmployment"
+  ]
  },
  {
   "id": "ITA-6-1E1",
@@ -428,7 +774,21 @@
   "quote": "the total of all amounts contributed in the year in respect of the taxpayer by the taxpayer’s employer to a group sickness or accident insurance plan, except to the extent that the contributions are attributable to benefits under the plan that, if received by the taxpayer, would be included in the taxpayer’s income under paragraph (f) in the year the benefits are received if that paragraph were read without regard to its subparagraph (v);",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "employerContributedToGroupSicknessOrAccidentPlan"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "attributableToPara6_1fTaxableBenefits"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-6-1F",
@@ -446,7 +806,18 @@
   "quote": "the total of all amounts received by the taxpayer in the year that were payable to the taxpayer on a periodic basis in respect of the loss of all or any part of the taxpayer’s income from an office or employment, pursuant to",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "periodicLossOfEmploymentIncomePaymentReceived"
+   ],
+   [
+    "fact",
+    "fromListedEmployerContributedInsurancePlan"
+   ]
+  ]
  },
  {
   "id": "ITA-6-1G",
@@ -463,7 +834,21 @@
   "quote": "the total of all amounts each of which is an amount received by the taxpayer in the year out of or under an employee benefit plan or from the disposition of any interest in any such plan, other than the portion thereof that is",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "receivedOutOfOrOnDispositionOfEbp"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isExcludedEbpPortionS6_1gItoIv"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-6-1H",
@@ -494,7 +879,21 @@
   "quote": "the amount, if any, by which the total of all amounts received by any person as benefits (other than amounts received by or from a trust governed by a salary deferral arrangement) in the year out of or under a salary deferral arrangement in respect of the taxpayer exceeds the amount, if any, by which",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "receivedBenefitUnderSalaryDeferralArrangement"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "receivedByOrFromSdaTrust"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-6-1J",
@@ -511,7 +910,21 @@
   "quote": "amounts received by the taxpayer in the year as an award or reimbursement in respect of an amount that would, if the taxpayer were entitled to no reimbursements or awards, be deductible under subsection 8(1) in computing the income of the taxpayer, except to the extent that the amounts so received",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "receivedAwardOrReimbursementForS8_1Amount"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "otherwiseIncludedOrCountedInS8_1Claim"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-6-1K",
@@ -541,7 +954,35 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "s6_1eStandbyChargeDetermined"
+    ],
+    [
+     "fact",
+     "employerPaysNonEmploymentAutoOperatingCosts"
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "autoOperatingCostsRepaidToPayor"
+     ],
+     [
+      "daysLe",
+      45
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-6-1L",
@@ -565,7 +1006,21 @@
   "quote": "the value of a benefit in respect of the operation of an automobile (other than a benefit to which paragraph (k) applies or would apply but for subparagraph (k)(iii)) received or enjoyed by the taxpayer, or by a person related to the taxpayer, in the year in respect of, in the course of or because of, the taxpayer’s office or employment.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "isAutoOperatingBenefitInCourseOfEmployment"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "s6_1kAppliesOrWouldApplyButForRepayment"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-6-2",
@@ -606,7 +1061,11 @@
     3
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "autoMadeAvailableByEmployerForEmployment"
+  ]
  },
  {
   "id": "ITA-6-3",
@@ -644,7 +1103,11 @@
   "quote": "Where at any time in a taxation year a taxpayer’s life is insured under a group term life insurance policy, there shall be included in computing the taxpayer’s income for the year from an office or employment the amount, if any, prescribed",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "lifeInsuredUnderGroupTermLifePolicyInYear"
+  ]
  },
  {
   "id": "ITA-6-6",
@@ -669,7 +1132,18 @@
   "quote": "Notwithstanding subsection 6(1), in computing the income of a taxpayer for a taxation year from an office or employment, there shall not be included any amount received or enjoyed by the taxpayer in respect of, in the course or by virtue of the office or employment",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "receivedBoardLodgingOrTransportAtSpecialOrRemoteSite"
+   ],
+   [
+    "fact",
+    "meetsS6_6SpecialOrRemoteSiteConditions"
+   ]
+  ]
  },
  {
   "id": "ITA-6-16",
@@ -770,6 +1244,17 @@
    "ITA-7-7-QP",
    "ITA-7-7-SEC",
    "ITA-248-EMPL"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee"
+   ],
+   [
+    "fact",
+    "employeeAcquiredSecuritiesUnderAgreement"
+   ]
   ]
  },
  {
@@ -798,6 +1283,31 @@
   "amounts": [],
   "defLinks": [
    "ITA-7-7-SEC"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "yyyymmGe",
+      197704
+     ],
+     [
+      "fact",
+      "agreementMadeByCcpc"
+     ]
+    ],
+    [
+     "fact",
+     "shareOfCcpcOrNonArmsLengthCcpc"
+    ]
+   ],
+   [
+    "fact",
+    "employeeAtArmsLengthImmediatelyAfterAgreement"
+   ]
   ]
  },
  {
@@ -857,6 +1367,10 @@
   "defLinks": [
    "ITA-7-7-QP",
    "ITA-7-7-SEC"
+  ],
+  "itaIbCond": [
+   "fact",
+   "qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee"
   ]
  },
  {
@@ -883,6 +1397,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-248-EMPL"
+  ],
+  "itaIbCond": [
+   "fact",
+   "benefitNotReceivedByVirtueOfEmployment"
   ]
  },
  {
@@ -930,7 +1448,11 @@
     3
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "holdsQualifyingClergyOrderOrMinisterRole"
+  ]
  },
  {
   "id": "ITA-8-1F",
@@ -950,7 +1472,42 @@
   "quote": "where the taxpayer was employed in the year in connection with the selling of property or negotiating of contracts for the taxpayer’s employer, and",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "employedSellingPropertyOrNegotiatingContracts"
+      ],
+      [
+       "fact",
+       "requiredByContractToPayOwnExpenses"
+      ]
+     ],
+     [
+      "fact",
+      "ordinarilyRequiredDutiesAwayFromEmployerPlace"
+     ]
+    ],
+    [
+     "fact",
+     "remuneratedByCommissionsOrSalesVolume"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "receivedNonTaxableTravelAllowanceS6_1bV"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-8-1H",
@@ -970,7 +1527,48 @@
   "quote": "where the taxpayer, in the year, (i) was ordinarily required to carry on the duties of the office or employment away from the employer’s place of business or in different places, and (ii) was required under the contract of employment to pay the travel expenses incurred by the taxpayer in the performance of the duties of the office or employment, amounts expended by the taxpayer in the year (other than motor vehicle expenses) for travelling in the course of the office or employment,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "ordinarilyRequiredDutiesAwayFromEmployerPlace"
+      ],
+      [
+       "fact",
+       "requiredByContractToPayTravelExpenses"
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isMotorVehicleExpense"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "receivedNonTaxableTravelAllowanceS6_1bVToVii"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "claimsDeductionUnderS8_1eFOrG"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-8-1H1",
@@ -989,7 +1587,38 @@
   "quote": "where the taxpayer, in the year, (i) was ordinarily required to carry on the duties of the office or employment away from the employer’s place of business or in different places, and (ii) was required under the contract of employment to pay motor vehicle expenses incurred in the performance of the duties of the office or employment, amounts expended by the taxpayer in the year in respect of motor vehicle expenses incurred for travelling in the course of the office or employment,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "ordinarilyRequiredDutiesAwayFromEmployerPlace"
+     ],
+     [
+      "fact",
+      "requiredByContractToPayMotorVehicleExpenses"
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "receivedNonTaxableMotorVehicleAllowanceS6_1b"
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "claimsDeductionUnderS8_1f"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-8-1I",
@@ -1007,7 +1636,21 @@
   "quote": "an amount paid by the taxpayer in the year, or on behalf of the taxpayer in the year if the amount paid on behalf of the taxpayer is required to be included in the taxpayer’s income for the year, as (i) annual professional membership dues the payment of which was necessary to maintain a professional status recognized by statute, (ii) office rent, or salary to an assistant or substitute, the payment of which by the officer or employee was required by the",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "paidOrIncludedQualifyingS8_1iDuesOrExpenses"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "reimbursedOrEntitledToReimbursement"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-8-1J",
@@ -1024,7 +1667,18 @@
   "quote": "where a deduction may be made under paragraph 8(1)(f), 8(1)(h) or 8(1)(h.1) in computing the taxpayer’s income from an office or employment for a taxation year, (i) any interest paid by the taxpayer in the year on borrowed money used for the purpose of acquiring, or on an amount payable for the acquisition of, property that is",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "deductionAllowedUnderS8_1fHOrH1"
+   ],
+   [
+    "fact",
+    "interestOnVehicleOrAircraftUsedInDuties"
+   ]
+  ]
  },
  {
   "id": "ITA-8-1M",
@@ -1066,7 +1720,11 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "employedAsTradespersonInYear"
+  ]
  },
  {
   "id": "ITA-8-1T",
@@ -1089,7 +1747,11 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "isEligibleTradespersonS8_14"
+  ]
  },
  {
   "id": "ITA-8-2",
@@ -1139,7 +1801,28 @@
   "quote": "An amount otherwise deductible for a taxation year under paragraph (1)(c), (f), (h) or (h.1) or subparagraph (1)(i)(ii) or (iii) by a taxpayer shall not be deducted unless the taxpayer’s employer confirms in prescribed form",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "isDeductionUnderS8_1cFHh1OrIiiIii"
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "employerConfirmedInPrescribedForm"
+     ],
+     [
+      "fact",
+      "confirmationFiledWithReturn"
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-8-13",
@@ -1171,7 +1854,35 @@
   "quote": "Notwithstanding paragraphs 8(1)(f) and 8(1)(i), (a) no amount is deductible in computing an individual’s income for a taxation year from an office or employment in respect of any part (in this subsection referred to as the “work space”) of a self-contained domestic establishment in which the individual resides, except to the extent that the work space is either (i) the place where the individual principally performs the duties of the office or employment, or (ii) used exclusively during the period in respect of which the amount relates for the purpose of earning income from the office or employment",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "expenseForHomeWorkSpace"
+   ],
+   [
+    "not",
+    [
+     "or",
+     [
+      "fact",
+      "workSpaceIsPrincipalPlaceOfDuties"
+     ],
+     [
+      "and",
+      [
+       "fact",
+       "workSpaceUsedExclusivelyForEmployment"
+      ],
+      [
+       "fact",
+       "workSpaceUsedRegularlyForMeetingCustomers"
+      ]
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-9-3",
@@ -1223,7 +1934,11 @@
   "quote": "any amount received by the taxpayer in the year as, on account or in lieu of payment of, or in satisfaction of, (i) a superannuation or pension benefit including, without limiting the generality of the foregoing,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "receivedListedPensionOrRetiringAllowanceS56_1a"
+  ]
  },
  {
   "id": "ITA-56-1A1",
@@ -1255,7 +1970,18 @@
   "quote": "the total of all amounts each of which is an amount determined by the formula A - (B + C) where A is the total of all amounts each of which is a support amount received after 1996 and before the end of the year by the taxpayer from a particular person where the taxpayer and the particular person were living separate and apart at the time the amount was received,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "yearGt",
+    1996
+   ],
+   [
+    "fact",
+    "supportAmountReceivedWhileLivingSeparateAndApart"
+   ]
+  ]
  },
  {
   "id": "ITA-56-1D",
@@ -1272,7 +1998,21 @@
   "quote": "any amount received by the taxpayer in the year as an annuity payment other than an amount (i) otherwise required to be included in computing the taxpayer’s income for the year, (ii) with respect to an interest in an annuity contract to which subsection 12.2(1) applies (or would apply if the contract had an anniversary day in the year at a time when the taxpayer held the interest), (iii) received out of or under an annuity contract issued or effected as a TFSA, or",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "receivedAnnuityPaymentInYear"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isExcludedAnnuityS56_1d"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-56-1H",
@@ -1319,7 +2059,21 @@
   "quote": "exceeds (ii) the taxpayer’s scholarship exemption for the year computed under subsection (3);",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "receivedScholarshipFellowshipBursaryOrQualifyingPrize"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isExcludedS56_1qBusinessEmploymentOrPrescribedPrize"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-56-1O",
@@ -1336,7 +2090,11 @@
   "quote": "the amount, if any, by which any grant received by the taxpayer in the year to enable the taxpayer to carry on research or any similar work exceeds the total of expenses incurred by the taxpayer in the year for the purpose of carrying on the work, other than",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "receivedResearchGrantInYear"
+  ]
  },
  {
   "id": "ITA-56-1R",
@@ -1369,7 +2127,66 @@
   "quote": "a social assistance payment made on the basis of a means, needs or income test and received in the year by",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isMeansNeedsOrIncomeTestedSocialAssistance"
+    ],
+    [
+     "or",
+     [
+      "and",
+      [
+       "fact",
+       "receivedByTaxpayerInYear"
+      ],
+      [
+       "not",
+       [
+        "and",
+        [
+         "fact",
+         "residedWithSpouseOrClpWhenReceived"
+        ],
+        [
+         "fact",
+         "taxpayerIncomeLtSpouseIncome"
+        ]
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "receivedBySpouseOrClpInYear"
+       ],
+       [
+        "fact",
+        "residedWithSpouseOrClpWhenReceived"
+       ]
+      ],
+      [
+       "fact",
+       "spouseIncomeLtTaxpayerIncome"
+      ]
+     ]
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "otherwiseRequiredIncludedInIncome"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-56-1V",
@@ -1400,7 +2217,21 @@
   "quote": "any amount, including a return of contributions, received in the year by the taxpayer or another person, other than an amount required to be included in that other person’s income for a taxation year under paragraph 12(1)(n.3), out of or under a retirement compensation arrangement that can reasonably be considered to have been received in respect of an office or employment of the taxpayer;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "receivedRcaAmountInRespectOfEmployment"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "requiredIncludedInOtherPersonIncomeS12_1n3"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-56-2",
@@ -1433,7 +2264,52 @@
   "quote": "Where a taxpayer has, at any time before the end of a taxation year, transferred or assigned to a person with whom the taxpayer was not dealing at arm’s length the right to an amount (other than any portion of a retirement pension assigned by the taxpayer under section 65.1 of the Canada Pension Plan or a comparable provision of a provincial pension plan as defined in section 3 of that Act)",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "fact",
+       "transferredRightToNonArmsLengthBeforeYearEnd"
+      ],
+      [
+       "fact",
+       "amountWouldOtherwiseBeIncludedInIncome"
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isCppOrProvincialPensionAssignment"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "relatesToCanadianResidencePeriod"
+    ]
+   ],
+   [
+    "not",
+    [
+     "and",
+     [
+      "fact",
+      "incomeIsFromProperty"
+     ],
+     [
+      "fact",
+      "alsoTransferredOrAssignedProperty"
+     ]
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-56-6",
@@ -1451,7 +2327,87 @@
   "quote": "There shall be included in computing the income of a taxpayer for a taxation year the total of all amounts each of which is a benefit paid under section 4 of the Universal Child Care Benefit Act that is received in the taxation year by",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "isUccbBenefitPaidUnderS4"
+   ],
+   [
+    "or",
+    [
+     "or",
+     [
+      "or",
+      [
+       "and",
+       [
+        "and",
+        [
+         "fact",
+         "receivedByTaxpayerInYear"
+        ],
+        [
+         "not",
+         [
+          "fact",
+          "hasCohabitingSpouseOrClpAtYearEnd"
+         ]
+        ]
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "madeS56_6_1Designation"
+        ]
+       ]
+      ],
+      [
+       "and",
+       [
+        "and",
+        [
+         "fact",
+         "receivedByTaxpayerInYear"
+        ],
+        [
+         "fact",
+         "hasCohabitingSpouseOrClpAtYearEnd"
+        ]
+       ],
+       [
+        "fact",
+        "spouseIncomeGeTaxpayerIncome"
+       ]
+      ]
+     ],
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "receivedBySpouseOrClpInYear"
+       ],
+       [
+        "fact",
+        "hasCohabitingSpouseOrClpAtYearEnd"
+       ]
+      ],
+      [
+       "fact",
+       "spouseIncomeGtTaxpayerIncome"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "designatedToTaxpayerUnderS56_6_1"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-60",
@@ -1482,7 +2438,11 @@
   "quote": "the capital element of each annuity payment included by virtue of paragraph 56(1)(d) in computing the taxpayer’s income for the year, that is to say,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "fact",
+   "annuityPaymentIncludedUnderS56_1d"
+  ]
  },
  {
   "id": "ITA-60-B",
@@ -1499,7 +2459,18 @@
   "quote": "the total of all amounts each of which is an amount determined by the formula A - (B + C) where A is the total of all amounts each of which is a support amount paid after 1996 and before the end of the year by the taxpayer to a particular person, where the taxpayer and the particular person were living separate and apart at the time the amount was paid,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "yearGt",
+    1996
+   ],
+   [
+    "fact",
+    "supportAmountPaidWhileLivingSeparateAndApart"
+   ]
+  ]
  },
  {
   "id": "ITA-60-I",
@@ -1538,7 +2509,39 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "or",
+      [
+       "fact",
+       "isNonRppForeignServicePensionIncludedS56_1aI"
+      ],
+      [
+       "fact",
+       "isEligibleAmountUnderS60_01Or104_27Or147_10_2d"
+      ]
+     ],
+     [
+      "fact",
+      "designatedInReturnForYear"
+     ]
+    ],
+    [
+     "fact",
+     "paidToRppRrspOrRrif"
+    ]
+   ],
+   [
+    "daysLe",
+    60
+   ]
+  ]
  },
  {
   "id": "ITA-60-L",
@@ -1561,7 +2564,25 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "paidQualifyingRrspOrListedS60lAmount"
+   ],
+   [
+    "or",
+    [
+     "daysLe",
+     60
+    ],
+    [
+     "fact",
+     "withinLongerMinisterAcceptedPeriod"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-60-N",
@@ -1579,7 +2600,28 @@
   "quote": "any amount paid by the taxpayer in the year as a repayment (otherwise than because of Part VII of the Employment Insurance Act or section 8 of the Canada Recovery Benefits Act ) of any of the following amounts to the extent that the amount was included in computing the taxpayer’s income, and not deducted in computing",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "paidListedBenefitRepaymentS60nInYear"
+    ],
+    [
+     "fact",
+     "includedInIncomeAndNotDeductedInTaxableIncome"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "repaymentUnderEiPartVIIOrCrbaS8"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-60-O",
@@ -1610,7 +2652,21 @@
   "quote": "any benefit repayment payable by the taxpayer under Part VII of the Employment Insurance Act on or before April 30 of the following year, to the extent that the amount was not deductible in computing the taxpayer’s income for any preceding taxation year;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "eiPartVIIRepaymentPayableByApril30FollowingYear"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "deductibleForPrecedingTaxationYear"
+    ]
+   ]
+  ]
  },
  {
   "id": "ITA-60-W",
@@ -1656,6 +2712,37 @@
   "defLinks": [
    "ITA-248-ER",
    "ITA-62-3-ME"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "paidMovingExpensesForEligibleRelocation"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "paidOnTaxpayersBehalfForEmployment"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "deductibleForPrecedingTaxationYear"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "reimbursementsAndAllowancesIncludedInIncome"
+   ]
   ]
  },
  {
@@ -1736,6 +2823,54 @@
    "ITA-63-3-EARN",
    "ITA-63-3-ACCEA",
    "ITA-63-3-SUPP"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "prescribedFormFiledWithReturn"
+       ],
+       [
+        "not",
+        [
+         "fact",
+         "isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4"
+        ]
+       ]
+      ],
+      [
+       "fact",
+       "isChildCareExpenseForEligibleChildInYear"
+      ]
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "includedInOtherIndividualS63_1Deduction"
+      ]
+     ]
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "entitledToNonTaxableReimbursementOrAssistance"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "provenByPayeeReceiptsWithIndividualSin"
+   ]
   ]
  },
  {
@@ -1758,6 +2893,17 @@
    "ITA-63-3-ELIG",
    "ITA-63-3-SUPP",
    "ITA-63-3-PCCEA"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "fact",
+    "isEligibleChild"
+   ],
+   [
+    "fact",
+    "taxpayerIncomeGtSupportingPersonIncome"
+   ]
   ]
  },
  {
@@ -1795,6 +2941,65 @@
   "defLinks": [
    "ITA-63-3-ELIG",
    "ITA-63-3-SUPP"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "and",
+      [
+       "and",
+       [
+        "fact",
+        "purposeIsQualifyingSchoolProgram"
+       ],
+       [
+        "programWeeksGe",
+        3
+       ]
+      ],
+      [
+       "or",
+       [
+        "programHoursPerWeekGe",
+        10
+       ],
+       [
+        "programHoursPerMonthGe",
+        12
+       ]
+      ]
+     ],
+     [
+      "or",
+      [
+       "not",
+       [
+        "fact",
+        "hasSupportingPersonForYear"
+       ]
+      ],
+      [
+       "fact",
+       "taxpayerIncomeGtSupportingPersonIncome"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "prescribedFormFiledWithReturn"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4"
+    ]
+   ]
   ]
  },
  {
@@ -1823,6 +3028,27 @@
   "amounts": [],
   "defLinks": [
    "ITA-63-3-CCE"
+  ],
+  "itaIbCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "residesInCanadaNearUsBoundary"
+    ],
+    [
+     "fact",
+     "servicesCloserByAccessibleRouteThanInCanada"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isBoardingSchoolOrCampOutsideCanada"
+    ]
+   ]
   ]
  }
 ]

@@ -553,7 +553,17 @@
   "amounts": [],
   "defLinks": [
    "CPP-3-PPCPP"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "fact": "noticeGivenAsInParagraph3_1_b"
+    },
+    {
+     "fact": "legislatureProvidedForPlanAndAssumptionInTime"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-3-3",
@@ -625,7 +635,12 @@
   "amounts": [],
   "defLinks": [
    "CPP-3-PPCPP"
-  ]
+  ],
+  "contributionCond": {
+   "not": {
+    "fact": "agreementUnderSubsection4_3InForce"
+   }
+  }
  },
  {
   "id": "CPP-4-3",
@@ -774,7 +789,31 @@
   ],
   "defLinks": [
    "CPP-2-PENSIONABLEEMP"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "fact": "employmentInParagraph6_2_aIndustries"
+    },
+    {
+     "or": [
+      {
+       "cashBelow": 250
+      },
+      {
+       "and": [
+        {
+         "fact": "termsProvideForCashRemuneration"
+        },
+        {
+         "workingDaysBelow": 25
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-7-1",
@@ -931,7 +970,10 @@
    "CPP-2-CSW",
    "CPP-2-BASICEX",
    "CPP-2-MAXCONTRIB"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2019
+  }
  },
  {
   "id": "CPP-8-1.2",
@@ -982,7 +1024,10 @@
    "CPP-2-CSW",
    "CPP-2-ADDLMAXPE",
    "CPP-2-MAXPE"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2024
+  }
  },
  {
   "id": "CPP-8-2",
@@ -1303,7 +1348,10 @@
    "CPP-2-CSW",
    "CPP-2-BASICEX",
    "CPP-2-MAXCONTRIB"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2019
+  }
  },
  {
   "id": "CPP-9-1.2",
@@ -1354,7 +1402,10 @@
    "CPP-2-CSW",
    "CPP-2-ADDLMAXPE",
    "CPP-2-MAXPE"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2024
+  }
  },
  {
   "id": "CPP-9-2",
@@ -1451,7 +1502,17 @@
    "CPP-2-BASICEX",
    "CPP-2-MAXCONTRIB",
    "CPP-2-SWB"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "fact": "residentInCanadaForItaDuringYear"
+    },
+    {
+     "fact": "hasContributorySelfEmployedEarnings"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-10-1.1",
@@ -1517,7 +1578,24 @@
    "CPP-2-BASICEX",
    "CPP-2-MAXCONTRIB",
    "CPP-2-SWF"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "yearAtLeast": 2019
+    },
+    {
+     "and": [
+      {
+       "fact": "residentInCanadaForItaDuringYear"
+      },
+      {
+       "fact": "hasContributorySelfEmployedEarnings"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-10-1.2",
@@ -1576,7 +1654,24 @@
    "CPP-2-ADDLMAXPE",
    "CPP-2-MAXPE",
    "CPP-2-SWS"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "yearAtLeast": 2024
+    },
+    {
+     "and": [
+      {
+       "fact": "residentInCanadaForItaDuringYear"
+      },
+      {
+       "fact": "hasContributorySelfEmployedEarnings"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-10-2",
@@ -1694,7 +1789,17 @@
   "quote": "The Minister shall certify a religious sect or a division of a religious sect for the purposes of this section where (a) he is satisfied that the religious sect (i) is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement, (ii) does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living, and (iii) was in existence in Canada on January 1, 1966 and has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since that date;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "contributionCond": {
+   "and": [
+    {
+     "fact": "sectExistedInCanadaOn1966Jan1"
+    },
+    {
+     "fact": "sectMaintainedTenetsSince1966Jan1"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-11.1-1",
@@ -2049,7 +2154,17 @@
    "CPP-2-MAXPE",
    "CPP-2-SWF",
    "CPP-2-BASICEX"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "yearAtLeast": 2019
+    },
+    {
+     "fact": "electionMadeUnderSubsection13_3"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-13-3.2",
@@ -2072,7 +2187,17 @@
    "CPP-2-SWF",
    "CPP-2-SWS",
    "CPP-2-BASICEX"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "yearAtLeast": 2024
+    },
+    {
+     "fact": "electionMadeUnderSubsection13_3"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-13-4",
@@ -2108,7 +2233,24 @@
   "amounts": [],
   "defLinks": [
    "CPP-2-SE"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isIndianAsDefinedInIndianAct"
+      },
+      {
+       "fact": "withinExtentProvidedByRegulations"
+      }
+     ]
+    },
+    {
+     "fact": "prescribedRegulatoryConditionsMet"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-14.1",
@@ -2691,7 +2833,10 @@
   "defLinks": [
    "CPP-2-YAMPE",
    "CPP-2-YMPE"
-  ]
+  ],
+  "contributionCond": {
+   "yearEq": 2024
+  }
  },
  {
   "id": "CPP-18.1-1B",
@@ -2723,7 +2868,10 @@
   "defLinks": [
    "CPP-2-YAMPE",
    "CPP-2-YMPE"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2025
+  }
  },
  {
   "id": "CPP-18.1-2",
@@ -2912,7 +3060,10 @@
   ],
   "defLinks": [
    "CPP-2-YBE"
-  ]
+  ],
+  "contributionCond": {
+   "yearAfter": 1997
+  }
  },
  {
   "id": "CPP-21-1",
@@ -3141,7 +3292,45 @@
   "quote": "an amount deducted by an employer under subsection 21(1) for a year after 2015 in respect of an excess payment that was paid — as a result of a clerical, administrative or system error — as remuneration to an employee in respect of pensionable employment is deemed not to have been deducted for the purposes of this Act if",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "contributionCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "yearAfter": 2015
+            },
+            {
+             "fact": "excessPaymentFromClericalAdministrativeOrSystemError"
+            }
+           ]
+          },
+          {
+           "fact": "employerElectedBeforeEndOfThirdYear"
+          }
+         ]
+        },
+        {
+         "fact": "employeeRepaidOrArrangedBeforeEndOfThirdYear"
+        }
+       ]
+      },
+      {
+       "fact": "noCorrectingReturnFiledBeforeElection"
+      }
+     ]
+    },
+    {
+     "fact": "ministerSpecifiedConditionsMet"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-21.01-2",
@@ -3846,7 +4035,10 @@
   "quote": "Where an appeal is made to the Minister under section 27 or 27.1, the Minister shall (a) notify any person who may be affected by the appeal that the Minister intends to decide the appeal, including the Minister of Employment and Social Development in the case of an appeal of a ruling; and",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "contributionCond": {
+   "fact": "appealAddressedToAssistantDirectorAndDeliveredOrMailed"
+  }
  },
  {
   "id": "CPP-27.2-3",
