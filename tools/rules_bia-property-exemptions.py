@@ -735,12 +735,15 @@ DATA += [
       "approval, the court may not postpone the right for more than six "
       "months from that date unless interest more than six months in "
       "arrears is paid and other defaults of more than six months are "
-      "cured, and then only while none remains so, and in no case beyond "
-      "the date the secured debt becomes payable.",
+      "cured, and then only so long as no instalment of interest remains "
+      "in arrears or defaults remain uncured for more than six months, "
+      "and in no case beyond the date the secured debt becomes payable.",
       ["The debt does not become due until more than six months after "
        "approval or deemed approval",
        "Longer postponement only if interest arrears and defaults of more "
-       "than six months are paid or cured, and only while none recurs",
+       "than six months are paid or cured, and only so long as no instalment "
+       "of interest remains in arrears or defaults remain uncured for more "
+       "than six months",
        "Never beyond the date the secured debt becomes payable"],
       "unless all instalments of interest that are more than six months in "
       "arrears are paid and all other defaults of more than six months "
