@@ -1052,11 +1052,11 @@ DATA = [
     ),
     rule(
         "ETA-SCH9-P8-2", "Sch. IX, Part VIII(2)", "Sch. IX, Part VIII", "definition", "the Act",
-        "General place-of-supply rule for telecommunication services (other than a s. 3 sole-access channel): (a) making facilities available -> in the province where all facilities are ordinarily located, or else where the invoice is sent; (b) any other telecom service -> in the province if (i) emitted AND received in the province, (ii) emitted OR received in the province AND billing location is in the province, or (iii) emitted in the province, received outside, and billing location is not in a province in which the telecommunication is emitted or received.",
+        "General place-of-supply rule for telecommunication services (other than a s. 3 sole-access channel): (a) making telecommunications facilities available -> in the province if (i) all of those facilities are ordinarily located in the province, or (ii) where not all of those telecommunications facilities are ordinarily located in the province, the invoice for the supply of the service is sent to an address in the province (note: literal text says 'in the province' rather than 'in any single province'); (b) any other telecom service -> in the province if (i) emitted AND received in the province, (ii) emitted OR received in the province AND billing location is in the province, or (iii) emitted in the province, received outside the province, and billing location is not in a province in which the telecommunication is emitted or received (EN 'a province' governs over FR 'la province' under shared meaning).",
         conditions=[
             "other than a telecommunication service referred to in Part VIII s. 3",
-            "(a) making facilities available: (i) all ordinarily located in the province, OR (ii) invoice sent to an address in the province",
-            "(b) other telecom service: (i) emitted and received in the province, (ii) emitted or received in the province AND billing location in the province, OR (iii) emitted in the province, received outside, and billing location not in a province where emitted or received",
+            "if making telecommunications facilities available: (i) all of those facilities are ordinarily located in the province, OR (ii) where not all of those telecommunications facilities are ordinarily located in the province, the invoice for the supply of the service is sent to an address in the province",
+            "in any other case: (i) emitted and received in the province, (ii) emitted or received in the province AND billing location in the province, OR (iii) emitted in the province, received outside the province, AND billing location not in a province in which emitted or received",
         ],
         overrides=[
             edge("exception", "Sch. IX, Part VIII(3)", "other than a service referred to in section 3",
