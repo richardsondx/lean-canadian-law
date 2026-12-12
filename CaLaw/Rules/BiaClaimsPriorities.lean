@@ -172,16 +172,30 @@ def rule_BIA_104_2 : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rule_BIA_105_1 : Rule :=
-  { id := "BIA-105-1",
+def rule_BIA_105_1A : Rule :=
+  { id := "BIA-105-1A",
     provision := "105(1)",
     sectionLabel := "105",
-    kind := .power,
-    actor := "the official receiver or its nominee",
-    statement := "The official receiver or its nominee chairs the first meeting and decides questions and disputes arising at it; any creditor may appeal a decision to the court.",
+    kind := .duty,
+    actor := "the official receiver or his nominee",
+    statement := "The official receiver or his nominee shall chair the first meeting of creditors and decide any questions or disputes arising at the meeting.",
     conditions := ["At the first meeting of creditors"],
     overrides := [],
     quote := "shall be the chair at the first meeting of creditors and shall decide any questions or disputes arising at the meeting",
+    formula := none,
+    amounts := [],
+    defLinks := [] }
+
+def rule_BIA_105_1B : Rule :=
+  { id := "BIA-105-1B",
+    provision := "105(1)",
+    sectionLabel := "105",
+    kind := .permission,
+    actor := "any creditor",
+    statement := "Any creditor may appeal to the court from any decision of the chair on a question or dispute arising at the first meeting of creditors.",
+    conditions := ["Where the chair makes a decision on any question or dispute arising at the first meeting of creditors"],
+    overrides := [],
+    quote := "from any such decision any creditor may appeal to the court",
     formula := none,
     amounts := [],
     defLinks := [] }
@@ -2426,7 +2440,7 @@ def rule_BIA_157 : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rules : List Rule := [rule_BIA_102_1, rule_BIA_102_1_OR, rule_BIA_102_1_1, rule_BIA_102_2, rule_BIA_102_3, rule_BIA_102_4, rule_BIA_102_5, rule_BIA_103_1, rule_BIA_103_2, rule_BIA_104_1, rule_BIA_104_2, rule_BIA_105_1, rule_BIA_105_2, rule_BIA_105_3, rule_BIA_105_4, rule_BIA_105_5, rule_BIA_106_1, rule_BIA_106_2_a, rule_BIA_106_2_b, rule_BIA_106_2_1, rule_BIA_106_3, rule_BIA_107, rule_BIA_108_1, rule_BIA_108_2, rule_BIA_108_3, rule_BIA_109_1, rule_BIA_109_2, rule_BIA_109_3, rule_BIA_109_4, rule_BIA_109_5, rule_BIA_109_6, rule_BIA_109_6_C, rule_BIA_110_1, rule_BIA_110_2, rule_BIA_111, rule_BIA_112, rule_BIA_113_1, rule_BIA_113_2, rule_BIA_113_3, rule_BIA_114_1, rule_BIA_114_2, rule_BIA_115, rule_BIA_115_1, rule_BIA_116_1, rule_BIA_116_2, rule_BIA_116_3, rule_BIA_116_4, rule_BIA_116_5, rule_BIA_117_1, rule_BIA_117_1_1, rule_BIA_117_2, rule_BIA_118, rule_BIA_119_1, rule_BIA_119_2, rule_BIA_120_1, rule_BIA_120_2, rule_BIA_120_3, rule_BIA_120_4, rule_BIA_120_5, rule_BIA_120_6, rule_BIA_121_1, rule_BIA_121_2, rule_BIA_121_3, rule_BIA_121_4, rule_BIA_122_1, rule_BIA_122_2, rule_BIA_123, rule_BIA_124_1, rule_BIA_124_2, rule_BIA_124_3, rule_BIA_124_4, rule_BIA_125, rule_BIA_126_1, rule_BIA_126_2, rule_BIA_127_1, rule_BIA_127_2, rule_BIA_128_1, rule_BIA_128_1_1, rule_BIA_128_2, rule_BIA_128_3, rule_BIA_129_1, rule_BIA_129_2, rule_BIA_129_4, rule_BIA_130, rule_BIA_131, rule_BIA_132_1, rule_BIA_132_2, rule_BIA_132_3_a, rule_BIA_132_3_b, rule_BIA_133, rule_BIA_134, rule_BIA_135_1, rule_BIA_135_1_1, rule_BIA_135_2, rule_BIA_135_3, rule_BIA_135_4, rule_BIA_135_5, rule_BIA_136_1, rule_BIA_136_1_a, rule_BIA_136_1_b, rule_BIA_136_1_c, rule_BIA_136_1_d, rule_BIA_136_1_d_01, rule_BIA_136_1_d_02, rule_BIA_136_1_d_1, rule_BIA_136_1_e, rule_BIA_136_1_f, rule_BIA_136_1_g, rule_BIA_136_1_h, rule_BIA_136_1_i, rule_BIA_136_1_j, rule_BIA_136_2, rule_BIA_136_3, rule_BIA_137_1, rule_BIA_139, rule_BIA_140, rule_BIA_140_1, rule_BIA_141, rule_BIA_142_1, rule_BIA_142_2, rule_BIA_142_3, rule_BIA_142_4, rule_BIA_142_5, rule_BIA_143, rule_BIA_144, rule_BIA_145, rule_BIA_146, rule_BIA_147_1, rule_BIA_147_2, rule_BIA_148_1, rule_BIA_148_2, rule_BIA_148_3, rule_BIA_148_3_C, rule_BIA_149_1, rule_BIA_149_2, rule_BIA_149_2_T, rule_BIA_149_3, rule_BIA_149_4, rule_BIA_150, rule_BIA_151, rule_BIA_152_1, rule_BIA_152_2, rule_BIA_152_3, rule_BIA_152_4, rule_BIA_152_5, rule_BIA_152_6, rule_BIA_153, rule_BIA_154_1, rule_BIA_154_2, rule_BIA_155, rule_BIA_155_a, rule_BIA_155_b, rule_BIA_155_c, rule_BIA_155_d, rule_BIA_155_d_1, rule_BIA_155_e, rule_BIA_155_f, rule_BIA_155_g, rule_BIA_155_h, rule_BIA_155_i, rule_BIA_155_j, rule_BIA_155_k, rule_BIA_156, rule_BIA_156_1, rule_BIA_157]
+def rules : List Rule := [rule_BIA_102_1, rule_BIA_102_1_OR, rule_BIA_102_1_1, rule_BIA_102_2, rule_BIA_102_3, rule_BIA_102_4, rule_BIA_102_5, rule_BIA_103_1, rule_BIA_103_2, rule_BIA_104_1, rule_BIA_104_2, rule_BIA_105_1A, rule_BIA_105_1B, rule_BIA_105_2, rule_BIA_105_3, rule_BIA_105_4, rule_BIA_105_5, rule_BIA_106_1, rule_BIA_106_2_a, rule_BIA_106_2_b, rule_BIA_106_2_1, rule_BIA_106_3, rule_BIA_107, rule_BIA_108_1, rule_BIA_108_2, rule_BIA_108_3, rule_BIA_109_1, rule_BIA_109_2, rule_BIA_109_3, rule_BIA_109_4, rule_BIA_109_5, rule_BIA_109_6, rule_BIA_109_6_C, rule_BIA_110_1, rule_BIA_110_2, rule_BIA_111, rule_BIA_112, rule_BIA_113_1, rule_BIA_113_2, rule_BIA_113_3, rule_BIA_114_1, rule_BIA_114_2, rule_BIA_115, rule_BIA_115_1, rule_BIA_116_1, rule_BIA_116_2, rule_BIA_116_3, rule_BIA_116_4, rule_BIA_116_5, rule_BIA_117_1, rule_BIA_117_1_1, rule_BIA_117_2, rule_BIA_118, rule_BIA_119_1, rule_BIA_119_2, rule_BIA_120_1, rule_BIA_120_2, rule_BIA_120_3, rule_BIA_120_4, rule_BIA_120_5, rule_BIA_120_6, rule_BIA_121_1, rule_BIA_121_2, rule_BIA_121_3, rule_BIA_121_4, rule_BIA_122_1, rule_BIA_122_2, rule_BIA_123, rule_BIA_124_1, rule_BIA_124_2, rule_BIA_124_3, rule_BIA_124_4, rule_BIA_125, rule_BIA_126_1, rule_BIA_126_2, rule_BIA_127_1, rule_BIA_127_2, rule_BIA_128_1, rule_BIA_128_1_1, rule_BIA_128_2, rule_BIA_128_3, rule_BIA_129_1, rule_BIA_129_2, rule_BIA_129_4, rule_BIA_130, rule_BIA_131, rule_BIA_132_1, rule_BIA_132_2, rule_BIA_132_3_a, rule_BIA_132_3_b, rule_BIA_133, rule_BIA_134, rule_BIA_135_1, rule_BIA_135_1_1, rule_BIA_135_2, rule_BIA_135_3, rule_BIA_135_4, rule_BIA_135_5, rule_BIA_136_1, rule_BIA_136_1_a, rule_BIA_136_1_b, rule_BIA_136_1_c, rule_BIA_136_1_d, rule_BIA_136_1_d_01, rule_BIA_136_1_d_02, rule_BIA_136_1_d_1, rule_BIA_136_1_e, rule_BIA_136_1_f, rule_BIA_136_1_g, rule_BIA_136_1_h, rule_BIA_136_1_i, rule_BIA_136_1_j, rule_BIA_136_2, rule_BIA_136_3, rule_BIA_137_1, rule_BIA_139, rule_BIA_140, rule_BIA_140_1, rule_BIA_141, rule_BIA_142_1, rule_BIA_142_2, rule_BIA_142_3, rule_BIA_142_4, rule_BIA_142_5, rule_BIA_143, rule_BIA_144, rule_BIA_145, rule_BIA_146, rule_BIA_147_1, rule_BIA_147_2, rule_BIA_148_1, rule_BIA_148_2, rule_BIA_148_3, rule_BIA_148_3_C, rule_BIA_149_1, rule_BIA_149_2, rule_BIA_149_2_T, rule_BIA_149_3, rule_BIA_149_4, rule_BIA_150, rule_BIA_151, rule_BIA_152_1, rule_BIA_152_2, rule_BIA_152_3, rule_BIA_152_4, rule_BIA_152_5, rule_BIA_152_6, rule_BIA_153, rule_BIA_154_1, rule_BIA_154_2, rule_BIA_155, rule_BIA_155_a, rule_BIA_155_b, rule_BIA_155_c, rule_BIA_155_d, rule_BIA_155_d_1, rule_BIA_155_e, rule_BIA_155_f, rule_BIA_155_g, rule_BIA_155_h, rule_BIA_155_i, rule_BIA_155_j, rule_BIA_155_k, rule_BIA_156, rule_BIA_156_1, rule_BIA_157]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide

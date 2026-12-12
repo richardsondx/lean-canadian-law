@@ -177,13 +177,20 @@ DATA += [
 
 # ---------------- ss. 105 to 115.1: conduct of meetings and voting ----------------
 DATA += [
-    R("BIA-105-1", "105(1)", "105", "power", "the official receiver or its nominee",
-      "The official receiver or its nominee chairs the first meeting and "
-      "decides questions and disputes arising at it; any creditor may "
-      "appeal a decision to the court.",
+    R("BIA-105-1A", "105(1)", "105", "duty", "the official receiver or his nominee",
+      "The official receiver or his nominee shall chair the first meeting "
+      "of creditors and decide any questions or disputes arising at the "
+      "meeting.",
       ["At the first meeting of creditors"],
       "shall be the chair at the first meeting of creditors and shall "
       "decide any questions or disputes arising at the meeting"),
+
+    R("BIA-105-1B", "105(1)", "105", "permission", "any creditor",
+      "Any creditor may appeal to the court from any decision of the chair "
+      "on a question or dispute arising at the first meeting of creditors.",
+      ["Where the chair makes a decision on any question or dispute "
+       "arising at the first meeting of creditors"],
+      "from any such decision any creditor may appeal to the court"),
     R("BIA-105-2", "105(2)", "105", "definition", "the Act",
       "At meetings other than the first, the trustee is the chair unless "
       "the meeting appoints another person by resolution.",
