@@ -2164,6 +2164,9 @@ DATA += [
         "DIV-129-2.2B", "129", "129(2.2)", "power", "Minister",
         "Where an amount payable arises under paragraph 129(2.2)(a), the Minister may at any time assess the corporation in respect of the amount payable, and Divisions I and J apply with necessary modifications as though the assessment had been made under section 152.",
         "the Minister may at any time assess the corporation in respect of the amount payable",
+        overrides=[
+            ov("deeming", "section 152 assessment fiction for Divisions I and J", "as though it had been made under section 152.", "Divisions I and J apply with necessary modifications to a s. 129(2.2)(c) assessment as though made under s. 152."),
+        ],
         defLinks=["DIV-248-MINISTER", "DIV-248-CORPORATION", "DIV-248-ASSESSMENT"],
     ),
     rule(
