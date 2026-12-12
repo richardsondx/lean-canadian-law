@@ -624,8 +624,8 @@ DATA = [
         "ITA-8-10", "8(10)", "8", "prohibition", TAXPAYER_EMP,
         "An amount otherwise deductible for a taxation year under para. 8(1)(c), (f), (h) or (h.1), or subpara. 8(1)(i)(ii) or (iii), shall not be deducted unless the taxpayer's employer confirms in prescribed form that the conditions set out in the applicable provision were met in the year in respect of the taxpayer and the form is filed with the taxpayer's return of income for the year (the prescribed-form confirmation, form T2200 in practice; the form itself lives outside the Act).",
         conditions=[
-            "the employer confirms in prescribed form that the conditions set out in the applicable provision were met in the year in respect of the taxpayer",
-            "the form is filed with the taxpayer's return of income for the year",
+            "deduction barred unless BOTH prerequisites hold (bar triggers if either is absent): the taxpayer's employer has NOT confirmed in prescribed form that the conditions set out in the applicable provision were met in the year in respect of the taxpayer, OR",
+            "the prescribed form is NOT filed with the taxpayer's return of income for the year",
         ],
         overrides=[
             edge("exception", "8(1)(c)",
