@@ -410,8 +410,8 @@ def rule_ITA_125_3 : Rule :=
     sectionLabel := "125",
     kind := .definition,
     actor := "the Act",
-    statement := "Notwithstanding subsection (2), if all the Canadian-controlled private corporations that are associated with each other in a taxation year file with the Minister in prescribed form an agreement that assigns for the purpose of section 125 a percentage to one or more of them for the year, the business limit for the year of each of the corporations is (a) if the total of the percentages assigned in the agreement does not exceed 100%, $500,000 multiplied by the percentage assigned to that corporation in the agreement, and (b) in any other case, nil. The typed formula carries paragraph (a).",
-    conditions := [],
+    statement := "Notwithstanding subsection (2), if all the Canadian-controlled private corporations that are associated with each other in a taxation year file with the Minister in prescribed form an agreement that assigns for the purpose of section 125 a percentage to one or more of them for the year, the business limit for the year of each of the corporations is (a) if the total of the percentages assigned in the agreement does not exceed 100%, $500,000 multiplied by the percentage assigned to that corporation in the agreement, and (b) in any other case, nil. The typed formula carries paragraph (a); CaLaw.Rules.Expr cannot encode the discontinuous cliff to nil when total assigned percentages exceed 100%, which is carried in conditions as a marked gap.",
+    conditions := ["All Canadian-controlled private corporations that are associated with each other in the taxation year file with the Minister in prescribed form an agreement assigning a percentage to one or more of them for the year for section 125", "For paragraph 125(3)(a)'s formula ($500,000 * pct): the total of the percentages assigned in the agreement does not exceed 100% (in any other case, paragraph 125(3)(b) makes the business limit nil)"],
     overrides := [
       { kind := .notwithstanding, target := "125(2)", targetEncoded := true, words := "Notwithstanding subsection (2)", note := "" },
     ],
