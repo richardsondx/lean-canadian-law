@@ -24,7 +24,7 @@ theorem boundary_ITA_111_5_1_1 : amountEq (evalExpr [("ucc", ⟨100000, 1⟩), (
 
 -- ITA-111-8-FL (111(8)): 2 cases
 theorem boundary_ITA_111_8_FL_0 : amountEq (evalExpr [("farmLossTotal", ⟨0, 1⟩), ("farmIncomeTotal", ⟨0, 1⟩), ("nclNoD", ⟨0, 1⟩), ("s80Reduction", ⟨0, 1⟩)] (rule_ITA_111_8_FL.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_111_8_FL_1 : amountEq (evalExpr [("farmLossTotal", ⟨100000, 1⟩), ("farmIncomeTotal", ⟨100000, 1⟩), ("nclNoD", ⟨100000, 1⟩), ("s80Reduction", ⟨100000, 1⟩)] (rule_ITA_111_8_FL.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-100000, 1⟩ = true := by decide
+theorem boundary_ITA_111_8_FL_1 : amountEq (evalExpr [("farmLossTotal", ⟨100000, 1⟩), ("farmIncomeTotal", ⟨100000, 1⟩), ("nclNoD", ⟨100000, 1⟩), ("s80Reduction", ⟨100000, 1⟩)] (rule_ITA_111_8_FL.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-111-8-NCL (111(8)): 2 cases
 theorem boundary_ITA_111_8_NCL_0 : amountEq (evalExpr [("nclA", ⟨0, 1⟩), ("nclB", ⟨0, 1⟩), ("nclC", ⟨0, 1⟩), ("nclD", ⟨0, 1⟩)] (rule_ITA_111_8_NCL.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

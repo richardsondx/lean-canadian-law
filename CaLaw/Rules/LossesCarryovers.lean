@@ -254,11 +254,11 @@ def rule_ITA_111_8_FL : Rule :=
     sectionLabel := "111",
     kind := .definition,
     actor := "the Act",
-    statement := "In section 111, 'farm loss' of a taxpayer for a taxation year means A − C, where A is the lesser of (a) the amount, if any, by which farming/fishing business losses exceed farming/fishing business incomes and (b) what the taxpayer's non-capital loss would be with component D = 0, and C is total s. 80 debt-forgiveness reductions (named gap). The typed formula computes lesser(excess(farmLossTotal, farmIncomeTotal), nclNoD) − s80Reduction.",
+    statement := "In section 111, 'farm loss' of a taxpayer for a taxation year means A − C (floored at nil by s. 257), where A is the lesser of (a) the amount, if any, by which farming/fishing business losses exceed farming/fishing business incomes and (b) what the taxpayer's non-capital loss would be with component D = 0, and C is total s. 80 debt-forgiveness reductions (named gap). The typed formula computes excess(lesser(excess(farmLossTotal, farmIncomeTotal), nclNoD), s80Reduction).",
     conditions := [],
     overrides := [],
     quote := "farm loss of a taxpayer for a taxation year means the amount determined by the formula A - C",
-    formula := some (Expr.sub (Expr.lesser (Expr.excess (Expr.var "farmLossTotal") (Expr.var "farmIncomeTotal")) (Expr.var "nclNoD")) (Expr.var "s80Reduction")),
+    formula := some (Expr.excess (Expr.lesser (Expr.excess (Expr.var "farmLossTotal") (Expr.var "farmIncomeTotal")) (Expr.var "nclNoD")) (Expr.var "s80Reduction")),
     amounts := [],
     defLinks := ["ITA-111-8-NONCL"] }
 
@@ -268,11 +268,11 @@ def rule_ITA_111_8_NCL : Rule :=
     sectionLabel := "111",
     kind := .definition,
     actor := "the Act",
-    statement := "In section 111, 'net capital loss' of a taxpayer for a taxation year means A − B + C − D, where A is subparagraph 3(b)(ii) allowable capital losses (ita-capital-gains), B is the lesser of subparagraph 3(b)(i) taxable capital gains and A, C is expired 10th-preceding-year ABILs converting to net capital loss, and D is s. 80 debt-forgiveness reductions. The typed formula computes ((nclA − nclB) + nclC) − nclD directly as written.",
+    statement := "In section 111, 'net capital loss' of a taxpayer for a taxation year means A − B + C − D (floored at nil by s. 257), where A is subparagraph 3(b)(ii) allowable capital losses (ita-capital-gains), B is the lesser of subparagraph 3(b)(i) taxable capital gains and A, C is expired 10th-preceding-year ABILs converting to net capital loss, and D is s. 80 debt-forgiveness reductions. The typed formula computes excess((nclA − nclB) + nclC, nclD) (precondition nclB <= nclA since B = min(3(b)(i), A)).",
     conditions := [],
     overrides := [],
     quote := "net capital loss of a taxpayer for a taxation year means the amount determined by the formula A - B + C - D",
-    formula := some (Expr.sub (Expr.add (Expr.sub (Expr.var "nclA") (Expr.var "nclB")) (Expr.var "nclC")) (Expr.var "nclD")),
+    formula := some (Expr.excess (Expr.add (Expr.sub (Expr.var "nclA") (Expr.var "nclB")) (Expr.var "nclC")) (Expr.var "nclD")),
     amounts := [("10th preceding taxation year ABIL conversion window in component C", ⟨10, 1⟩)],
     defLinks := ["ITA-111-8-NONCL", "ITA-251.2-2"] }
 
@@ -282,11 +282,11 @@ def rule_ITA_111_8_NONCL : Rule :=
     sectionLabel := "111",
     kind := .definition,
     actor := "the Act",
-    statement := "In section 111, 'non-capital loss' of a taxpayer for a taxation year at any time means (A + B) − (D + D.1 + D.2), where A = E − F (E is losses from office/employment/business/property, Division C deductions, and unexpired ABILs; F is s. 3(c) net income), B is additional inclusions/adjustments, and D, D.1, D.2 are farm loss, s. 80 reductions, and specified deductions. The typed formula computes ((nonclE − nonclF) + nonclB) − nonclDed directly as written (s. 257 nil floor is a named gap).",
+    statement := "In section 111, 'non-capital loss' of a taxpayer for a taxation year at any time means (A + B) − (D + D.1 + D.2) (floored at nil by s. 257), where A = E − F (also floored at nil by s. 257; E is losses from office/employment/business/property, Division C deductions, and unexpired ABILs; F is s. 3(c) net income), B is additional inclusions/adjustments, and D, D.1, D.2 are farm loss, s. 80 reductions, and specified deductions. The typed formula computes excess(excess(nonclE, nonclF) + nonclB, nonclDed).",
     conditions := [],
     overrides := [],
     quote := "non-capital loss of a taxpayer for a taxation year means, at any time, the amount determined by the formula (A + B) - (D + D.1 + D.2)",
-    formula := some (Expr.sub (Expr.add (Expr.sub (Expr.var "nonclE") (Expr.var "nonclF")) (Expr.var "nonclB")) (Expr.var "nonclDed")),
+    formula := some (Expr.excess (Expr.add (Expr.excess (Expr.var "nonclE") (Expr.var "nonclF")) (Expr.var "nonclB")) (Expr.var "nonclDed")),
     amounts := [("11th following taxation year ABIL inclusion cutoff in component E(c)", ⟨11, 1⟩)],
     defLinks := ["ITA-111-8-FL"] }
 
@@ -338,14 +338,14 @@ def rule_ITA_111_12 : Rule :=
     sectionLabel := "111",
     kind := .definition,
     actor := "a taxpayer owing a foreign currency debt immediately before an LRE",
-    statement := "For subsection 111(4), if a taxpayer owes a foreign currency debt that would produce a capital gain or loss if repaid at the LRE, the taxpayer is deemed immediately before the LRE (measurement time) to own a property with (a) ACB equal to A + B − C (principal at measurement-time exchange rate plus prior recognized FX gains minus prior recognized FX capital losses) and (b) FMV equal to principal at original-borrowing exchange rate. The typed formula computes (fxA + fxB) − fxC.",
+    statement := "For subsection 111(4), if a taxpayer owes a foreign currency debt that would produce a capital gain or loss if repaid at the LRE, the taxpayer is deemed immediately before the LRE (measurement time) to own a property with (a) ACB equal to A + B − C (floored at nil by s. 257; principal at measurement-time exchange rate plus prior recognized FX gains minus prior recognized FX capital losses) and (b) FMV equal to principal at original-borrowing exchange rate. The typed formula computes excess(fxA + fxB, fxC).",
     conditions := ["Taxpayer owes a foreign currency debt that would yield a capital gain or loss if repaid at the LRE"],
     overrides := [
       { kind := .deeming, target := "a foreign currency debt on LRE, as a deemed property with ACB = A + B - C and FMV = original-rate principal", targetEncoded := false, words := "the taxpayer is deemed to own at the time (in this subsection referred to as the “measurement time”) that is immediately before that time a property", note := "Brings accrued FX losses on foreign-currency debt into subsection 111(4) LRE write-downs." },
       { kind := .forGreaterCertainty, target := "measurement-time exchange rate calculation for principal A under paragraph 111(12)(a)", targetEncoded := false, words := "calculated, for greater certainty, using the exchange rate applicable at the measurement time", note := "Clarifies that principal A uses the measurement-time FX rate." },
     ],
     quote := "the taxpayer is deemed to own at the time (in this subsection referred to as the “measurement time”) that is immediately before that time a property (a) the adjusted cost base of which at the measurement time is the amount determined by the formula A + B – C",
-    formula := some (Expr.sub (Expr.add (Expr.var "fxA") (Expr.var "fxB")) (Expr.var "fxC")),
+    formula := some (Expr.excess (Expr.add (Expr.var "fxA") (Expr.var "fxB")) (Expr.var "fxC")),
     amounts := [],
     defLinks := ["ITA-111-8-FCD", "ITA-111-8-ER"] }
 

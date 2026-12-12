@@ -745,17 +745,18 @@ DATA = [
         "definition",
         "the Act",
         "In section 111, 'farm loss' of a taxpayer for a taxation year means "
-        "A − C, where A is the lesser of (a) the amount, if any, by which "
-        "farming/fishing business losses exceed farming/fishing business "
-        "incomes and (b) what the taxpayer's non-capital loss would be with "
-        "component D = 0, and C is total s. 80 debt-forgiveness reductions "
-        "(named gap). The typed formula computes lesser(excess("
-        "farmLossTotal, farmIncomeTotal), nclNoD) − s80Reduction.",
+        "A − C (floored at nil by s. 257), where A is the lesser of (a) the "
+        "amount, if any, by which farming/fishing business losses exceed "
+        "farming/fishing business incomes and (b) what the taxpayer's "
+        "non-capital loss would be with component D = 0, and C is total "
+        "s. 80 debt-forgiveness reductions (named gap). The typed formula "
+        "computes excess(lesser(excess(farmLossTotal, farmIncomeTotal), "
+        "nclNoD), s80Reduction).",
         [],
         "farm loss of a taxpayer for a taxation year means the amount "
         "determined by the formula A - C",
         formula={
-            "sub": [
+            "excess": [
                 {
                     "lesser": [
                         {
@@ -779,17 +780,18 @@ DATA = [
         "definition",
         "the Act",
         "In section 111, 'net capital loss' of a taxpayer for a taxation "
-        "year means A − B + C − D, where A is subparagraph 3(b)(ii) "
-        "allowable capital losses (ita-capital-gains), B is the lesser of "
-        "subparagraph 3(b)(i) taxable capital gains and A, C is expired "
-        "10th-preceding-year ABILs converting to net capital loss, and D is "
-        "s. 80 debt-forgiveness reductions. The typed formula computes "
-        "((nclA − nclB) + nclC) − nclD directly as written.",
+        "year means A − B + C − D (floored at nil by s. 257), where A is "
+        "subparagraph 3(b)(ii) allowable capital losses (ita-capital-gains), "
+        "B is the lesser of subparagraph 3(b)(i) taxable capital gains and "
+        "A, C is expired 10th-preceding-year ABILs converting to net capital "
+        "loss, and D is s. 80 debt-forgiveness reductions. The typed formula "
+        "computes excess((nclA − nclB) + nclC, nclD) (precondition nclB <= "
+        "nclA since B = min(3(b)(i), A)).",
         [],
         "net capital loss of a taxpayer for a taxation year means the amount "
         "determined by the formula A - B + C - D",
         formula={
-            "sub": [
+            "excess": [
                 {
                     "add": [
                         {"sub": [{"var": "nclA"}, {"var": "nclB"}]},
@@ -811,21 +813,21 @@ DATA = [
         "definition",
         "the Act",
         "In section 111, 'non-capital loss' of a taxpayer for a taxation "
-        "year at any time means (A + B) − (D + D.1 + D.2), where A = E − F "
-        "(E is losses from office/employment/business/property, Division C "
-        "deductions, and unexpired ABILs; F is s. 3(c) net income), B is "
-        "additional inclusions/adjustments, and D, D.1, D.2 are farm loss, "
-        "s. 80 reductions, and specified deductions. The typed formula "
-        "computes ((nonclE − nonclF) + nonclB) − nonclDed directly as "
-        "written (s. 257 nil floor is a named gap).",
+        "year at any time means (A + B) − (D + D.1 + D.2) (floored at nil by "
+        "s. 257), where A = E − F (also floored at nil by s. 257; E is losses "
+        "from office/employment/business/property, Division C deductions, and "
+        "unexpired ABILs; F is s. 3(c) net income), B is additional "
+        "inclusions/adjustments, and D, D.1, D.2 are farm loss, s. 80 "
+        "reductions, and specified deductions. The typed formula computes "
+        "excess(excess(nonclE, nonclF) + nonclB, nonclDed).",
         [],
         "non-capital loss of a taxpayer for a taxation year means, at any "
         "time, the amount determined by the formula (A + B) - (D + D.1 + D.2)",
         formula={
-            "sub": [
+            "excess": [
                 {
                     "add": [
-                        {"sub": [{"var": "nonclE"}, {"var": "nonclF"}]},
+                        {"excess": [{"var": "nonclE"}, {"var": "nonclF"}]},
                         {"var": "nonclB"},
                     ]
                 },
@@ -896,11 +898,11 @@ DATA = [
         "For subsection 111(4), if a taxpayer owes a foreign currency debt "
         "that would produce a capital gain or loss if repaid at the LRE, the "
         "taxpayer is deemed immediately before the LRE (measurement time) to "
-        "own a property with (a) ACB equal to A + B − C (principal at "
-        "measurement-time exchange rate plus prior recognized FX gains minus "
-        "prior recognized FX capital losses) and (b) FMV equal to principal "
-        "at original-borrowing exchange rate. The typed formula computes "
-        "(fxA + fxB) − fxC.",
+        "own a property with (a) ACB equal to A + B − C (floored at nil by "
+        "s. 257; principal at measurement-time exchange rate plus prior "
+        "recognized FX gains minus prior recognized FX capital losses) and "
+        "(b) FMV equal to principal at original-borrowing exchange rate. The "
+        "typed formula computes excess(fxA + fxB, fxC).",
         [
             "Taxpayer owes a foreign currency debt that would yield a "
             "capital gain or loss if repaid at the LRE"
@@ -930,7 +932,7 @@ DATA = [
             ),
         ],
         formula={
-            "sub": [{"add": [{"var": "fxA"}, {"var": "fxB"}]}, {"var": "fxC"}]
+            "excess": [{"add": [{"var": "fxA"}, {"var": "fxB"}]}, {"var": "fxC"}]
         },
         defLinks=["ITA-111-8-FCD", "ITA-111-8-ER"],
     ),
