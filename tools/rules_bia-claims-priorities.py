@@ -1386,7 +1386,8 @@ DATA += [
     R("BIA-152-1", "152(1)", "152", "duty", "the trustee",
       "The final statement must give a complete account of money "
       "received, interest received, money disbursed and expenses, money "
-      "paid to persons related to the trustee, and the remuneration "
+      "disbursed for services provided by persons related to (or, in "
+      "French, not dealing at arm's length with) the trustee, and the remuneration "
       "claimed, and full particulars and value of unrealized property, "
       "why it was not realized and its disposition." + ARM,
       [],
