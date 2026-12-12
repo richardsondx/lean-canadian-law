@@ -280,9 +280,9 @@ DATA = [
     ),
     rule(
         "ITA-6-1E", "6(1)(e)", "6", "definition", TAXPAYER_EMP,
-        "Where at any time in the year an automobile is made available to the taxpayer, or to a person who does not deal at arm's length with the taxpayer, by an employer because of a previous, current or intended office or employment of the taxpayer, there shall be included the amount, if any, by which a reasonable standby charge for the automobile for the total days it was made available in the year (computed under s. 6(2)) exceeds the total of all amounts, each of which is an amount (other than an expense related to the operation of the automobile) paid in the year by the taxpayer, or the person related to the taxpayer, to the employer for the use of the automobile. The standby charge computation itself is encoded at s. 6(2) in prose.",
+        "Where at any time in the year an automobile is made available to the taxpayer, or to a person who does not deal at arm's length with the taxpayer, by an employer because of a previous, current or intended office or employment of the taxpayer, there shall be included the amount, if any, by which a reasonable standby charge for the automobile for the total days it was made available in the year (computed under s. 6(2)) exceeds the total of all amounts, each of which is an amount (other than an expense related to the operation of the automobile) paid in the year by the taxpayer, or the particular person who does not deal at arm's length with the taxpayer, to the employer for the use of the automobile. The standby charge computation itself is encoded at s. 6(2) in prose.",
         conditions=[
-            "an automobile is made available in the year by the employer because of the taxpayer's office or employment",
+            "an automobile is made available in the year to the taxpayer, or to a particular person who does not deal at arm's length with the taxpayer, by another person (the employer) because of or as a consequence of a previous, current or intended office or employment of the taxpayer",
             "the inclusion is the excess of the reasonable standby charge over amounts paid to the employer in the year for the use of the automobile",
             "the offset in subpara. (ii) counts only amounts other than expenses related to the operation of the automobile",
         ],
