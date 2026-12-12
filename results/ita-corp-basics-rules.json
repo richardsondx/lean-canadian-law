@@ -891,17 +891,17 @@
   "section": "125",
   "kind": "permission",
   "actor": "a Canadian-controlled private corporation (the first corporation)",
-  "statement": "For the purpose of section 125, a Canadian-controlled private corporation may assign all or any portion of its business limit under subsection (2), (3) or (4) for a taxation year of the first corporation to another Canadian-controlled private corporation for a taxation year of the second corporation, if the conditions in paragraphs (a) to (d) hold; the amount assigned must not exceed the amount determined by the formula A − B in paragraph (c), whose cap the typed formula carries.",
+  "statement": "For the purpose of section 125, a Canadian-controlled private corporation may assign all or any portion of its business limit under subsection (2), (3) or (4) for a taxation year of the first corporation to another Canadian-controlled private corporation for a taxation year of the second corporation, if the conditions in paragraphs (a) to (d) hold; the amount assigned must not exceed the amount determined by the formula A − B in paragraph (c), floored at nil by section 257, whose cap the typed formula carries as excess(sciAmt, dedAmt).",
   "conditions": [
    "The second corporation has an amount of income, for its taxation year, referred to in subparagraph (a)(i) of the definition specified corporate income in subsection (7) from the provision of services or property directly to the first corporation",
    "The first corporation's taxation year ends in the second corporation's taxation year",
-   "The amount assigned does not exceed A − B, where A is the amount of income referred to in the first condition and B is the portion of that amount that is deductible by the first corporation in respect of the amount of income referred to in clause (1)(a)(i)(A) or (B) for the year",
+   "The amount assigned does not exceed A − B (floored at nil by s. 257), where A is the amount of income referred to in the first condition and B is the portion of that amount that is deductible by the first corporation in respect of the amount of income referred to in clause (1)(a)(i)(A) or (B) for the year",
    "A prescribed form is filed with the Minister by the first corporation in its return of income for its taxation year and by the second corporation in its return of income for its taxation year"
   ],
   "overrides": [],
   "quote": "a Canadian-controlled private corporation (in this subsection referred to as the first corporation ) may assign all or any portion of its business limit under subsection (2), (3) or (4) for a taxation year of the first corporation to another Canadian-controlled private corporation (in this subsection referred to as the second corporation ) for a taxation year of the second corporation if",
   "formula": {
-   "sub": [
+   "excess": [
     {
      "var": "sciAmt"
     },
@@ -1698,7 +1698,7 @@
   "section": "125.1",
   "kind": "permission",
   "actor": "a corporation that generates electrical energy for sale, or produces steam for sale, in a taxation year",
-  "statement": "A corporation that generates electrical energy for sale, or produces steam for sale, in a taxation year may deduct from its tax otherwise payable under Part I for the year an amount equal to its general rate reduction percentage for the taxation year (within the meaning assigned by subsection 123.4(1)) multiplied by the amount determined by the formula A − B, where A is the amount, if any, that would, if the definition manufacturing or processing in subsection (3) and in subsection 1104(9) of the Income Tax Regulations were read without reference to paragraph (h) of those definitions (other than for the purpose of applying section 5201 of those Regulations) and if subsection (5) applied for the purpose of subsection (1), be the lesser of (a) the amount determined under paragraph (1)(a) and (b) the amount determined under paragraph (1)(b), and B is that lesser of the amounts determined under paragraphs (1)(a) and (1)(b) computed without the modified reading. The typed formula takes A and B as inputs.",
+  "statement": "A corporation that generates electrical energy for sale, or produces steam for sale, in a taxation year may deduct from its tax otherwise payable under Part I for the year an amount equal to its general rate reduction percentage for the taxation year (within the meaning assigned by subsection 123.4(1)) multiplied by the amount determined by the formula A − B (floored at nil by section 257), where A is the amount, if any, that would, if the definition manufacturing or processing in subsection (3) and in subsection 1104(9) of the Income Tax Regulations were read without reference to paragraph (h) of those definitions (other than for the purpose of applying section 5201 of those Regulations) and if subsection (5) applied for the purpose of subsection (1), be the lesser of (a) the amount determined under paragraph (1)(a) and (b) the amount determined under paragraph (1)(b), and B is that lesser of the amounts determined under paragraphs (1)(a) and (1)(b) computed without the modified reading. The typed formula takes A and B as inputs and computes grrp × excess(amtA, amtB).",
   "conditions": [],
   "overrides": [],
   "quote": "A corporation that generates electrical energy for sale, or produces steam for sale, in a taxation year may deduct from its tax otherwise payable under this Part for the year an amount equal to the corporation’s general rate reduction percentage for the taxation year (within the meaning assigned by subsection 123.4(1)) multiplied by the amount determined by the formula A - B where A is",
@@ -1708,7 +1708,7 @@
      "var": "grrp"
     },
     {
-     "sub": [
+     "excess": [
       {
        "var": "amtA"
       },
