@@ -1141,13 +1141,13 @@ DATA = [
     ),
     rule(
         "ITC-171.1-1", "171.1(1)", "171.1", "definition", "the Act",
-        "Where a small supplier is engaged in a taxi business and other commercial activities in Canada (other than sale of real property) and registration does not apply to those other activities, (a) the person is deemed for Part IX not to be a registrant except in respect of the taxi business and anything done in connection with it, and (b) for s. 169 and Subdivision D, those other activities are deemed not to be commercial activities at that time.",
+        "Where a small supplier is engaged in a taxi business and other commercial activities in Canada (other than sale of real property) and registration does not apply to those other activities, (a) the person is deemed for Part IX not to be a registrant except in respect of the taxi business and anything done by the person in the course of that business or in connection with it (bilingual divergence: FR reads 'dans le cadre de cette entreprise', omitting 'or in connection with it'), and (b) for s. 169 and Subdivision D, those other activities are deemed not to be commercial activities at that time.",
         conditions=[
             "person is a small supplier engaged in a taxi business and other commercial activities in Canada (other than sale of real property)",
             "registration under Part IX does not apply to those other activities",
         ],
         overrides=[
-            edge("deeming", "taxi-business-only registrant status", "deemed, for the purposes of this Part, not to be a registrant at that time except in respect of that business", "Quarantines small-supplier taxi registration to the taxi business alone."),
+            edge("deeming", "taxi-business-only registrant status", "deemed, for the purposes of this Part, not to be a registrant at that time except in respect of that business and anything done by the person in the course of that business or in connection with it", "Quarantines small-supplier taxi registration to the taxi business and things done in its course (EN adds 'or in connection with it')."),
             edge("deeming", "non-taxi activities excluded from commercial activities", "for the purposes of section 169 and Subdivision D, those other activities shall be deemed not to be commercial activities", "Excludes non-taxi small-supplier activities from ITC entitlement under s. 169."),
         ],
         quote="Where at any time a person who is a small supplier is engaged in a taxi business and other commercial activities in Canada, other than the supply by way of sale of real property, and the registration of the person under this Part does not apply to those other activities,",
