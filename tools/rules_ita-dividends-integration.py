@@ -2372,8 +2372,13 @@ DATA += [
     ),
     rule(
         "DIV-129-6A", "129", "129(6)(a)", "prohibition", "recipient corporation associated with payer",
-        "Where an amount paid or payable by an associated corporation would otherwise be Canadian-source property income of a recipient corporation, for subsection 129(4): (i) no portion deductible in computing the associated corporation's active business income in Canada shall be included in the recipient's property income, and (ii) no related outlay or expense shall be deducted from property income.",
+        "Where an amount paid or payable by an associated corporation with which the recipient corporation was associated in a particular taxation year commencing after 1972 would otherwise be Canadian-source property income of the recipient corporation, for subsection 129(4): (i) no portion deductible in computing the associated corporation's active business income in Canada shall be included in the recipient's property income, and (ii) no deduction shall be made in respect of any outlay or expense to the extent that it may reasonably be regarded as having been made or incurred by the recipient corporation for the purpose of gaining or producing the deductible portion.",
         "there shall not be included any portion (in this subsection referred to as the “deductible portion”) of the particular amount that was or may be deductible in computing the income of the associated corporation for any taxation year from an active business carried on by it in Canada,",
+        conditions=[
+            "recipient corporation was associated with the payer corporation in a particular taxation year commencing after 1972",
+            "particular amount paid or payable by the associated corporation would otherwise be included in the recipient corporation's Canadian-source property income for that year",
+            "clause (ii) disallows an outlay or expense only to the extent that it may reasonably be regarded as made or incurred to gain or produce the deductible portion",
+        ],
         overrides=[
             ov("exception", "129(4)", "there shall not be included any portion (in this subsection referred to as the “deductible portion”)", "removes inter-associated active-business-deductible rent/interest/royalties from recipient's AII"),
         ],
