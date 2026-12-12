@@ -795,14 +795,14 @@
   "section": "127",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "'SR&ED qualified expenditure pool' of a taxpayer at the end of a taxation year means the amount determined by the formula A + B - C, where A is the total of all amounts each of which is a qualified expenditure incurred by the taxpayer in the year, B is the total of all amounts each of which is an amount determined under paragraph 127(13)(e) for the year in respect of the taxpayer (transfers in under a subsection 127(13) agreement), in respect of which the taxpayer files the prescribed form by the day that is 12 months after the taxpayer's filing-due date for the year, and C is the total of all amounts each of which is an amount determined under paragraph 127(13)(d) for the year in respect of the taxpayer (transfers out). The formula is encoded as written: A + B - C.",
+  "statement": "'SR&ED qualified expenditure pool' of a taxpayer at the end of a taxation year means the amount determined by the formula A + B - C (floored at nil by section 257), where A is the total of all amounts each of which is a qualified expenditure incurred by the taxpayer in the year, B is the total of all amounts each of which is an amount determined under paragraph 127(13)(e) for the year in respect of the taxpayer (transfers in under a subsection 127(13) agreement), in respect of which the taxpayer files the prescribed form by the day that is 12 months after the taxpayer's filing-due date for the year, and C is the total of all amounts each of which is an amount determined under paragraph 127(13)(d) for the year in respect of the taxpayer (transfers out).",
   "conditions": [
    "The paragraph 127(13)(e) amounts in B require the prescribed form to be filed by the day that is 12 months after the filing-due date for the year"
   ],
   "overrides": [],
   "quote": "SR&ED qualified expenditure pool of a taxpayer at the end of a taxation year means the amount determined by the formula A + B - C where A is the total of all amounts each of which is a qualified expenditure incurred by the taxpayer in the year",
   "formula": {
-   "sub": [
+   "excess": [
     {
      "add": [
       {
@@ -830,7 +830,7 @@
   "section": "127",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "'Super-allowance benefit amount' for a particular taxation year in respect of a corporation in respect of a province means the amount determined by the formula (A - B) x C, where A is the total of all amounts each of which is an amount that is or may become deductible by the corporation, in computing income or taxable income relevant to a provincial income tax, in respect of an SR&ED expenditure incurred in the particular year, B is the amount by which the amount of the expenditure exceeds the total of the amounts that would be required by subsections 127(18) to (20) to reduce the corporation's qualified expenditures if the government and non-government assistance definitions did not apply to assistance under that provincial law, and C is the provincial rate: (a) where the corporation's expenditure limit for the particular year is nil, the maximum rate of the province's income tax that applies for the year to active business income earned in the province, and (b) in any other case, the rate of the province's income tax for the year that would apply to the corporation if it were not associated with any other corporation in the year, its taxable income for the year were less than $200,000, and its taxable income for the year were earned in the province in respect of an active business carried on in the province. The typed formula states the definition's formula (A - B) x C, with C a rate variable; variable B's own two-branch computation (including the 0.1 factor in the paragraph (b) branch) is carried in the variable description above, not in the typed formula. Subsections 127(18) to (20) are not encoded (named gap).",
+  "statement": "'Super-allowance benefit amount' for a particular taxation year in respect of a corporation in respect of a province means the amount determined by the formula (A - B) x C (floored at nil by section 257), where A is the total of all amounts each of which is an amount that is or may become deductible by the corporation, in computing income or taxable income relevant to a provincial income tax, in respect of an SR&ED expenditure incurred in the particular year, B is the amount by which the amount of the expenditure exceeds the total of the amounts that would be required by subsections 127(18) to (20) to reduce the corporation's qualified expenditures if the government and non-government assistance definitions did not apply to assistance under that provincial law, and C is the provincial rate: (a) where the corporation's expenditure limit for the particular year is nil, the maximum rate of the province's income tax that applies for the year to active business income earned in the province, and (b) in any other case, the rate of the province's income tax for the year that would apply to the corporation if it were not associated with any other corporation in the year, its taxable income for the year were less than $200,000, and its taxable income for the year were earned in the province in respect of an active business carried on in the province. The typed formula states the definition's formula (A - B) x C floored at zero under section 257, with C a rate variable; variable B's own two-branch computation (including the 0.1 factor in the paragraph (b) branch) is carried in the variable description above, not in the typed formula. Subsections 127(18) to (20) are not encoded (named gap).",
   "conditions": [
    "The amount is determined in respect of a corporation and a province",
    "The C rate depends on whether the corporation’s expenditure limit for the year is nil"
@@ -838,19 +838,26 @@
   "overrides": [],
   "quote": "super-allowance benefit amount for a particular taxation year in respect of a corporation in respect of a province means the amount determined by the formula (A - B) × C where A is the total of all amounts each of which is an amount that is or may become deductible by the corporation",
   "formula": {
-   "mul": [
+   "greater": [
     {
-     "sub": [
-      {
-       "var": "a"
-      },
-      {
-       "var": "b"
-      }
-     ]
+     "lit": "0"
     },
     {
-     "var": "c"
+     "mul": [
+      {
+       "sub": [
+        {
+         "var": "a"
+        },
+        {
+         "var": "b"
+        }
+       ]
+      },
+      {
+       "var": "c"
+      }
+     ]
     }
    ]
   },
@@ -1433,7 +1440,7 @@
   "section": "127",
   "kind": "duty",
   "actor": "a taxpayer who acquired a property whose cost was a qualified expenditure that was the subject of a subsection 127(13) agreement",
-  "statement": "Where (a) a taxpayer acquired a particular property from a person or partnership in a taxation year or in any of the 10 preceding taxation years, (b) the cost of the particular property was a qualified expenditure to the taxpayer, (c) all or part of the qualified expenditure can reasonably be considered to have been the subject of an agreement made under subsection 127(13) by the taxpayer and another taxpayer (the 'transferee'), and (d) in the year and after February 23, 1998, the taxpayer converts to commercial use, or disposes of without having previously converted to commercial use, the particular property or another property that incorporates it, there shall be added to the taxpayer's tax otherwise payable under this Part for the year the lesser of (e) the amount that can reasonably be considered to have been included in computing the transferee's investment tax credit in respect of the qualified expenditure that was the subject of the agreement, and (f) the amount determined by the formula A × B − C, where A is the percentage applied by the transferee in computing its investment tax credit in respect of the qualified expenditure, B is the proceeds of disposition or fair market value measure stated in the subsection, and C is the amount, if any, added to the taxpayer's tax payable under subsection 127(27) in respect of the particular property. The typed formula states the closing lesser-of with paragraph (f)'s formula inside it; the internal computations of the paragraph (e) amount and of variables A and B are carried in prose. Amounts added under this subsection feed paragraph 37(1)(c.2).",
+  "statement": "Where (a) a taxpayer acquired a particular property from a person or partnership in a taxation year or in any of the 10 preceding taxation years, (b) the cost of the particular property was a qualified expenditure to the taxpayer, (c) all or part of the qualified expenditure can reasonably be considered to have been the subject of an agreement made under subsection 127(13) by the taxpayer and another taxpayer (the 'transferee'), and (d) in the year and after February 23, 1998, the taxpayer converts to commercial use, or disposes of without having previously converted to commercial use, the particular property or another property that incorporates it, there shall be added to the taxpayer's tax otherwise payable under this Part for the year the lesser of (e) the amount that can reasonably be considered to have been included in computing the transferee's investment tax credit in respect of the qualified expenditure that was the subject of the agreement, and (f) the amount determined by the formula A × B − C (floored at nil by section 257), where A is the percentage applied by the transferee in computing its investment tax credit in respect of the qualified expenditure, B is the proceeds of disposition or fair market value measure stated in the subsection, and C is the amount, if any, added to the taxpayer's tax payable under subsection 127(27) in respect of the particular property. The typed formula states the closing lesser-of with paragraph (f)'s section 257 zero-floored formula inside it; the internal computations of the paragraph (e) amount and of variables A and B are carried in prose. Amounts added under this subsection feed paragraph 37(1)(c.2).",
   "conditions": [
    "The qualified expenditure was the subject of a subsection 127(13) agreement",
    "The conversion or disposition is in the year and after February 23, 1998"
@@ -1446,7 +1453,7 @@
      "var": "e29"
     },
     {
-     "sub": [
+     "excess": [
       {
        "mul": [
         {
@@ -1726,7 +1733,7 @@
   "section": "127.1",
   "kind": "definition",
   "actor": "a Canadian-controlled private corporation or eligible Canadian public corporation that is neither a qualifying corporation nor an excluded corporation",
-  "statement": "In the case of a taxpayer that is a Canadian-controlled private corporation or an eligible Canadian public corporation, and is not a qualifying corporation or an excluded corporation, the refundable investment tax credit of the taxpayer for a taxation year is the amount determined by the formula (40% x (A - B)) + (C - D), where A is the total of the subsection 127(10.1) additions in respect of qualified expenditures of a capital nature incurred in the year and the paragraph (a.1) amounts for those expenditures, B is the total of the portions of prior subsection 127(5) deductions and subsection 127(6) deductions in respect of A, C is the total of the subsection 127(10.1) additions in respect of qualified expenditures other than of a capital nature incurred in the year and the paragraph (a.1) amounts for those expenditures, and D is the total of the portions of prior subsection 127(5) deductions and subsection 127(6) deductions in respect of C. The formula is encoded as written, with plain subtractions, as the subsection states it.",
+  "statement": "In the case of a taxpayer that is a Canadian-controlled private corporation or an eligible Canadian public corporation, and is not a qualifying corporation or an excluded corporation, the refundable investment tax credit of the taxpayer for a taxation year is the amount determined by the formula (40% x (A - B)) + (C - D) (floored at nil as a whole formula by section 257), where A is the total of the subsection 127(10.1) additions in respect of qualified expenditures of a capital nature incurred in the year and the paragraph (a.1) amounts for those expenditures, B is the total of the portions of prior subsection 127(5) deductions and subsection 127(6) deductions in respect of A, C is the total of the subsection 127(10.1) additions in respect of qualified expenditures other than of a capital nature incurred in the year and the paragraph (a.1) amounts for those expenditures, and D is the total of the portions of prior subsection 127(5) deductions and subsection 127(6) deductions in respect of C.",
   "conditions": [
    "The taxpayer is a Canadian-controlled private corporation or an eligible Canadian public corporation",
    "The taxpayer is not a qualifying corporation or an excluded corporation for the year"
@@ -1734,26 +1741,31 @@
   "overrides": [],
   "quote": "the refundable investment tax credit of the taxpayer for a taxation year is the amount determined by the formula (40% × (A − B)) + (C − D) where A is the total of",
   "formula": {
-   "add": [
+   "excess": [
     {
-     "rate": [
-      "40/100",
+     "add": [
       {
-       "sub": [
+       "rate": [
+        "40/100",
         {
          "var": "a"
-        },
-        {
-         "var": "b"
         }
        ]
+      },
+      {
+       "var": "c"
       }
      ]
     },
     {
-     "sub": [
+     "add": [
       {
-       "var": "c"
+       "rate": [
+        "40/100",
+        {
+         "var": "b"
+        }
+       ]
       },
       {
        "var": "d"

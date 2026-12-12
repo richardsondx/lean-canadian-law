@@ -110,6 +110,6 @@ theorem boundary_ITA_127_1_2_RITC_0 : amountEq (evalExpr [("d", ⟨0, 1⟩), ("e
 theorem boundary_ITA_127_1_2_RITC_1 : amountEq (evalExpr [("d", ⟨100000, 1⟩), ("e", ⟨100000, 1⟩), ("f", ⟨100000, 1⟩), ("g", ⟨100000, 1⟩)] (rule_ITA_127_1_2_RITC.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-127.1-2-01 (127.1(2.01)): 2 cases
-theorem boundary_ITA_127_1_2_01_0 : amountEq (evalExpr [("a", ⟨0, 1⟩), ("b", ⟨0, 1⟩), ("c", ⟨0, 1⟩), ("d", ⟨0, 1⟩)] (rule_ITA_127_1_2_01.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_127_1_2_01_1 : amountEq (evalExpr [("a", ⟨100000, 1⟩), ("b", ⟨100000, 1⟩), ("c", ⟨100000, 1⟩), ("d", ⟨100000, 1⟩)] (rule_ITA_127_1_2_01.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_127_1_2_01_0 : amountEq (evalExpr [("a", ⟨0, 1⟩), ("c", ⟨0, 1⟩), ("b", ⟨0, 1⟩), ("d", ⟨0, 1⟩)] (rule_ITA_127_1_2_01.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_127_1_2_01_1 : amountEq (evalExpr [("a", ⟨100000, 1⟩), ("c", ⟨100000, 1⟩), ("b", ⟨100000, 1⟩), ("d", ⟨100000, 1⟩)] (rule_ITA_127_1_2_01.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 

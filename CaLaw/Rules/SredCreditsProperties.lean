@@ -13,21 +13,18 @@ proved here is the evidence of record for those claims.
 
 The claims, and their status:
 
-1. Floors. The s. 127(9) investment tax credit itself and
-   the s. 127.1(2) refundable credit are never negative
-   (floor_itcTotal, floor_ritcAmount), and the s. 37(6.1)
+1. Floors. The s. 127(9) investment tax credit itself, the
+   s. 127(9) pool, the s. 127(9) super-allowance benefit
+   amount, the s. 127.1(2) refundable credit, and the
+   s. 127.1(2.01) refundable credit are never negative
+   (floor_itcTotal, floor_poolAmount, floor_sabAmount,
+   floor_ritcAmount, floor_ritc201), and the s. 37(6.1)
    loss restriction event amount is floored by its excess
-   shape (floor_lreAmount). No floor is claimed for the
-   paragraph 127(9) "(a.1)" amount, for the s. 127(9)
-   pool or for the s. 127.1(2.01) amount: the statute
-   writes plain subtractions in (a.1) and in (2.01) and
-   A + B - C for the pool, with no "amount, if any" floor
-   in those provisions, and the encodings keep the plain
-   subtractions. The floor for the (a.1) amount sits in
-   the definition's chapeau ("the amount, if any, by
-   which the total exceeds the total"), which is the
-   excess typed on the definition itself and floored by
-   floor_itcTotal.
+   shape (floor_lreAmount). The pool, super-allowance
+   benefit amount, s. 127(29)(f), and s. 127.1(2.01)
+   algebraic formulas carry the Income Tax Act s. 257 nil
+   floor. (Statutory excess on ITA-127-9-ITC-A1 and
+   ITA-127-10-1 is tracked separately in #236.)
 2. Caps. The s. 37(1) deduction is at most the amount
    claimed and at most the pool excess (ded37_le_claim,
    ded37_le_excess). The s. 37(1.5) amount is at most the
@@ -159,7 +156,7 @@ theorem add27_eq (e27 f27 : Amount) :
 
 theorem add29_eq (e29 a29 b29 c29 : Amount) :
     add29 e29 a29 b29 c29 =
-      amountMin e29 (amountSub (amountMul a29 b29) c29) := rfl
+      amountMin e29 (amountExcess (amountMul a29 b29) c29) := rfl
 
 theorem add34_eq (c34 d34 : Amount) :
     add34 c34 d34 = amountMin c34 d34 := rfl
@@ -170,10 +167,11 @@ theorem cap91_eq (ympe days : Amount) :
         (amountMul ⟨1, 365⟩ days) := rfl
 
 theorem poolAmount_eq (a b c : Amount) :
-    poolAmount a b c = amountSub (amountAdd a b) c := rfl
+    poolAmount a b c = amountExcess (amountAdd a b) c := rfl
 
 theorem sabAmount_eq (a b c : Amount) :
-    sabAmount a b c = amountMul (amountSub a b) c := rfl
+    sabAmount a b c =
+      amountMax ⟨0, 1⟩ (amountMul (amountSub a b) c) := rfl
 
 theorem itcA1_eq (pool super : Amount) :
     itcA1 pool super =
@@ -217,8 +215,9 @@ theorem ritcAmount_eq (w x y z : Amount) :
 
 theorem ritc201_eq (w x y z : Amount) :
     ritc201 w x y z =
-      amountAdd (amountMul ⟨40, 100⟩ (amountSub w x))
-        (amountSub y z) := rfl
+      amountExcess
+        (amountAdd (amountMul ⟨40, 100⟩ w) y)
+        (amountAdd (amountMul ⟨40, 100⟩ x) z) := rfl
 
 theorem deemedPaid_eq (ritc desig : Amount) :
     deemedPaid ritc desig = amountMin ritc desig := rfl
@@ -252,6 +251,31 @@ theorem floor_ritcAmount (w x y z : Amount) :
   exact sred_add_nonneg
     (mul_nonneg (sred_ale_zero_lit (by omega)) excess_nonneg)
     excess_nonneg
+
+/-- The s. 127(9) qualified expenditure pool carries the
+    s. 257 nil floor, so it is never negative. -/
+theorem floor_poolAmount (a b c : Amount) :
+    ale (Amount.ofInt 0) (poolAmount a b c) := by
+  rw [poolAmount_eq]
+  exact excess_nonneg
+
+/-- The s. 127(9) super-allowance benefit amount carries
+    the s. 257 nil floor, so it is never negative. -/
+theorem floor_sabAmount (a b c : Amount) :
+    ale (Amount.ofInt 0) (sabAmount a b c) := by
+  rw [sabAmount_eq]
+  unfold amountMax
+  split
+  · next h => exact (le_iff _ _).mp h
+  · exact ale_refl (Amount.ofInt 0)
+
+/-- The s. 127.1(2.01) refundable credit carries the
+    s. 257 nil floor as a whole formula, so it is never
+    negative. -/
+theorem floor_ritc201 (w x y z : Amount) :
+    ale (Amount.ofInt 0) (ritc201 w x y z) := by
+  rw [ritc201_eq]
+  exact excess_nonneg
 
 /-- The s. 37(6.1) amount is an excess of an excess,
     floored at zero. -/
@@ -466,14 +490,29 @@ theorem qil_antitone : Antitone qilAmount :=
 
 /-! ## The pool with no transfer out -/
 
-/-- With C = 0 the pool is A + B: subtracting zero changes
-    nothing, as amount equality. -/
-theorem poolAmount_zero_out (a b : Amount) :
+/-- With C = 0 and nonnegative A + B the pool is A + B:
+    subtracting zero from a nonnegative sum changes nothing. -/
+theorem poolAmount_zero_out (a b : Amount)
+    (hab : ale (Amount.ofInt 0) (amountAdd a b)) :
     amountEq (poolAmount a b (Amount.ofInt 0))
       (amountAdd a b) = true := by
   rw [poolAmount_eq, amountEq_iff]
+  unfold amountExcess
   have hcast : ((1 : Nat) : Int) = 1 := rfl
-  simp only [amountSub, amountAdd, Amount.ofInt, natCast_mul',
+  have hsub_nn : ale (Amount.ofInt 0)
+      (amountSub (amountAdd a b) (Amount.ofInt 0)) := by
+    have hab' : 0 ≤ (amountAdd a b).num := ale_zero_iff.mp hab
+    have hnum : 0 ≤ (amountSub (amountAdd a b) (Amount.ofInt 0)).num := by
+      simp only [amountSub, Amount.ofInt, hcast,
+        Int.mul_one, Int.zero_mul, Int.sub_zero]
+      exact hab'
+    show (0 : Int) * _ ≤ _ * (1 : Int)
+    simpa using hnum
+  have hle : amountLe (Amount.ofInt 0)
+      (amountSub (amountAdd a b) (Amount.ofInt 0)) = true :=
+    (le_iff _ _).mpr hsub_nn
+  rw [max_eq_right_of_le hle]
+  simp only [amountSub, Amount.ofInt, natCast_mul',
     hcast, Int.mul_one, Int.zero_mul, Int.sub_zero]
 
 /-! ## The s. 37(9.1) cap rises with the days -/
