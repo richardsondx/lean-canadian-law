@@ -1593,20 +1593,34 @@ def rule_OAS_17 : Rule :=
     defLinks := ["OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"],
     oasGisCond := some (.hasFact .approvedAfterFirstPayableMonthEnd) }
 
-def rule_OAS_18 : Rule :=
-  { id := "OAS-18",
-    provision := "18",
+def rule_OAS_18_A : Rule :=
+  { id := "OAS-18-A",
+    provision := "18(a)",
     sectionLabel := "18",
     kind := .duty,
     actor := "the Crown",
-    statement := "Where an applicant's actual base calendar year income (“actual income”) differs from the income based on a section 14 statement or estimate (“shown income”): (a) if actual exceeds shown, any excess supplement paid shall be deducted and retained from subsequent supplement or pension payments in any prescribed manner; (b) if shown exceeds actual, the underpayment shortfall (French 'le moins-perçu est versé au demandeur'; English literal text transposes actual/shown in the counterfactual, escalated for adjudication in PR #37) shall be paid to the applicant. The typed formula expresses the excess of the higher supplement figure over the lower (paidSupp over suppOnActual for (a), or suppOnActual over paidSupp for (b)). Prescribed recovery rules in the regulations are outside this block.",
-    conditions := ["actual income for the base calendar year does not accord with shown income calculated from a s. 14 statement or estimate", "(a) actual income > shown income -> excess supplement deducted and retained from subsequent supplement or pension payments as prescribed", "(b) shown income > actual income -> underpaid supplement shortfall paid to applicant"],
+    statement := "Where an applicant's actual base calendar year income (“actual income”) exceeds the income calculated on the basis of a section 14 statement or estimate (“shown income”), any amount by which the supplement paid to the applicant for months in the payment period (paidSupp) exceeds the supplement that would have been paid for those months if shown income had been equal to actual income (suppOnActual) shall be deducted and retained out of any subsequent payments of supplement or pension made to the applicant, in any prescribed manner. Prescribed recovery rules in the regulations are outside this block.",
+    conditions := ["actual income for the base calendar year does not accord with shown income calculated on the basis of a statement or an estimate made under section 14", "actual income exceeds shown income", "deducted and retained out of any subsequent payments of supplement or pension made to the applicant in any manner that may be prescribed"],
     overrides := [],
-    quote := "Where it is determined that the income for a base calendar year (in this section referred to as the “actual income”) of an applicant for a supplement does not accord with the income of the applicant (in this section referred to as the “shown income”) calculated on the basis of a statement or an estimate made under section 14, the following adjustments shall be made:",
-    formula := some (Expr.excess (Expr.var "higherSupp") (Expr.var "lowerSupp")),
+    quote := "if the actual income exceeds the shown income, any amount by which the supplement paid to the applicant for months in the payment period exceeds the supplement that would have been paid to the applicant for those months if the shown income had been equal to the actual income shall be deducted and retained out of any subsequent payments of supplement or pension made to the applicant, in any manner that may be prescribed;",
+    formula := some (Expr.excess (Expr.var "paidSupp") (Expr.var "suppOnActual")),
     amounts := [],
     defLinks := ["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD", "OAS-2-PENSION", "OAS-2-PRESCRIBED"],
     oasGisCond := some (.actualIncomeDiffersFromShown) }
+
+def rule_OAS_18_B : Rule :=
+  { id := "OAS-18-B",
+    provision := "18(b)",
+    sectionLabel := "18",
+    kind := .duty,
+    actor := "the Crown",
+    statement := "Where an applicant's income calculated on the basis of a section 14 statement or estimate (“shown income”) exceeds actual base calendar year income (“actual income”), the underpayment shortfall by which the supplement payable on actual income (suppOnActual) exceeds the supplement paid (paidSupp) shall be paid to the applicant. Bilingual divergence (R. v. Daoust escalation, previously flagged in PR #37): official FR ('si le revenu déclaré dépasse le revenu réel, le moins-perçu est versé au demandeur') unambiguously requires paying the underpayment excess(suppOnActual, paidSupp), whereas literal EN s. 18(b) transposes 'actual income' and 'shown income' in the counterfactual ('if the actual income had been equal to the shown income'), which literally yields zero; the FR/purposive underpayment formula is provisionally encoded pending Layer 6 adjudication.",
+    conditions := ["actual income for the base calendar year does not accord with shown income calculated on the basis of a statement or an estimate made under section 14", "shown income exceeds actual income"],
+    overrides := [],
+    quote := "if the shown income exceeds the actual income, there shall be paid to the applicant any amount by which the supplement that would have been paid to the applicant for months in the payment period if the actual income had been equal to the shown income exceeds the supplement paid to the applicant for those months.",
+    formula := some (Expr.excess (Expr.var "suppOnActual") (Expr.var "paidSupp")),
+    amounts := [],
+    defLinks := ["OAS-2-INCOME", "OAS-10-BASE-CAL-YEAR", "OAS-2-APPLICANT", "OAS-2-SUPPLEMENT", "OAS-2-PAYMENT-PERIOD"] }
 
 def rule_OAS_18_1 : Rule :=
   { id := "OAS-18.1",
@@ -1656,7 +1670,7 @@ def rule_OAS_18_2_2 : Rule :=
     defLinks := ["OAS-2-SUPPLEMENT", "OAS-2-ALLOWANCE", "OAS-2-PRESCRIBED", "OAS-2-APPLICATION"],
     oasGisCond := some (.and (.hasFact .cancellationRequestGranted) (.hasFact .supplementAndAllowanceRepaidWithinPrescribedTime)) }
 
-def rules : List Rule := [rule_OAS_2_ALLOWANCE, rule_OAS_2_APPLICANT, rule_OAS_2_APPLICATION, rule_OAS_2_BENEFIT, rule_OAS_2_COMMON_LAW_PARTNER, rule_OAS_2_CPI, rule_OAS_2_FIRST_ADJ_Q, rule_OAS_2_INCOME_A1A, rule_OAS_2_INCOME_A1B, rule_OAS_2_INCOME_B1, rule_OAS_2_INCOME_D, rule_OAS_2_INCOME, rule_OAS_2_MINISTER, rule_OAS_2_PAYMENT_PERIOD, rule_OAS_2_PAYMENT_QUARTER, rule_OAS_2_PENSION, rule_OAS_2_PENSIONER, rule_OAS_2_PRESCRIBED, rule_OAS_2_RELEASE, rule_OAS_2_SECOND_ADJ_Q, rule_OAS_2_SQF, rule_OAS_2_SQI, rule_OAS_2_SUPPLEMENT, rule_OAS_2_1_1, rule_OAS_2_1_2, rule_OAS_10_BASE_CAL_YEAR, rule_OAS_10_CURRENT_PP, rule_OAS_10_PREV_PP, rule_OAS_11_1, rule_OAS_11_2, rule_OAS_11_3, rule_OAS_11_3_1, rule_OAS_11_3_2, rule_OAS_11_3_3, rule_OAS_11_3_4, rule_OAS_11_3_5, rule_OAS_11_4, rule_OAS_11_5, rule_OAS_11_6, rule_OAS_11_7, rule_OAS_11_8, rule_OAS_12_1_SINGLE, rule_OAS_12_1_COUPLE, rule_OAS_12_1_1_SINGLE, rule_OAS_12_1_1_COUPLE, rule_OAS_12_1_2_SINGLE, rule_OAS_12_1_2_COUPLE, rule_OAS_12_2, rule_OAS_12_3, rule_OAS_12_4, rule_OAS_12_5, rule_OAS_12_5_1, rule_OAS_12_6_A, rule_OAS_12_6_B, rule_OAS_12_6_C2, rule_OAS_12_1_1A, rule_OAS_12_1_1B, rule_OAS_12_1_2A, rule_OAS_12_1_2B, rule_OAS_12_1_2_1, rule_OAS_12_1_3, rule_OAS_12_1_4, rule_OAS_12_1_5, rule_OAS_13, rule_OAS_14_1, rule_OAS_14_1_01, rule_OAS_14_1_1, rule_OAS_14_1_2, rule_OAS_14_2, rule_OAS_14_3, rule_OAS_14_4, rule_OAS_14_5, rule_OAS_14_6, rule_OAS_14_7, rule_OAS_15_1, rule_OAS_15_1_1, rule_OAS_15_2, rule_OAS_15_2_1, rule_OAS_15_2_2, rule_OAS_15_2_3, rule_OAS_15_2_4, rule_OAS_15_3, rule_OAS_15_3_1A, rule_OAS_15_3_1B, rule_OAS_15_3_2, rule_OAS_15_3_3A, rule_OAS_15_3_3B, rule_OAS_15_4, rule_OAS_15_4_1, rule_OAS_15_4_2, rule_OAS_15_5, rule_OAS_15_5_1, rule_OAS_15_6_1, rule_OAS_15_7_1, rule_OAS_15_7_2, rule_OAS_15_8, rule_OAS_15_9, rule_OAS_16_1, rule_OAS_16_2, rule_OAS_17, rule_OAS_18, rule_OAS_18_1, rule_OAS_18_2_1, rule_OAS_18_2_2]
+def rules : List Rule := [rule_OAS_2_ALLOWANCE, rule_OAS_2_APPLICANT, rule_OAS_2_APPLICATION, rule_OAS_2_BENEFIT, rule_OAS_2_COMMON_LAW_PARTNER, rule_OAS_2_CPI, rule_OAS_2_FIRST_ADJ_Q, rule_OAS_2_INCOME_A1A, rule_OAS_2_INCOME_A1B, rule_OAS_2_INCOME_B1, rule_OAS_2_INCOME_D, rule_OAS_2_INCOME, rule_OAS_2_MINISTER, rule_OAS_2_PAYMENT_PERIOD, rule_OAS_2_PAYMENT_QUARTER, rule_OAS_2_PENSION, rule_OAS_2_PENSIONER, rule_OAS_2_PRESCRIBED, rule_OAS_2_RELEASE, rule_OAS_2_SECOND_ADJ_Q, rule_OAS_2_SQF, rule_OAS_2_SQI, rule_OAS_2_SUPPLEMENT, rule_OAS_2_1_1, rule_OAS_2_1_2, rule_OAS_10_BASE_CAL_YEAR, rule_OAS_10_CURRENT_PP, rule_OAS_10_PREV_PP, rule_OAS_11_1, rule_OAS_11_2, rule_OAS_11_3, rule_OAS_11_3_1, rule_OAS_11_3_2, rule_OAS_11_3_3, rule_OAS_11_3_4, rule_OAS_11_3_5, rule_OAS_11_4, rule_OAS_11_5, rule_OAS_11_6, rule_OAS_11_7, rule_OAS_11_8, rule_OAS_12_1_SINGLE, rule_OAS_12_1_COUPLE, rule_OAS_12_1_1_SINGLE, rule_OAS_12_1_1_COUPLE, rule_OAS_12_1_2_SINGLE, rule_OAS_12_1_2_COUPLE, rule_OAS_12_2, rule_OAS_12_3, rule_OAS_12_4, rule_OAS_12_5, rule_OAS_12_5_1, rule_OAS_12_6_A, rule_OAS_12_6_B, rule_OAS_12_6_C2, rule_OAS_12_1_1A, rule_OAS_12_1_1B, rule_OAS_12_1_2A, rule_OAS_12_1_2B, rule_OAS_12_1_2_1, rule_OAS_12_1_3, rule_OAS_12_1_4, rule_OAS_12_1_5, rule_OAS_13, rule_OAS_14_1, rule_OAS_14_1_01, rule_OAS_14_1_1, rule_OAS_14_1_2, rule_OAS_14_2, rule_OAS_14_3, rule_OAS_14_4, rule_OAS_14_5, rule_OAS_14_6, rule_OAS_14_7, rule_OAS_15_1, rule_OAS_15_1_1, rule_OAS_15_2, rule_OAS_15_2_1, rule_OAS_15_2_2, rule_OAS_15_2_3, rule_OAS_15_2_4, rule_OAS_15_3, rule_OAS_15_3_1A, rule_OAS_15_3_1B, rule_OAS_15_3_2, rule_OAS_15_3_3A, rule_OAS_15_3_3B, rule_OAS_15_4, rule_OAS_15_4_1, rule_OAS_15_4_2, rule_OAS_15_5, rule_OAS_15_5_1, rule_OAS_15_6_1, rule_OAS_15_7_1, rule_OAS_15_7_2, rule_OAS_15_8, rule_OAS_15_9, rule_OAS_16_1, rule_OAS_16_2, rule_OAS_17, rule_OAS_18_A, rule_OAS_18_B, rule_OAS_18_1, rule_OAS_18_2_1, rule_OAS_18_2_2]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -2319,5 +2333,5 @@ theorem cond_oasg_18_2_2_no_2_fails :
 end CaLaw.Rules.OasGis
 
 namespace CaLaw.Rules
-export CaLaw.Rules.OasGis (rule_OAS_2_INCOME_A1A rule_OAS_2_INCOME_A1B rule_OAS_2_INCOME_B1 rule_OAS_2_INCOME_D rule_OAS_2_SQF rule_OAS_12_1_SINGLE rule_OAS_12_1_COUPLE rule_OAS_12_1_1_SINGLE rule_OAS_12_1_1_COUPLE rule_OAS_12_1_2_SINGLE rule_OAS_12_1_2_COUPLE rule_OAS_12_2 rule_OAS_12_3 rule_OAS_12_5 rule_OAS_12_5_1 rule_OAS_12_6_A rule_OAS_12_6_B rule_OAS_12_6_C2 rule_OAS_12_1_1A rule_OAS_12_1_1B rule_OAS_12_1_2A rule_OAS_12_1_2B rule_OAS_12_1_2_1 rule_OAS_13 rule_OAS_18)
+export CaLaw.Rules.OasGis (rule_OAS_2_INCOME_A1A rule_OAS_2_INCOME_A1B rule_OAS_2_INCOME_B1 rule_OAS_2_INCOME_D rule_OAS_2_SQF rule_OAS_12_1_SINGLE rule_OAS_12_1_COUPLE rule_OAS_12_1_1_SINGLE rule_OAS_12_1_1_COUPLE rule_OAS_12_1_2_SINGLE rule_OAS_12_1_2_COUPLE rule_OAS_12_2 rule_OAS_12_3 rule_OAS_12_5 rule_OAS_12_5_1 rule_OAS_12_6_A rule_OAS_12_6_B rule_OAS_12_6_C2 rule_OAS_12_1_1A rule_OAS_12_1_1B rule_OAS_12_1_2A rule_OAS_12_1_2B rule_OAS_12_1_2_1 rule_OAS_13 rule_OAS_18_A rule_OAS_18_B)
 end CaLaw.Rules

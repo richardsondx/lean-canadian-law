@@ -195,7 +195,11 @@ theorem boundary_OAS_12_1_2_1_1 : amountEq (evalExpr [("topupA", ⟨100780, 1⟩
 theorem boundary_OAS_13_0 : amountEq (evalExpr [("empInc", ⟨0, 1⟩)] (rule_OAS_13.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_OAS_13_1 : amountEq (evalExpr [("empInc", ⟨105000, 1⟩)] (rule_OAS_13.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨500, 1⟩ = true := by decide
 
--- OAS-18 (18): 2 cases
-theorem boundary_OAS_18_0 : amountEq (evalExpr [("higherSupp", ⟨0, 1⟩), ("lowerSupp", ⟨0, 1⟩)] (rule_OAS_18.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_OAS_18_1 : amountEq (evalExpr [("higherSupp", ⟨100000, 1⟩), ("lowerSupp", ⟨100000, 1⟩)] (rule_OAS_18.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+-- OAS-18-A (18(a)): 2 cases
+theorem boundary_OAS_18_A_0 : amountEq (evalExpr [("paidSupp", ⟨0, 1⟩), ("suppOnActual", ⟨0, 1⟩)] (rule_OAS_18_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_OAS_18_A_1 : amountEq (evalExpr [("paidSupp", ⟨100000, 1⟩), ("suppOnActual", ⟨100000, 1⟩)] (rule_OAS_18_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+
+-- OAS-18-B (18(b)): 2 cases
+theorem boundary_OAS_18_B_0 : amountEq (evalExpr [("suppOnActual", ⟨0, 1⟩), ("paidSupp", ⟨0, 1⟩)] (rule_OAS_18_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_OAS_18_B_1 : amountEq (evalExpr [("suppOnActual", ⟨100000, 1⟩), ("paidSupp", ⟨100000, 1⟩)] (rule_OAS_18_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
