@@ -1612,12 +1612,14 @@ DATA = [
     rule(
         "RF-242-3", "242(3)", "242", "duty", "the Minister",
         "Written notice of cancellation or variation: if the Minister cancels or varies a person's registration, the Minister must notify the person in writing of the cancellation or variation and its effective date.",
+        conditions=["the Minister cancels or varies the registration of a person"],
         quote="If the Minister cancels or varies the registration of a person, the Minister must notify the person in writing of the cancellation or variation and its effective date.",
         def_links=["RF-123-MINISTER", "RF-123-PERSON"],
     ),
     rule(
         "RF-242-4A", "242(4)(a)", "242", "duty", "the Minister",
         "Notice of group registration cancellation: if the Minister cancels a group registration (under s. 242(1.1) or (1.2)), the Minister must notify in writing each group member and the prescribed s. 240(1.3)(b) person of the cancellation and its effective date.",
+        conditions=["the Minister cancels the registration of a group"],
         quote="If the Minister cancels the registration of a group, (a) the Minister must notify in writing each member of the group and the person that is prescribed in respect of the group for the purposes of paragraph 240(1.3)(b) of the cancellation and its effective date; and",
         def_links=["RF-123-MINISTER", "RF-123-PERSON", "RF-123-PRESCRIBED"],
     ),
@@ -1635,6 +1637,7 @@ DATA = [
     rule(
         "RF-242-5A", "242(5)(a)", "242", "duty", "the Minister",
         "Notice of removal from group registration: if the Minister removes a particular person from a group registration (under s. 242(1.3) or (1.4)), the Minister must notify in writing that person and the prescribed s. 240(1.3)(b) person of the removal and its effective date.",
+        conditions=["the Minister removes a particular person from the registration of a group"],
         quote="If the Minister removes a particular person from the registration of a group, (a) the Minister must notify in writing the particular person and the person that is prescribed in respect of the group for the purposes of paragraph 240(1.3)(b) of the removal and its effective date; and",
         def_links=["RF-123-MINISTER", "RF-123-PERSON", "RF-123-PRESCRIBED"],
     ),
