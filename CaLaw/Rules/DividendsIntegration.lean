@@ -3206,8 +3206,8 @@ def rule_DIV_129_5A_II : Rule :=
     sectionLabel := "129",
     kind := .definition,
     actor := "the Act",
-    statement := "2019 transitional RDTOH split for CCPCs: the corporation's preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
-    conditions := [],
+    statement := "2019 transitional RDTOH split for a corporation that was a CCPC throughout its first taxation year to which ERDTOH applies (and preceding year, without a s. 89(11) election): its preceding-year-end NERDTOH is deemed to be A - B (floored at nil by s. 257), where A is the clause (a)(i)(A) net prior RDTOH and B is the clause (a)(i)(B) GRIP-derived amount 38 1/3% × (prior GRIP minus net prior eligible dividends paid).",
+    conditions := ["applies to the corporation's first taxation year in respect of which the s. 129(4) ERDTOH definition applies", "corporation is a CCPC throughout both that taxation year and its preceding taxation year", "not a corporation in respect of which an election under subsection 89(11) applies to the taxation year or the preceding taxation year (otherwise s. 129(5)(b) governs)"],
     overrides := [
       { kind := .deeming, target := "129(4)", targetEncoded := false, words := "is deemed to be the amount determined by the formula", note := "sets opening 2019 transitional NERDTOH balance for CCPCs" },
     ],
