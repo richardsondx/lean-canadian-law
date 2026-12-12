@@ -1310,8 +1310,10 @@ DATA = [
       "connection with the debt and has and will continue to experience "
       "financial difficulty to the extent of being unable to pay it. The "
       "student and apprentice loan statutes are not encoded.",
-      ["At any time after five years after the bankrupt ceases to be a full- "
-       "or part-time student or an eligible apprentice",
+      ["The bankrupt has a debt referred to in paragraph 178(1)(g) or (g.1)",
+       "At any time after five years after the day on which the bankrupt "
+       "ceases to be a full- or part-time student or an eligible apprentice "
+       "under the applicable Act or enactment",
        "On application",
        "(a) the bankrupt has acted in good faith in connection with the "
        "bankrupt's liabilities under the debt; and",
