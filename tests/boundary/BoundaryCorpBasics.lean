@@ -20,11 +20,11 @@ theorem boundary_ITA_123_3_1 : amountEq (evalExpr [("aii", ⟨100000, 1⟩), ("t
 
 -- ITA-123.4-1A (123.4(1)): 2 cases
 theorem boundary_ITA_123_4_1A_0 : amountEq (evalExpr [("ti", ⟨0, 1⟩), ("dedMP1", ⟨0, 1⟩), ("dedMP2", ⟨0, 1⟩), ("psbInc", ⟨0, 1⟩), ("cuAmt", ⟨0, 1⟩)] (rule_ITA_123_4_1A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_123_4_1A_1 : amountEq (evalExpr [("ti", ⟨100000, 1⟩), ("dedMP1", ⟨100000, 1⟩), ("dedMP2", ⟨100000, 1⟩), ("psbInc", ⟨100000, 1⟩), ("cuAmt", ⟨100000, 1⟩)] (rule_ITA_123_4_1A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-300000, 1⟩ = true := by decide
+theorem boundary_ITA_123_4_1A_1 : amountEq (evalExpr [("ti", ⟨100000, 1⟩), ("dedMP1", ⟨100000, 1⟩), ("dedMP2", ⟨100000, 1⟩), ("psbInc", ⟨100000, 1⟩), ("cuAmt", ⟨100000, 1⟩)] (rule_ITA_123_4_1A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-123.4-1B (123.4(1)): 2 cases
 theorem boundary_ITA_123_4_1B_0 : amountEq (evalExpr [("ti", ⟨0, 1⟩), ("dedMP1", ⟨0, 1⟩), ("dedMP2", ⟨0, 1⟩), ("psbInc", ⟨0, 1⟩), ("cuAmt", ⟨0, 1⟩), ("least", ⟨0, 1⟩), ("aii", ⟨0, 1⟩)] (rule_ITA_123_4_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_123_4_1B_1 : amountEq (evalExpr [("ti", ⟨100000, 1⟩), ("dedMP1", ⟨100000, 1⟩), ("dedMP2", ⟨100000, 1⟩), ("psbInc", ⟨100000, 1⟩), ("cuAmt", ⟨100000, 1⟩), ("least", ⟨100000, 1⟩), ("aii", ⟨100000, 1⟩)] (rule_ITA_123_4_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-500000, 1⟩ = true := by decide
+theorem boundary_ITA_123_4_1B_1 : amountEq (evalExpr [("ti", ⟨100000, 1⟩), ("dedMP1", ⟨100000, 1⟩), ("dedMP2", ⟨100000, 1⟩), ("psbInc", ⟨100000, 1⟩), ("cuAmt", ⟨100000, 1⟩), ("least", ⟨100000, 1⟩), ("aii", ⟨100000, 1⟩)] (rule_ITA_123_4_1B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-123.4-1C (123.4(1)): 1 cases
 theorem boundary_ITA_123_4_1C_0 : amountEq (evalExpr [] (rule_ITA_123_4_1C.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

@@ -192,7 +192,7 @@ def rule_ITA_123_4_1A : Rule :=
     conditions := [],
     overrides := [],
     quote := "full rate taxable income of a corporation for a taxation year is (a) if the corporation is not a corporation described in paragraph (b) or (c) for the year, the amount by which that portion of the corporation’s taxable income for the year (or, for greater certainty, if the corporation is non-resident, that portion of its taxable income earned in Canada for the year) that is subject to tax under subsection 123(1) exceeds the total of",
-    formula := some (Expr.sub (Expr.var "ti") (Expr.add (Expr.add (Expr.add (Expr.var "dedMP1") (Expr.var "dedMP2")) (Expr.var "psbInc")) (Expr.var "cuAmt"))),
+    formula := some (Expr.excess (Expr.var "ti") (Expr.add (Expr.add (Expr.add (Expr.var "dedMP1") (Expr.var "dedMP2")) (Expr.var "psbInc")) (Expr.var "cuAmt"))),
     amounts := [],
     defLinks := ["ITA-2-2", "ITA-123.4-1G", "ITA-125-7-PSB"] }
 
@@ -206,7 +206,7 @@ def rule_ITA_123_4_1B : Rule :=
     conditions := ["Paragraph (b)(iii) does not apply to a corporation that is, throughout the year, a cooperative corporation (within the meaning assigned by subsection 136(2)) or a credit union"],
     overrides := [],
     quote := "if the corporation is a Canadian-controlled private corporation throughout the year or a substantive CCPC at any time in the year, the amount by which that portion of the corporation’s taxable income for the year that is subject to tax under subsection 123(1) exceeds the total of",
-    formula := some (Expr.sub (Expr.var "ti") (Expr.add (Expr.add (Expr.add (Expr.add (Expr.var "dedMP1") (Expr.var "dedMP2")) (Expr.var "psbInc")) (Expr.var "cuAmt")) (Expr.add (Expr.var "least") (Expr.var "aii")))),
+    formula := some (Expr.excess (Expr.var "ti") (Expr.add (Expr.add (Expr.add (Expr.add (Expr.var "dedMP1") (Expr.var "dedMP2")) (Expr.var "psbInc")) (Expr.var "cuAmt")) (Expr.add (Expr.var "least") (Expr.var "aii")))),
     amounts := [],
     defLinks := ["ITA-2-2", "ITA-125-7-CCPC", "ITA-248-SCCPC", "ITA-125-7-PSB", "ITA-123.4-1G"] }
 
