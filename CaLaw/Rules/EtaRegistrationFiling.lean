@@ -1643,7 +1643,12 @@ def rule_RF_238_3B : Rule :=
     actor := "a non-resident supplier of taxable admissions in Canada",
     statement := "Non-resident admissions supplier accelerated gross tax remittance: notwithstanding s. 238(1), where s. 238(3) applies, the non-resident person shall, on or before the earlier day under s. 238(3)(a), remit all amounts that became collectible, and all other amounts collected by the person, in the period as or on account of tax under Division II (gross tax collected/collectible, not net tax).",
     conditions := ["non-resident person makes a taxable supply in Canada of an admission to a place of amusement, seminar, activity, or event in the reporting period"],
-    overrides := [],
+    overrides := [
+      { kind := .notwithstanding, target := "238(1)(a)(i)", targetEncoded := true, words := "Notwithstanding subsection (1),", note := "accelerates remittance alongside s. 238(3)(a) departure deadline rather than s. 238(1)(a)(i)" },
+      { kind := .notwithstanding, target := "238(1)(a)(ii)", targetEncoded := true, words := "Notwithstanding subsection (1),", note := "accelerates remittance alongside s. 238(3)(a) departure deadline rather than s. 238(1)(a)(ii)" },
+      { kind := .notwithstanding, target := "238(1)(a)(iii)", targetEncoded := true, words := "Notwithstanding subsection (1),", note := "accelerates remittance alongside s. 238(3)(a) departure deadline rather than s. 238(1)(a)(iii)" },
+      { kind := .notwithstanding, target := "238(1)(b)", targetEncoded := true, words := "Notwithstanding subsection (1),", note := "accelerates remittance alongside s. 238(3)(a) departure deadline rather than s. 238(1)(b)" },
+    ],
     quote := "(b) on or before that earlier day, remit all amounts that became collectible, and all other amounts collected by the person, in the period as or on an account of tax under Division II.",
     formula := none,
     amounts := [],
