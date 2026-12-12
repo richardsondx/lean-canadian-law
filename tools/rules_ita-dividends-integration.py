@@ -2368,6 +2368,11 @@ DATA += [
         "DIV-129-5.1", "129", "129(5.1)", "applicationGate", "the Act",
         "Subsection 129(5) applies with necessary modifications for paragraph 87(2)(aa) to a predecessor corporation with RDTOH at the end of its pre-amalgamation taxation year where the amalgamated corporation's first year is subject to the ERDTOH regime.",
         "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa) in respect of a corporation if",
+        overrides=[
+            ov("subjectTo", "129(5)(a)(i)", "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa)", "extends s. 129(5) transitional ERDTOH/NERDTOH split rules (129(5)(a)(i), (a)(ii), and (b)) to amalgamations for para 87(2)(aa)"),
+            ov("subjectTo", "129(5)(a)(ii)", "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa)", ""),
+            ov("subjectTo", "129(5)(b)", "Subsection (5) applies with such modifications as are necessary for the purpose of applying paragraph 87(2)(aa)", ""),
+        ],
         defLinks=["DIV-248-CORPORATION", "DIV-129-4-ERDTOH"],
     ),
     rule(
@@ -2601,6 +2606,9 @@ COMBOS = [
     ("DIV-112-9", "112(8)", "exception"),
     ("DIV-129-1.1", "129(1)(a)", "exception"),
     ("DIV-129-2", "129(1)(a)", "exception"),
+    ("DIV-129-5.1", "129(5)(a)(i)", "subjectTo"),
+    ("DIV-129-5.1", "129(5)(a)(ii)", "subjectTo"),
+    ("DIV-129-5.1", "129(5)(b)", "subjectTo"),
     ("DIV-129-4-FII", "129(4)", "exception"),
     ("DIV-129-6A", "129(4)", "exception"),
     ("DIV-129-7", "89(1)", "exception"),
