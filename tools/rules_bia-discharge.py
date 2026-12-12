@@ -1320,10 +1320,12 @@ DATA = [
        "the debt"],
       "the court may, on application, order that subsection (1) does not "
       "apply to the debt if the court is satisfied that",
-      [E("exception", "178(1)(g)",
+      [E("exception", "178(1)",
          "order that subsection (1) does not apply to the debt",
-         "The order lifts the non-release for a student or apprentice loan "
-         "debt."),
+         "The order lifts the subsection 178(1) non-release prohibition for "
+         "a student or apprentice loan debt under (g) or (g.1)."),
+       E("exception", "178(1)(g)",
+         "order that subsection (1) does not apply to the debt"),
        E("exception", "178(1)(g.1)",
          "order that subsection (1) does not apply to the debt")],
       amounts=[("period after ceasing to be a student or apprentice (years)",
@@ -1356,6 +1358,7 @@ COMBOS = [
     ("BIA-173-2", "173(1)(c)", "exception"),
     ("BIA-171-4", "171(3)", "notwithstanding"),
     ("BIA-178-2", "178(1)", "subjectTo"),
+    ("BIA-178-1.1", "178(1)", "exception"),
     ("BIA-178-1.1", "178(1)(g)", "exception"),
     ("BIA-178-1.1", "178(1)(g.1)", "exception"),
     ("BIA-168.1-6", "178(1)", "exception"),
