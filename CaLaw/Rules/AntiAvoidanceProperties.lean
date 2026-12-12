@@ -12,10 +12,8 @@ with positive denominators), with no sampling and kernel-checked proofs only.
    - Monotone in `a` (denied tax payable increase): `gaarPenalty_monotone_a`.
    - Monotone in `b` (denied deemed-paid Part I credits): `gaarPenalty_monotone_b`.
    - Antitone in `c` (s. 163(2) penalty offset): `gaarPenalty_antitone_c`.
-   - Note on floor: s. 245(5.1) states `(A + B) x 25% - C` without an
-     in-subsection floor phrase; s. 257 (negative formula amounts deemed nil)
-     is outside this block (named gap), so `gaarPenalty` is not floored at
-     zero inside `s. 245(5.1)`.
+   - Floored at zero (`gaarPenalty_nonneg`) via `s. 257` (`Expr.excess`),
+     preventing negative penalties when `c > 25% × (a + b)`.
 
 2. **s. 69(1.2) deemed proceeds (`deemedProceeds6912`)**:
    - Always at least actual proceeds (`deemedProceeds6912_ge_proceeds`) and
@@ -74,26 +72,41 @@ private theorem max_mono_left {a1 a2 b : Amount} (ha2 : Pos a2)
 
 /-! ## 1. s. 245(5.1) GAAR penalty -/
 
-theorem gaarPenalty_monotone_a {a1 a2 b c : Amount} (h : ale a1 a2) :
+theorem gaarPenalty_nonneg (a b c : Amount) :
+    ale (Amount.ofInt 0) (gaarPenalty a b c) := by
+  unfold gaarPenalty ruleFormula rule_ITA_245_5_1
+  simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
+    reduceIte, beq_iff_eq]
+  exact excess_nonneg
+
+theorem gaarPenalty_monotone_a {a1 a2 b c : Amount}
+    (ha2 : Pos a2) (hb : Pos b) (hc : Pos c) (h : ale a1 a2) :
     ale (gaarPenalty a1 b c) (gaarPenalty a2 b c) := by
   unfold gaarPenalty ruleFormula rule_ITA_245_5_1
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
-  exact sub_mono_left (mul_mono_right rate25_nonneg (add_mono_left h))
+  exact excess_mono_left
+    (pos_mul (by show 0 < 100; decide) (pos_add ha2 hb)) hc
+    (mul_mono_right rate25_nonneg (add_mono_left h))
 
-theorem gaarPenalty_monotone_b {a b1 b2 c : Amount} (h : ale b1 b2) :
+theorem gaarPenalty_monotone_b {a b1 b2 c : Amount}
+    (ha : Pos a) (hb2 : Pos b2) (hc : Pos c) (h : ale b1 b2) :
     ale (gaarPenalty a b1 c) (gaarPenalty a b2 c) := by
   unfold gaarPenalty ruleFormula rule_ITA_245_5_1
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
-  exact sub_mono_left (mul_mono_right rate25_nonneg (add_mono_right h))
+  exact excess_mono_left
+    (pos_mul (by show 0 < 100; decide) (pos_add ha hb2)) hc
+    (mul_mono_right rate25_nonneg (add_mono_right h))
 
-theorem gaarPenalty_antitone_c {a b c1 c2 : Amount} (h : ale c1 c2) :
+theorem gaarPenalty_antitone_c {a b c1 c2 : Amount}
+    (ha : Pos a) (hb : Pos b) (hc1 : Pos c1) (h : ale c1 c2) :
     ale (gaarPenalty a b c2) (gaarPenalty a b c1) := by
   unfold gaarPenalty ruleFormula rule_ITA_245_5_1
   simp only [Option.getD, evalExpr, lookupAmount, beq_self_eq_true,
     reduceIte, beq_iff_eq]
-  exact sub_anti_right h
+  exact excess_anti_right
+    (pos_mul (by show 0 < 100; decide) (pos_add ha hb)) hc1 h
 
 /-! ## 2. s. 69(1.2) deemed proceeds -/
 

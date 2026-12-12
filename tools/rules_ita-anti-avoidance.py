@@ -267,8 +267,8 @@ DATA = [
       "subsection 245(2), and C is any subsection 163(2) penalty (encoded in "
       "pilot-ita) in respect of the transaction or series not already used to "
       "reduce a prior year's subsection 245(5.1) penalty. The typed formula "
-      "computes (A + B) x 25% - C directly as written; section 257 (negative "
-      "formula amounts deemed nil) is a named gap.",
+      "implements (A + B) x 25% - C floored at zero via excess to reflect "
+      "section 257 (negative algebraic formula amounts deemed nil).",
       ["Subsection 245(2) applies to determine the person's tax consequences "
        "for the taxation year",
        "The transaction was not disclosed by the person to the Minister in "
@@ -276,7 +276,7 @@ DATA = [
        "Subsection 245(5.2) reasonable-reliance exception does not apply"],
       "the person is liable to a penalty for the taxation year equal to the "
       "amount determined by the formula (A + B) × 25% − C",
-      formula={"sub": [
+      formula={"excess": [
           {"rate": ["25/100", {"add": [{"var": "a"}, {"var": "b"}]}]},
           {"var": "c"}
       ]},
