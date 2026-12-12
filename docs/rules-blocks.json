@@ -684,6 +684,22 @@
           "scope": "All 82 rules of ita-seniors-families across both English and French I-3.3.xml (2 blind audit sittings on v1 + post-fix re-judgment on v2)",
           "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-29 (lims:pit-date 2026-06-18, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/I-3.3.xml",
           "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        },
+        {
+          "layer": "second-reading",
+          "who": "lawyer agent, independent blind bilingual verification run (3 sittings, EN and FR; same-family second-reading), Google Gemini 4 Neon (google/gemini-4-neon, contributed run, gdevenyi); docs/rules-blocks.json on main records drafter as Google Gemini (Antigravity)",
+          "date": "2026-12-11",
+          "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 37bd482 (2026-12-11), lims:pit-date 2026-06-18 (matches block pin), lims:current-date 2026-11-12, English and French",
+          "scope": "82 of 82 rules, 656 of 656 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full EN and FR bilingual pass (R. v. Daoust), each wrong, missing, and contestable verdict mechanically anchored to a verbatim substring of official I-3.3 XML (0 anchor failures)",
+          "found": "66 of 82 rules all-ok, 16 with findings; 656 fields: 633 ok, 8 wrong (statement x3: SF-248-RCA, SF-118.041-2A, SF-118.041-2B; conditions x3: SF-118.041-1-QE, SF-118.041-2A, SF-118.041-2B; defLinks x2 Pattern 19: SF-118.01-1-EAE, SF-118.041-2A), 12 missing (statement x1: SF-118-4-B; conditions x5: SF-248-RCA, SF-60.03-1-EPI, SF-118-1-B-CARE, SF-118-4-B, SF-118-4-B1; overrides x3 Pattern 18/14: SF-248-RCA, SF-56-1-A2, SF-118.041-1-EI; defLinks x3 Pattern 17: SF-118-3, SF-118-4-D-ii, SF-118.041-1-EI), 3 contestable (SF-60.03-2 overrides; SF-118-5 conditions; SF-118.041-1-QR statement). Bilingual pass: 61 agree, 17 diverge-shared-meaning, 4 diverge-escalate (ESC-1 SF-118-7-PI, ESC-2 SF-118-5, ESC-3 SF-118.01-2, ESC-4 SF-118.041-1-QR). 37 gapCalls, 1 guidanceNote (SF-60.03-1-SPA), 0 anchor failures. Covered all 3 post-re-judgment edits in verifications[0].notChecked. No rule was changed by this run.",
+          "artifact": "verifications/ita-seniors-families/google-gemini-4-neon-2026-12-11.md and verifications/ita-seniors-families/google-gemini-4-neon-2026-12-11.json",
+          "notChecked": [
+            "French version: checked across all 82 encoded rules (61 agree, 17 diverge-shared-meaning, 4 diverge-escalate); French texts of unencoded provisions outside the closure were not checked",
+            "case law: outside the packet by design",
+            "guidance divergence: CRA Income Tax Folios and administrative guidance were not consulted",
+            "provisions outside the closure: base credits in ita-non-refundable-credits, s. 117(2) brackets, s. 117.1 indexation, s. 20(1)(ww), ss. 56.1(4)/60(b)/(e)/(g), s. 128(2), registered plans (ita-registered-plans), ss. 149(1)/150, Income Tax Regulations, and external Acts (Veterans Well-being Act, EI Act, QPIP, CPP, OAS Act, Judges Act)",
+            "versions after the pinned date (lims:pit-date 2026-06-18)"
+          ]
         }
       ],
       "dependsOn": [],
