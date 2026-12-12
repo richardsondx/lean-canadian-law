@@ -1452,19 +1452,22 @@ DATA += [
 # ---------------- s. 81.1: unpaid supplier's right to repossess ----------------
 DATA += [
     R("BIA-81.1-1", "81.1(1)", "81.1", "permission", "supplier",
-      "An unpaid supplier who sold and delivered goods for use in the "
-      "purchaser's business may have access to and repossess them at its "
-      "own expense, and the purchaser, trustee or receiver must release "
+      "An unpaid supplier who sold goods for use in relation to the "
+      "purchaser's business and delivered them to the purchaser or to the "
+      "purchaser's agent or mandatary may have access to and repossess them "
+      "at its own expense, and the purchaser, trustee or receiver, or the "
+      "purchaser's agent or mandatary, as the case may be, must release "
       "them, if (a) a written demand in the prescribed form is presented "
       "within 15 days after the purchaser became bankrupt or subject to a "
       "receivership, (b) the goods were delivered within 30 days before "
       "that day, (c) when the demand is presented the goods are in the "
       "possession of the purchaser, trustee or receiver, identifiable, in "
-      "the same state, not resold and not under an agreement for sale at "
-      "arm's length, and (d) the balance owing is not paid forthwith after "
-      "the demand." + PRESC,
-      ["Goods sold and delivered for use in the purchaser's business and "
-       "not fully paid for",
+      "the same state, not resold at arm's length and not under an agreement "
+      "for sale at arm's length, and (d) the balance owing is not paid "
+      "forthwith after the demand." + PRESC,
+      ["Goods sold for use in relation to the purchaser's business, "
+       "delivered to the purchaser or to the purchaser's agent or mandatary, "
+       "and not fully paid for",
        "(a) Written demand in the prescribed form within 15 days after the "
        "purchaser became bankrupt or subject to a receivership",
        "(b) Goods delivered within 30 days before that day",
