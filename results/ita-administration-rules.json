@@ -809,15 +809,167 @@
   }
  },
  {
-  "id": "ITA-164-1",
-  "provision": "164(1)",
+  "id": "ITA-164-1A",
+  "provision": "164(1)(a)",
+  "section": "164",
+  "kind": "power",
+  "actor": "the Minister",
+  "statement": "If the return of a taxpayer's income for a taxation year has been made within 3 years from the end of the year, the Minister may (discretionary power) under three independently exercisable branches: (i) before sending the notice of assessment for the year, where the taxpayer is, for any purpose of the s. 127.1(2) definition refundable investment tax credit, a s. 127.1(2) qualifying corporation and claims in its return of income for the year to have paid an amount on account of its Part I tax payable for the year because of s. 127.1(1) in respect of its refundable investment tax credit, refund all or part of any amount claimed in the return as an overpayment for the year, not exceeding the amount by which the total determined under paragraph (f) (FR alinéa c)) of the s. 127.1(2) definition in respect of the taxpayer for the year exceeds the total determined under paragraph (g) (FR alinéa d)) of that definition in respect of the taxpayer for the year; (ii) before sending the notice of assessment for the year, where the taxpayer is a s. 125.4(1) qualified corporation, s. 125.5(1) eligible production corporation, or s. 125.6(1) qualifying journalism organization and an amount is deemed under s. 125.4(3), 125.5(3), or 125.6(2) or (2.1) to have been paid on account of its Part I tax payable for the year, refund all or part of any amount claimed in the return as an overpayment for the year, not exceeding the total of those amounts so deemed paid; and (iii) on or after sending the notice of assessment for the year, refund any overpayment for the year, to the extent that the overpayment was not refunded pursuant to subparagraph (i) or (ii) (without requiring written application). Section 127.1(1)-(2) (encoded in ita-sred) and unencoded overpayment/credit definitions (ss. 164(7), 125.4(1)/(3), 125.5(1)/(3), 125.6(1)/(2)/(2.1)) are external to this slice (named gaps).",
+  "conditions": [
+   "Chapeau (all branches): The taxpayer's return of income for the taxation year has been made within 3 years from the end of the year",
+   "Subparagraph (a)(i) branch only (before sending the notice of assessment for the year): taxpayer is a s. 127.1(2) qualifying corporation claiming in its return to have paid an amount on account of Part I tax under s. 127.1(1) in respect of its refundable investment tax credit; refund of all or part of any amount claimed as an overpayment not exceeding the amount by which paragraph (f) exceeds paragraph (g) (FR alinéa c) exceeds alinéa d)) of the s. 127.1(2) definition for the taxpayer for the year",
+   "Subparagraph (a)(ii) branch only (before sending the notice of assessment for the year): taxpayer is a s. 125.4(1) qualified corporation, s. 125.5(1) eligible production corporation, or s. 125.6(1) qualifying journalism organization with an amount deemed paid on account of Part I tax under s. 125.4(3), 125.5(3), or 125.6(2) or (2.1); refund of all or part of any amount claimed as an overpayment not exceeding the total of those amounts so deemed paid",
+   "Subparagraph (a)(iii) branch only (on or after sending the notice of assessment for the year): refund of any overpayment for the year is limited to the extent that the overpayment was not refunded pursuant to subparagraph (i) or (ii)"
+  ],
+  "overrides": [],
+  "quote": "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister (a) may, (i) before sending the notice of assessment for the year, where the taxpayer is, for any purpose of the definition refundable investment tax credit (as defined in subsection 127.1(2)), a qualifying corporation (as defined in that subsection) and claims in its return of income for the year to have paid an amount on account of its tax payable under this Part for the year because of subsection 127.1(1) in respect of its refundable investment tax credit (as defined in subsection 127.1(2)), refund all or part of any amount claimed in the return as an overpayment for the year, not exceeding the amount by which the total determined under paragraph (f) of the definition refundable investment tax credit in subsection 127.1(2) in respect of the taxpayer for the year exceeds the total determined under paragraph (g) of that definition in respect of the taxpayer for the year, (ii) before sending the notice of assessment for the year, where the taxpayer is a qualified corporation (as defined in subsection 125.4(1)), an eligible production corporation (as defined in subsection 125.5(1)) or a qualifying journalism organization (as defined in subsection 125.6(1)) and an amount is deemed under subsection 125.4(3), 125.5(3) or 125.6(2) or (2.1) to have been paid on account of its tax payable under this Part for the year, refund all or part of any amount claimed in the return as an overpayment for the year, not exceeding the total of those amounts so deemed to have been paid, and (iii) on or after sending the notice of assessment for the year, refund any overpayment for the year, to the extent that the overpayment was not refunded pursuant to subparagraph (i) or (ii);",
+  "formula": null,
+  "amounts": [
+   [
+    "3 years from end of taxation year (return filing prerequisite for refunds)",
+    3,
+    1
+   ]
+  ],
+  "defLinks": [],
+  "adminCond": {
+   "and": [
+    {
+     "fact": "returnFiledWithin3YearsOfYearEnd"
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "and": [
+              {
+               "and": [
+                {
+                 "not": {
+                  "or": [
+                   {
+                    "fact": "onSendingNoticeOfAssessment"
+                   },
+                   {
+                    "fact": "noticeOfAssessmentSent"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "fact": "s127_1_2QualifyingCorp"
+                }
+               ]
+              },
+              {
+               "fact": "claimedS127_1_1RefundableItcInReturn"
+              }
+             ]
+            },
+            {
+             "fact": "claimedOverpaymentInReturn"
+            }
+           ]
+          },
+          {
+           "fact": "refundWithinS127_1_2ItcCeiling"
+          }
+         ]
+        },
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "and": [
+              {
+               "and": [
+                {
+                 "not": {
+                  "or": [
+                   {
+                    "fact": "onSendingNoticeOfAssessment"
+                   },
+                   {
+                    "fact": "noticeOfAssessmentSent"
+                   }
+                  ]
+                 }
+                },
+                {
+                 "or": [
+                  {
+                   "or": [
+                    {
+                     "fact": "s125_4_1QualifiedCorp"
+                    },
+                    {
+                     "fact": "s125_5_1EligibleProductionCorp"
+                    }
+                   ]
+                  },
+                  {
+                   "fact": "s125_6_1QualifyingJournalismOrg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "fact": "amountDeemedPaidUnderS125_4_5_6"
+              }
+             ]
+            },
+            {
+             "fact": "claimedOverpaymentInReturn"
+            }
+           ]
+          },
+          {
+           "fact": "refundWithinS125_4_5_6DeemedTotal"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "or": [
+          {
+           "fact": "onSendingNoticeOfAssessment"
+          },
+          {
+           "fact": "noticeOfAssessmentSent"
+          }
+         ]
+        },
+        {
+         "fact": "overpaymentNotRefundedUnderParaA_i_or_ii"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "ITA-164-1B",
+  "provision": "164(1)(b)",
   "section": "164",
   "kind": "duty",
   "actor": "the Minister",
-  "statement": "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister (a) may (discretionary power) refund qualifying pre-assessment refundable credits (ss. 127.1, 125.4–125.6) and on or after assessment refund any remaining overpayment, and (b) shall (mandatory duty) with all due dispatch make the post-assessment overpayment refund if the taxpayer applies in writing within the Minister's subsection 152(4) assessment period (reading s. 152(4) without paragraph 152(4)(a)). 'With all due dispatch' and unencoded overpayment/credit definitions (ss. 164(7), 127.1, 125.4-125.6) are named gaps.",
+  "statement": "If the return of a taxpayer's income for a taxation year has been made within 3 years from the end of the year, the Minister shall, with all due dispatch, make the refund referred to in subparagraph 164(1)(a)(iii) (any overpayment for the year to the extent not refunded pursuant to subparagraph (a)(i) or (ii)) after sending the notice of assessment for the year if application for it is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess Part I tax payable by the taxpayer for the year (reading subsection 152(4) without reference to paragraph 152(4)(a)). 'With all due dispatch' and unencoded overpayment definitions (s. 164(7)) are named gaps.",
   "conditions": [
-   "Return of income for the taxation year is filed within 3 years from the end of the year",
-   "Mandatory refund under para (b) requires written application within the s. 152(4) period (excluding para (4)(a))"
+   "The taxpayer's return of income for the taxation year has been made within 3 years from the end of the year",
+   "Made after sending the notice of assessment for the year, limited to the overpayment balance referred to in subparagraph 164(1)(a)(iii) (not refunded under subparagraph (a)(i) or (ii))",
+   "Application for the refund is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess Part I tax payable by the taxpayer for the year (read without reference to paragraph 152(4)(a))"
   ],
   "overrides": [
    {
@@ -825,14 +977,14 @@
     "target": "152(4)",
     "targetEncoded": true,
     "words": "if that subsection were read without reference to paragraph 152(4)(a)",
-    "note": "Modifies the s. 152(4) assessment period for refund applications by excluding paragraph 152(4)(a) (misrepresentation, fraud, or waiver)."
+    "note": "Modifies the s. 152(4) assessment period solely to compute the refund-application deadline by excluding paragraph 152(4)(a) (s. 152(4) assessment authority itself is unaffected)."
    }
   ],
-  "quote": "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister",
+  "quote": "and (b) shall, with all due dispatch, make the refund referred to in subparagraph (a)(iii) after sending the notice of assessment if application for it is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess tax payable under this Part by the taxpayer for the year if that subsection were read without reference to paragraph 152(4)(a).",
   "formula": null,
   "amounts": [
    [
-    "3 years from year-end filing deadline for refunds",
+    "3 years from end of taxation year (return filing prerequisite for refunds)",
     3,
     1
    ]
@@ -843,10 +995,17 @@
     {
      "and": [
       {
-       "fact": "returnFiledWithin3YearsOfYearEnd"
+       "and": [
+        {
+         "fact": "returnFiledWithin3YearsOfYearEnd"
+        },
+        {
+         "fact": "noticeOfAssessmentSent"
+        }
+       ]
       },
       {
-       "fact": "noticeOfAssessmentSent"
+       "fact": "overpaymentNotRefundedUnderParaA_i_or_ii"
       }
      ]
     },

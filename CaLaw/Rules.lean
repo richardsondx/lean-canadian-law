@@ -1406,10 +1406,21 @@ inductive AdminFact where
   | failedToComplyWithStatutoryDuty
   | otherPenaltyProvisionAppliesOutsideCarveout
   | liableToPenaltyUnderS163_1
-  -- Refunds (s. 164(1)(b) mandatory duty)
+  -- Refunds (s. 164(1)(a) discretionary power and s. 164(1)(b) mandatory duty)
   | returnFiledWithin3YearsOfYearEnd
+  | onSendingNoticeOfAssessment
   | noticeOfAssessmentSent
   | writtenRefundApplicationWithinS152_4Excl4a
+  | s127_1_2QualifyingCorp
+  | claimedS127_1_1RefundableItcInReturn
+  | claimedOverpaymentInReturn
+  | refundWithinS127_1_2ItcCeiling
+  | s125_4_1QualifiedCorp
+  | s125_5_1EligibleProductionCorp
+  | s125_6_1QualifyingJournalismOrg
+  | amountDeemedPaidUnderS125_4_5_6
+  | refundWithinS125_4_5_6DeemedTotal
+  | overpaymentNotRefundedUnderParaA_i_or_ii
   -- Objections, extensions, and Tax Court appeals (ss. 165(1), 165(3), 166.1(1), 166.1(7), 169(1))
   | noticeOfObjectionInWritingWithReasonsAndFacts
   | assessmentIsForTaxationYear
