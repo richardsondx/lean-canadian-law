@@ -1598,8 +1598,8 @@ DATA += [
       "the purchaser's bankruptcy (or the first day of a receiver under "
       "243(2)), was not fully paid by that day, and files a proof of claim "
       "in the prescribed form within thirty days after it, has a claim for "
-      "the unpaid amount secured on all the purchaser's inventory as of "
-      "that day. The security ranks above every other claim, right, charge "
+      "the unpaid amount secured on all the inventory of or held by the "
+      "purchaser as of that day. The security ranks above every other claim, right, charge "
       "or security against the inventory, whenever it arose, except a "
       "supplier's right under 81.1. The trustee's or receiver's liability "
       "on disposing of the inventory is rule BIA-81.2-1-L." + PRESC,
