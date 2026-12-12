@@ -285,20 +285,42 @@ DATA = [
         "111(2)",
         "111",
         "definition",
-        "a deceased taxpayer in the year of death and immediately preceding "
-        "taxation year",
+        "the Act",
         "Where a taxpayer dies in a taxation year, for computing taxable "
-        "income for the year of death and the immediately preceding year: "
-        "(a) paragraph 111(1)(b) is read to allow claiming net capital "
-        "losses for all taxation years not claimed for any other year; and "
-        "(b) paragraph 111(1.1)(b) is read to allow deducting the excess of "
-        "claimed net capital losses over the amount used against taxable "
-        "capital gains and prior capital gains exemptions (ss. 110.6, "
-        "110.61, 110.62, named gaps) against any other income.",
+        "income for the year of death and the immediately preceding taxation "
+        "year: (a) paragraph 111(1)(b) is read to cover the taxpayer's net "
+        "capital losses for all taxation years not claimed for computing "
+        "taxable income for any other taxation year; and (b) paragraph "
+        "111(1.1)(b) is read as the amount, if any, by which (i) the amount "
+        "claimed under paragraph (1)(b) in respect of the taxpayer's net "
+        "capital losses for the particular year exceeds the total of (ii) "
+        "all amounts required to be claimed under paragraph (1)(b) using the "
+        "subparagraph 111(1.1)(a)(ii) formula to produce the paragraph "
+        "111(1.1)(a) amount for the particular year, and (iii) all amounts "
+        "deducted under section 110.6, 110.61, or 110.62 in computing "
+        "taxable income for a taxation year, except to the extent of the "
+        "year-of-death carve-out (reducing subparagraph (iii), not below "
+        "zero, where the particular year is the year of death by the amount, "
+        "if any, by which the immediately preceding taxation year's "
+        "subparagraph (i) amount exceeds its subparagraph (ii) amount). "
+        "Computation stays in prose; ss. 110.6, 110.61, and 110.62 are not "
+        "encoded; 2026-03-26 EN/FR text in (iii) omits a verb in EN and "
+        "'sur' in FR, reconciled under R. v. Daoust as reducing (iii) by "
+        "that excess.",
         [
             "The taxpayer dies in the taxation year",
-            "Applies for the year of death and the immediately preceding "
+            "Applies for computing the taxpayer's taxable income for the year "
+            "of death and the immediately preceding taxation year",
+            "Read-as paragraph 111(1)(b) is limited to net capital losses not "
+            "claimed for computing the taxpayer's taxable income for any other "
             "taxation year",
+            "Where the particular year is the year of death, read-as "
+            "subparagraph 111(1.1)(b)(iii) reduces the total of section 110.6, "
+            "110.61, or 110.62 deductions (not below zero) by the amount, if "
+            "any, by which the amount determined under read-as subparagraph "
+            "(1.1)(b)(i) for the immediately preceding taxation year exceeds "
+            "the amount determined under read-as subparagraph (1.1)(b)(ii) for "
+            "that preceding year",
         ],
         "Where a taxpayer dies in a taxation year, for the purpose of "
         "computing the taxpayer’s taxable income for that year and the "
@@ -308,15 +330,22 @@ DATA = [
                 "exception",
                 "111(1)(b)",
                 "paragraph 111(1)(b) shall be read as follows:",
-                "Replaces paragraph 111(1)(b) in the year of death and "
-                "preceding year to allow all unclaimed net capital losses.",
+                "Replaces paragraph 111(1)(b) for the year of death and the "
+                "immediately preceding taxation year to cover net capital "
+                "losses for all taxation years not claimed for computing "
+                "taxable income for any other taxation year.",
             ),
             E(
                 "exception",
                 "111(1.1)",
                 "paragraph (1.1)(b) is to be read as follows:",
-                "Replaces paragraph 111(1.1)(b) to allow net capital losses "
-                "(less prior LCGE) against ordinary income at death.",
+                "Targets subsection 111(1.1) because the slice encodes 111(1.1) "
+                "at subsection level; replaces only paragraph 111(1.1)(b) "
+                "(leaving paragraph 111(1.1)(a) operative) for the year of "
+                "death and the immediately preceding taxation year, defining "
+                "the excess of read-as (i) over read-as (ii) plus (iii) "
+                "(ss. 110.6, 110.61, 110.62 deductions, reduced in the year of "
+                "death by any excess of the preceding year's (i) over (ii)).",
             ),
         ],
         defLinks=["ITA-111-8-NCL"],

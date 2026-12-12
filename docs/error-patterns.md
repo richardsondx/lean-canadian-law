@@ -368,3 +368,28 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. A closing carve-out omitted inside a "read-as" replacement provision
+
+A provision that directs another provision to be "read as" or replaced
+for a special case (`"shall be read as"` / `"est remplacé par ce qui
+suit"`) has its chapeau and replacement lead-in captured by `quote` and
+`overrides`, while a closing exception (`"except to the extent that..."`
+/ `"sauf dans la mesure où..."`) inside the substituted text is omitted
+from both `statement` and `conditions`, turning a conditional offset into
+an unconditional reduction. Instance: Income Tax Act `s. 111(2)(b)`
+(`ITA-111-2` in `ita-losses`, Finding #564, fixed in PR #571), where
+read-as subparagraph `111(1.1)(b)(iii)` offsets prior `ss. 110.6`,
+`110.61`, or `110.62` deductions `"except to the extent that, where the
+particular year is the year in which the taxpayer died,"` the
+immediately preceding year's subparagraph `(i)` amount exceeded its
+subparagraph `(ii)` amount (`"sauf dans la mesure où, l’année donnée
+étant l’année du décès du contribuable..."`), preventing the same
+exemption from reducing deductions in both years; `ITA-111-2` omitted
+the carve-out completely. Check: `tools/accounting.py` records zero
+findings when the rule already carries `exception` override edges for
+the read-as lead-in (`"shall be read as follows:"`), and `quote` checks
+only the anchored chapeau; second-reading checks must read every nested
+subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
+against both English and French XML for closing `"except to the extent"`
+(`"sauf dans la mesure où"`) carve-outs.
