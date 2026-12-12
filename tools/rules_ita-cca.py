@@ -603,10 +603,14 @@ DATA = [
         "property acquired before that time, B is prior recapture under s. "
         "13, C–D.1 are post-disposition repaid assistance/inducements and "
         "countervailing duties, E is prior depreciation allowed, E.1–E.2 are "
-        "terminal losses and Class 14.1 adjustments, F is lesser of proceeds "
-        "of disposition and capital cost on each disposition before that "
-        "time, and G–K are replacement-property, ITC, assistance, and "
-        "countervailing-duty refunds. The typed formula computes totalAD1 − "
+        "subsection 80(5) debt-forgiveness and subsection 81(6) UCC "
+        "reductions, F is the lesser of proceeds of disposition minus "
+        "disposition outlays and expenses and capital cost on each "
+        "disposition before that time (other than a timber resource "
+        "property), G is net proceeds of disposition of a timber resource "
+        "property, H is the elected ITAR new-mine income exclusion, and I–K "
+        "are post-disposition ITCs, assistance, and countervailing-duty "
+        "refunds. The typed formula computes totalAD1 − totalEK directly as "
         "totalEK directly as written; negative balances trigger recapture "
         "under s. 13(1).",
         [],
