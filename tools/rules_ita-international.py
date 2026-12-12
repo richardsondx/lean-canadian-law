@@ -7,7 +7,7 @@ Statement hash: stmt-db3056e9.
 
 Design Plan v2 (docs/design-plan.md) notice:
 - Stage: logic-lifted (Lift claim #825).
-- Typed conditions: all 26 conditional rules carry typed `IntlCond` predicates
+- Typed conditions: all 28 conditional rules carry typed `IntlCond` predicates
   (`intlCond := some ...`) evaluated over `IntlCase` and `ForeignSurplusBucket`
   with kernel-checked `decide` theorems (`cond_intl_*`) plus
   `all_conditional_rules_lifted`; 0 conditional rules remain as prose debt
@@ -644,24 +644,72 @@ DATA = [
         intlCond=AND(F("payeeIsNonResident"), F("hasS217CanadianBenefits"), F("filedPartIReturn"), MONTHS_LE(6), F("electedS217InReturn")),
     ),
     R(
-        "ITA-218.3-2",
-        "218.3(2)",
+        "ITA-218.3-2A",
+        "218.3(2)(a)",
+        "218.3",
+        "definition",
+        "the Act",
+        "Part XIII.2 deemed disposition: if at any time a payer pays or "
+        "credits an amount as, on account of, in lieu of payment of or in "
+        "satisfaction of an assessable distribution to a non-resident investor "
+        "holding a Canadian property mutual fund investment (terms defined in "
+        "s. 218.3(1), named gaps), the investor is deemed for the purposes of "
+        "the Act (other than section 150, named gap) to have disposed at that "
+        "time, for proceeds equal to the assessable distribution, of a "
+        "property that is taxable Canadian property with nil adjusted cost "
+        "base (s. 248(1), named gaps) and otherwise identical to the "
+        "investment (prose conditions marked debt).",
+        [
+            "Payer pays or credits an amount (as, on account of, in lieu of "
+            "payment of or in satisfaction of an assessable distribution) to a "
+            "non-resident investor holding a Canadian property mutual fund "
+            "investment"
+        ],
+        "the non-resident investor is deemed for the purposes of this Act, "
+        "other than section 150, to have disposed at that time, for proceeds "
+        "equal to the amount of the assessable distribution, of a property",
+        overrides=[
+            E(
+                "deeming",
+                "non-resident investor, as having disposed of a nil-ACB taxable "
+                "Canadian property otherwise identical to the investment, for "
+                "proceeds equal to the assessable distribution",
+                "is deemed for the purposes of this Act, other than section "
+                "150, to have disposed at that time",
+                "Deems a disposition of a notional nil-ACB taxable Canadian "
+                "property otherwise identical to the investment for proceeds "
+                "equal to the assessable distribution.",
+            ),
+            E(
+                "exception",
+                "150",
+                "other than section 150",
+                "Excludes Part I return-filing obligations under section 150 "
+                "from the paragraph 218.3(2)(a) deemed disposition (outside "
+                "this block).",
+            ),
+        ],
+        intlCond=AND(F("payeeIsNonResidentInvestor"), F("holdsCanadianPropertyMutualFundInvestment"), F("paidAssessableDistribution")),
+    ),
+    R(
+        "ITA-218.3-2B",
+        "218.3(2)(b)",
         "218.3",
         "duty",
         "a non-resident investor holding a Canadian property mutual fund "
-        "investment (and its payer)",
-        "Part XIII.2 tax: where a payer pays or credits an assessable "
-        "distribution to a non-resident investor holding a Canadian property "
-        "mutual fund investment (defined in s. 218.3(1), named gap), (a) the "
-        "investor is deemed (other than for s. 150) to dispose of an identical "
-        "TCP with nil ACB for proceeds equal to the distribution, (b) the "
-        "investor is liable for 15% tax on the resulting gain (for greater "
-        "certainty under s. 40), and (c) the payer shall, notwithstanding any "
-        "agreement or law to the contrary, withhold 15%, remit immediately, "
-        "and submit a prescribed statement. Typed formula computes 15% x "
-        "assessableDistribution (prose conditions marked debt).",
+        "investment receiving an assessable distribution",
+        "Part XIII.2 investor tax liability: where at any time a payer pays "
+        "or credits an amount as, on account of, in lieu of payment of or in "
+        "satisfaction of an assessable distribution to a non-resident investor "
+        "holding a Canadian property mutual fund investment (terms defined in "
+        "s. 218.3(1), named gaps), the investor is liable to pay an income "
+        "tax of 15% on the amount of any gain (for greater certainty as "
+        "determined under section 40, named gap) from the paragraph "
+        "218.3(2)(a) deemed disposition. Typed formula computes 15% x gain "
+        "(prose conditions marked debt).",
         [
-            "Payer pays or credits an assessable distribution to a "
+            "Payer pays or credits an amount (as, on account of, in lieu of "
+            "payment of or in satisfaction of an assessable distribution) to a "
             "non-resident investor holding a Canadian property mutual fund "
             "investment"
         ],
@@ -670,19 +718,45 @@ DATA = [
         "section 40) from the disposition; and",
         overrides=[
             E(
-                "deeming",
-                "assessable distribution, as proceeds of disposition of nil-ACB "
-                "TCP (other than for s. 150)",
-                "is deemed for the purposes of this Act, other than section "
-                "150, to have disposed at that time",
-                "Deems a capital gain equal to the assessable distribution.",
-            ),
-            E(
                 "forGreaterCertainty",
-                "section 40 gain determination",
+                "40",
                 "for greater certainty as determined under section 40",
-                "Confirms gain is computed under section 40.",
+                "Confirms the gain from the deemed disposition is determined "
+                "under section 40 (outside this block).",
             ),
+        ],
+        formula={"rate": ["15/100", {"var": "gain"}]},
+        amounts=[["15% Part XIII.2 tax rate on s. 40 gain", 15, 100]],
+        defLinks=["ITA-218.3-2A"],
+        intlCond=AND(F("payeeIsNonResidentInvestor"), F("holdsCanadianPropertyMutualFundInvestment"), F("paidAssessableDistribution")),
+    ),
+    R(
+        "ITA-218.3-2C",
+        "218.3(2)(c)",
+        "218.3",
+        "duty",
+        "a payer paying or crediting an assessable distribution to a "
+        "non-resident investor",
+        "Part XIII.2 withholding duty: where at any time a payer pays or "
+        "credits an amount as, on account of, in lieu of payment of or in "
+        "satisfaction of an assessable distribution to a non-resident investor "
+        "holding a Canadian property mutual fund investment (terms defined in "
+        "s. 218.3(1), named gaps), the payer shall, notwithstanding any "
+        "agreement or law to the contrary, (i) deduct or withhold 15% from "
+        "the amount paid or credited, (ii) immediately remit that amount to "
+        "the Receiver General on behalf of the investor on account of the "
+        "tax, and (iii) submit with the remittance a statement in prescribed "
+        "form ('immediately' and 'prescribed form' are named gaps). Typed "
+        "formula computes 15% x amountPaidOrCredited (prose conditions "
+        "marked debt).",
+        [
+            "Payer pays or credits an amount (as, on account of, in lieu of "
+            "payment of or in satisfaction of an assessable distribution) to a "
+            "non-resident investor holding a Canadian property mutual fund "
+            "investment"
+        ],
+        "the payer shall, notwithstanding any agreement or law to the contrary,",
+        overrides=[
             E(
                 "notwithstanding",
                 "any agreement or law to the contrary",
@@ -691,8 +765,8 @@ DATA = [
                 "and contrary laws.",
             ),
         ],
-        formula={"rate": ["15/100", {"var": "assessableDistribution"}]},
-        amounts=[["15% Part XIII.2 tax and withholding rate", 15, 100]],
+        formula={"rate": ["15/100", {"var": "amountPaidOrCredited"}]},
+        amounts=[["15% Part XIII.2 withholding rate", 15, 100]],
         intlCond=AND(F("payeeIsNonResidentInvestor"), F("holdsCanadianPropertyMutualFundInvestment"), F("paidAssessableDistribution")),
     ),
     # =========================================================================
@@ -1506,9 +1580,14 @@ theorem golden_212_1_1_1_boot_within_puc :
     isEq (evalRule rule_ITA_212_1_1_1 [("nonShareFmv", ⟨80000, 1⟩), ("subjectPuc", ⟨100000, 1⟩)]) ⟨0, 1⟩ = true := by
   decide
 
--- 7. s. 218.3(2): Part XIII.2 15% tax on $20,000 mutual fund assessable distribution = $3,000
+-- 7a. s. 218.3(2)(b): Part XIII.2 15% investor tax on $20,000 s. 40 gain = $3,000
+theorem golden_218_3_2b_investor_tax :
+    isEq (evalRule rule_ITA_218_3_2B [("gain", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
+  decide
+
+-- 7b. s. 218.3(2)(c): Part XIII.2 15% withholding on $20,000 amount paid or credited = $3,000
 theorem golden_218_3_2_pmfi :
-    isEq (evalRule rule_ITA_218_3_2 [("assessableDistribution", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
+    isEq (evalRule rule_ITA_218_3_2C [("amountPaidOrCredited", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
   decide
 
 -- 8. s. 91(4): corporate RTF=4, FAT=$15,000 -> grossed-up $60,000 vs $100,000 FAPI -> $60,000 deduction
@@ -2011,24 +2090,66 @@ theorem cond_intl_217_2_no_election_fails :
         facts := [.payeeIsNonResident, .hasS217CanadianBenefits, .filedPartIReturn] } = false := by
   decide
 
--- 15. ITA-218.3-2 (s. 218.3(2)): Part XIII.2 15% tax on assessable distribution
-theorem cond_intl_218_3_2_applies :
-    evalRuleIntlCond rule_ITA_218_3_2
+-- 15a. ITA-218.3-2A (s. 218.3(2)(a)): Part XIII.2 deemed disposition
+theorem cond_intl_218_3_2a_applies :
+    evalRuleIntlCond rule_ITA_218_3_2A
       { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
   decide
 
-theorem cond_intl_218_3_2_resident_investor_fails :
-    evalRuleIntlCond rule_ITA_218_3_2
+theorem cond_intl_218_3_2a_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2A
       { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
   decide
 
-theorem cond_intl_218_3_2_no_pmfi_fails :
-    evalRuleIntlCond rule_ITA_218_3_2
+theorem cond_intl_218_3_2a_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2A
       { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
   decide
 
-theorem cond_intl_218_3_2_no_assessable_distribution_fails :
-    evalRuleIntlCond rule_ITA_218_3_2
+theorem cond_intl_218_3_2a_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2A
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
+  decide
+
+-- 15b. ITA-218.3-2B (s. 218.3(2)(b)): Part XIII.2 15% investor tax on s. 40 gain
+theorem cond_intl_218_3_2b_applies :
+    evalRuleIntlCond rule_ITA_218_3_2B
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
+  decide
+
+theorem cond_intl_218_3_2b_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2B
+      { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2b_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2B
+      { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2b_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2B
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
+  decide
+
+-- 15c. ITA-218.3-2C (s. 218.3(2)(c)): Part XIII.2 15% payer withholding duty
+theorem cond_intl_218_3_2c_applies :
+    evalRuleIntlCond rule_ITA_218_3_2C
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
+  decide
+
+theorem cond_intl_218_3_2c_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2C
+      { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2c_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2C
+      { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2c_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2C
       { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
   decide
 

@@ -26,9 +26,13 @@ theorem boundary_ITA_212_5_1_1 : amountEq (evalExpr [("amount", ⟨100000, 1⟩)
 theorem boundary_ITA_212_1_1_1_0 : amountEq (evalExpr [("nonShareFmv", ⟨0, 1⟩), ("subjectPuc", ⟨0, 1⟩)] (rule_ITA_212_1_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_212_1_1_1_1 : amountEq (evalExpr [("nonShareFmv", ⟨100000, 1⟩), ("subjectPuc", ⟨100000, 1⟩)] (rule_ITA_212_1_1_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
--- ITA-218.3-2 (218.3(2)): 2 cases
-theorem boundary_ITA_218_3_2_0 : amountEq (evalExpr [("assessableDistribution", ⟨0, 1⟩)] (rule_ITA_218_3_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_218_3_2_1 : amountEq (evalExpr [("assessableDistribution", ⟨100000, 1⟩)] (rule_ITA_218_3_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨15000, 1⟩ = true := by decide
+-- ITA-218.3-2B (218.3(2)(b)): 2 cases
+theorem boundary_ITA_218_3_2B_0 : amountEq (evalExpr [("gain", ⟨0, 1⟩)] (rule_ITA_218_3_2B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_218_3_2B_1 : amountEq (evalExpr [("gain", ⟨100000, 1⟩)] (rule_ITA_218_3_2B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨15000, 1⟩ = true := by decide
+
+-- ITA-218.3-2C (218.3(2)(c)): 2 cases
+theorem boundary_ITA_218_3_2C_0 : amountEq (evalExpr [("amountPaidOrCredited", ⟨0, 1⟩)] (rule_ITA_218_3_2C.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_218_3_2C_1 : amountEq (evalExpr [("amountPaidOrCredited", ⟨100000, 1⟩)] (rule_ITA_218_3_2C.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨15000, 1⟩ = true := by decide
 
 -- ITA-91-4 (91(4)): 2 cases
 theorem boundary_ITA_91_4_0 : amountEq (evalExpr [("fatNotPreviouslyDeductible", ⟨0, 1⟩), ("rtf", ⟨0, 1⟩), ("incomeAmount", ⟨0, 1⟩), ("priorDeductibleAmounts", ⟨0, 1⟩)] (rule_ITA_91_4.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

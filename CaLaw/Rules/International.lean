@@ -17,7 +17,7 @@ open CaLaw.Rules
 
 def sectionLabels : List String := ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10.1", "11", "12", "12.1", "12.2", "12.3", "12.4", "12.5", "12.6", "12.7", "13", "14", "15", "15.1", "15.2", "16", "16.1", "17", "17.1", "18", "18.1", "18.2", "18.21", "18.3", "18.4", "19", "19.01", "19.1", "20", "20.01", "20.1", "20.2", "20.3", "20.4", "21", "22", "23", "24", "24.1", "25", "26", "27", "27.1", "28", "29", "30", "31", "32", "32.1", "33.1", "34", "34.1", "34.2", "34.3", "35", "36", "37", "37.1", "37.2", "37.3", "38", "38.1", "38.2", "39", "39.1", "40", "41", "42", "43", "43.1", "44", "44.1", "45", "46", "47", "47.1", "48", "48.1", "49", "49.1", "50", "51", "51.1", "52", "53", "54", "54.1", "54.2", "55", "56", "56.1", "56.2", "56.3", "56.4", "57", "58", "59", "59.1", "60", "60.001", "60.01", "60.011", "60.02", "60.021", "60.022", "60.03", "60.1", "60.11", "60.2", "61", "61.1", "61.2", "61.3", "61.4", "62", "63", "64", "64.01", "64.1", "65", "66", "66.1", "66.2", "66.21", "66.3", "66.4", "66.5", "66.6", "66.7", "66.8", "67", "67.1", "67.2", "67.3", "67.4", "67.41", "67.5", "67.6", "67.7", "68", "69", "70", "72", "73", "74.1", "74.2", "74.3", "74.4", "74.5", "75", "75.1", "75.2", "76", "76.1", "77", "78", "79", "79.1", "80", "80.01", "80.02", "80.03", "80.04", "80.1", "80.2", "80.3", "80.4", "80.5", "80.6", "81", "82", "83", "84", "84.1", "84.2", "85", "85.1", "86", "86.1", "87", "88", "88.1", "89", "90", "91", "92", "93", "93.1", "93.2", "93.3", "93.4", "94", "94.1", "94.2", "95", "96", "97", "98", "98.1", "98.2", "99", "100", "101", "102", "103", "104", "105", "106", "107", "107.1", "107.2", "107.3", "107.4", "108", "110", "110.1", "110.2", "110.4", "110.5", "110.6", "110.61", "110.62", "110.7", "111", "111.1", "112", "113", "114", "114.1", "114.2", "115", "115.1", "115.2", "116", "117", "117.1", "118", "118.01", "118.02", "118.03", "118.031", "118.04", "118.041", "118.05", "118.06", "118.07", "118.1", "118.2", "118.3", "118.4", "118.5", "118.6", "118.61", "118.62", "118.7", "118.8", "118.81", "118.9", "118.91", "118.92", "118.93", "118.94", "118.95", "119", "119.1", "120", "120.1", "120.2", "120.3", "120.31", "120.4", "121", "122", "122.1", "122.2", "122.3", "122.5", "122.51", "122.6", "122.61", "122.62", "122.63", "122.64", "122.7", "122.71", "122.72", "122.8", "122.9", "122.91", "122.92", "122.93", "123", "123.1", "123.2", "123.3", "123.4", "123.5", "123.6", "124", "125", "125.1", "125.11", "125.2", "125.21", "125.3", "125.4", "125.5", "125.6", "125.7", "126", "126.1", "127", "127.1", "127.2", "127.3", "127.4", "127.41", "127.42", "127.421", "127.43", "127.44", "127.45", "127.46", "127.47", "127.48", "127.49", "127.491", "127.5", "127.51", "127.52", "127.53", "127.531", "127.54", "127.55", "128", "128.1", "128.2", "128.3", "129", "130", "130.1", "131", "132", "132.1", "132.11", "132.2", "133", "134", "134.1", "134.2", "135", "135.1", "135.2", "136", "137", "137.1", "137.2", "138", "138.1", "138.2", "139", "139.1", "139.2", "140", "141", "141.1", "142", "142.1", "142.2", "142.3", "142.4", "142.5", "142.51", "142.6", "142.7", "143", "143.1", "143.2", "143.3", "143.4", "144", "144.1", "145", "146", "146.01", "146.02", "146.1", "146.2", "146.3", "146.4", "146.5", "146.6", "147", "147.1", "147.2", "147.3", "147.4", "147.5", "148", "148.1", "149", "149.01", "149.1", "149.2", "150", "150.1", "151", "152", "153", "154", "155", "156", "156.1", "157", "157.1", "158", "159", "160", "160.01", "160.1", "160.2", "160.21", "160.3", "160.4", "160.5", "161", "161.1", "161.2", "161.3", "161.4", "162", "163", "163.1", "163.2", "163.3", "164", "164.1", "165", "166", "166.1", "166.2", "167", "168", "168.1", "169", "170", "171", "172", "173", "174", "175", "176", "179", "179.1", "180", "180.01", "180.1", "180.2", "181", "181.1", "181.2", "181.3", "181.4", "181.5", "181.6", "181.7", "181.71", "181.8", "181.9", "182", "183", "183.1", "183.2", "183.3", "183.4", "184", "185", "185.1", "185.2", "186", "186.1", "186.2", "187", "187.1", "187.2", "187.3", "187.4", "187.5", "187.6", "187.61", "187.7", "188", "188.1", "188.2", "189", "190", "190.1", "190.11", "190.12", "190.13", "190.14", "190.15", "190.16", "190.17", "190.2", "190.21", "190.211", "190.22", "190.23", "190.24", "191", "191.1", "191.2", "191.3", "191.4", "191.5", "191.6", "192", "193", "194", "195", "196", "197", "198", "199", "200", "201", "202", "203", "204", "204.1", "204.2", "204.3", "204.4", "204.5", "204.6", "204.7", "204.8", "204.81", "204.82", "204.83", "204.84", "204.841", "204.85", "204.86", "204.87", "204.9", "204.91", "204.92", "204.93", "204.94", "205", "206", "206.1", "206.2", "206.3", "206.4", "207", "207.01", "207.02", "207.021", "207.022", "207.03", "207.04", "207.05", "207.06", "207.061", "207.062", "207.07", "207.1", "207.2", "207.3", "207.31", "207.4", "207.5", "207.6", "207.61", "207.62", "207.63", "207.64", "207.65", "207.7", "207.71", "207.8", "207.9", "208", "209", "210", "210.1", "210.2", "210.3", "211", "211.1", "211.2", "211.3", "211.4", "211.5", "211.6", "211.7", "211.8", "211.81", "211.82", "211.9", "211.91", "211.92", "211.93", "211.94", "211.95", "212", "212.1", "212.2", "212.3", "213", "214", "215", "216", "216.1", "217", "218", "218.1", "218.2", "218.3", "219", "219.1", "219.2", "219.3", "220", "221", "221.01", "221.1", "221.2", "222", "222.1", "223", "223.1", "224", "224.1", "224.2", "224.3", "225", "225.1", "225.2", "226", "227", "227.1", "228", "229.1", "230", "230.1", "231", "231.1", "231.2", "231.3", "231.31", "231.32", "231.4", "231.5", "231.6", "231.7", "231.8", "232", "233", "233.1", "233.2", "233.3", "233.4", "233.5", "233.6", "233.7", "233.8", "234", "235", "236", "237", "237.1", "237.2", "237.3", "237.4", "237.5", "238", "239", "239.1", "240", "241", "242", "243", "244", "244.1", "244.2", "244.3", "244.4", "244.5", "244.6", "244.7", "245", "246", "247", "248", "249", "249.1", "250", "250.1", "251", "251.1", "251.2", "252", "252.1", "253", "253.1", "254", "255", "256", "256.1", "257", "258", "259", "260", "261", "262", "263", "264", "265", "266", "267", "268", "269", "270", "271", "272", "273", "274", "275", "276", "277", "278", "279", "280", "281", "282", "283", "284", "285", "286", "287", "288", "289", "290", "291", "292", "293", "294", "295"]
 
-def definitionIds : List String := ["ITA-212-13-1", "ITA-212-13-2", "ITA-212.1-1-1", "ITA-214-3", "ITA-95-1-FA", "ITA-95-1-CFA", "ITA-95-1-RTF", "ITA-95-1-FAPI", "ITA-95-4-DEP", "ITA-95-4-EP"]
+def definitionIds : List String := ["ITA-212-13-1", "ITA-212-13-2", "ITA-212.1-1-1", "ITA-214-3", "ITA-218.3-2A", "ITA-95-1-FA", "ITA-95-1-CFA", "ITA-95-1-RTF", "ITA-95-1-FAPI", "ITA-95-4-DEP", "ITA-95-4-EP"]
 def rule_ITA_212_1 : Rule := {
   id := "ITA-212-1"
   provision := "212(1)"
@@ -291,25 +291,63 @@ def rule_ITA_217_2 : Rule := {
   intlCond := some (.and (.and (.and (.and (.hasFact .payeeIsNonResident) (.hasFact .hasS217CanadianBenefits)) (.hasFact .filedPartIReturn)) (.monthsAfterYearEndAtMost 6)) (.hasFact .electedS217InReturn))
 }
 
-def rule_ITA_218_3_2 : Rule := {
-  id := "ITA-218.3-2"
-  provision := "218.3(2)"
+def rule_ITA_218_3_2A : Rule := {
+  id := "ITA-218.3-2A"
+  provision := "218.3(2)(a)"
   sectionLabel := "218.3"
-  kind := .duty
-  actor := "a non-resident investor holding a Canadian property mutual fund investment (and its payer)"
-  statement := "Part XIII.2 tax: where a payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (defined in s. 218.3(1), named gap), (a) the investor is deemed (other than for s. 150) to dispose of an identical TCP with nil ACB for proceeds equal to the distribution, (b) the investor is liable for 15% tax on the resulting gain (for greater certainty under s. 40), and (c) the payer shall, notwithstanding any agreement or law to the contrary, withhold 15%, remit immediately, and submit a prescribed statement. Typed formula computes 15% x assessableDistribution (prose conditions marked debt)."
+  kind := .definition
+  actor := "the Act"
+  statement := "Part XIII.2 deemed disposition: if at any time a payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (terms defined in s. 218.3(1), named gaps), the investor is deemed for the purposes of the Act (other than section 150, named gap) to have disposed at that time, for proceeds equal to the assessable distribution, of a property that is taxable Canadian property with nil adjusted cost base (s. 248(1), named gaps) and otherwise identical to the investment (prose conditions marked debt)."
   conditions := [
-    "Payer pays or credits an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment",
+    "Payer pays or credits an amount (as, on account of, in lieu of payment of or in satisfaction of an assessable distribution) to a non-resident investor holding a Canadian property mutual fund investment",
   ]
   overrides := [
-    { kind := .deeming, target := "assessable distribution, as proceeds of disposition of nil-ACB TCP (other than for s. 150)", targetEncoded := false, words := "is deemed for the purposes of this Act, other than section 150, to have disposed at that time", note := "Deems a capital gain equal to the assessable distribution." },
-    { kind := .forGreaterCertainty, target := "section 40 gain determination", targetEncoded := false, words := "for greater certainty as determined under section 40", note := "Confirms gain is computed under section 40." },
-    { kind := .notwithstanding, target := "any agreement or law to the contrary", targetEncoded := false, words := "notwithstanding any agreement or law to the contrary", note := "Part XIII.2 15% withholding duty overrides private contracts and contrary laws." },
+    { kind := .deeming, target := "non-resident investor, as having disposed of a nil-ACB taxable Canadian property otherwise identical to the investment, for proceeds equal to the assessable distribution", targetEncoded := false, words := "is deemed for the purposes of this Act, other than section 150, to have disposed at that time", note := "Deems a disposition of a notional nil-ACB taxable Canadian property otherwise identical to the investment for proceeds equal to the assessable distribution." },
+    { kind := .exception, target := "150", targetEncoded := false, words := "other than section 150", note := "Excludes Part I return-filing obligations under section 150 from the paragraph 218.3(2)(a) deemed disposition (outside this block)." },
+  ]
+  quote := "the non-resident investor is deemed for the purposes of this Act, other than section 150, to have disposed at that time, for proceeds equal to the amount of the assessable distribution, of a property"
+  intlCond := some (.and (.and (.hasFact .payeeIsNonResidentInvestor) (.hasFact .holdsCanadianPropertyMutualFundInvestment)) (.hasFact .paidAssessableDistribution))
+}
+
+def rule_ITA_218_3_2B : Rule := {
+  id := "ITA-218.3-2B"
+  provision := "218.3(2)(b)"
+  sectionLabel := "218.3"
+  kind := .duty
+  actor := "a non-resident investor holding a Canadian property mutual fund investment receiving an assessable distribution"
+  statement := "Part XIII.2 investor tax liability: where at any time a payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (terms defined in s. 218.3(1), named gaps), the investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40, named gap) from the paragraph 218.3(2)(a) deemed disposition. Typed formula computes 15% x gain (prose conditions marked debt)."
+  conditions := [
+    "Payer pays or credits an amount (as, on account of, in lieu of payment of or in satisfaction of an assessable distribution) to a non-resident investor holding a Canadian property mutual fund investment",
+  ]
+  overrides := [
+    { kind := .forGreaterCertainty, target := "40", targetEncoded := false, words := "for greater certainty as determined under section 40", note := "Confirms the gain from the deemed disposition is determined under section 40 (outside this block)." },
   ]
   quote := "the non-resident investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40) from the disposition; and"
-  formula := some (.rate ⟨15, 100⟩ (.var "assessableDistribution"))
+  formula := some (.rate ⟨15, 100⟩ (.var "gain"))
   amounts := [
-    ("15% Part XIII.2 tax and withholding rate", ⟨15, 100⟩),
+    ("15% Part XIII.2 tax rate on s. 40 gain", ⟨15, 100⟩),
+  ]
+  defLinks := ["ITA-218.3-2A"]
+  intlCond := some (.and (.and (.hasFact .payeeIsNonResidentInvestor) (.hasFact .holdsCanadianPropertyMutualFundInvestment)) (.hasFact .paidAssessableDistribution))
+}
+
+def rule_ITA_218_3_2C : Rule := {
+  id := "ITA-218.3-2C"
+  provision := "218.3(2)(c)"
+  sectionLabel := "218.3"
+  kind := .duty
+  actor := "a payer paying or crediting an assessable distribution to a non-resident investor"
+  statement := "Part XIII.2 withholding duty: where at any time a payer pays or credits an amount as, on account of, in lieu of payment of or in satisfaction of an assessable distribution to a non-resident investor holding a Canadian property mutual fund investment (terms defined in s. 218.3(1), named gaps), the payer shall, notwithstanding any agreement or law to the contrary, (i) deduct or withhold 15% from the amount paid or credited, (ii) immediately remit that amount to the Receiver General on behalf of the investor on account of the tax, and (iii) submit with the remittance a statement in prescribed form ('immediately' and 'prescribed form' are named gaps). Typed formula computes 15% x amountPaidOrCredited (prose conditions marked debt)."
+  conditions := [
+    "Payer pays or credits an amount (as, on account of, in lieu of payment of or in satisfaction of an assessable distribution) to a non-resident investor holding a Canadian property mutual fund investment",
+  ]
+  overrides := [
+    { kind := .notwithstanding, target := "any agreement or law to the contrary", targetEncoded := false, words := "notwithstanding any agreement or law to the contrary", note := "Part XIII.2 15% withholding duty overrides private contracts and contrary laws." },
+  ]
+  quote := "the payer shall, notwithstanding any agreement or law to the contrary,"
+  formula := some (.rate ⟨15, 100⟩ (.var "amountPaidOrCredited"))
+  amounts := [
+    ("15% Part XIII.2 withholding rate", ⟨15, 100⟩),
   ]
   intlCond := some (.and (.and (.hasFact .payeeIsNonResidentInvestor) (.hasFact .holdsCanadianPropertyMutualFundInvestment)) (.hasFact .paidAssessableDistribution))
 }
@@ -612,7 +650,7 @@ def rule_ITA_113_1_C : Rule := {
   intlCond := some (.and (.and (.and (.hasFact .taxpayerIsCanadianResidentCorp) (.hasFact .receivedDividendOnOwnedForeignAffiliateShare)) (.hasSurplusBucket .taxableSurplus)) (.hasFact .paidNonBusinessIncomeTaxOnTaxableSurplusDividend))
 }
 
-def rules : List Rule := [rule_ITA_212_1, rule_ITA_212_2, rule_ITA_212_5, rule_ITA_212_5_1, rule_ITA_212_13_1, rule_ITA_212_13_2, rule_ITA_212_1_1, rule_ITA_212_1_1_1, rule_ITA_214_1, rule_ITA_214_3, rule_ITA_215_1, rule_ITA_215_6, rule_ITA_216_1, rule_ITA_217_2, rule_ITA_218_3_2, rule_ITA_90_1, rule_ITA_90_6, rule_ITA_91_1, rule_ITA_91_4, rule_ITA_91_5, rule_ITA_92_1, rule_ITA_93_1, rule_ITA_95_1_FA, rule_ITA_95_1_CFA, rule_ITA_95_1_RTF, rule_ITA_95_1_FAPI, rule_ITA_95_4_DEP, rule_ITA_95_4_EP, rule_ITA_113_1_AD, rule_ITA_113_1_A1, rule_ITA_113_1_B, rule_ITA_113_1_C]
+def rules : List Rule := [rule_ITA_212_1, rule_ITA_212_2, rule_ITA_212_5, rule_ITA_212_5_1, rule_ITA_212_13_1, rule_ITA_212_13_2, rule_ITA_212_1_1, rule_ITA_212_1_1_1, rule_ITA_214_1, rule_ITA_214_3, rule_ITA_215_1, rule_ITA_215_6, rule_ITA_216_1, rule_ITA_217_2, rule_ITA_218_3_2A, rule_ITA_218_3_2B, rule_ITA_218_3_2C, rule_ITA_90_1, rule_ITA_90_6, rule_ITA_91_1, rule_ITA_91_4, rule_ITA_91_5, rule_ITA_92_1, rule_ITA_93_1, rule_ITA_95_1_FA, rule_ITA_95_1_CFA, rule_ITA_95_1_RTF, rule_ITA_95_1_FAPI, rule_ITA_95_4_DEP, rule_ITA_95_4_EP, rule_ITA_113_1_AD, rule_ITA_113_1_A1, rule_ITA_113_1_B, rule_ITA_113_1_C]
 
 def internationalRules : List Rule := rules
 
@@ -668,9 +706,14 @@ theorem golden_212_1_1_1_boot_within_puc :
     isEq (evalRule rule_ITA_212_1_1_1 [("nonShareFmv", ⟨80000, 1⟩), ("subjectPuc", ⟨100000, 1⟩)]) ⟨0, 1⟩ = true := by
   decide
 
--- 7. s. 218.3(2): Part XIII.2 15% tax on $20,000 mutual fund assessable distribution = $3,000
+-- 7a. s. 218.3(2)(b): Part XIII.2 15% investor tax on $20,000 s. 40 gain = $3,000
+theorem golden_218_3_2b_investor_tax :
+    isEq (evalRule rule_ITA_218_3_2B [("gain", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
+  decide
+
+-- 7b. s. 218.3(2)(c): Part XIII.2 15% withholding on $20,000 amount paid or credited = $3,000
 theorem golden_218_3_2_pmfi :
-    isEq (evalRule rule_ITA_218_3_2 [("assessableDistribution", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
+    isEq (evalRule rule_ITA_218_3_2C [("amountPaidOrCredited", ⟨20000, 1⟩)]) ⟨3000, 1⟩ = true := by
   decide
 
 -- 8. s. 91(4): corporate RTF=4, FAT=$15,000 -> grossed-up $60,000 vs $100,000 FAPI -> $60,000 deduction
@@ -1169,24 +1212,66 @@ theorem cond_intl_217_2_no_election_fails :
         facts := [.payeeIsNonResident, .hasS217CanadianBenefits, .filedPartIReturn] } = false := by
   decide
 
--- 15. ITA-218.3-2 (s. 218.3(2)): Part XIII.2 15% tax on assessable distribution
-theorem cond_intl_218_3_2_applies :
-    evalRuleIntlCond rule_ITA_218_3_2
+-- 15a. ITA-218.3-2A (s. 218.3(2)(a)): Part XIII.2 deemed disposition
+theorem cond_intl_218_3_2a_applies :
+    evalRuleIntlCond rule_ITA_218_3_2A
       { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
   decide
 
-theorem cond_intl_218_3_2_resident_investor_fails :
-    evalRuleIntlCond rule_ITA_218_3_2
+theorem cond_intl_218_3_2a_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2A
       { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
   decide
 
-theorem cond_intl_218_3_2_no_pmfi_fails :
-    evalRuleIntlCond rule_ITA_218_3_2
+theorem cond_intl_218_3_2a_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2A
       { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
   decide
 
-theorem cond_intl_218_3_2_no_assessable_distribution_fails :
-    evalRuleIntlCond rule_ITA_218_3_2
+theorem cond_intl_218_3_2a_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2A
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
+  decide
+
+-- 15b. ITA-218.3-2B (s. 218.3(2)(b)): Part XIII.2 15% investor tax on s. 40 gain
+theorem cond_intl_218_3_2b_applies :
+    evalRuleIntlCond rule_ITA_218_3_2B
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
+  decide
+
+theorem cond_intl_218_3_2b_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2B
+      { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2b_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2B
+      { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2b_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2B
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
+  decide
+
+-- 15c. ITA-218.3-2C (s. 218.3(2)(c)): Part XIII.2 15% payer withholding duty
+theorem cond_intl_218_3_2c_applies :
+    evalRuleIntlCond rule_ITA_218_3_2C
+      { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = true := by
+  decide
+
+theorem cond_intl_218_3_2c_resident_investor_fails :
+    evalRuleIntlCond rule_ITA_218_3_2C
+      { facts := [.holdsCanadianPropertyMutualFundInvestment, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2c_no_pmfi_fails :
+    evalRuleIntlCond rule_ITA_218_3_2C
+      { facts := [.payeeIsNonResidentInvestor, .paidAssessableDistribution] } = false := by
+  decide
+
+theorem cond_intl_218_3_2c_no_assessable_distribution_fails :
+    evalRuleIntlCond rule_ITA_218_3_2C
       { facts := [.payeeIsNonResidentInvestor, .holdsCanadianPropertyMutualFundInvestment] } = false := by
   decide
 
