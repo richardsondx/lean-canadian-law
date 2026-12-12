@@ -368,3 +368,25 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+### 28. A coverage note attributes nonexistent branches or factors to a formula variable
+
+A rule's `statement` (or `amounts` label) attributes a branch
+structure, numeric factor, or cross-reference to a formula variable
+that the official English and French texts do not contain—for
+example, describing one variable's coverage note with another
+variable's lettered paragraphs and an invented multiplier.
+Instance: Income Tax Act s. 127(9) `"super-allowance benefit amount"`
+(`ITA-127-9-SAB` in `ita-sred`, Finding #188, PR #196), where
+`statement` asserted `"variable B's own two-branch computation
+(including the 0.1 factor in the paragraph (b) branch)"` and its
+`amounts` label attributed the `$200,000` assumption to
+`s. 127(11.1)`, when in both EN and FR `B` is unbranched, `C` carries
+the two branches `(a)` and `(b)` (including `$200,000` in
+`C(b)(ii)`), no `0.1` factor appears anywhere in the definition, and
+`s. 127(11.1)` contains no `$200,000` assumption. Check: partially
+mechanizable by comparing each `FormulaDefinition` variable's
+`FormulaParagraph` count in the XML against branch claims in the
+record and checking every stated factor/number against the provision
+text; full verification relies on second-reading checks of every
+variable description and `amounts` label against both official
+texts.
