@@ -88,7 +88,10 @@ that fails on main as it stands today is a bug in the check.
   found-by labels of rule 5.
 - Stage 3, Site: leaderboard weights version 2 from
   docs/scoring-v2.json, and the five claim tracks listed on the
-  contribute page, marked opening soon until Stage 4 lands.
+  contribute page, marked opening soon until Stage 4 lands. The
+  Lift track is the first to open: Stage 4a landed on Dec 11,
+  2026 (PR #652), and Lift claims are open on pilot-ita, pilot-cc
+  and ita-cwb first, then any done block (Stage 7).
 - Stage 4, Lean core, four small pull requests, each additive, each
   proven on ita-cwb first: 4a optional Rule fields and the Cond
   type; 4b CitationAnchor added, old fields deprecated, dual keys;

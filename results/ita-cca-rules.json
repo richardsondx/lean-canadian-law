@@ -14,7 +14,17 @@
   "quote": "such part of the capital cost to the taxpayer of property, or such amount in respect of the capital cost to the taxpayer of property, if any, as is allowed by regulation;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccaCond": {
+   "and": [
+    {
+     "fact": "allowedByPartXIRegulation"
+    },
+    {
+     "fact": "applicableToBusinessOrPropertySource"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-20-16",
@@ -73,7 +83,17 @@
   "defLinks": [
    "ITA-13-21-DP",
    "ITA-13-21-UCC"
-  ]
+  ],
+  "ccaCond": {
+   "and": [
+    {
+     "fact": "uccAtoD1ExceedsEtoKAtYearEnd"
+    },
+    {
+     "fact": "noLongerOwnsAnyPropertyOfClass"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-20-16-1",
@@ -108,7 +128,47 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "ccaCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "fact": "isPassengerVehicleCostExceedingThreshold"
+      },
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "formerPropertyDeemedOwnedUnderS13_4_3"
+          },
+          {
+           "fact": "similarPropertyAcquiredWithin24m"
+          }
+         ]
+        },
+        {
+         "fact": "similarPropertyOwnedAtYearEnd"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "scheduleIIClassIs": "class14_1"
+      },
+      {
+       "not": {
+        "fact": "ceasedCarryingOnClass14_1Business"
+       }
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-13-1",
@@ -136,7 +196,10 @@
   "defLinks": [
    "ITA-13-21-DP",
    "ITA-13-21-UCC"
-  ]
+  ],
+  "ccaCond": {
+   "fact": "uccEtoKExceedsAtoD1AtYearEnd"
+  }
  },
  {
   "id": "ITA-13-2",
@@ -183,7 +246,26 @@
   ],
   "defLinks": [
    "ITA-13-21-UCC"
-  ]
+  ],
+  "ccaCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "uccEtoKExceedsAtoD1AtYearEnd"
+      },
+      {
+       "fact": "isPassengerVehicleCostExceedingThreshold"
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "designatedImmediateExpensingPropertyUnder1104_3_1"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-13-4",
@@ -230,7 +312,45 @@
    "ITA-13-21-DP",
    "ITA-13-21-PD",
    "ITA-13-21-UCC"
-  ]
+  ],
+  "ccaCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "formerPropertyDispositionProducesFOrG"
+      },
+      {
+       "fact": "electsS13_4InAcquisitionYearReturn"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "and": [
+        {
+         "fact": "involuntaryDispositionUnder13_21_b_to_d"
+        },
+        {
+         "fact": "acquiredReplacementWithin24mWindow"
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "fact": "isFormerBusinessProperty"
+        },
+        {
+         "fact": "acquiredReplacementWithin12mWindow"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-13-7",
@@ -304,7 +424,10 @@
   "defLinks": [
    "ITA-13-21-DP",
    "ITA-13-21-PD"
-  ]
+  ],
+  "ccaCond": {
+   "fact": "changeOfUseOrMixedUseUnderS13_7_a_to_d"
+  }
  },
  {
   "id": "ITA-13-7-1",
@@ -346,7 +469,33 @@
   "amounts": [],
   "defLinks": [
    "ITA-13-21-DP"
-  ]
+  ],
+  "ccaCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "fact": "s80ReducedCapitalCost"
+      },
+      {
+       "fact": "deductedItcListedInS13_7_1"
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "fact": "receivedOrEntitledToPublicAssistance"
+      },
+      {
+       "not": {
+        "fact": "assistanceExcludedUnderS13_7_1_a_to_b2"
+       }
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-13-7-2",
@@ -372,7 +521,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-13-21-DP"
-  ]
+  ],
+  "ccaCond": {
+   "and": [
+    {
+     "or": [
+      {
+       "fact": "isTrustBeneficiary"
+      },
+      {
+       "fact": "isPartnershipMember"
+      }
+     ]
+    },
+    {
+     "fact": "receivedOrEntitledToPublicAssistanceForEntityDepreciableProperty"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-13-21-DP",
@@ -456,7 +622,21 @@
    "ITA-13-21-UCC",
    "ITA-13-27",
    "ITA-13-28"
-  ]
+  ],
+  "ccaCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "isCertifiedProduction"
+     }
+    },
+    {
+     "not": {
+      "fact": "propertyAvailableForUse"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-13-27",
@@ -486,7 +666,12 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "ccaCond": {
+   "not": {
+    "fact": "isBuildingOrPartOfBuilding"
+   }
+  }
  },
  {
   "id": "ITA-13-28",
@@ -516,7 +701,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "ccaCond": {
+   "fact": "isBuildingOrPartOfBuilding"
+  }
  },
  {
   "id": "ITA-13-29",
@@ -541,7 +729,42 @@
   ],
   "defLinks": [
    "ITA-13-21-DP"
-  ]
+  ],
+  "ccaCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "not": {
+            "fact": "isPrincipalRentBuilding"
+           }
+          },
+          {
+           "fact": "acquiredInParticularYearOrLaterS13_29"
+          }
+         ]
+        },
+        {
+         "fact": "propertyPartOfProject"
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "propertyAvailableForUse"
+       }
+      }
+     ]
+    },
+    {
+     "fact": "electsS13_29InPrescribedForm"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-13-34",
@@ -574,7 +797,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-13-21-PD"
-  ]
+  ],
+  "ccaCond": {
+   "fact": "carriesOnParticularBusiness"
+  }
  },
  {
   "id": "ITR-1100-1-A",
@@ -601,7 +827,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "fact": "propertyInScheduleIIClassEnumeratedIn1100_1_a"
+  }
  },
  {
   "id": "ITR-1100-1-A-I",
@@ -640,7 +869,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "scheduleIIClassIs": "class1"
+  }
  },
  {
   "id": "ITR-1100-1-A-VIII",
@@ -679,7 +911,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "scheduleIIClassIs": "class8"
+  }
  },
  {
   "id": "ITR-1100-1-A-X",
@@ -718,7 +953,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "scheduleIIClassIs": "class10"
+  }
  },
  {
   "id": "ITR-1100-1-A-XII",
@@ -757,7 +995,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "scheduleIIClassIs": "class12"
+  }
  },
  {
   "id": "ITR-1100-1-A-XII-1",
@@ -796,7 +1037,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "scheduleIIClassIs": "class14_1"
+  }
  },
  {
   "id": "ITR-1100-1-A-XXXVI",
@@ -835,7 +1079,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "scheduleIIClassIs": "class50"
+  }
  },
  {
   "id": "ITR-1100-1-A-XXXIX",
@@ -874,7 +1121,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "scheduleIIClassIs": "class53"
+  }
  },
  {
   "id": "ITR-1100-1-A-XL",
@@ -913,7 +1163,10 @@
   "defLinks": [
    "ITA-13-21-UCC",
    "ITR-1100-2"
-  ]
+  ],
+  "ccaCond": {
+   "scheduleIIClassIs": "class54"
+  }
  },
  {
   "id": "ITR-1100-2",
@@ -1020,7 +1273,19 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "ccaCond": {
+   "and": [
+    {
+     "taxationYearMonthsBelow": 12
+    },
+    {
+     "not": {
+      "fact": "deductionUnderExcludedShortYearProvision"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITR-1100-11",
@@ -1060,7 +1325,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccaCond": {
+   "fact": "classIncludesRentalPropertyOwnedByTaxpayer"
+  }
  },
  {
   "id": "ITR-1100-15",
@@ -1100,7 +1368,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccaCond": {
+   "fact": "classIsLeasingPropertyOwnedByTaxpayer"
+  }
  },
  {
   "id": "ITR-1101-1",
@@ -1117,7 +1388,24 @@
   "quote": "a separate class is hereby prescribed for the properties that (c) were acquired for the purpose of gaining or producing income from each business; and (d) would otherwise be included in the class.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccaCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "multiplePropertiesInSameScheduleIIClass"
+      },
+      {
+       "fact": "oneAcquiredForABusiness"
+      }
+     ]
+    },
+    {
+     "fact": "anotherAcquiredForDifferentBusinessOrProperty"
+    }
+   ]
+  }
  },
  {
   "id": "ITR-1102-1",

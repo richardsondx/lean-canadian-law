@@ -42,6 +42,50 @@ Subsection 117.1(1) indexes the amounts in subsections (3) and,
 for taxation years that begin after 2026, (3.005); indexation is
 not encoded.
 
+Stage 4a lift (design plan v2, Lift #686): the operative eligibility
+conditions of 20 rules (ITA-122.5-1-EI, ITA-122.5-2, and all 18
+payment rules across subsections 122.5(3) and (3.001) to (3.005),
+single/couple/parent branches) are encoded a second time as typed
+Cond values in CONDS below, over the core's Taxpayer structure, and
+rendered into CaLaw/Rules/GstHstCredit.lean beside the prose. The
+prose stays in the conditions field of every rule.
+
+Scope, temporal model, and marked prose debt (docs/rule-shape.md):
+- Specified-month granularity: s. 122.5 evaluates eligibility per
+  (taxation year, specified month) pair, so one Taxpayer value
+  carrying these facts represents one (taxYear, specified month)
+  pair. Because s. 122.5(1)(a) tests age "before the specified month"
+  (under s. 122.5(4) for s. 122.5(3), and under ss. 122.5(4.1)-(4.5)
+  for ss. 122.5(3.001)-(3.005)) rather than age at the end of the
+  taxation year, it is carried via
+  TaxpayerFact.attainedAge19BeforeSpecifiedMonth rather than
+  Cond.ageAtLeast (which checks Taxpayer.ageAtYearEnd).
+- Specified-month timing and s. 122.5(4.6): all six payment
+  subsections share the same branch Cond trees, so condHolds is
+  necessary but not sufficient to select which subsection pays;
+  which month is specified (ss. 122.5(4) and (4.1)-(4.5)) and the
+  s. 122.5(4.6) nil-deeming of s. 122.5(3) during s. 122.5(4.5)
+  months remain prose debt.
+- s. 122.5(5) single-claimant rule: applies only where both
+  individuals would otherwise be eligible individuals for that
+  specified month (in which case only the Minister-designated spouse
+  is the eligible individual), and remains prose debt on ITA-122.5-5.
+- s. 122.5(1) "return of income": TaxpayerFact.filesReturn is reused
+  from CWB; the narrower s. 122.5(1) definition (excluding returns
+  under ss. 70(2), 104(23), 128(2)(e) and 150(4) and requiring a
+  prescribed form for year-end non-residents) stays prose debt on
+  ITA-122.5-1-ROI.
+- Paragraph (c) of A on the six *-parent rules: entitlement under
+  s. 118(1) para. (b) of B (FR alinéa 118(1)b)) setting formula
+  variable c remains prose debt.
+- Remaining 31 rules: ss. 122.5(3.01)-(3.06) shared-custody halving,
+  (3.1)-(3.2) small-payment consolidation, (4)-(4.5) specified-month
+  schedules, (4.6) nil-deeming of (3), (5) couple designation,
+  (6) one-claimant-per-dependant tie-breaking, (6.1) notification
+  duty, (6.2) non-resident world-income deeming, (7) bankruptcy, and
+  the non-lifted definitions (1-AI, 1-COHAB, 1-QD, 1-QR, 1-ROI,
+  122.6-COHAB, 122.6-SCP, 252-1-CHILD) stay prose only.
+
 Run: python3 tools/rules_ita-gst-credit.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
 """
@@ -178,8 +222,8 @@ def payment_rules(p):
         if p["form"] == "quarter":
             return rate("1/4", excess(a, b_expr))
         if p["form"] == "minusC":
-            return sub(sub(a, b_expr), var("prior3"))
-        return sub(rate("1/4", sub(a, b_expr)), var("prior3"))
+            return excess(sub(a, b_expr), var("prior3"))
+        return excess(rate("1/4", sub(a, b_expr)), var("prior3"))
 
     pct_f = {"2/100": "2%", "6/100": "6%"}[p["frate"]]
     pct_b = {"5/100": "5%", "15/100": "15%"}[p["brate"]]
@@ -191,12 +235,12 @@ def payment_rules(p):
         floor_note = "If A does not exceed B, no amount is deemed paid."
     elif p["form"] == "minusC":
         form_desc = "A minus B minus C"
-        floor_note = ("The text states no floor at zero for A − B − C; the formula is "
-                      "encoded as printed, and a negative result is not given a meaning here.")
+        floor_note = ("Under ITA s. 257 (negative formula amounts deemed nil), any negative "
+                      "result of A − B − C is floored at zero.")
     else:
         form_desc = "0.25 times (A minus B), minus C"
-        floor_note = ("The text states no floor at zero for 0.25 × (A − B) − C; the formula is "
-                      "encoded as printed, and a negative result is not given a meaning here.")
+        floor_note = ("Under ITA s. 257 (negative formula amounts deemed nil), any negative "
+                      "result of 0.25 × (A − B) − C is floored at zero.")
     c_note = f" {C_TEXT[s]}." if s in C_TEXT else ""
     if s == "3.005":
         fw = FORM_WORDS_3005
@@ -702,6 +746,89 @@ KINDS = {"duty", "prohibition", "permission", "power", "definition",
 OKINDS = {"subjectTo", "notwithstanding", "forGreaterCertainty",
           "exception", "deeming"}
 
+# Stage 4a lift: typed conditions for the 20 eligibility and payment
+# rules, as data over CaLaw.Rules.Taxpayer (no string atoms).
+FACTS = {
+    "filesReturn",
+    "isTrust",
+    "attainedAge19BeforeSpecifiedMonth",
+    "wasEverParentOfResidentChild",
+    "wasEverMarriedOrCommonLaw",
+    "diedBeforeSpecifiedMonth",
+    "confinedInPrisonOrSimilarAtSpecifiedMonth",
+    "isNonResidentAtSpecifiedMonth",
+    "isCohabitingSpouseOfDeemedResident250",
+    "wasResidentInCanadaBeforeSpecifiedMonth",
+    "describedIn149_1_a_or_b_AtSpecifiedMonth",
+    "specialAllowancePayableInRespectOfPerson",
+    "hasQualifiedRelation",
+    "hasQualifiedDependant",
+}
+
+# s. 122.5(1) definition "eligible individual": an individual (other
+# than a trust) who (a) attained age 19 before the specified month, or
+# (b) at any time before the specified month was (i) a parent who
+# resided with their child, or (ii) married or in a common-law
+# partnership.
+ELIGIBLE_122_5_1 = {"and": [
+    {"not": {"fact": "isTrust"}},
+    {"or": [
+        {"fact": "attainedAge19BeforeSpecifiedMonth"},
+        {"or": [
+            {"fact": "wasEverParentOfResidentChild"},
+            {"fact": "wasEverMarriedOrCommonLaw"}]}]}]}
+
+# s. 122.5(2) five-branch disqualifier (paragraphs (a) to (e)),
+# including the conjunctive (c)(i)-(ii) non-resident spouse of a
+# s. 250(1) deemed resident carve-out.
+DISQUALIFIED_122_5_2 = {"or": [
+    {"fact": "diedBeforeSpecifiedMonth"},
+    {"or": [
+        {"fact": "confinedInPrisonOrSimilarAtSpecifiedMonth"},
+        {"or": [
+            {"and": [
+                {"fact": "isNonResidentAtSpecifiedMonth"},
+                {"not": {"and": [
+                    {"fact": "isCohabitingSpouseOfDeemedResident250"},
+                    {"fact": "wasResidentInCanadaBeforeSpecifiedMonth"}]}}]},
+            {"or": [
+                {"fact": "describedIn149_1_a_or_b_AtSpecifiedMonth"},
+                {"fact": "specialAllowancePayableInRespectOfPerson"}]}]}]}]}
+
+# Effective eligible-individual status under s. 122.5(1) as narrowed
+# by s. 122.5(2) (s. 122.5(5) single-claimant designation for couples
+# stays prose debt on ITA-122.5-5).
+GST_ELIGIBLE = {"and": [ELIGIBLE_122_5_1, {"not": DISQUALIFIED_122_5_2}]}
+FILES_RETURN = {"fact": "filesReturn"}
+NO_QR_NO_QD = {"and": [
+    {"not": {"fact": "hasQualifiedRelation"}},
+    {"not": {"fact": "hasQualifiedDependant"}}]}
+HAS_QR = {"fact": "hasQualifiedRelation"}
+NO_QR_HAS_QD = {"and": [
+    {"not": {"fact": "hasQualifiedRelation"}},
+    {"fact": "hasQualifiedDependant"}]}
+
+
+def _gate(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"and": [p, out]}
+    return out
+
+
+CONDS = {
+    "ITA-122.5-1-EI": ELIGIBLE_122_5_1,
+    "ITA-122.5-2": DISQUALIFIED_122_5_2,
+}
+for _p in PAYMENTS:
+    _sub = _p["sub"]
+    CONDS[f"ITA-122.5-{_sub}-single"] = _gate(
+        GST_ELIGIBLE, FILES_RETURN, NO_QR_NO_QD)
+    CONDS[f"ITA-122.5-{_sub}-couple"] = _gate(
+        GST_ELIGIBLE, FILES_RETURN, HAS_QR)
+    CONDS[f"ITA-122.5-{_sub}-parent"] = _gate(
+        GST_ELIGIBLE, FILES_RETURN, NO_QR_HAS_QD)
+
 # Edge-existence combination theorems (rule id, target, kind).
 COMBOS = [
     ("ITA-122.5-3.01", "122.5(3)", "notwithstanding"),
@@ -797,6 +924,293 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+def check_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared taxpayer fact {v!r}")
+    elif k == "residentThroughout":
+        if v is not True:
+            failures.append(f"{rid}: bad residentThroughout node {c!r}")
+    elif k in ("ageAtLeast", "ageBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad age bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_cond(v[0], rid, failures)
+        check_cond(v[1], rid, failures)
+    elif k == "not":
+        check_cond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cond node {k!r}")
+
+
+def render_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"Cond.fact .{v}"
+    if k == "residentThroughout":
+        return "Cond.residentThroughout"
+    if k in ("ageAtLeast", "ageBelow"):
+        return f"Cond.{k} {v}"
+    if k in ("and", "or"):
+        return f"Cond.{k} ({render_cond(v[0])}) ({render_cond(v[1])})"
+    if k == "not":
+        return f"Cond.not ({render_cond(v)})"
+    raise ValueError(f"unknown cond node {k!r}")
+
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted condition holds of a taxpayer;
+    false where the rule carries no lifted condition. -/
+def condHolds (r : Rule) (t : Taxpayer) : Bool :=
+  match r.cond with
+  | some c => evalCond t c
+  | none => false
+'''
+
+# Sample taxpayers for the kernel-checked cond cases:
+# (name, age at year end, residency, taxpayer facts that hold).
+# Every fact not listed is false. Each Taxpayer stands for one
+# (taxYear, specified month) pair; taxYear := 2026 is a placeholder
+# and is not load-bearing because specified-month timing stays prose debt.
+COND_TAXPAYERS = [
+    ("tp_adult_single", 30, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth"}),
+    ("tp_turn19_before_month", 18, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth"}),
+    ("tp_adult_no_return", 30, "residentThroughout",
+     {"attainedAge19BeforeSpecifiedMonth"}),
+    ("tp_couple_no_return", 30, "residentThroughout",
+     {"attainedAge19BeforeSpecifiedMonth", "hasQualifiedRelation"}),
+    ("tp_trust", 30, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth", "isTrust"}),
+    ("tp_trust_couple", 30, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth", "isTrust",
+      "hasQualifiedRelation"}),
+    ("tp_youth_alone", 17, "residentThroughout",
+     {"filesReturn"}),
+    ("tp_youth_alone_with_dep", 17, "residentThroughout",
+     {"filesReturn", "hasQualifiedDependant"}),
+    ("tp_youth_parent", 17, "residentThroughout",
+     {"filesReturn", "wasEverParentOfResidentChild",
+      "hasQualifiedDependant"}),
+    ("tp_youth_married", 17, "residentThroughout",
+     {"filesReturn", "wasEverMarriedOrCommonLaw",
+      "hasQualifiedRelation"}),
+    ("tp_couple_with_child", 35, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "hasQualifiedRelation", "hasQualifiedDependant"}),
+    ("tp_deceased", 40, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "diedBeforeSpecifiedMonth"}),
+    ("tp_deceased_parent", 40, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "diedBeforeSpecifiedMonth", "hasQualifiedDependant"}),
+    ("tp_imprisoned", 40, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "confinedInPrisonOrSimilarAtSpecifiedMonth"}),
+    ("tp_nonresident", 40, "notResidentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "isNonResidentAtSpecifiedMonth"}),
+    ("tp_nonresident_spouse_no_prior_res", 40, "notResidentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "isNonResidentAtSpecifiedMonth",
+      "isCohabitingSpouseOfDeemedResident250",
+      "hasQualifiedRelation"}),
+    ("tp_nonresident_prior_res_no_spouse", 40, "notResidentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "isNonResidentAtSpecifiedMonth",
+      "wasResidentInCanadaBeforeSpecifiedMonth"}),
+    ("tp_nonresident_carveout_both", 40, "notResidentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "isNonResidentAtSpecifiedMonth",
+      "isCohabitingSpouseOfDeemedResident250",
+      "wasResidentInCanadaBeforeSpecifiedMonth",
+      "hasQualifiedRelation"}),
+    ("tp_exempt_149", 40, "residentThroughout",
+     {"filesReturn", "attainedAge19BeforeSpecifiedMonth",
+      "describedIn149_1_a_or_b_AtSpecifiedMonth"}),
+    ("tp_csa_subject", 17, "residentThroughout",
+     {"filesReturn", "wasEverMarriedOrCommonLaw",
+      "specialAllowancePayableInRespectOfPerson"}),
+]
+
+# (theorem name, taxpayer, rule id, expected value). Every leaf,
+# every branch, every s. 122.5(2) paragraph (a)-(e), both conjuncts
+# of the (c)(i)-(ii) carve-out, and every one of the 20 lifted rules
+# is decided both true and false by the Lean kernel, with every
+# negative case isolating its stated statutory failure reason.
+COND_CASES = [
+    # s. 122.5(1) eligible individual (ITA-122.5-1-EI)
+    ("cond_ei_adult", "tp_adult_single", "ITA-122.5-1-EI", True),
+    ("cond_ei_turn19_before_month", "tp_turn19_before_month",
+     "ITA-122.5-1-EI", True),
+    ("cond_ei_trust_excluded", "tp_trust", "ITA-122.5-1-EI", False),
+    ("cond_ei_youth_alone", "tp_youth_alone", "ITA-122.5-1-EI", False),
+    ("cond_ei_youth_parent", "tp_youth_parent", "ITA-122.5-1-EI", True),
+    ("cond_ei_youth_married", "tp_youth_married", "ITA-122.5-1-EI", True),
+    # s. 122.5(2) five-branch disqualifier (ITA-122.5-2)
+    ("cond_disq_clear", "tp_adult_single", "ITA-122.5-2", False),
+    ("cond_disq_a_deceased", "tp_deceased", "ITA-122.5-2", True),
+    ("cond_disq_b_prison", "tp_imprisoned", "ITA-122.5-2", True),
+    ("cond_disq_c_nonresident", "tp_nonresident", "ITA-122.5-2", True),
+    ("cond_disq_c_missing_ii", "tp_nonresident_spouse_no_prior_res",
+     "ITA-122.5-2", True),
+    ("cond_disq_c_missing_i", "tp_nonresident_prior_res_no_spouse",
+     "ITA-122.5-2", True),
+    ("cond_disq_c_carveout_rescues", "tp_nonresident_carveout_both",
+     "ITA-122.5-2", False),
+    ("cond_disq_d_exempt_149", "tp_exempt_149", "ITA-122.5-2", True),
+    ("cond_disq_e_csa_subject", "tp_csa_subject", "ITA-122.5-2", True),
+    # s. 122.5(3) payment branches
+    ("cond_3_single_adult", "tp_adult_single", "ITA-122.5-3-single", True),
+    ("cond_3_single_turn19", "tp_turn19_before_month",
+     "ITA-122.5-3-single", True),
+    ("cond_3_single_youth_alone", "tp_youth_alone",
+     "ITA-122.5-3-single", False),
+    ("cond_3_single_no_return", "tp_adult_no_return",
+     "ITA-122.5-3-single", False),
+    ("cond_3_single_trust", "tp_trust", "ITA-122.5-3-single", False),
+    ("cond_3_single_deceased", "tp_deceased", "ITA-122.5-3-single", False),
+    ("cond_3_single_prison", "tp_imprisoned", "ITA-122.5-3-single", False),
+    ("cond_3_single_nonresident", "tp_nonresident",
+     "ITA-122.5-3-single", False),
+    ("cond_3_single_exempt_149", "tp_exempt_149",
+     "ITA-122.5-3-single", False),
+    ("cond_3_single_csa_subject", "tp_csa_subject",
+     "ITA-122.5-3-single", False),
+    ("cond_3_single_parent_excluded", "tp_youth_parent",
+     "ITA-122.5-3-single", False),
+    ("cond_3_couple_married", "tp_youth_married",
+     "ITA-122.5-3-couple", True),
+    ("cond_3_couple_with_child", "tp_couple_with_child",
+     "ITA-122.5-3-couple", True),
+    ("cond_3_couple_carveout_rescued", "tp_nonresident_carveout_both",
+     "ITA-122.5-3-couple", True),
+    ("cond_3_couple_single_excluded", "tp_adult_single",
+     "ITA-122.5-3-couple", False),
+    ("cond_3_couple_parent_excluded", "tp_youth_parent",
+     "ITA-122.5-3-couple", False),
+    ("cond_3_parent_eligible", "tp_youth_parent",
+     "ITA-122.5-3-parent", True),
+    ("cond_3_parent_couple_excluded", "tp_couple_with_child",
+     "ITA-122.5-3-parent", False),
+    ("cond_3_parent_single_excluded", "tp_adult_single",
+     "ITA-122.5-3-parent", False),
+    ("cond_3_parent_deceased", "tp_deceased_parent",
+     "ITA-122.5-3-parent", False),
+    # s. 122.5(3.001) to (3.005): both true and false per rule
+    ("cond_3001_single_yes", "tp_adult_single",
+     "ITA-122.5-3.001-single", True),
+    ("cond_3001_single_no", "tp_adult_no_return",
+     "ITA-122.5-3.001-single", False),
+    ("cond_3001_couple_yes", "tp_couple_with_child",
+     "ITA-122.5-3.001-couple", True),
+    ("cond_3001_couple_no", "tp_adult_single",
+     "ITA-122.5-3.001-couple", False),
+    ("cond_3001_parent_yes", "tp_youth_parent",
+     "ITA-122.5-3.001-parent", True),
+    ("cond_3001_parent_no", "tp_couple_with_child",
+     "ITA-122.5-3.001-parent", False),
+    ("cond_3002_single_yes", "tp_adult_single",
+     "ITA-122.5-3.002-single", True),
+    ("cond_3002_single_no", "tp_deceased",
+     "ITA-122.5-3.002-single", False),
+    ("cond_3002_couple_yes", "tp_youth_married",
+     "ITA-122.5-3.002-couple", True),
+    ("cond_3002_couple_no", "tp_youth_parent",
+     "ITA-122.5-3.002-couple", False),
+    ("cond_3002_parent_yes", "tp_youth_parent",
+     "ITA-122.5-3.002-parent", True),
+    ("cond_3002_parent_no", "tp_deceased_parent",
+     "ITA-122.5-3.002-parent", False),
+    ("cond_3003_single_yes", "tp_adult_single",
+     "ITA-122.5-3.003-single", True),
+    ("cond_3003_single_no", "tp_imprisoned",
+     "ITA-122.5-3.003-single", False),
+    ("cond_3003_couple_yes", "tp_nonresident_carveout_both",
+     "ITA-122.5-3.003-couple", True),
+    ("cond_3003_couple_no", "tp_nonresident_spouse_no_prior_res",
+     "ITA-122.5-3.003-couple", False),
+    ("cond_3003_parent_yes", "tp_youth_parent",
+     "ITA-122.5-3.003-parent", True),
+    ("cond_3003_parent_no", "tp_adult_single",
+     "ITA-122.5-3.003-parent", False),
+    ("cond_3004_single_yes", "tp_adult_single",
+     "ITA-122.5-3.004-single", True),
+    ("cond_3004_single_no", "tp_exempt_149",
+     "ITA-122.5-3.004-single", False),
+    ("cond_3004_couple_yes", "tp_couple_with_child",
+     "ITA-122.5-3.004-couple", True),
+    ("cond_3004_couple_no", "tp_trust_couple",
+     "ITA-122.5-3.004-couple", False),
+    ("cond_3004_parent_yes", "tp_youth_parent",
+     "ITA-122.5-3.004-parent", True),
+    ("cond_3004_parent_no", "tp_youth_alone_with_dep",
+     "ITA-122.5-3.004-parent", False),
+    ("cond_3005_single_yes", "tp_turn19_before_month",
+     "ITA-122.5-3.005-single", True),
+    ("cond_3005_single_no", "tp_nonresident_prior_res_no_spouse",
+     "ITA-122.5-3.005-single", False),
+    ("cond_3005_couple_yes", "tp_couple_with_child",
+     "ITA-122.5-3.005-couple", True),
+    ("cond_3005_couple_no", "tp_couple_no_return",
+     "ITA-122.5-3.005-couple", False),
+    ("cond_3005_parent_yes", "tp_youth_parent",
+     "ITA-122.5-3.005-parent", True),
+    ("cond_3005_parent_no", "tp_couple_with_child",
+     "ITA-122.5-3.005-parent", False),
+]
+
+
+def render_taxpayer(tp):
+    name, age, residency, facts = tp
+
+    def b(f):
+        return "true" if f in facts else "false"
+
+    return (f"def {name} : Taxpayer :=\n"
+            f"  {{ taxYear := {{ year := 2026 }}, ageAtYearEnd := {age}, "
+            f"residency := .{residency},\n"
+            f"    ineligibleIndividual := false, "
+            f"filesReturn := {b('filesReturn')},\n"
+            f"    hasCohabitingSpouseOrPartner := false, "
+            f"isParentOfResidentChild := false,\n"
+            f"    hasEligibleSpouse := false, "
+            f"hasEligibleDependant := false,\n"
+            f"    mayDeductDisabilityAmount := false, "
+            f"spouseMayDeductDisabilityAmount := false,\n"
+            f"    isTrust := {b('isTrust')}, "
+            f"attainedAge19BeforeSpecifiedMonth := "
+            f"{b('attainedAge19BeforeSpecifiedMonth')},\n"
+            f"    wasEverParentOfResidentChild := "
+            f"{b('wasEverParentOfResidentChild')}, "
+            f"wasEverMarriedOrCommonLaw := "
+            f"{b('wasEverMarriedOrCommonLaw')},\n"
+            f"    diedBeforeSpecifiedMonth := "
+            f"{b('diedBeforeSpecifiedMonth')},\n"
+            f"    confinedInPrisonOrSimilarAtSpecifiedMonth := "
+            f"{b('confinedInPrisonOrSimilarAtSpecifiedMonth')},\n"
+            f"    isNonResidentAtSpecifiedMonth := "
+            f"{b('isNonResidentAtSpecifiedMonth')},\n"
+            f"    isCohabitingSpouseOfDeemedResident250 := "
+            f"{b('isCohabitingSpouseOfDeemedResident250')},\n"
+            f"    wasResidentInCanadaBeforeSpecifiedMonth := "
+            f"{b('wasResidentInCanadaBeforeSpecifiedMonth')},\n"
+            f"    describedIn149_1_a_or_b_AtSpecifiedMonth := "
+            f"{b('describedIn149_1_a_or_b_AtSpecifiedMonth')},\n"
+            f"    specialAllowancePayableInRespectOfPerson := "
+            f"{b('specialAllowancePayableInRespectOfPerson')},\n"
+            f"    hasQualifiedRelation := {b('hasQualifiedRelation')}, "
+            f"hasQualifiedDependant := {b('hasQualifiedDependant')} }}")
+
+
 
 EVALUATOR = r'''
 /-- Whole dollars as an amount, for the golden cases. -/
@@ -863,6 +1277,8 @@ GOLDEN = [
 INTERACTIONS = [
     ("combo_single_fully_phased_out",
      "amountEq (pay3Single (d 40000) (d 34249)) (d 0) = true"),
+    ("combo_3004_single_floored_at_zero_by_s257",
+     "amountEq (pay3004Single (d 40000) (d 60000) (d 0)) (d 0) = true"),
     ("combo_couple_above_single_at_same_income",
      "amountLe (pay3Single (d 20000) (d 20000)) (pay3Couple (d 0) (d 20000)) = true"),
     ("combo_small_payment_below_3_1_threshold",
@@ -882,6 +1298,28 @@ def render(rules, labels, definition_ids, path):
                  "the GST/HST credit")
     lines.append("-- (s. 122.5 and the definitions it uses in ss. 122.6 "
                  "and 252(1)).")
+    lines.append("-- Stage 4a lift (design plan v2, Lift #686): the "
+                 "operative eligibility")
+    lines.append("-- conditions of 20 rules (ITA-122.5-1-EI, ITA-122.5-2, "
+                 "and the 18 payment")
+    lines.append("-- rules across ss. 122.5(3) and (3.001)-(3.005)) are "
+                 "carried as typed Cond")
+    lines.append("-- values beside their prose. Each Taxpayer value stands "
+                 "for one")
+    lines.append("-- (taxYear, specified month) pair. Lifted payment "
+                 "conditions are necessary")
+    lines.append("-- but not sufficient: specified-month timing "
+                 "(ss. 122.5(4), (4.1)-(4.5)),")
+    lines.append("-- s. 122.5(4.6) nil-deeming of (3) during (4.5) months, "
+                 "s. 122.5(5) single-")
+    lines.append("-- claimant couple designation, s. 122.5(1) return-of-"
+                 "income exclusions,")
+    lines.append("-- paragraph (c) of A on *-parent rules (s. 118(1) "
+                 "para. (b) of B), and the")
+    lines.append("-- remaining 31 rules (including ss. (3.01)-(3.06), "
+                 "(3.1)-(3.2), (6), (6.1),")
+    lines.append("-- (6.2), (7)) stay prose only, recorded as marked debt "
+                 "under docs/rule-shape.md.")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")
@@ -933,7 +1371,12 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    cond := some ({render_cond(cond)}) }}")
+        else:
+            lines.append("    cond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -958,6 +1401,15 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for tp in COND_TAXPAYERS:
+        lines.append(render_taxpayer(tp))
+        lines.append("")
+    for name, tp, rid, expected in COND_CASES:
+        rname = "rule_" + rid.replace("-", "_").replace(".", "_")
+        lines.append(f"theorem {name} : condHolds {rname} {tp} = "
+                     f"{'true' if expected else 'false'} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.GstHstCredit")
     lines.append("")
@@ -1013,10 +1465,15 @@ def main():
                     f"definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
+        if r["id"] in CONDS:
+            check_cond(CONDS[r["id"]], r["id"], failures)
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) \
                     or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    for rid in CONDS:
+        if rid not in ids:
+            failures.append(f"{rid}: cond for an unencoded rule")
     path = os.path.join(ROOT, "CaLaw", "Rules",
                         "GstHstCredit.lean")
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -1027,14 +1484,16 @@ def main():
     print(f"I-3.3 GST/HST credit block: {len(rules)} rules, "
           f"{sum(len(r['overrides']) for r in rules)} override edges, "
           f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+          f"{len(CONDS)} lifted conditions, "
+          f"{len(COND_CASES)} cond cases, "
           f"rendered GstHstCredit.lean")
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")
         for x in failures:
             print(" -", x)
         sys.exit(1)
-    print("all quote, override-words, section, defLink and formula "
-          "checks pass")
+    print("all quote, override-words, section, defLink, formula "
+          "and cond checks pass")
 
 
 if __name__ == "__main__":

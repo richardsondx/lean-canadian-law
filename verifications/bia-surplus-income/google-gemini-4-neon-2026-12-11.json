@@ -1,0 +1,1282 @@
+{
+  "block": "bia-surplus-income",
+  "act": "Bankruptcy and Insolvency Act (B-3)",
+  "statementHash": "stmt-2b126e6f",
+  "date": "2026-12-11",
+  "layer": "cross-family-judge",
+  "layerNote": "True cross-family judge run: drafter recorded in docs/rules-blocks.json as Anthropic Claude (claude-opus-5-5, holder: FileBay); this independent blind bilingual run is Google Gemini (google/gemini-4-neon, contributed run, djennings016).",
+  "who": "lawyer agent, one independent blind bilingual (EN/FR) sitting (all 28 rules), Google Gemini (google/gemini-4-neon; contributed run, djennings016)",
+  "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-20, lims:current-date 2026-06-21), English and French",
+  "layer0_2": {
+    "blockChecker": "B-3 bia-surplus-income: 28 rules, 7 override edges, 9 definition links, rendered BiaSurplusIncome.lean; all quote, override-words, section, defLink and formula checks pass",
+    "comparators": "1 formula rule, 0 unaccounted items (EN and FR)",
+    "kernel": "lake build CaLaw, BiaSurplusIncome.lean, BiaSurplusIncomeProperties.lean, and BoundaryBiaSurplusIncome.lean clean"
+  },
+  "summary": {
+    "rulesJudged": 28,
+    "fieldsJudged": 224,
+    "rulesAllOk": 18,
+    "anchorFailures": 0,
+    "tally": {
+      "ok": 213,
+      "wrong": 2,
+      "missing": 2,
+      "contestable": 7
+    },
+    "byField": {
+      "kind": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 27,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 21,
+        "wrong": 1,
+        "missing": 2,
+        "contestable": 4
+      },
+      "amounts": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 27,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "defLinks": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "bilingual": {
+      "agree": 16,
+      "diverge-shared-meaning": 7,
+      "diverge-escalate": 5
+    },
+    "escalationsCount": 5
+  },
+  "notChecked": [
+    "Superintendent of Bankruptcy Directive No. 11R2 (Surplus Income) and annual Superintendent standards tables",
+    "Bankruptcy and Insolvency General Rules (C.R.C., c. 368) governing s. 68(8) mediation procedures",
+    "Case law on s. 68 surplus income discretion, s. 68(10) court applications, and s. 68(11) related-person orders",
+    "Provisions outside the closure: unencoded BIA sections (e.g. ss. 4, 11.1(2), 43, 49, 50.4, 57, 61, 66.11-66.4, 67, 168.1)",
+    "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-20, lims:current-date 2026-06-21)"
+  ],
+  "nonOkFindings": [
+    {
+      "id": "BIA-68-2-SI",
+      "provision": "68(2)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "Subsection 68(2) restricts the definition of 'surplus income' to section 68 only, but neither conditions nor statement records this section-only scope limitation (unlike BIA-68-14 and BIA-68-15, which record their scope words).",
+      "anchor": "The following definitions apply in this section.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-68-2-TI",
+      "provision": "68(2)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "Subsection 68(2) restricts the definition of 'total income' to section 68 only, but neither conditions nor statement records this section-only scope limitation.",
+      "anchor": "The following definitions apply in this section.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-68-3",
+      "provision": "68(3)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "Under R. v. Daoust, the English text requires the trustee to act 'having regard to the applicable standards' (discretionary consideration), whereas the equally authoritative French text requires the trustee to decide 'conformément aux normes applicables' (mandatory compliance). The encoding adopts only the English phrasing without flagging the bilingual divergence.",
+      "anchor": "conformément aux normes applicables",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-68-4-a-i",
+      "provision": "68(4)(a)(i)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "Under R. v. Daoust, the English text directs the trustee to fix the payment amount 'having regard to the applicable standards', whereas the equally authoritative French text requires fixing it 'conformément aux normes applicables' (in accordance with the applicable standards). The encoding adopts only the English phrasing without flagging the bilingual divergence.",
+      "anchor": "il fixe, conformément aux normes applicables",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-68-5.1",
+      "provision": "68(5.1)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "Under R. v. Daoust, the English text permits the trustee to fix another amount 'having regard to the applicable standards', whereas the equally authoritative French text requires doing so 'conformément aux normes applicables' (in accordance with the applicable standards). The encoding adopts only the English phrasing without noting the bilingual divergence.",
+      "anchor": "peut, conformément aux normes applicables, fixer à un autre montant",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-68-8",
+      "provision": "68(8)",
+      "sitting": 1,
+      "field": "actor",
+      "verdict": "contestable",
+      "reason": "Subsection 68(8) states impersonally that a mediation shall be in accordance with prescribed procedures (and the French version states that the mediation procedure is fixed by the General Rules). Naming the actor solely as 'the parties to a mediation under s. 68' narrows the norm and excludes the mediator or official receiver who conducts the mediation.",
+      "anchor": "A mediation shall be in accordance with prescribed procedures.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-68-10",
+      "provision": "68(10)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "contestable",
+      "reason": "Under R. v. Daoust, subsection 68(10) inverts the bilingual divergence in subsections 68(3), (4)(a)(i), and (5.1): the English text requires the court to fix the amount 'in accordance with the applicable standards', whereas the French text uses the broader, more discretionary 'compte tenu des normes fixées par le surintendant' (having regard to the standards established by the Superintendent). The encoding adopts only the stricter English phrasing without noting the divergence.",
+      "anchor": "compte tenu des normes fixées par le surintendant",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-68-11",
+      "provision": "68(11)",
+      "sitting": 1,
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "The statement claims that 'the text does not settle whether that condition governs the employment branch as well as the payment branch', relying only on the English text and marginal note. In the equally authoritative French text, the plural phrase 'si ces personnes sont liées au failli' unambiguously governs both the employer ('un employeur') and the third party ('un tiers'), resolving any English ambiguity under R. v. Daoust.",
+      "anchor": "si ces personnes sont liées au failli",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-68-11",
+      "provision": "68(11)",
+      "sitting": 1,
+      "field": "conditions",
+      "verdict": "wrong",
+      "reason": "The second condition erroneously states that 'the text layer does not settle whether they also govern paragraph (a)'. The French statutory text ('si ces personnes sont liées au failli') uses the plural to refer to both the employer and the third party, settling that the related-person condition governs both branches.",
+      "anchor": "pour les services rendus par le failli à un employeur ou à titre de paiement ou de commission pour services rendus à un tiers si ces personnes sont liées au failli",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-68-15",
+      "provision": "68(15)",
+      "sitting": 1,
+      "field": "kind",
+      "verdict": "contestable",
+      "reason": "Subsection 68(15) states that a payment requirement is enforceable against the bankrupt's total income (FR: 'peut être recouvrée par voie d’exécution contre le revenu total du failli'), conferring enforceability rather than defining a term or computing an amount. Carrying it as 'definition' without noting the kind strain in the statement is contestable against 'permission' or 'power'.",
+      "anchor": "a requirement that a bankrupt pay an amount to the estate is enforceable against the bankrupt’s total income.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-68-16",
+      "provision": "68(16)",
+      "sitting": 1,
+      "field": "overrides",
+      "verdict": "contestable",
+      "reason": "The rule encodes exception edges for 'the bankrupt’s obligation under this section ceases' targeting 68(4)(a)(i), 68(5.1), and 68(10), but omits 68(11), under which the court may also order payment to the trustee under section 68. Whether the cessation reaches orders made under 68(11) (or amended under 68(12)) is unaddressed.",
+      "anchor": "the bankrupt’s obligation under this section ceases",
+      "anchorLang": "en"
+    }
+  ],
+  "bilingualNotes": [
+    {
+      "id": "BIA-2-DOB",
+      "status": "agree",
+      "note": "EN 'date of the bankruptcy' and FR 'date de la faillite' match across all three alternative events (a)-(c)."
+    },
+    {
+      "id": "BIA-68-1",
+      "status": "agree",
+      "note": "EN and FR agree on the Superintendent's duty to establish standards by directive for surplus income and required estate payments."
+    },
+    {
+      "id": "BIA-68-2-SI",
+      "status": "agree",
+      "note": "EN 'surplus income' and FR 'revenu excédentaire' agree on the excess over the amount necessary for a reasonable standard of living, having regard to / compte tenu des applicable standards."
+    },
+    {
+      "id": "BIA-68-2-TI",
+      "status": "diverge-shared-meaning",
+      "note": "EN uses non-exhaustive 'includes' and 'as a gift, a legacy or an inheritance or as any other windfall', while FR uses direct definitional form and 'les sommes inattendues que le failli reçoit entre ces dates, notamment par donation, legs ou succession'. Shared meaning: all revenues of whatever nature/source earned or received between bankruptcy and discharge are included, excluding unexpected windfalls such as gifts, legacies, or inheritances."
+    },
+    {
+      "id": "BIA-68-3",
+      "status": "diverge-escalate",
+      "note": "EN requires determining surplus income 'having regard to the applicable standards' (discretionary), whereas FR requires deciding 'conformément aux normes applicables' (mandatory compliance). Inverted relative to s. 68(10); requires adjudication under R. v. Daoust."
+    },
+    {
+      "id": "BIA-68-4-a-i",
+      "status": "diverge-escalate",
+      "note": "EN directs the trustee to fix the amount 'having regard to the applicable standards', whereas FR directs 'il fixe, conformément aux normes applicables'. Substantive divergence over whether the trustee is strictly bound by the standards or retains discretion."
+    },
+    {
+      "id": "BIA-68-4-a-ii",
+      "status": "diverge-shared-meaning",
+      "note": "EN explicitly requires informing the official receiver and requesting creditors 'of the amount fixed under subparagraph (i)', while FR s. 68(4) says 'de sa conclusion'. Shared meaning under R. v. Daoust is that the trustee must inform them of the amount fixed, confirmed by FR s. 68(7) ('l’avise qu’un montant a été fixé')."
+    },
+    {
+      "id": "BIA-68-4-a-iii",
+      "status": "agree",
+      "note": "EN 'take reasonable measures' and FR 'prend les mesures indiquées' agree on the trustee's compliance duty."
+    },
+    {
+      "id": "BIA-68-4-b",
+      "status": "agree",
+      "note": "EN and FR agree on informing the official receiver and requesting creditors of a no-surplus-income determination."
+    },
+    {
+      "id": "BIA-68-5",
+      "status": "agree",
+      "note": "EN ('substantially not in accordance with the applicable standards') and FR ('diffère sensiblement de celui qu’entraînerait l’application des normes visées au paragraphe (1)') agree."
+    },
+    {
+      "id": "BIA-68-5.1",
+      "status": "diverge-escalate",
+      "note": "EN permits fixing another amount 'having regard to the applicable standards', whereas FR states 'peut, conformément aux normes applicables, fixer à un autre montant'. Substantive divergence on binding force of standards."
+    },
+    {
+      "id": "BIA-68-5.1-a",
+      "status": "agree",
+      "note": "EN ('every creditor') and FR ('les créanciers') agree on informing the official receiver and all creditors."
+    },
+    {
+      "id": "BIA-68-5.1-b",
+      "status": "agree",
+      "note": "EN and FR agree on taking reasonable/appropriate measures to ensure compliance."
+    },
+    {
+      "id": "BIA-68-6",
+      "status": "diverge-shared-meaning",
+      "note": "EN says 'under subsection (4) or (5.1)', while FR says 'en application des paragraphes (4) et (5.1)'. Shared meaning is clearly disjunctive (either subsection (4) or (5.1))."
+    },
+    {
+      "id": "BIA-68-7",
+      "status": "agree",
+      "note": "EN and FR agree on the 30-day creditor request window, the 5-day trustee sending window, and the copy recipients."
+    },
+    {
+      "id": "BIA-68-8",
+      "status": "agree",
+      "note": "EN 'prescribed procedures' (defined in s. 2(b) as prescribed by the General Rules) and FR 'fixée par les Règles générales' agree."
+    },
+    {
+      "id": "BIA-68-9",
+      "status": "agree",
+      "note": "EN and FR agree that mediation file documents form part of the records referred to in subsection 11.1(2)."
+    },
+    {
+      "id": "BIA-68-10",
+      "status": "diverge-escalate",
+      "note": "EN directs the court to fix the amount 'in accordance with the applicable standards', whereas FR uses the broader, discretionary 'compte tenu des normes fixées par le surintendant'. Directly inverts the EN/FR divergence in ss. 68(3), (4)(a)(i), and (5.1)."
+    },
+    {
+      "id": "BIA-68-10-D",
+      "status": "diverge-escalate",
+      "note": "Shares the s. 68(10) operative clause containing the EN ('in accordance with the applicable standards') vs FR ('compte tenu des normes fixées par le surintendant') divergence regarding the court's standard of review."
+    },
+    {
+      "id": "BIA-68-11",
+      "status": "diverge-shared-meaning",
+      "note": "EN 'where the person is related to the bankrupt' is ambiguous if read alone as to whether it governs (a) as well as (b), whereas FR 'si ces personnes sont liées au failli' (plural) unambiguously governs both the employer and the third party. Under R. v. Daoust, the clear French text settles the shared meaning across both branches."
+    },
+    {
+      "id": "BIA-68-12",
+      "status": "agree",
+      "note": "EN ('at any time') and FR (omitting 'en tout temps', implied by 'peut modifier') agree substantively."
+    },
+    {
+      "id": "BIA-68-13",
+      "status": "diverge-shared-meaning",
+      "note": "EN 'a person from whom the bankrupt is entitled to receive money' is broader in phrasing than FR 'une personne qui doit une somme d’argent au failli' (owes a sum of money). Shared meaning covers persons legally obligated to pay money to the bankrupt."
+    },
+    {
+      "id": "BIA-68-13-a",
+      "status": "agree",
+      "note": "EN ('binds the person to pay to the estate of the bankrupt the amount fixed by the order') and FR ('elle est tenue de s’y conformer') agree."
+    },
+    {
+      "id": "BIA-68-13-b",
+      "status": "diverge-shared-meaning",
+      "note": "EN specifies 'the amount of money that the estate of the bankrupt would have received had the person complied with the terms of the order', whereas FR says 'verser la somme au syndic'. Shared meaning is the more precise EN measure."
+    },
+    {
+      "id": "BIA-68-14",
+      "status": "agree",
+      "note": "EN ('is deemed to be a proceeding for the benefit of the estate') and FR ('constitue... une procédure à l’avantage de l’actif de la faillite', marginal note 'Présomption') agree."
+    },
+    {
+      "id": "BIA-68-15",
+      "status": "agree",
+      "note": "EN ('is enforceable against the bankrupt’s total income') and FR ('peut être recouvrée par voie d’exécution contre le revenu total du failli') agree."
+    },
+    {
+      "id": "BIA-68-16",
+      "status": "agree",
+      "note": "EN and FR agree on the cessation of the bankrupt individual's s. 68 payment obligation upon filing an opposition to automatic discharge."
+    },
+    {
+      "id": "BIA-68-16-S",
+      "status": "diverge-shared-meaning",
+      "note": "EN preserves the court's power to determine 'that the bankrupt is required to pay to the estate an amount that the court considers appropriate', while FR speaks of 'reconduire l’obligation pour la somme qu’il estime indiquée' (renewing/continuing the obligation). Shared meaning is that the court may continue/require payment of an amount it considers appropriate despite the cessation."
+    }
+  ],
+  "escalations": [
+    "BIA-68-3: EN 'having regard to the applicable standards' vs FR 'conformément aux normes applicables' — whether the trustee has discretion to depart from Superintendent standards or is strictly bound by them under R. v. Daoust.",
+    "BIA-68-4-a-i: EN 'having regard to the applicable standards' vs FR 'il fixe, conformément aux normes applicables' — same trustee compliance vs discretion divergence as s. 68(3).",
+    "BIA-68-5.1: EN 'having regard to the applicable standards' vs FR 'peut, conformément aux normes applicables, fixer à un autre montant' — same trustee compliance vs discretion divergence as s. 68(3).",
+    "BIA-68-10: EN 'in accordance with the applicable standards' vs FR 'compte tenu des normes fixées par le surintendant' — inverted from ss. 68(3)/(4)(a)(i)/(5.1); whether the court is strictly bound by the standards (EN) or retains discretion to take them into account (FR).",
+    "BIA-68-10-D: Shares the s. 68(10) EN/FR divergence ('in accordance with the applicable standards' vs 'compte tenu des normes fixées par le surintendant') governing the court's order on a trustee's mandatory application."
+  ],
+  "rules": [
+    {
+      "id": "BIA-2-DOB",
+      "provision": "2",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-1",
+      "provision": "68(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-2-SI",
+      "provision": "68(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Subsection 68(2) restricts the definition of 'surplus income' to section 68 only, but neither conditions nor statement records this section-only scope limitation (unlike BIA-68-14 and BIA-68-15, which record their scope words).",
+          "anchor": "The following definitions apply in this section.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-2-TI",
+      "provision": "68(2)",
+      "sitting": 1,
+      "bilingual": "diverge-shared-meaning",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Subsection 68(2) restricts the definition of 'total income' to section 68 only, but neither conditions nor statement records this section-only scope limitation.",
+          "anchor": "The following definitions apply in this section.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-3",
+      "provision": "68(3)",
+      "sitting": 1,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Under R. v. Daoust, the English text requires the trustee to act 'having regard to the applicable standards' (discretionary consideration), whereas the equally authoritative French text requires the trustee to decide 'conformément aux normes applicables' (mandatory compliance). The encoding adopts only the English phrasing without flagging the bilingual divergence.",
+          "anchor": "conformément aux normes applicables",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-4-a-i",
+      "provision": "68(4)(a)(i)",
+      "sitting": 1,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Under R. v. Daoust, the English text directs the trustee to fix the payment amount 'having regard to the applicable standards', whereas the equally authoritative French text requires fixing it 'conformément aux normes applicables' (in accordance with the applicable standards). The encoding adopts only the English phrasing without flagging the bilingual divergence.",
+          "anchor": "il fixe, conformément aux normes applicables",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-4-a-ii",
+      "provision": "68(4)(a)(ii)",
+      "sitting": 1,
+      "bilingual": "diverge-shared-meaning",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-4-a-iii",
+      "provision": "68(4)(a)(iii)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-4-b",
+      "provision": "68(4)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-5",
+      "provision": "68(5)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-5.1",
+      "provision": "68(5.1)",
+      "sitting": 1,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Under R. v. Daoust, the English text permits the trustee to fix another amount 'having regard to the applicable standards', whereas the equally authoritative French text requires doing so 'conformément aux normes applicables' (in accordance with the applicable standards). The encoding adopts only the English phrasing without noting the bilingual divergence.",
+          "anchor": "peut, conformément aux normes applicables, fixer à un autre montant",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-5.1-a",
+      "provision": "68(5.1)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-5.1-b",
+      "provision": "68(5.1)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-6",
+      "provision": "68(6)",
+      "sitting": 1,
+      "bilingual": "diverge-shared-meaning",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-7",
+      "provision": "68(7)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-8",
+      "provision": "68(8)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Subsection 68(8) states impersonally that a mediation shall be in accordance with prescribed procedures (and the French version states that the mediation procedure is fixed by the General Rules). Naming the actor solely as 'the parties to a mediation under s. 68' narrows the norm and excludes the mediator or official receiver who conducts the mediation.",
+          "anchor": "A mediation shall be in accordance with prescribed procedures.",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-9",
+      "provision": "68(9)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-10",
+      "provision": "68(10)",
+      "sitting": 1,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Under R. v. Daoust, subsection 68(10) inverts the bilingual divergence in subsections 68(3), (4)(a)(i), and (5.1): the English text requires the court to fix the amount 'in accordance with the applicable standards', whereas the French text uses the broader, more discretionary 'compte tenu des normes fixées par le surintendant' (having regard to the standards established by the Superintendent). The encoding adopts only the stricter English phrasing without noting the divergence.",
+          "anchor": "compte tenu des normes fixées par le surintendant",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-10-D",
+      "provision": "68(10)",
+      "sitting": 1,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-11",
+      "provision": "68(11)",
+      "sitting": 1,
+      "bilingual": "diverge-shared-meaning",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement claims that 'the text does not settle whether that condition governs the employment branch as well as the payment branch', relying only on the English text and marginal note. In the equally authoritative French text, the plural phrase 'si ces personnes sont liées au failli' unambiguously governs both the employer ('un employeur') and the third party ('un tiers'), resolving any English ambiguity under R. v. Daoust.",
+          "anchor": "si ces personnes sont liées au failli",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The second condition erroneously states that 'the text layer does not settle whether they also govern paragraph (a)'. The French statutory text ('si ces personnes sont liées au failli') uses the plural to refer to both the employer and the third party, settling that the related-person condition governs both branches.",
+          "anchor": "pour les services rendus par le failli à un employeur ou à titre de paiement ou de commission pour services rendus à un tiers si ces personnes sont liées au failli",
+          "anchorLang": "fr"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-12",
+      "provision": "68(12)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-13",
+      "provision": "68(13)",
+      "sitting": 1,
+      "bilingual": "diverge-shared-meaning",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-13-a",
+      "provision": "68(13)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-13-b",
+      "provision": "68(13)(b)",
+      "sitting": 1,
+      "bilingual": "diverge-shared-meaning",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-14",
+      "provision": "68(14)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-15",
+      "provision": "68(15)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection 68(15) states that a payment requirement is enforceable against the bankrupt's total income (FR: 'peut être recouvrée par voie d’exécution contre le revenu total du failli'), conferring enforceability rather than defining a term or computing an amount. Carrying it as 'definition' without noting the kind strain in the statement is contestable against 'permission' or 'power'.",
+          "anchor": "a requirement that a bankrupt pay an amount to the estate is enforceable against the bankrupt’s total income.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-16",
+      "provision": "68(16)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The rule encodes exception edges for 'the bankrupt’s obligation under this section ceases' targeting 68(4)(a)(i), 68(5.1), and 68(10), but omits 68(11), under which the court may also order payment to the trustee under section 68. Whether the cessation reaches orders made under 68(11) (or amended under 68(12)) is unaddressed.",
+          "anchor": "the bankrupt’s obligation under this section ceases",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68-16-S",
+      "provision": "68(16)",
+      "sitting": 1,
+      "bilingual": "diverge-shared-meaning",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    }
+  ]
+}

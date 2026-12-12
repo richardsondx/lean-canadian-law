@@ -1,0 +1,1837 @@
+{
+  "block": "ei-special-benefits",
+  "act": "Employment Insurance Act (E-5.6)",
+  "statementHash": "stmt-c065f679",
+  "layer": "second-reading",
+  "layerNote": "Anthropic Claude Fable 5.2 independent blind bilingual verification (labelled second-reading because docs/rules-blocks.json does not record the drafter's model family)",
+  "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+  "model": "claude-fable-5-2",
+  "date": "2026-12-11",
+  "sourceVersion": "laws-lois-xml 855cdfc (E-5.6 EN/FR pit-date 2026-06-18)",
+  "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 35,
+    "rulesAllOk": 17,
+    "fieldsTotal": 280,
+    "countsByVerdict": {
+      "ok": 255,
+      "wrong": 1,
+      "missing": 9,
+      "contestable": 15
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 33,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 35,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 32,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 2
+      },
+      "conditions": {
+        "ok": 31,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 4
+      },
+      "amounts": {
+        "ok": 33,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "formula": {
+        "ok": 35,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 5
+      },
+      "defLinks": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 9,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 21,
+      "diverge-shared-meaning": 14,
+      "diverge-escalate": 0
+    },
+    "escalationsTotal": 0
+  },
+  "notChecked": [
+    "Employment Insurance Regulations (SOR/96-332) and unencoded Act provisions (e.g. s. 7 qualifying hours, s. 13 waiting period, s. 14 benefit rates, Part VII.1)",
+    "Case law and Service Canada / Commission administrative guidance on special benefits",
+    "No Lean files or rule encodings were modified by this verification run"
+  ],
+  "verdicts": [
+    {
+      "rule": "EIA-12-3",
+      "provision": "12(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR list the same six reasons and the same maxima (15/quinze, 35/trente-cinq, 61/soixante et une, 26/vingt-six, 26/vingt-six, 35/trente-cinq, 15/quinze), both scoped to a benefit period and to the s. 23 election for para. (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A maximum-weeks computation provision; carried as definition under the stated convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All six paragraphs and both election branches are stated correctly; the prescribed-illness regulation is named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition beyond the per-reason branches, which the statement carries; 'in a benefit period' is in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "15, 35, 61, 26, 26, 35, 15 all match paras. (a) to (f) in both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The cross-references (ss. 23, 23.1(2), 23.2(1), 23.3(1)) point to entitlement rules, not to in-block definition-kind rules.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-12-4",
+      "provision": "12(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN states a maximum ('The maximum number of weeks ... is 15'); FR states a bar ('Les prestations ne peuvent être versées ... pendant plus de quinze semaines'). Same ceiling either way: 15; 35 or 40 if divided; 61 or 69 if divided."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Per-pregnancy and per-placement maximum; a computation carried as definition. The FR negative form does not change the kind.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "15, 35/40 and 61/69 are tied to the right election branch and to division under s. 23.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The conditions list is empty although the provision attaches two conditional branches (which election was made, and whether the weeks are divided under s. 23). They appear only in the statement. The sibling rule for 12(4.01) does carry a condition, so the treatment is inconsistent.",
+          "anchor": "if the weeks for which benefits may be paid are divided in accordance with section 23"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "15, 35, 40, 61, 69 match EN and FR (quinze, trente-cinq, quarante, soixante et une, soixante-neuf).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule's branches turn on the maxima established under subparagraph (3)(b)(i) and (ii), fixed by EIA-12-3 (a valid in-block definition target). No link and no override edge carries it (pattern 17).",
+          "anchor": "if the maximum number of weeks that has been elected under subsection 23(1.1) is established under subparagraph (3)(b)(i)"
+        }
+      }
+    },
+    {
+      "rule": "EIA-12-4-01",
+      "provision": "12(4.01)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN states 'the maximum number of weeks of benefits payable under this Act ... is'; FR states the benefits 'ne peuvent être versées pendant plus du nombre de semaines ci-après'. Same trigger (a Part I claim and a s. 152.05 claim for the same child or children) and the same 35/40 and 61/69 figures."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Combined cross-Part maximum; a computation carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Trigger and both branches are right. 'Part I (s. 23)' narrows 'under this Part' slightly but paragraph (4)(b) children can only be claimed for under s. 23, so nothing is lost.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two-claim trigger is carried as a condition; the election and division branches sit in the statement and the amount labels.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "35, 40, 61, 69 match both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule is built on the children 'referred to in paragraph (4)(b)' (EIA-12-4) and on the maxima established under subparagraph (3)(b)(i) and (ii) (EIA-12-3). Both are valid in-block definition targets and neither is linked (pattern 17).",
+          "anchor": "in respect of a child or children referred to in paragraph (4)(b)"
+        }
+      }
+    },
+    {
+      "rule": "EIA-12-4-1",
+      "provision": "12(4.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions cap benefits for the same reason and the same family member at 26 weeks (vingt-six) inside the 52-week (cinquante-deux) period that starts with the week in paragraph 23.1(4)(a). FR uses the bar form 'ne peuvent être versées pendant plus de'; the ceiling is identical."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Per-family-member maximum; a computation carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "26 weeks in the 52-week period, same reason and same family member, multiple claims or certificates: all stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'Even if' introduces no condition of application; the same-reason and same-family-member scope is in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "26 and 52 match both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Two points. (1) The second edge targets '152.06', which the provision never names; the text says 'under this Act', and the contract requires an out-of-slice target to be the words that name it. (2) 'Even if' is concessive wording that the edge classes as notwithstanding; that classification is arguable, since the provision caps the total and does not displace s. 23.1(2). The first edge to 23.1(2) is defensible.",
+          "anchor": "Even if more than one claim is made under this Act, at least one of which is made under section 23.1"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The 52-week period is anchored on 'the first day of the week referred to in paragraph 23.1(4)(a)', which EIA-23.1-4 fixes (a valid in-block definition target). No link and no edge carries it (pattern 17).",
+          "anchor": "during the period of 52 weeks that begins on the first day of the week referred to in paragraph 23.1(4)(a)"
+        }
+      }
+    },
+    {
+      "rule": "EIA-21-1",
+      "provision": "21(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN: the claimant 'ceases work because of illness, injury or quarantine'. FR: the cessation 'résulte du fait qu’il est devenu incapable de travailler par suite d’une maladie', which adds incapacity as the link between illness and cessation. Shared meaning: cessation caused by illness-related inability to work; the disentitlement lasts while that inability continues in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'is not entitled to receive benefits' / 'n’est pas admissible' is a disentitlement; prohibition fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The minor attachment claimant bears the disentitlement.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text; the s. 6(1) definition is named as living in another block.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The hour gloss on the attachment class (600 hours) is imported from the s. 6(1) definition outside this block; it is not in the provision text, not in the amounts list, and cannot be checked against the packet. The remaining conditions match the text. The gloss is also incomplete as a definition (it omits that the claimant must qualify for benefits).",
+          "anchor": "A minor attachment claimant who ceases work because of illness, injury or quarantine"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-21-2",
+      "provision": "21(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: sickness benefits payable plus provincial allowances, money or other benefits for the same illness, injury or quarantine lead to reduction or elimination as prescribed ('de la manière prévue par règlement')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be reduced or eliminated' / 'sont réduites ou supprimées' is mandatory; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive and names no actor; the Commission as payer is a fair inference.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; the prescribed method is named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-21-3",
+      "provision": "21(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions deduct, subject to s. 19(3), plan payments for the same week under an employer plan with a reduced employer premium under s. 69(1) regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'there shall be deducted' / 'il est déduit' is mandatory; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive text; the Commission as payer is a fair inference.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; ss. 19(3) and 69(1) are named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger carried. 'Subject to subsection 19(3)' is repeated as a condition and as an edge; redundant, not wrong.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One subjectTo edge to 19(3), out of slice, on the words 'Subject to subsection 19(3)'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-22-1",
+      "provision": "22(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'benefits are payable' is rendered in FR as 'des prestations doivent être payées' (mandatory wording); the shared meaning is an entitlement the Commission must honour, which supports kind duty. FR 'sous réserve des autres dispositions du présent article' matches 'subject to this section'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Entitlement the Commission must pay; duty fits, and FR 'doivent être payées' confirms it.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission pays benefits.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Despite s. 18, subject to s. 22, major attachment claimant who proves her pregnancy.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The hour gloss on the attachment class (600 hours) is imported from the s. 6(1) definition outside this block; it is not in the provision text, not in the amounts list, and cannot be checked against the packet. The remaining conditions match the text.",
+          "anchor": "benefits are payable to a major attachment claimant who proves her pregnancy"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding s. 18 (out of slice) and subjectTo edges spreading 'subject to this section' over the encoded subsections 22(2), (3), (5), (6). Subsections (4) and (7) are not encoded, so no encoded target exists for them.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The window in EIA-22-2 is reached through the subjectTo edge.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-22-2",
+      "provision": "22(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'benefits are payable' against FR 'doivent être payées'. The window is the same: start at the earlier of 12 weeks (douze) before the expected week and the actual week ('si elle est antérieure'); end 17 weeks (dix-sept) after the later of the two ('si elle est postérieure')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the period in which benefits are payable; a computed window carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Earlier-of for the start and later-of for the end are both in the right direction; 12 and 17 are right.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate condition; 'major attachment claimant' and 'week of unemployment' sit in the parent entitlement and the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "12 and 17 match both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Window stays in prose; the expression type has no date arithmetic. Comparator words (earlier, later) are stated correctly in the statement.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edges to 12(3) and 12(4) on 'Subject to section 12'. Section 12(5) and (6) combined-week caps are also reached by 'Subject to section 12' but are not encoded in the block; noted, not charged.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 12 maxima are reached through the subjectTo edges.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-22-3",
+      "provision": "22(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: benefits for unemployment caused by pregnancy plus provincial payments for that pregnancy lead to reduction or elimination as prescribed."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be reduced or eliminated' is mandatory; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive text; the Commission as payer is a fair inference.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate. 'e.g. QPIP' is an illustration that is not in the text, flagged as an example.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-22-5",
+      "provision": "22(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions deduct, subject to s. 19(3), employer-plan payments for the same week where the employer premium was reduced under s. 69(1) regulations."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'there shall be deducted' is mandatory; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive text; the Commission as payer is a fair inference.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; ss. 19(3) and 69(1) named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger carried; 'Subject to subsection 19(3)' is duplicated as condition and edge, which is redundant only.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One subjectTo edge to 19(3), out of slice.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-22-6",
+      "provision": "22(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN: 'a child who is born of the claimant’s pregnancy'. FR: 'l’enfant dont la naissance est à l’origine du versement des prestations' (the child whose birth gives rise to the benefits). Same child; both extend the subsection (2) period by the number of weeks of hospitalization."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Adjusts the computed window; carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Extension by the weeks of hospitalization; the s. 22(7) cap is named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The hospitalization trigger is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in 22(6); the 52-week cap sits in the unencoded 22(7).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The provision lengthens the period that s. 22(2) fixes, so it alters another encoded rule's quantity, yet the override list is empty (pattern 18 by analogy). No override keyword appears, which is why this is contestable and not missing.",
+          "anchor": "the period during which benefits are payable under subsection (2) shall be extended"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule consumes 'the period during which benefits are payable under subsection (2)', fixed by EIA-22-2 (a valid in-block definition target). No link and no edge carries it (pattern 17).",
+          "anchor": "the period during which benefits are payable under subsection (2) shall be extended"
+        }
+      }
+    },
+    {
+      "rule": "EIA-23-1",
+      "provision": "23(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'benefits are payable' is rendered in FR as 'des prestations doivent être payées' (mandatory wording); the shared meaning is an entitlement the Commission must honour, which supports kind duty. EN states a purpose ('to care for'); FR states a fact ('qui prend soin de'). Shared meaning: the claimant is caring for the new-born or placed child."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Entitlement the Commission must pay; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission pays benefits.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Despite s. 18, subject to s. 23, care of new-born or adoptively placed children under the adoption law of the province of residence.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The hour gloss on the attachment class (600 hours) is imported from the s. 6(1) definition outside this block; it is not in the provision text, not in the amounts list, and cannot be checked against the packet. The remaining conditions match the text.",
+          "anchor": "benefits are payable to a major attachment claimant to care for one or more new-born children"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding s. 18 and subjectTo edges over the encoded subsections 23(1.1), (1.2), (1.3), (2), (4). The unencoded subsections of s. 23 have no encoded target.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The window in EIA-23-2 is reached through the subjectTo edge.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23-ELECT",
+      "provision": "23(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'a claimant shall elect'; FR 'le prestataire choisit' (the French present indicative is imperative). Both point to subparagraphs 12(3)(b)(i) or (ii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall elect' / 'choisit' is a duty on the claimant.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The claimant under s. 23 makes the election.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement adds '55% rate' and '33% rate'. Section 23(1.1) states no rate, and 33% appears nowhere in the packet (55% appears only in s. 12(7)). The rates come from s. 14, outside the block, and are presented as part of the rule without being marked as imported.",
+          "anchor": "a claimant shall elect the maximum number of weeks referred to in either subparagraph 12(3)(b)(i) or (ii)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The claim under s. 23 is the only condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "23(1.1) itself carries no number; 35 and 61 live in s. 12(3)(b).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The thing elected is 'the maximum number of weeks referred to in either subparagraph 12(3)(b)(i) or (ii)', fixed by EIA-12-3 (a valid in-block definition target). Not linked (pattern 17).",
+          "anchor": "a claimant shall elect the maximum number of weeks referred to in either subparagraph 12(3)(b)(i) or (ii)"
+        }
+      }
+    },
+    {
+      "rule": "EIA-23-IRREV",
+      "provision": "23(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: irrevocable once benefits are paid under s. 23 or s. 152.05 for the same child or children ('dès lors que des prestations sont versées')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Irrevocability bars the claimant from changing the election; prohibition is a fair reading.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The electing claimant is bound.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; s. 152.05 named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Payment under s. 23 or s. 152.05 for the same child or children is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The election in s. 23(1.1) is a duty-kind rule, not a definition target.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23-FIRST",
+      "provision": "23(1.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'is binding on both claimants or on the claimant and the individual'; FR 'lie les deux prestataires ou le prestataire et le particulier'. Same trigger and the same first-to-claim rule."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision requires no act of anyone. It fixes the legal effect of the first election on the second person, which is closer to a definition of the election's reach than to a duty. Duty is defensible only in the loose sense that both are bound.",
+          "anchor": "is binding on both claimants or on the claimant and the individual"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both claimants, or the claimant and the Part VII.1 individual, are the persons bound.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "First to claim; election under (1.1) or 152.05(1.1); binding on both.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two-claim trigger for the same child or children is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition-kind rule is consumed.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23-2",
+      "provision": "23(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: the period begins with the week of birth or actual placement ('réellement placés') and ends 52 weeks (cinquante-deux) after that week. EN 'are payable' matches FR 'sont payables' here."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the parental window; carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The 52-week window is right. The parenthetical says the window is 'extended to 78 weeks for extended parental election under s. 23(3.21)'. Subsection (3.21) extends by 26 weeks only if three conditions hold (extended-election benefits paid, no regular benefits paid, no other special benefits paid); the statement presents it as following from the election alone. 78 is a derived figure not in the text. The other extensions and limits of the period ((3), (3.01), (3.2), (3.22), (3.1), (3.3), (3.4)) are not named as gaps.",
+          "anchor": "The period referred to in subsection (2) is extended by 26 weeks"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition beyond the window itself.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "52 matches both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Window stays in prose.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edges to 12(3), 12(4), 12(4.01) on 'Subject to section 12'. Section 12(5) and (6) combined-week caps are also reached by 'Subject to section 12' but are not encoded in the block; noted, not charged.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 12 maxima are reached through the subjectTo edges.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23-4-STD",
+      "provision": "23(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may be divided between them up to a maximum of 40'; FR 'peuvent être partagées entre eux, jusqu’à concurrence de quarante semaines'. Same trigger, same election test, same fallback to prescribed rules."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be divided' / 'peuvent être partagées' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The two persons sharing the weeks.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Combined 40, each person at most 35, prescribed rules if they cannot agree, Part VII.1 references named as gaps. Legally correct as a whole.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Two claims for the same child or children under the standard election. 'Major attachment' is dropped from the condition; minor.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The per-claimant literal (35) is not in the text of s. 23(4). The amount label attributes it to s. 12(3)(b), a per-benefit-period maximum; the provision that actually holds each claimant to 35 when weeks are divided is s. 23(4.11), which is neither encoded nor cited. The combined cap (40) matches the text in both languages.",
+          "anchor": "the maximum number of weeks for which benefits may be paid to a claimant is 35 or 61 weeks"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(lesser(p1, 35) + lesser(p2, 35), 40): 'up to a maximum of 40' / 'jusqu’à concurrence de' is a ceiling, so the outer lesser is in the right direction, and the inner per-claimant ceilings are in the right direction. Values are right. The inner literal's source is s. 23(4.11), noted under amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "s. 23(4) itself carries no override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The branch applies when the elected maximum 'is established under subparagraph 12(3)(b)(i)', fixed by EIA-12-3 (a valid in-block definition target), and the formula consumes that 35. Not linked (pattern 17).",
+          "anchor": "is established under subparagraph 12(3)(b)(i) or 152.14(1)(b)(i)"
+        }
+      }
+    },
+    {
+      "rule": "EIA-23-4-EXT",
+      "provision": "23(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'or up to a maximum of 69'; FR 'ou de soixante-neuf semaines lorsque ce nombre est prévu aux sous-alinéas 12(3)b)(ii) ou 152.14(1)b)(ii)'. Same rule."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be divided' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The two persons sharing the weeks.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Combined 69, each person at most 61, prescribed rules if they cannot agree. Legally correct as a whole.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Two claims for the same child or children under the extended election.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The per-claimant literal (61) is not in the text of s. 23(4). The amount label attributes it to s. 12(3)(b), a per-benefit-period maximum; the provision that actually holds each claimant to 61 when weeks are divided is s. 23(4.11), which is neither encoded nor cited. The combined cap (69) matches the text in both languages.",
+          "anchor": "the maximum number of weeks for which benefits may be paid to a claimant is 35 or 61 weeks"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(lesser(p1, 61) + lesser(p2, 61), 69): 'up to a maximum of 69' / 'jusqu’à concurrence de' is a ceiling, so the outer lesser is in the right direction, and the inner per-claimant ceilings are in the right direction. Values are right. The inner literal's source is s. 23(4.11), noted under amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "s. 23(4) itself carries no override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The branch applies when the number 'is established under subparagraph 12(3)(b)(ii)', fixed by EIA-12-3 (a valid in-block definition target), and the formula consumes that 61. Not linked (pattern 17).",
+          "anchor": "if that number of weeks is established under subparagraph 12(3)(b)(ii) or 152.14(1)(b)(ii)"
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.1-2",
+      "provision": "23.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'benefits are payable' is rendered in FR as 'des prestations doivent être payées' (mandatory wording); the shared meaning is an entitlement the Commission must honour, which supports kind duty. EN 'has a serious medical condition with a significant risk of death within 26 weeks'; FR 'est gravement malade et le risque de décès est important au cours des vingt-six semaines qui suivent'. EN 'has issued' against FR 'délivre' is a tense difference only."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Entitlement the Commission must pay; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission pays benefits.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both certificate elements are stated; the three start-date branches, 'family member' and certificate standards are named as partial coverage. 'one or more family members' drops 'other', which is minor.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Claimant class and certificate content are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "26 matches both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding s. 18 and subjectTo edges over the encoded subsections 23.1(4), (5), (8).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The window in EIA-23.1-4 is reached through the subjectTo edge.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.1-4",
+      "provision": "23.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same start (first day of the week / 'au début de la semaine' in which one of three days falls) and same end (last day of the week in which benefits are exhausted, the family member dies, or the 52-week period ends). FR 'les dernières prestations qui peuvent être versées ... sont versées' equals EN 'all benefits payable ... are exhausted'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the compassionate care window; carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Start and three end events are right, and 'any of the following occurs' is fairly read as the earliest. 'Sunday' and 'exhaustion of 26 weeks' are glosses from the definition of week and from s. 12, not from this text; para. (b) is marked partial coverage.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition beyond the window itself.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "52 matches both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Window stays in prose.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edges to 12(3) and 12(4.1), the two encoded s. 12 rules on point. Section 12(5) and (6) combined-week caps are also reached by 'Subject to section 12' but are not encoded in the block; noted, not charged.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 12 maxima are reached through the subjectTo edges.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.1-5",
+      "provision": "23.1(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions: where a shorter period is prescribed, the certificate must attest the risk of death within that period, and that period applies for subparagraph (4)(b)(iii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Two problems. (1) docs/rule-shape.md lists seven kinds and says the application-gate kind does not exist yet, so a gate is carried as definition; docs/error-patterns.md entry 13 says such a provision 'must be kind applicationGate'. The two documents conflict. (2) On the text this is not a gate: it does not fix when s. 23.1(2) or (4) applies. It substitutes a prescribed shorter period for the 26-week and 52-week figures, which is a replacement of amounts (pattern 18).",
+          "anchor": "If a shorter period is prescribed for the purposes of this section,"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a rule that modifies other rules' figures.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs (a) and (b) are stated; the regulation is named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prescription of a shorter period is the only condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edges to 23.1(2) and 23.1(4) sit on this provision with its own words, and the notes say what is replaced. subjectTo follows the gate convention; a replacement reading would not change the targets.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Subparagraph (4)(b)(iii) is reached through the edge to 23.1(4).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.1-8",
+      "provision": "23.1(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'up to a maximum of 26 weeks, may be divided in the manner agreed to'; FR 'peuvent être partagées conformément à l’entente conclue entre eux, jusqu’à concurrence d’un maximum de vingt-six semaines'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be divided' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The claimants sharing the weeks.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement cites the failure-to-agree rule as 's. 23.1(8.1)'. It is s. 23.1(9). Subsection (8.1) is the for-greater-certainty cap on weeks divided between a s. 23.1 claimant and a s. 152.06 claimant. The rest of the statement is right.",
+          "anchor": "If the claimants referred to in subsection (8) cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Two or more claims for the same family member under s. 23.1 or s. 152.06.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "26 matches both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(c1 + c2, 26): 'up to a maximum of 26 weeks' is a ceiling, so lesser is the right direction. The two-claimant projection and the omission of 'remaining' weeks already paid are disclosed limits.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "s. 23.1(8) carries no override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The text does not refer to a provision fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.2-1",
+      "provision": "23.2(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'benefits are payable' is rendered in FR as 'des prestations doivent être payées' (mandatory wording); the shared meaning is an entitlement the Commission must honour, which supports kind duty. EN states a purpose ('in order to care for or support'); FR states a need ('qui doit en prendre soin ou lui fournir du soutien'). Shared meaning: benefits for a family member providing that care or support."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Entitlement the Commission must pay; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission pays benefits.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Claimant class, family-member link and both certificate elements are stated; the regulatory definition is named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Claimant class and certificate content are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding s. 18 and subjectTo edges over the encoded subsections 23.2(2), (3), (6), (8).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The window in EIA-23.2-3 is reached through the subjectTo edge.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.2-2",
+      "provision": "23.2(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'a prescribed class of medical practitioners'; FR 'une catégorie de spécialistes de la santé prévue par règlement'. 'Spécialistes de la santé' is broader on its face than 'medical practitioners'; the prescribed class settles the content in both, so the shared meaning is whoever the regulations prescribe."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be issued' / 'peut être délivré' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The member of the prescribed class is the person permitted to issue the certificate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; the regulations are named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory circumstances are the only condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the provision widens who may certify under subsection (1) without displacing it.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.2-3",
+      "provision": "23.2(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'benefits under this section are payable'; FR 'doivent être payées'. The window is the same: it begins on the first day of the week in which the first certificate is issued or the certified day falls, and ends on the last day of the week in which benefits are exhausted, the child dies, or the 52 weeks expire."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the benefit window; carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Start and three end events are right. 'Sunday' and 'exhaustion of 35 weeks' are glosses from outside this text; para. (b) is marked partial coverage.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition beyond the window itself.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "52 matches both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Window stays in prose.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "'Subject to section 12' is carried as one edge to 12(3) only. Section 12(4.4) is the s. 12 maximum written for this very benefit (35 weeks in the 52-week period, across claims and certificates). It is not encoded, and neither an unencoded-target edge nor the edge note marks it, so it is dropped without a marker. The compassionate care window, by contrast, carries its s. 12(4.1) edge.",
+          "anchor": "the maximum number of weeks of benefits payable under this Act in respect of that child is 35 weeks during the period of 52 weeks"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 12(3) maximum is reached through the subjectTo edge.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.2-6",
+      "provision": "23.2(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may have their waiting period deferred until they make another claim for benefits in the same benefit period'; FR 'peut faire reporter l’obligation de purger son délai de carence à toute autre demande de prestations éventuellement présentée au cours de la même période de prestations'. Paragraphs (a) to (c) match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may have ... deferred' / 'peut faire reporter' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The claimant under s. 23.2.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three alternative grounds are stated; s. 152.061 and the prescribed requirements are named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three alternatives are carried as one disjunctive condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge is kind exception with target '13'. The provision names no section and uses no exception words ('except', 'does not apply'); it grants a deferral. The contract asks for the words that name an out-of-slice target, and '13' is inferred. The note's 'mandatory 1-week waiting period' cannot be checked against the packet, and 'when another caregiver serves it' leaves out ground (c).",
+          "anchor": "may have their waiting period deferred until they make another claim for benefits in the same benefit period"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Ground (a) depends on 'the period described in subsection (3)', fixed by EIA-23.2-3 (a valid in-block definition target). No link and no edge carries it (pattern 17).",
+          "anchor": "during the period described in subsection (3)"
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.2-8",
+      "provision": "23.2(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'up to a maximum of 35 weeks, may be divided in the manner agreed to by those claimants'; FR 'peuvent être partagées conformément à l’entente conclue entre eux, jusqu’à concurrence de' the same number. Both add the prescribed-rules fallback."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be divided' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The claimants sharing the weeks.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Combined maximum 35, agreement, prescribed rules if they cannot agree (which is in this subsection itself), s. 152.061 named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Two or more claims for the same person under this section or s. 152.061.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "35 matches both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(c1 + c2, 35): 'up to a maximum of' is a ceiling, so lesser is the right direction and the literal is right. The two-claimant projection and the omission of 'remaining' weeks already paid are disclosed limits.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection carries no override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The text does not refer to a provision fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.3-1",
+      "provision": "23.3(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'benefits are payable' is rendered in FR as 'des prestations doivent être payées' (mandatory wording); the shared meaning is an entitlement the Commission must honour, which supports kind duty. EN states a purpose ('in order to care for or support'); FR states a need ('qui doit en prendre soin ou lui fournir du soutien'). Shared meaning: benefits for a family member providing that care or support."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Entitlement the Commission must pay; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission pays benefits.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Claimant class, family-member link and both certificate elements are stated; the regulatory definition is named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Claimant class and certificate content are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding s. 18 and subjectTo edges over the encoded subsections 23.3(2), (3), (6), (8).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The window in EIA-23.3-3 is reached through the subjectTo edge.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.3-2",
+      "provision": "23.3(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'a prescribed class of medical practitioners'; FR 'une catégorie de spécialistes de la santé prévue par règlement'. 'Spécialistes de la santé' is broader on its face than 'medical practitioners'; the prescribed class settles the content in both, so the shared meaning is whoever the regulations prescribe."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be issued' / 'peut être délivré' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The member of the prescribed class is the person permitted to issue the certificate.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; the regulations are named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The regulatory circumstances are the only condition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the provision widens who may certify under subsection (1) without displacing it.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.3-3",
+      "provision": "23.3(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'benefits under this section are payable'; FR 'doivent être payées'. The window is the same: it begins on the first day of the week in which the first certificate is issued or the certified day falls, and ends on the last day of the week in which benefits are exhausted, the adult dies, or the 52 weeks expire."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the benefit window; carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' for a definition rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Start and three end events are right. 'Sunday' and 'exhaustion of 15 weeks' are glosses from outside this text; para. (b) is marked partial coverage.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition beyond the window itself.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "52 matches both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Window stays in prose.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "'Subject to section 12' is carried as one edge to 12(3) only. Section 12(4.5) is the s. 12 maximum written for this very benefit (15 weeks in the 52-week period, across claims and certificates). It is not encoded, and neither an unencoded-target edge nor the edge note marks it, so it is dropped without a marker. The compassionate care window, by contrast, carries its s. 12(4.1) edge.",
+          "anchor": "the maximum number of weeks of benefits payable under this Act in respect of that adult is 15 weeks during the period of 52 weeks"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The s. 12(3) maximum is reached through the subjectTo edge.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.3-6",
+      "provision": "23.3(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'up to a maximum of 15 weeks, may be divided in the manner agreed to by those claimants'; FR 'peuvent être partagées conformément à l’entente conclue entre eux, jusqu’à concurrence de' the same number. Both add the prescribed-rules fallback."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be divided' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The claimants sharing the weeks.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Combined maximum 15, agreement, prescribed rules if they cannot agree (which is in this subsection itself), s. 152.062 named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Two or more claims for the same person under this section or s. 152.062.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "15 matches both languages.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(c1 + c2, 15): 'up to a maximum of' is a ceiling, so lesser is the right direction and the literal is right. The two-claimant projection and the omission of 'remaining' weeks already paid are disclosed limits.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection carries no override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The text does not refer to a provision fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-23.3-8",
+      "provision": "23.3(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Benefits under section 23.1 or 152.06 are not payable in respect of an adult during the period'; FR 'Aucune prestation visée aux articles 23.1 ou 152.06 n’est à payer relativement à un adulte durant la période'. Same bar, same period."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'are not payable' / 'Aucune prestation ... n’est à payer' is a bar; prohibition fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The bar falls on any claimant of compassionate care benefits for that adult.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; ss. 152.06 and 152.062(3) named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The established s. 23.3(3) or s. 152.062(3) period for that adult is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edges to 23.1(2) (encoded) and 152.06 (out of slice), both named in the provision's own words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The bar runs 'during the period referred to in subsection (3)', fixed by EIA-23.3-3 (a valid in-block definition target). The edges go to 23.1(2) and 152.06 only, so nothing carries the period (pattern 17).",
+          "anchor": "during the period referred to in subsection (3) or 152.062(3) that is established in respect of that adult"
+        }
+      }
+    },
+    {
+      "rule": "EIA-24-1",
+      "provision": "24(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'The Commission may, with the approval of the Governor in Council, make regulations'; FR 'Avec l’agrément du gouverneur en conseil, la Commission peut prendre des règlements'. Paragraphs (a) to (i) correspond."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... make regulations' / 'peut prendre des règlements' is a power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission, with Governor in Council approval.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Chapeau and paras. (a) to (d) are stated; (e) to (i) are marked partial coverage and the regulatory scheme is named as a gap. Subsections (2) and (3) are outside this rule's provision.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval, qualification under the Act, and employment under an approved work-sharing agreement are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text carries no numeric amount; empty list is correct.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the provision requires one beyond the prose amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision text carries no override words (subject to, despite, except, deemed); empty list is correct.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "EIA-153.1-1",
+      "provision": "153.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Despite anything in this Act, the Commission shall ... make any regulations'; FR 'Malgré les autres dispositions de la présente loi, la Commission prend ... les règlements'. Both say at least 600 hours ('au moins 600 heures') and not qualifying under s. 7. The EN/FR difference in subsection (3) is outside this rule."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall ... make' / 'prend' is a duty to regulate, not a bare power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Commission, with Governor in Council approval.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Duty, scheme, 600-hour floor and s. 7 exclusion are stated; paras. (a) and (b), the regulations, and subsections (2) and (3) are named as gaps. The s. 7(2) regional example is an illustration from outside the packet, marked 'e.g.'.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval, the 600-hour floor ('at least', inclusive) and non-qualification under s. 7 are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "600 matches both languages, with 'at least' / 'au moins'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the threshold is prose and its comparator ('at least') is stated in the inclusive direction.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One notwithstanding edge whose target is the provision's own words, 'anything in this Act', marked not encoded.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The provision consumes no quantity or period fixed by an in-block definition-kind rule.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

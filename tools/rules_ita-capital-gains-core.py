@@ -112,8 +112,8 @@ def edge(kind, target, words, note=""):
 
 def rule(rid, provision, section, kind, actor, statement, *,
          conditions=(), overrides=(), quote="",
-         formula=None, amounts=(), def_links=()):
-    return {
+         formula=None, amounts=(), def_links=(), cap_gain_cond=None):
+    rec = {
         "id": rid,
         "provision": provision,
         "section": section,
@@ -127,6 +127,61 @@ def rule(rid, provision, section, kind, actor, statement, *,
         "amounts": list(amounts),
         "defLinks": list(def_links),
     }
+    if cap_gain_cond is not None:
+        rec["capGainCond"] = cap_gain_cond
+    return rec
+
+
+def F(name):
+    return {"fact": name}
+
+
+def PR_BELOW(n):
+    return {"prBelow": n}
+
+
+def SUB_DAYS_LE(n):
+    return {"subDaysLe": n}
+
+
+def KM_GE(n):
+    return {"kmGe": n}
+
+
+def GIFT_DAYS_LE(n):
+    return {"giftDaysLe": n}
+
+
+def RRSP_DAYS_LE(n):
+    return {"rrspDaysLe": n}
+
+
+def LPP_PRIOR_LE(n):
+    return {"lppPriorLe": n}
+
+
+def LPP_SUB_LE(n):
+    return {"lppSubLe": n}
+
+
+def AND(*xs):
+    assert len(xs) >= 2
+    res = xs[0]
+    for x in xs[1:]:
+        res = {"and": [res, x]}
+    return res
+
+
+def OR(*xs):
+    assert len(xs) >= 2
+    res = xs[0]
+    for x in xs[1:]:
+        res = {"or": [res, x]}
+    return res
+
+
+def NOT(x):
+    return {"not": x}
 
 
 ACT = "the Act"
@@ -149,6 +204,7 @@ DATA = [
         ],
         quote="disposition of any property, except as expressly otherwise provided, includes (a) any transaction or event entitling a taxpayer to proceeds of disposition of the property,",
         def_links=["ITA-248-PROP", "ITA-54-POD"],
+        cap_gain_cond=NOT(F("expresslyOtherwiseProvided")),
     ),
     rule(
         "ITA-248-PROP", "248(1)", "248", "definition", ACT,
@@ -157,6 +213,7 @@ DATA = [
             "money is property unless a contrary intention is evident",
         ],
         quote="property means property of any kind whatever whether real or personal, immovable or movable, tangible or intangible, or corporeal or incorporeal and, without restricting the generality of the foregoing, includes",
+        cap_gain_cond=OR(F("isNonMoneyProperty"), AND(F("isMoney"), NOT(F("contraryIntentionEvident")))),
     ),
     rule(
         "ITA-248-CG", "248(1)", "248", "definition", ACT,
@@ -228,6 +285,7 @@ DATA = [
                  "the deeming target is a subject matter (a negative formula result), not a provision."),
         ],
         quote="Except as specifically otherwise provided, where an amount or a number is required under this Act to be determined or calculated by or in accordance with an algebraic formula, if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil.",
+        cap_gain_cond=AND(NOT(F("specificallyOtherwiseProvided")), F("determinedByAlgebraicFormula"), F("formulaResultWouldBeNegative")),
     ),
     # =====================================================================
     # Definition closure encoded in this block: s. 54, s. 54.1
@@ -249,6 +307,7 @@ DATA = [
         ],
         quote="adjusted cost base to a taxpayer of any property at any time means, except as otherwise provided, (a) where the property is depreciable property of the taxpayer, the capital cost to the taxpayer of the property as of that time, and (b) in any other case, the cost to the taxpayer of the property adjusted, as of that time, in accordance with section 53,",
         def_links=["ITA-248-PROP"],
+        cap_gain_cond=NOT(F("otherwiseProvided")),
     ),
     rule(
         "ITA-54-CP", "54", "54", "definition", ACT,
@@ -270,6 +329,7 @@ DATA = [
         ],
         quote="personal-use property of a taxpayer includes (a) property owned by the taxpayer that is used primarily for the personal use or enjoyment of the taxpayer or for the personal use or enjoyment of one or more individuals each of whom is",
         def_links=["ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=OR(AND(F("ownedByTaxpayer"), F("usedPrimarilyForPersonalUseOfListedPersons")), F("isDebtFromPersonalUsePropertyDisposition"), F("isOptionToAcquirePersonalUseProperty"), F("isPartnershipPropertyUsedPrimarilyForPersonalUse")),
     ),
     rule(
         "ITA-54-PR", "54", "54", "definition", ACT,
@@ -299,6 +359,7 @@ DATA = [
         quote="principal residence of a taxpayer for a taxation year means a particular property that is a housing unit, a leasehold interest in a housing unit or a share of the capital stock of a co-operative housing corporation acquired for the sole purpose of acquiring the right to inhabit a housing unit owned by the corporation and that is owned, whether jointly with another person or otherwise, in the year by the taxpayer, if",
         amounts=[("land_allowance_hectares", 1, 2), ("para_d_preceding_years", 4, 1), ("age_threshold_years", 18, 1)],
         def_links=["ITA-248-PROP"],
+        cap_gain_cond=AND(F("qualifyingHousingPropertyOwnedInYear"), OR(AND(F("isIndividualOtherThanPersonalTrust"), F("designatedByIndividualWithoutFamilyConflict")), AND(F("isPersonalTrust"), F("meetsTrustDesignationRulesS54_c1"))), OR(F("ordinarilyInhabitedUnderParaAOrA1"), AND(OR(F("isPersonalTrust"), F("isIndividualOtherThanTrust")), F("hasActiveS45_2OrS45_3Election"), PR_BELOW(4)))),
     ),
     rule(
         "ITA-54-POD", "54", "54", "definition", ACT,
@@ -313,6 +374,7 @@ DATA = [
         ],
         quote="proceeds of disposition of property includes, (a) the sale price of property that has been sold,",
         def_links=["ITA-248-PROP"],
+        cap_gain_cond=AND(F("isEnumeratedProceedsOfDispositionItem"), NOT(AND(F("isDamageCompensationOrInsurance"), F("expendedOnRepairWithinReasonableTime"))), NOT(F("excludedAsDeemedDividendUnderParaJOrK"))),
     ),
     rule(
         "ITA-54-SL", "54", "54", "definition", ACT,
@@ -333,6 +395,7 @@ DATA = [
         quote="superficial loss of a taxpayer means the taxpayer’s loss from the disposition of a particular property where (a) during the period that begins 30 days before and ends 30 days after the disposition, the taxpayer or a person affiliated with the taxpayer acquires a property (in this definition referred to as the “substituted property”) that is, or is identical to, the particular property, and (b) at the end of that period, the taxpayer or a person affiliated with the taxpayer owns or had a right to acquire the substituted property,",
         amounts=[("window_days_before", 30, 1), ("window_days_after", 30, 1), ("exception_window_days", 30, 1)],
         def_links=["ITA-248-PROP", "ITA-248-DISP", "ITA-40-1B"],
+        cap_gain_cond=AND(F("hasLossFromDisposition"), SUB_DAYS_LE(30), F("substitutedPropertyHeldAtEndOfPeriod"), NOT(F("superficialLossExceptionApplies"))),
     ),
     rule(
         "ITA-54.1-1", "54.1(1)", "54.1", "definition", ACT,
@@ -349,15 +412,17 @@ DATA = [
         ],
         quote="A taxation year in which a taxpayer does not ordinarily inhabit the taxpayer’s property as a consequence of the relocation of the place of employment of the taxpayer or the taxpayer’s spouse or common-law partner while the taxpayer or the taxpayer’s spouse or common-law partner, as the case may be, is employed by an employer who is not a person to whom the taxpayer or the taxpayer’s spouse or common-law partner is related is deemed not to be a previous taxation year referred to in paragraph (d) of the definition principal residence in section 54 if",
         def_links=["ITA-54-PR", "ITA-54.1-2"],
+        cap_gain_cond=AND(F("notOrdinarilyInhabitedDueToEmploymentRelocation"), F("employerUnrelatedToTaxpayerAndSpouse"), OR(F("subsequentlyOrdinarilyInhabitedBeforeYearAfterTermination"), F("taxpayerDiesDuringEmployment"))),
     ),
     rule(
         "ITA-54.1-2", "54.1(2)", "54.1", "definition", ACT,
-        "In s. 54.1, “property”, in relation to a taxpayer, means a housing unit (a) owned by the taxpayer, (b) in which the taxpayer has a leasehold interest, or (c) in respect of which the taxpayer owned a co-operative housing corporation share acquired for the sole purpose of acquiring the right to inhabit it, whether jointly or otherwise in the year, that at all times was at least 40 kilometres farther from the new place of employment of the taxpayer or the spouse or common-law partner than the taxpayer's subsequent place or places of residence.",
+        "In s. 54.1, “property”, in relation to a taxpayer, means a housing unit (a) owned by the taxpayer, (b) in which the taxpayer has a leasehold interest, or (c) in respect of which the taxpayer owned a co-operative housing corporation share acquired for the sole purpose of acquiring the right to inhabit it, whether jointly or otherwise in the year, that at all times was at least 40 kilometres farther from the new place of employment of the taxpayer or the spouse or common-law partner than the taxpayer's subsequent place or places of residence. Bilingual divergence (R. v. Daoust escalation): EN compares the housing unit's distance to the new workplace against the subsequent residence's distance to the new workplace, whereas official FR I-3.3.xml states \"était plus éloigné d’au moins 40 kilomètres de son nouveau lieu d’emploi ou de celui de son époux ou conjoint de fait que de son ou ses lieux ultérieurs de résidence\" (comparing distance from the housing unit to the new workplace vs. to the subsequent residence).",
         conditions=[
             "the housing unit was at all times at least 40 kilometres farther from the new place of employment than the subsequent residence",
         ],
         quote="In this section, property , in relation to a taxpayer, means a housing unit",
         amounts=[("min_distance_km", 40, 1)],
+        cap_gain_cond=AND(F("qualifyingHousingPropertyOwnedInYear"), KM_GE(40)),
     ),
 ]
 
@@ -390,6 +455,7 @@ DATA += [
         quote="a taxpayer’s taxable capital gain for a taxation year from the disposition of a property is equal to zero if (i) the disposition is the making of a gift to a qualified donee of a share, debt obligation or right listed on a designated stock exchange,",
         amounts=[("gift_window_days", 30, 1)],
         def_links=["ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=OR(F("giftOfListedSecurityToQualifiedDonee"), F("estateS70GiftOfListedSecurityToQualifiedDonee"), AND(F("exchangeOfConvertibleShareForListedSecurity"), F("receivedNoOtherConsiderationOnExchange"), F("giftsExchangedSecurityToQualifiedDonee"), GIFT_DAYS_LE(30))),
     ),
     rule(
         "ITA-38-A2", "38(a.2)", "38", "definition", ACT,
@@ -400,6 +466,7 @@ DATA += [
         ],
         quote="a taxpayer’s taxable capital gain for a taxation year from the disposition of a property is equal to zero if (i) the disposition is the making of a gift to a qualified donee (other than a private foundation)",
         def_links=["ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("isQualifiedDonee"), NOT(F("isPrivateFoundation")), F("isEcologicalGiftProperty"), OR(F("isDirectGiftDisposition"), F("isEstateS70GiftUnderS118_1_5_1"))),
     ),
     rule(
         "ITA-38-A3", "38(a.3)", "38", "definition", ACT,
@@ -414,6 +481,7 @@ DATA += [
                                           var("partnershipAcb")))),
         amounts=[("fraction", 1, 2)],
         def_links=["ITA-54-ACB", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("isPartnershipInterest"), NOT(F("isPrescribedPartnershipInterest")), F("wouldBeS38_a1_iiiExchangeIfShare")),
     ),
     rule(
         "ITA-38-B", "38(b)", "38", "definition", ACT,
@@ -444,6 +512,7 @@ DATA += [
         ],
         quote="a taxpayer’s capital gain for a taxation year from the disposition of any property is the taxpayer’s gain for the year determined under this Subdivision (to the extent of the amount thereof that would not, if section 3 were read without reference to the expression “other than a taxable capital gain from the disposition of a property” in paragraph 3(a) and without reference to paragraph 3(b), be included in computing the taxpayer’s income for the year or any other taxation year) from the disposition of any property of the taxpayer other than",
         def_links=["ITA-40-1A", "ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("gainDeterminedUnderSubdivisionC"), F("notIncludedInIncomeUnderS3WithoutCapitalGainExclusion"), NOT(F("isExcludedPropertyUnderS39_1_a"))),
     ),
     rule(
         "ITA-39-1B", "39(1)(b)", "39", "definition", ACT,
@@ -455,6 +524,7 @@ DATA += [
         ],
         quote="a taxpayer’s capital loss for a taxation year from the disposition of any property is the taxpayer’s loss for the year determined under this Subdivision",
         def_links=["ITA-40-1B", "ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("lossDeterminedUnderSubdivisionC"), F("notDeductibleInIncomeUnderS3WithoutAbilExclusion"), NOT(F("isDepreciableProperty")), NOT(F("isExcludedPropertyUnderS39_1_b"))),
     ),
     rule(
         "ITA-39-1C", "39(1)(c)", "39", "definition", ACT,
@@ -468,6 +538,7 @@ DATA += [
         quote="a taxpayer’s business investment loss for a taxation year from the disposition of any property is the amount, if any, by which the taxpayer’s capital loss for the year from a disposition after 1977",
         formula=excess(var("qualifyingCapitalLoss"), var("bilReductions")),
         def_links=["ITA-39-1B", "ITA-54-ACB", "ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("hasCapitalLossFromPost1977Disposition"), OR(F("s50_1Applies"), F("disposedAtArmsLength")), OR(F("isSmallBusinessCorpShare"), AND(F("isQualifyingCcpcDebt"), NOT(AND(F("taxpayerIsCorporation"), F("debtorCorpNonArmsLength")))))),
     ),
     rule(
         "ITA-39-1.1B", "39(1.1)", "39", "definition", ACT,
@@ -491,6 +562,7 @@ DATA += [
         formula=excess(var("fxGains"), add(var("fxLosses"), lit(200))),
         amounts=[("C_dollars", 200, 1)],
         def_links=["ITA-39-1A", "ITA-257", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("isIndividualOtherThanTrust"), F("fromPost1971ForeignCurrencyFluctuation"), F("wouldOtherwiseBeS39_1CapitalGainOrLoss")),
     ),
     rule(
         "ITA-39-1.1C", "39(1.1)", "39", "definition", ACT,
@@ -508,6 +580,7 @@ DATA += [
         formula=excess(var("fxLosses"), add(var("fxGains"), lit(200))),
         amounts=[("F_dollars", 200, 1)],
         def_links=["ITA-39-1B", "ITA-257", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("isIndividualOtherThanTrust"), F("fromPost1971ForeignCurrencyFluctuation"), F("wouldOtherwiseBeS39_1CapitalGainOrLoss")),
     ),
     # =====================================================================
     # s. 40: gain and loss, reserves, principal residence, nil losses
@@ -527,6 +600,7 @@ DATA += [
         quote="a taxpayer’s gain for a taxation year from the disposition of any property is the amount, if any, by which (i) if the property was disposed of in the year, the amount, if any, by which the taxpayer’s proceeds of disposition exceed the total of the adjusted cost base to the taxpayer of the property immediately before the disposition and any outlays and expenses to the extent that they were made or incurred by the taxpayer for the purpose of making the disposition, or",
         formula=excess(excess(var("proceeds"), add(var("acb"), var("outlays"))), var("reserveClaimed")),
         def_links=["ITA-54-POD", "ITA-54-ACB", "ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(NOT(F("expresslyOtherwiseProvidedInPartI")), OR(F("disposedInTaxationYear"), AND(F("disposedBeforeTaxationYear"), F("claimedPriorYearS40_1_a_iiiReserve")))),
     ),
     rule(
         "ITA-40-1A3", "40(1)(a)(iii)", "40", "permission", TAXPAYER,
@@ -548,6 +622,7 @@ DATA += [
                            excess(lit(4), var("yearsAfterDisposition")))),
         amounts=[("reserve_fraction", 1, 5), ("reserve_years", 4, 1)],
         def_links=["ITA-54-POD", "ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("proceedsPayableAfterYearEnd"), OR(AND(F("isIndividualOtherThanTrust"), F("claimedInPrescribedFormWithReturn")), AND(NOT(F("isIndividualOtherThanTrust")), F("claimedInReturn")))),
     ),
     rule(
         "ITA-40-1B", "40(1)(b)", "40", "definition", ACT,
@@ -559,6 +634,7 @@ DATA += [
         quote="a taxpayer’s loss for a taxation year from the disposition of any property is, (i) if the property was disposed of in the year, the amount, if any, by which the total of the adjusted cost base to the taxpayer of the property immediately before the disposition and any outlays and expenses to the extent that they were made or incurred by the taxpayer for the purpose of making the disposition, exceeds the taxpayer’s proceeds of disposition of the property, and (ii) in any other case, nil.",
         formula=excess(add(var("acb"), var("outlays")), var("proceeds")),
         def_links=["ITA-54-POD", "ITA-54-ACB", "ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(NOT(F("expresslyOtherwiseProvidedInPartI")), F("disposedInTaxationYear")),
     ),
     rule(
         "ITA-40-1.1", "40(1.1)", "40", "definition", ACT,
@@ -579,6 +655,7 @@ DATA += [
                            excess(lit(9), var("yearsAfterDisposition")))),
         amounts=[("reserve_fraction", 1, 10), ("reserve_years", 9, 1)],
         def_links=["ITA-248-PROP", "ITA-248-DISP", "ITA-40-1A"],
+        cap_gain_cond=AND(F("disposedToTaxpayersChild"), F("childResidentInCanadaBeforeDisposition"), OR(F("isCanadianFarmOrFishingLandOrDepreciableProperty"), F("isFamilyFarmOrFishingCorpShareOrPartnershipInterest"), F("isQualifiedSmallBusinessCorpShare"))),
     ),
     rule(
         "ITA-40-2A", "40(2)(a)", "40", "prohibition", TAXPAYER,
@@ -598,6 +675,7 @@ DATA += [
         ],
         quote="subparagraph 40(1)(a)(iii) does not apply to permit a taxpayer to claim any amount under that subparagraph in computing a gain for a taxation year if",
         def_links=["ITA-40-1A", "ITA-248-PROP"],
+        cap_gain_cond=OR(F("nonResidentOrTaxExemptAtYearEndOrNextYear"), F("purchaserCorpControlledByTaxpayer"), F("purchaserCorpUnderCommonControl"), AND(F("taxpayerIsCorporation"), F("purchaserCorpControlsTaxpayer")), F("purchaserPartnershipWhereTaxpayerMajorityInterestPartner")),
     ),
     rule(
         "ITA-40-2B", "40(2)(b)", "40", "definition", ACT,
@@ -617,6 +695,7 @@ DATA += [
         formula=excess(var("prGain"), add(mul(var("prGain"), var("prFraction")), var("electionReduction"))),
         amounts=[("B_plus_one_years", 1, 1), ("D_fraction", 4, 3), ("D_fmv_multiplier", 11, 10)],
         def_links=["ITA-54-PR", "ITA-40-1A", "ITA-257", "ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("taxpayerIsIndividual"), F("wasPrincipalResidenceAfterAcquisitionDate")),
     ),
     rule(
         "ITA-40-2C", "40(2)(c)", "40", "definition", ACT,
@@ -635,6 +714,7 @@ DATA += [
         formula=sub(var("landGain"), add(lit(1000), mul(lit(1000), var("prYears")))),
         amounts=[("base_dollars", 1000, 1), ("per_year_dollars", 1000, 1)],
         def_links=["ITA-54-PR", "ITA-40-2B", "ITA-40-1A", "ITA-248-DISP", "ITA-248-PROP"],
+        cap_gain_cond=AND(F("taxpayerIsIndividual"), F("isFarmLandIncludingPrincipalResidence"), F("electedS40_2_c_iiInPrescribedManner")),
     ),
     rule(
         "ITA-40-2G", "40(2)(g)", "40", "definition", ACT,
@@ -653,6 +733,7 @@ DATA += [
         quote="a taxpayer’s loss, if any, from the disposition of a property",
         amounts=[("annuitant_window_days", 60, 1)],
         def_links=["ITA-54-SL", "ITA-54-PUP", "ITA-54-LPP", "ITA-54-CP", "ITA-40-1B", "ITA-248-PROP", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("hasLossFromDisposition"), NOT(F("isForeignAffiliateExcludedPropertyForSurplus")), OR(F("isSuperficialLoss"), AND(F("isLossOnDebtOrRightToReceiveAmount"), NOT(F("debtAcquiredForNonExemptIncomeOrArmsLengthCapitalSale"))), AND(F("isPersonalUseProperty"), NOT(F("isListedPersonalProperty")), NOT(F("isS50_2Debt"))), F("disposedToRegisteredPlanTrustWhereTaxpayerBeneficiary"), AND(F("disposedToRrspTrust"), OR(F("taxpayerOrSpouseIsRrspAnnuitant"), AND(F("becomesRrspAnnuitantAfterYearEnd"), RRSP_DAYS_LE(60)))))),
     ),
     # =====================================================================
     # s. 41: listed personal property
@@ -679,6 +760,7 @@ DATA += [
                     lesser(var("lppLossClaim"), excess(var("lppGains"), var("lppLosses")))),
         amounts=[("carryback_years", 3, 1), ("carryforward_years", 7, 1)],
         def_links=["ITA-41-3", "ITA-54-LPP", "ITA-40-1A", "ITA-40-1B", "ITA-248-DISP"],
+        cap_gain_cond=AND(OR(LPP_PRIOR_LE(7), LPP_SUB_LE(3)), F("lppLossNotPreviouslyDeducted"), F("earlierLppLossesDeductedFirst"), F("lppClaimWithinParaANetGain")),
     ),
     rule(
         "ITA-41-3", "41(3)", "41", "definition", ACT,
@@ -706,6 +788,7 @@ DATA += [
         formula=greater(lit(1000), var("acb")),
         amounts=[("floor_dollars", 1000, 1)],
         def_links=["ITA-54-PUP", "ITA-46-5", "ITA-54-ACB", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("disposedOfPersonalUseProperty"), NOT(F("isExcludedPropertyDisposedInGiftCircumstances"))),
     ),
     rule(
         "ITA-46-1B", "46(1)", "46", "definition", ACT,
@@ -723,6 +806,7 @@ DATA += [
         formula=greater(lit(1000), var("proceeds")),
         amounts=[("floor_dollars", 1000, 1)],
         def_links=["ITA-54-PUP", "ITA-46-5", "ITA-54-POD", "ITA-248-DISP"],
+        cap_gain_cond=AND(F("disposedOfPersonalUseProperty"), NOT(F("isExcludedPropertyDisposedInGiftCircumstances"))),
     ),
     rule(
         "ITA-46-5", "46(5)", "46", "definition", ACT,
@@ -969,6 +1053,875 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+
+LIFT_THEOREMS_LEAN = """
+/-! ## Typed condition evaluation theorems (kernel-checked by decide) -/
+
+private def evalRuleCapGainCond (r : Rule) (c : CapGainCase) : Bool :=
+  match r.capGainCond with
+  | some cond => evalCapGainCond c cond
+  | none => false
+
+/-- Every rule in `ita-capital-gains-core` with non-empty prose `conditions`
+    carries a typed `CapGainCond` predicate (`0` conditional rules remaining as prose debt). -/
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.capGainCond.isSome) = true := by
+  decide
+
+-- 1. ITA-248-DISP (s. 248(1) disposition)
+theorem cond_cg_248_disp_default_applies :
+    evalRuleCapGainCond rule_ITA_248_DISP { facts := [] } = true := by
+  decide
+
+theorem cond_cg_248_disp_expressly_otherwise_fails :
+    evalRuleCapGainCond rule_ITA_248_DISP { facts := [.expresslyOtherwiseProvided] } = false := by
+  decide
+
+-- 2. ITA-248-PROP (s. 248(1) property)
+theorem cond_cg_248_prop_non_money_applies :
+    evalRuleCapGainCond rule_ITA_248_PROP { facts := [.isNonMoneyProperty] } = true := by
+  decide
+
+theorem cond_cg_248_prop_money_no_contrary_applies :
+    evalRuleCapGainCond rule_ITA_248_PROP { facts := [.isMoney] } = true := by
+  decide
+
+theorem cond_cg_248_prop_money_contrary_intention_fails :
+    evalRuleCapGainCond rule_ITA_248_PROP { facts := [.isMoney, .contraryIntentionEvident] } = false := by
+  decide
+
+theorem cond_cg_248_prop_neither_fails :
+    evalRuleCapGainCond rule_ITA_248_PROP { facts := [] } = false := by
+  decide
+
+-- 3. ITA-257 (s. 257 negative algebraic formula amounts)
+theorem cond_cg_257_applies :
+    evalRuleCapGainCond rule_ITA_257
+      { facts := [.determinedByAlgebraicFormula, .formulaResultWouldBeNegative] } = true := by
+  decide
+
+theorem cond_cg_257_specifically_otherwise_fails :
+    evalRuleCapGainCond rule_ITA_257
+      { facts := [.specificallyOtherwiseProvided, .determinedByAlgebraicFormula, .formulaResultWouldBeNegative] } = false := by
+  decide
+
+theorem cond_cg_257_not_algebraic_fails :
+    evalRuleCapGainCond rule_ITA_257 { facts := [.formulaResultWouldBeNegative] } = false := by
+  decide
+
+theorem cond_cg_257_not_negative_fails :
+    evalRuleCapGainCond rule_ITA_257 { facts := [.determinedByAlgebraicFormula] } = false := by
+  decide
+
+-- 4. ITA-54-ACB (s. 54 adjusted cost base)
+theorem cond_cg_54_acb_default_applies :
+    evalRuleCapGainCond rule_ITA_54_ACB { facts := [] } = true := by
+  decide
+
+theorem cond_cg_54_acb_otherwise_provided_fails :
+    evalRuleCapGainCond rule_ITA_54_ACB { facts := [.otherwiseProvided] } = false := by
+  decide
+
+-- 5. ITA-54-PUP (s. 54 personal-use property)
+theorem cond_cg_54_pup_para_a_applies :
+    evalRuleCapGainCond rule_ITA_54_PUP
+      { facts := [.ownedByTaxpayer, .usedPrimarilyForPersonalUseOfListedPersons] } = true := by
+  decide
+
+theorem cond_cg_54_pup_para_b_debt_applies :
+    evalRuleCapGainCond rule_ITA_54_PUP { facts := [.isDebtFromPersonalUsePropertyDisposition] } = true := by
+  decide
+
+theorem cond_cg_54_pup_para_c_option_applies :
+    evalRuleCapGainCond rule_ITA_54_PUP { facts := [.isOptionToAcquirePersonalUseProperty] } = true := by
+  decide
+
+theorem cond_cg_54_pup_partnership_applies :
+    evalRuleCapGainCond rule_ITA_54_PUP
+      { facts := [.isPartnershipPropertyUsedPrimarilyForPersonalUse] } = true := by
+  decide
+
+theorem cond_cg_54_pup_not_owned_fails :
+    evalRuleCapGainCond rule_ITA_54_PUP { facts := [.usedPrimarilyForPersonalUseOfListedPersons] } = false := by
+  decide
+
+theorem cond_cg_54_pup_not_personal_use_fails :
+    evalRuleCapGainCond rule_ITA_54_PUP { facts := [.ownedByTaxpayer] } = false := by
+  decide
+
+-- 6. ITA-54-PR (s. 54 principal residence)
+theorem cond_cg_54_pr_individual_inhabited_applies :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { prElectionPrecedingYears := 4
+        facts := [.qualifyingHousingPropertyOwnedInYear, .isIndividualOtherThanPersonalTrust, .designatedByIndividualWithoutFamilyConflict, .ordinarilyInhabitedUnderParaAOrA1] } = true := by
+  decide
+
+theorem cond_cg_54_pr_trust_election_3y_applies :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { prElectionPrecedingYears := 3
+        facts := [.qualifyingHousingPropertyOwnedInYear, .isPersonalTrust, .meetsTrustDesignationRulesS54_c1, .hasActiveS45_2OrS45_3Election] } = true := by
+  decide
+
+theorem cond_cg_54_pr_trust_inhabited_applies :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { prElectionPrecedingYears := 4
+        facts := [.qualifyingHousingPropertyOwnedInYear, .isPersonalTrust, .meetsTrustDesignationRulesS54_c1, .ordinarilyInhabitedUnderParaAOrA1] } = true := by
+  decide
+
+theorem cond_cg_54_pr_individual_election_3y_applies :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { prElectionPrecedingYears := 3
+        facts := [.qualifyingHousingPropertyOwnedInYear, .isIndividualOtherThanPersonalTrust, .isIndividualOtherThanTrust, .designatedByIndividualWithoutFamilyConflict, .hasActiveS45_2OrS45_3Election] } = true := by
+  decide
+
+theorem cond_cg_54_pr_non_personal_trust_election_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { prElectionPrecedingYears := 1
+        facts := [.qualifyingHousingPropertyOwnedInYear, .isIndividualOtherThanPersonalTrust, .designatedByIndividualWithoutFamilyConflict, .hasActiveS45_2OrS45_3Election] } = false := by
+  decide
+
+theorem cond_cg_54_pr_non_personal_trust_c1_flag_election_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { prElectionPrecedingYears := 1
+        facts := [.qualifyingHousingPropertyOwnedInYear, .isIndividualOtherThanPersonalTrust, .designatedByIndividualWithoutFamilyConflict, .meetsTrustDesignationRulesS54_c1, .hasActiveS45_2OrS45_3Election] } = false := by
+  decide
+
+theorem cond_cg_54_pr_not_qualifying_housing_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { facts := [.isIndividualOtherThanPersonalTrust, .designatedByIndividualWithoutFamilyConflict, .ordinarilyInhabitedUnderParaAOrA1] } = false := by
+  decide
+
+theorem cond_cg_54_pr_not_individual_or_trust_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { facts := [.qualifyingHousingPropertyOwnedInYear, .designatedByIndividualWithoutFamilyConflict, .ordinarilyInhabitedUnderParaAOrA1] } = false := by
+  decide
+
+theorem cond_cg_54_pr_individual_no_designation_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { facts := [.qualifyingHousingPropertyOwnedInYear, .isIndividualOtherThanPersonalTrust, .ordinarilyInhabitedUnderParaAOrA1] } = false := by
+  decide
+
+theorem cond_cg_54_pr_trust_missing_trust_status_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { facts := [.qualifyingHousingPropertyOwnedInYear, .meetsTrustDesignationRulesS54_c1, .ordinarilyInhabitedUnderParaAOrA1] } = false := by
+  decide
+
+theorem cond_cg_54_pr_trust_no_c1_designation_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { facts := [.qualifyingHousingPropertyOwnedInYear, .isPersonalTrust, .ordinarilyInhabitedUnderParaAOrA1] } = false := by
+  decide
+
+theorem cond_cg_54_pr_neither_inhabited_nor_election_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { prElectionPrecedingYears := 0
+        facts := [.qualifyingHousingPropertyOwnedInYear, .isIndividualOtherThanPersonalTrust, .isIndividualOtherThanTrust, .designatedByIndividualWithoutFamilyConflict] } = false := by
+  decide
+
+theorem cond_cg_54_pr_election_4_preceding_years_fails :
+    evalRuleCapGainCond rule_ITA_54_PR
+      { prElectionPrecedingYears := 4
+        facts := [.qualifyingHousingPropertyOwnedInYear, .isIndividualOtherThanPersonalTrust, .isIndividualOtherThanTrust, .designatedByIndividualWithoutFamilyConflict, .hasActiveS45_2OrS45_3Election] } = false := by
+  decide
+
+-- 7. ITA-54-POD (s. 54 proceeds of disposition)
+theorem cond_cg_54_pod_regular_sale_applies :
+    evalRuleCapGainCond rule_ITA_54_POD
+      { facts := [.isEnumeratedProceedsOfDispositionItem] } = true := by
+  decide
+
+theorem cond_cg_54_pod_unrepaired_damage_comp_applies :
+    evalRuleCapGainCond rule_ITA_54_POD
+      { facts := [.isEnumeratedProceedsOfDispositionItem, .isDamageCompensationOrInsurance] } = true := by
+  decide
+
+theorem cond_cg_54_pod_non_damage_with_repair_flag_applies :
+    evalRuleCapGainCond rule_ITA_54_POD
+      { facts := [.isEnumeratedProceedsOfDispositionItem, .expendedOnRepairWithinReasonableTime] } = true := by
+  decide
+
+theorem cond_cg_54_pod_not_enumerated_fails :
+    evalRuleCapGainCond rule_ITA_54_POD { facts := [] } = false := by
+  decide
+
+theorem cond_cg_54_pod_repaired_damage_comp_excluded :
+    evalRuleCapGainCond rule_ITA_54_POD
+      { facts := [.isEnumeratedProceedsOfDispositionItem, .isDamageCompensationOrInsurance, .expendedOnRepairWithinReasonableTime] } = false := by
+  decide
+
+theorem cond_cg_54_pod_deemed_dividend_excluded :
+    evalRuleCapGainCond rule_ITA_54_POD
+      { facts := [.isEnumeratedProceedsOfDispositionItem, .excludedAsDeemedDividendUnderParaJOrK] } = false := by
+  decide
+
+-- 8. ITA-54-SL (s. 54 superficial loss: 30-day before/after window)
+theorem cond_cg_54_sl_at_30_days_applies :
+    evalRuleCapGainCond rule_ITA_54_SL
+      { absDaysToSubstitutedAcquisition := 30
+        facts := [.hasLossFromDisposition, .substitutedPropertyHeldAtEndOfPeriod] } = true := by
+  decide
+
+theorem cond_cg_54_sl_no_loss_fails :
+    evalRuleCapGainCond rule_ITA_54_SL
+      { absDaysToSubstitutedAcquisition := 10
+        facts := [.substitutedPropertyHeldAtEndOfPeriod] } = false := by
+  decide
+
+theorem cond_cg_54_sl_at_31_days_fails :
+    evalRuleCapGainCond rule_ITA_54_SL
+      { absDaysToSubstitutedAcquisition := 31
+        facts := [.hasLossFromDisposition, .substitutedPropertyHeldAtEndOfPeriod] } = false := by
+  decide
+
+theorem cond_cg_54_sl_not_held_at_end_fails :
+    evalRuleCapGainCond rule_ITA_54_SL
+      { absDaysToSubstitutedAcquisition := 10
+        facts := [.hasLossFromDisposition] } = false := by
+  decide
+
+theorem cond_cg_54_sl_excepted_disposition_fails :
+    evalRuleCapGainCond rule_ITA_54_SL
+      { absDaysToSubstitutedAcquisition := 10
+        facts := [.hasLossFromDisposition, .substitutedPropertyHeldAtEndOfPeriod, .superficialLossExceptionApplies] } = false := by
+  decide
+
+-- 9. ITA-54.1-1 (s. 54.1(1) relocation absence exception)
+theorem cond_cg_54_1_1_reinhabited_applies :
+    evalRuleCapGainCond rule_ITA_54_1_1
+      { facts := [.notOrdinarilyInhabitedDueToEmploymentRelocation, .employerUnrelatedToTaxpayerAndSpouse, .subsequentlyOrdinarilyInhabitedBeforeYearAfterTermination] } = true := by
+  decide
+
+theorem cond_cg_54_1_1_dies_during_employment_applies :
+    evalRuleCapGainCond rule_ITA_54_1_1
+      { facts := [.notOrdinarilyInhabitedDueToEmploymentRelocation, .employerUnrelatedToTaxpayerAndSpouse, .taxpayerDiesDuringEmployment] } = true := by
+  decide
+
+theorem cond_cg_54_1_1_no_relocation_fails :
+    evalRuleCapGainCond rule_ITA_54_1_1
+      { facts := [.employerUnrelatedToTaxpayerAndSpouse, .subsequentlyOrdinarilyInhabitedBeforeYearAfterTermination] } = false := by
+  decide
+
+theorem cond_cg_54_1_1_related_employer_fails :
+    evalRuleCapGainCond rule_ITA_54_1_1
+      { facts := [.notOrdinarilyInhabitedDueToEmploymentRelocation, .subsequentlyOrdinarilyInhabitedBeforeYearAfterTermination] } = false := by
+  decide
+
+theorem cond_cg_54_1_1_neither_reinhabited_nor_died_fails :
+    evalRuleCapGainCond rule_ITA_54_1_1
+      { facts := [.notOrdinarilyInhabitedDueToEmploymentRelocation, .employerUnrelatedToTaxpayerAndSpouse] } = false := by
+  decide
+
+-- 10. ITA-54.1-2 (s. 54.1(2) 40 km relocation threshold)
+theorem cond_cg_54_1_2_at_40km_applies :
+    evalRuleCapGainCond rule_ITA_54_1_2
+      { relocationDistanceKm := 40, facts := [.qualifyingHousingPropertyOwnedInYear] } = true := by
+  decide
+
+theorem cond_cg_54_1_2_not_housing_fails :
+    evalRuleCapGainCond rule_ITA_54_1_2
+      { relocationDistanceKm := 50, facts := [] } = false := by
+  decide
+
+theorem cond_cg_54_1_2_at_39km_fails :
+    evalRuleCapGainCond rule_ITA_54_1_2
+      { relocationDistanceKm := 39, facts := [.qualifyingHousingPropertyOwnedInYear] } = false := by
+  decide
+
+-- 11. ITA-38-A1 (s. 38(a.1) zero-inclusion charitable security gift; 30-day exchange window)
+theorem cond_cg_38_a1_direct_gift_applies :
+    evalRuleCapGainCond rule_ITA_38_A1
+      { giftDaysAfterExchange := 99, facts := [.giftOfListedSecurityToQualifiedDonee] } = true := by
+  decide
+
+theorem cond_cg_38_a1_estate_s70_gift_applies :
+    evalRuleCapGainCond rule_ITA_38_A1
+      { giftDaysAfterExchange := 99, facts := [.estateS70GiftOfListedSecurityToQualifiedDonee] } = true := by
+  decide
+
+theorem cond_cg_38_a1_exchange_30d_applies :
+    evalRuleCapGainCond rule_ITA_38_A1
+      { giftDaysAfterExchange := 30
+        facts := [.exchangeOfConvertibleShareForListedSecurity, .receivedNoOtherConsiderationOnExchange, .giftsExchangedSecurityToQualifiedDonee] } = true := by
+  decide
+
+theorem cond_cg_38_a1_exchange_no_convertible_fails :
+    evalRuleCapGainCond rule_ITA_38_A1
+      { giftDaysAfterExchange := 10
+        facts := [.receivedNoOtherConsiderationOnExchange, .giftsExchangedSecurityToQualifiedDonee] } = false := by
+  decide
+
+theorem cond_cg_38_a1_exchange_boot_fails :
+    evalRuleCapGainCond rule_ITA_38_A1
+      { giftDaysAfterExchange := 10
+        facts := [.exchangeOfConvertibleShareForListedSecurity, .giftsExchangedSecurityToQualifiedDonee] } = false := by
+  decide
+
+theorem cond_cg_38_a1_exchange_no_gift_fails :
+    evalRuleCapGainCond rule_ITA_38_A1
+      { giftDaysAfterExchange := 0
+        facts := [.exchangeOfConvertibleShareForListedSecurity, .receivedNoOtherConsiderationOnExchange] } = false := by
+  decide
+
+theorem cond_cg_38_a1_exchange_31d_too_late_fails :
+    evalRuleCapGainCond rule_ITA_38_A1
+      { giftDaysAfterExchange := 31
+        facts := [.exchangeOfConvertibleShareForListedSecurity, .receivedNoOtherConsiderationOnExchange, .giftsExchangedSecurityToQualifiedDonee] } = false := by
+  decide
+
+-- 12. ITA-38-A2 (s. 38(a.2) ecological gifts)
+theorem cond_cg_38_a2_direct_gift_applies :
+    evalRuleCapGainCond rule_ITA_38_A2
+      { facts := [.isQualifiedDonee, .isEcologicalGiftProperty, .isDirectGiftDisposition] } = true := by
+  decide
+
+theorem cond_cg_38_a2_estate_s70_gift_applies :
+    evalRuleCapGainCond rule_ITA_38_A2
+      { facts := [.isQualifiedDonee, .isEcologicalGiftProperty, .isEstateS70GiftUnderS118_1_5_1] } = true := by
+  decide
+
+theorem cond_cg_38_a2_not_qualified_donee_fails :
+    evalRuleCapGainCond rule_ITA_38_A2
+      { facts := [.isEcologicalGiftProperty, .isDirectGiftDisposition] } = false := by
+  decide
+
+theorem cond_cg_38_a2_private_foundation_excluded :
+    evalRuleCapGainCond rule_ITA_38_A2
+      { facts := [.isQualifiedDonee, .isPrivateFoundation, .isEcologicalGiftProperty, .isDirectGiftDisposition] } = false := by
+  decide
+
+theorem cond_cg_38_a2_not_ecological_property_fails :
+    evalRuleCapGainCond rule_ITA_38_A2
+      { facts := [.isQualifiedDonee, .isDirectGiftDisposition] } = false := by
+  decide
+
+theorem cond_cg_38_a2_neither_direct_nor_estate_gift_fails :
+    evalRuleCapGainCond rule_ITA_38_A2
+      { facts := [.isQualifiedDonee, .isEcologicalGiftProperty] } = false := by
+  decide
+
+-- 13. ITA-38-A3 (s. 38(a.3) partnership interest gift exchange)
+theorem cond_cg_38_a3_applies :
+    evalRuleCapGainCond rule_ITA_38_A3
+      { facts := [.isPartnershipInterest, .wouldBeS38_a1_iiiExchangeIfShare] } = true := by
+  decide
+
+theorem cond_cg_38_a3_not_partnership_interest_fails :
+    evalRuleCapGainCond rule_ITA_38_A3
+      { facts := [.wouldBeS38_a1_iiiExchangeIfShare] } = false := by
+  decide
+
+theorem cond_cg_38_a3_prescribed_interest_excluded :
+    evalRuleCapGainCond rule_ITA_38_A3
+      { facts := [.isPartnershipInterest, .isPrescribedPartnershipInterest, .wouldBeS38_a1_iiiExchangeIfShare] } = false := by
+  decide
+
+theorem cond_cg_38_a3_not_qualifying_exchange_fails :
+    evalRuleCapGainCond rule_ITA_38_A3 { facts := [.isPartnershipInterest] } = false := by
+  decide
+
+-- 14. ITA-39-1A (s. 39(1)(a) capital gain)
+theorem cond_cg_39_1a_applies :
+    evalRuleCapGainCond rule_ITA_39_1A
+      { facts := [.gainDeterminedUnderSubdivisionC, .notIncludedInIncomeUnderS3WithoutCapitalGainExclusion] } = true := by
+  decide
+
+theorem cond_cg_39_1a_no_subdiv_c_gain_fails :
+    evalRuleCapGainCond rule_ITA_39_1A
+      { facts := [.notIncludedInIncomeUnderS3WithoutCapitalGainExclusion] } = false := by
+  decide
+
+theorem cond_cg_39_1a_income_account_excluded :
+    evalRuleCapGainCond rule_ITA_39_1A
+      { facts := [.gainDeterminedUnderSubdivisionC] } = false := by
+  decide
+
+theorem cond_cg_39_1a_excluded_property_fails :
+    evalRuleCapGainCond rule_ITA_39_1A
+      { facts := [.gainDeterminedUnderSubdivisionC, .notIncludedInIncomeUnderS3WithoutCapitalGainExclusion, .isExcludedPropertyUnderS39_1_a] } = false := by
+  decide
+
+-- 15. ITA-39-1B (s. 39(1)(b) capital loss)
+theorem cond_cg_39_1b_applies :
+    evalRuleCapGainCond rule_ITA_39_1B
+      { facts := [.lossDeterminedUnderSubdivisionC, .notDeductibleInIncomeUnderS3WithoutAbilExclusion] } = true := by
+  decide
+
+theorem cond_cg_39_1b_no_subdiv_c_loss_fails :
+    evalRuleCapGainCond rule_ITA_39_1B
+      { facts := [.notDeductibleInIncomeUnderS3WithoutAbilExclusion] } = false := by
+  decide
+
+theorem cond_cg_39_1b_income_deductible_excluded :
+    evalRuleCapGainCond rule_ITA_39_1B
+      { facts := [.lossDeterminedUnderSubdivisionC] } = false := by
+  decide
+
+theorem cond_cg_39_1b_depreciable_property_excluded :
+    evalRuleCapGainCond rule_ITA_39_1B
+      { facts := [.lossDeterminedUnderSubdivisionC, .notDeductibleInIncomeUnderS3WithoutAbilExclusion, .isDepreciableProperty] } = false := by
+  decide
+
+theorem cond_cg_39_1b_excluded_property_fails :
+    evalRuleCapGainCond rule_ITA_39_1B
+      { facts := [.lossDeterminedUnderSubdivisionC, .notDeductibleInIncomeUnderS3WithoutAbilExclusion, .isExcludedPropertyUnderS39_1_b] } = false := by
+  decide
+
+-- 16. ITA-39-1C (s. 39(1)(c) business investment loss)
+theorem cond_cg_39_1c_s50_sbc_share_applies :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.hasCapitalLossFromPost1977Disposition, .s50_1Applies, .isSmallBusinessCorpShare] } = true := by
+  decide
+
+theorem cond_cg_39_1c_arms_length_ccpc_debt_individual_nal_applies :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.hasCapitalLossFromPost1977Disposition, .disposedAtArmsLength, .isQualifyingCcpcDebt, .debtorCorpNonArmsLength] } = true := by
+  decide
+
+theorem cond_cg_39_1c_corp_arms_length_ccpc_debt_applies :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.hasCapitalLossFromPost1977Disposition, .s50_1Applies, .isQualifyingCcpcDebt, .taxpayerIsCorporation] } = true := by
+  decide
+
+theorem cond_cg_39_1c_not_post1977_loss_fails :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.s50_1Applies, .isSmallBusinessCorpShare] } = false := by
+  decide
+
+theorem cond_cg_39_1c_neither_s50_nor_arms_length_fails :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.hasCapitalLossFromPost1977Disposition, .isSmallBusinessCorpShare] } = false := by
+  decide
+
+theorem cond_cg_39_1c_neither_sbc_share_nor_ccpc_debt_fails :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.hasCapitalLossFromPost1977Disposition, .s50_1Applies] } = false := by
+  decide
+
+theorem cond_cg_39_1c_corp_non_arms_length_debt_excluded :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.hasCapitalLossFromPost1977Disposition, .s50_1Applies, .isQualifyingCcpcDebt, .taxpayerIsCorporation, .debtorCorpNonArmsLength] } = false := by
+  decide
+
+theorem cond_cg_39_1c_arms_length_sbc_share_applies :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.hasCapitalLossFromPost1977Disposition, .disposedAtArmsLength, .isSmallBusinessCorpShare] } = true := by
+  decide
+
+theorem cond_cg_39_1c_corp_arms_length_non_s50_debt_excluded :
+    evalRuleCapGainCond rule_ITA_39_1C
+      { facts := [.hasCapitalLossFromPost1977Disposition, .disposedAtArmsLength, .isQualifyingCcpcDebt, .taxpayerIsCorporation, .debtorCorpNonArmsLength] } = false := by
+  decide
+
+-- 17. ITA-39-1.1B (s. 39(1.1) foreign currency gain)
+theorem cond_cg_39_1_1b_applies :
+    evalRuleCapGainCond rule_ITA_39_1_1B
+      { facts := [.isIndividualOtherThanTrust, .fromPost1971ForeignCurrencyFluctuation, .wouldOtherwiseBeS39_1CapitalGainOrLoss] } = true := by
+  decide
+
+theorem cond_cg_39_1_1b_trust_or_corp_fails :
+    evalRuleCapGainCond rule_ITA_39_1_1B
+      { facts := [.fromPost1971ForeignCurrencyFluctuation, .wouldOtherwiseBeS39_1CapitalGainOrLoss] } = false := by
+  decide
+
+theorem cond_cg_39_1_1b_not_fx_fluctuation_fails :
+    evalRuleCapGainCond rule_ITA_39_1_1B
+      { facts := [.isIndividualOtherThanTrust, .wouldOtherwiseBeS39_1CapitalGainOrLoss] } = false := by
+  decide
+
+theorem cond_cg_39_1_1b_not_otherwise_s39_1_fails :
+    evalRuleCapGainCond rule_ITA_39_1_1B
+      { facts := [.isIndividualOtherThanTrust, .fromPost1971ForeignCurrencyFluctuation] } = false := by
+  decide
+
+-- 18. ITA-39-1.1C (s. 39(1.1) foreign currency loss)
+theorem cond_cg_39_1_1c_applies :
+    evalRuleCapGainCond rule_ITA_39_1_1C
+      { facts := [.isIndividualOtherThanTrust, .fromPost1971ForeignCurrencyFluctuation, .wouldOtherwiseBeS39_1CapitalGainOrLoss] } = true := by
+  decide
+
+theorem cond_cg_39_1_1c_trust_or_corp_fails :
+    evalRuleCapGainCond rule_ITA_39_1_1C
+      { facts := [.fromPost1971ForeignCurrencyFluctuation, .wouldOtherwiseBeS39_1CapitalGainOrLoss] } = false := by
+  decide
+
+theorem cond_cg_39_1_1c_not_fx_fluctuation_fails :
+    evalRuleCapGainCond rule_ITA_39_1_1C
+      { facts := [.isIndividualOtherThanTrust, .wouldOtherwiseBeS39_1CapitalGainOrLoss] } = false := by
+  decide
+
+theorem cond_cg_39_1_1c_not_otherwise_s39_1_fails :
+    evalRuleCapGainCond rule_ITA_39_1_1C
+      { facts := [.isIndividualOtherThanTrust, .fromPost1971ForeignCurrencyFluctuation] } = false := by
+  decide
+
+-- 19. ITA-40-1A (s. 40(1)(a) gain from disposition)
+theorem cond_cg_40_1a_disposed_in_year_applies :
+    evalRuleCapGainCond rule_ITA_40_1A { facts := [.disposedInTaxationYear] } = true := by
+  decide
+
+theorem cond_cg_40_1a_prior_year_reserve_applies :
+    evalRuleCapGainCond rule_ITA_40_1A
+      { facts := [.disposedBeforeTaxationYear, .claimedPriorYearS40_1_a_iiiReserve] } = true := by
+  decide
+
+theorem cond_cg_40_1a_otherwise_provided_fails :
+    evalRuleCapGainCond rule_ITA_40_1A
+      { facts := [.expresslyOtherwiseProvidedInPartI, .disposedInTaxationYear] } = false := by
+  decide
+
+theorem cond_cg_40_1a_prior_reserve_without_prior_disposition_fails :
+    evalRuleCapGainCond rule_ITA_40_1A
+      { facts := [.claimedPriorYearS40_1_a_iiiReserve] } = false := by
+  decide
+
+theorem cond_cg_40_1a_prior_disposition_without_reserve_fails :
+    evalRuleCapGainCond rule_ITA_40_1A
+      { facts := [.disposedBeforeTaxationYear] } = false := by
+  decide
+
+-- 20. ITA-40-1A3 (s. 40(1)(a)(iii) capital gains reserve)
+theorem cond_cg_40_1a3_individual_prescribed_form_applies :
+    evalRuleCapGainCond rule_ITA_40_1A3
+      { facts := [.proceedsPayableAfterYearEnd, .isIndividualOtherThanTrust, .claimedInPrescribedFormWithReturn] } = true := by
+  decide
+
+theorem cond_cg_40_1a3_other_taxpayer_in_return_applies :
+    evalRuleCapGainCond rule_ITA_40_1A3
+      { facts := [.proceedsPayableAfterYearEnd, .claimedInReturn] } = true := by
+  decide
+
+theorem cond_cg_40_1a3_no_deferred_proceeds_fails :
+    evalRuleCapGainCond rule_ITA_40_1A3
+      { facts := [.isIndividualOtherThanTrust, .claimedInPrescribedFormWithReturn] } = false := by
+  decide
+
+theorem cond_cg_40_1a3_individual_only_in_return_fails :
+    evalRuleCapGainCond rule_ITA_40_1A3
+      { facts := [.proceedsPayableAfterYearEnd, .isIndividualOtherThanTrust, .claimedInReturn] } = false := by
+  decide
+
+theorem cond_cg_40_1a3_other_taxpayer_not_claimed_in_return_fails :
+    evalRuleCapGainCond rule_ITA_40_1A3
+      { facts := [.proceedsPayableAfterYearEnd, .claimedInPrescribedFormWithReturn] } = false := by
+  decide
+
+-- 21. ITA-40-1B (s. 40(1)(b) loss from disposition)
+theorem cond_cg_40_1b_applies :
+    evalRuleCapGainCond rule_ITA_40_1B { facts := [.disposedInTaxationYear] } = true := by
+  decide
+
+theorem cond_cg_40_1b_otherwise_provided_fails :
+    evalRuleCapGainCond rule_ITA_40_1B
+      { facts := [.expresslyOtherwiseProvidedInPartI, .disposedInTaxationYear] } = false := by
+  decide
+
+theorem cond_cg_40_1b_not_disposed_in_year_fails :
+    evalRuleCapGainCond rule_ITA_40_1B { facts := [] } = false := by
+  decide
+
+-- 22. ITA-40-1.1 (s. 40(1.1) 10-year intergenerational reserve)
+theorem cond_cg_40_1_1_farm_land_applies :
+    evalRuleCapGainCond rule_ITA_40_1_1
+      { facts := [.disposedToTaxpayersChild, .childResidentInCanadaBeforeDisposition, .isCanadianFarmOrFishingLandOrDepreciableProperty] } = true := by
+  decide
+
+theorem cond_cg_40_1_1_family_farm_corp_applies :
+    evalRuleCapGainCond rule_ITA_40_1_1
+      { facts := [.disposedToTaxpayersChild, .childResidentInCanadaBeforeDisposition, .isFamilyFarmOrFishingCorpShareOrPartnershipInterest] } = true := by
+  decide
+
+theorem cond_cg_40_1_1_qsbc_share_applies :
+    evalRuleCapGainCond rule_ITA_40_1_1
+      { facts := [.disposedToTaxpayersChild, .childResidentInCanadaBeforeDisposition, .isQualifiedSmallBusinessCorpShare] } = true := by
+  decide
+
+theorem cond_cg_40_1_1_not_to_child_fails :
+    evalRuleCapGainCond rule_ITA_40_1_1
+      { facts := [.childResidentInCanadaBeforeDisposition, .isQualifiedSmallBusinessCorpShare] } = false := by
+  decide
+
+theorem cond_cg_40_1_1_nonresident_child_fails :
+    evalRuleCapGainCond rule_ITA_40_1_1
+      { facts := [.disposedToTaxpayersChild, .isQualifiedSmallBusinessCorpShare] } = false := by
+  decide
+
+theorem cond_cg_40_1_1_non_qualifying_property_fails :
+    evalRuleCapGainCond rule_ITA_40_1_1
+      { facts := [.disposedToTaxpayersChild, .childResidentInCanadaBeforeDisposition] } = false := by
+  decide
+
+-- 23. ITA-40-2A (s. 40(2)(a) reserve prohibition)
+theorem cond_cg_40_2a_nonresident_prohibited :
+    evalRuleCapGainCond rule_ITA_40_2A { facts := [.nonResidentOrTaxExemptAtYearEndOrNextYear] } = true := by
+  decide
+
+theorem cond_cg_40_2a_controlled_purchaser_prohibited :
+    evalRuleCapGainCond rule_ITA_40_2A { facts := [.purchaserCorpControlledByTaxpayer] } = true := by
+  decide
+
+theorem cond_cg_40_2a_common_control_prohibited :
+    evalRuleCapGainCond rule_ITA_40_2A { facts := [.purchaserCorpUnderCommonControl] } = true := by
+  decide
+
+theorem cond_cg_40_2a_corp_controlled_by_purchaser_prohibited :
+    evalRuleCapGainCond rule_ITA_40_2A
+      { facts := [.taxpayerIsCorporation, .purchaserCorpControlsTaxpayer] } = true := by
+  decide
+
+theorem cond_cg_40_2a_majority_interest_partner_prohibited :
+    evalRuleCapGainCond rule_ITA_40_2A
+      { facts := [.purchaserPartnershipWhereTaxpayerMajorityInterestPartner] } = true := by
+  decide
+
+theorem cond_cg_40_2a_non_corp_purchaser_controls_not_prohibited :
+    evalRuleCapGainCond rule_ITA_40_2A { facts := [.purchaserCorpControlsTaxpayer] } = false := by
+  decide
+
+theorem cond_cg_40_2a_corp_without_control_not_prohibited :
+    evalRuleCapGainCond rule_ITA_40_2A { facts := [.taxpayerIsCorporation] } = false := by
+  decide
+
+-- 24. ITA-40-2B (s. 40(2)(b) principal residence gain formula)
+theorem cond_cg_40_2b_applies :
+    evalRuleCapGainCond rule_ITA_40_2B
+      { facts := [.taxpayerIsIndividual, .wasPrincipalResidenceAfterAcquisitionDate] } = true := by
+  decide
+
+theorem cond_cg_40_2b_not_individual_fails :
+    evalRuleCapGainCond rule_ITA_40_2B
+      { facts := [.wasPrincipalResidenceAfterAcquisitionDate] } = false := by
+  decide
+
+theorem cond_cg_40_2b_never_principal_residence_fails :
+    evalRuleCapGainCond rule_ITA_40_2B { facts := [.taxpayerIsIndividual] } = false := by
+  decide
+
+-- 25. ITA-40-2C (s. 40(2)(c)(ii) elective formula branch; non-electing farmers fall under subpara. (i))
+theorem cond_cg_40_2c_applies :
+    evalRuleCapGainCond rule_ITA_40_2C
+      { facts := [.taxpayerIsIndividual, .isFarmLandIncludingPrincipalResidence, .electedS40_2_c_iiInPrescribedManner] } = true := by
+  decide
+
+theorem cond_cg_40_2c_not_individual_fails :
+    evalRuleCapGainCond rule_ITA_40_2C
+      { facts := [.isFarmLandIncludingPrincipalResidence, .electedS40_2_c_iiInPrescribedManner] } = false := by
+  decide
+
+theorem cond_cg_40_2c_not_farm_land_fails :
+    evalRuleCapGainCond rule_ITA_40_2C
+      { facts := [.taxpayerIsIndividual, .electedS40_2_c_iiInPrescribedManner] } = false := by
+  decide
+
+theorem cond_cg_40_2c_no_election_fails :
+    evalRuleCapGainCond rule_ITA_40_2C
+      { facts := [.taxpayerIsIndividual, .isFarmLandIncludingPrincipalResidence] } = false := by
+  decide
+
+-- 26. ITA-40-2G (s. 40(2)(g) nil-loss disallowance; 60-day RRSP annuitant window)
+theorem cond_cg_40_2g_superficial_loss_nil :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { facts := [.hasLossFromDisposition, .isSuperficialLoss] } = true := by
+  decide
+
+theorem cond_cg_40_2g_personal_debt_loss_nil :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { facts := [.hasLossFromDisposition, .isLossOnDebtOrRightToReceiveAmount] } = true := by
+  decide
+
+theorem cond_cg_40_2g_pup_loss_nil :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { facts := [.hasLossFromDisposition, .isPersonalUseProperty] } = true := by
+  decide
+
+theorem cond_cg_40_2g_registered_plan_trust_nil :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { facts := [.hasLossFromDisposition, .disposedToRegisteredPlanTrustWhereTaxpayerBeneficiary] } = true := by
+  decide
+
+theorem cond_cg_40_2g_rrsp_current_annuitant_nil :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { rrspAnnuitantDaysAfterYearEnd := 99
+        facts := [.hasLossFromDisposition, .disposedToRrspTrust, .taxpayerOrSpouseIsRrspAnnuitant] } = true := by
+  decide
+
+theorem cond_cg_40_2g_rrsp_becomes_annuitant_60d_nil :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { rrspAnnuitantDaysAfterYearEnd := 60
+        facts := [.hasLossFromDisposition, .disposedToRrspTrust, .becomesRrspAnnuitantAfterYearEnd] } = true := by
+  decide
+
+theorem cond_cg_40_2g_no_loss_fails :
+    evalRuleCapGainCond rule_ITA_40_2G { facts := [.isSuperficialLoss] } = false := by
+  decide
+
+theorem cond_cg_40_2g_fa_excluded_property_carveout :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { facts := [.hasLossFromDisposition, .isForeignAffiliateExcludedPropertyForSurplus, .isSuperficialLoss] } = false := by
+  decide
+
+theorem cond_cg_40_2g_income_producing_debt_allowed :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { facts := [.hasLossFromDisposition, .isLossOnDebtOrRightToReceiveAmount, .debtAcquiredForNonExemptIncomeOrArmsLengthCapitalSale] } = false := by
+  decide
+
+theorem cond_cg_40_2g_lpp_carveout_allowed :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { facts := [.hasLossFromDisposition, .isPersonalUseProperty, .isListedPersonalProperty] } = false := by
+  decide
+
+theorem cond_cg_40_2g_s50_2_debt_carveout_allowed :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { facts := [.hasLossFromDisposition, .isPersonalUseProperty, .isS50_2Debt] } = false := by
+  decide
+
+theorem cond_cg_40_2g_rrsp_not_rrsp_trust_allowed :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { rrspAnnuitantDaysAfterYearEnd := 10
+        facts := [.hasLossFromDisposition, .taxpayerOrSpouseIsRrspAnnuitant] } = false := by
+  decide
+
+theorem cond_cg_40_2g_rrsp_not_annuitant_allowed :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { rrspAnnuitantDaysAfterYearEnd := 10
+        facts := [.hasLossFromDisposition, .disposedToRrspTrust] } = false := by
+  decide
+
+theorem cond_cg_40_2g_rrsp_becomes_annuitant_61d_allowed :
+    evalRuleCapGainCond rule_ITA_40_2G
+      { rrspAnnuitantDaysAfterYearEnd := 61
+        facts := [.hasLossFromDisposition, .disposedToRrspTrust, .becomesRrspAnnuitantAfterYearEnd] } = false := by
+  decide
+
+-- 27. ITA-41-2 (s. 41(2)(b) carried LPP loss deduction branch: 7 preceding, 3 following; current-year netting is para. (a))
+theorem cond_cg_41_2_prior_1y_applies :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .priorYears 1
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = true := by
+  decide
+
+theorem cond_cg_41_2_prior_7y_applies :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .priorYears 7
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = true := by
+  decide
+
+theorem cond_cg_41_2_subsequent_1y_applies :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .subsequentYears 1
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = true := by
+  decide
+
+theorem cond_cg_41_2_subsequent_3y_applies :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .subsequentYears 3
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = true := by
+  decide
+
+theorem cond_cg_41_2_prior_0y_zero_guard_fails :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .priorYears 0
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = false := by
+  decide
+
+theorem cond_cg_41_2_prior_8y_too_old_fails :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .priorYears 8
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = false := by
+  decide
+
+theorem cond_cg_41_2_subsequent_0y_zero_guard_fails :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .subsequentYears 0
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = false := by
+  decide
+
+theorem cond_cg_41_2_subsequent_4y_too_far_fails :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .subsequentYears 4
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = false := by
+  decide
+
+theorem cond_cg_41_2_current_year_not_carryover_fails :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .currentYear
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = false := by
+  decide
+
+theorem cond_cg_41_2_already_deducted_fails :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .priorYears 2
+        facts := [.earlierLppLossesDeductedFirst, .lppClaimWithinParaANetGain] } = false := by
+  decide
+
+theorem cond_cg_41_2_earlier_losses_unused_fails :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .priorYears 2
+        facts := [.lppLossNotPreviouslyDeducted, .lppClaimWithinParaANetGain] } = false := by
+  decide
+
+theorem cond_cg_41_2_exceeds_para_a_gain_fails :
+    evalRuleCapGainCond rule_ITA_41_2
+      { lppLossOffset := .priorYears 2
+        facts := [.lppLossNotPreviouslyDeducted, .earlierLppLossesDeductedFirst] } = false := by
+  decide
+
+-- 28. ITA-46-1A (s. 46(1)(a) PUP $1,000 ACB floor)
+theorem cond_cg_46_1a_applies :
+    evalRuleCapGainCond rule_ITA_46_1A { facts := [.disposedOfPersonalUseProperty] } = true := by
+  decide
+
+theorem cond_cg_46_1a_not_pup_fails :
+    evalRuleCapGainCond rule_ITA_46_1A { facts := [] } = false := by
+  decide
+
+theorem cond_cg_46_1a_excluded_gift_property_fails :
+    evalRuleCapGainCond rule_ITA_46_1A
+      { facts := [.disposedOfPersonalUseProperty, .isExcludedPropertyDisposedInGiftCircumstances] } = false := by
+  decide
+
+-- 29. ITA-46-1B (s. 46(1)(b) PUP $1,000 proceeds floor)
+theorem cond_cg_46_1b_applies :
+    evalRuleCapGainCond rule_ITA_46_1B { facts := [.disposedOfPersonalUseProperty] } = true := by
+  decide
+
+theorem cond_cg_46_1b_not_pup_fails :
+    evalRuleCapGainCond rule_ITA_46_1B { facts := [] } = false := by
+  decide
+
+theorem cond_cg_46_1b_excluded_gift_property_fails :
+    evalRuleCapGainCond rule_ITA_46_1B
+      { facts := [.disposedOfPersonalUseProperty, .isExcludedPropertyDisposedInGiftCircumstances] } = false := by
+  decide
+"""
+
+
+def render_cap_gain_cond(c):
+    if "fact" in c:
+        return f".hasFact .{c['fact']}"
+    if "prBelow" in c:
+        return f".prElectionPrecedingYearsBelow {c['prBelow']}"
+    if "subDaysLe" in c:
+        return f".absDaysToSubstitutedAcquisitionAtMost {c['subDaysLe']}"
+    if "kmGe" in c:
+        return f".relocationDistanceKmAtLeast {c['kmGe']}"
+    if "giftDaysLe" in c:
+        return f".giftDaysAfterExchangeAtMost {c['giftDaysLe']}"
+    if "rrspDaysLe" in c:
+        return f".rrspAnnuitantDaysAfterYearEndAtMost {c['rrspDaysLe']}"
+    if "lppPriorLe" in c:
+        return f".lppLossPriorYearsAtMost {c['lppPriorLe']}"
+    if "lppSubLe" in c:
+        return f".lppLossSubsequentYearsAtMost {c['lppSubLe']}"
+    if "and" in c:
+        a, b = c["and"]
+        return f".and ({render_cap_gain_cond(a)}) ({render_cap_gain_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f".or ({render_cap_gain_cond(a)}) ({render_cap_gain_cond(b)})"
+    if "not" in c:
+        return f".not ({render_cap_gain_cond(c['not'])})"
+    raise ValueError(f"unknown capGainCond {c}")
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -1022,7 +1975,11 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("capGainCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    capGainCond := some ({render_cap_gain_cond(r['capGainCond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1045,6 +2002,7 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append(LIFT_THEOREMS_LEAN)
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:

@@ -258,7 +258,7 @@ def rule_CPP_2_PENSIONABLEEMP : Rule :=
     sectionLabel := "2",
     kind := .definition,
     actor := "the Act",
-    statement := "“pensionable employment” has the meaning assigned by section 6, which is encoded in this block.",
+    statement := "“pensionable employment” means employment specified in subsection 6(1), which is encoded in this block.",
     conditions := [],
     overrides := [],
     quote := "pensionable employment means employment specified in subsection 6(1);",
@@ -507,7 +507,8 @@ def rule_CPP_3_2 : Rule :=
     quote := "where, not later than twelve months before the first day of the third year following the year in which notice in writing as described in paragraph (b) of the definition province providing a comprehensive pension plan in subsection",
     formula := none,
     amounts := [],
-    defLinks := ["CPP-3-PPCPP"] }
+    defLinks := ["CPP-3-PPCPP"],
+    contributionCond := some (ContributionCond.and (ContributionCond.fact .noticeGivenAsInParagraph3_1_b) (ContributionCond.fact .legislatureProvidedForPlanAndAssumptionInTime)) }
 
 def rule_CPP_3_3 : Rule :=
   { id := "CPP-3-3",
@@ -554,7 +555,8 @@ def rule_CPP_4_2 : Rule :=
     quote := "all of the provisions of this Act apply to (a) employment by Her Majesty in right of Canada or by an agent of Her Majesty in right of Canada in a province providing a comprehensive pension plan, and (b) any employment in a province providing a comprehensive pension plan if and to the extent that the establishment and operation of the plan referred to in paragraph (a) or",
     formula := none,
     amounts := [],
-    defLinks := ["CPP-3-PPCPP"] }
+    defLinks := ["CPP-3-PPCPP"],
+    contributionCond := some (ContributionCond.not (ContributionCond.fact .agreementUnderSubsection4_3InForce)) }
 
 def rule_CPP_4_3 : Rule :=
   { id := "CPP-4-3",
@@ -608,7 +610,7 @@ def rule_CPP_4_1E : Rule :=
     sectionLabel := "4.1",
     kind := .power,
     actor := "the Minister of National Revenue",
-    statement := "The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Part, as section 4.1 provides in full.",
+    statement := "The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act, as section 4.1 provides in full.",
     conditions := [],
     overrides := [],
     quote := "The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act. 2007, c. 11, s. 1; 2012, c. 19, s. 226",
@@ -664,13 +666,14 @@ def rule_CPP_6_2 : Rule :=
     sectionLabel := "6",
     kind := .definition,
     actor := "the Act",
-    statement := "“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, unpaid employment of a child of or a person maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.",
+    statement := "“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, employment for which no cash remuneration is paid where the person employed is the child of or maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.",
     conditions := ["paragraph (a): the employer pays the employee less than $250 in cash remuneration in a year, or employs the employee for less than 25 working days in a year on terms providing for payment of cash remuneration"],
     overrides := [],
     quote := "Excepted employment is (a) employment in agriculture or an agricultural enterprise, horticulture, fishing, hunting, trapping, forestry, logging or lumbering by an employer who either pays the employee less than two hundred and fifty dollars in cash remuneration in a year or employs the employee, on terms providing for payment of cash remuneration, for a period of less than twenty-five working days in a year;",
     formula := none,
     amounts := [("250 dollars", ⟨250, 1⟩), ("25 working days", ⟨25, 1⟩)],
-    defLinks := ["CPP-2-PENSIONABLEEMP"] }
+    defLinks := ["CPP-2-PENSIONABLEEMP"],
+    contributionCond := some (ContributionCond.and (ContributionCond.fact .employmentInParagraph6_2_aIndustries) (ContributionCond.or (ContributionCond.cashBelow 250) (ContributionCond.and (ContributionCond.fact .termsProvideForCashRemuneration) (ContributionCond.workingDaysBelow 25)))) }
 
 def rule_CPP_7_1 : Rule :=
   { id := "CPP-7-1",
@@ -754,7 +757,8 @@ def rule_CPP_8_1_1 : Rule :=
     quote := "make an employee’s first additional contribution for the year in which the remuneration is paid to the employee of an amount equal to the product obtained when the first additional contribution rate for employees for the year is multiplied by the lesser of",
     formula := some (Expr.mul (Expr.var "rateFirstEmp") (Expr.lesser (Expr.sub (Expr.var "csw") (Expr.var "exemptPrescribed")) (Expr.sub (Expr.var "maxContrib") (Expr.var "provFirstSW")))),
     amounts := [],
-    defLinks := ["CPP-2-FIRSTADDCONTRIB", "CPP-2-CSW", "CPP-2-BASICEX", "CPP-2-MAXCONTRIB"] }
+    defLinks := ["CPP-2-FIRSTADDCONTRIB", "CPP-2-CSW", "CPP-2-BASICEX", "CPP-2-MAXCONTRIB"],
+    contributionCond := some (ContributionCond.yearAtLeast 2019) }
 
 def rule_CPP_8_1_2 : Rule :=
   { id := "CPP-8-1.2",
@@ -768,7 +772,8 @@ def rule_CPP_8_1_2 : Rule :=
     quote := "make an employee’s second additional contribution for the year in which the remuneration is paid to the employee of an amount equal to the product obtained when the second additional contribution rate for employees for the year is multiplied by the amount equal to",
     formula := some (Expr.mul (Expr.var "rateSecondEmp") (Expr.sub (Expr.excess (Expr.lesser (Expr.var "csw") (Expr.var "addlMaxPE")) (Expr.var "maxPE")) (Expr.var "provSecondSW"))),
     amounts := [],
-    defLinks := ["CPP-2-SECONDADDCONTRIB", "CPP-2-CSW", "CPP-2-ADDLMAXPE", "CPP-2-MAXPE"] }
+    defLinks := ["CPP-2-SECONDADDCONTRIB", "CPP-2-CSW", "CPP-2-ADDLMAXPE", "CPP-2-MAXPE"],
+    contributionCond := some (ContributionCond.yearAtLeast 2024) }
 
 def rule_CPP_8_2 : Rule :=
   { id := "CPP-8-2",
@@ -936,7 +941,8 @@ def rule_CPP_9_1_1 : Rule :=
     quote := "make an employer’s first additional contribution for the year in which remuneration in respect of the pensionable employment is paid to the employee of an amount equal to the product obtained when the first additional contribution rate for employers for the year is multiplied by the lesser of",
     formula := some (Expr.mul (Expr.var "rateFirstEr") (Expr.lesser (Expr.sub (Expr.var "csw") (Expr.var "exemptPrescribed")) (Expr.sub (Expr.var "maxContrib") (Expr.var "provFirstSW")))),
     amounts := [],
-    defLinks := ["CPP-2-FIRSTADDCONTRIB", "CPP-2-CSW", "CPP-2-BASICEX", "CPP-2-MAXCONTRIB"] }
+    defLinks := ["CPP-2-FIRSTADDCONTRIB", "CPP-2-CSW", "CPP-2-BASICEX", "CPP-2-MAXCONTRIB"],
+    contributionCond := some (ContributionCond.yearAtLeast 2019) }
 
 def rule_CPP_9_1_2 : Rule :=
   { id := "CPP-9-1.2",
@@ -950,7 +956,8 @@ def rule_CPP_9_1_2 : Rule :=
     quote := "make an employer’s second additional contribution for the year in which remuneration in respect of the pensionable employment is paid to the employee of an amount equal to the product obtained when the second additional contribution rate for employers for the year is multiplied by the amount equal to",
     formula := some (Expr.mul (Expr.var "rateSecondEr") (Expr.sub (Expr.excess (Expr.lesser (Expr.var "csw") (Expr.var "addlMaxPE")) (Expr.var "maxPE")) (Expr.var "provSecondSW"))),
     amounts := [],
-    defLinks := ["CPP-2-SECONDADDCONTRIB", "CPP-2-CSW", "CPP-2-ADDLMAXPE", "CPP-2-MAXPE"] }
+    defLinks := ["CPP-2-SECONDADDCONTRIB", "CPP-2-CSW", "CPP-2-ADDLMAXPE", "CPP-2-MAXPE"],
+    contributionCond := some (ContributionCond.yearAtLeast 2024) }
 
 def rule_CPP_9_2 : Rule :=
   { id := "CPP-9-2",
@@ -992,7 +999,8 @@ def rule_CPP_10_1 : Rule :=
     quote := "shall make a base contribution for the year of an amount equal to the product obtained when the contribution rate for self-employed persons for the year is multiplied by the lesser of (a) the individual’s contributory self-employed earnings for the year, minus the amount by which the individual’s basic exemption for the year exceeds the aggregate of",
     formula := some (Expr.mul (Expr.var "rateSe") (Expr.lesser (Expr.sub (Expr.var "cse") (Expr.excess (Expr.var "basicEx") (Expr.var "aggExDed"))) (Expr.sub (Expr.var "maxContrib") (Expr.add (Expr.var "swBaseMade") (Expr.var "provBaseSW"))))),
     amounts := [],
-    defLinks := ["CPP-2-BASECONTRIB", "CPP-2-CSE", "CPP-2-BASICEX", "CPP-2-MAXCONTRIB", "CPP-2-SWB"] }
+    defLinks := ["CPP-2-BASECONTRIB", "CPP-2-CSE", "CPP-2-BASICEX", "CPP-2-MAXCONTRIB", "CPP-2-SWB"],
+    contributionCond := some (ContributionCond.and (ContributionCond.fact .residentInCanadaForItaDuringYear) (ContributionCond.fact .hasContributorySelfEmployedEarnings)) }
 
 def rule_CPP_10_1_1 : Rule :=
   { id := "CPP-10-1.1",
@@ -1006,7 +1014,8 @@ def rule_CPP_10_1_1 : Rule :=
     quote := "shall also make a first additional contribution for the year of an amount equal to the product obtained when the first additional contribution rate for self-employed persons for the year is multiplied by the lesser of (a) the individual’s contributory self-employed earnings for the year, minus the amount by which the individual’s basic exemption for the year exceeds the aggregate of",
     formula := some (Expr.mul (Expr.var "rateFirstSe") (Expr.lesser (Expr.sub (Expr.var "cse") (Expr.excess (Expr.var "basicEx") (Expr.var "aggExDed"))) (Expr.sub (Expr.var "maxContrib") (Expr.add (Expr.var "swFirstMade") (Expr.var "provFirstSW"))))),
     amounts := [],
-    defLinks := ["CPP-2-FIRSTADDCONTRIB", "CPP-2-CSE", "CPP-2-BASICEX", "CPP-2-MAXCONTRIB", "CPP-2-SWF"] }
+    defLinks := ["CPP-2-FIRSTADDCONTRIB", "CPP-2-CSE", "CPP-2-BASICEX", "CPP-2-MAXCONTRIB", "CPP-2-SWF"],
+    contributionCond := some (ContributionCond.and (ContributionCond.yearAtLeast 2019) (ContributionCond.and (ContributionCond.fact .residentInCanadaForItaDuringYear) (ContributionCond.fact .hasContributorySelfEmployedEarnings))) }
 
 def rule_CPP_10_1_2 : Rule :=
   { id := "CPP-10-1.2",
@@ -1020,7 +1029,8 @@ def rule_CPP_10_1_2 : Rule :=
     quote := "shall also make a second additional contribution for the year of an amount equal to the product obtained when the second additional contribution rate for self-employed persons for the year is multiplied by",
     formula := some (Expr.mul (Expr.var "rateSecondSe") (Expr.sub (Expr.excess (Expr.lesser (Expr.var "cse") (Expr.var "addlMaxPE")) (Expr.var "maxPE")) (Expr.add (Expr.var "swSecondMade") (Expr.var "provSecondSW")))),
     amounts := [],
-    defLinks := ["CPP-2-SECONDADDCONTRIB", "CPP-2-CSE", "CPP-2-ADDLMAXPE", "CPP-2-MAXPE", "CPP-2-SWS"] }
+    defLinks := ["CPP-2-SECONDADDCONTRIB", "CPP-2-CSE", "CPP-2-ADDLMAXPE", "CPP-2-MAXPE", "CPP-2-SWS"],
+    contributionCond := some (ContributionCond.and (ContributionCond.yearAtLeast 2024) (ContributionCond.and (ContributionCond.fact .residentInCanadaForItaDuringYear) (ContributionCond.fact .hasContributorySelfEmployedEarnings))) }
 
 def rule_CPP_10_2 : Rule :=
   { id := "CPP-10-2",
@@ -1121,7 +1131,8 @@ def rule_CPP_11_6 : Rule :=
     quote := "The Minister shall certify a religious sect or a division of a religious sect for the purposes of this section where (a) he is satisfied that the religious sect (i) is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement, (ii) does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living, and (iii) was in existence in Canada on January 1, 1966 and has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since that date;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    contributionCond := some (ContributionCond.and (ContributionCond.fact .sectExistedInCanadaOn1966Jan1) (ContributionCond.fact .sectMaintainedTenetsSince1966Jan1)) }
 
 def rule_CPP_11_1_1 : Rule :=
   { id := "CPP-11.1-1",
@@ -1287,7 +1298,7 @@ def rule_CPP_13_1B : Rule :=
     sectionLabel := "13",
     kind := .definition,
     actor := "the Act",
-    statement := "Despite paragraph (a): for a year in which a retirement pension is payable and the person makes an election to exclude self-employed earnings (paragraph (b)), or revokes such an election (paragraph (c)), or makes or revokes an election referred to in subparagraph 12(1)(c)(ii) (paragraphs (d) and (e)), the contributory self-employed earnings are the proportion of the self-employed earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The four branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.",
+    statement := "Despite paragraph (a): for a year in which a retirement pension is payable and the person makes an election to exclude self-employed earnings (paragraph (b)), or revokes such an election (paragraph (c)), or makes or revokes an election referred to in subparagraph 12(1)(c)(ii) (paragraphs (d) and (e)), the contributory self-employed earnings are the proportion of the self-employed earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraphs (b) and (d)) or the months after reaching seventy years of age (paragraphs (c) and (e)), is of 12. The four branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.",
     conditions := [],
     overrides := [
       { kind := .exception, target := "13(1)(a)", targetEncoded := true, words := "despite paragraph (a)", note := "The full note sits on the first of the four despite-paragraph-(a) branches, paragraphs (b) to (e); each branch carries the same words." },
@@ -1371,7 +1382,8 @@ def rule_CPP_13_3_1 : Rule :=
     quote := "the amount of the contributory self-employed earnings of the person for a year for the purposes of subsection 10(1.1) shall include any amount by which (a) the lesser of (i) the person’s contributory salary and wages for the year, and (ii) the person’s maximum pensionable earnings for the year, exceeds (b) the aggregate of",
     formula := none,
     amounts := [],
-    defLinks := ["CPP-2-CSE", "CPP-2-CSW", "CPP-2-MAXPE", "CPP-2-SWF", "CPP-2-BASICEX"] }
+    defLinks := ["CPP-2-CSE", "CPP-2-CSW", "CPP-2-MAXPE", "CPP-2-SWF", "CPP-2-BASICEX"],
+    contributionCond := some (ContributionCond.and (ContributionCond.yearAtLeast 2019) (ContributionCond.fact .electionMadeUnderSubsection13_3)) }
 
 def rule_CPP_13_3_2 : Rule :=
   { id := "CPP-13-3.2",
@@ -1385,7 +1397,8 @@ def rule_CPP_13_3_2 : Rule :=
     quote := "the amount of the contributory self-employed earnings of the person for a year for the purposes of subsection 10(1.2) shall include any amount by which (a) the lesser of (i) the person’s contributory salary and wages for the year, and (ii) the person’s additional maximum pensionable earnings for the year, exceeds (b) the aggregate of",
     formula := none,
     amounts := [],
-    defLinks := ["CPP-2-CSE", "CPP-2-CSW", "CPP-2-ADDLMAXPE", "CPP-2-SWF", "CPP-2-SWS", "CPP-2-BASICEX"] }
+    defLinks := ["CPP-2-CSE", "CPP-2-CSW", "CPP-2-ADDLMAXPE", "CPP-2-SWF", "CPP-2-SWS", "CPP-2-BASICEX"],
+    contributionCond := some (ContributionCond.and (ContributionCond.yearAtLeast 2024) (ContributionCond.fact .electionMadeUnderSubsection13_3)) }
 
 def rule_CPP_13_4 : Rule :=
   { id := "CPP-13-4",
@@ -1413,7 +1426,8 @@ def rule_CPP_14 : Rule :=
     quote := "The amount of the self-employed earnings of a person for a year is the aggregate of (a) an amount equal to (i) his income for the year from all businesses, other than a business more than fifty per cent of the gross revenue of which consisted of rent from land or buildings, carried on by him, minus (ii) all losses sustained by him in the year in carrying on those businesses, as such income and",
     formula := none,
     amounts := [],
-    defLinks := ["CPP-2-SE"] }
+    defLinks := ["CPP-2-SE"],
+    contributionCond := some (ContributionCond.and (ContributionCond.and (ContributionCond.fact .isIndianAsDefinedInIndianAct) (ContributionCond.fact .withinExtentProvidedByRegulations)) (ContributionCond.fact .prescribedRegulatoryConditionsMet)) }
 
 def rule_CPP_14_1 : Rule :=
   { id := "CPP-14.1",
@@ -1625,7 +1639,7 @@ def rule_CPP_17B : Rule :=
     sectionLabel := "17",
     kind := .definition,
     actor := "the Act",
-    statement := "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the maximum pensionable earnings are the proportion of the Year’s Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The two branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.",
+    statement := "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the maximum pensionable earnings are the proportion of the Year’s Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching seventy years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.",
     conditions := [],
     overrides := [
       { kind := .exception, target := "17(a)", targetEncoded := true, words := "despite paragraph (a)", note := "The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words." },
@@ -1669,7 +1683,7 @@ def rule_CPP_17_1B : Rule :=
     sectionLabel := "17.1",
     kind := .definition,
     actor := "the Act",
-    statement := "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the additional maximum pensionable earnings are the proportion of the Year’s Additional Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching 70 or dying as the paragraph provides, is of 12. The two branches are carried together in prose, in parallel with paragraph (a).",
+    statement := "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the additional maximum pensionable earnings are the proportion of the Year’s Additional Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching 70 years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose, in parallel with paragraph (a).",
     conditions := [],
     overrides := [
       { kind := .exception, target := "17.1(a)", targetEncoded := true, words := "despite paragraph (a)", note := "The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words." },
@@ -1805,7 +1819,8 @@ def rule_CPP_18_1_1A : Rule :=
     quote := "for 2024, 1.07 multiplied by the Year’s Maximum Pensionable Earnings for that year; and (b) for 2025 and each subsequent year, 1.14 multiplied by the Year’s Maximum Pensionable Earnings for that year. Rounding (2) If the amount calculated in accordance with subsection",
     formula := some (Expr.rate ⟨107, 100⟩ (Expr.var "ympe")),
     amounts := [("1.07", ⟨107, 100⟩)],
-    defLinks := ["CPP-2-YAMPE", "CPP-2-YMPE"] }
+    defLinks := ["CPP-2-YAMPE", "CPP-2-YMPE"],
+    contributionCond := some (ContributionCond.yearEq 2024) }
 
 def rule_CPP_18_1_1B : Rule :=
   { id := "CPP-18.1-1B",
@@ -1819,7 +1834,8 @@ def rule_CPP_18_1_1B : Rule :=
     quote := "for 2025 and each subsequent year, 1.14 multiplied by the Year’s Maximum Pensionable Earnings for that year. Rounding (2) If the amount calculated in accordance with subsection (1) for any year is not a multiple of $100, the Year’s Additional Maximum Pensionable Earnings for that year is the amount that is the next multiple of $100 below that amount. 2016, c. 14, s. 12",
     formula := some (Expr.rate ⟨114, 100⟩ (Expr.var "ympe")),
     amounts := [("1.14", ⟨114, 100⟩)],
-    defLinks := ["CPP-2-YAMPE", "CPP-2-YMPE"] }
+    defLinks := ["CPP-2-YAMPE", "CPP-2-YMPE"],
+    contributionCond := some (ContributionCond.yearAtLeast 2025) }
 
 def rule_CPP_18_1_2 : Rule :=
   { id := "CPP-18.1-2",
@@ -1869,7 +1885,7 @@ def rule_CPP_19B : Rule :=
     sectionLabel := "19",
     kind := .definition,
     actor := "the Act",
-    statement := "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the basic exemption is the proportion of the Year’s Basic Exemption that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The two branches are carried together in prose, in parallel with paragraph (a).",
+    statement := "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the basic exemption is the proportion of the Year’s Basic Exemption that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching seventy years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose, in parallel with paragraph (a).",
     conditions := [],
     overrides := [
       { kind := .exception, target := "19(a)", targetEncoded := true, words := "despite paragraph (a)", note := "The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words." },
@@ -1923,7 +1939,8 @@ def rule_CPP_20_2 : Rule :=
     quote := "For each year after 1997 the amount of a Year’s Basic Exemption is $3,500. R.S., 1985, c. C-8, s. 20; 1997, c. 40, s. 61",
     formula := some (Expr.lit ⟨3500, 1⟩),
     amounts := [("3500 dollars", ⟨3500, 1⟩)],
-    defLinks := ["CPP-2-YBE"] }
+    defLinks := ["CPP-2-YBE"],
+    contributionCond := some (ContributionCond.yearAfter 1997) }
 
 def rule_CPP_21_1 : Rule :=
   { id := "CPP-21-1",
@@ -2076,7 +2093,8 @@ def rule_CPP_21_01_1 : Rule :=
     quote := "an amount deducted by an employer under subsection 21(1) for a year after 2015 in respect of an excess payment that was paid — as a result of a clerical, administrative or system error — as remuneration to an employee in respect of pensionable employment is deemed not to have been deducted for the purposes of this Act if",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    contributionCond := some (ContributionCond.and (ContributionCond.and (ContributionCond.and (ContributionCond.and (ContributionCond.and (ContributionCond.yearAfter 2015) (ContributionCond.fact .excessPaymentFromClericalAdministrativeOrSystemError)) (ContributionCond.fact .employerElectedBeforeEndOfThirdYear)) (ContributionCond.fact .employeeRepaidOrArrangedBeforeEndOfThirdYear)) (ContributionCond.fact .noCorrectingReturnFiledBeforeElection)) (ContributionCond.fact .ministerSpecifiedConditionsMet)) }
 
 def rule_CPP_21_01_2 : Rule :=
   { id := "CPP-21.01-2",
@@ -2631,7 +2649,8 @@ def rule_CPP_27_2_1 : Rule :=
     quote := "Where an appeal is made to the Minister under section 27 or 27.1, the Minister shall (a) notify any person who may be affected by the appeal that the Minister intends to decide the appeal, including the Minister of Employment and Social Development in the case of an appeal of a ruling; and",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    contributionCond := some (ContributionCond.fact .appealAddressedToAssistantDirectorAndDeliveredOrMailed) }
 
 def rule_CPP_27_2_3 : Rule :=
   { id := "CPP-27.2-3",
@@ -3488,6 +3507,194 @@ theorem golden_least_34_3 : amountEq (least34_3 (d 10040) (d 9000) (d 9500)) (d 
 theorem combo_emp_base_monotone_in_salary : amountLe (empBase ⟨595, 10000⟩ (d 30000) (d 3500) (d 57800) (d 0)) (empBase ⟨595, 10000⟩ (d 40000) (d 3500) (d 57800) (d 0)) = true := by decide
 theorem combo_yampe_2025_above_2024 : amountLe (yampe2024 (d 68500)) (yampe2025 (d 68500)) = true := by decide
 theorem combo_max_contrib_below_max_pe : amountLe (maxContribCalc (d 61300) (d 3500)) (d 61300) = true := by decide
+
+/-- Whether a rule's lifted contributions condition holds of a
+    scenario; false where the rule carries no lifted condition. -/
+def contribCondHolds (r : Rule) (c : ContributionCase) : Bool :=
+  match r.contributionCond with
+  | some k => evalContributionCond c k
+  | none => false
+
+def case_cpp_3_2_both : ContributionCase := { noticeGivenAsInParagraph3_1_b := true, legislatureProvidedForPlanAndAssumptionInTime := true }
+
+def case_cpp_3_2_no_notice : ContributionCase := { legislatureProvidedForPlanAndAssumptionInTime := true }
+
+def case_cpp_3_2_no_legislature : ContributionCase := { noticeGivenAsInParagraph3_1_b := true }
+
+def case_bare : ContributionCase := {  }
+
+def case_cpp_4_2_agreement : ContributionCase := { agreementUnderSubsection4_3InForce := true }
+
+def case_cpp_6_2_cash_249 : ContributionCase := { employmentInParagraph6_2_aIndustries := true, cashRemuneration := 249, workingDays := 25 }
+
+def case_cpp_6_2_cash_250 : ContributionCase := { employmentInParagraph6_2_aIndustries := true, cashRemuneration := 250, workingDays := 25 }
+
+def case_cpp_6_2_cash_0 : ContributionCase := { employmentInParagraph6_2_aIndustries := true, cashRemuneration := 0, workingDays := 25 }
+
+def case_cpp_6_2_days_24 : ContributionCase := { employmentInParagraph6_2_aIndustries := true, termsProvideForCashRemuneration := true, cashRemuneration := 250, workingDays := 24 }
+
+def case_cpp_6_2_days_25 : ContributionCase := { employmentInParagraph6_2_aIndustries := true, termsProvideForCashRemuneration := true, cashRemuneration := 250, workingDays := 25 }
+
+def case_cpp_6_2_days_no_terms : ContributionCase := { employmentInParagraph6_2_aIndustries := true, cashRemuneration := 250, workingDays := 24 }
+
+def case_cpp_6_2_not_industry : ContributionCase := { cashRemuneration := 249, workingDays := 24, termsProvideForCashRemuneration := true }
+
+def case_y2018 : ContributionCase := { year := 2018 }
+
+def case_y2019 : ContributionCase := { year := 2019 }
+
+def case_y2026 : ContributionCase := { year := 2026 }
+
+def case_y2023 : ContributionCase := { year := 2023 }
+
+def case_y2024 : ContributionCase := { year := 2024 }
+
+def case_cpp_10_resident : ContributionCase := { residentInCanadaForItaDuringYear := true, hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_10_nonresident : ContributionCase := { hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_10_no_earnings : ContributionCase := { residentInCanadaForItaDuringYear := true }
+
+def case_cpp_10_2018 : ContributionCase := { year := 2018, residentInCanadaForItaDuringYear := true, hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_10_2019 : ContributionCase := { year := 2019, residentInCanadaForItaDuringYear := true, hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_10_2026 : ContributionCase := { year := 2026, residentInCanadaForItaDuringYear := true, hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_10_2019_nonresident : ContributionCase := { year := 2019, hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_10_2019_no_earnings : ContributionCase := { year := 2019, residentInCanadaForItaDuringYear := true }
+
+def case_cpp_10_2023 : ContributionCase := { year := 2023, residentInCanadaForItaDuringYear := true, hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_10_2024 : ContributionCase := { year := 2024, residentInCanadaForItaDuringYear := true, hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_10_2024_nonresident : ContributionCase := { year := 2024, hasContributorySelfEmployedEarnings := true }
+
+def case_cpp_11_6_both : ContributionCase := { sectExistedInCanadaOn1966Jan1 := true, sectMaintainedTenetsSince1966Jan1 := true }
+
+def case_cpp_11_6_existence_only : ContributionCase := { sectExistedInCanadaOn1966Jan1 := true }
+
+def case_cpp_11_6_maintenance_only : ContributionCase := { sectMaintainedTenetsSince1966Jan1 := true }
+
+def case_cpp_13_2018 : ContributionCase := { year := 2018, electionMadeUnderSubsection13_3 := true }
+
+def case_cpp_13_2019 : ContributionCase := { year := 2019, electionMadeUnderSubsection13_3 := true }
+
+def case_cpp_13_2026 : ContributionCase := { year := 2026, electionMadeUnderSubsection13_3 := true }
+
+def case_cpp_13_2023 : ContributionCase := { year := 2023, electionMadeUnderSubsection13_3 := true }
+
+def case_cpp_13_2024 : ContributionCase := { year := 2024, electionMadeUnderSubsection13_3 := true }
+
+def case_cpp_14_all : ContributionCase := { isIndianAsDefinedInIndianAct := true, withinExtentProvidedByRegulations := true, prescribedRegulatoryConditionsMet := true }
+
+def case_cpp_14_not_indian : ContributionCase := { withinExtentProvidedByRegulations := true, prescribedRegulatoryConditionsMet := true }
+
+def case_cpp_14_no_extent : ContributionCase := { isIndianAsDefinedInIndianAct := true, prescribedRegulatoryConditionsMet := true }
+
+def case_cpp_14_no_prescribed : ContributionCase := { isIndianAsDefinedInIndianAct := true, withinExtentProvidedByRegulations := true }
+
+def case_y2025 : ContributionCase := { year := 2025 }
+
+def case_y1997 : ContributionCase := { year := 1997 }
+
+def case_y1998 : ContributionCase := { year := 1998 }
+
+def case_cpp_21_2016 : ContributionCase := { year := 2016, excessPaymentFromClericalAdministrativeOrSystemError := true, employerElectedBeforeEndOfThirdYear := true, employeeRepaidOrArrangedBeforeEndOfThirdYear := true, noCorrectingReturnFiledBeforeElection := true, ministerSpecifiedConditionsMet := true }
+
+def case_cpp_21_2015 : ContributionCase := { year := 2015, excessPaymentFromClericalAdministrativeOrSystemError := true, employerElectedBeforeEndOfThirdYear := true, employeeRepaidOrArrangedBeforeEndOfThirdYear := true, noCorrectingReturnFiledBeforeElection := true, ministerSpecifiedConditionsMet := true }
+
+def case_cpp_21_2026 : ContributionCase := { year := 2026, excessPaymentFromClericalAdministrativeOrSystemError := true, employerElectedBeforeEndOfThirdYear := true, employeeRepaidOrArrangedBeforeEndOfThirdYear := true, noCorrectingReturnFiledBeforeElection := true, ministerSpecifiedConditionsMet := true }
+
+def case_cpp_21_no_error : ContributionCase := { year := 2016, employerElectedBeforeEndOfThirdYear := true, employeeRepaidOrArrangedBeforeEndOfThirdYear := true, noCorrectingReturnFiledBeforeElection := true, ministerSpecifiedConditionsMet := true }
+
+def case_cpp_21_no_election : ContributionCase := { year := 2016, excessPaymentFromClericalAdministrativeOrSystemError := true, employeeRepaidOrArrangedBeforeEndOfThirdYear := true, noCorrectingReturnFiledBeforeElection := true, ministerSpecifiedConditionsMet := true }
+
+def case_cpp_21_no_repayment : ContributionCase := { year := 2016, excessPaymentFromClericalAdministrativeOrSystemError := true, employerElectedBeforeEndOfThirdYear := true, noCorrectingReturnFiledBeforeElection := true, ministerSpecifiedConditionsMet := true }
+
+def case_cpp_21_return_filed : ContributionCase := { year := 2016, excessPaymentFromClericalAdministrativeOrSystemError := true, employerElectedBeforeEndOfThirdYear := true, employeeRepaidOrArrangedBeforeEndOfThirdYear := true, ministerSpecifiedConditionsMet := true }
+
+def case_cpp_21_no_minister : ContributionCase := { year := 2016, excessPaymentFromClericalAdministrativeOrSystemError := true, employerElectedBeforeEndOfThirdYear := true, employeeRepaidOrArrangedBeforeEndOfThirdYear := true, noCorrectingReturnFiledBeforeElection := true }
+
+def case_cpp_21_year0 : ContributionCase := { excessPaymentFromClericalAdministrativeOrSystemError := true, employerElectedBeforeEndOfThirdYear := true, employeeRepaidOrArrangedBeforeEndOfThirdYear := true, noCorrectingReturnFiledBeforeElection := true, ministerSpecifiedConditionsMet := true }
+
+def case_cpp_27_2_sent : ContributionCase := { appealAddressedToAssistantDirectorAndDeliveredOrMailed := true }
+
+theorem cond_cpp_3_2_both : contribCondHolds rule_CPP_3_2 case_cpp_3_2_both = true := by decide
+theorem cond_cpp_3_2_no_notice : contribCondHolds rule_CPP_3_2 case_cpp_3_2_no_notice = false := by decide
+theorem cond_cpp_3_2_no_legislature : contribCondHolds rule_CPP_3_2 case_cpp_3_2_no_legislature = false := by decide
+theorem cond_cpp_4_2_no_agreement : contribCondHolds rule_CPP_4_2 case_bare = true := by decide
+theorem cond_cpp_4_2_agreement : contribCondHolds rule_CPP_4_2 case_cpp_4_2_agreement = false := by decide
+theorem cond_cpp_6_2_cash_249 : contribCondHolds rule_CPP_6_2 case_cpp_6_2_cash_249 = true := by decide
+theorem cond_cpp_6_2_cash_250 : contribCondHolds rule_CPP_6_2 case_cpp_6_2_cash_250 = false := by decide
+theorem cond_cpp_6_2_cash_0 : contribCondHolds rule_CPP_6_2 case_cpp_6_2_cash_0 = true := by decide
+theorem cond_cpp_6_2_days_24 : contribCondHolds rule_CPP_6_2 case_cpp_6_2_days_24 = true := by decide
+theorem cond_cpp_6_2_days_25 : contribCondHolds rule_CPP_6_2 case_cpp_6_2_days_25 = false := by decide
+theorem cond_cpp_6_2_days_no_terms : contribCondHolds rule_CPP_6_2 case_cpp_6_2_days_no_terms = false := by decide
+theorem cond_cpp_6_2_not_industry : contribCondHolds rule_CPP_6_2 case_cpp_6_2_not_industry = false := by decide
+theorem cond_cpp_8_1_1_2018 : contribCondHolds rule_CPP_8_1_1 case_y2018 = false := by decide
+theorem cond_cpp_8_1_1_2019 : contribCondHolds rule_CPP_8_1_1 case_y2019 = true := by decide
+theorem cond_cpp_8_1_1_2026 : contribCondHolds rule_CPP_8_1_1 case_y2026 = true := by decide
+theorem cond_cpp_8_1_1_year0 : contribCondHolds rule_CPP_8_1_1 case_bare = false := by decide
+theorem cond_cpp_8_1_2_2023 : contribCondHolds rule_CPP_8_1_2 case_y2023 = false := by decide
+theorem cond_cpp_8_1_2_2024 : contribCondHolds rule_CPP_8_1_2 case_y2024 = true := by decide
+theorem cond_cpp_8_1_2_2026 : contribCondHolds rule_CPP_8_1_2 case_y2026 = true := by decide
+theorem cond_cpp_9_1_1_2018 : contribCondHolds rule_CPP_9_1_1 case_y2018 = false := by decide
+theorem cond_cpp_9_1_1_2019 : contribCondHolds rule_CPP_9_1_1 case_y2019 = true := by decide
+theorem cond_cpp_9_1_1_2026 : contribCondHolds rule_CPP_9_1_1 case_y2026 = true := by decide
+theorem cond_cpp_9_1_2_2023 : contribCondHolds rule_CPP_9_1_2 case_y2023 = false := by decide
+theorem cond_cpp_9_1_2_2024 : contribCondHolds rule_CPP_9_1_2 case_y2024 = true := by decide
+theorem cond_cpp_9_1_2_2026 : contribCondHolds rule_CPP_9_1_2 case_y2026 = true := by decide
+theorem cond_cpp_10_1_resident : contribCondHolds rule_CPP_10_1 case_cpp_10_resident = true := by decide
+theorem cond_cpp_10_1_nonresident : contribCondHolds rule_CPP_10_1 case_cpp_10_nonresident = false := by decide
+theorem cond_cpp_10_1_no_earnings : contribCondHolds rule_CPP_10_1 case_cpp_10_no_earnings = false := by decide
+theorem cond_cpp_10_1_1_2018 : contribCondHolds rule_CPP_10_1_1 case_cpp_10_2018 = false := by decide
+theorem cond_cpp_10_1_1_2019 : contribCondHolds rule_CPP_10_1_1 case_cpp_10_2019 = true := by decide
+theorem cond_cpp_10_1_1_2026 : contribCondHolds rule_CPP_10_1_1 case_cpp_10_2026 = true := by decide
+theorem cond_cpp_10_1_1_2019_nonresident : contribCondHolds rule_CPP_10_1_1 case_cpp_10_2019_nonresident = false := by decide
+theorem cond_cpp_10_1_1_2019_no_earnings : contribCondHolds rule_CPP_10_1_1 case_cpp_10_2019_no_earnings = false := by decide
+theorem cond_cpp_10_1_2_2023 : contribCondHolds rule_CPP_10_1_2 case_cpp_10_2023 = false := by decide
+theorem cond_cpp_10_1_2_2024 : contribCondHolds rule_CPP_10_1_2 case_cpp_10_2024 = true := by decide
+theorem cond_cpp_10_1_2_2026 : contribCondHolds rule_CPP_10_1_2 case_cpp_10_2026 = true := by decide
+theorem cond_cpp_10_1_2_2024_nonresident : contribCondHolds rule_CPP_10_1_2 case_cpp_10_2024_nonresident = false := by decide
+theorem cond_cpp_11_6_both : contribCondHolds rule_CPP_11_6 case_cpp_11_6_both = true := by decide
+theorem cond_cpp_11_6_existence_only : contribCondHolds rule_CPP_11_6 case_cpp_11_6_existence_only = false := by decide
+theorem cond_cpp_11_6_maintenance_only : contribCondHolds rule_CPP_11_6 case_cpp_11_6_maintenance_only = false := by decide
+theorem cond_cpp_13_3_1_2018 : contribCondHolds rule_CPP_13_3_1 case_cpp_13_2018 = false := by decide
+theorem cond_cpp_13_3_1_2019 : contribCondHolds rule_CPP_13_3_1 case_cpp_13_2019 = true := by decide
+theorem cond_cpp_13_3_1_2026 : contribCondHolds rule_CPP_13_3_1 case_cpp_13_2026 = true := by decide
+theorem cond_cpp_13_3_1_2019_no_election : contribCondHolds rule_CPP_13_3_1 case_y2019 = false := by decide
+theorem cond_cpp_13_3_2_2023 : contribCondHolds rule_CPP_13_3_2 case_cpp_13_2023 = false := by decide
+theorem cond_cpp_13_3_2_2024 : contribCondHolds rule_CPP_13_3_2 case_cpp_13_2024 = true := by decide
+theorem cond_cpp_13_3_2_2026 : contribCondHolds rule_CPP_13_3_2 case_cpp_13_2026 = true := by decide
+theorem cond_cpp_13_3_2_2024_no_election : contribCondHolds rule_CPP_13_3_2 case_y2024 = false := by decide
+theorem cond_cpp_14_all : contribCondHolds rule_CPP_14 case_cpp_14_all = true := by decide
+theorem cond_cpp_14_not_indian : contribCondHolds rule_CPP_14 case_cpp_14_not_indian = false := by decide
+theorem cond_cpp_14_no_extent : contribCondHolds rule_CPP_14 case_cpp_14_no_extent = false := by decide
+theorem cond_cpp_14_no_prescribed : contribCondHolds rule_CPP_14 case_cpp_14_no_prescribed = false := by decide
+theorem cond_cpp_18_1_1a_2023 : contribCondHolds rule_CPP_18_1_1A case_y2023 = false := by decide
+theorem cond_cpp_18_1_1a_2024 : contribCondHolds rule_CPP_18_1_1A case_y2024 = true := by decide
+theorem cond_cpp_18_1_1a_2025 : contribCondHolds rule_CPP_18_1_1A case_y2025 = false := by decide
+theorem cond_cpp_18_1_1a_year0 : contribCondHolds rule_CPP_18_1_1A case_bare = false := by decide
+theorem cond_cpp_18_1_1b_2024 : contribCondHolds rule_CPP_18_1_1B case_y2024 = false := by decide
+theorem cond_cpp_18_1_1b_2025 : contribCondHolds rule_CPP_18_1_1B case_y2025 = true := by decide
+theorem cond_cpp_18_1_1b_2026 : contribCondHolds rule_CPP_18_1_1B case_y2026 = true := by decide
+theorem cond_cpp_20_2_1997 : contribCondHolds rule_CPP_20_2 case_y1997 = false := by decide
+theorem cond_cpp_20_2_1998 : contribCondHolds rule_CPP_20_2 case_y1998 = true := by decide
+theorem cond_cpp_20_2_2026 : contribCondHolds rule_CPP_20_2 case_y2026 = true := by decide
+theorem cond_cpp_20_2_year0 : contribCondHolds rule_CPP_20_2 case_bare = false := by decide
+theorem cond_cpp_21_01_1_2016 : contribCondHolds rule_CPP_21_01_1 case_cpp_21_2016 = true := by decide
+theorem cond_cpp_21_01_1_2015 : contribCondHolds rule_CPP_21_01_1 case_cpp_21_2015 = false := by decide
+theorem cond_cpp_21_01_1_2026 : contribCondHolds rule_CPP_21_01_1 case_cpp_21_2026 = true := by decide
+theorem cond_cpp_21_01_1_no_error : contribCondHolds rule_CPP_21_01_1 case_cpp_21_no_error = false := by decide
+theorem cond_cpp_21_01_1_no_election : contribCondHolds rule_CPP_21_01_1 case_cpp_21_no_election = false := by decide
+theorem cond_cpp_21_01_1_no_repayment : contribCondHolds rule_CPP_21_01_1 case_cpp_21_no_repayment = false := by decide
+theorem cond_cpp_21_01_1_return_filed : contribCondHolds rule_CPP_21_01_1 case_cpp_21_return_filed = false := by decide
+theorem cond_cpp_21_01_1_no_minister : contribCondHolds rule_CPP_21_01_1 case_cpp_21_no_minister = false := by decide
+theorem cond_cpp_21_01_1_year0 : contribCondHolds rule_CPP_21_01_1 case_cpp_21_year0 = false := by decide
+theorem cond_cpp_27_2_1_sent : contribCondHolds rule_CPP_27_2_1 case_cpp_27_2_sent = true := by decide
+theorem cond_cpp_27_2_1_not_sent : contribCondHolds rule_CPP_27_2_1 case_bare = false := by decide
 
 end CaLaw.Rules.CppContributions
 

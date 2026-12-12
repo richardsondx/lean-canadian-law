@@ -24,7 +24,12 @@
   "defLinks": [
    "ITA-248-PROP",
    "ITA-54-POD"
-  ]
+  ],
+  "capGainCond": {
+   "not": {
+    "fact": "expresslyOtherwiseProvided"
+   }
+  }
  },
  {
   "id": "ITA-248-PROP",
@@ -40,7 +45,26 @@
   "quote": "property means property of any kind whatever whether real or personal, immovable or movable, tangible or intangible, or corporeal or incorporeal and, without restricting the generality of the foregoing, includes",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "capGainCond": {
+   "or": [
+    {
+     "fact": "isNonMoneyProperty"
+    },
+    {
+     "and": [
+      {
+       "fact": "isMoney"
+      },
+      {
+       "not": {
+        "fact": "contraryIntentionEvident"
+       }
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-248-CG",
@@ -216,7 +240,26 @@
   "quote": "Except as specifically otherwise provided, where an amount or a number is required under this Act to be determined or calculated by or in accordance with an algebraic formula, if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "not": {
+        "fact": "specificallyOtherwiseProvided"
+       }
+      },
+      {
+       "fact": "determinedByAlgebraicFormula"
+      }
+     ]
+    },
+    {
+     "fact": "formulaResultWouldBeNegative"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-54-ACB",
@@ -250,7 +293,12 @@
   "amounts": [],
   "defLinks": [
    "ITA-248-PROP"
-  ]
+  ],
+  "capGainCond": {
+   "not": {
+    "fact": "otherwiseProvided"
+   }
+  }
  },
  {
   "id": "ITA-54-CP",
@@ -304,7 +352,38 @@
   "defLinks": [
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "and": [
+          {
+           "fact": "ownedByTaxpayer"
+          },
+          {
+           "fact": "usedPrimarilyForPersonalUseOfListedPersons"
+          }
+         ]
+        },
+        {
+         "fact": "isDebtFromPersonalUsePropertyDisposition"
+        }
+       ]
+      },
+      {
+       "fact": "isOptionToAcquirePersonalUseProperty"
+      }
+     ]
+    },
+    {
+     "fact": "isPartnershipPropertyUsedPrimarilyForPersonalUse"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-54-PR",
@@ -372,7 +451,73 @@
   ],
   "defLinks": [
    "ITA-248-PROP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "qualifyingHousingPropertyOwnedInYear"
+      },
+      {
+       "or": [
+        {
+         "and": [
+          {
+           "fact": "isIndividualOtherThanPersonalTrust"
+          },
+          {
+           "fact": "designatedByIndividualWithoutFamilyConflict"
+          }
+         ]
+        },
+        {
+         "and": [
+          {
+           "fact": "isPersonalTrust"
+          },
+          {
+           "fact": "meetsTrustDesignationRulesS54_c1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "fact": "ordinarilyInhabitedUnderParaAOrA1"
+      },
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "or": [
+            {
+             "fact": "isPersonalTrust"
+            },
+            {
+             "fact": "isIndividualOtherThanTrust"
+            }
+           ]
+          },
+          {
+           "fact": "hasActiveS45_2OrS45_3Election"
+          }
+         ]
+        },
+        {
+         "prBelow": 4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-54-POD",
@@ -398,7 +543,35 @@
   "amounts": [],
   "defLinks": [
    "ITA-248-PROP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isEnumeratedProceedsOfDispositionItem"
+      },
+      {
+       "not": {
+        "and": [
+         {
+          "fact": "isDamageCompensationOrInsurance"
+         },
+         {
+          "fact": "expendedOnRepairWithinReasonableTime"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "excludedAsDeemedDividendUnderParaJOrK"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-54-SL",
@@ -451,7 +624,33 @@
    "ITA-248-PROP",
    "ITA-248-DISP",
    "ITA-40-1B"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "hasLossFromDisposition"
+        },
+        {
+         "subDaysLe": 30
+        }
+       ]
+      },
+      {
+       "fact": "substitutedPropertyHeldAtEndOfPeriod"
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "superficialLossExceptionApplies"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-54.1-1",
@@ -480,7 +679,31 @@
   "defLinks": [
    "ITA-54-PR",
    "ITA-54.1-2"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "notOrdinarilyInhabitedDueToEmploymentRelocation"
+      },
+      {
+       "fact": "employerUnrelatedToTaxpayerAndSpouse"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "fact": "subsequentlyOrdinarilyInhabitedBeforeYearAfterTermination"
+      },
+      {
+       "fact": "taxpayerDiesDuringEmployment"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-54.1-2",
@@ -488,7 +711,7 @@
   "section": "54.1",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "In s. 54.1, “property”, in relation to a taxpayer, means a housing unit (a) owned by the taxpayer, (b) in which the taxpayer has a leasehold interest, or (c) in respect of which the taxpayer owned a co-operative housing corporation share acquired for the sole purpose of acquiring the right to inhabit it, whether jointly or otherwise in the year, that at all times was at least 40 kilometres farther from the new place of employment of the taxpayer or the spouse or common-law partner than the taxpayer's subsequent place or places of residence.",
+  "statement": "In s. 54.1, “property”, in relation to a taxpayer, means a housing unit (a) owned by the taxpayer, (b) in which the taxpayer has a leasehold interest, or (c) in respect of which the taxpayer owned a co-operative housing corporation share acquired for the sole purpose of acquiring the right to inhabit it, whether jointly or otherwise in the year, that at all times was at least 40 kilometres farther from the new place of employment of the taxpayer or the spouse or common-law partner than the taxpayer's subsequent place or places of residence. Bilingual divergence (R. v. Daoust escalation): EN compares the housing unit's distance to the new workplace against the subsequent residence's distance to the new workplace, whereas official FR I-3.3.xml states \"était plus éloigné d’au moins 40 kilomètres de son nouveau lieu d’emploi ou de celui de son époux ou conjoint de fait que de son ou ses lieux ultérieurs de résidence\" (comparing distance from the housing unit to the new workplace vs. to the subsequent residence).",
   "conditions": [
    "the housing unit was at all times at least 40 kilometres farther from the new place of employment than the subsequent residence"
   ],
@@ -502,7 +725,17 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "capGainCond": {
+   "and": [
+    {
+     "fact": "qualifyingHousingPropertyOwnedInYear"
+    },
+    {
+     "kmGe": 40
+    }
+   ]
+  }
  },
  {
   "id": "ITA-38-AF",
@@ -581,7 +814,45 @@
   "defLinks": [
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "fact": "giftOfListedSecurityToQualifiedDonee"
+      },
+      {
+       "fact": "estateS70GiftOfListedSecurityToQualifiedDonee"
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "exchangeOfConvertibleShareForListedSecurity"
+          },
+          {
+           "fact": "receivedNoOtherConsiderationOnExchange"
+          }
+         ]
+        },
+        {
+         "fact": "giftsExchangedSecurityToQualifiedDonee"
+        }
+       ]
+      },
+      {
+       "giftDaysLe": 30
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-38-A2",
@@ -601,7 +872,40 @@
   "defLinks": [
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "isQualifiedDonee"
+        },
+        {
+         "not": {
+          "fact": "isPrivateFoundation"
+         }
+        }
+       ]
+      },
+      {
+       "fact": "isEcologicalGiftProperty"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "fact": "isDirectGiftDisposition"
+      },
+      {
+       "fact": "isEstateS70GiftUnderS118_1_5_1"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-38-A3",
@@ -655,7 +959,26 @@
   "defLinks": [
    "ITA-54-ACB",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isPartnershipInterest"
+      },
+      {
+       "not": {
+        "fact": "isPrescribedPartnershipInterest"
+       }
+      }
+     ]
+    },
+    {
+     "fact": "wouldBeS38_a1_iiiExchangeIfShare"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-38-B",
@@ -739,7 +1062,26 @@
    "ITA-40-1A",
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "gainDeterminedUnderSubdivisionC"
+      },
+      {
+       "fact": "notIncludedInIncomeUnderS3WithoutCapitalGainExclusion"
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "isExcludedPropertyUnderS39_1_a"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-1B",
@@ -761,7 +1103,35 @@
    "ITA-40-1B",
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "lossDeterminedUnderSubdivisionC"
+        },
+        {
+         "fact": "notDeductibleInIncomeUnderS3WithoutAbilExclusion"
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "isDepreciableProperty"
+       }
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "isExcludedPropertyUnderS39_1_b"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-1C",
@@ -794,7 +1164,54 @@
    "ITA-54-ACB",
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "hasCapitalLossFromPost1977Disposition"
+      },
+      {
+       "or": [
+        {
+         "fact": "s50_1Applies"
+        },
+        {
+         "fact": "disposedAtArmsLength"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "fact": "isSmallBusinessCorpShare"
+      },
+      {
+       "and": [
+        {
+         "fact": "isQualifyingCcpcDebt"
+        },
+        {
+         "not": {
+          "and": [
+           {
+            "fact": "taxpayerIsCorporation"
+           },
+           {
+            "fact": "debtorCorpNonArmsLength"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-1.1B",
@@ -860,7 +1277,24 @@
    "ITA-39-1A",
    "ITA-257",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isIndividualOtherThanTrust"
+      },
+      {
+       "fact": "fromPost1971ForeignCurrencyFluctuation"
+      }
+     ]
+    },
+    {
+     "fact": "wouldOtherwiseBeS39_1CapitalGainOrLoss"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-39-1.1C",
@@ -911,7 +1345,24 @@
    "ITA-39-1B",
    "ITA-257",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isIndividualOtherThanTrust"
+      },
+      {
+       "fact": "fromPost1971ForeignCurrencyFluctuation"
+      }
+     ]
+    },
+    {
+     "fact": "wouldOtherwiseBeS39_1CapitalGainOrLoss"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-1A",
@@ -964,7 +1415,33 @@
    "ITA-54-ACB",
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "expresslyOtherwiseProvidedInPartI"
+     }
+    },
+    {
+     "or": [
+      {
+       "fact": "disposedInTaxationYear"
+      },
+      {
+       "and": [
+        {
+         "fact": "disposedBeforeTaxationYear"
+        },
+        {
+         "fact": "claimedPriorYearS40_1_a_iiiReserve"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-1A3",
@@ -1039,7 +1516,40 @@
    "ITA-54-POD",
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "fact": "proceedsPayableAfterYearEnd"
+    },
+    {
+     "or": [
+      {
+       "and": [
+        {
+         "fact": "isIndividualOtherThanTrust"
+        },
+        {
+         "fact": "claimedInPrescribedFormWithReturn"
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "not": {
+          "fact": "isIndividualOtherThanTrust"
+         }
+        },
+        {
+         "fact": "claimedInReturn"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-1B",
@@ -1077,7 +1587,19 @@
    "ITA-54-ACB",
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "expresslyOtherwiseProvidedInPartI"
+     }
+    },
+    {
+     "fact": "disposedInTaxationYear"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-1.1",
@@ -1146,7 +1668,38 @@
    "ITA-248-PROP",
    "ITA-248-DISP",
    "ITA-40-1A"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "disposedToTaxpayersChild"
+      },
+      {
+       "fact": "childResidentInCanadaBeforeDisposition"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "fact": "isCanadianFarmOrFishingLandOrDepreciableProperty"
+        },
+        {
+         "fact": "isFamilyFarmOrFishingCorpShareOrPartnershipInterest"
+        }
+       ]
+      },
+      {
+       "fact": "isQualifiedSmallBusinessCorpShare"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-2A",
@@ -1182,7 +1735,45 @@
   "defLinks": [
    "ITA-40-1A",
    "ITA-248-PROP"
-  ]
+  ],
+  "capGainCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "or": [
+          {
+           "fact": "nonResidentOrTaxExemptAtYearEndOrNextYear"
+          },
+          {
+           "fact": "purchaserCorpControlledByTaxpayer"
+          }
+         ]
+        },
+        {
+         "fact": "purchaserCorpUnderCommonControl"
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "fact": "taxpayerIsCorporation"
+        },
+        {
+         "fact": "purchaserCorpControlsTaxpayer"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "fact": "purchaserPartnershipWhereTaxpayerMajorityInterestPartner"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-2B",
@@ -1254,7 +1845,17 @@
    "ITA-257",
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "fact": "taxpayerIsIndividual"
+    },
+    {
+     "fact": "wasPrincipalResidenceAfterAcquisitionDate"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-2C",
@@ -1320,7 +1921,24 @@
    "ITA-40-1A",
    "ITA-248-DISP",
    "ITA-248-PROP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "taxpayerIsIndividual"
+      },
+      {
+       "fact": "isFarmLandIncludingPrincipalResidence"
+      }
+     ]
+    },
+    {
+     "fact": "electedS40_2_c_iiInPrescribedManner"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-40-2G",
@@ -1361,7 +1979,102 @@
    "ITA-40-1B",
    "ITA-248-PROP",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "hasLossFromDisposition"
+      },
+      {
+       "not": {
+        "fact": "isForeignAffiliateExcludedPropertyForSurplus"
+       }
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "or": [
+          {
+           "or": [
+            {
+             "fact": "isSuperficialLoss"
+            },
+            {
+             "and": [
+              {
+               "fact": "isLossOnDebtOrRightToReceiveAmount"
+              },
+              {
+               "not": {
+                "fact": "debtAcquiredForNonExemptIncomeOrArmsLengthCapitalSale"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "and": [
+            {
+             "and": [
+              {
+               "fact": "isPersonalUseProperty"
+              },
+              {
+               "not": {
+                "fact": "isListedPersonalProperty"
+               }
+              }
+             ]
+            },
+            {
+             "not": {
+              "fact": "isS50_2Debt"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fact": "disposedToRegisteredPlanTrustWhereTaxpayerBeneficiary"
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "fact": "disposedToRrspTrust"
+        },
+        {
+         "or": [
+          {
+           "fact": "taxpayerOrSpouseIsRrspAnnuitant"
+          },
+          {
+           "and": [
+            {
+             "fact": "becomesRrspAnnuitantAfterYearEnd"
+            },
+            {
+             "rrspDaysLe": 60
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-41-1",
@@ -1458,7 +2171,38 @@
    "ITA-40-1A",
    "ITA-40-1B",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "or": [
+          {
+           "lppPriorLe": 7
+          },
+          {
+           "lppSubLe": 3
+          }
+         ]
+        },
+        {
+         "fact": "lppLossNotPreviouslyDeducted"
+        }
+       ]
+      },
+      {
+       "fact": "earlierLppLossesDeductedFirst"
+      }
+     ]
+    },
+    {
+     "fact": "lppClaimWithinParaANetGain"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-41-3",
@@ -1531,7 +2275,19 @@
    "ITA-46-5",
    "ITA-54-ACB",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "fact": "disposedOfPersonalUseProperty"
+    },
+    {
+     "not": {
+      "fact": "isExcludedPropertyDisposedInGiftCircumstances"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-46-1B",
@@ -1576,7 +2332,19 @@
    "ITA-46-5",
    "ITA-54-POD",
    "ITA-248-DISP"
-  ]
+  ],
+  "capGainCond": {
+   "and": [
+    {
+     "fact": "disposedOfPersonalUseProperty"
+    },
+    {
+     "not": {
+      "fact": "isExcludedPropertyDisposedInGiftCircumstances"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-46-5",

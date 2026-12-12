@@ -70,7 +70,8 @@ def rule_OAS_2_CLP : Rule :=
     quote := "common-law partner , in relation to an individual, means a person who is cohabiting with the individual in a conjugal relationship at the relevant time, having so cohabited with the individual for a continuous period of at least one year.",
     formula := none,
     amounts := [("minimum continuous cohabitation, in years", ⟨1, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    oasAllowCond := some (.and (.hasFact .cohabitingInConjugalRelationship) (.cohabitationMonthsAtLeast 12)) }
 
 def rule_OAS_2_CPI : Rule :=
   { id := "OAS-2-CPI",
@@ -98,7 +99,8 @@ def rule_OAS_2_FAQ : Rule :=
     quote := "first adjustment quarter , in relation to a payment quarter, means, (a) if the payment quarter commences on the first day of April in a payment period, the period of three months commencing on the first day of November immediately before that first day of April",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-PQ", "OAS-2-PP"] }
+    defLinks := ["OAS-2-PQ", "OAS-2-PP"],
+    oasAllowCond := some (.paymentQuarterIsSpecified) }
 
 def rule_OAS_2_SAQ : Rule :=
   { id := "OAS-2-SAQ",
@@ -112,7 +114,8 @@ def rule_OAS_2_SAQ : Rule :=
     quote := "second adjustment quarter , in relation to a payment quarter, means, (a) if the payment quarter commences on the first day of April in a payment period, the period of three months commencing on the first day of August immediately before that first day of April",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-PQ", "OAS-2-PP"] }
+    defLinks := ["OAS-2-PQ", "OAS-2-PP"],
+    oasAllowCond := some (.paymentQuarterIsSpecified) }
 
 def rule_OAS_2_INC : Rule :=
   { id := "OAS-2-INC",
@@ -128,7 +131,8 @@ def rule_OAS_2_INC : Rule :=
     quote := "income of a person for a calendar year means the person’s income for the year, computed in accordance with the Income Tax Act , except that",
     formula := none,
     amounts := [("employment deduction cap for months before July 2008, in dollars", ⟨500, 1⟩), ("fraction of employment income in (a)(i)(A)", ⟨1, 5⟩), ("employment deduction cap for months after June 2008 and before July 2020, in dollars", ⟨3500, 1⟩), ("combined-amount deduction tier for months after June 2020, in dollars", ⟨5000, 1⟩), ("fraction of the excess over $5,000 in (b.1)(ii)", ⟨1, 2⟩), ("multiplier of the unused s. 121 credit in paragraph (d)", ⟨3, 1⟩)],
-    defLinks := ["OAS-2-INC-B1"] }
+    defLinks := ["OAS-2-INC-B1"],
+    oasAllowCond := some (.and (.and (.hasFact .computedUnderIta) (.hasFact .adjustedByS2IncomeParagraphs)) (.hasFact .paraCDeductionsLimitedToIncludedAmounts)) }
 
 def rule_OAS_2_INC_B1 : Rule :=
   { id := "OAS-2-INC-B1",
@@ -142,7 +146,8 @@ def rule_OAS_2_INC_B1 : Rule :=
     quote := "(b.1) for the purpose of determining benefits payable in respect of any month after June 2020, there shall be deducted from a person’s combined amount",
     formula := some (Expr.add (Expr.lesser (Expr.lit ⟨5000, 1⟩) (Expr.add (Expr.var "empRed") (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.var "seRed")))) (Expr.lesser (Expr.lit ⟨5000, 1⟩) (Expr.rate ⟨1, 2⟩ (Expr.excess (Expr.add (Expr.var "empRed") (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.var "seRed"))) (Expr.lit ⟨5000, 1⟩))))),
     amounts := [("deduction tier, in dollars", ⟨5000, 1⟩), ("fraction of the excess over $5,000", ⟨1, 2⟩)],
-    defLinks := [] }
+    defLinks := [],
+    oasAllowCond := some (.yyyymmAfter 202006) }
 
 def rule_OAS_2_PP : Rule :=
   { id := "OAS-2-PP",
@@ -212,7 +217,8 @@ def rule_OAS_2_SQF : Rule :=
     quote := "special qualifying factor of a person for a month before April 1996 means one and for a month after March 1996 means (a) one, where the person is not a specially qualified individual, and (b) where the person is a specially qualified individual, the fraction of which",
     formula := none,
     amounts := [("denominator of the fraction", ⟨10, 1⟩), ("age after which residence counts, in years", ⟨18, 1⟩)],
-    defLinks := ["OAS-2-SQI"] }
+    defLinks := ["OAS-2-SQI"],
+    oasAllowCond := some (.and (.yyyymmAfter 199603) (.hasFact .isSpeciallyQualifiedIndividual)) }
 
 def rule_OAS_2_SQI : Rule :=
   { id := "OAS-2-SQI",
@@ -226,7 +232,8 @@ def rule_OAS_2_SQI : Rule :=
     quote := "specially qualified individual means a person who has not resided in Canada after attaining eighteen years of age for an aggregate period of ten or more years other than such a person to whom a pension or allowance was payable",
     formula := none,
     amounts := [("minimum aggregate residence, in years", ⟨10, 1⟩), ("age after which residence counts, in years", ⟨18, 1⟩)],
-    defLinks := ["OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-ALLOW"],
+    oasAllowCond := some (.and (.and (.canadaResYearsBelow 10) (.not (.hasFact .pensionOrAllowancePayableByMarch1996))) (.not (.and (.hasFact .pensionOrAllowancePayableByJan2001) (.hasFact .residedInCanadaAsCitizenOrPrBefore19960307)))) }
 
 def rule_OAS_2_SUPP : Rule :=
   { id := "OAS-2-SUPP",
@@ -270,7 +277,8 @@ def rule_OAS_19_1 : Rule :=
     quote := "an allowance may be paid to the spouse, common-law partner or former common-law partner of a pensioner for a month in a payment period if",
     formula := none,
     amounts := [("minimum age in paragraph (b), in years", ⟨60, 1⟩), ("age at which eligibility ends in paragraph (b), in years", ⟨65, 1⟩), ("age after which residence counts in paragraph (c), in years", ⟨18, 1⟩), ("minimum aggregate residence in paragraph (c), in years", ⟨10, 1⟩), ("aggregate residence below which residence on the day before approval is required, in years", ⟨20, 1⟩), ("maximum months between the separation and the month, in paragraphs (a) and (a.1)", ⟨3, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-PP"],
+    oasAllowCond := some (.and (.and (.and (.or (.or (.and (.hasFact .isSpouseOfPensioner) (.or (.not (.hasFact .separatedFromPensioner)) (.and (.separationDateAfter 19990630) (.monthsSinceSeparationAtMost 3)))) (.hasFact .isCommonLawPartnerOfPensioner)) (.and (.and (.and (.hasFact .isFormerCommonLawPartnerOfPensioner) (.hasFact .separatedFromPensioner)) (.separationDateAfter 19990630)) (.monthsSinceSeparationAtMost 3))) (.ageInRange 60 65)) (.canadaResYearsAtLeast 10)) (.or (.canadaResYearsAtLeast 20) (.hasFact .residentInCanadaDayBeforeApproval))) }
 
 def rule_OAS_19_1_1 : Rule :=
   { id := "OAS-19-1.1",
@@ -286,7 +294,8 @@ def rule_OAS_19_1_1 : Rule :=
     quote := "For the purposes of subsection (1), common-law partners do not become former common-law partners if the sole reason for their separation is that one of the partners is an incarcerated person described in subsection 5(3) or paragraph 19(6)(f).",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-CLP"] }
+    defLinks := ["OAS-2-CLP"],
+    oasAllowCond := some (.hasFact .soleReasonForSeparationIsIncarcerationS5_3Or19_6_f) }
 
 def rule_OAS_19_1_2 : Rule :=
   { id := "OAS-19-1.2",
@@ -302,7 +311,8 @@ def rule_OAS_19_1_2 : Rule :=
     quote := "For the purposes of paragraph (1)(a), a spouse is not considered to be separated from the pensioner if the sole reason for the separation is that the pensioner is an incarcerated person described in subsection 5(3).",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-PENS"] }
+    defLinks := ["OAS-2-PENS"],
+    oasAllowCond := some (.hasFact .soleReasonForSeparationIsPensionerIncarceratedS5_3) }
 
 def rule_OAS_19_2 : Rule :=
   { id := "OAS-19-2",
@@ -318,7 +328,8 @@ def rule_OAS_19_2 : Rule :=
     quote := "A person is eligible for an allowance under this section only if (a) on the day preceding the day on which that person’s application for an allowance is approved that person is a Canadian citizen or, if not, is legally resident in Canada; or",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-ALLOW"],
+    oasAllowCond := some (.or (.hasFact .citizenOrLegallyResidentDayBeforeApproval) (.hasFact .citizenOrLegallyResidentDayBeforeCeasingResidence)) }
 
 def rule_OAS_19_3 : Rule :=
   { id := "OAS-19-3",
@@ -348,7 +359,8 @@ def rule_OAS_19_4 : Rule :=
     quote := "no allowance may be paid under this section to the spouse or common-law partner of a pensioner in any payment period unless a joint application of the pensioner and the spouse or common-law partner, or an application described in section 30, has been made for payment of an allowance in respect of that payment period and payment of the allowance has been approved under this Part",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-PP"],
+    oasAllowCond := some (.not (.and (.hasFact .jointAppOrS30AppMadeForPaymentPeriod) (.hasFact .paymentApprovedUnderPartIII))) }
 
 def rule_OAS_19_4_01 : Rule :=
   { id := "OAS-19-4.01",
@@ -364,7 +376,8 @@ def rule_OAS_19_4_01 : Rule :=
     quote := "If the pensioner is an incarcerated person described in subsection 5(3), their spouse or common-law partner may apply for an allowance individually",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-PENS", "OAS-2-CLP", "OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-PENS", "OAS-2-CLP", "OAS-2-ALLOW"],
+    oasAllowCond := some (.hasFact .pensionerIsIncarceratedS5_3) }
 
 def rule_OAS_19_4_1 : Rule :=
   { id := "OAS-19-4.1",
@@ -380,7 +393,8 @@ def rule_OAS_19_4_1 : Rule :=
     quote := "The Minister may waive the requirement referred to in subsection (4) for an application for payment of an allowance for any month or months in a payment period if an application for payment of an allowance has been made in respect of any payment period before that payment period.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PP"],
+    oasAllowCond := some (.hasFact .appMadeForEarlierPaymentPeriod) }
 
 def rule_OAS_19_4_2 : Rule :=
   { id := "OAS-19-4.2",
@@ -394,7 +408,8 @@ def rule_OAS_19_4_2 : Rule :=
     quote := "the Minister shall, not later than fifteen days before that subsequent month or the first of those subsequent months, notify the spouse or common-law partner in writing that an application is required",
     formula := none,
     amounts := [("minimum notice before the subsequent month, in days", ⟨15, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PP"],
+    oasAllowCond := some (.and (.hasFact .requirementWaivedUnderS19_4_1) (.hasFact .appRequiredForSubsequentMonthsInPeriod)) }
 
 def rule_OAS_19_4_3A : Rule :=
   { id := "OAS-19-4.3A",
@@ -410,7 +425,8 @@ def rule_OAS_19_4_3A : Rule :=
     quote := "the Minister may require that an application referred to in subsection (4) be made for payment of an allowance for that month or for any of those months",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-ALLOW"],
+    oasAllowCond := some (.hasFact .requirementWaivedUnderS19_4_1) }
 
 def rule_OAS_19_4_3B : Rule :=
   { id := "OAS-19-4.3B",
@@ -424,7 +440,8 @@ def rule_OAS_19_4_3B : Rule :=
     quote := "the Minister shall, not later than fifteen days before that month or the first of those months, notify the spouse or common-law partner in writing that an application is required",
     formula := none,
     amounts := [("minimum notice before the month, in days", ⟨15, 1⟩)],
-    defLinks := ["OAS-2-CLP"] }
+    defLinks := ["OAS-2-CLP"],
+    oasAllowCond := some (.hasFact .ministerRequiredAppUnderS19_4_3) }
 
 def rule_OAS_19_5 : Rule :=
   { id := "OAS-19-5",
@@ -438,7 +455,8 @@ def rule_OAS_19_5 : Rule :=
     quote := "An allowance under this section ceases to be payable on the expiration of the month in which the spouse, common-law partner or former common-law partner in respect of whom it is paid dies, becomes the spouse or common-law partner of another person, or no longer meets the conditions set out in subsection (1).",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP"],
+    oasAllowCond := some (.or (.or (.hasFact .personDied) (.hasFact .becameSpouseOrPartnerOfAnother)) (.not (.hasFact .meetsS19_1Conditions))) }
 
 def rule_OAS_19_6_a : Rule :=
   { id := "OAS-19-6-a",
@@ -452,7 +470,8 @@ def rule_OAS_19_6_a : Rule :=
     quote := "(a) any month that is more than 11 months before the month in which the application is received or is deemed to have been made or in which the requirement for an application has been waived, as the case may be;",
     formula := none,
     amounts := [("maximum retroactivity, in months", ⟨11, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"],
+    oasAllowCond := some (.monthsBeforeAppOrWaiverAbove 11) }
 
 def rule_OAS_19_6_b : Rule :=
   { id := "OAS-19-6-b",
@@ -466,7 +485,8 @@ def rule_OAS_19_6_b : Rule :=
     quote := "(b) any month for which no supplement may be paid to the pensioner;",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-SUPP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-SUPP"],
+    oasAllowCond := some (.not (.hasFact .supplementPayableToPensionerForMonth)) }
 
 def rule_OAS_19_6_c : Rule :=
   { id := "OAS-19-6-c",
@@ -480,7 +500,8 @@ def rule_OAS_19_6_c : Rule :=
     quote := "(c) any month throughout which the spouse or common-law partner is absent from Canada, having left Canada either before or after becoming entitled to an allowance under this Part and having remained outside Canada before that month for six consecutive months, exclusive of the month in which he left Canada;",
     formula := none,
     amounts := [("consecutive months outside Canada", ⟨6, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"],
+    oasAllowCond := some (.and (.hasFact .absentFromCanadaThroughoutMonth) (.consecutiveAbsenceMonthsAtLeast 6)) }
 
 def rule_OAS_19_6_d : Rule :=
   { id := "OAS-19-6-d",
@@ -494,7 +515,8 @@ def rule_OAS_19_6_d : Rule :=
     quote := "(d) any month during which the spouse or common-law partner is a person in respect of whom an undertaking by a sponsor is in effect as provided under the Immigration and Refugee Protection Act ;",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"],
+    oasAllowCond := some (.hasFact .irpaSponsorUndertakingInEffect) }
 
 def rule_OAS_19_6_e : Rule :=
   { id := "OAS-19-6-e",
@@ -510,7 +532,8 @@ def rule_OAS_19_6_e : Rule :=
     quote := "(e) in the case of a common-law partner who was not a spouse immediately before the coming into force of this paragraph (“spouse” having in this paragraph the meaning that it had immediately before that coming into force), notwithstanding subsection 23(2), any month before the month in which this paragraph comes into force; or",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"],
+    oasAllowCond := some (.and (.hasFact .commonLawPartnerNotFormerSpouseBeforeS19_6_e) (.hasFact .monthBeforeS19_6_eInForce)) }
 
 def rule_OAS_19_6_f : Rule :=
   { id := "OAS-19-6-f",
@@ -524,7 +547,8 @@ def rule_OAS_19_6_f : Rule :=
     quote := "(f) any period of incarceration — exclusive of the first month of that period — during which the spouse or common-law partner is subject to a sentence of imprisonment",
     formula := none,
     amounts := [("sentence length a provincial sentence must exceed, in days", ⟨90, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PENS", "OAS-2-CLP"],
+    oasAllowCond := some (.and (.not (.hasFact .firstMonthOfIncarceration)) (.or (.hasFact .incarceratedInPenitentiary) (.and (.prisonSentenceDaysAbove 90) (.hasFact .incarceratedInProvincialPrisonWithDesdS41Agreement)))) }
 
 def rule_OAS_19_6_1 : Rule :=
   { id := "OAS-19-6.1",
@@ -540,7 +564,8 @@ def rule_OAS_19_6_1 : Rule :=
     quote := "Paragraph (6)(b) does not apply to a spouse or common-law partner of a pensioner in respect of a month for which a supplement would be payable to the pensioner if (a) the special qualifying factor of that pensioner for that month were equal to one; or (b) the pensioner were not precluded from receiving a supplement by virtue of the application of subsection 5(3).",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-CLP", "OAS-2-PENS", "OAS-2-SUPP", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-CLP", "OAS-2-PENS", "OAS-2-SUPP", "OAS-2-SQF"],
+    oasAllowCond := some (.or (.hasFact .supplementPayableIfSqfWereOne) (.hasFact .supplementPayableAbsentS5_3Preclusion)) }
 
 def rule_OAS_19_6_2 : Rule :=
   { id := "OAS-19-6.2",
@@ -556,7 +581,8 @@ def rule_OAS_19_6_2 : Rule :=
     quote := "Paragraph (6)(d) does not apply to a spouse or common-law partner (a) who was qualified to receive an allowance immediately before the day on which this paragraph comes into force, whether or not they had applied for it; or (b) if an event as provided by the regulations has occurred.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-CLP", "OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-CLP", "OAS-2-ALLOW"],
+    oasAllowCond := some (.or (.hasFact .qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce) (.hasFact .prescribedEventUnderRegsOccurred)) }
 
 def rule_OAS_19_6_3 : Rule :=
   { id := "OAS-19-6.3",
@@ -570,7 +596,8 @@ def rule_OAS_19_6_3 : Rule :=
     quote := "Payment of an allowance that is suspended by virtue of paragraph (6)(f) shall resume in respect of the month in which the spouse or common-law partner is released but only if they (a) have notified the Minister in writing before or after their release; and (b) continue to be eligible for an allowance.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-REL"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-REL"],
+    oasAllowCond := some (.and (.and (.hasFact .allowanceSuspendedUnderS19_6_f) (.hasFact .notifiedMinisterInWritingBeforeOrAfterRelease)) (.hasFact .continuesEligibleForAllowance)) }
 
 def rule_OAS_19_7 : Rule :=
   { id := "OAS-19-7",
@@ -600,7 +627,8 @@ def rule_OAS_19_8 : Rule :=
     quote := "the Minister may, after any investigation of the circumstances that he or she considers necessary, direct that for the purpose of calculating the allowance, the monthly joint income , as defined in subsection 22(1), be determined without taking into account the pensioner’s income for the base calendar year",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-INC", "OAS-22-1-BCY", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-INC", "OAS-22-1-BCY", "OAS-2-PP"],
+    oasAllowCond := some (.and (.hasFact .s19_4AppMadeForPaymentPeriod) (.hasFact .ministerSatisfiedLivingApartNoFaultAtAppTime)) }
 
 def rule_OAS_19_9A : Rule :=
   { id := "OAS-19-9A",
@@ -644,7 +672,8 @@ def rule_OAS_20A : Rule :=
     quote := "Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with any of the provisions of this Act or the regulations",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-BEN"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-BEN"],
+    oasAllowCond := some (.and (.hasFact .allowancePayableUnderS19OrS21) (.hasFact .beneficiaryFailedToComplyWithActOrRegs)) }
 
 def rule_OAS_20B : Rule :=
   { id := "OAS-20B",
@@ -658,7 +687,8 @@ def rule_OAS_20B : Rule :=
     quote := "but payment may be resumed when the beneficiary complies with those provisions",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-BEN"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-BEN"],
+    oasAllowCond := some (.and (.hasFact .paymentSuspendedUnderS20) (.hasFact .beneficiaryCompliedWithProvisions)) }
 
 def rule_OAS_21_1 : Rule :=
   { id := "OAS-21-1",
@@ -674,7 +704,8 @@ def rule_OAS_21_1 : Rule :=
     quote := "an allowance may be paid to a survivor who (a) has attained sixty years of age but has not attained sixty-five years of age",
     formula := none,
     amounts := [("minimum age in paragraph (a), in years", ⟨60, 1⟩), ("age at which eligibility ends in paragraph (a), in years", ⟨65, 1⟩), ("age after which residence counts in paragraph (b), in years", ⟨18, 1⟩), ("minimum aggregate residence in paragraph (b), in years", ⟨10, 1⟩), ("aggregate residence below which residence on the day before approval is required, in years", ⟨20, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PP"],
+    oasAllowCond := some (.and (.and (.ageInRange 60 65) (.canadaResYearsAtLeast 10)) (.or (.canadaResYearsAtLeast 20) (.hasFact .residentInCanadaDayBeforeApproval))) }
 
 def rule_OAS_21_2 : Rule :=
   { id := "OAS-21-2",
@@ -690,7 +721,8 @@ def rule_OAS_21_2 : Rule :=
     quote := "A survivor is eligible for an allowance under this section only if (a) on the day preceding the day on which their application for an allowance is approved they are a Canadian citizen or, if not, are legally resident in Canada; or",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-SURV", "OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-SURV", "OAS-2-ALLOW"],
+    oasAllowCond := some (.or (.hasFact .citizenOrLegallyResidentDayBeforeApproval) (.hasFact .citizenOrLegallyResidentDayBeforeCeasingResidence)) }
 
 def rule_OAS_21_3 : Rule :=
   { id := "OAS-21-3",
@@ -721,7 +753,8 @@ def rule_OAS_21_4 : Rule :=
     quote := "no allowance may be paid to a survivor under this section in any payment period unless the survivor has made an application for an allowance in respect of that payment period and payment of the allowance has been approved under this Part",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PP"],
+    oasAllowCond := some (.not (.and (.hasFact .survivorAppliedForPaymentPeriod) (.hasFact .paymentApprovedUnderPartIII))) }
 
 def rule_OAS_21_5 : Rule :=
   { id := "OAS-21-5",
@@ -737,7 +770,8 @@ def rule_OAS_21_5 : Rule :=
     quote := "Where the spouses or the common-law partners had, before the death of the pensioner, made a joint application for the allowance under section 19 for months in the payment period of the pensioner’s death or the following payment period, no application is required to be made by the pensioner’s survivor under subsection (4) in respect of the payment of an allowance under this section for months in the payment period in respect of which the joint application was made.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PENS", "OAS-2-SURV", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PENS", "OAS-2-SURV", "OAS-2-PP"],
+    oasAllowCond := some (.and (.hasFact .jointS19AppMadeBeforeDeathForDeathOrNextPeriod) (.hasFact .monthInJointAppPaymentPeriod)) }
 
 def rule_OAS_21_5_1 : Rule :=
   { id := "OAS-21-5.1",
@@ -753,7 +787,8 @@ def rule_OAS_21_5_1 : Rule :=
     quote := "The Minister may waive the requirement referred to in subsection (4) for an application for payment of an allowance for any month or months in a payment period if an application for payment of an allowance has been made in respect of any payment period before that payment period.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PP"],
+    oasAllowCond := some (.hasFact .appMadeForEarlierPaymentPeriod) }
 
 def rule_OAS_21_5_2 : Rule :=
   { id := "OAS-21-5.2",
@@ -767,7 +802,8 @@ def rule_OAS_21_5_2 : Rule :=
     quote := "the Minister shall, not later than fifteen days before that subsequent month or the first of those subsequent months, notify the survivor in writing that an application is required",
     formula := none,
     amounts := [("minimum notice before the subsequent month, in days", ⟨15, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PP"],
+    oasAllowCond := some (.and (.hasFact .requirementWaivedUnderS21_5_1) (.hasFact .appRequiredForSubsequentMonthsInPeriod)) }
 
 def rule_OAS_21_5_3A : Rule :=
   { id := "OAS-21-5.3A",
@@ -783,7 +819,8 @@ def rule_OAS_21_5_3A : Rule :=
     quote := "the Minister may require that the survivor make such an application for that month or for any of those months",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-SURV", "OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-SURV", "OAS-2-ALLOW"],
+    oasAllowCond := some (.hasFact .requirementWaivedUnderS21_5_1) }
 
 def rule_OAS_21_5_3B : Rule :=
   { id := "OAS-21-5.3B",
@@ -797,7 +834,8 @@ def rule_OAS_21_5_3B : Rule :=
     quote := "the Minister shall, not later than fifteen days before that month or the first of those months, notify the survivor in writing that an application is required",
     formula := none,
     amounts := [("minimum notice before the month, in days", ⟨15, 1⟩)],
-    defLinks := ["OAS-2-SURV"] }
+    defLinks := ["OAS-2-SURV"],
+    oasAllowCond := some (.hasFact .ministerRequiredAppUnderS21_5_3) }
 
 def rule_OAS_21_6 : Rule :=
   { id := "OAS-21-6",
@@ -811,7 +849,8 @@ def rule_OAS_21_6 : Rule :=
     quote := "An allowance may be paid under this section commencing with the month following the month in which the applicant becomes a survivor or attains sixty years of age, whichever is later.",
     formula := none,
     amounts := [("age, in years", ⟨60, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-APPL", "OAS-2-SURV"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-APPL", "OAS-2-SURV"],
+    oasAllowCond := some (.hasFact .monthAfterLaterOfSurvivorAndAge60Month) }
 
 def rule_OAS_21_7 : Rule :=
   { id := "OAS-21-7",
@@ -828,7 +867,8 @@ def rule_OAS_21_7 : Rule :=
     quote := "no allowance may be paid under this section for any month prior to September, 1985",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-ALLOW"],
+    oasAllowCond := some (.yyyymmBefore 198509) }
 
 def rule_OAS_21_7_1 : Rule :=
   { id := "OAS-21-7.1",
@@ -842,7 +882,8 @@ def rule_OAS_21_7_1 : Rule :=
     quote := "(a) no allowance may be paid under this section unless the survivor became a survivor on or after January 1, 1998; and",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-SURV", "OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-SURV", "OAS-2-ALLOW"],
+    oasAllowCond := some (.and (.not (.hasFact .wasFormerWidowBeforeS21_7_1)) (.or (.becameSurvivorDateBefore 19980101) (.hasFact .monthBeforeS21_7_1InForce))) }
 
 def rule_OAS_21_8 : Rule :=
   { id := "OAS-21-8",
@@ -856,7 +897,8 @@ def rule_OAS_21_8 : Rule :=
     quote := "An allowance under this section ceases to be payable on the expiration of the month in which the survivor in respect of whom it is paid dies, attains sixty-five years of age or ceases to be a survivor.",
     formula := none,
     amounts := [("age at which the allowance ceases, in years", ⟨65, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"],
+    oasAllowCond := some (.or (.or (.hasFact .personDied) (.ageAtLeast 65)) (.hasFact .ceasedToBeSurvivor)) }
 
 def rule_OAS_21_9_a : Rule :=
   { id := "OAS-21-9-a",
@@ -870,7 +912,8 @@ def rule_OAS_21_9_a : Rule :=
     quote := "(a) any month more than 11 months before the month in which the application is received or is deemed to have been made or in which the requirement for an application has been waived, as the case may be;",
     formula := none,
     amounts := [("maximum retroactivity, in months", ⟨11, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"],
+    oasAllowCond := some (.monthsBeforeAppOrWaiverAbove 11) }
 
 def rule_OAS_21_9_b : Rule :=
   { id := "OAS-21-9-b",
@@ -884,7 +927,8 @@ def rule_OAS_21_9_b : Rule :=
     quote := "(b) any month throughout which the survivor is absent from Canada, having absented themself from Canada either before or after becoming entitled to an allowance under this Part and having remained out of Canada before that month for six consecutive months, exclusive of the month in which they left Canada; or",
     formula := none,
     amounts := [("consecutive months outside Canada", ⟨6, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"],
+    oasAllowCond := some (.and (.hasFact .absentFromCanadaThroughoutMonth) (.consecutiveAbsenceMonthsAtLeast 6)) }
 
 def rule_OAS_21_9_c : Rule :=
   { id := "OAS-21-9-c",
@@ -898,7 +942,8 @@ def rule_OAS_21_9_c : Rule :=
     quote := "(c) any month during which the survivor is a person in respect of whom an undertaking by a sponsor is in effect as provided under the Immigration and Refugee Protection Act ; or",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"],
+    oasAllowCond := some (.hasFact .irpaSponsorUndertakingInEffect) }
 
 def rule_OAS_21_9_d : Rule :=
   { id := "OAS-21-9-d",
@@ -912,7 +957,8 @@ def rule_OAS_21_9_d : Rule :=
     quote := "(d) any period of incarceration — exclusive of the first month of that period — during which the survivor is subject to a sentence of imprisonment",
     formula := none,
     amounts := [("sentence length a provincial sentence must exceed, in days", ⟨90, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV"],
+    oasAllowCond := some (.and (.not (.hasFact .firstMonthOfIncarceration)) (.or (.hasFact .incarceratedInPenitentiary) (.and (.prisonSentenceDaysAbove 90) (.hasFact .incarceratedInProvincialPrisonWithDesdS41Agreement)))) }
 
 def rule_OAS_21_9_1 : Rule :=
   { id := "OAS-21-9.1",
@@ -928,7 +974,8 @@ def rule_OAS_21_9_1 : Rule :=
     quote := "Paragraph (9)(c) does not apply to a survivor (a) who was qualified to receive an allowance immediately before the day on which this paragraph comes into force, whether or not they had applied for it; or (b) if an event as provided by the regulations has occurred.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-SURV", "OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-SURV", "OAS-2-ALLOW"],
+    oasAllowCond := some (.or (.hasFact .qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce) (.hasFact .prescribedEventUnderRegsOccurred)) }
 
 def rule_OAS_21_9_2 : Rule :=
   { id := "OAS-21-9.2",
@@ -942,7 +989,8 @@ def rule_OAS_21_9_2 : Rule :=
     quote := "Payment of an allowance suspended by virtue of paragraph (9)(d) shall resume in respect of the month in which the survivor is released but only if they (a) have notified the Minister in writing before or after their release; and (b) continue to be eligible for an allowance.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-REL"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-REL"],
+    oasAllowCond := some (.and (.and (.hasFact .allowanceSuspendedUnderS21_9_d) (.hasFact .notifiedMinisterInWritingBeforeOrAfterRelease)) (.hasFact .continuesEligibleForAllowance)) }
 
 def rule_OAS_21_10 : Rule :=
   { id := "OAS-21-10",
@@ -972,7 +1020,8 @@ def rule_OAS_21_11 : Rule :=
     quote := "Where subsection (5) applies, subsection (10) also applies in respect of months in the payment period in respect of which the joint application was made and that are after the pensioner’s death.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-PENS", "OAS-2-PP"] }
+    defLinks := ["OAS-2-PENS", "OAS-2-PP"],
+    oasAllowCond := some (.and (.hasFact .s21_5Applies) (.hasFact .monthInJointAppPeriodAfterPensionerDeath)) }
 
 def rule_OAS_21_12 : Rule :=
   { id := "OAS-21-12",
@@ -1002,7 +1051,8 @@ def rule_OAS_21_1_1 : Rule :=
     quote := "an allowance under that section is not payable to an individual who otherwise would have been entitled to receive such an allowance as a result of the death of their spouse or common-law partner if the Minister is informed and satisfied that the individual has been convicted of first or second degree murder or manslaughter of that spouse or common-law partner",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-21.1-6", "OAS-21.1-7"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-21.1-6", "OAS-21.1-7"],
+    oasAllowCond := some (.and (.hasFact .otherwiseEntitledToS21OnSpouseOrPartnerDeath) (.hasFact .ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner)) }
 
 def rule_OAS_21_1_2A : Rule :=
   { id := "OAS-21.1-2A",
@@ -1018,7 +1068,8 @@ def rule_OAS_21_1_2A : Rule :=
     quote := "the individual’s entitlement to the allowance to which they would otherwise have been entitled under section 21 becomes payable in accordance with that section as if subsection (1) had never applied",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-21.1-6", "OAS-21.1-7"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-21.1-6", "OAS-21.1-7"],
+    oasAllowCond := some (.and (.and (.hasFact .convictionReversedOrWithdrawnOrStayedUnrecommenced) (.hasFact .allAppealRightsExhausted)) (.hasFact .ministerSatisfiedOfReversalAndExhaustion)) }
 
 def rule_OAS_21_1_2B : Rule :=
   { id := "OAS-21.1-2B",
@@ -1034,7 +1085,8 @@ def rule_OAS_21_1_2B : Rule :=
     quote := "any amount recovered from the person shall be repaid",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    oasAllowCond := some (.hasFact .s21_1_2ConditionsMet) }
 
 def rule_OAS_21_1_3 : Rule :=
   { id := "OAS-21.1-3",
@@ -1050,7 +1102,8 @@ def rule_OAS_21_1_3 : Rule :=
     quote := "If an individual has been convicted by a court outside Canada in respect of an offence that, if it had been committed in Canada, would have constituted first or second degree murder or manslaughter, the Minister may deem that conviction to be a conviction of first or second degree murder or manslaughter for the purposes of this section.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-21.1-6", "OAS-21.1-7"] }
+    defLinks := ["OAS-21.1-6", "OAS-21.1-7"],
+    oasAllowCond := some (.hasFact .convictedByForeignCourtOfEquivalentHomicideOffence) }
 
 def rule_OAS_21_1_4A : Rule :=
   { id := "OAS-21.1-4A",
@@ -1066,7 +1119,8 @@ def rule_OAS_21_1_4A : Rule :=
     quote := "shall be deemed not to have been entitled to receive such an allowance",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-21.1-6", "OAS-21.1-7"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-21.1-6", "OAS-21.1-7"],
+    oasAllowCond := some (.and (.hasFact .receivedS21_1Allowance) (.hasFact .ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner)) }
 
 def rule_OAS_21_1_4B : Rule :=
   { id := "OAS-21.1-4B",
@@ -1080,7 +1134,8 @@ def rule_OAS_21_1_4B : Rule :=
     quote := "the Minister shall recover those amounts, including any amounts paid before the date of the individual’s conviction",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-ALLOW"],
+    oasAllowCond := some (.hasFact .deemedNotEntitledUnderS21_1_4) }
 
 def rule_OAS_21_1_5 : Rule :=
   { id := "OAS-21.1-5",
@@ -1142,7 +1197,8 @@ def rule_OAS_21_1_8 : Rule :=
     quote := "This section does not apply to an individual who is convicted of manslaughter if the individual is released on the conditions prescribed in a probation order under paragraph 731(1)(a) of the Criminal Code",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-21.1-7"] }
+    defLinks := ["OAS-21.1-7"],
+    oasAllowCond := some (.and (.hasFact .convictedOfManslaughter) (.hasFact .releasedOnCriminalCodeS731_1_aProbation)) }
 
 def rule_OAS_22_1_BCY : Rule :=
   { id := "OAS-22-1-BCY",
@@ -1184,7 +1240,8 @@ def rule_OAS_22_1_INC : Rule :=
     quote := "income , for the purposes of determining the amount of benefits under this Part that may be paid for a month before July 1, 1999, means the income calculated as prescribed by section 13",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    oasAllowCond := some (.yyyymmBefore 199907) }
 
 def rule_OAS_22_1_MIS : Rule :=
   { id := "OAS-22-1-MIS",
@@ -1212,7 +1269,8 @@ def rule_OAS_22_1_MJI : Rule :=
     quote := "monthly joint income of a pensioner and their spouse or common-law partner in a current payment period is the amount that equals 1/12 of the total of both of their incomes for the base calendar year",
     formula := some (Expr.rate ⟨1, 12⟩ (Expr.add (Expr.var "incP") (Expr.var "incS"))),
     amounts := [("fraction of the yearly incomes", ⟨1, 12⟩)],
-    defLinks := ["OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-CPP", "OAS-2-INC", "OAS-22-1-INC", "OAS-22-1-BCY"] }
+    defLinks := ["OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-CPP", "OAS-2-INC", "OAS-22-1-INC", "OAS-22-1-BCY"],
+    oasAllowCond := some (.not (.hasFact .s22_1SpouseOnlyPeriodApplies)) }
 
 def rule_OAS_22_1_MJI_SP : Rule :=
   { id := "OAS-22-1-MJI-SP",
@@ -1226,7 +1284,8 @@ def rule_OAS_22_1_MJI_SP : Rule :=
     quote := "for the purpose of calculating the allowance that may be paid to the pensioner’s spouse or common-law partner under subsection (3) for either of the following periods, it is the amount that equals 1/12 of the income of the spouse or common-law partner for the base calendar year",
     formula := some (Expr.rate ⟨1, 12⟩ (Expr.var "incS")),
     amounts := [("fraction of the yearly income", ⟨1, 12⟩)],
-    defLinks := ["OAS-22-1-MJI", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-ALLOW", "OAS-22-1-CPP", "OAS-2-INC", "OAS-22-1-INC", "OAS-22-1-BCY", "OAS-2-REL", "OAS-19-9A"] }
+    defLinks := ["OAS-22-1-MJI", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-ALLOW", "OAS-22-1-CPP", "OAS-2-INC", "OAS-22-1-INC", "OAS-22-1-BCY", "OAS-2-REL", "OAS-19-9A"],
+    oasAllowCond := some (.and (.hasFact .forS22_3AllowanceCalculation) (.or (.hasFact .pensionerIncarceratedS5_3ExcludingFirstAndReleaseMonth) (.hasFact .s19_8DirectionUncancelledLivingApartAfterFirstMonth))) }
 
 def rule_OAS_22_1_PE : Rule :=
   { id := "OAS-22-1-PE",
@@ -1254,7 +1313,8 @@ def rule_OAS_22_1_RIS : Rule :=
     quote := "residual income of the survivor for a month in a current payment period means the amount determined by the formula A - B where A is the monthly income of the survivor in the current payment period, and B is the product",
     formula := some (Expr.sub (Expr.var "mis") (Expr.var "thrV4up")),
     amounts := [("four-thirds multiplier in B", ⟨4, 3⟩), ("rounding multiple for B, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-SURV", "OAS-22-1-CPP", "OAS-22-1-MIS", "OAS-22-1-RPE", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-SURV", "OAS-22-1-CPP", "OAS-22-1-MIS", "OAS-22-1-RPE", "OAS-2-SQF"],
+    oasAllowCond := some (.hasFact .hasMonthlySurvivorIncomeAndRoundedThreshold) }
 
 def rule_OAS_22_1_RJI : Rule :=
   { id := "OAS-22-1-RJI",
@@ -1268,7 +1328,8 @@ def rule_OAS_22_1_RJI : Rule :=
     quote := "residual joint income of a pensioner and the pensioner’s spouse or common-law partner for a month in a current payment period means the amount determined by the formula A - B where A is the monthly joint income of the pensioner and the pensioner’s spouse or common-law partner in the current payment period, and B is the product",
     formula := some (Expr.sub (Expr.var "mji") (Expr.var "thrS4up")),
     amounts := [("four-thirds multiplier in B", ⟨4, 3⟩), ("rounding multiple for B, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-CPP", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-RPE", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-CPP", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-RPE", "OAS-2-SQF"],
+    oasAllowCond := some (.hasFact .hasMonthlyJointIncomeAndRoundedThreshold) }
 
 def rule_OAS_22_1_RPE : Rule :=
   { id := "OAS-22-1-RPE",
@@ -1340,7 +1401,8 @@ def rule_OAS_22_2 : Rule :=
     quote := "the amount of the supplement that may be paid for that month to the pensioner, in lieu of the amount of the supplement provided under Part II for that month, is the amount determined by the formula [(A - B) × C] - D/4",
     formula := some (Expr.sub (Expr.mul (Expr.sub (Expr.add (Expr.var "se") (Expr.var "fmp")) (Expr.var "mp")) (Expr.var "sqfP")) (Expr.rate ⟨1, 4⟩ (Expr.var "rjiR4down"))),
     amounts := [("fraction of D", ⟨1, 4⟩), ("rounding multiple for D, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-SUPP", "OAS-22-1-SE", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-SQF", "OAS-22-1-RJI", "OAS-2-PQ"] }
+    defLinks := ["OAS-2-SUPP", "OAS-22-1-SE", "OAS-2-PENS", "OAS-2-CLP", "OAS-2-SQF", "OAS-22-1-RJI", "OAS-2-PQ"],
+    oasAllowCond := some (.and (.hasFact .partIIIAppApprovedOrWaivedForMonth) (.hasFact .hasRoundedResidualJointIncome)) }
 
 def rule_OAS_22_2_1 : Rule :=
   { id := "OAS-22-2.1",
@@ -1356,7 +1418,8 @@ def rule_OAS_22_2_1 : Rule :=
     quote := "No supplement under subsection (2) may be paid to an incarcerated person described in subsection 5(3) for any month for which no pension may be paid.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-SUPP"] }
+    defLinks := ["OAS-2-SUPP"],
+    oasAllowCond := some (.and (.hasFact .pensionerIsIncarceratedS5_3) (.hasFact .noPensionPayableForMonth)) }
 
 def rule_OAS_22_3_a : Rule :=
   { id := "OAS-22-3-a",
@@ -1370,7 +1433,8 @@ def rule_OAS_22_3_a : Rule :=
     quote := "(a) where there is no monthly joint income of the pensioner and spouse or common-law partner in the current payment period, the total of",
     formula := some (Expr.add (Expr.mul (Expr.var "pe") (Expr.var "sqfS")) (Expr.mul (Expr.var "se") (Expr.var "sqfS"))),
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-CPP", "OAS-22-1-PE", "OAS-22-1-SE", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-CPP", "OAS-22-1-PE", "OAS-22-1-SE", "OAS-2-SQF"],
+    oasAllowCond := some (.monthlyIncomeIsZero) }
 
 def rule_OAS_22_3_b : Rule :=
   { id := "OAS-22-3-b",
@@ -1384,7 +1448,8 @@ def rule_OAS_22_3_b : Rule :=
     quote := "the amount determined by the formula (A × B) + C where A is the supplement equivalent in respect of the month, B is the spouse’s or common-law partner’s special qualifying factor for the month, and C is the greater of zero and the amount determined by the formula (D × B) - 3/4 E",
     formula := some (Expr.add (Expr.mul (Expr.var "se") (Expr.var "sqfS")) (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.sub (Expr.mul (Expr.var "pe") (Expr.var "sqfS")) (Expr.rate ⟨3, 4⟩ (Expr.var "mjiR4down"))))),
     amounts := [("fraction of E", ⟨3, 4⟩), ("four-thirds multiplier in the threshold", ⟨4, 3⟩), ("rounding multiple for the threshold and for E, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-CPP", "OAS-22-1-PE", "OAS-22-1-RPE", "OAS-22-1-SE", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-CPP", "OAS-22-1-PE", "OAS-22-1-RPE", "OAS-22-1-SE", "OAS-2-SQF"],
+    oasAllowCond := some (.and (.monthlyIncomePositiveAtMostThreshold) (.hasFact .hasRoundedMonthlyIncome)) }
 
 def rule_OAS_22_3_c : Rule :=
   { id := "OAS-22-3-c",
@@ -1398,7 +1463,8 @@ def rule_OAS_22_3_c : Rule :=
     quote := "the amount determined by the formula (A × B) - C/4 where A is the supplement equivalent in respect of the month, B is the spouse’s or common-law partner’s special qualifying factor for the month, and C is the residual joint income of the pensioner and spouse or common-law partner for that month rounded, where that income is not a multiple of four dollars, to the next lower multiple of four dollars",
     formula := some (Expr.sub (Expr.mul (Expr.var "se") (Expr.var "sqfS")) (Expr.rate ⟨1, 4⟩ (Expr.var "rjiR4down"))),
     amounts := [("fraction of C", ⟨1, 4⟩), ("four-thirds multiplier in the threshold", ⟨4, 3⟩), ("rounding multiple for the threshold and for C, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-CPP", "OAS-22-1-RJI", "OAS-22-1-RPE", "OAS-22-1-SE", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-MJI", "OAS-22-1-MJI-SP", "OAS-22-1-CPP", "OAS-22-1-RJI", "OAS-22-1-RPE", "OAS-22-1-SE", "OAS-2-SQF"],
+    oasAllowCond := some (.and (.monthlyIncomeAboveThreshold) (.hasFact .hasRoundedResidualJointIncome)) }
 
 def rule_OAS_22_4_a : Rule :=
   { id := "OAS-22-4-a",
@@ -1412,7 +1478,8 @@ def rule_OAS_22_4_a : Rule :=
     quote := "(a) where there is no monthly income of the survivor in the current payment period, the total of",
     formula := some (Expr.add (Expr.mul (Expr.var "pe") (Expr.var "sqfV")) (Expr.mul (Expr.var "ses") (Expr.var "sqfV"))),
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-SURV", "OAS-22-1-MIS", "OAS-22-1-CPP", "OAS-22-1-PE", "OAS-22-1-SES", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-SURV", "OAS-22-1-MIS", "OAS-22-1-CPP", "OAS-22-1-PE", "OAS-22-1-SES", "OAS-2-SQF"],
+    oasAllowCond := some (.monthlyIncomeIsZero) }
 
 def rule_OAS_22_4_b : Rule :=
   { id := "OAS-22-4-b",
@@ -1426,7 +1493,8 @@ def rule_OAS_22_4_b : Rule :=
     quote := "the amount determined by the formula (A × B) + C where A is the supplement equivalent for the survivor in respect of the month, B is the survivor’s special qualifying factor for the month, and C is the greater of zero and the amount determined by the formula (D × B) - 3/4 E",
     formula := some (Expr.add (Expr.mul (Expr.var "ses") (Expr.var "sqfV")) (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.sub (Expr.mul (Expr.var "pe") (Expr.var "sqfV")) (Expr.rate ⟨3, 4⟩ (Expr.var "misR4down"))))),
     amounts := [("fraction of E", ⟨3, 4⟩), ("four-thirds multiplier in the threshold", ⟨4, 3⟩), ("rounding multiple for the threshold and for E, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-SURV", "OAS-22-1-MIS", "OAS-22-1-CPP", "OAS-22-1-PE", "OAS-22-1-RPE", "OAS-22-1-SES", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-SURV", "OAS-22-1-MIS", "OAS-22-1-CPP", "OAS-22-1-PE", "OAS-22-1-RPE", "OAS-22-1-SES", "OAS-2-SQF"],
+    oasAllowCond := some (.and (.monthlyIncomePositiveAtMostThreshold) (.hasFact .hasRoundedMonthlyIncome)) }
 
 def rule_OAS_22_4_c : Rule :=
   { id := "OAS-22-4-c",
@@ -1440,7 +1508,8 @@ def rule_OAS_22_4_c : Rule :=
     quote := "the amount determined by the formula (A × B) - C/2 where A is the supplement equivalent for the survivor in respect of the month, B is the survivor’s special qualifying factor for the month, and C is the residual income of the survivor in respect of the month rounded, where that residual income is not a multiple of two dollars, to the next lower multiple of two dollars",
     formula := some (Expr.sub (Expr.mul (Expr.var "ses") (Expr.var "sqfV")) (Expr.rate ⟨1, 2⟩ (Expr.var "risR2down"))),
     amounts := [("fraction of C", ⟨1, 2⟩), ("four-thirds multiplier in the threshold", ⟨4, 3⟩), ("rounding multiple for the threshold, in dollars", ⟨4, 1⟩), ("rounding multiple for C, in dollars", ⟨2, 1⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-SURV", "OAS-22-1-MIS", "OAS-22-1-CPP", "OAS-22-1-RIS", "OAS-22-1-RPE", "OAS-22-1-SES", "OAS-2-SQF"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PQ", "OAS-2-SURV", "OAS-22-1-MIS", "OAS-22-1-CPP", "OAS-22-1-RIS", "OAS-22-1-RPE", "OAS-22-1-SES", "OAS-2-SQF"],
+    oasAllowCond := some (.and (.monthlyIncomeAboveThreshold) (.hasFact .hasRoundedResidualSurvivorIncome)) }
 
 def rule_OAS_22_4_1_a : Rule :=
   { id := "OAS-22-4.1-a",
@@ -1454,7 +1523,8 @@ def rule_OAS_22_4_1_a : Rule :=
     quote := "(a) four hundred and fifty-four dollars and nine cents, for any month in the payment quarter commencing on April 1, 2005;",
     formula := some (Expr.lit ⟨45409, 100⟩),
     amounts := [("amount for the April 1, 2005 payment quarter, in dollars", ⟨45409, 100⟩)],
-    defLinks := ["OAS-22-1-SES", "OAS-2-PQ"] }
+    defLinks := ["OAS-22-1-SES", "OAS-2-PQ"],
+    oasAllowCond := some (.paymentQuarterStartEq 200504) }
 
 def rule_OAS_22_4_1_b : Rule :=
   { id := "OAS-22-4.1-b",
@@ -1468,7 +1538,8 @@ def rule_OAS_22_4_1_b : Rule :=
     quote := "(b) the amount of the supplement equivalent for the survivor that would otherwise be payable plus eighteen dollars, for any month in the payment quarter commencing on January 1, 2006; and",
     formula := some (Expr.add (Expr.var "sesOther") (Expr.lit ⟨18, 1⟩)),
     amounts := [("increase, in dollars", ⟨18, 1⟩)],
-    defLinks := ["OAS-22-1-SES", "OAS-2-PQ"] }
+    defLinks := ["OAS-22-1-SES", "OAS-2-PQ"],
+    oasAllowCond := some (.paymentQuarterStartEq 200601) }
 
 def rule_OAS_22_4_1_c : Rule :=
   { id := "OAS-22-4.1-c",
@@ -1482,7 +1553,8 @@ def rule_OAS_22_4_1_c : Rule :=
     quote := "(c) the amount of the supplement equivalent for the survivor that would otherwise be payable plus eighteen dollars, for any month in the payment quarter commencing on January 1, 2007.",
     formula := some (Expr.add (Expr.var "sesOther") (Expr.lit ⟨18, 1⟩)),
     amounts := [("increase, in dollars", ⟨18, 1⟩)],
-    defLinks := ["OAS-22-1-SES", "OAS-2-PQ"] }
+    defLinks := ["OAS-22-1-SES", "OAS-2-PQ"],
+    oasAllowCond := some (.paymentQuarterStartEq 200701) }
 
 def rule_OAS_22_4_2 : Rule :=
   { id := "OAS-22-4.2",
@@ -1499,7 +1571,8 @@ def rule_OAS_22_4_2 : Rule :=
     quote := "the amount of the supplement equivalent for the survivor for any month in a payment quarter commencing after June 30, 2005 is the amount obtained by multiplying",
     formula := some (Expr.mul (Expr.var "sesPrevQ") (Expr.var "cpiRatio")),
     amounts := [],
-    defLinks := ["OAS-22-1-SES", "OAS-2-PQ", "OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ"] }
+    defLinks := ["OAS-22-1-SES", "OAS-2-PQ", "OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ"],
+    oasAllowCond := some (.and (.paymentQuarterStartAfter 200506) (.hasFact .cpiRatioSuppliedForQuarter)) }
 
 def rule_OAS_22_4_3 : Rule :=
   { id := "OAS-22-4.3",
@@ -1532,7 +1605,8 @@ def rule_OAS_22_4_4 : Rule :=
     quote := "If, in relation to any payment quarter, the Consumer Price Index for the first adjustment quarter is lower than the Consumer Price Index for the second adjustment quarter",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-22-1-SES", "OAS-2-PQ"] }
+    defLinks := ["OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-22-1-SES", "OAS-2-PQ"],
+    oasAllowCond := some (.hasFact .cpiFirstAdjustmentQuarterLowerThanSecond) }
 
 def rule_OAS_22_5 : Rule :=
   { id := "OAS-22-5",
@@ -1548,7 +1622,8 @@ def rule_OAS_22_5 : Rule :=
     quote := "Where the allowance payable to the spouse or common-law partner of a pensioner under this Part is suspended or terminated for any month, the pensioner may, notwithstanding subsection (2), be paid, for that month, the amount of supplement provided under Part II.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PENS", "OAS-2-SUPP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PENS", "OAS-2-SUPP"],
+    oasAllowCond := some (.hasFact .s19AllowanceSuspendedOrTerminatedForMonth) }
 
 def rule_OAS_22_6 : Rule :=
   { id := "OAS-22-6",
@@ -1564,7 +1639,8 @@ def rule_OAS_22_6 : Rule :=
     quote := "the pensioner may, notwithstanding subsection (2), be paid, for that month, the amount of supplement provided under Part II minus the amount, if any, of allowance payable to that pensioner’s spouse or common-law partner for that month",
     formula := some (Expr.sub (Expr.var "supPartII") (Expr.var "allowS")),
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PENS", "OAS-2-SUPP", "OAS-22-1-MJI"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PENS", "OAS-2-SUPP", "OAS-22-1-MJI"],
+    oasAllowCond := some (.hasFact .partIIIAllowancePlusSuppLessThanPartIISuppDueToMji) }
 
 def rule_OAS_22_7 : Rule :=
   { id := "OAS-22-7",
@@ -1580,7 +1656,8 @@ def rule_OAS_22_7 : Rule :=
     quote := "For the purposes of subsections (5) and (6), an application made and approved under this Part shall be deemed to have been made and approved under Part II.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    oasAllowCond := some (.hasFact .forS22_5OrS22_6Purposes) }
 
 def rule_OAS_22_1_1 : Rule :=
   { id := "OAS-22.1-1",
@@ -1594,7 +1671,8 @@ def rule_OAS_22_1_1 : Rule :=
     quote := "The amount that may be added to the amount of the supplement that may be paid to a pensioner referred to in subsection 22(2) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $35; B is the pensioner’s special qualifying factor for the month; and",
     formula := some (Expr.sub (Expr.mul (Expr.lit ⟨35, 1⟩) (Expr.var "sqfP")) (Expr.rate ⟨1, 4⟩ (Expr.var "cR4down"))),
     amounts := [("A, in dollars", ⟨35, 1⟩), ("fraction of C", ⟨1, 4⟩)],
-    defLinks := ["OAS-2-SUPP", "OAS-2-PENS", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-1-C"] }
+    defLinks := ["OAS-2-SUPP", "OAS-2-PENS", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-1-C"],
+    oasAllowCond := some (.and (.paymentQuarterStartAfter 201106) (.hasFact .pensionerReferredToInS22_2)) }
 
 def rule_OAS_22_1_1_C : Rule :=
   { id := "OAS-22.1-1-C",
@@ -1608,7 +1686,8 @@ def rule_OAS_22_1_1_C : Rule :=
     quote := "C is 1/24 of the aggregate of the income of the pensioner and his or her spouse or common-law partner for the base calendar year in excess of $4,000 rounded, if it is not a multiple of four dollars, to the next lower multiple of four dollars",
     formula := some (Expr.rate ⟨1, 24⟩ (Expr.excess (Expr.add (Expr.var "incP") (Expr.var "incS")) (Expr.lit ⟨4000, 1⟩))),
     amounts := [("income floor, in dollars", ⟨4000, 1⟩), ("fraction of the excess", ⟨1, 24⟩), ("rounding multiple, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-INC", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-BCY"] }
+    defLinks := ["OAS-2-INC", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-BCY"],
+    oasAllowCond := some (.hasFact .hasRoundedExcessC) }
 
 def rule_OAS_22_1_2 : Rule :=
   { id := "OAS-22.1-2",
@@ -1622,7 +1701,8 @@ def rule_OAS_22_1_2 : Rule :=
     quote := "The amount that may be added to the amount of the allowance that may be paid to a spouse or common-law partner referred to in subsection 22(3) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $35; B is the special qualifying factor for the spouse or common-law partner for the month; and",
     formula := some (Expr.sub (Expr.mul (Expr.lit ⟨35, 1⟩) (Expr.var "sqfS")) (Expr.rate ⟨1, 4⟩ (Expr.var "cR4down"))),
     amounts := [("A, in dollars", ⟨35, 1⟩), ("fraction of C", ⟨1, 4⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-2-C"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-CLP", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-2-C"],
+    oasAllowCond := some (.and (.paymentQuarterStartAfter 201106) (.hasFact .spouseOrPartnerReferredToInS22_3)) }
 
 def rule_OAS_22_1_2_C : Rule :=
   { id := "OAS-22.1-2-C",
@@ -1636,7 +1716,8 @@ def rule_OAS_22_1_2_C : Rule :=
     quote := "C is 1/24 of the aggregate of the income of the pensioner and his or her spouse or common-law partner for the base calendar year in excess of $4,000 rounded, if it is not a multiple of four dollars, to the next lower multiple of four dollars",
     formula := some (Expr.rate ⟨1, 24⟩ (Expr.excess (Expr.add (Expr.var "incP") (Expr.var "incS")) (Expr.lit ⟨4000, 1⟩))),
     amounts := [("income floor, in dollars", ⟨4000, 1⟩), ("fraction of the excess", ⟨1, 24⟩), ("rounding multiple, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-INC", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-BCY"] }
+    defLinks := ["OAS-2-INC", "OAS-2-PENS", "OAS-2-CLP", "OAS-22-1-BCY"],
+    oasAllowCond := some (.hasFact .hasRoundedExcessC) }
 
 def rule_OAS_22_1_3 : Rule :=
   { id := "OAS-22.1-3",
@@ -1650,7 +1731,8 @@ def rule_OAS_22_1_3 : Rule :=
     quote := "The amount that may be added to the amount of the allowance that may be paid to a survivor referred to in subsection 22(4) for any month in a payment quarter beginning after June 30, 2011 is the amount determined by the formula A × B – C/4 where A is $50; B is the survivor’s special qualifying factor for the month; and",
     formula := some (Expr.sub (Expr.mul (Expr.lit ⟨50, 1⟩) (Expr.var "sqfV")) (Expr.rate ⟨1, 4⟩ (Expr.var "cR4down"))),
     amounts := [("A, in dollars", ⟨50, 1⟩), ("fraction of C", ⟨1, 4⟩)],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-3-C"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SURV", "OAS-2-PQ", "OAS-2-SQF", "OAS-22.1-3-C"],
+    oasAllowCond := some (.and (.paymentQuarterStartAfter 201106) (.hasFact .survivorReferredToInS22_4)) }
 
 def rule_OAS_22_1_3_C : Rule :=
   { id := "OAS-22.1-3-C",
@@ -1664,7 +1746,8 @@ def rule_OAS_22_1_3_C : Rule :=
     quote := "C is 1/12 of the survivor’s income for the base calendar year in excess of $2,000 rounded, if it is not a multiple of four dollars, to the next lower multiple of four dollars",
     formula := some (Expr.rate ⟨1, 12⟩ (Expr.excess (Expr.var "incV") (Expr.lit ⟨2000, 1⟩))),
     amounts := [("income floor, in dollars", ⟨2000, 1⟩), ("fraction of the excess", ⟨1, 12⟩), ("rounding multiple, in dollars", ⟨4, 1⟩)],
-    defLinks := ["OAS-2-INC", "OAS-2-SURV", "OAS-22-1-BCY"] }
+    defLinks := ["OAS-2-INC", "OAS-2-SURV", "OAS-22-1-BCY"],
+    oasAllowCond := some (.hasFact .hasRoundedExcessC) }
 
 def rule_OAS_22_1_3_1 : Rule :=
   { id := "OAS-22.1-3.1",
@@ -1678,7 +1761,8 @@ def rule_OAS_22_1_3_1 : Rule :=
     quote := "The amount determined for A in subsection (3) for any month in the payment quarter beginning on July 1, 2016 is the amount that would otherwise have been determined for A in that subsection for any month in that payment quarter plus $78.92.",
     formula := some (Expr.add (Expr.var "aOther") (Expr.lit ⟨7892, 100⟩)),
     amounts := [("increase, in dollars", ⟨7892, 100⟩)],
-    defLinks := ["OAS-2-PQ", "OAS-22.1-3", "OAS-22.1-4"] }
+    defLinks := ["OAS-2-PQ", "OAS-22.1-3", "OAS-22.1-4"],
+    oasAllowCond := some (.paymentQuarterStartEq 201607) }
 
 def rule_OAS_22_1_4 : Rule :=
   { id := "OAS-22.1-4",
@@ -1694,7 +1778,8 @@ def rule_OAS_22_1_4 : Rule :=
     quote := "for the purpose of calculating the amount payable under any of subsections (1) to (3) for any month in a payment quarter beginning after September 30, 2011, the amount to be determined for A in that subsection is the amount obtained by multiplying",
     formula := some (Expr.mul (Expr.var "aPrevQ") (Expr.var "cpiRatio")),
     amounts := [],
-    defLinks := ["OAS-2-PQ", "OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-22.1-1", "OAS-22.1-2", "OAS-22.1-3"] }
+    defLinks := ["OAS-2-PQ", "OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-22.1-1", "OAS-22.1-2", "OAS-22.1-3"],
+    oasAllowCond := some (.and (.paymentQuarterStartAfter 201109) (.hasFact .cpiRatioSuppliedForQuarter)) }
 
 def rule_OAS_22_1_5 : Rule :=
   { id := "OAS-22.1-5",
@@ -1727,7 +1812,8 @@ def rule_OAS_22_1_6 : Rule :=
     quote := "If, in relation to any payment quarter, the Consumer Price Index for the first adjustment quarter is lower than the Consumer Price Index for the second adjustment quarter",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-2-PQ"] }
+    defLinks := ["OAS-2-CPI", "OAS-2-FAQ", "OAS-2-SAQ", "OAS-2-PQ"],
+    oasAllowCond := some (.hasFact .cpiFirstAdjustmentQuarterLowerThanSecond) }
 
 def rule_OAS_23_1 : Rule :=
   { id := "OAS-23-1",
@@ -1741,7 +1827,8 @@ def rule_OAS_23_1 : Rule :=
     quote := "Payment of an allowance to any person under this Part shall commence in the first month after the application therefor has been approved",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-ALLOW"],
+    oasAllowCond := some (.hasFact .appApprovedAfterReceiptMonthEnd) }
 
 def rule_OAS_23_1_1 : Rule :=
   { id := "OAS-23-1.1",
@@ -1755,7 +1842,8 @@ def rule_OAS_23_1_1 : Rule :=
     quote := "Where the requirement for an application for payment of an allowance has been waived under this Part, the payment of the allowance shall not commence more than eleven months before the month in which the requirement for an application is waived.",
     formula := none,
     amounts := [("maximum retroactivity, in months", ⟨11, 1⟩)],
-    defLinks := ["OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-ALLOW"],
+    oasAllowCond := some (.and (.hasFact .requirementWaivedUnderPartIII) (.monthsBeforeAppOrWaiverAbove 11)) }
 
 def rule_OAS_23_2 : Rule :=
   { id := "OAS-23-2",
@@ -1771,7 +1859,8 @@ def rule_OAS_23_2 : Rule :=
     quote := "the approval of the application may be effective as of such earlier day, not before the later of (a) a day one year before the day on which the application was received, and (b) the day on which the person attained the age of sixty years, as may be prescribed by regulation",
     formula := none,
     amounts := [("age, in years", ⟨60, 1⟩), ("maximum retroactivity, in years", ⟨1, 1⟩)],
-    defLinks := ["OAS-2-ALLOW"] }
+    defLinks := ["OAS-2-ALLOW"],
+    oasAllowCond := some (.and (.hasFact .attainedAge60BeforeReceiptDay) (.hasFact .effectiveDateNotBeforeLaterOf1YrPriorAndAge60)) }
 
 def rule_OAS_23_3 : Rule :=
   { id := "OAS-23-3",
@@ -1788,7 +1877,8 @@ def rule_OAS_23_3 : Rule :=
     quote := "payment of their allowance shall commence in respect of the month in which they are released but only if they (a) have notified the Minister in writing before or after their release; and (b) continue to be eligible for an allowance",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-REL"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-REL"],
+    oasAllowCond := some (.and (.and (.and (.hasFact .personDescribedInS19_6_fOrS21_9_d) (.hasFact .appApprovedWhileIncarcerated)) (.hasFact .notifiedMinisterInWritingBeforeOrAfterRelease)) (.hasFact .continuesEligibleForAllowance)) }
 
 def rule_OAS_24_1A : Rule :=
   { id := "OAS-24-1A",
@@ -1802,7 +1892,8 @@ def rule_OAS_24_1A : Rule :=
     quote := "The Minister shall, without delay after receiving an application for an allowance under subsection 19(4) or 21(4) or after waiving the requirement for an application for an allowance under subsection 19(4.1) or 21(5.1), as the case may be, consider whether the applicant is entitled to be paid an allowance",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-APPL"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-APPL"],
+    oasAllowCond := some (.hasFact .appReceivedOrWaivedUnderPartIII) }
 
 def rule_OAS_24_1B : Rule :=
   { id := "OAS-24-1B",
@@ -1830,7 +1921,8 @@ def rule_OAS_24_2 : Rule :=
     quote := "the Minister shall forthwith in writing notify the applicants or applicant of the basis on which that amount was fixed or of the decision that no allowance may be paid in respect of the application and the Minister’s reasons therefor, as the case may be",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-APPL"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-APPL"],
+    oasAllowCond := some (.or (.hasFact .applicantRequestsBasisParticulars) (.hasFact .ministerDeterminesNoAllowancePayable)) }
 
 def rule_OAS_25 : Rule :=
   { id := "OAS-25",
@@ -1844,7 +1936,8 @@ def rule_OAS_25 : Rule :=
     quote := "Payment of an allowance for any month shall be made in arrears at the end of the month, except that where payment of an allowance in respect of any payment period is approved after the end of the month for which the first payment of the allowance may be made, payments thereof for the month in which payment of the allowance is approved and for months preceding that month may be made at the end of that month or at the end of the month next following that month.",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-PP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-PP"],
+    oasAllowCond := some (.hasFact .approvedAfterFirstPayableMonthEnd) }
 
 def rule_OAS_26_1 : Rule :=
   { id := "OAS-26-1",
@@ -1876,7 +1969,8 @@ def rule_OAS_26_1_1 : Rule :=
     quote := "the Minister may waive the requirements of subsections 14(1) and 15(1) and (2) in respect of an application for an allowance under this Part if the information required under those subsections has already been submitted to or filed with the Minister in respect of an application for a supplement under Part II",
     formula := none,
     amounts := [],
-    defLinks := ["OAS-2-ALLOW", "OAS-2-SUPP"] }
+    defLinks := ["OAS-2-ALLOW", "OAS-2-SUPP"],
+    oasAllowCond := some (.hasFact .s14AndS15InfoAlreadySubmittedForPartIISupp) }
 
 def rule_OAS_26_2 : Rule :=
   { id := "OAS-26-2",
@@ -2015,5 +2109,573 @@ theorem combo_22_3_a_equals_b_at_zero_income : amountEq (allow3a (d 700) (d 500)
 theorem combo_22_1_3_zero_at_4400 : (amountEq (topUp3C (d 4400)) (d 200) && amountEq (topUp3 (d 1) (d 200)) (d 0)) = true := by decide
 theorem combo_22_1_3_negative_as_printed : (amountLe (topUp3 (d 1) (d 204)) (d 0) && !amountEq (topUp3 (d 1) (d 204)) (d 0)) = true := by decide
 theorem combo_22_4_3_no_decrease : amountEq (sesFloor (d 800) ⟨99, 100⟩) (d 800) = true := by decide
+
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.oasAllowCond.isSome) = true := by decide
+
+theorem cond_oasa_2_clp_12m_applies :
+    evalRuleOasAllowCond rule_OAS_2_CLP { cohabitationMonths := 12, facts := [.cohabitingInConjugalRelationship] } = true := by decide
+theorem cond_oasa_2_clp_11m_fails :
+    evalRuleOasAllowCond rule_OAS_2_CLP { cohabitationMonths := 11, facts := [.cohabitingInConjugalRelationship] } = false := by decide
+theorem cond_oasa_2_clp_not_cohabiting_fails :
+    evalRuleOasAllowCond rule_OAS_2_CLP { cohabitationMonths := 24, facts := [] } = false := by decide
+theorem cond_oasa_2_faq_april_applies :
+    evalRuleOasAllowCond rule_OAS_2_FAQ { paymentQuarter := .april } = true := by decide
+theorem cond_oasa_2_faq_unspecified_fails :
+    evalRuleOasAllowCond rule_OAS_2_FAQ { paymentQuarter := .unspecified } = false := by decide
+theorem cond_oasa_2_saq_april_applies :
+    evalRuleOasAllowCond rule_OAS_2_SAQ { paymentQuarter := .april } = true := by decide
+theorem cond_oasa_2_saq_unspecified_fails :
+    evalRuleOasAllowCond rule_OAS_2_SAQ { paymentQuarter := .unspecified } = false := by decide
+theorem cond_oasa_2_inc_applies :
+    evalRuleOasAllowCond rule_OAS_2_INC { facts := [.computedUnderIta, .adjustedByS2IncomeParagraphs, .paraCDeductionsLimitedToIncludedAmounts] } = true := by decide
+theorem cond_oasa_2_inc_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_2_INC { facts := [.adjustedByS2IncomeParagraphs, .paraCDeductionsLimitedToIncludedAmounts] } = false := by decide
+theorem cond_oasa_2_inc_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_2_INC { facts := [.computedUnderIta, .paraCDeductionsLimitedToIncludedAmounts] } = false := by decide
+theorem cond_oasa_2_inc_no_3_fails :
+    evalRuleOasAllowCond rule_OAS_2_INC { facts := [.computedUnderIta, .adjustedByS2IncomeParagraphs] } = false := by decide
+theorem cond_oasa_2_inc_b1_jul2020_applies :
+    evalRuleOasAllowCond rule_OAS_2_INC_B1 { yyyymm := 202007 } = true := by decide
+theorem cond_oasa_2_inc_b1_jun2020_fails :
+    evalRuleOasAllowCond rule_OAS_2_INC_B1 { yyyymm := 202006 } = false := by decide
+theorem cond_oasa_2_sqf_post_mar1996_sqi_reduces :
+    evalRuleOasAllowCond rule_OAS_2_SQF { yyyymm := 199604, facts := [.isSpeciallyQualifiedIndividual] } = true := by decide
+theorem cond_oasa_2_sqf_mar1996_sqi_one :
+    evalRuleOasAllowCond rule_OAS_2_SQF { yyyymm := 199603, facts := [.isSpeciallyQualifiedIndividual] } = false := by decide
+theorem cond_oasa_2_sqf_post_mar1996_non_sqi_one :
+    evalRuleOasAllowCond rule_OAS_2_SQF { yyyymm := 199604, facts := [] } = false := by decide
+theorem cond_oasa_2_sqi_9y_applies :
+    evalRuleOasAllowCond rule_OAS_2_SQI { canadaResYearsAfter18 := 9, facts := [] } = true := by decide
+theorem cond_oasa_2_sqi_10y_fails :
+    evalRuleOasAllowCond rule_OAS_2_SQI { canadaResYearsAfter18 := 10, facts := [] } = false := by decide
+theorem cond_oasa_2_sqi_mar1996_exempt_fails :
+    evalRuleOasAllowCond rule_OAS_2_SQI { canadaResYearsAfter18 := 5, facts := [.pensionOrAllowancePayableByMarch1996] } = false := by decide
+theorem cond_oasa_2_sqi_jan2001_pr_exempt_fails :
+    evalRuleOasAllowCond rule_OAS_2_SQI { canadaResYearsAfter18 := 5, facts := [.pensionOrAllowancePayableByJan2001, .residedInCanadaAsCitizenOrPrBefore19960307] } = false := by decide
+theorem cond_oasa_2_sqi_jan2001_no_pr_applies :
+    evalRuleOasAllowCond rule_OAS_2_SQI { canadaResYearsAfter18 := 5, facts := [.pensionOrAllowancePayableByJan2001] } = true := by decide
+theorem cond_oasa_2_sqi_pr_no_jan2001_applies :
+    evalRuleOasAllowCond rule_OAS_2_SQI { canadaResYearsAfter18 := 5, facts := [.residedInCanadaAsCitizenOrPrBefore19960307] } = true := by decide
+theorem cond_oasa_19_1_spouse_not_sep_20y_applies :
+    evalRuleOasAllowCond rule_OAS_19_1 { ageYears := 60, canadaResYearsAfter18 := 20, facts := [.isSpouseOfPensioner] } = true := by decide
+theorem cond_oasa_19_1_spouse_not_sep_10y_res_applies :
+    evalRuleOasAllowCond rule_OAS_19_1 { ageYears := 62, canadaResYearsAfter18 := 10, facts := [.isSpouseOfPensioner, .residentInCanadaDayBeforeApproval] } = true := by decide
+theorem cond_oasa_19_1_spouse_sep_recent_10y_res_applies :
+    evalRuleOasAllowCond rule_OAS_19_1 { separationYyyymmdd := 19990701, monthsSinceSeparation := 3, ageYears := 64, canadaResYearsAfter18 := 10, facts := [.isSpouseOfPensioner, .separatedFromPensioner, .residentInCanadaDayBeforeApproval] } = true := by decide
+theorem cond_oasa_19_1_clp_applies :
+    evalRuleOasAllowCond rule_OAS_19_1 { ageYears := 62, canadaResYearsAfter18 := 20, facts := [.isCommonLawPartnerOfPensioner] } = true := by decide
+theorem cond_oasa_19_1_former_clp_applies :
+    evalRuleOasAllowCond rule_OAS_19_1 { separationYyyymmdd := 19990701, monthsSinceSeparation := 3, ageYears := 62, canadaResYearsAfter18 := 20, facts := [.isFormerCommonLawPartnerOfPensioner, .separatedFromPensioner] } = true := by decide
+theorem cond_oasa_19_1_spouse_sep_pre_july1999_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { separationYyyymmdd := 19990630, monthsSinceSeparation := 1, ageYears := 62, canadaResYearsAfter18 := 20, facts := [.isSpouseOfPensioner, .separatedFromPensioner] } = false := by decide
+theorem cond_oasa_19_1_spouse_sep_4m_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { separationYyyymmdd := 20200101, monthsSinceSeparation := 4, ageYears := 62, canadaResYearsAfter18 := 20, facts := [.isSpouseOfPensioner, .separatedFromPensioner] } = false := by decide
+theorem cond_oasa_19_1_former_clp_not_sep_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { separationYyyymmdd := 20200101, monthsSinceSeparation := 1, ageYears := 62, canadaResYearsAfter18 := 20, facts := [.isFormerCommonLawPartnerOfPensioner] } = false := by decide
+theorem cond_oasa_19_1_former_clp_old_sep_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { separationYyyymmdd := 19990630, monthsSinceSeparation := 1, ageYears := 62, canadaResYearsAfter18 := 20, facts := [.isFormerCommonLawPartnerOfPensioner, .separatedFromPensioner] } = false := by decide
+theorem cond_oasa_19_1_former_clp_4m_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { separationYyyymmdd := 20200101, monthsSinceSeparation := 4, ageYears := 62, canadaResYearsAfter18 := 20, facts := [.isFormerCommonLawPartnerOfPensioner, .separatedFromPensioner] } = false := by decide
+theorem cond_oasa_19_1_no_rel_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { separationYyyymmdd := 20200101, monthsSinceSeparation := 1, ageYears := 62, canadaResYearsAfter18 := 20, facts := [.separatedFromPensioner] } = false := by decide
+theorem cond_oasa_19_1_age59_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { ageYears := 59, canadaResYearsAfter18 := 20, facts := [.isSpouseOfPensioner] } = false := by decide
+theorem cond_oasa_19_1_age65_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { ageYears := 65, canadaResYearsAfter18 := 20, facts := [.isSpouseOfPensioner] } = false := by decide
+theorem cond_oasa_19_1_res9y_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { ageYears := 62, canadaResYearsAfter18 := 9, facts := [.isSpouseOfPensioner, .residentInCanadaDayBeforeApproval] } = false := by decide
+theorem cond_oasa_19_1_res19y_nonres_fails :
+    evalRuleOasAllowCond rule_OAS_19_1 { ageYears := 62, canadaResYearsAfter18 := 19, facts := [.isSpouseOfPensioner] } = false := by decide
+theorem cond_oasa_19_1_1_applies :
+    evalRuleOasAllowCond rule_OAS_19_1_1 { facts := [.soleReasonForSeparationIsIncarcerationS5_3Or19_6_f] } = true := by decide
+theorem cond_oasa_19_1_1_missing_fails :
+    evalRuleOasAllowCond rule_OAS_19_1_1 { facts := [] } = false := by decide
+theorem cond_oasa_19_1_2_applies :
+    evalRuleOasAllowCond rule_OAS_19_1_2 { facts := [.soleReasonForSeparationIsPensionerIncarceratedS5_3] } = true := by decide
+theorem cond_oasa_19_1_2_missing_fails :
+    evalRuleOasAllowCond rule_OAS_19_1_2 { facts := [] } = false := by decide
+theorem cond_oasa_19_2_opt_1_applies :
+    evalRuleOasAllowCond rule_OAS_19_2 { facts := [.citizenOrLegallyResidentDayBeforeApproval] } = true := by decide
+theorem cond_oasa_19_2_opt_2_applies :
+    evalRuleOasAllowCond rule_OAS_19_2 { facts := [.citizenOrLegallyResidentDayBeforeCeasingResidence] } = true := by decide
+theorem cond_oasa_19_2_none_fails :
+    evalRuleOasAllowCond rule_OAS_19_2 { facts := [] } = false := by decide
+theorem cond_oasa_19_4_no_app_prohibited :
+    evalRuleOasAllowCond rule_OAS_19_4 { facts := [.paymentApprovedUnderPartIII] } = true := by decide
+theorem cond_oasa_19_4_not_approved_prohibited :
+    evalRuleOasAllowCond rule_OAS_19_4 { facts := [.jointAppOrS30AppMadeForPaymentPeriod] } = true := by decide
+theorem cond_oasa_19_4_both_met_allowed :
+    evalRuleOasAllowCond rule_OAS_19_4 { facts := [.jointAppOrS30AppMadeForPaymentPeriod, .paymentApprovedUnderPartIII] } = false := by decide
+theorem cond_oasa_19_4_01_applies :
+    evalRuleOasAllowCond rule_OAS_19_4_01 { facts := [.pensionerIsIncarceratedS5_3] } = true := by decide
+theorem cond_oasa_19_4_01_missing_fails :
+    evalRuleOasAllowCond rule_OAS_19_4_01 { facts := [] } = false := by decide
+theorem cond_oasa_19_4_1_applies :
+    evalRuleOasAllowCond rule_OAS_19_4_1 { facts := [.appMadeForEarlierPaymentPeriod] } = true := by decide
+theorem cond_oasa_19_4_1_missing_fails :
+    evalRuleOasAllowCond rule_OAS_19_4_1 { facts := [] } = false := by decide
+theorem cond_oasa_19_4_2_applies :
+    evalRuleOasAllowCond rule_OAS_19_4_2 { facts := [.requirementWaivedUnderS19_4_1, .appRequiredForSubsequentMonthsInPeriod] } = true := by decide
+theorem cond_oasa_19_4_2_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_19_4_2 { facts := [.appRequiredForSubsequentMonthsInPeriod] } = false := by decide
+theorem cond_oasa_19_4_2_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_19_4_2 { facts := [.requirementWaivedUnderS19_4_1] } = false := by decide
+theorem cond_oasa_19_4_3a_applies :
+    evalRuleOasAllowCond rule_OAS_19_4_3A { facts := [.requirementWaivedUnderS19_4_1] } = true := by decide
+theorem cond_oasa_19_4_3a_missing_fails :
+    evalRuleOasAllowCond rule_OAS_19_4_3A { facts := [] } = false := by decide
+theorem cond_oasa_19_4_3b_applies :
+    evalRuleOasAllowCond rule_OAS_19_4_3B { facts := [.ministerRequiredAppUnderS19_4_3] } = true := by decide
+theorem cond_oasa_19_4_3b_missing_fails :
+    evalRuleOasAllowCond rule_OAS_19_4_3B { facts := [] } = false := by decide
+theorem cond_oasa_19_5_died_ceases :
+    evalRuleOasAllowCond rule_OAS_19_5 { facts := [.personDied, .meetsS19_1Conditions] } = true := by decide
+theorem cond_oasa_19_5_remarried_ceases :
+    evalRuleOasAllowCond rule_OAS_19_5 { facts := [.becameSpouseOrPartnerOfAnother, .meetsS19_1Conditions] } = true := by decide
+theorem cond_oasa_19_5_fails_19_1_ceases :
+    evalRuleOasAllowCond rule_OAS_19_5 { facts := [] } = true := by decide
+theorem cond_oasa_19_5_eligible_continues :
+    evalRuleOasAllowCond rule_OAS_19_5 { facts := [.meetsS19_1Conditions] } = false := by decide
+theorem cond_oasa_19_6_a_12m_barred :
+    evalRuleOasAllowCond rule_OAS_19_6_a { monthsBeforeAppOrWaiver := 12 } = true := by decide
+theorem cond_oasa_19_6_a_11m_allowed :
+    evalRuleOasAllowCond rule_OAS_19_6_a { monthsBeforeAppOrWaiver := 11 } = false := by decide
+theorem cond_oasa_19_6_b_no_supp_barred :
+    evalRuleOasAllowCond rule_OAS_19_6_b { facts := [] } = true := by decide
+theorem cond_oasa_19_6_b_supp_payable_allowed :
+    evalRuleOasAllowCond rule_OAS_19_6_b { facts := [.supplementPayableToPensionerForMonth] } = false := by decide
+theorem cond_oasa_19_6_c_6m_barred :
+    evalRuleOasAllowCond rule_OAS_19_6_c { consecutiveAbsenceMonthsPrior := 6, facts := [.absentFromCanadaThroughoutMonth] } = true := by decide
+theorem cond_oasa_19_6_c_5m_allowed :
+    evalRuleOasAllowCond rule_OAS_19_6_c { consecutiveAbsenceMonthsPrior := 5, facts := [.absentFromCanadaThroughoutMonth] } = false := by decide
+theorem cond_oasa_19_6_c_present_allowed :
+    evalRuleOasAllowCond rule_OAS_19_6_c { consecutiveAbsenceMonthsPrior := 12, facts := [] } = false := by decide
+theorem cond_oasa_19_6_d_applies :
+    evalRuleOasAllowCond rule_OAS_19_6_d { facts := [.irpaSponsorUndertakingInEffect] } = true := by decide
+theorem cond_oasa_19_6_d_missing_fails :
+    evalRuleOasAllowCond rule_OAS_19_6_d { facts := [] } = false := by decide
+theorem cond_oasa_19_6_e_applies :
+    evalRuleOasAllowCond rule_OAS_19_6_e { facts := [.commonLawPartnerNotFormerSpouseBeforeS19_6_e, .monthBeforeS19_6_eInForce] } = true := by decide
+theorem cond_oasa_19_6_e_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_19_6_e { facts := [.monthBeforeS19_6_eInForce] } = false := by decide
+theorem cond_oasa_19_6_e_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_19_6_e { facts := [.commonLawPartnerNotFormerSpouseBeforeS19_6_e] } = false := by decide
+theorem cond_oasa_19_6_f_penitentiary_barred :
+    evalRuleOasAllowCond rule_OAS_19_6_f { facts := [.incarceratedInPenitentiary] } = true := by decide
+theorem cond_oasa_19_6_f_prov_91d_barred :
+    evalRuleOasAllowCond rule_OAS_19_6_f { prisonSentenceDays := 91, facts := [.incarceratedInProvincialPrisonWithDesdS41Agreement] } = true := by decide
+theorem cond_oasa_19_6_f_first_month_allowed :
+    evalRuleOasAllowCond rule_OAS_19_6_f { facts := [.firstMonthOfIncarceration, .incarceratedInPenitentiary] } = false := by decide
+theorem cond_oasa_19_6_f_prov_90d_allowed :
+    evalRuleOasAllowCond rule_OAS_19_6_f { prisonSentenceDays := 90, facts := [.incarceratedInProvincialPrisonWithDesdS41Agreement] } = false := by decide
+theorem cond_oasa_19_6_f_prov_no_agreement_allowed :
+    evalRuleOasAllowCond rule_OAS_19_6_f { prisonSentenceDays := 120, facts := [] } = false := by decide
+theorem cond_oasa_21_9_d_penitentiary_barred :
+    evalRuleOasAllowCond rule_OAS_21_9_d { facts := [.incarceratedInPenitentiary] } = true := by decide
+theorem cond_oasa_21_9_d_prov_91d_barred :
+    evalRuleOasAllowCond rule_OAS_21_9_d { prisonSentenceDays := 91, facts := [.incarceratedInProvincialPrisonWithDesdS41Agreement] } = true := by decide
+theorem cond_oasa_21_9_d_first_month_allowed :
+    evalRuleOasAllowCond rule_OAS_21_9_d { facts := [.firstMonthOfIncarceration, .incarceratedInPenitentiary] } = false := by decide
+theorem cond_oasa_21_9_d_prov_90d_allowed :
+    evalRuleOasAllowCond rule_OAS_21_9_d { prisonSentenceDays := 90, facts := [.incarceratedInProvincialPrisonWithDesdS41Agreement] } = false := by decide
+theorem cond_oasa_21_9_d_prov_no_agreement_allowed :
+    evalRuleOasAllowCond rule_OAS_21_9_d { prisonSentenceDays := 120, facts := [] } = false := by decide
+theorem cond_oasa_19_6_1_opt_1_applies :
+    evalRuleOasAllowCond rule_OAS_19_6_1 { facts := [.supplementPayableIfSqfWereOne] } = true := by decide
+theorem cond_oasa_19_6_1_opt_2_applies :
+    evalRuleOasAllowCond rule_OAS_19_6_1 { facts := [.supplementPayableAbsentS5_3Preclusion] } = true := by decide
+theorem cond_oasa_19_6_1_none_fails :
+    evalRuleOasAllowCond rule_OAS_19_6_1 { facts := [] } = false := by decide
+theorem cond_oasa_19_6_2_opt_1_applies :
+    evalRuleOasAllowCond rule_OAS_19_6_2 { facts := [.qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce] } = true := by decide
+theorem cond_oasa_19_6_2_opt_2_applies :
+    evalRuleOasAllowCond rule_OAS_19_6_2 { facts := [.prescribedEventUnderRegsOccurred] } = true := by decide
+theorem cond_oasa_19_6_2_none_fails :
+    evalRuleOasAllowCond rule_OAS_19_6_2 { facts := [] } = false := by decide
+theorem cond_oasa_19_6_3_applies :
+    evalRuleOasAllowCond rule_OAS_19_6_3 { facts := [.allowanceSuspendedUnderS19_6_f, .notifiedMinisterInWritingBeforeOrAfterRelease, .continuesEligibleForAllowance] } = true := by decide
+theorem cond_oasa_19_6_3_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_19_6_3 { facts := [.notifiedMinisterInWritingBeforeOrAfterRelease, .continuesEligibleForAllowance] } = false := by decide
+theorem cond_oasa_19_6_3_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_19_6_3 { facts := [.allowanceSuspendedUnderS19_6_f, .continuesEligibleForAllowance] } = false := by decide
+theorem cond_oasa_19_6_3_no_3_fails :
+    evalRuleOasAllowCond rule_OAS_19_6_3 { facts := [.allowanceSuspendedUnderS19_6_f, .notifiedMinisterInWritingBeforeOrAfterRelease] } = false := by decide
+theorem cond_oasa_19_8_applies :
+    evalRuleOasAllowCond rule_OAS_19_8 { facts := [.s19_4AppMadeForPaymentPeriod, .ministerSatisfiedLivingApartNoFaultAtAppTime] } = true := by decide
+theorem cond_oasa_19_8_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_19_8 { facts := [.ministerSatisfiedLivingApartNoFaultAtAppTime] } = false := by decide
+theorem cond_oasa_19_8_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_19_8 { facts := [.s19_4AppMadeForPaymentPeriod] } = false := by decide
+theorem cond_oasa_20a_applies :
+    evalRuleOasAllowCond rule_OAS_20A { facts := [.allowancePayableUnderS19OrS21, .beneficiaryFailedToComplyWithActOrRegs] } = true := by decide
+theorem cond_oasa_20a_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_20A { facts := [.beneficiaryFailedToComplyWithActOrRegs] } = false := by decide
+theorem cond_oasa_20a_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_20A { facts := [.allowancePayableUnderS19OrS21] } = false := by decide
+theorem cond_oasa_20b_applies :
+    evalRuleOasAllowCond rule_OAS_20B { facts := [.paymentSuspendedUnderS20, .beneficiaryCompliedWithProvisions] } = true := by decide
+theorem cond_oasa_20b_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_20B { facts := [.beneficiaryCompliedWithProvisions] } = false := by decide
+theorem cond_oasa_20b_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_20B { facts := [.paymentSuspendedUnderS20] } = false := by decide
+theorem cond_oasa_21_1_age60_20y_applies :
+    evalRuleOasAllowCond rule_OAS_21_1 { ageYears := 60, canadaResYearsAfter18 := 20 } = true := by decide
+theorem cond_oasa_21_1_age64_10y_res_applies :
+    evalRuleOasAllowCond rule_OAS_21_1 { ageYears := 64, canadaResYearsAfter18 := 10, facts := [.residentInCanadaDayBeforeApproval] } = true := by decide
+theorem cond_oasa_21_1_age59_fails :
+    evalRuleOasAllowCond rule_OAS_21_1 { ageYears := 59, canadaResYearsAfter18 := 20 } = false := by decide
+theorem cond_oasa_21_1_age65_fails :
+    evalRuleOasAllowCond rule_OAS_21_1 { ageYears := 65, canadaResYearsAfter18 := 20 } = false := by decide
+theorem cond_oasa_21_1_res9y_fails :
+    evalRuleOasAllowCond rule_OAS_21_1 { ageYears := 62, canadaResYearsAfter18 := 9, facts := [.residentInCanadaDayBeforeApproval] } = false := by decide
+theorem cond_oasa_21_1_res19y_nonres_fails :
+    evalRuleOasAllowCond rule_OAS_21_1 { ageYears := 62, canadaResYearsAfter18 := 19 } = false := by decide
+theorem cond_oasa_21_2_opt_1_applies :
+    evalRuleOasAllowCond rule_OAS_21_2 { facts := [.citizenOrLegallyResidentDayBeforeApproval] } = true := by decide
+theorem cond_oasa_21_2_opt_2_applies :
+    evalRuleOasAllowCond rule_OAS_21_2 { facts := [.citizenOrLegallyResidentDayBeforeCeasingResidence] } = true := by decide
+theorem cond_oasa_21_2_none_fails :
+    evalRuleOasAllowCond rule_OAS_21_2 { facts := [] } = false := by decide
+theorem cond_oasa_21_4_no_app_prohibited :
+    evalRuleOasAllowCond rule_OAS_21_4 { facts := [.paymentApprovedUnderPartIII] } = true := by decide
+theorem cond_oasa_21_4_not_approved_prohibited :
+    evalRuleOasAllowCond rule_OAS_21_4 { facts := [.survivorAppliedForPaymentPeriod] } = true := by decide
+theorem cond_oasa_21_4_both_met_allowed :
+    evalRuleOasAllowCond rule_OAS_21_4 { facts := [.survivorAppliedForPaymentPeriod, .paymentApprovedUnderPartIII] } = false := by decide
+theorem cond_oasa_21_5_applies :
+    evalRuleOasAllowCond rule_OAS_21_5 { facts := [.jointS19AppMadeBeforeDeathForDeathOrNextPeriod, .monthInJointAppPaymentPeriod] } = true := by decide
+theorem cond_oasa_21_5_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_21_5 { facts := [.monthInJointAppPaymentPeriod] } = false := by decide
+theorem cond_oasa_21_5_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_21_5 { facts := [.jointS19AppMadeBeforeDeathForDeathOrNextPeriod] } = false := by decide
+theorem cond_oasa_21_5_1_applies :
+    evalRuleOasAllowCond rule_OAS_21_5_1 { facts := [.appMadeForEarlierPaymentPeriod] } = true := by decide
+theorem cond_oasa_21_5_1_missing_fails :
+    evalRuleOasAllowCond rule_OAS_21_5_1 { facts := [] } = false := by decide
+theorem cond_oasa_21_5_2_applies :
+    evalRuleOasAllowCond rule_OAS_21_5_2 { facts := [.requirementWaivedUnderS21_5_1, .appRequiredForSubsequentMonthsInPeriod] } = true := by decide
+theorem cond_oasa_21_5_2_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_21_5_2 { facts := [.appRequiredForSubsequentMonthsInPeriod] } = false := by decide
+theorem cond_oasa_21_5_2_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_21_5_2 { facts := [.requirementWaivedUnderS21_5_1] } = false := by decide
+theorem cond_oasa_21_5_3a_applies :
+    evalRuleOasAllowCond rule_OAS_21_5_3A { facts := [.requirementWaivedUnderS21_5_1] } = true := by decide
+theorem cond_oasa_21_5_3a_missing_fails :
+    evalRuleOasAllowCond rule_OAS_21_5_3A { facts := [] } = false := by decide
+theorem cond_oasa_21_5_3b_applies :
+    evalRuleOasAllowCond rule_OAS_21_5_3B { facts := [.ministerRequiredAppUnderS21_5_3] } = true := by decide
+theorem cond_oasa_21_5_3b_missing_fails :
+    evalRuleOasAllowCond rule_OAS_21_5_3B { facts := [] } = false := by decide
+theorem cond_oasa_21_6_applies :
+    evalRuleOasAllowCond rule_OAS_21_6 { facts := [.monthAfterLaterOfSurvivorAndAge60Month] } = true := by decide
+theorem cond_oasa_21_6_missing_fails :
+    evalRuleOasAllowCond rule_OAS_21_6 { facts := [] } = false := by decide
+theorem cond_oasa_21_7_aug1985_barred :
+    evalRuleOasAllowCond rule_OAS_21_7 { yyyymm := 198508 } = true := by decide
+theorem cond_oasa_21_7_jan1900_barred :
+    evalRuleOasAllowCond rule_OAS_21_7 { yyyymm := 190001 } = true := by decide
+theorem cond_oasa_21_7_zero_ym_fails :
+    evalRuleOasAllowCond rule_OAS_21_7 { yyyymm := 0 } = false := by decide
+theorem cond_oasa_21_7_sep1985_allowed :
+    evalRuleOasAllowCond rule_OAS_21_7 { yyyymm := 198509 } = false := by decide
+theorem cond_oasa_21_7_1_pre1998_barred :
+    evalRuleOasAllowCond rule_OAS_21_7_1 { becameSurvivorYyyymmdd := 19971231, facts := [] } = true := by decide
+theorem cond_oasa_21_7_1_19000101_barred :
+    evalRuleOasAllowCond rule_OAS_21_7_1 { becameSurvivorYyyymmdd := 19000101, facts := [] } = true := by decide
+theorem cond_oasa_21_7_1_pre_inforce_month_barred :
+    evalRuleOasAllowCond rule_OAS_21_7_1 { becameSurvivorYyyymmdd := 19980101, facts := [.monthBeforeS21_7_1InForce] } = true := by decide
+theorem cond_oasa_21_7_1_former_widow_allowed :
+    evalRuleOasAllowCond rule_OAS_21_7_1 { becameSurvivorYyyymmdd := 19971231, facts := [.wasFormerWidowBeforeS21_7_1, .monthBeforeS21_7_1InForce] } = false := by decide
+theorem cond_oasa_21_7_1_19980101_post_inforce_allowed :
+    evalRuleOasAllowCond rule_OAS_21_7_1 { becameSurvivorYyyymmdd := 19980101, facts := [] } = false := by decide
+theorem cond_oasa_21_7_1_zero_date_not_barred :
+    evalRuleOasAllowCond rule_OAS_21_7_1 { becameSurvivorYyyymmdd := 0, facts := [] } = false := by decide
+theorem cond_oasa_21_8_died_ceases :
+    evalRuleOasAllowCond rule_OAS_21_8 { ageYears := 62, facts := [.personDied] } = true := by decide
+theorem cond_oasa_21_8_age65_ceases :
+    evalRuleOasAllowCond rule_OAS_21_8 { ageYears := 65, facts := [] } = true := by decide
+theorem cond_oasa_21_8_ceased_survivor_ceases :
+    evalRuleOasAllowCond rule_OAS_21_8 { ageYears := 62, facts := [.ceasedToBeSurvivor] } = true := by decide
+theorem cond_oasa_21_8_age64_continues :
+    evalRuleOasAllowCond rule_OAS_21_8 { ageYears := 64, facts := [] } = false := by decide
+theorem cond_oasa_21_9_a_12m_barred :
+    evalRuleOasAllowCond rule_OAS_21_9_a { monthsBeforeAppOrWaiver := 12 } = true := by decide
+theorem cond_oasa_21_9_a_11m_allowed :
+    evalRuleOasAllowCond rule_OAS_21_9_a { monthsBeforeAppOrWaiver := 11 } = false := by decide
+theorem cond_oasa_21_9_b_6m_barred :
+    evalRuleOasAllowCond rule_OAS_21_9_b { consecutiveAbsenceMonthsPrior := 6, facts := [.absentFromCanadaThroughoutMonth] } = true := by decide
+theorem cond_oasa_21_9_b_5m_allowed :
+    evalRuleOasAllowCond rule_OAS_21_9_b { consecutiveAbsenceMonthsPrior := 5, facts := [.absentFromCanadaThroughoutMonth] } = false := by decide
+theorem cond_oasa_21_9_b_present_allowed :
+    evalRuleOasAllowCond rule_OAS_21_9_b { consecutiveAbsenceMonthsPrior := 12, facts := [] } = false := by decide
+theorem cond_oasa_21_9_c_applies :
+    evalRuleOasAllowCond rule_OAS_21_9_c { facts := [.irpaSponsorUndertakingInEffect] } = true := by decide
+theorem cond_oasa_21_9_c_missing_fails :
+    evalRuleOasAllowCond rule_OAS_21_9_c { facts := [] } = false := by decide
+theorem cond_oasa_21_9_1_opt_1_applies :
+    evalRuleOasAllowCond rule_OAS_21_9_1 { facts := [.qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce] } = true := by decide
+theorem cond_oasa_21_9_1_opt_2_applies :
+    evalRuleOasAllowCond rule_OAS_21_9_1 { facts := [.prescribedEventUnderRegsOccurred] } = true := by decide
+theorem cond_oasa_21_9_1_none_fails :
+    evalRuleOasAllowCond rule_OAS_21_9_1 { facts := [] } = false := by decide
+theorem cond_oasa_21_9_2_applies :
+    evalRuleOasAllowCond rule_OAS_21_9_2 { facts := [.allowanceSuspendedUnderS21_9_d, .notifiedMinisterInWritingBeforeOrAfterRelease, .continuesEligibleForAllowance] } = true := by decide
+theorem cond_oasa_21_9_2_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_21_9_2 { facts := [.notifiedMinisterInWritingBeforeOrAfterRelease, .continuesEligibleForAllowance] } = false := by decide
+theorem cond_oasa_21_9_2_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_21_9_2 { facts := [.allowanceSuspendedUnderS21_9_d, .continuesEligibleForAllowance] } = false := by decide
+theorem cond_oasa_21_9_2_no_3_fails :
+    evalRuleOasAllowCond rule_OAS_21_9_2 { facts := [.allowanceSuspendedUnderS21_9_d, .notifiedMinisterInWritingBeforeOrAfterRelease] } = false := by decide
+theorem cond_oasa_21_11_applies :
+    evalRuleOasAllowCond rule_OAS_21_11 { facts := [.s21_5Applies, .monthInJointAppPeriodAfterPensionerDeath] } = true := by decide
+theorem cond_oasa_21_11_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_21_11 { facts := [.monthInJointAppPeriodAfterPensionerDeath] } = false := by decide
+theorem cond_oasa_21_11_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_21_11 { facts := [.s21_5Applies] } = false := by decide
+theorem cond_oasa_21_1_1_applies :
+    evalRuleOasAllowCond rule_OAS_21_1_1 { facts := [.otherwiseEntitledToS21OnSpouseOrPartnerDeath, .ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner] } = true := by decide
+theorem cond_oasa_21_1_1_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_1 { facts := [.ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner] } = false := by decide
+theorem cond_oasa_21_1_1_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_1 { facts := [.otherwiseEntitledToS21OnSpouseOrPartnerDeath] } = false := by decide
+theorem cond_oasa_21_1_2a_applies :
+    evalRuleOasAllowCond rule_OAS_21_1_2A { facts := [.convictionReversedOrWithdrawnOrStayedUnrecommenced, .allAppealRightsExhausted, .ministerSatisfiedOfReversalAndExhaustion] } = true := by decide
+theorem cond_oasa_21_1_2a_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_2A { facts := [.allAppealRightsExhausted, .ministerSatisfiedOfReversalAndExhaustion] } = false := by decide
+theorem cond_oasa_21_1_2a_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_2A { facts := [.convictionReversedOrWithdrawnOrStayedUnrecommenced, .ministerSatisfiedOfReversalAndExhaustion] } = false := by decide
+theorem cond_oasa_21_1_2a_no_3_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_2A { facts := [.convictionReversedOrWithdrawnOrStayedUnrecommenced, .allAppealRightsExhausted] } = false := by decide
+theorem cond_oasa_21_1_2b_applies :
+    evalRuleOasAllowCond rule_OAS_21_1_2B { facts := [.s21_1_2ConditionsMet] } = true := by decide
+theorem cond_oasa_21_1_2b_missing_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_2B { facts := [] } = false := by decide
+theorem cond_oasa_21_1_3_applies :
+    evalRuleOasAllowCond rule_OAS_21_1_3 { facts := [.convictedByForeignCourtOfEquivalentHomicideOffence] } = true := by decide
+theorem cond_oasa_21_1_3_missing_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_3 { facts := [] } = false := by decide
+theorem cond_oasa_21_1_4a_applies :
+    evalRuleOasAllowCond rule_OAS_21_1_4A { facts := [.receivedS21_1Allowance, .ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner] } = true := by decide
+theorem cond_oasa_21_1_4a_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_4A { facts := [.ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner] } = false := by decide
+theorem cond_oasa_21_1_4a_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_4A { facts := [.receivedS21_1Allowance] } = false := by decide
+theorem cond_oasa_21_1_4b_applies :
+    evalRuleOasAllowCond rule_OAS_21_1_4B { facts := [.deemedNotEntitledUnderS21_1_4] } = true := by decide
+theorem cond_oasa_21_1_4b_missing_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_4B { facts := [] } = false := by decide
+theorem cond_oasa_21_1_8_applies :
+    evalRuleOasAllowCond rule_OAS_21_1_8 { facts := [.convictedOfManslaughter, .releasedOnCriminalCodeS731_1_aProbation] } = true := by decide
+theorem cond_oasa_21_1_8_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_8 { facts := [.releasedOnCriminalCodeS731_1_aProbation] } = false := by decide
+theorem cond_oasa_21_1_8_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_21_1_8 { facts := [.convictedOfManslaughter] } = false := by decide
+theorem cond_oasa_22_1_inc_jun1999_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_INC { yyyymm := 199906 } = true := by decide
+theorem cond_oasa_22_1_inc_jan1900_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_INC { yyyymm := 190001 } = true := by decide
+theorem cond_oasa_22_1_inc_zero_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_INC { yyyymm := 0 } = false := by decide
+theorem cond_oasa_22_1_inc_jul1999_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_INC { yyyymm := 199907 } = false := by decide
+theorem cond_oasa_22_1_mji_normal_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_MJI { facts := [] } = true := by decide
+theorem cond_oasa_22_1_mji_spouse_only_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_MJI { facts := [.s22_1SpouseOnlyPeriodApplies] } = false := by decide
+theorem cond_oasa_22_1_mji_sp_incarc_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_MJI_SP { facts := [.forS22_3AllowanceCalculation, .pensionerIncarceratedS5_3ExcludingFirstAndReleaseMonth] } = true := by decide
+theorem cond_oasa_22_1_mji_sp_living_apart_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_MJI_SP { facts := [.forS22_3AllowanceCalculation, .s19_8DirectionUncancelledLivingApartAfterFirstMonth] } = true := by decide
+theorem cond_oasa_22_1_mji_sp_not_22_3_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_MJI_SP { facts := [.pensionerIncarceratedS5_3ExcludingFirstAndReleaseMonth] } = false := by decide
+theorem cond_oasa_22_1_mji_sp_neither_period_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_MJI_SP { facts := [.forS22_3AllowanceCalculation] } = false := by decide
+theorem cond_oasa_22_1_ris_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_RIS { facts := [.hasMonthlySurvivorIncomeAndRoundedThreshold] } = true := by decide
+theorem cond_oasa_22_1_ris_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_RIS { facts := [] } = false := by decide
+theorem cond_oasa_22_1_rji_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_RJI { facts := [.hasMonthlyJointIncomeAndRoundedThreshold] } = true := by decide
+theorem cond_oasa_22_1_rji_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_RJI { facts := [] } = false := by decide
+theorem cond_oasa_22_2_applies :
+    evalRuleOasAllowCond rule_OAS_22_2 { facts := [.partIIIAppApprovedOrWaivedForMonth, .hasRoundedResidualJointIncome] } = true := by decide
+theorem cond_oasa_22_2_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_22_2 { facts := [.hasRoundedResidualJointIncome] } = false := by decide
+theorem cond_oasa_22_2_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_22_2 { facts := [.partIIIAppApprovedOrWaivedForMonth] } = false := by decide
+theorem cond_oasa_22_2_1_applies :
+    evalRuleOasAllowCond rule_OAS_22_2_1 { facts := [.pensionerIsIncarceratedS5_3, .noPensionPayableForMonth] } = true := by decide
+theorem cond_oasa_22_2_1_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_22_2_1 { facts := [.noPensionPayableForMonth] } = false := by decide
+theorem cond_oasa_22_2_1_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_22_2_1 { facts := [.pensionerIsIncarceratedS5_3] } = false := by decide
+theorem cond_oasa_22_3_a_zero_applies :
+    evalRuleOasAllowCond rule_OAS_22_3_a { monthlyIncomeCents := 0 } = true := by decide
+theorem cond_oasa_22_3_a_positive_fails :
+    evalRuleOasAllowCond rule_OAS_22_3_a { monthlyIncomeCents := 1 } = false := by decide
+theorem cond_oasa_22_4_a_zero_applies :
+    evalRuleOasAllowCond rule_OAS_22_4_a { monthlyIncomeCents := 0 } = true := by decide
+theorem cond_oasa_22_4_a_positive_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_a { monthlyIncomeCents := 1 } = false := by decide
+theorem cond_oasa_22_3_b_at_thr_applies :
+    evalRuleOasAllowCond rule_OAS_22_3_b { monthlyIncomeCents := 100000, incomeThresholdCents := 100000, facts := [.hasRoundedMonthlyIncome] } = true := by decide
+theorem cond_oasa_22_3_b_zero_fails :
+    evalRuleOasAllowCond rule_OAS_22_3_b { monthlyIncomeCents := 0, incomeThresholdCents := 100000, facts := [.hasRoundedMonthlyIncome] } = false := by decide
+theorem cond_oasa_22_3_b_over_thr_fails :
+    evalRuleOasAllowCond rule_OAS_22_3_b { monthlyIncomeCents := 100001, incomeThresholdCents := 100000, facts := [.hasRoundedMonthlyIncome] } = false := by decide
+theorem cond_oasa_22_3_b_no_rounded_fails :
+    evalRuleOasAllowCond rule_OAS_22_3_b { monthlyIncomeCents := 50000, incomeThresholdCents := 100000, facts := [] } = false := by decide
+theorem cond_oasa_22_4_b_at_thr_applies :
+    evalRuleOasAllowCond rule_OAS_22_4_b { monthlyIncomeCents := 100000, incomeThresholdCents := 100000, facts := [.hasRoundedMonthlyIncome] } = true := by decide
+theorem cond_oasa_22_4_b_zero_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_b { monthlyIncomeCents := 0, incomeThresholdCents := 100000, facts := [.hasRoundedMonthlyIncome] } = false := by decide
+theorem cond_oasa_22_4_b_over_thr_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_b { monthlyIncomeCents := 100001, incomeThresholdCents := 100000, facts := [.hasRoundedMonthlyIncome] } = false := by decide
+theorem cond_oasa_22_4_b_no_rounded_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_b { monthlyIncomeCents := 50000, incomeThresholdCents := 100000, facts := [] } = false := by decide
+theorem cond_oasa_22_3_c_over_thr_applies :
+    evalRuleOasAllowCond rule_OAS_22_3_c { monthlyIncomeCents := 100001, incomeThresholdCents := 100000, facts := [.hasRoundedResidualJointIncome] } = true := by decide
+theorem cond_oasa_22_3_c_at_thr_fails :
+    evalRuleOasAllowCond rule_OAS_22_3_c { monthlyIncomeCents := 100000, incomeThresholdCents := 100000, facts := [.hasRoundedResidualJointIncome] } = false := by decide
+theorem cond_oasa_22_3_c_no_rji_fails :
+    evalRuleOasAllowCond rule_OAS_22_3_c { monthlyIncomeCents := 150000, incomeThresholdCents := 100000, facts := [] } = false := by decide
+theorem cond_oasa_22_4_c_over_thr_applies :
+    evalRuleOasAllowCond rule_OAS_22_4_c { monthlyIncomeCents := 100001, incomeThresholdCents := 100000, facts := [.hasRoundedResidualSurvivorIncome] } = true := by decide
+theorem cond_oasa_22_4_c_at_thr_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_c { monthlyIncomeCents := 100000, incomeThresholdCents := 100000, facts := [.hasRoundedResidualSurvivorIncome] } = false := by decide
+theorem cond_oasa_22_4_c_no_ris_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_c { monthlyIncomeCents := 150000, incomeThresholdCents := 100000, facts := [] } = false := by decide
+theorem cond_oasa_22_4_1_a_exact_applies :
+    evalRuleOasAllowCond rule_OAS_22_4_1_a { paymentQuarterStartYyyymm := 200504 } = true := by decide
+theorem cond_oasa_22_4_1_a_before_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_1_a { paymentQuarterStartYyyymm := 200503 } = false := by decide
+theorem cond_oasa_22_4_1_a_after_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_1_a { paymentQuarterStartYyyymm := 200505 } = false := by decide
+theorem cond_oasa_22_4_1_b_exact_applies :
+    evalRuleOasAllowCond rule_OAS_22_4_1_b { paymentQuarterStartYyyymm := 200601 } = true := by decide
+theorem cond_oasa_22_4_1_b_before_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_1_b { paymentQuarterStartYyyymm := 200512 } = false := by decide
+theorem cond_oasa_22_4_1_b_after_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_1_b { paymentQuarterStartYyyymm := 200602 } = false := by decide
+theorem cond_oasa_22_4_1_c_exact_applies :
+    evalRuleOasAllowCond rule_OAS_22_4_1_c { paymentQuarterStartYyyymm := 200701 } = true := by decide
+theorem cond_oasa_22_4_1_c_before_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_1_c { paymentQuarterStartYyyymm := 200612 } = false := by decide
+theorem cond_oasa_22_4_1_c_after_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_1_c { paymentQuarterStartYyyymm := 200702 } = false := by decide
+theorem cond_oasa_22_1_3_1_exact_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_3_1 { paymentQuarterStartYyyymm := 201607 } = true := by decide
+theorem cond_oasa_22_1_3_1_before_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_3_1 { paymentQuarterStartYyyymm := 201606 } = false := by decide
+theorem cond_oasa_22_1_3_1_after_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_3_1 { paymentQuarterStartYyyymm := 201608 } = false := by decide
+theorem cond_oasa_22_4_2_jul2005_applies :
+    evalRuleOasAllowCond rule_OAS_22_4_2 { paymentQuarterStartYyyymm := 200507, facts := [.cpiRatioSuppliedForQuarter] } = true := by decide
+theorem cond_oasa_22_4_2_jun2005_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_2 { paymentQuarterStartYyyymm := 200506, facts := [.cpiRatioSuppliedForQuarter] } = false := by decide
+theorem cond_oasa_22_4_2_no_ratio_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_2 { paymentQuarterStartYyyymm := 200507, facts := [] } = false := by decide
+theorem cond_oasa_22_4_4_applies :
+    evalRuleOasAllowCond rule_OAS_22_4_4 { facts := [.cpiFirstAdjustmentQuarterLowerThanSecond] } = true := by decide
+theorem cond_oasa_22_4_4_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_4_4 { facts := [] } = false := by decide
+theorem cond_oasa_22_5_applies :
+    evalRuleOasAllowCond rule_OAS_22_5 { facts := [.s19AllowanceSuspendedOrTerminatedForMonth] } = true := by decide
+theorem cond_oasa_22_5_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_5 { facts := [] } = false := by decide
+theorem cond_oasa_22_6_applies :
+    evalRuleOasAllowCond rule_OAS_22_6 { facts := [.partIIIAllowancePlusSuppLessThanPartIISuppDueToMji] } = true := by decide
+theorem cond_oasa_22_6_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_6 { facts := [] } = false := by decide
+theorem cond_oasa_22_7_applies :
+    evalRuleOasAllowCond rule_OAS_22_7 { facts := [.forS22_5OrS22_6Purposes] } = true := by decide
+theorem cond_oasa_22_7_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_7 { facts := [] } = false := by decide
+theorem cond_oasa_22_1_1_jul2011_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_1 { paymentQuarterStartYyyymm := 201107, facts := [.pensionerReferredToInS22_2] } = true := by decide
+theorem cond_oasa_22_1_1_jun2011_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_1 { paymentQuarterStartYyyymm := 201106, facts := [.pensionerReferredToInS22_2] } = false := by decide
+theorem cond_oasa_22_1_1_not_referred_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_1 { paymentQuarterStartYyyymm := 201107, facts := [] } = false := by decide
+theorem cond_oasa_22_1_2_jul2011_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_2 { paymentQuarterStartYyyymm := 201107, facts := [.spouseOrPartnerReferredToInS22_3] } = true := by decide
+theorem cond_oasa_22_1_2_jun2011_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_2 { paymentQuarterStartYyyymm := 201106, facts := [.spouseOrPartnerReferredToInS22_3] } = false := by decide
+theorem cond_oasa_22_1_2_not_referred_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_2 { paymentQuarterStartYyyymm := 201107, facts := [] } = false := by decide
+theorem cond_oasa_22_1_3_jul2011_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_3 { paymentQuarterStartYyyymm := 201107, facts := [.survivorReferredToInS22_4] } = true := by decide
+theorem cond_oasa_22_1_3_jun2011_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_3 { paymentQuarterStartYyyymm := 201106, facts := [.survivorReferredToInS22_4] } = false := by decide
+theorem cond_oasa_22_1_3_not_referred_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_3 { paymentQuarterStartYyyymm := 201107, facts := [] } = false := by decide
+theorem cond_oasa_22_1_1_c_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_1_C { facts := [.hasRoundedExcessC] } = true := by decide
+theorem cond_oasa_22_1_1_c_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_1_C { facts := [] } = false := by decide
+theorem cond_oasa_22_1_2_c_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_2_C { facts := [.hasRoundedExcessC] } = true := by decide
+theorem cond_oasa_22_1_2_c_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_2_C { facts := [] } = false := by decide
+theorem cond_oasa_22_1_3_c_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_3_C { facts := [.hasRoundedExcessC] } = true := by decide
+theorem cond_oasa_22_1_3_c_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_3_C { facts := [] } = false := by decide
+theorem cond_oasa_22_1_4_oct2011_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_4 { paymentQuarterStartYyyymm := 201110, facts := [.cpiRatioSuppliedForQuarter] } = true := by decide
+theorem cond_oasa_22_1_4_sep2011_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_4 { paymentQuarterStartYyyymm := 201109, facts := [.cpiRatioSuppliedForQuarter] } = false := by decide
+theorem cond_oasa_22_1_4_no_ratio_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_4 { paymentQuarterStartYyyymm := 201110, facts := [] } = false := by decide
+theorem cond_oasa_22_1_6_applies :
+    evalRuleOasAllowCond rule_OAS_22_1_6 { facts := [.cpiFirstAdjustmentQuarterLowerThanSecond] } = true := by decide
+theorem cond_oasa_22_1_6_missing_fails :
+    evalRuleOasAllowCond rule_OAS_22_1_6 { facts := [] } = false := by decide
+theorem cond_oasa_23_1_applies :
+    evalRuleOasAllowCond rule_OAS_23_1 { facts := [.appApprovedAfterReceiptMonthEnd] } = true := by decide
+theorem cond_oasa_23_1_missing_fails :
+    evalRuleOasAllowCond rule_OAS_23_1 { facts := [] } = false := by decide
+theorem cond_oasa_23_1_1_12m_barred :
+    evalRuleOasAllowCond rule_OAS_23_1_1 { monthsBeforeAppOrWaiver := 12, facts := [.requirementWaivedUnderPartIII] } = true := by decide
+theorem cond_oasa_23_1_1_11m_allowed :
+    evalRuleOasAllowCond rule_OAS_23_1_1 { monthsBeforeAppOrWaiver := 11, facts := [.requirementWaivedUnderPartIII] } = false := by decide
+theorem cond_oasa_23_1_1_not_waived_fails :
+    evalRuleOasAllowCond rule_OAS_23_1_1 { monthsBeforeAppOrWaiver := 15, facts := [] } = false := by decide
+theorem cond_oasa_23_2_applies :
+    evalRuleOasAllowCond rule_OAS_23_2 { facts := [.attainedAge60BeforeReceiptDay, .effectiveDateNotBeforeLaterOf1YrPriorAndAge60] } = true := by decide
+theorem cond_oasa_23_2_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_23_2 { facts := [.effectiveDateNotBeforeLaterOf1YrPriorAndAge60] } = false := by decide
+theorem cond_oasa_23_2_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_23_2 { facts := [.attainedAge60BeforeReceiptDay] } = false := by decide
+theorem cond_oasa_23_3_applies :
+    evalRuleOasAllowCond rule_OAS_23_3 { facts := [.personDescribedInS19_6_fOrS21_9_d, .appApprovedWhileIncarcerated, .notifiedMinisterInWritingBeforeOrAfterRelease, .continuesEligibleForAllowance] } = true := by decide
+theorem cond_oasa_23_3_no_1_fails :
+    evalRuleOasAllowCond rule_OAS_23_3 { facts := [.appApprovedWhileIncarcerated, .notifiedMinisterInWritingBeforeOrAfterRelease, .continuesEligibleForAllowance] } = false := by decide
+theorem cond_oasa_23_3_no_2_fails :
+    evalRuleOasAllowCond rule_OAS_23_3 { facts := [.personDescribedInS19_6_fOrS21_9_d, .notifiedMinisterInWritingBeforeOrAfterRelease, .continuesEligibleForAllowance] } = false := by decide
+theorem cond_oasa_23_3_no_3_fails :
+    evalRuleOasAllowCond rule_OAS_23_3 { facts := [.personDescribedInS19_6_fOrS21_9_d, .appApprovedWhileIncarcerated, .continuesEligibleForAllowance] } = false := by decide
+theorem cond_oasa_23_3_no_4_fails :
+    evalRuleOasAllowCond rule_OAS_23_3 { facts := [.personDescribedInS19_6_fOrS21_9_d, .appApprovedWhileIncarcerated, .notifiedMinisterInWritingBeforeOrAfterRelease] } = false := by decide
+theorem cond_oasa_24_1a_applies :
+    evalRuleOasAllowCond rule_OAS_24_1A { facts := [.appReceivedOrWaivedUnderPartIII] } = true := by decide
+theorem cond_oasa_24_1a_missing_fails :
+    evalRuleOasAllowCond rule_OAS_24_1A { facts := [] } = false := by decide
+theorem cond_oasa_24_2_opt_1_applies :
+    evalRuleOasAllowCond rule_OAS_24_2 { facts := [.applicantRequestsBasisParticulars] } = true := by decide
+theorem cond_oasa_24_2_opt_2_applies :
+    evalRuleOasAllowCond rule_OAS_24_2 { facts := [.ministerDeterminesNoAllowancePayable] } = true := by decide
+theorem cond_oasa_24_2_none_fails :
+    evalRuleOasAllowCond rule_OAS_24_2 { facts := [] } = false := by decide
+theorem cond_oasa_25_applies :
+    evalRuleOasAllowCond rule_OAS_25 { facts := [.approvedAfterFirstPayableMonthEnd] } = true := by decide
+theorem cond_oasa_25_missing_fails :
+    evalRuleOasAllowCond rule_OAS_25 { facts := [] } = false := by decide
+theorem cond_oasa_26_1_1_applies :
+    evalRuleOasAllowCond rule_OAS_26_1_1 { facts := [.s14AndS15InfoAlreadySubmittedForPartIISupp] } = true := by decide
+theorem cond_oasa_26_1_1_missing_fails :
+    evalRuleOasAllowCond rule_OAS_26_1_1 { facts := [] } = false := by decide
 
 end CaLaw.Rules.OasAllowance

@@ -2110,6 +2110,656 @@ def render_id_certificate(rules):
     ]
 
 
+
+# =====================================================================
+# Track B Lift: typed EiPremCond predicates for all 98 conditional rules
+# =====================================================================
+def _EF(name): return ("hasFact", name)
+def _EAND(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("and", res, x)
+    return res
+def _EOR(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("or", res, x)
+    return res
+def _ENOT(x): return ("not", x)
+
+EI_PREM_COND = {
+    "EI-67": _EAND(_EF("subjectToS70TimingRule"), _EF("applicableRateSetUnderS66Or66_32")),
+    "EI-68": _EF("subjectToS69AndS70"),
+    "EI-70": _EAND(_EF("earningsPaidAfterEmploymentYear"), _EF("forDeterminingInsurableEarningsAndPremiumsOnly")),
+    "EI-82-1A": _EAND(
+        _EF("employerPaysRemunerationForInsurableEmployment"),
+        _ENOT(_EF("insurableEarningsReachedYearlyMaxForEmployer")),
+    ),
+    "EI-82-1B": _EF("employerPaysRemunerationForInsurableEmployment"),
+    "EI-82-2": _EF("insurableEarningsReachedYearlyMaxForEmployer"),
+    "EI-69-1": _EAND(
+        _EF("planCoversEmployerInsuredPersons"),
+        _ENOT(_EF("planEstablishedUnderProvincialLaw")),
+        _EF("qualifyingWageLossBenefitPayments"),
+        _EF("paymentsReduceSpecialBenefits"),
+        ("insuredShareTwelfthsAtLeast", 5),
+    ),
+    "EI-69-2": _EAND(
+        _EF("qualifyingWageLossBenefitPayments"),
+        _EF("paymentsUnderProvincialLawReduceCorrespondingBenefits"),
+    ),
+    "EI-69-3-A": _EF("partOfS69_1Or2SchemeWithGicApproval"),
+    "EI-69-3-B": _EF("partOfS69_1Or2SchemeWithGicApproval"),
+    "EI-69-3-C": _EF("partOfS69_1Or2SchemeWithGicApproval"),
+    "EI-69-3-D": _EF("partOfS69_1Or2SchemeWithGicApproval"),
+    "EI-69-3-E": _EF("partOfS69_1Or2SchemeWithGicApproval"),
+    "EI-69-3-F": _EF("partOfS69_1Or2SchemeWithGicApproval"),
+    "EI-69-3-G": _EF("partOfS69_1Or2SchemeWithGicApproval"),
+    "EI-69-4": _EAND(
+        ("monthsElapsedAtMost", 36),
+        _EF("goodCauseThroughoutDelay"),
+        _EF("subjectToPrescribedConditions"),
+    ),
+    "EI-69-5": ("monthsElapsedAtMost", 36),
+    "EI-82-3": _EF("employerIsPrescribedPersonAtPrescribedTime"),
+    "EI-82-31": _EAND(_EF("appliesForS82_3Only"), ("daysBeforeDueDateAtLeast", 1)),
+    "EI-82-5A": _EAND(
+        _EF("writtenS90RulingNoDeductionRequired"),
+        _ENOT(_EF("rulingBasedOnMateriallyIncorrectEmployerInfo")),
+        _EF("laterS91Or103DecisionDeductionRequired"),
+    ),
+    "EI-82-5B": _EAND(
+        _EF("writtenS90RulingNoDeductionRequired"),
+        _ENOT(_EF("rulingBasedOnMateriallyIncorrectEmployerInfo")),
+        _EF("laterS91Or103DecisionDeductionRequired"),
+        _EF("reversalCommunicatedToEmployer"),
+    ),
+    "EI-82-6A": _EAND(_EF("subsequentPaymentToSameInsuredPerson"), ("monthsElapsedAtMost", 12)),
+    "EI-82-8": _EF("amountNotRemittedAtRequiredTime"),
+    "EI-82-9AI": _EAND(_EF("receivedByDueDay"), _ENOT(_EF("paidInRequiredManner"))),
+    "EI-82-9AIIA": ("daysLateInRange", 1, 3),
+    "EI-82-9AIIB": ("daysLateInRange", 4, 5),
+    "EI-82-9AIIC": ("daysLateInRange", 6, 7),
+    "EI-82-9AIII": ("daysLateAbove", 7),
+    "EI-82-9B": _EAND(_EF("priorS82_9PenaltyPayableInYear"), _EF("knowingOrGrosslyNegligentFailure")),
+    "EI-82-01-1": _EAND(
+        ("calendarYearAbove", 2015),
+        _EF("excessRemunerationFromClericalAdminOrSystemError"),
+        _EF("employerElectsAndEmployeeRepaysWithin3Years"),
+        _ENOT(_EF("correctingInfoReturnFiledBeforeElection")),
+        _EF("additionalMinisterConditionsMet"),
+    ),
+    "EI-82-1-SUCCESSOR": _EAND(
+        ("calendarYearAbove", 2003),
+        _EF("immediateEmployerSuccessionUnderS82_1"),
+    ),
+    "EI-83-1": _EF("corporateEmployerFailedS82_1"),
+    "EI-85-3": _EAND(
+        ("yearsElapsedAbove", 3),
+        _ENOT(_EF("employerMisrepresentationOrFraudInPartIV")),
+    ),
+    "EI-87-1": _EF("employerPaysRemunerationForInsurableEmployment"),
+    "EI-87-3": _EAND(
+        _EF("includesAllRecordsBooksAccountsVouchers"),
+        ("yearsElapsedAtMost", 6),
+        _ENOT(_EF("writtenMinisterEarlyDisposalPermission")),
+    ),
+    "EI-87-31": _EF("keepsS87RecordsElectronically"),
+    "EI-87-4": _EF("subjectToS90RulingOrS91Appeal"),
+    "EI-90-2B": _EAND(_ENOT(_EF("requesterIsCommission")), ("mmddBefore", 630)),
+    "EI-90-4A": _ENOT(_EF("rulingRequestMadeAboutInsuredPerson")),
+    "EI-90-4B": _ENOT(_EF("rulingRequestMadeAboutInsuredPerson")),
+    "EI-91-B": ("daysAfterNoticeAtMost", 90),
+    "EI-92": ("daysAfterNoticeAtMost", 90),
+    "EI-86-2": _EF("deductedEmployeePremiumNotRemitted"),
+    "EI-86-21A": _EAND(
+        _EF("s86_2Applies"),
+        _EF("propertyEqualInValueToDeemedTrust"),
+        _EF("biaSs81_1And81_2ExceptedFromPriorityOverride"),
+        _EF("deemedTrustAmountNotRemittedWhenAndAsRequired"),
+    ),
+    "EI-86-21B": _EAND(
+        _EF("s86_2_1DeemedTrustApplies"),
+        _EF("biaSs81_1And81_2ExceptedFromPriorityOverride"),
+        _EF("deemedTrustAmountNotRemittedWhenAndAsRequired"),
+    ),
+    "EI-86-21C": _EF("deemedTrustAmountNotRemittedWhenAndAsRequired"),
+    "EI-86-21D": _EF("deemedTrustAmountNotRemittedWhenAndAsRequired"),
+    "EI-86-3": _EF("coversS86_3ParasAAndBCertifiedAmounts"),
+    "EI-86-4A": _EF("representativeDistributesControlledPropertyWithoutCert"),
+    "EI-86-4B": _EAND(
+        _EF("representativeDistributesControlledPropertyWithoutCert"),
+        _EF("assessedAmountWithinDistributedValueCap"),
+    ),
+    "EI-88-3": _EAND(_EF("ministerExParteApplicationOnOath"), _EF("dwellingWarrantThreeStatutoryConditionsMet")),
+    "EI-88-7": _EAND(
+        _EF("ministerExParteApplicationOnOath"),
+        _EF("unnamedTargetAscertainable"),
+        _EF("verifiesPartIVCompliance"),
+        _EF("reasonableGroundsTargetMayHaveFailedCompliance"),
+        _EF("infoNotOtherwiseMoreReadilyAvailable"),
+        _EF("subjectToAppropriateJudgeConditions"),
+    ),
+    "EI-88-9": ("daysAfterNoticeAtMost", 15),
+    "EI-88-12A": _EF("documentInspectedAuditedExaminedOrProvidedUnderS88"),
+    "EI-66-8": _EAND(_EF("jointRecommendationOfMinisters"), _EF("gicConsidersInPublicInterest")),
+    "EI-66-32-1A": _EAND(
+        _EF("jointRecommendationOfMinisters"),
+        ("mmddAtMost", 930),
+        _EF("gicConsidersInPublicInterest"),
+        _EF("commissionSetS66Rate"),
+    ),
+    "EI-66-32-1B": _EAND(
+        _EF("jointRecommendationOfMinisters"),
+        ("mmddAtMost", 930),
+        _ENOT(_EF("commissionSetS66RateBySept14")),
+    ),
+    "EI-78": _EAND(
+        _EF("combinesS61AndS63_1_aPaymentsChargedUnderPartIII"),
+        _EF("baseIsEstimatedQualifyingInsurableEarningsInMainEstimates"),
+    ),
+    "EI-97-2": _EAND(
+        _EF("designatedByMinisterForOaths"),
+        _EF("employmentInSpecifiedEiStatutoryProvisions"),
+        _EF("actingInCourseOfSpecifiedEmployment"),
+    ),
+    "EI-98-2A": _EOR(
+        _EF("mnrCertificateUnderS98_1"),
+        _EF("historicalS79Uia1971CertificateAfterJan1_1972"),
+    ),
+    "EI-98-3": _EOR(
+        _EF("courtActionPendingOnFeb10_1988"),
+        _EF("courtDecisionGivenOnOrBeforeFeb10_1988"),
+    ),
+    "EI-96-1": _EAND(
+        _EF("employeePremiumOverpaymentOrNoInsurableEmployment"),
+        _EF("writtenApplicationToMinister"),
+        ("yearsElapsedAtMost", 3),
+    ),
+    "EI-96-2": _EAND(
+        _EF("appealDecisionUnderS91_92Or103"),
+        _EF("writtenApplicationToMinister"),
+        ("daysAfterNoticeAtMost", 30),
+    ),
+    "EI-96-3": _EAND(
+        ("yearsElapsedAtMost", 3),
+        _EF("applicantSatisfiesMinisterOfExcessOrUnnecessaryAmount"),
+    ),
+    "EI-96-3-1": _EAND(
+        _EF("amountDeemedNotDeductedUnderS82_01"),
+        ("yearsElapsedAtMost", 3),
+    ),
+    "EI-96-4": ("earningsCentsAtMost", 200000),
+    "EI-96-4-1": _EAND(_EF("selfEmployedUnderPartVII_1"), ("earningsCentsAbove", 200000)),
+    "EI-96-5": _EAND(
+        _ENOT(_EF("selfEmployedUnderPartVII_1")),
+        ("earningsCentsAbove", 200000),
+        ("netEarningsCentsBelow", 200000),
+        ("computedRefundCentsAbove", 100),
+    ),
+    "EI-96-5-1": _EAND(
+        _EF("hasInsurableEarnings"),
+        _EF("selfEmployedUnderPartVII_1"),
+        ("earningsCentsAbove", 200000),
+        ("netEarningsCentsBelow", 200000),
+        ("computedRefundCentsAbove", 100),
+    ),
+    "EI-96-6": _EAND(
+        ("baseEmployerPremiumCentsBelow", 6000000),
+        ("computedRefundCentsAbove", 100),
+        _EF("subjectToS96_8Cap"),
+    ),
+    "EI-96-7": _EAND(
+        ("baseEmployerPremiumCentsBelow", 6000000),
+        ("computedRefundCentsAbove", 100),
+        _EF("subjectToS96_8Cap"),
+    ),
+    "EI-96-8A": ("baseEmployerPremiumCentsBelow", 5000000),
+    "EI-96-8B": ("baseEmployerPremiumCentsInRange", 5000000, 6000000),
+    "EI-96-8-2": _EAND(
+        _EF("deductiblePremiumEarningsPaidInYear"),
+        ("employeeAgeInRange", 18, 25),
+        ("computedRefundCentsAbove", 100),
+    ),
+    "EI-96-8-3": _EAND(
+        _EF("deductiblePremiumEarningsPaidInYear"),
+        ("employeeAgeInRange", 18, 25),
+        ("computedRefundCentsAbove", 100),
+    ),
+    "EI-96-8-7": _EAND(
+        ("baseEmployerPremiumCentsAtMost", 1000000),
+        ("computedRefundCentsAbove", 200),
+    ),
+    "EI-96-8-91": _EAND(
+        ("baseEmployerPremiumCentsAtMost", 1000000),
+        ("computedRefundCentsAbove", 200),
+    ),
+    "EI-96-8-94": _EAND(
+        ("baseEmployerPremiumCentsAtMost", 1500000),
+        ("computedRefundCentsAbove", 200),
+    ),
+    "EI-96-8-97": _EAND(
+        ("baseEmployerPremiumCentsAtMost", 1500000),
+        _EF("deductiblePremiumEarningsPaidInYear"),
+        ("computedRefundCentsAbove", 200),
+    ),
+    "EI-96-8-98": _EAND(
+        ("baseEmployerPremiumCentsAtMost", 1500000),
+        _EF("deductiblePremiumEarningsPaidInYear"),
+        ("computedRefundCentsAbove", 200),
+    ),
+    "EI-96-10": _EAND(_EF("writtenApplicationToMinister"), ("yearsElapsedAtMost", 3)),
+    "EI-96-13": _EAND(("interestCentsAtLeast", 100), _ENOT(_EF("s96_13_1Excluded"))),
+    "EI-102-4": ("yearsElapsedAtMost", 5),
+    "EI-102-5": _EAND(
+        _EF("craOfficerHasChargeOfRecords"),
+        _EF("craOfficerKnowsFactsOfCase"),
+        _EF("affidavitStatesRegisteredMailingOnNamedDayWithAddress"),
+        _EF("affidavitExhibitsRegCertAndNoticeCopy"),
+    ),
+    "EI-102-6": _EAND(
+        _EF("craOfficerHasChargeOfRecords"),
+        _EF("craOfficerKnowsFactsOfCase"),
+        _EF("affidavitStatesPersonalServiceOnNamedDay"),
+        _EF("affidavitExhibitsTrueCopyOfNotice"),
+    ),
+    "EI-102-7": _EAND(
+        _EF("partIVOrRegsRequireDocument"),
+        _EF("craOfficerHasChargeOfRecords"),
+        _EF("carefulSearchFoundNoFiling"),
+    ),
+    "EI-102-8": _EAND(
+        _EF("partIVOrRegsRequireDocument"),
+        _EF("craOfficerHasChargeOfRecords"),
+        _EF("carefulExamShowsParticularFilingDay"),
+    ),
+    "EI-102-9": _EAND(
+        _EF("craOfficerHasChargeOfRecords"),
+        _EF("annexedDocOrCopyMadeByEmployerOrMinister"),
+    ),
+    "EI-102-10": _EAND(
+        _EF("craOfficerHasChargeOfRecords"),
+        _EF("craOfficerKnowsAgencyPractice"),
+        _EF("examShowsAssessmentNoticeCommunicatedOnDay"),
+        _EF("carefulSearchFoundNoTimelyAppeal"),
+    ),
+    "EI-102-18": _EAND(
+        _EF("craOfficerHasChargeOfRecords"),
+        _EF("examShowsReceiverGeneralDidNotReceivePremium"),
+    ),
+    "EI-102-16": _ENOT(_EF("contraryEvidenceProduced")),
+    "EI-102-17": _ENOT(_EF("contraryEvidenceProduced")),
+    "EI-106-3": _EAND(_EF("contravenedS108_1_aOrBReg"), _EF("summaryConviction")),
+    "EI-106-6": _EAND(
+        _EF("convictedForS82_1OrS108RegContravention"),
+        _EF("sameContravention"),
+        _ENOT(_EF("penaltyAssessedOrDemandedBeforeInformation")),
+    ),
+    "EI-108-1F": _EAND(
+        _EOR(
+            _EF("underOtherPersonControlSupervisionOrPaidByThem"),
+            _EF("worksOnOtherPersonLicensedPremisesWithConcurrence"),
+        ),
+        _EF("deemingForPremiumPaymentInAdditionToActualEmployer"),
+    ),
+    "EI-108-2": _EAND(
+        _EF("ministerConsidersRegImpossibleToApply"),
+        _EF("ministerOwnInitiativeOrEmployerRequest"),
+    ),
+    "EI-96-9B": _EF("associatedEmployersUnderS96_9"),
+    "EI-80-1-1": _EAND(_EF("gicApproval"), _EF("amountOwingUnderActOutsidePartsIVAndVII")),
+}
+
+
+def render_ei_prem_cond(node):
+    op = node[0]
+    if op == "hasFact":
+        return f".hasFact .{node[1]}"
+    if op in ("daysLateInRange", "baseEmployerPremiumCentsInRange", "employeeAgeInRange"):
+        return f".{op} {node[1]} {node[2]}"
+    if op == "not":
+        return f".not ({render_ei_prem_cond(node[1])})"
+    if op in ("and", "or"):
+        return f".{op} ({render_ei_prem_cond(node[1])}) ({render_ei_prem_cond(node[2])})"
+    return f".{op} {node[1]}"
+
+
+def ei_prem_cond_to_json(node):
+    op = node[0]
+    if op == "hasFact":
+        return {"op": "hasFact", "fact": node[1]}
+    if op in ("daysLateInRange", "baseEmployerPremiumCentsInRange", "employeeAgeInRange"):
+        return {"op": op, "lo": node[1], "hi": node[2]}
+    if op == "not":
+        return {"op": "not", "arg": ei_prem_cond_to_json(node[1])}
+    if op in ("and", "or"):
+        return {"op": op, "left": ei_prem_cond_to_json(node[1]), "right": ei_prem_cond_to_json(node[2])}
+    return {"op": op, "value": node[1]}
+
+
+def _fmt_eip_case(**kwargs):
+    parts = []
+    for k in [
+        "monthsElapsed", "daysBeforeDueDate", "daysLate", "calendarYear",
+        "yearsElapsed", "mmdd", "daysAfterNotice", "earningsCents",
+        "netEarningsCents", "computedRefundCents", "baseEmployerPremiumCents",
+        "employeeAge", "interestCents", "insuredShareTwelfths",
+    ]:
+        if k in kwargs:
+            parts.append(f"{k} := {kwargs[k]}")
+    facts = kwargs.get("facts")
+    if facts is not None:
+        fs = ", ".join(f".{x}" for x in facts)
+        parts.append(f"facts := [{fs}]")
+    return "{}" if not parts else "{ " + ", ".join(parts) + " }"
+
+
+def build_ei_prem_theorems():
+    thms = []
+    def add(suffix, rid, cstr, expected):
+        thms.append((f"cond_eip_{suffix}", lean_name(rid), cstr, "true" if expected else "false"))
+
+    def add_single_fact(tag, rid, fact):
+        add(f"{tag}_applies", rid, _fmt_eip_case(facts=[fact]), True)
+        add(f"{tag}_missing_fails", rid, _fmt_eip_case(facts=[]), False)
+
+    def add_and_facts(tag, rid, facts, **kw):
+        add(f"{tag}_applies", rid, _fmt_eip_case(facts=facts, **kw), True)
+        for i, f in enumerate(facts):
+            add(f"{tag}_no_{i+1}_fails", rid, _fmt_eip_case(facts=[x for j, x in enumerate(facts) if j != i], **kw), False)
+
+    # 1-6: core premiums & deduction
+    add_and_facts("67", "EI-67", ["subjectToS70TimingRule", "applicableRateSetUnderS66Or66_32"])
+    add_single_fact("68", "EI-68", "subjectToS69AndS70")
+    add_and_facts("70", "EI-70", ["earningsPaidAfterEmploymentYear", "forDeterminingInsurableEarningsAndPremiumsOnly"])
+    add("82_1a_applies", "EI-82-1A", _fmt_eip_case(facts=["employerPaysRemunerationForInsurableEmployment"]), True)
+    add("82_1a_no_remun_fails", "EI-82-1A", _fmt_eip_case(facts=[]), False)
+    add("82_1a_yearly_max_reached_fails", "EI-82-1A", _fmt_eip_case(facts=["employerPaysRemunerationForInsurableEmployment", "insurableEarningsReachedYearlyMaxForEmployer"]), False)
+    add_single_fact("82_1b", "EI-82-1B", "employerPaysRemunerationForInsurableEmployment")
+    add_single_fact("82_2", "EI-82-2", "insurableEarningsReachedYearlyMaxForEmployer")
+
+    # 7-17: s. 69 wage-loss reductions
+    f69_1 = ["planCoversEmployerInsuredPersons", "qualifyingWageLossBenefitPayments", "paymentsReduceSpecialBenefits"]
+    add("69_1_at_5_12_applies", "EI-69-1", _fmt_eip_case(insuredShareTwelfths=5, facts=f69_1), True)
+    add("69_1_at_4_12_fails", "EI-69-1", _fmt_eip_case(insuredShareTwelfths=4, facts=f69_1), False)
+    add("69_1_provincial_plan_fails", "EI-69-1", _fmt_eip_case(insuredShareTwelfths=6, facts=f69_1 + ["planEstablishedUnderProvincialLaw"]), False)
+    for i in range(len(f69_1)):
+        add(f"69_1_no_{i+1}_fails", "EI-69-1", _fmt_eip_case(insuredShareTwelfths=5, facts=[x for j, x in enumerate(f69_1) if j != i]), False)
+
+    add_and_facts("69_2", "EI-69-2", ["qualifyingWageLossBenefitPayments", "paymentsUnderProvincialLawReduceCorrespondingBenefits"])
+    for ltr in "ABCDEFG":
+        add_single_fact(f"69_3_{ltr.lower()}", f"EI-69-3-{ltr}", "partOfS69_1Or2SchemeWithGicApproval")
+
+    add("69_4_at_36m_applies", "EI-69-4", _fmt_eip_case(monthsElapsed=36, facts=["goodCauseThroughoutDelay", "subjectToPrescribedConditions"]), True)
+    add("69_4_at_37m_fails", "EI-69-4", _fmt_eip_case(monthsElapsed=37, facts=["goodCauseThroughoutDelay", "subjectToPrescribedConditions"]), False)
+    add("69_4_no_good_cause_fails", "EI-69-4", _fmt_eip_case(monthsElapsed=12, facts=["subjectToPrescribedConditions"]), False)
+    add("69_4_no_prescribed_cond_fails", "EI-69-4", _fmt_eip_case(monthsElapsed=12, facts=["goodCauseThroughoutDelay"]), False)
+
+    add("69_5_at_36m_applies", "EI-69-5", _fmt_eip_case(monthsElapsed=36), True)
+    add("69_5_at_37m_fails", "EI-69-5", _fmt_eip_case(monthsElapsed=37), False)
+
+    # 18-31: s. 82, 82.01, 82.1
+    add_single_fact("82_3", "EI-82-3", "employerIsPrescribedPersonAtPrescribedTime")
+    add("82_31_1d_early_applies", "EI-82-31", _fmt_eip_case(daysBeforeDueDate=1, facts=["appliesForS82_3Only"]), True)
+    add("82_31_0d_early_fails", "EI-82-31", _fmt_eip_case(daysBeforeDueDate=0, facts=["appliesForS82_3Only"]), False)
+    add("82_31_not_s82_3_fails", "EI-82-31", _fmt_eip_case(daysBeforeDueDate=2, facts=[]), False)
+
+    add("82_5a_applies", "EI-82-5A", _fmt_eip_case(facts=["writtenS90RulingNoDeductionRequired", "laterS91Or103DecisionDeductionRequired"]), True)
+    add("82_5a_no_ruling_fails", "EI-82-5A", _fmt_eip_case(facts=["laterS91Or103DecisionDeductionRequired"]), False)
+    add("82_5a_incorrect_info_fails", "EI-82-5A", _fmt_eip_case(facts=["writtenS90RulingNoDeductionRequired", "rulingBasedOnMateriallyIncorrectEmployerInfo", "laterS91Or103DecisionDeductionRequired"]), False)
+    add("82_5a_no_reversal_fails", "EI-82-5A", _fmt_eip_case(facts=["writtenS90RulingNoDeductionRequired"]), False)
+
+    f82_5b = ["writtenS90RulingNoDeductionRequired", "laterS91Or103DecisionDeductionRequired", "reversalCommunicatedToEmployer"]
+    add("82_5b_applies", "EI-82-5B", _fmt_eip_case(facts=f82_5b), True)
+    add("82_5b_incorrect_info_fails", "EI-82-5B", _fmt_eip_case(facts=f82_5b + ["rulingBasedOnMateriallyIncorrectEmployerInfo"]), False)
+    for i in range(len(f82_5b)):
+        add(f"82_5b_no_{i+1}_fails", "EI-82-5B", _fmt_eip_case(facts=[x for j, x in enumerate(f82_5b) if j != i]), False)
+
+    add("82_6a_12m_applies", "EI-82-6A", _fmt_eip_case(monthsElapsed=12, facts=["subsequentPaymentToSameInsuredPerson"]), True)
+    add("82_6a_13m_fails", "EI-82-6A", _fmt_eip_case(monthsElapsed=13, facts=["subsequentPaymentToSameInsuredPerson"]), False)
+    add("82_6a_diff_person_fails", "EI-82-6A", _fmt_eip_case(monthsElapsed=6, facts=[]), False)
+
+    add_single_fact("82_8", "EI-82-8", "amountNotRemittedAtRequiredTime")
+
+    add("82_9ai_applies", "EI-82-9AI", _fmt_eip_case(facts=["receivedByDueDay"]), True)
+    add("82_9ai_not_by_due_day_fails", "EI-82-9AI", _fmt_eip_case(facts=[]), False)
+    add("82_9ai_proper_manner_fails", "EI-82-9AI", _fmt_eip_case(facts=["receivedByDueDay", "paidInRequiredManner"]), False)
+
+    add("82_9aiia_1d_applies", "EI-82-9AIIA", _fmt_eip_case(daysLate=1), True)
+    add("82_9aiia_3d_applies", "EI-82-9AIIA", _fmt_eip_case(daysLate=3), True)
+    add("82_9aiia_0d_fails", "EI-82-9AIIA", _fmt_eip_case(daysLate=0), False)
+    add("82_9aiia_4d_fails", "EI-82-9AIIA", _fmt_eip_case(daysLate=4), False)
+
+    add("82_9aiib_4d_applies", "EI-82-9AIIB", _fmt_eip_case(daysLate=4), True)
+    add("82_9aiib_5d_applies", "EI-82-9AIIB", _fmt_eip_case(daysLate=5), True)
+    add("82_9aiib_3d_fails", "EI-82-9AIIB", _fmt_eip_case(daysLate=3), False)
+    add("82_9aiib_6d_fails", "EI-82-9AIIB", _fmt_eip_case(daysLate=6), False)
+
+    add("82_9aiic_6d_applies", "EI-82-9AIIC", _fmt_eip_case(daysLate=6), True)
+    add("82_9aiic_7d_applies", "EI-82-9AIIC", _fmt_eip_case(daysLate=7), True)
+    add("82_9aiic_5d_fails", "EI-82-9AIIC", _fmt_eip_case(daysLate=5), False)
+    add("82_9aiic_8d_fails", "EI-82-9AIIC", _fmt_eip_case(daysLate=8), False)
+
+    add("82_9aiii_8d_applies", "EI-82-9AIII", _fmt_eip_case(daysLate=8), True)
+    add("82_9aiii_7d_fails", "EI-82-9AIII", _fmt_eip_case(daysLate=7), False)
+
+    add_and_facts("82_9b", "EI-82-9B", ["priorS82_9PenaltyPayableInYear", "knowingOrGrosslyNegligentFailure"])
+
+    f82_01 = ["excessRemunerationFromClericalAdminOrSystemError", "employerElectsAndEmployeeRepaysWithin3Years", "additionalMinisterConditionsMet"]
+    add("82_01_1_2016_applies", "EI-82-01-1", _fmt_eip_case(calendarYear=2016, facts=f82_01), True)
+    add("82_01_1_2015_fails", "EI-82-01-1", _fmt_eip_case(calendarYear=2015, facts=f82_01), False)
+    add("82_01_1_prior_return_fails", "EI-82-01-1", _fmt_eip_case(calendarYear=2016, facts=f82_01 + ["correctingInfoReturnFiledBeforeElection"]), False)
+    for i in range(len(f82_01)):
+        add(f"82_01_1_no_{i+1}_fails", "EI-82-01-1", _fmt_eip_case(calendarYear=2016, facts=[x for j, x in enumerate(f82_01) if j != i]), False)
+
+    add("82_1_succ_2004_applies", "EI-82-1-SUCCESSOR", _fmt_eip_case(calendarYear=2004, facts=["immediateEmployerSuccessionUnderS82_1"]), True)
+    add("82_1_succ_2003_fails", "EI-82-1-SUCCESSOR", _fmt_eip_case(calendarYear=2003, facts=["immediateEmployerSuccessionUnderS82_1"]), False)
+    add("82_1_succ_no_succession_fails", "EI-82-1-SUCCESSOR", _fmt_eip_case(calendarYear=2020, facts=[]), False)
+
+    # 32-42: ss. 83, 85, 87, 90, 91, 92
+    add_single_fact("83_1", "EI-83-1", "corporateEmployerFailedS82_1")
+
+    add("85_3_4y_no_fraud_applies", "EI-85-3", _fmt_eip_case(yearsElapsed=4, facts=[]), True)
+    add("85_3_3y_fails", "EI-85-3", _fmt_eip_case(yearsElapsed=3, facts=[]), False)
+    add("85_3_fraud_fails", "EI-85-3", _fmt_eip_case(yearsElapsed=5, facts=["employerMisrepresentationOrFraudInPartIV"]), False)
+
+    add_single_fact("87_1", "EI-87-1", "employerPaysRemunerationForInsurableEmployment")
+
+    add("87_3_6y_applies", "EI-87-3", _fmt_eip_case(yearsElapsed=6, facts=["includesAllRecordsBooksAccountsVouchers"]), True)
+    add("87_3_7y_fails", "EI-87-3", _fmt_eip_case(yearsElapsed=7, facts=["includesAllRecordsBooksAccountsVouchers"]), False)
+    add("87_3_no_records_fails", "EI-87-3", _fmt_eip_case(yearsElapsed=3, facts=[]), False)
+    add("87_3_early_disposal_perm_fails", "EI-87-3", _fmt_eip_case(yearsElapsed=3, facts=["includesAllRecordsBooksAccountsVouchers", "writtenMinisterEarlyDisposalPermission"]), False)
+
+    add_single_fact("87_31", "EI-87-31", "keepsS87RecordsElectronically")
+    add_single_fact("87_4", "EI-87-4", "subjectToS90RulingOrS91Appeal")
+
+    add("90_2b_jun29_applies", "EI-90-2B", _fmt_eip_case(mmdd=629, facts=[]), True)
+    add("90_2b_jan1_applies", "EI-90-2B", _fmt_eip_case(mmdd=101, facts=[]), True)
+    add("90_2b_zero_mmdd_fails", "EI-90-2B", _fmt_eip_case(mmdd=0, facts=[]), False)
+    add("90_2b_jun30_fails", "EI-90-2B", _fmt_eip_case(mmdd=630, facts=[]), False)
+    add("90_2b_commission_fails", "EI-90-2B", _fmt_eip_case(mmdd=315, facts=["requesterIsCommission"]), False)
+
+    add("90_4a_no_request_applies", "EI-90-4A", _fmt_eip_case(facts=[]), True)
+    add("90_4a_request_made_fails", "EI-90-4A", _fmt_eip_case(facts=["rulingRequestMadeAboutInsuredPerson"]), False)
+    add("90_4b_no_request_applies", "EI-90-4B", _fmt_eip_case(facts=[]), True)
+    add("90_4b_request_made_fails", "EI-90-4B", _fmt_eip_case(facts=["rulingRequestMadeAboutInsuredPerson"]), False)
+
+    add("91_b_90d_applies", "EI-91-B", _fmt_eip_case(daysAfterNotice=90), True)
+    add("91_b_91d_fails", "EI-91-B", _fmt_eip_case(daysAfterNotice=91), False)
+    add("92_90d_applies", "EI-92", _fmt_eip_case(daysAfterNotice=90), True)
+    add("92_91d_fails", "EI-92", _fmt_eip_case(daysAfterNotice=91), False)
+
+    # 43-54: ss. 86, 88
+    add_single_fact("86_2", "EI-86-2", "deductedEmployeePremiumNotRemitted")
+    add_and_facts("86_21a", "EI-86-21A", ["s86_2Applies", "propertyEqualInValueToDeemedTrust", "biaSs81_1And81_2ExceptedFromPriorityOverride", "deemedTrustAmountNotRemittedWhenAndAsRequired"])
+    add_and_facts("86_21b", "EI-86-21B", ["s86_2_1DeemedTrustApplies", "biaSs81_1And81_2ExceptedFromPriorityOverride", "deemedTrustAmountNotRemittedWhenAndAsRequired"])
+    add_single_fact("86_21c", "EI-86-21C", "deemedTrustAmountNotRemittedWhenAndAsRequired")
+    add_single_fact("86_21d", "EI-86-21D", "deemedTrustAmountNotRemittedWhenAndAsRequired")
+    add_single_fact("86_3", "EI-86-3", "coversS86_3ParasAAndBCertifiedAmounts")
+    add_single_fact("86_4a", "EI-86-4A", "representativeDistributesControlledPropertyWithoutCert")
+    add_and_facts("86_4b", "EI-86-4B", ["representativeDistributesControlledPropertyWithoutCert", "assessedAmountWithinDistributedValueCap"])
+    add_and_facts("88_3", "EI-88-3", ["ministerExParteApplicationOnOath", "dwellingWarrantThreeStatutoryConditionsMet"])
+    add_and_facts("88_7", "EI-88-7", [
+        "ministerExParteApplicationOnOath",
+        "unnamedTargetAscertainable",
+        "verifiesPartIVCompliance",
+        "reasonableGroundsTargetMayHaveFailedCompliance",
+        "infoNotOtherwiseMoreReadilyAvailable",
+        "subjectToAppropriateJudgeConditions",
+    ])
+    add("88_9_15d_applies", "EI-88-9", _fmt_eip_case(daysAfterNotice=15), True)
+    add("88_9_16d_fails", "EI-88-9", _fmt_eip_case(daysAfterNotice=16), False)
+    add_single_fact("88_12a", "EI-88-12A", "documentInspectedAuditedExaminedOrProvidedUnderS88")
+
+    # 55-61: ss. 66, 66.32, 78, 97, 98
+    add_and_facts("66_8", "EI-66-8", ["jointRecommendationOfMinisters", "gicConsidersInPublicInterest"])
+
+    f66_32_1a = ["jointRecommendationOfMinisters", "gicConsidersInPublicInterest", "commissionSetS66Rate"]
+    add("66_32_1a_sep30_applies", "EI-66-32-1A", _fmt_eip_case(mmdd=930, facts=f66_32_1a), True)
+    add("66_32_1a_jan1_applies", "EI-66-32-1A", _fmt_eip_case(mmdd=101, facts=f66_32_1a), True)
+    add("66_32_1a_zero_mmdd_fails", "EI-66-32-1A", _fmt_eip_case(mmdd=0, facts=f66_32_1a), False)
+    add("66_32_1a_oct1_fails", "EI-66-32-1A", _fmt_eip_case(mmdd=1001, facts=f66_32_1a), False)
+    for i in range(len(f66_32_1a)):
+        add(f"66_32_1a_no_{i+1}_fails", "EI-66-32-1A", _fmt_eip_case(mmdd=920, facts=[x for j, x in enumerate(f66_32_1a) if j != i]), False)
+
+    add("66_32_1b_sep30_applies", "EI-66-32-1B", _fmt_eip_case(mmdd=930, facts=["jointRecommendationOfMinisters"]), True)
+    add("66_32_1b_jan1_applies", "EI-66-32-1B", _fmt_eip_case(mmdd=101, facts=["jointRecommendationOfMinisters"]), True)
+    add("66_32_1b_zero_mmdd_fails", "EI-66-32-1B", _fmt_eip_case(mmdd=0, facts=["jointRecommendationOfMinisters"]), False)
+    add("66_32_1b_after_sep30_fails", "EI-66-32-1B", _fmt_eip_case(mmdd=1001, facts=["jointRecommendationOfMinisters"]), False)
+    add("66_32_1b_no_joint_rec_fails", "EI-66-32-1B", _fmt_eip_case(mmdd=920, facts=[]), False)
+    add("66_32_1b_rate_set_by_sep14_fails", "EI-66-32-1B", _fmt_eip_case(mmdd=920, facts=["jointRecommendationOfMinisters", "commissionSetS66RateBySept14"]), False)
+
+    add_and_facts("78", "EI-78", ["combinesS61AndS63_1_aPaymentsChargedUnderPartIII", "baseIsEstimatedQualifyingInsurableEarningsInMainEstimates"])
+    add_and_facts("97_2", "EI-97-2", ["designatedByMinisterForOaths", "employmentInSpecifiedEiStatutoryProvisions", "actingInCourseOfSpecifiedEmployment"])
+
+    add("98_2a_mnr_applies", "EI-98-2A", _fmt_eip_case(facts=["mnrCertificateUnderS98_1"]), True)
+    add("98_2a_hist_applies", "EI-98-2A", _fmt_eip_case(facts=["historicalS79Uia1971CertificateAfterJan1_1972"]), True)
+    add("98_2a_neither_fails", "EI-98-2A", _fmt_eip_case(facts=[]), False)
+
+    add("98_3_pending_applies", "EI-98-3", _fmt_eip_case(facts=["courtActionPendingOnFeb10_1988"]), True)
+    add("98_3_decided_applies", "EI-98-3", _fmt_eip_case(facts=["courtDecisionGivenOnOrBeforeFeb10_1988"]), True)
+    add("98_3_neither_fails", "EI-98-3", _fmt_eip_case(facts=[]), False)
+
+    # 62-82: s. 96 refunds & interest
+    add("96_1_3y_applies", "EI-96-1", _fmt_eip_case(yearsElapsed=3, facts=["employeePremiumOverpaymentOrNoInsurableEmployment", "writtenApplicationToMinister"]), True)
+    add("96_1_4y_fails", "EI-96-1", _fmt_eip_case(yearsElapsed=4, facts=["employeePremiumOverpaymentOrNoInsurableEmployment", "writtenApplicationToMinister"]), False)
+    add("96_1_no_overpay_fails", "EI-96-1", _fmt_eip_case(yearsElapsed=1, facts=["writtenApplicationToMinister"]), False)
+    add("96_1_no_written_app_fails", "EI-96-1", _fmt_eip_case(yearsElapsed=1, facts=["employeePremiumOverpaymentOrNoInsurableEmployment"]), False)
+
+    add("96_2_30d_applies", "EI-96-2", _fmt_eip_case(daysAfterNotice=30, facts=["appealDecisionUnderS91_92Or103", "writtenApplicationToMinister"]), True)
+    add("96_2_31d_fails", "EI-96-2", _fmt_eip_case(daysAfterNotice=31, facts=["appealDecisionUnderS91_92Or103", "writtenApplicationToMinister"]), False)
+    add("96_2_no_appeal_fails", "EI-96-2", _fmt_eip_case(daysAfterNotice=10, facts=["writtenApplicationToMinister"]), False)
+    add("96_2_no_app_fails", "EI-96-2", _fmt_eip_case(daysAfterNotice=10, facts=["appealDecisionUnderS91_92Or103"]), False)
+
+    add("96_3_3y_applies", "EI-96-3", _fmt_eip_case(yearsElapsed=3, facts=["applicantSatisfiesMinisterOfExcessOrUnnecessaryAmount"]), True)
+    add("96_3_4y_fails", "EI-96-3", _fmt_eip_case(yearsElapsed=4, facts=["applicantSatisfiesMinisterOfExcessOrUnnecessaryAmount"]), False)
+    add("96_3_not_satisfied_fails", "EI-96-3", _fmt_eip_case(yearsElapsed=1, facts=[]), False)
+
+    add("96_3_1_3y_applies", "EI-96-3-1", _fmt_eip_case(yearsElapsed=3, facts=["amountDeemedNotDeductedUnderS82_01"]), True)
+    add("96_3_1_4y_fails", "EI-96-3-1", _fmt_eip_case(yearsElapsed=4, facts=["amountDeemedNotDeductedUnderS82_01"]), False)
+    add("96_3_1_not_deemed_fails", "EI-96-3-1", _fmt_eip_case(yearsElapsed=1, facts=[]), False)
+
+    add("96_4_at_2000_applies", "EI-96-4", _fmt_eip_case(earningsCents=200000), True)
+    add("96_4_over_2000_fails", "EI-96-4", _fmt_eip_case(earningsCents=200001), False)
+
+    add("96_4_1_over_2000_applies", "EI-96-4-1", _fmt_eip_case(earningsCents=200001, facts=["selfEmployedUnderPartVII_1"]), True)
+    add("96_4_1_at_2000_fails", "EI-96-4-1", _fmt_eip_case(earningsCents=200000, facts=["selfEmployedUnderPartVII_1"]), False)
+    add("96_4_1_not_self_emp_fails", "EI-96-4-1", _fmt_eip_case(earningsCents=250000, facts=[]), False)
+
+    add("96_5_applies", "EI-96-5", _fmt_eip_case(earningsCents=200001, netEarningsCents=199999, computedRefundCents=101, facts=[]), True)
+    add("96_5_self_emp_fails", "EI-96-5", _fmt_eip_case(earningsCents=200001, netEarningsCents=199999, computedRefundCents=101, facts=["selfEmployedUnderPartVII_1"]), False)
+    add("96_5_earnings_at_2000_fails", "EI-96-5", _fmt_eip_case(earningsCents=200000, netEarningsCents=199999, computedRefundCents=101, facts=[]), False)
+    add("96_5_net_at_2000_fails", "EI-96-5", _fmt_eip_case(earningsCents=200001, netEarningsCents=200000, computedRefundCents=101, facts=[]), False)
+    add("96_5_refund_at_1_fails", "EI-96-5", _fmt_eip_case(earningsCents=200001, netEarningsCents=199999, computedRefundCents=100, facts=[]), False)
+
+    add("96_5_1_applies", "EI-96-5-1", _fmt_eip_case(earningsCents=200001, netEarningsCents=199999, computedRefundCents=101, facts=["hasInsurableEarnings", "selfEmployedUnderPartVII_1"]), True)
+    add("96_5_1_no_insurable_fails", "EI-96-5-1", _fmt_eip_case(earningsCents=200001, netEarningsCents=199999, computedRefundCents=101, facts=["selfEmployedUnderPartVII_1"]), False)
+    add("96_5_1_not_self_emp_fails", "EI-96-5-1", _fmt_eip_case(earningsCents=200001, netEarningsCents=199999, computedRefundCents=101, facts=["hasInsurableEarnings"]), False)
+    add("96_5_1_earnings_at_2000_fails", "EI-96-5-1", _fmt_eip_case(earningsCents=200000, netEarningsCents=199999, computedRefundCents=101, facts=["hasInsurableEarnings", "selfEmployedUnderPartVII_1"]), False)
+    add("96_5_1_net_at_2000_fails", "EI-96-5-1", _fmt_eip_case(earningsCents=200001, netEarningsCents=200000, computedRefundCents=101, facts=["hasInsurableEarnings", "selfEmployedUnderPartVII_1"]), False)
+    add("96_5_1_refund_at_1_fails", "EI-96-5-1", _fmt_eip_case(earningsCents=200001, netEarningsCents=199999, computedRefundCents=100, facts=["hasInsurableEarnings", "selfEmployedUnderPartVII_1"]), False)
+
+    for tag, rid in [("96_6", "EI-96-6"), ("96_7", "EI-96-7")]:
+        add(f"{tag}_applies", rid, _fmt_eip_case(baseEmployerPremiumCents=5999999, computedRefundCents=101, facts=["subjectToS96_8Cap"]), True)
+        add(f"{tag}_prem_at_60k_fails", rid, _fmt_eip_case(baseEmployerPremiumCents=6000000, computedRefundCents=101, facts=["subjectToS96_8Cap"]), False)
+        add(f"{tag}_refund_at_1_fails", rid, _fmt_eip_case(baseEmployerPremiumCents=5000000, computedRefundCents=100, facts=["subjectToS96_8Cap"]), False)
+        add(f"{tag}_no_cap_fails", rid, _fmt_eip_case(baseEmployerPremiumCents=5000000, computedRefundCents=500, facts=[]), False)
+
+    add("96_8a_below_50k_applies", "EI-96-8A", _fmt_eip_case(baseEmployerPremiumCents=4999999), True)
+    add("96_8a_at_50k_fails", "EI-96-8A", _fmt_eip_case(baseEmployerPremiumCents=5000000), False)
+
+    add("96_8b_at_50k_applies", "EI-96-8B", _fmt_eip_case(baseEmployerPremiumCents=5000000), True)
+    add("96_8b_below_60k_applies", "EI-96-8B", _fmt_eip_case(baseEmployerPremiumCents=5999999), True)
+    add("96_8b_below_50k_fails", "EI-96-8B", _fmt_eip_case(baseEmployerPremiumCents=4999999), False)
+    add("96_8b_at_60k_fails", "EI-96-8B", _fmt_eip_case(baseEmployerPremiumCents=6000000), False)
+
+    for tag, rid in [("96_8_2", "EI-96-8-2"), ("96_8_3", "EI-96-8-3")]:
+        add(f"{tag}_age18_applies", rid, _fmt_eip_case(employeeAge=18, computedRefundCents=101, facts=["deductiblePremiumEarningsPaidInYear"]), True)
+        add(f"{tag}_age24_applies", rid, _fmt_eip_case(employeeAge=24, computedRefundCents=101, facts=["deductiblePremiumEarningsPaidInYear"]), True)
+        add(f"{tag}_age17_fails", rid, _fmt_eip_case(employeeAge=17, computedRefundCents=101, facts=["deductiblePremiumEarningsPaidInYear"]), False)
+        add(f"{tag}_age25_fails", rid, _fmt_eip_case(employeeAge=25, computedRefundCents=101, facts=["deductiblePremiumEarningsPaidInYear"]), False)
+        add(f"{tag}_refund_at_1_fails", rid, _fmt_eip_case(employeeAge=20, computedRefundCents=100, facts=["deductiblePremiumEarningsPaidInYear"]), False)
+        add(f"{tag}_no_deductible_fails", rid, _fmt_eip_case(employeeAge=20, computedRefundCents=200, facts=[]), False)
+
+    for tag, rid, cap in [
+        ("96_8_7", "EI-96-8-7", 1000000),
+        ("96_8_91", "EI-96-8-91", 1000000),
+        ("96_8_94", "EI-96-8-94", 1500000),
+    ]:
+        add(f"{tag}_applies", rid, _fmt_eip_case(baseEmployerPremiumCents=cap, computedRefundCents=201), True)
+        add(f"{tag}_over_cap_fails", rid, _fmt_eip_case(baseEmployerPremiumCents=cap + 1, computedRefundCents=201), False)
+        add(f"{tag}_diff_at_2_fails", rid, _fmt_eip_case(baseEmployerPremiumCents=cap, computedRefundCents=200), False)
+
+    for tag, rid in [("96_8_97", "EI-96-8-97"), ("96_8_98", "EI-96-8-98")]:
+        add(f"{tag}_applies", rid, _fmt_eip_case(baseEmployerPremiumCents=1500000, computedRefundCents=201, facts=["deductiblePremiumEarningsPaidInYear"]), True)
+        add(f"{tag}_over_15k_fails", rid, _fmt_eip_case(baseEmployerPremiumCents=1500001, computedRefundCents=201, facts=["deductiblePremiumEarningsPaidInYear"]), False)
+        add(f"{tag}_no_deductible_fails", rid, _fmt_eip_case(baseEmployerPremiumCents=1500000, computedRefundCents=201, facts=[]), False)
+        add(f"{tag}_refund_at_2_fails", rid, _fmt_eip_case(baseEmployerPremiumCents=1500000, computedRefundCents=200, facts=["deductiblePremiumEarningsPaidInYear"]), False)
+
+    add("96_10_3y_applies", "EI-96-10", _fmt_eip_case(yearsElapsed=3, facts=["writtenApplicationToMinister"]), True)
+    add("96_10_4y_fails", "EI-96-10", _fmt_eip_case(yearsElapsed=4, facts=["writtenApplicationToMinister"]), False)
+    add("96_10_no_written_app_fails", "EI-96-10", _fmt_eip_case(yearsElapsed=1, facts=[]), False)
+
+    add("96_13_at_1_applies", "EI-96-13", _fmt_eip_case(interestCents=100, facts=[]), True)
+    add("96_13_below_1_fails", "EI-96-13", _fmt_eip_case(interestCents=99, facts=[]), False)
+    add("96_13_excluded_fails", "EI-96-13", _fmt_eip_case(interestCents=500, facts=["s96_13_1Excluded"]), False)
+
+    # 83-98: ss. 102, 106, 108, 96(9), 80.1
+    add("102_4_5y_applies", "EI-102-4", _fmt_eip_case(yearsElapsed=5), True)
+    add("102_4_6y_fails", "EI-102-4", _fmt_eip_case(yearsElapsed=6), False)
+
+    add_and_facts("102_5", "EI-102-5", ["craOfficerHasChargeOfRecords", "craOfficerKnowsFactsOfCase", "affidavitStatesRegisteredMailingOnNamedDayWithAddress", "affidavitExhibitsRegCertAndNoticeCopy"])
+    add_and_facts("102_6", "EI-102-6", ["craOfficerHasChargeOfRecords", "craOfficerKnowsFactsOfCase", "affidavitStatesPersonalServiceOnNamedDay", "affidavitExhibitsTrueCopyOfNotice"])
+    add_and_facts("102_7", "EI-102-7", ["partIVOrRegsRequireDocument", "craOfficerHasChargeOfRecords", "carefulSearchFoundNoFiling"])
+    add_and_facts("102_8", "EI-102-8", ["partIVOrRegsRequireDocument", "craOfficerHasChargeOfRecords", "carefulExamShowsParticularFilingDay"])
+    add_and_facts("102_9", "EI-102-9", ["craOfficerHasChargeOfRecords", "annexedDocOrCopyMadeByEmployerOrMinister"])
+    add_and_facts("102_10", "EI-102-10", ["craOfficerHasChargeOfRecords", "craOfficerKnowsAgencyPractice", "examShowsAssessmentNoticeCommunicatedOnDay", "carefulSearchFoundNoTimelyAppeal"])
+    add_and_facts("102_18", "EI-102-18", ["craOfficerHasChargeOfRecords", "examShowsReceiverGeneralDidNotReceivePremium"])
+
+    add("102_16_no_contrary_applies", "EI-102-16", _fmt_eip_case(facts=[]), True)
+    add("102_16_contrary_fails", "EI-102-16", _fmt_eip_case(facts=["contraryEvidenceProduced"]), False)
+    add("102_17_no_contrary_applies", "EI-102-17", _fmt_eip_case(facts=[]), True)
+    add("102_17_contrary_fails", "EI-102-17", _fmt_eip_case(facts=["contraryEvidenceProduced"]), False)
+
+    add_and_facts("106_3", "EI-106-3", ["contravenedS108_1_aOrBReg", "summaryConviction"])
+
+    add("106_6_applies", "EI-106-6", _fmt_eip_case(facts=["convictedForS82_1OrS108RegContravention", "sameContravention"]), True)
+    add("106_6_not_convicted_fails", "EI-106-6", _fmt_eip_case(facts=["sameContravention"]), False)
+    add("106_6_diff_contravention_fails", "EI-106-6", _fmt_eip_case(facts=["convictedForS82_1OrS108RegContravention"]), False)
+    add("106_6_prior_penalty_fails", "EI-106-6", _fmt_eip_case(facts=["convictedForS82_1OrS108RegContravention", "sameContravention", "penaltyAssessedOrDemandedBeforeInformation"]), False)
+
+    add("108_1f_control_applies", "EI-108-1F", _fmt_eip_case(facts=["underOtherPersonControlSupervisionOrPaidByThem", "deemingForPremiumPaymentInAdditionToActualEmployer"]), True)
+    add("108_1f_premises_applies", "EI-108-1F", _fmt_eip_case(facts=["worksOnOtherPersonLicensedPremisesWithConcurrence", "deemingForPremiumPaymentInAdditionToActualEmployer"]), True)
+    add("108_1f_neither_sit_fails", "EI-108-1F", _fmt_eip_case(facts=["deemingForPremiumPaymentInAdditionToActualEmployer"]), False)
+    add("108_1f_no_deeming_fails", "EI-108-1F", _fmt_eip_case(facts=["underOtherPersonControlSupervisionOrPaidByThem"]), False)
+
+    add_and_facts("108_2", "EI-108-2", ["ministerConsidersRegImpossibleToApply", "ministerOwnInitiativeOrEmployerRequest"])
+    add_single_fact("96_9b", "EI-96-9B", "associatedEmployersUnderS96_9")
+    add_and_facts("80_1_1", "EI-80-1-1", ["gicApproval", "amountOwingUnderActOutsidePartsIVAndVII"])
+
+    return thms
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -2163,7 +2813,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        ec = EI_PREM_COND.get(r["id"])
+        if ec is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    eiPremCond := some ({render_ei_prem_cond(ec)}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -2186,6 +2841,15 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines += [
+        "",
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty || r.eiPremCond.isSome) = true := by decide",
+        "",
+    ]
+    for tname, rname, cstr, exp in build_ei_prem_theorems():
+        lines.append(f"theorem {tname} :")
+        lines.append(f"    evalRuleEiPremCond {rname} {cstr} = {exp} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -2250,6 +2914,13 @@ def main():
         sys.exit(1)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, COMBOS, SLICE)
+    cond_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(EI_PREM_COND.keys()) != cond_ids:
+        print("EI_PREM_COND MISMATCH:", set(EI_PREM_COND.keys()) ^ cond_ids)
+        sys.exit(1)
+    for r in rules:
+        if r["id"] in EI_PREM_COND:
+            r["eiPremCond"] = ei_prem_cond_to_json(EI_PREM_COND[r["id"]])
     with open(EXPORT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
         f.write("\n")

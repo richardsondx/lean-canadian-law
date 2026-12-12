@@ -36,11 +36,20 @@ The claims, and their status:
    loanInterestCredit_floor, tuitionCredit_monotone,
    loanInterestCredit_monotone).
 
-Not claimed, and why. No floor is claimed for the spouse or
-dependant amounts, the medical expense credit or the top-up
-tax credit: the statute states none and the encodings apply
-none, so each can go below zero (the slice's own
-combo_med_no_floor_stated_so_negative records one case).
+5. ITA section 257 nil-floor guarantees. Because ITA s. 257 deems
+   any negative result of an algebraic formula to be nil unless
+   specifically otherwise provided, the age credit (s. 118(2)),
+   top-up tax credit (s. 118(11), 2025 and later), home renovation
+   credit (s. 118.04(3)), medical expense credit and per-dependant
+   medical term (s. 118.2(1)), and unused tuition carry-forward
+   (s. 118.61(1)) are never negative (ageCredit_floor,
+   topUpCredit_floor, topUpCredit2025_floor, renoCredit_floor,
+   medCredit_floor, depMedTerm_floor, unusedTuition_floor), and the
+   spouse and eligible-dependant credits (ss. 118(1)(a)-(b)) are
+   always at least the individual's own basic personal amount credit
+   (spouseCredit_ge_own_bpa, dependentCredit_ge_own_bpa).
+
+Not claimed, and why.
 The ordering of s. 118.92 is a list of conditions on one
 rule; no proof about the order is stated because the spec has
 no sequencing machinery. The claims about s. 118.2, 118.1
@@ -271,5 +280,121 @@ theorem bpa_antitone : Antitone bpa :=
       (nrc_ale_zero_lit (n := 2702) (d := 1) (by decide) :
         ale (Amount.ofInt 0) (amountSub ⟨15000, 1⟩ ⟨12298, 1⟩)) hmin
     exact add_mono_right (sub_anti_right hmul)
+
+
+/-! ## ITA section 257 nil-floor properties -/
+
+theorem ageCredit_eq (ageInc : Amount) :
+    ageCredit ageInc =
+      amountMul ⟨14, 100⟩
+        (amountExcess ⟨6408, 1⟩
+          (amountMul ⟨15, 100⟩ (amountExcess ageInc ⟨25921, 1⟩))) := rfl
+
+theorem topUpCredit_eq (credTotal donCredit : Amount) :
+    topUpCredit credTotal donCredit =
+      amountMul ⟨714, 10000⟩
+        (amountExcess
+          (amountAdd credTotal (amountMin donCredit (amountMul ⟨14, 100⟩ ⟨200, 1⟩)))
+          (amountMul ⟨14, 100⟩ ⟨57375, 1⟩)) := rfl
+
+theorem topUpCredit2025_eq (credTotal donCredit : Amount) :
+    topUpCredit2025 credTotal donCredit =
+      amountMul ⟨345, 10000⟩
+        (amountExcess
+          (amountAdd credTotal (amountMin donCredit (amountMul ⟨14, 100⟩ ⟨200, 1⟩)))
+          (amountMul ⟨14, 100⟩ ⟨57375, 1⟩)) := rfl
+
+theorem renoCredit_eq (ap renoExp : Amount) :
+    renoCredit ap renoExp =
+      amountMul ap (amountExcess (amountMin ⟨10000, 1⟩ renoExp) ⟨1000, 1⟩) := rfl
+
+theorem medCredit_eq (medExp inc medDep : Amount) :
+    medCredit medExp inc medDep =
+      amountMul ⟨14, 100⟩
+        (amountExcess
+          (amountAdd
+            (amountSub medExp (amountMin ⟨1813, 1⟩ (amountMul ⟨3, 100⟩ inc)))
+            medDep)
+          ⟨0, 1⟩) := rfl
+
+theorem depMedTerm_eq (depMedExp depMedInc : Amount) :
+    depMedTerm depMedExp depMedInc =
+      amountExcess depMedExp (amountMin ⟨1813, 1⟩ (amountMul ⟨3, 100⟩ depMedInc)) := rfl
+
+theorem unusedTuition_eq (unusedPrev tuitCredB taxLimit carryUsed tuitXfer : Amount) :
+    unusedTuition unusedPrev tuitCredB taxLimit carryUsed tuitXfer =
+      amountExcess
+        (amountAdd unusedPrev (amountSub tuitCredB (amountMin tuitCredB taxLimit)))
+        (amountAdd carryUsed tuitXfer) := rfl
+
+theorem spouseCredit_eq (bpaVal spouseInc : Amount) :
+    spouseCredit bpaVal spouseInc =
+      amountMul ⟨14, 100⟩ (amountAdd bpaVal (amountExcess bpaVal spouseInc)) := rfl
+
+theorem dependentCredit_eq (bpaVal depInc : Amount) :
+    dependentCredit bpaVal depInc =
+      amountMul ⟨14, 100⟩ (amountAdd bpaVal (amountExcess bpaVal depInc)) := rfl
+
+/-- The age credit (s. 118(2)) is never negative under ITA s. 257. -/
+theorem ageCredit_floor (ageInc : Amount) :
+    ale (Amount.ofInt 0) (ageCredit ageInc) := by
+  rw [ageCredit_eq]
+  exact mul_nonneg (nrc_ale_zero_lit (by omega)) excess_nonneg
+
+/-- The top-up tax credit (s. 118(11), 2026-2030) is never negative under ITA s. 257. -/
+theorem topUpCredit_floor (credTotal donCredit : Amount) :
+    ale (Amount.ofInt 0) (topUpCredit credTotal donCredit) := by
+  rw [topUpCredit_eq]
+  exact mul_nonneg (nrc_ale_zero_lit (by omega)) excess_nonneg
+
+/-- The 2025 top-up tax credit (s. 118(11)) is never negative under ITA s. 257. -/
+theorem topUpCredit2025_floor (credTotal donCredit : Amount) :
+    ale (Amount.ofInt 0) (topUpCredit2025 credTotal donCredit) := by
+  rw [topUpCredit2025_eq]
+  exact mul_nonneg (nrc_ale_zero_lit (by omega)) excess_nonneg
+
+/-- The home renovation tax credit (s. 118.04(3)) is never negative for any nonnegative appropriate percentage. -/
+theorem renoCredit_floor (ap renoExp : Amount) (hap : ale (Amount.ofInt 0) ap) :
+    ale (Amount.ofInt 0) (renoCredit ap renoExp) := by
+  rw [renoCredit_eq]
+  exact mul_nonneg hap excess_nonneg
+
+/-- The medical expense tax credit (s. 118.2(1)) is never negative under ITA s. 257. -/
+theorem medCredit_floor (medExp inc medDep : Amount) :
+    ale (Amount.ofInt 0) (medCredit medExp inc medDep) := by
+  rw [medCredit_eq]
+  exact mul_nonneg (nrc_ale_zero_lit (by omega)) excess_nonneg
+
+/-- Each dependant's medical expense term E - F (s. 118.2(1)) is never negative under ITA s. 257. -/
+theorem depMedTerm_floor (depMedExp depMedInc : Amount) :
+    ale (Amount.ofInt 0) (depMedTerm depMedExp depMedInc) := by
+  rw [depMedTerm_eq]
+  exact excess_nonneg
+
+/-- Unused tuition credits at year end (s. 118.61(1)) are never negative under ITA s. 257. -/
+theorem unusedTuition_floor (unusedPrev tuitCredB taxLimit carryUsed tuitXfer : Amount) :
+    ale (Amount.ofInt 0) (unusedTuition unusedPrev tuitCredB taxLimit carryUsed tuitXfer) := by
+  rw [unusedTuition_eq]
+  exact excess_nonneg
+
+/-- Under ITA s. 257, a spouse's income can never erode the individual's own basic personal amount credit. -/
+theorem spouseCredit_ge_own_bpa (bpaVal spouseInc : Amount) (hbpa : Pos bpaVal) :
+    ale (amountMul ⟨14, 100⟩ bpaVal) (spouseCredit bpaVal spouseInc) := by
+  rw [spouseCredit_eq]
+  have hadd := add_mono_right (c := bpaVal) (excess_nonneg (a := bpaVal) (b := spouseInc))
+  have hge : ale bpaVal (amountAdd bpaVal (amountExcess bpaVal spouseInc)) :=
+    ale_trans (pos_add hbpa (nrc_pos_lit Nat.one_pos))
+      (ale_of_amountEq (add_zero_amountEq (a := bpaVal))).2 hadd
+  exact mul_mono_right (nrc_ale_zero_lit (by omega)) hge
+
+/-- Under ITA s. 257, a dependant's income can never erode the individual's own basic personal amount credit. -/
+theorem dependentCredit_ge_own_bpa (bpaVal depInc : Amount) (hbpa : Pos bpaVal) :
+    ale (amountMul ⟨14, 100⟩ bpaVal) (dependentCredit bpaVal depInc) := by
+  rw [dependentCredit_eq]
+  have hadd := add_mono_right (c := bpaVal) (excess_nonneg (a := bpaVal) (b := depInc))
+  have hge : ale bpaVal (amountAdd bpaVal (amountExcess bpaVal depInc)) :=
+    ale_trans (pos_add hbpa (nrc_pos_lit Nat.one_pos))
+      (ale_of_amountEq (add_zero_amountEq (a := bpaVal))).2 hadd
+  exact mul_mono_right (nrc_ale_zero_lit (by omega)) hge
 
 end CaLaw.Rules

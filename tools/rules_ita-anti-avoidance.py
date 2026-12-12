@@ -2009,6 +2009,196 @@ INTERACTIONS = [
 ]
 
 
+
+# =====================================================================
+# Track B Lift: typed ItaAaCond predicates for all 48 conditional rules
+# =====================================================================
+
+ITA_AA_COND = {'ITA-245-2': ('and', ('fact', 'isAvoidanceTransactionS245_3'), ('fact', 'misuseOrAbuseGateSatisfiedS245_4')), 'ITA-245-3': ('and', ('or', ('fact', 'resultsInTaxBenefitAlone'), ('fact', 'partOfSeriesResultingInTaxBenefit')), ('not', ('fact', 'obtainingTaxBenefitNotOneOfMainPurposes'))), 'ITA-245-4': ('or', ('fact', 'resultsInMisuseOfEnactment'), ('fact', 'resultsInAbuseOfProvisionsAsWhole')), 'ITA-245-4-1': ('and', ('fact', 'isAvoidanceTransactionS245_3'), ('fact', 'significantlyLackingEconomicSubstance')), 'ITA-245-4-2': ('or', ('or', ('or', ('fact', 'opportunityForGainAndRiskUnchanged'), ('fact', 'expectedTaxBenefitExceedsNonTaxReturn')), ('fact', 'entireOrAlmostEntirePurposeTaxBenefit')), ('fact', 'otherEconomicSubstanceLackFactor')), 'ITA-245-5': ('fact', 's245_2AppliesToAvoidanceTransaction'), 'ITA-245-5-1': ('and', ('and', ('fact', 's245_2AppliesToAvoidanceTransaction'), ('not', ('fact', 'disclosedUnderS237_3Or237_4'))), ('not', ('fact', 's245_5_2RelianceExceptionApplies'))), 'ITA-245-5-2': ('and', ('fact', 'reasonableToConcludeS245_2WouldNotApply'), ('or', ('fact', 'reliedOnPublishedAdminGuidance'), ('fact', 'reliedOnCourtDecisions'))), 'ITA-245-6': ('and', ('and', ('fact', 'gaarNoticeOrS152_1_11SentToOtherPerson'), ('fact', 'requestMadeInWriting')), ('daysLe', 180)), 'ITA-245-8': ('and', ('fact', 'requestReceivedUnderS245_6'), ('fact', 'reasonablyRelatesToS245_6Transaction')), 'ITA-246-1': ('and', ('and', ('fact', 'personConfersBenefitOnTaxpayer'), ('not', ('fact', 'amountOtherwiseIncludedUnderPartI'))), ('fact', 'wouldBeIncludedIfPaidDirectlyToResident')), 'ITA-246-2': ('and', ('and', ('and', ('fact', 'partiesDealAtArmsLength'), ('fact', 'transactionIsBonaFide')), ('not', ('fact', 'enteredIntoAsPartOfOtherTransaction'))), ('not', ('fact', 'enteredIntoToEffectObligationPayment'))), 'ITA-56-4-1': ('and', ('and', ('fact', 'receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust'), ('fact', 'mainReasonTaxReductionByIncomeSplitting')), ('fact', 'creditorResidentAndNonArmsLengthDuringPeriod')), 'ITA-56-4-2': ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')), 'ITA-56-4-3': ('fact', 'propertyUsedToRepayAcquisitionLoan'), 'ITA-67': ('and', ('fact', 'outlayOrExpenseOtherwiseDeductible'), ('fact', 'exceedsReasonableInCircumstances')), 'ITA-68': ('or', ('or', ('fact', 'considerationForPropertyDisposition'), ('fact', 'considerationForServices')), ('fact', 'considerationForRestrictiveCovenant')), 'ITA-69-1': ('and', ('not', ('fact', 'expressContraryProvisionApplies')), ('or', ('or', ('fact', 'acquiredNonArmsLengthAboveFmv'), ('fact', 'disposedNonArmsLengthGiftOrNoChangeTrustBelowFmv')), ('fact', 'acquiredByGiftBequestInheritanceOrNoChangeTrust'))), 'ITA-69-1-1': ('fact', 'propertyIsS70_3RightOrThing'), 'ITA-69-1-2': ('and', ('fact', 'actualProceedsGeFmv'), ('fact', 'nonArmsLengthBelowMarketUseAgreementExisted')), 'ITA-69-4': ('and', ('fact', 'corporatePropertyAppropriatedToShareholderBelowFmv'), ('fact', 'fmvSaleWouldIncreaseIncomeOrReduceLoss')), 'ITA-69-5': ('fact', 'corporatePropertyAppropriatedToShareholderOnWindingUp'), 'ITA-69-11': ('and', ('and', ('fact', 'disposedBelowFmvAsPartOfSeries'), ('or', ('fact', 'mainPurposeUnaffiliatedDeductionBenefit'), ('fact', 'mainPurposeTaxExemptionOnSubsequentDisposition'))), ('yearsLt', 3)), 'ITA-69-12': ('fact', 'necessaryToGiveEffectToS69_11'), 'ITA-69-13': ('fact', 'corporateAmalgamationOrMergerFormsNewEntity'), 'ITA-69-14': ('fact', 'taxpayerComesIntoExistenceDuringSeries'), 'ITA-74.1-1': ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToSpouseOrClp'), ('not', ('fact', 'isCppOrProvincialPensionAssignment'))), ('fact', 'individualResidentInCanadaDuringPeriod')), ('fact', 'recipientIsSpouseOrClpDuringPeriod')), 'ITA-74.1-2': ('and', ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToMinor'), ('not', ('fact', 'isCcbOrUccbAmount'))), ('or', ('fact', 'recipientNonArmsLength'), ('fact', 'recipientIsNieceOrNephew'))), ('fact', 'individualResidentInCanadaDuringPeriod')), ('ageLt', 18)), 'ITA-74.1-3': ('fact', 'lentOrTransferredPropUsedToRepayOtherPropDebt'), 'ITA-74.2-1': ('and', ('fact', 'transferredOrLentPropertyToSpouseOrClp'), ('fact', 'dispositionsDuringSpousalAttributionPeriod')), 'ITA-74.2-2': ('fact', 'amountDeemedGainOrLossUnderAttributionRule'), 'ITA-74.2-3': ('and', ('fact', 'isEmigrationDispositionS128_1_4b'), ('not', ('fact', 's74_2_3JointElectionFiled'))), 'ITA-74.2-4': ('fact', 's74_2_3JointElectionFiled'), 'ITA-74.3-1': ('and', ('fact', 'transferredOrLentPropertyToTrust'), ('fact', 'designatedPersonBeneficiallyInterestedInTrust')), 'ITA-74.4-2': ('and', ('and', ('and', ('and', ('fact', 'transferredOrLentPropertyToCorporation'), ('fact', 'mainPurposeReduceIncomeAndBenefitDesignatedPerson')), ('fact', 'designatedPersonIsModifiedSpecifiedShareholder')), ('fact', 'individualResidentInCanadaDuringPeriod')), ('not', ('fact', 'corporationIsSmallBusinessCorporation'))), 'ITA-74.4-4': ('and', ('and', ('fact', 'onlyInterestIsBeneficialInterestInTrustShares'), ('fact', 'trustTermsBarReceiptOrUseWhileDesignatedPerson')), ('fact', 'noReceiptUseOrS104_6Or12DeductionOccurred')), 'ITA-74.5-1': ('and', ('and', ('fact', 'transferredFmvLeConsiderationFmv'), ('or', ('not', ('fact', 'considerationIncludesIndebtedness')), ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')))), ('or', ('not', ('fact', 'isSpousalTransfer')), ('fact', 'transferorElectedOutOfS73_1'))), 'ITA-74.5-2': ('and', ('and', ('fact', 'interestChargedAtLeastPrescribedOrArmsLengthRate'), ('daysLe', 30)), ('fact', 'priorYearsInterestPaidWithin30Days')), 'ITA-74.5-3': ('and', ('fact', 'livingSeparateAndApartDueToBreakdown'), ('or', ('fact', 'isS74_1IncomeAttributionContext'), ('and', ('fact', 'isS74_2CapitalGainAttributionContext'), ('fact', 's74_5_3JointElectionFiled')))), 'ITA-74.5-4': ('and', ('fact', 'designatedPersonIsSpouseOrClp'), ('fact', 'livingSeparateAndApartDueToBreakdown')), 'ITA-74.5-6': ('fact', 'backToBackOrConditionalThirdPartyLoanOrTransfer'), 'ITA-74.5-7': ('fact', 'obligatedUnderGuaranteeForThirdPartyLoanToSpecifiedPerson'), 'ITA-74.5-9': ('and', ('fact', 'transferredOrLentPropertyToTrust'), ('fact', 'anotherTaxpayerBeneficiallyInterestedInTrust')), 'ITA-74.5-11': ('fact', 'mainReasonReducePartITaxOnPropertyIncomeAndGains'), 'ITA-74.5-12': ('or', ('or', ('or', ('fact', 'isDeductibleSpousalRrspPremium'), ('fact', 'isRdspContribution')), ('fact', 'isDeductiblePaymentIncludedInRecipientIncome')), ('fact', 'isTfsaOrFhsaTransferWithoutExcessAmount')), 'ITA-74.5-13': ('fact', 'amountIncludedInSpecifiedIndividualSplitIncome'), 'ITA-103-1': ('and', ('fact', 'membersAgreedToShareInSpecifiedProportion'), ('fact', 'principalReasonTaxReductionOrPostponement')), 'ITA-103-1-1': ('and', ('fact', 'nonArmsLengthPartnersAgreedToShare'), ('fact', 'agreedShareNotReasonable'))}
+
+
+def render_ita_aa_cond(e):
+    k = e[0]
+    if k == "fact":
+        return f"ItaAaCond.fact .{e[1]}"
+    if k == "and":
+        return f"ItaAaCond.and ({render_ita_aa_cond(e[1])}) ({render_ita_aa_cond(e[2])})"
+    if k == "or":
+        return f"ItaAaCond.or ({render_ita_aa_cond(e[1])}) ({render_ita_aa_cond(e[2])})"
+    if k == "not":
+        return f"ItaAaCond.not ({render_ita_aa_cond(e[1])})"
+    return f"ItaAaCond.{k} {e[1]}"
+
+
+ITA_AA_COND_THEOREMS = [
+    ('cond_aa_245_2_pos_1', 'evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3, .misuseOrAbuseGateSatisfiedS245_4] } = true'),
+    ('cond_aa_245_2_neg_1', 'evalRuleItaAaCond rule_ITA_245_2 { facts := [.isAvoidanceTransactionS245_3] } = false'),
+    ('cond_aa_245_2_neg_2', 'evalRuleItaAaCond rule_ITA_245_2 { facts := [.misuseOrAbuseGateSatisfiedS245_4] } = false'),
+    ('cond_aa_245_3_pos_1', 'evalRuleItaAaCond rule_ITA_245_3 { facts := [.partOfSeriesResultingInTaxBenefit] } = true'),
+    ('cond_aa_245_3_pos_2', 'evalRuleItaAaCond rule_ITA_245_3 { facts := [.resultsInTaxBenefitAlone] } = true'),
+    ('cond_aa_245_3_neg_1', 'evalRuleItaAaCond rule_ITA_245_3 {} = false'),
+    ('cond_aa_245_3_neg_2', 'evalRuleItaAaCond rule_ITA_245_3 { facts := [.obtainingTaxBenefitNotOneOfMainPurposes, .partOfSeriesResultingInTaxBenefit] } = false'),
+    ('cond_aa_245_4_pos_1', 'evalRuleItaAaCond rule_ITA_245_4 { facts := [.resultsInAbuseOfProvisionsAsWhole] } = true'),
+    ('cond_aa_245_4_pos_2', 'evalRuleItaAaCond rule_ITA_245_4 { facts := [.resultsInMisuseOfEnactment] } = true'),
+    ('cond_aa_245_4_neg_1', 'evalRuleItaAaCond rule_ITA_245_4 {} = false'),
+    ('cond_aa_245_4_1_pos_1', 'evalRuleItaAaCond rule_ITA_245_4_1 { facts := [.isAvoidanceTransactionS245_3, .significantlyLackingEconomicSubstance] } = true'),
+    ('cond_aa_245_4_1_neg_1', 'evalRuleItaAaCond rule_ITA_245_4_1 { facts := [.isAvoidanceTransactionS245_3] } = false'),
+    ('cond_aa_245_4_1_neg_2', 'evalRuleItaAaCond rule_ITA_245_4_1 { facts := [.significantlyLackingEconomicSubstance] } = false'),
+    ('cond_aa_245_4_2_pos_1', 'evalRuleItaAaCond rule_ITA_245_4_2 { facts := [.entireOrAlmostEntirePurposeTaxBenefit] } = true'),
+    ('cond_aa_245_4_2_pos_2', 'evalRuleItaAaCond rule_ITA_245_4_2 { facts := [.expectedTaxBenefitExceedsNonTaxReturn] } = true'),
+    ('cond_aa_245_4_2_pos_3', 'evalRuleItaAaCond rule_ITA_245_4_2 { facts := [.opportunityForGainAndRiskUnchanged] } = true'),
+    ('cond_aa_245_4_2_pos_4', 'evalRuleItaAaCond rule_ITA_245_4_2 { facts := [.otherEconomicSubstanceLackFactor] } = true'),
+    ('cond_aa_245_4_2_neg_1', 'evalRuleItaAaCond rule_ITA_245_4_2 {} = false'),
+    ('cond_aa_245_5_pos_1', 'evalRuleItaAaCond rule_ITA_245_5 { facts := [.s245_2AppliesToAvoidanceTransaction] } = true'),
+    ('cond_aa_245_5_neg_1', 'evalRuleItaAaCond rule_ITA_245_5 {} = false'),
+    ('cond_aa_245_5_1_pos_1', 'evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction] } = true'),
+    ('cond_aa_245_5_1_neg_1', 'evalRuleItaAaCond rule_ITA_245_5_1 {} = false'),
+    ('cond_aa_245_5_1_neg_2', 'evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.disclosedUnderS237_3Or237_4, .s245_2AppliesToAvoidanceTransaction] } = false'),
+    ('cond_aa_245_5_1_neg_3', 'evalRuleItaAaCond rule_ITA_245_5_1 { facts := [.s245_2AppliesToAvoidanceTransaction, .s245_5_2RelianceExceptionApplies] } = false'),
+    ('cond_aa_245_5_2_pos_1', 'evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnCourtDecisions] } = true'),
+    ('cond_aa_245_5_2_pos_2', 'evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply, .reliedOnPublishedAdminGuidance] } = true'),
+    ('cond_aa_245_5_2_neg_1', 'evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reasonableToConcludeS245_2WouldNotApply] } = false'),
+    ('cond_aa_245_5_2_neg_2', 'evalRuleItaAaCond rule_ITA_245_5_2 { facts := [.reliedOnCourtDecisions] } = false'),
+    ('cond_aa_245_6_pos_1', 'evalRuleItaAaCond rule_ITA_245_6 { facts := [.gaarNoticeOrS152_1_11SentToOtherPerson, .requestMadeInWriting], days := 180 } = true'),
+    ('cond_aa_245_6_neg_1', 'evalRuleItaAaCond rule_ITA_245_6 { facts := [.gaarNoticeOrS152_1_11SentToOtherPerson], days := 180 } = false'),
+    ('cond_aa_245_6_neg_2', 'evalRuleItaAaCond rule_ITA_245_6 { facts := [.requestMadeInWriting], days := 180 } = false'),
+    ('cond_aa_245_6_neg_3', 'evalRuleItaAaCond rule_ITA_245_6 { facts := [.gaarNoticeOrS152_1_11SentToOtherPerson, .requestMadeInWriting], days := 181 } = false'),
+    ('cond_aa_245_8_pos_1', 'evalRuleItaAaCond rule_ITA_245_8 { facts := [.reasonablyRelatesToS245_6Transaction, .requestReceivedUnderS245_6] } = true'),
+    ('cond_aa_245_8_neg_1', 'evalRuleItaAaCond rule_ITA_245_8 { facts := [.reasonablyRelatesToS245_6Transaction] } = false'),
+    ('cond_aa_245_8_neg_2', 'evalRuleItaAaCond rule_ITA_245_8 { facts := [.requestReceivedUnderS245_6] } = false'),
+    ('cond_aa_246_1_pos_1', 'evalRuleItaAaCond rule_ITA_246_1 { facts := [.personConfersBenefitOnTaxpayer, .wouldBeIncludedIfPaidDirectlyToResident] } = true'),
+    ('cond_aa_246_1_neg_1', 'evalRuleItaAaCond rule_ITA_246_1 { facts := [.personConfersBenefitOnTaxpayer] } = false'),
+    ('cond_aa_246_1_neg_2', 'evalRuleItaAaCond rule_ITA_246_1 { facts := [.wouldBeIncludedIfPaidDirectlyToResident] } = false'),
+    ('cond_aa_246_1_neg_3', 'evalRuleItaAaCond rule_ITA_246_1 { facts := [.amountOtherwiseIncludedUnderPartI, .personConfersBenefitOnTaxpayer, .wouldBeIncludedIfPaidDirectlyToResident] } = false'),
+    ('cond_aa_246_2_pos_1', 'evalRuleItaAaCond rule_ITA_246_2 { facts := [.partiesDealAtArmsLength, .transactionIsBonaFide] } = true'),
+    ('cond_aa_246_2_neg_1', 'evalRuleItaAaCond rule_ITA_246_2 { facts := [.partiesDealAtArmsLength] } = false'),
+    ('cond_aa_246_2_neg_2', 'evalRuleItaAaCond rule_ITA_246_2 { facts := [.transactionIsBonaFide] } = false'),
+    ('cond_aa_246_2_neg_3', 'evalRuleItaAaCond rule_ITA_246_2 { facts := [.enteredIntoAsPartOfOtherTransaction, .partiesDealAtArmsLength, .transactionIsBonaFide] } = false'),
+    ('cond_aa_246_2_neg_4', 'evalRuleItaAaCond rule_ITA_246_2 { facts := [.enteredIntoToEffectObligationPayment, .partiesDealAtArmsLength, .transactionIsBonaFide] } = false'),
+    ('cond_aa_56_4_1_pos_1', 'evalRuleItaAaCond rule_ITA_56_4_1 { facts := [.creditorResidentAndNonArmsLengthDuringPeriod, .mainReasonTaxReductionByIncomeSplitting, .receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust] } = true'),
+    ('cond_aa_56_4_1_neg_1', 'evalRuleItaAaCond rule_ITA_56_4_1 { facts := [.creditorResidentAndNonArmsLengthDuringPeriod, .mainReasonTaxReductionByIncomeSplitting] } = false'),
+    ('cond_aa_56_4_1_neg_2', 'evalRuleItaAaCond rule_ITA_56_4_1 { facts := [.creditorResidentAndNonArmsLengthDuringPeriod, .receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust] } = false'),
+    ('cond_aa_56_4_1_neg_3', 'evalRuleItaAaCond rule_ITA_56_4_1 { facts := [.mainReasonTaxReductionByIncomeSplitting, .receivedLoanOrDebtFromNonArmsLengthCreditorOrTrust] } = false'),
+    ('cond_aa_56_4_2_pos_1', 'evalRuleItaAaCond rule_ITA_56_4_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days], days := 30 } = true'),
+    ('cond_aa_56_4_2_neg_1', 'evalRuleItaAaCond rule_ITA_56_4_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate], days := 30 } = false'),
+    ('cond_aa_56_4_2_neg_2', 'evalRuleItaAaCond rule_ITA_56_4_2 { facts := [.priorYearsInterestPaidWithin30Days], days := 30 } = false'),
+    ('cond_aa_56_4_2_neg_3', 'evalRuleItaAaCond rule_ITA_56_4_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days], days := 31 } = false'),
+    ('cond_aa_56_4_3_pos_1', 'evalRuleItaAaCond rule_ITA_56_4_3 { facts := [.propertyUsedToRepayAcquisitionLoan] } = true'),
+    ('cond_aa_56_4_3_neg_1', 'evalRuleItaAaCond rule_ITA_56_4_3 {} = false'),
+    ('cond_aa_67_pos_1', 'evalRuleItaAaCond rule_ITA_67 { facts := [.exceedsReasonableInCircumstances, .outlayOrExpenseOtherwiseDeductible] } = true'),
+    ('cond_aa_67_neg_1', 'evalRuleItaAaCond rule_ITA_67 { facts := [.exceedsReasonableInCircumstances] } = false'),
+    ('cond_aa_67_neg_2', 'evalRuleItaAaCond rule_ITA_67 { facts := [.outlayOrExpenseOtherwiseDeductible] } = false'),
+    ('cond_aa_68_pos_1', 'evalRuleItaAaCond rule_ITA_68 { facts := [.considerationForPropertyDisposition] } = true'),
+    ('cond_aa_68_pos_2', 'evalRuleItaAaCond rule_ITA_68 { facts := [.considerationForRestrictiveCovenant] } = true'),
+    ('cond_aa_68_pos_3', 'evalRuleItaAaCond rule_ITA_68 { facts := [.considerationForServices] } = true'),
+    ('cond_aa_68_neg_1', 'evalRuleItaAaCond rule_ITA_68 {} = false'),
+    ('cond_aa_69_1_pos_1', 'evalRuleItaAaCond rule_ITA_69_1 { facts := [.acquiredByGiftBequestInheritanceOrNoChangeTrust] } = true'),
+    ('cond_aa_69_1_pos_2', 'evalRuleItaAaCond rule_ITA_69_1 { facts := [.acquiredNonArmsLengthAboveFmv] } = true'),
+    ('cond_aa_69_1_pos_3', 'evalRuleItaAaCond rule_ITA_69_1 { facts := [.disposedNonArmsLengthGiftOrNoChangeTrustBelowFmv] } = true'),
+    ('cond_aa_69_1_neg_1', 'evalRuleItaAaCond rule_ITA_69_1 {} = false'),
+    ('cond_aa_69_1_neg_2', 'evalRuleItaAaCond rule_ITA_69_1 { facts := [.acquiredByGiftBequestInheritanceOrNoChangeTrust, .expressContraryProvisionApplies] } = false'),
+    ('cond_aa_69_1_1_pos_1', 'evalRuleItaAaCond rule_ITA_69_1_1 { facts := [.propertyIsS70_3RightOrThing] } = true'),
+    ('cond_aa_69_1_1_neg_1', 'evalRuleItaAaCond rule_ITA_69_1_1 {} = false'),
+    ('cond_aa_69_1_2_pos_1', 'evalRuleItaAaCond rule_ITA_69_1_2 { facts := [.actualProceedsGeFmv, .nonArmsLengthBelowMarketUseAgreementExisted] } = true'),
+    ('cond_aa_69_1_2_neg_1', 'evalRuleItaAaCond rule_ITA_69_1_2 { facts := [.actualProceedsGeFmv] } = false'),
+    ('cond_aa_69_1_2_neg_2', 'evalRuleItaAaCond rule_ITA_69_1_2 { facts := [.nonArmsLengthBelowMarketUseAgreementExisted] } = false'),
+    ('cond_aa_69_4_pos_1', 'evalRuleItaAaCond rule_ITA_69_4 { facts := [.corporatePropertyAppropriatedToShareholderBelowFmv, .fmvSaleWouldIncreaseIncomeOrReduceLoss] } = true'),
+    ('cond_aa_69_4_neg_1', 'evalRuleItaAaCond rule_ITA_69_4 { facts := [.corporatePropertyAppropriatedToShareholderBelowFmv] } = false'),
+    ('cond_aa_69_4_neg_2', 'evalRuleItaAaCond rule_ITA_69_4 { facts := [.fmvSaleWouldIncreaseIncomeOrReduceLoss] } = false'),
+    ('cond_aa_69_5_pos_1', 'evalRuleItaAaCond rule_ITA_69_5 { facts := [.corporatePropertyAppropriatedToShareholderOnWindingUp] } = true'),
+    ('cond_aa_69_5_neg_1', 'evalRuleItaAaCond rule_ITA_69_5 {} = false'),
+    ('cond_aa_69_11_pos_1', 'evalRuleItaAaCond rule_ITA_69_11 { facts := [.disposedBelowFmvAsPartOfSeries, .mainPurposeTaxExemptionOnSubsequentDisposition], years := 2 } = true'),
+    ('cond_aa_69_11_pos_2', 'evalRuleItaAaCond rule_ITA_69_11 { facts := [.disposedBelowFmvAsPartOfSeries, .mainPurposeUnaffiliatedDeductionBenefit], years := 2 } = true'),
+    ('cond_aa_69_11_neg_1', 'evalRuleItaAaCond rule_ITA_69_11 { facts := [.disposedBelowFmvAsPartOfSeries], years := 2 } = false'),
+    ('cond_aa_69_11_neg_2', 'evalRuleItaAaCond rule_ITA_69_11 { facts := [.mainPurposeTaxExemptionOnSubsequentDisposition], years := 2 } = false'),
+    ('cond_aa_69_11_neg_3', 'evalRuleItaAaCond rule_ITA_69_11 { facts := [.disposedBelowFmvAsPartOfSeries, .mainPurposeTaxExemptionOnSubsequentDisposition], years := 3 } = false'),
+    ('cond_aa_69_12_pos_1', 'evalRuleItaAaCond rule_ITA_69_12 { facts := [.necessaryToGiveEffectToS69_11] } = true'),
+    ('cond_aa_69_12_neg_1', 'evalRuleItaAaCond rule_ITA_69_12 {} = false'),
+    ('cond_aa_69_13_pos_1', 'evalRuleItaAaCond rule_ITA_69_13 { facts := [.corporateAmalgamationOrMergerFormsNewEntity] } = true'),
+    ('cond_aa_69_13_neg_1', 'evalRuleItaAaCond rule_ITA_69_13 {} = false'),
+    ('cond_aa_69_14_pos_1', 'evalRuleItaAaCond rule_ITA_69_14 { facts := [.taxpayerComesIntoExistenceDuringSeries] } = true'),
+    ('cond_aa_69_14_neg_1', 'evalRuleItaAaCond rule_ITA_69_14 {} = false'),
+    ('cond_aa_74_1_1_pos_1', 'evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsSpouseOrClpDuringPeriod, .transferredOrLentPropertyToSpouseOrClp] } = true'),
+    ('cond_aa_74_1_1_neg_1', 'evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsSpouseOrClpDuringPeriod] } = false'),
+    ('cond_aa_74_1_1_neg_2', 'evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.individualResidentInCanadaDuringPeriod, .transferredOrLentPropertyToSpouseOrClp] } = false'),
+    ('cond_aa_74_1_1_neg_3', 'evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.recipientIsSpouseOrClpDuringPeriod, .transferredOrLentPropertyToSpouseOrClp] } = false'),
+    ('cond_aa_74_1_1_neg_4', 'evalRuleItaAaCond rule_ITA_74_1_1 { facts := [.individualResidentInCanadaDuringPeriod, .isCppOrProvincialPensionAssignment, .recipientIsSpouseOrClpDuringPeriod, .transferredOrLentPropertyToSpouseOrClp] } = false'),
+    ('cond_aa_74_1_2_pos_1', 'evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = true'),
+    ('cond_aa_74_1_2_pos_2', 'evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientNonArmsLength, .transferredOrLentPropertyToMinor], ageYears := 17 } = true'),
+    ('cond_aa_74_1_2_neg_1', 'evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsNieceOrNephew], ageYears := 17 } = false'),
+    ('cond_aa_74_1_2_neg_2', 'evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .transferredOrLentPropertyToMinor], ageYears := 17 } = false'),
+    ('cond_aa_74_1_2_neg_3', 'evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = false'),
+    ('cond_aa_74_1_2_neg_4', 'evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 18 } = false'),
+    ('cond_aa_74_1_2_neg_5', 'evalRuleItaAaCond rule_ITA_74_1_2 { facts := [.individualResidentInCanadaDuringPeriod, .isCcbOrUccbAmount, .recipientIsNieceOrNephew, .transferredOrLentPropertyToMinor], ageYears := 17 } = false'),
+    ('cond_aa_74_1_3_pos_1', 'evalRuleItaAaCond rule_ITA_74_1_3 { facts := [.lentOrTransferredPropUsedToRepayOtherPropDebt] } = true'),
+    ('cond_aa_74_1_3_neg_1', 'evalRuleItaAaCond rule_ITA_74_1_3 {} = false'),
+    ('cond_aa_74_2_1_pos_1', 'evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.dispositionsDuringSpousalAttributionPeriod, .transferredOrLentPropertyToSpouseOrClp] } = true'),
+    ('cond_aa_74_2_1_neg_1', 'evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.dispositionsDuringSpousalAttributionPeriod] } = false'),
+    ('cond_aa_74_2_1_neg_2', 'evalRuleItaAaCond rule_ITA_74_2_1 { facts := [.transferredOrLentPropertyToSpouseOrClp] } = false'),
+    ('cond_aa_74_2_2_pos_1', 'evalRuleItaAaCond rule_ITA_74_2_2 { facts := [.amountDeemedGainOrLossUnderAttributionRule] } = true'),
+    ('cond_aa_74_2_2_neg_1', 'evalRuleItaAaCond rule_ITA_74_2_2 {} = false'),
+    ('cond_aa_74_2_3_pos_1', 'evalRuleItaAaCond rule_ITA_74_2_3 { facts := [.isEmigrationDispositionS128_1_4b] } = true'),
+    ('cond_aa_74_2_3_neg_1', 'evalRuleItaAaCond rule_ITA_74_2_3 {} = false'),
+    ('cond_aa_74_2_3_neg_2', 'evalRuleItaAaCond rule_ITA_74_2_3 { facts := [.isEmigrationDispositionS128_1_4b, .s74_2_3JointElectionFiled] } = false'),
+    ('cond_aa_74_2_4_pos_1', 'evalRuleItaAaCond rule_ITA_74_2_4 { facts := [.s74_2_3JointElectionFiled] } = true'),
+    ('cond_aa_74_2_4_neg_1', 'evalRuleItaAaCond rule_ITA_74_2_4 {} = false'),
+    ('cond_aa_74_3_1_pos_1', 'evalRuleItaAaCond rule_ITA_74_3_1 { facts := [.designatedPersonBeneficiallyInterestedInTrust, .transferredOrLentPropertyToTrust] } = true'),
+    ('cond_aa_74_3_1_neg_1', 'evalRuleItaAaCond rule_ITA_74_3_1 { facts := [.designatedPersonBeneficiallyInterestedInTrust] } = false'),
+    ('cond_aa_74_3_1_neg_2', 'evalRuleItaAaCond rule_ITA_74_3_1 { facts := [.transferredOrLentPropertyToTrust] } = false'),
+    ('cond_aa_74_4_2_pos_1', 'evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.designatedPersonIsModifiedSpecifiedShareholder, .individualResidentInCanadaDuringPeriod, .mainPurposeReduceIncomeAndBenefitDesignatedPerson, .transferredOrLentPropertyToCorporation] } = true'),
+    ('cond_aa_74_4_2_neg_1', 'evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.designatedPersonIsModifiedSpecifiedShareholder, .individualResidentInCanadaDuringPeriod, .mainPurposeReduceIncomeAndBenefitDesignatedPerson] } = false'),
+    ('cond_aa_74_4_2_neg_2', 'evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.designatedPersonIsModifiedSpecifiedShareholder, .individualResidentInCanadaDuringPeriod, .transferredOrLentPropertyToCorporation] } = false'),
+    ('cond_aa_74_4_2_neg_3', 'evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.designatedPersonIsModifiedSpecifiedShareholder, .mainPurposeReduceIncomeAndBenefitDesignatedPerson, .transferredOrLentPropertyToCorporation] } = false'),
+    ('cond_aa_74_4_2_neg_4', 'evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.individualResidentInCanadaDuringPeriod, .mainPurposeReduceIncomeAndBenefitDesignatedPerson, .transferredOrLentPropertyToCorporation] } = false'),
+    ('cond_aa_74_4_2_neg_5', 'evalRuleItaAaCond rule_ITA_74_4_2 { facts := [.corporationIsSmallBusinessCorporation, .designatedPersonIsModifiedSpecifiedShareholder, .individualResidentInCanadaDuringPeriod, .mainPurposeReduceIncomeAndBenefitDesignatedPerson, .transferredOrLentPropertyToCorporation] } = false'),
+    ('cond_aa_74_4_4_pos_1', 'evalRuleItaAaCond rule_ITA_74_4_4 { facts := [.noReceiptUseOrS104_6Or12DeductionOccurred, .onlyInterestIsBeneficialInterestInTrustShares, .trustTermsBarReceiptOrUseWhileDesignatedPerson] } = true'),
+    ('cond_aa_74_4_4_neg_1', 'evalRuleItaAaCond rule_ITA_74_4_4 { facts := [.noReceiptUseOrS104_6Or12DeductionOccurred, .onlyInterestIsBeneficialInterestInTrustShares] } = false'),
+    ('cond_aa_74_4_4_neg_2', 'evalRuleItaAaCond rule_ITA_74_4_4 { facts := [.noReceiptUseOrS104_6Or12DeductionOccurred, .trustTermsBarReceiptOrUseWhileDesignatedPerson] } = false'),
+    ('cond_aa_74_4_4_neg_3', 'evalRuleItaAaCond rule_ITA_74_4_4 { facts := [.onlyInterestIsBeneficialInterestInTrustShares, .trustTermsBarReceiptOrUseWhileDesignatedPerson] } = false'),
+    ('cond_aa_74_5_1_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.isSpousalTransfer, .transferorElectedOutOfS73_1, .transferredFmvLeConsiderationFmv], days := 31 } = true'),
+    ('cond_aa_74_5_1_pos_2', 'evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.considerationIncludesIndebtedness, .interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days, .transferredFmvLeConsiderationFmv], days := 30 } = true'),
+    ('cond_aa_74_5_1_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_1 { days := 31 } = false'),
+    ('cond_aa_74_5_1_neg_2', 'evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.isSpousalTransfer, .transferredFmvLeConsiderationFmv], days := 31 } = false'),
+    ('cond_aa_74_5_1_neg_3', 'evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.considerationIncludesIndebtedness, .interestChargedAtLeastPrescribedOrArmsLengthRate, .transferredFmvLeConsiderationFmv], days := 30 } = false'),
+    ('cond_aa_74_5_1_neg_4', 'evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.considerationIncludesIndebtedness, .priorYearsInterestPaidWithin30Days, .transferredFmvLeConsiderationFmv], days := 30 } = false'),
+    ('cond_aa_74_5_1_neg_5', 'evalRuleItaAaCond rule_ITA_74_5_1 { facts := [.considerationIncludesIndebtedness, .interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days, .transferredFmvLeConsiderationFmv], days := 31 } = false'),
+    ('cond_aa_74_5_2_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days], days := 30 } = true'),
+    ('cond_aa_74_5_2_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate], days := 30 } = false'),
+    ('cond_aa_74_5_2_neg_2', 'evalRuleItaAaCond rule_ITA_74_5_2 { facts := [.priorYearsInterestPaidWithin30Days], days := 30 } = false'),
+    ('cond_aa_74_5_2_neg_3', 'evalRuleItaAaCond rule_ITA_74_5_2 { facts := [.interestChargedAtLeastPrescribedOrArmsLengthRate, .priorYearsInterestPaidWithin30Days], days := 31 } = false'),
+    ('cond_aa_74_5_3_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.isS74_1IncomeAttributionContext, .livingSeparateAndApartDueToBreakdown] } = true'),
+    ('cond_aa_74_5_3_pos_2', 'evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.isS74_2CapitalGainAttributionContext, .livingSeparateAndApartDueToBreakdown, .s74_5_3JointElectionFiled] } = true'),
+    ('cond_aa_74_5_3_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.isS74_1IncomeAttributionContext] } = false'),
+    ('cond_aa_74_5_3_neg_2', 'evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.isS74_2CapitalGainAttributionContext, .livingSeparateAndApartDueToBreakdown] } = false'),
+    ('cond_aa_74_5_3_neg_3', 'evalRuleItaAaCond rule_ITA_74_5_3 { facts := [.livingSeparateAndApartDueToBreakdown, .s74_5_3JointElectionFiled] } = false'),
+    ('cond_aa_74_5_4_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_4 { facts := [.designatedPersonIsSpouseOrClp, .livingSeparateAndApartDueToBreakdown] } = true'),
+    ('cond_aa_74_5_4_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_4 { facts := [.designatedPersonIsSpouseOrClp] } = false'),
+    ('cond_aa_74_5_4_neg_2', 'evalRuleItaAaCond rule_ITA_74_5_4 { facts := [.livingSeparateAndApartDueToBreakdown] } = false'),
+    ('cond_aa_74_5_6_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_6 { facts := [.backToBackOrConditionalThirdPartyLoanOrTransfer] } = true'),
+    ('cond_aa_74_5_6_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_6 {} = false'),
+    ('cond_aa_74_5_7_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_7 { facts := [.obligatedUnderGuaranteeForThirdPartyLoanToSpecifiedPerson] } = true'),
+    ('cond_aa_74_5_7_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_7 {} = false'),
+    ('cond_aa_74_5_9_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_9 { facts := [.anotherTaxpayerBeneficiallyInterestedInTrust, .transferredOrLentPropertyToTrust] } = true'),
+    ('cond_aa_74_5_9_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_9 { facts := [.anotherTaxpayerBeneficiallyInterestedInTrust] } = false'),
+    ('cond_aa_74_5_9_neg_2', 'evalRuleItaAaCond rule_ITA_74_5_9 { facts := [.transferredOrLentPropertyToTrust] } = false'),
+    ('cond_aa_74_5_11_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_11 { facts := [.mainReasonReducePartITaxOnPropertyIncomeAndGains] } = true'),
+    ('cond_aa_74_5_11_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_11 {} = false'),
+    ('cond_aa_74_5_12_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_12 { facts := [.isDeductiblePaymentIncludedInRecipientIncome] } = true'),
+    ('cond_aa_74_5_12_pos_2', 'evalRuleItaAaCond rule_ITA_74_5_12 { facts := [.isDeductibleSpousalRrspPremium] } = true'),
+    ('cond_aa_74_5_12_pos_3', 'evalRuleItaAaCond rule_ITA_74_5_12 { facts := [.isRdspContribution] } = true'),
+    ('cond_aa_74_5_12_pos_4', 'evalRuleItaAaCond rule_ITA_74_5_12 { facts := [.isTfsaOrFhsaTransferWithoutExcessAmount] } = true'),
+    ('cond_aa_74_5_12_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_12 {} = false'),
+    ('cond_aa_74_5_13_pos_1', 'evalRuleItaAaCond rule_ITA_74_5_13 { facts := [.amountIncludedInSpecifiedIndividualSplitIncome] } = true'),
+    ('cond_aa_74_5_13_neg_1', 'evalRuleItaAaCond rule_ITA_74_5_13 {} = false'),
+    ('cond_aa_103_1_pos_1', 'evalRuleItaAaCond rule_ITA_103_1 { facts := [.membersAgreedToShareInSpecifiedProportion, .principalReasonTaxReductionOrPostponement] } = true'),
+    ('cond_aa_103_1_neg_1', 'evalRuleItaAaCond rule_ITA_103_1 { facts := [.membersAgreedToShareInSpecifiedProportion] } = false'),
+    ('cond_aa_103_1_neg_2', 'evalRuleItaAaCond rule_ITA_103_1 { facts := [.principalReasonTaxReductionOrPostponement] } = false'),
+    ('cond_aa_103_1_1_pos_1', 'evalRuleItaAaCond rule_ITA_103_1_1 { facts := [.agreedShareNotReasonable, .nonArmsLengthPartnersAgreedToShare] } = true'),
+    ('cond_aa_103_1_1_neg_1', 'evalRuleItaAaCond rule_ITA_103_1_1 { facts := [.agreedShareNotReasonable] } = false'),
+    ('cond_aa_103_1_1_neg_2', 'evalRuleItaAaCond rule_ITA_103_1_1 { facts := [.nonArmsLengthPartnersAgreedToShare] } = false'),
+]
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_ita-anti-avoidance.py from its "
@@ -2068,7 +2258,11 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r["id"] in ITA_AA_COND:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    itaAaCond := some ({render_ita_aa_cond(ITA_AA_COND[r['id']])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -2092,6 +2286,10 @@ def render(rules, labels, definition_ids, path):
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     for name, stmt in INTERACTIONS:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append("theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaAaCond.isSome) = true := by decide")
+    for name, stmt in ITA_AA_COND_THEOREMS:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.AntiAvoidance")
@@ -2154,6 +2352,9 @@ def main():
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
+    for r in rules:
+        if r["id"] in ITA_AA_COND:
+            r["itaAaCond"] = ITA_AA_COND[r["id"]]
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
     total_edges = sum(len(r["overrides"]) for r in rules)

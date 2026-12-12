@@ -1,0 +1,8175 @@
+{
+  "block": "bia-property-exemptions",
+  "act": "Bankruptcy and Insolvency Act (B-3)",
+  "statementHash": "stmt-88031f46",
+  "date": "2026-12-11",
+  "layer": "cross-family-judge",
+  "layerNote": "True cross-family judge run: drafter recorded in docs/rules-blocks.json as Anthropic Claude (claude-opus-5-5, holder: FileBay); this independent blind bilingual run is Google Gemini (google/gemini-4-neon, contributed run, djennings016).",
+  "who": "lawyer agent, four independent blind bilingual (EN/FR) sittings (rules 1-60, 61-120, 121-179, 180-238), Google Gemini (google/gemini-4-neon; contributed run, djennings016)",
+  "sourceVersion": "Bankruptcy and Insolvency Act (B-3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-20, lims:current-date 2026-06-21), English and French",
+  "layer0_2": {
+    "blockChecker": "B-3 bia-property-exemptions: 238 rules, 180 override edges, 72 definition links, rendered BiaPropertyExemptions.lean; all quote, override-words, section, defLink and formula checks pass",
+    "comparators": "12 formula rules, 0 unaccounted items (EN and FR)",
+    "kernel": "lake build CaLaw, BiaPropertyExemptions.lean, and BoundaryBiaPropertyExemptions.lean clean"
+  },
+  "summary": {
+    "rulesJudged": 238,
+    "fieldsJudged": 1904,
+    "rulesAllOk": 210,
+    "anchorFailures": 0,
+    "tally": {
+      "ok": 1875,
+      "wrong": 1,
+      "missing": 19,
+      "contestable": 9
+    },
+    "byField": {
+      "kind": {
+        "ok": 236,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 238,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 233,
+        "wrong": 1,
+        "missing": 1,
+        "contestable": 3
+      },
+      "conditions": {
+        "ok": 236,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 238,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 238,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 230,
+        "wrong": 0,
+        "missing": 4,
+        "contestable": 4
+      },
+      "defLinks": {
+        "ok": 226,
+        "wrong": 0,
+        "missing": 12,
+        "contestable": 0
+      }
+    },
+    "bilingual": {
+      "agree": 230,
+      "diverge-escalate": 8
+    },
+    "escalationsCount": 8
+  },
+  "notChecked": [
+    "Case law and OSB directives on Part IV property of the estate, stays, preferences, and transfers at undervalue",
+    "Bankruptcy and Insolvency General Rules (C.R.C., c. 368) and provincial exemption, trust, and personal property security statutes",
+    "Provisions outside the closure: unencoded BIA sections (e.g. ss. 2, 4, 34, 37, 68, 121, 243-244) and external federal Acts (Income Tax Act, CPP, EI Act, PBSA, WURA, Patent Act)",
+    "Versions after the pinned Justice Canada XML date (lims:pit-date 2026-06-20, lims:current-date 2026-06-21)"
+  ],
+  "nonOkFindings": [
+    {
+      "id": "BIA-67-1-c-i",
+      "provision": "67(1)(c)(i)",
+      "sitting": 1,
+      "field": "statement",
+      "verdict": "wrong",
+      "reason": "Statement says 'The portion of the property in paragraph (c) that is not subject to the operation of the Act', misstating the antecedent. Under both EN ('any refund owing to the bankrupt under the Income Tax Act ... except the portion that') and explicitly FR ('à l’exclusion de la partie de ces remboursements qui'), subparagraph (i) carves out only the portion of the Income Tax Act refund, not of all property in paragraph (c).",
+      "anchor": "mais à l’exclusion de la partie de ces remboursements qui : (i) soit sont des sommes soustraites à l’application de la présente loi,",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-67-1-c-ii",
+      "provision": "67(1)(c)(ii)",
+      "sitting": 1,
+      "field": "statement",
+      "verdict": "contestable",
+      "reason": "Statement omits that subparagraph (c)(ii) is specifically a carve-out of the portion of the Income Tax Act refund (explicit in FR 'à l’exclusion de la partie de ces remboursements qui'), framing it as garnishable money payable to the bankrupt generally.",
+      "anchor": "mais à l’exclusion de la partie de ces remboursements qui : (i) soit sont des sommes soustraites à l’application de la présente loi, (ii) soit sont des sommes qui lui sont dues et qui sont saisissables en vertu d’un bref de saisie-arrêt signifié à Sa Majesté",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-69.2-2",
+      "provision": "69.2(2)",
+      "sitting": 1,
+      "field": "kind",
+      "verdict": "contestable",
+      "reason": "Encoded as 'exemption' with actor 'the Act', but s. 69.2(2) fixes when the stay in s. 69.2(1) applies at all (barring repeat consumer proposals filed within six months from triggering the stay) rather than exempting a class of creditors; compare BIA-69-3, BIA-69.1-3, and BIA-69.1-4, which are encoded as 'applicationGate'.",
+      "anchor": "Subsection (1) does not apply where the consumer proposal, other than an amendment to a consumer proposal referred to in section 66.37, is filed within six months after the filing of a previous consumer proposal in respect of the same debtor.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-69.2-3",
+      "provision": "69.2(3)",
+      "sitting": 1,
+      "field": "kind",
+      "verdict": "contestable",
+      "reason": "Encoded as 'exemption' with actor 'the Act', but s. 69.2(3) fixes when the stay in s. 69.2(1) applies at all (barring repeat amendments filed within six months from triggering the stay) rather than exempting a class of creditors; compare BIA-69-3, BIA-69.1-3, and BIA-69.1-4 ('applicationGate').",
+      "anchor": "Subsection (1) does not apply where an amendment to a consumer proposal is filed within six months after the filing of a previous amendment to the same consumer proposal.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-69.31-2",
+      "provision": "69.31(2)",
+      "sitting": 1,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Uses the term 'director' three times, and s. 69.31(3) (BIA-69.31-3) deems de facto managers to be directors 'for the purposes of this section' ('pour l’application du présent article'). BIA-69.31-1 links BIA-69.31-3, but BIA-69.31-2 drops the link (error pattern #17).",
+      "anchor": "Subsection (1) does not apply in respect of an action against a director on a guarantee given by the director relating to the corporation’s obligations or an action seeking injunctive relief against a director in relation to the corporation.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-69.4",
+      "provision": "69.4",
+      "sitting": 1,
+      "field": "overrides",
+      "verdict": "contestable",
+      "reason": "Encodes 'sections 69 to 69.31' as a single unencoded target (targetEncoded=false), even though all five sections (69, 69.1, 69.2, 69.3, 69.31) are encoded in this slice. Under docs/rule-shape.md, unencoded string targets are for targets outside the slice; keeping the range unsplit disconnects s. 69.4 from the encoded stay rules.",
+      "anchor": "A creditor who is affected by the operation of sections 69 to 69.31 or any other person affected by the operation of section 69.31 may apply to the court for a declaration that those sections no longer operate in respect of that creditor or person",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-69.41-1",
+      "provision": "69.41(1)",
+      "sitting": 1,
+      "field": "overrides",
+      "verdict": "contestable",
+      "reason": "Encodes 'sections 69 to 69.31' as a single unencoded target (targetEncoded=false), even though all five sections (69, 69.1, 69.2, 69.3, 69.31) are encoded in this slice; keeping the range unsplit disconnects s. 69.41(1) from the encoded stay rules.",
+      "anchor": "Sections 69 to 69.31 do not apply in respect of a claim referred to in subsection 121(4).",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-70-1",
+      "provision": "70(1)",
+      "sitting": 2,
+      "field": "overrides",
+      "verdict": "contestable",
+      "reason": "Section 70(1) expressly preserves the rights of a secured creditor ('and except the rights of a secured creditor' / 'et sauf les droits d’un créancier garanti'), but overrides is empty and the saving is carried only in conditions (Error Pattern 14; cf. BIA-71 which encodes 'subject to this Act and to the rights of secured creditors' as an override edge).",
+      "anchor": "and except the rights of a secured creditor.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-72.1-2",
+      "provision": "72.1(2)",
+      "sitting": 2,
+      "field": "statement",
+      "verdict": "missing",
+      "reason": "The statement omits the licensee's explicit statutory right to enforce an exclusive use ('including the other party’s right to enforce an exclusive use' / 'ni d’en faire respecter l’utilisation exclusive'), which is included in sibling rule BIA-72.1-1.",
+      "anchor": "including the other party’s right to enforce an exclusive use",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81-5",
+      "provision": "81(5)",
+      "sitting": 2,
+      "field": "overrides",
+      "verdict": "missing",
+      "reason": "Section 81(5) contains an explicit internal exception ('except as provided in this section' / 'sauf disposition contraire du présent article') that is omitted from overrides (and conditions); cf. BIA-72-2 which encodes 'except as otherwise provided in this Act' as an exception override edge (Error Pattern 18).",
+      "anchor": "except as provided in this section.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.1-4",
+      "provision": "81.1(4)",
+      "sitting": 2,
+      "field": "overrides",
+      "verdict": "missing",
+      "reason": "Section 81.1(4) replaces/modifies the 30-day delivery period in s. 81.1(1)(b) when an NOI or proposal is filed—and the French version explicitly frames it as a deeming ('la date visée à l’alinéa (1)b) est réputée être celle du dépôt de l’avis ou de la proposition')—but overrides is empty (Error Pattern 18).",
+      "anchor": "the 30-day period referred to in paragraph (1)(b) is the 30-day period before the filing of the notice of intention",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.2-5",
+      "provision": "81.2(5)",
+      "sitting": 2,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Section 81.2(5) uses all six defined terms from s. 81.2(2) ('farmer', 'fisherman', 'aquaculturist', 'products of agriculture', 'products of the sea, lakes and rivers', 'products of aquaculture'), but defLinks is empty (Error Pattern 17). Should link BIA-81.2-2-FARMER, BIA-81.2-2-FISHERMAN, BIA-81.2-2-AQUACULTURIST, BIA-81.2-2-PAGR, BIA-81.2-2-PSEA, and BIA-81.2-2-PAQ.",
+      "anchor": "Nothing in this section precludes a farmer, fisherman or aquaculturist from exercising (a) the right that that person may have under section 81.1 to repossess products of agriculture, products of the sea, lakes and rivers, or products of aquaculture",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.4-5",
+      "provision": "81.4(5)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Provision uses the section-defined term 'receiver' (s. 81.4(9), BIA-81.4-9-R), but defLinks is empty (Error Pattern #17).",
+      "anchor": "If the receiver takes possession or in any way disposes of current assets covered by the security, the receiver is liable",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.4-6",
+      "provision": "81.4(6)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Provision uses the section-defined term 'person who is subject to a receivership' (s. 81.4(9), BIA-81.4-9-PSR), but defLinks is empty (Error Pattern #17).",
+      "anchor": "No officer or director of the person who is subject to a receivership is entitled to have a claim secured under this section.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.4-7",
+      "provision": "81.4(7)",
+      "sitting": 3,
+      "field": "statement",
+      "verdict": "contestable",
+      "reason": "Bilingual divergence (R. v. Daoust): EN s. 81.4(7) vests the arm's-length exception opinion in 'the receiver', whereas FR s. 81.4(7) names 'le syndic' (the trustee, likely a statutory drafting copy-paste error from s. 81.3(7)). The statement adopts EN ('the receiver') without noting the EN/FR statutory divergence.",
+      "anchor": "le syndic peut raisonnablement conclure que la transaction en cause est en substance pareille",
+      "anchorLang": "fr"
+    },
+    {
+      "id": "BIA-81.4-7",
+      "provision": "81.4(7)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Provision uses two section-defined terms from s. 81.4(9), 'person who is subject to a receivership' (BIA-81.4-9-PSR) and 'receiver' (BIA-81.4-9-R), but defLinks is empty (Error Pattern #17).",
+      "anchor": "was not dealing at arm’s length with a person who is subject to a receivership is not entitled to have a claim arising from that transaction secured by this section unless, in the opinion of the receiver",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.4-8",
+      "provision": "81.4(8)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Provision uses the section-defined term 'receiver' (s. 81.4(9), BIA-81.4-9-R), but defLinks is empty (Error Pattern #17).",
+      "anchor": "A claim referred to in this section is proved by delivering to the receiver a proof of claim in the prescribed form.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.4-9-PSR",
+      "provision": "81.4(9)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Definition of 'person who is subject to a receivership' relies on the defined term 'receiver' in the same subsection (BIA-81.4-9-R), but defLinks is empty (contrast BIA-81.7-7-STR, which links BIA-81.7-7-R) (Error Pattern #17).",
+      "anchor": "person who is subject to a receivership means a person any of whose property is in the possession or under the control of a receiver.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.5-2",
+      "provision": "81.5(2)",
+      "sitting": 3,
+      "field": "overrides",
+      "verdict": "missing",
+      "reason": "Paragraph 81.5(2)(c) excepts 'securities under sections 81.3 and 81.4', which covers both wage securities (ss. 81.3(1), 81.4(1)) and travelling salesperson disbursement securities (ss. 81.3(3), 81.4(3)), all encoded in this slice. Overrides includes exception edges for 81.3(1) and 81.4(1) but omits 81.3(3) and 81.4(3) (Error Pattern #18).",
+      "anchor": "securities under sections 81.3 and 81.4.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.6-2",
+      "provision": "81.6(2)",
+      "sitting": 3,
+      "field": "overrides",
+      "verdict": "missing",
+      "reason": "Subsection 81.6(2) excepts 'securities under sections 81.3 and 81.4', which covers both wage securities (ss. 81.3(1), 81.4(1)) and travelling salesperson disbursement securities (ss. 81.3(3), 81.4(3)), all encoded in this slice. Overrides includes exception edges for 81.3(1) and 81.4(1) but omits 81.3(3) and 81.4(3) (Error Pattern #18).",
+      "anchor": "except rights under sections 81.1 and 81.2 and securities under sections 81.3 and 81.4.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.6-3",
+      "provision": "81.6(3)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Provision uses the section-defined term 'receiver' (s. 81.6(4), BIA-81.6-4-R), but defLinks is empty (Error Pattern #17).",
+      "anchor": "If the receiver disposes of assets covered by the security, the receiver is liable for the amounts referred to in subsection (1)",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.6-4-PSR",
+      "provision": "81.6(4)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Definition of 'person who is subject to a receivership' relies on the defined term 'receiver' in the same subsection (BIA-81.6-4-R), but defLinks is empty (contrast BIA-81.7-7-STR, which links BIA-81.7-7-R) (Error Pattern #17).",
+      "anchor": "person who is subject to a receivership means a person any of whose property is in the possession or under the control of a receiver.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.7-3",
+      "provision": "81.7(3)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Provision uses the section-defined term 'receiver' (s. 81.7(7), BIA-81.7-7-R), but defLinks is empty (Error Pattern #17).",
+      "anchor": "The purchaser, trustee or receiver may apply to the court for directions in relation to any matter relating to this section",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-81.7-4",
+      "provision": "81.7(4)",
+      "sitting": 3,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "Provision uses the section-defined term 'receiver' (s. 81.7(7), BIA-81.7-7-R), but defLinks is empty (Error Pattern #17).",
+      "anchor": "If a supplier is aggrieved by any act, omission or decision of the purchaser, trustee or receiver",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-84.2-2",
+      "provision": "84.2(2)",
+      "sitting": 3,
+      "field": "statement",
+      "verdict": "contestable",
+      "reason": "Statement paraphrases the prohibition as 'terminate, amend or accelerate it', omitting 'forfeiture of the term' ('claim an accelerated payment or forfeiture of the term under, the lease'; FR carries s. 84.2(1)'s 'se prévaloir d’une clause de déchéance du terme'), which in lease law is legally distinct from accelerating payment.",
+      "anchor": "the lessor may not terminate or amend, or claim an accelerated payment or forfeiture of the term under, the lease",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-84.2-8",
+      "provision": "84.2(8)",
+      "sitting": 4,
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "Section 84.2(8) applies only to an individual bankrupt ('individual bankrupt' / 'failli qui est une personne physique'), as reflected in BIA-84.2-3 and BIA-84.2-9, but neither conditions nor statement in BIA-84.2-8 restricts the bankrupt to an individual.",
+      "anchor": "the netting or setting off or compensation of obligations between the individual bankrupt and the other parties to the eligible financial contract;",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-85-1",
+      "provision": "85(1)",
+      "sitting": 4,
+      "field": "conditions",
+      "verdict": "missing",
+      "reason": "The rule encodes both the application of the Act to limited partnerships and the vesting of limited partnership property in the trustee, but conditions omits the statutory trigger for vesting ('on all the general partners of a limited partnership becoming bankrupt').",
+      "anchor": "on all the general partners of a limited partnership becoming bankrupt, the property of the limited partnership vests in the trustee.",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-95-3-CH",
+      "provision": "95(3)",
+      "sitting": 4,
+      "field": "defLinks",
+      "verdict": "missing",
+      "reason": "The definition of 'clearing house' relies on the term 'clearing members', which is defined in the same subsection and encoded as BIA-95-3-CM, but defLinks is empty (error pattern 17: dropped definition link).",
+      "anchor": "clearing house means a body that acts as an intermediary for its clearing members in effecting securities transactions;",
+      "anchorLang": "en"
+    },
+    {
+      "id": "BIA-97-3",
+      "provision": "97(3)",
+      "sitting": 4,
+      "field": "overrides",
+      "verdict": "contestable",
+      "reason": "First, 'in the same manner and to the same extent as if the bankrupt were plaintiff or defendant' is a deeming/equivalence clause analogous to BIA-85-1 and BIA-101.1-3, but carries no deeming edge. Second, the exception for 'frauds or fraudulent preferences' targets only 95(1)(a) and 95(1)(b), omitting 96(1) (fraudulent transfers at undervalue) or an unencoded fraud-provisions target.",
+      "anchor": "in the same manner and to the same extent as if the bankrupt were plaintiff or defendant, as the case may be, except in so far as any claim for set-off or compensation is affected by the provisions of this Act respecting frauds or fraudulent preferences.",
+      "anchorLang": "en"
+    }
+  ],
+  "bilingualNotes": [
+    {
+      "id": "BIA-67-1-c-i",
+      "status": "agree",
+      "note": "FR ('mais à l’exclusion de la partie de ces remboursements qui') explicitly confirms the EN antecedent ('any refund ... except the portion'), exposing the misreading in BIA-67-1-c-i's statement.",
+      "sitting": 1
+    },
+    {
+      "id": "BIA-69-3",
+      "status": "diverge-escalate",
+      "note": "EN terminates the stay 'in respect of Her Majesty in right of Canada and every province', whereas FR reads 'à Sa Majesté du chef du Canada ou de la province en cause' (Canada or the province in question). Under R. v. Daoust, the scope of cross-Crown stay termination on a single-jurisdiction default diverges between EN (all Crowns) and FR (Canada or the province in question).",
+      "sitting": 1
+    },
+    {
+      "id": "BIA-69.1-3",
+      "status": "diverge-escalate",
+      "note": "Same EN/FR divergence as s. 69(3): EN 'in respect of Her Majesty in right of Canada and every province' vs FR 'à Sa Majesté du chef du Canada ou de la province en cause'.",
+      "sitting": 1
+    },
+    {
+      "id": "BIA-74-3",
+      "status": "agree",
+      "note": "FR 'est réputé détenir' translates EN 'is believed to have' (reputed/believed to hold), not a statutory deeming rule; both versions agree in substance.",
+      "sitting": 2
+    },
+    {
+      "id": "BIA-81.1-4",
+      "status": "agree",
+      "note": "EN redefines the 30-day period directly while FR uses explicit deeming ('est réputée être celle du dépôt de l’avis ou de la proposition, selon la première des deux éventualités à survenir'); both agree in substance and confirm a missing override/deeming edge targeting s. 81.1(1).",
+      "sitting": 2
+    },
+    {
+      "id": "BIA-81.2-2-FISH",
+      "status": "diverge-escalate",
+      "note": "EN defines 'fish' to include 'shellfish, crustaceans and marine animals', whereas FR defines 'poisson' to include 'les crustacés et coquillages ainsi que les animaux aquatiques' (encompassing freshwater as well as marine animals). Under R. v. Daoust, the narrower shared meaning ('marine animals') diverges from the broader FR text.",
+      "sitting": 2
+    },
+    {
+      "id": "BIA-81.2-2-PAQ",
+      "status": "agree",
+      "note": "EN uses inclusive phrasing ('includes all cultivated aquatic plants and animals') while FR uses exhaustive phrasing ('Tout organisme animal ou végétal aquatique, élevé ou cultivé'); substantively coextensive.",
+      "sitting": 2
+    },
+    {
+      "id": "BIA-81.4-7",
+      "status": "diverge-escalate",
+      "note": "EN s. 81.4(7) refers to 'in the opinion of the receiver', whereas FR s. 81.4(7) refers to 'le syndic peut raisonnablement conclure' (trustee instead of séquestre). Likely a legislative copy-paste error from s. 81.3(7); under R. v. Daoust, the receivership context of s. 81.4 favours 'receiver', but the statutory divergence should be escalated and noted.",
+      "sitting": 3
+    },
+    {
+      "id": "BIA-84.1-2-a",
+      "status": "agree",
+      "note": "FR ('la demande de cession ne peut être présentée que si celui-ci exploite une entreprise') clarifies EN's ambiguous pronoun ('they may not make an application under subsection (1) unless they are carrying on a business'); the encoding harmonizes both versions accurately with actor='trustee'.",
+      "sitting": 3
+    },
+    {
+      "id": "BIA-85-1",
+      "status": "diverge-escalate",
+      "note": "EN vests limited partnership property in the trustee 'on all the general partners of a limited partnership becoming bankrupt'; FR says 'lorsque tous les membres d’une telle société deviennent en faillite' (all members/partners, including limited partners). Encoding follows EN.",
+      "sitting": 4
+    },
+    {
+      "id": "BIA-96-1",
+      "status": "diverge-escalate",
+      "note": "EN empowers the court to order 'a party to the transfer or any other person who is privy to the transfer, or all of those persons' to pay the difference to the estate; FR empowers the court to order 'que le débiteur verse à l’actif, seul ou avec l’ensemble ou certaines des parties ou personnes intéressées par l’opération'. Encoding follows EN.",
+      "sitting": 4
+    },
+    {
+      "id": "BIA-96-3",
+      "status": "diverge-escalate",
+      "note": "EN defines 'a person who is privy' as a person 'not dealing at arm’s length with a party to a transfer'; FR says 'toute personne qui est liée à une partie à l’opération' ('related', narrower than 'lien de dépendance' / non-arm's length under BIA s. 4). Encoding follows EN.",
+      "sitting": 4
+    },
+    {
+      "id": "BIA-98-2",
+      "status": "diverge-escalate",
+      "note": "EN allows recovery from the initial transferee or any other person to whom 'he' (the transferee) resold, transferred, or paid over the proceeds; FR mis-resolves the pronoun as 'toute autre personne à qui le failli peut avoir revendu, transféré ou versé le produit de ces biens' (the bankrupt). Encoding follows EN.",
+      "sitting": 4
+    }
+  ],
+  "escalations": [
+    "BIA-69-3: R. v. Daoust bilingual divergence — EN 'in respect of Her Majesty in right of Canada and every province' vs FR 'à Sa Majesté du chef du Canada ou de la province en cause'.",
+    "BIA-69.1-3: R. v. Daoust bilingual divergence — EN 'in respect of Her Majesty in right of Canada and every province' vs FR 'à Sa Majesté du chef du Canada ou de la province en cause'.",
+    "BIA-81.2-2-FISH: Potential EN/FR scope divergence under R. v. Daoust: EN 'marine animals' vs FR 'les animaux aquatiques' in the definition of 'fish' / 'poisson' (s. 81.2(2)).",
+    "BIA-81.4-7: EN/FR statutory divergence in BIA s. 81.4(7): EN designates 'the receiver' to form the arm's-length opinion, whereas FR designates 'le syndic' (the trustee).",
+    "BIA-85-1: Substantive EN/FR statutory divergence ('all the general partners' vs 'tous les membres'); requires R. v. Daoust reconciliation note.",
+    "BIA-96-1: Substantive EN/FR statutory divergence (order against party/privy vs order against 'le débiteur' alone or with parties/privies); requires R. v. Daoust reconciliation note.",
+    "BIA-96-3: Substantive EN/FR statutory divergence ('not dealing at arm’s length' vs 'liée' / related); requires R. v. Daoust reconciliation note.",
+    "BIA-98-2: Substantive EN/FR statutory divergence ('he' = initial transferee vs 'le failli' = the bankrupt); requires R. v. Daoust reconciliation note."
+  ],
+  "rules": [
+    {
+      "id": "BIA-67-1",
+      "provision": "67(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-a",
+      "provision": "67(1)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-b",
+      "provision": "67(1)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-b.1",
+      "provision": "67(1)(b.1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-b.2",
+      "provision": "67(1)(b.2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-b.3",
+      "provision": "67(1)(b.3)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-c",
+      "provision": "67(1)(c)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-c-i",
+      "provision": "67(1)(c)(i)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement says 'The portion of the property in paragraph (c) that is not subject to the operation of the Act', misstating the antecedent. Under both EN ('any refund owing to the bankrupt under the Income Tax Act ... except the portion that') and explicitly FR ('à l’exclusion de la partie de ces remboursements qui'), subparagraph (i) carves out only the portion of the Income Tax Act refund, not of all property in paragraph (c).",
+          "anchor": "mais à l’exclusion de la partie de ces remboursements qui : (i) soit sont des sommes soustraites à l’application de la présente loi,",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-c-ii",
+      "provision": "67(1)(c)(ii)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement omits that subparagraph (c)(ii) is specifically a carve-out of the portion of the Income Tax Act refund (explicit in FR 'à l’exclusion de la partie de ces remboursements qui'), framing it as garnishable money payable to the bankrupt generally.",
+          "anchor": "mais à l’exclusion de la partie de ces remboursements qui : (i) soit sont des sommes soustraites à l’application de la présente loi, (ii) soit sont des sommes qui lui sont dues et qui sont saisissables en vertu d’un bref de saisie-arrêt signifié à Sa Majesté",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-1-d",
+      "provision": "67(1)(d)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-2",
+      "provision": "67(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-3",
+      "provision": "67(3)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-3-a",
+      "provision": "67(3)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-67-3-b",
+      "provision": "67(3)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68.1-1",
+      "provision": "68.1(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-68.1-2",
+      "provision": "68.1(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-1",
+      "provision": "69(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-1-a",
+      "provision": "69(1)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-1-b",
+      "provision": "69(1)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-1-c",
+      "provision": "69(1)(c)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-1-d",
+      "provision": "69(1)(d)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-2-a",
+      "provision": "69(2)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-2-b",
+      "provision": "69(2)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-2-c",
+      "provision": "69(2)(c)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69-3",
+      "provision": "69(3)",
+      "sitting": 1,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-1",
+      "provision": "69.1(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-1-a",
+      "provision": "69.1(1)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-1-b",
+      "provision": "69.1(1)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-1-c",
+      "provision": "69.1(1)(c)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-1-d",
+      "provision": "69.1(1)(d)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-2-a",
+      "provision": "69.1(2)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-2-b",
+      "provision": "69.1(2)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-2-c",
+      "provision": "69.1(2)(c)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-3",
+      "provision": "69.1(3)",
+      "sitting": 1,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-4",
+      "provision": "69.1(4)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-5",
+      "provision": "69.1(5)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.1-6",
+      "provision": "69.1(6)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.2-1",
+      "provision": "69.2(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.2-2",
+      "provision": "69.2(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'exemption' with actor 'the Act', but s. 69.2(2) fixes when the stay in s. 69.2(1) applies at all (barring repeat consumer proposals filed within six months from triggering the stay) rather than exempting a class of creditors; compare BIA-69-3, BIA-69.1-3, and BIA-69.1-4, which are encoded as 'applicationGate'.",
+          "anchor": "Subsection (1) does not apply where the consumer proposal, other than an amendment to a consumer proposal referred to in section 66.37, is filed within six months after the filing of a previous consumer proposal in respect of the same debtor.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.2-3",
+      "provision": "69.2(3)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'exemption' with actor 'the Act', but s. 69.2(3) fixes when the stay in s. 69.2(1) applies at all (barring repeat amendments filed within six months from triggering the stay) rather than exempting a class of creditors; compare BIA-69-3, BIA-69.1-3, and BIA-69.1-4 ('applicationGate').",
+          "anchor": "Subsection (1) does not apply where an amendment to a consumer proposal is filed within six months after the filing of a previous amendment to the same consumer proposal.",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.2-4",
+      "provision": "69.2(4)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.2-4-a",
+      "provision": "69.2(4)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.2-4-b",
+      "provision": "69.2(4)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.2-5",
+      "provision": "69.2(5)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.3-1",
+      "provision": "69.3(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.3-1.1",
+      "provision": "69.3(1.1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.3-2",
+      "provision": "69.3(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.3-2-a",
+      "provision": "69.3(2)(a)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.3-2-b",
+      "provision": "69.3(2)(b)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.3-2.1",
+      "provision": "69.3(2.1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.31-1",
+      "provision": "69.31(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.31-2",
+      "provision": "69.31(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses the term 'director' three times, and s. 69.31(3) (BIA-69.31-3) deems de facto managers to be directors 'for the purposes of this section' ('pour l’application du présent article'). BIA-69.31-1 links BIA-69.31-3, but BIA-69.31-2 drops the link (error pattern #17).",
+          "anchor": "Subsection (1) does not apply in respect of an action against a director on a guarantee given by the director relating to the corporation’s obligations or an action seeking injunctive relief against a director in relation to the corporation.",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.31-3",
+      "provision": "69.31(3)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.4",
+      "provision": "69.4",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Encodes 'sections 69 to 69.31' as a single unencoded target (targetEncoded=false), even though all five sections (69, 69.1, 69.2, 69.3, 69.31) are encoded in this slice. Under docs/rule-shape.md, unencoded string targets are for targets outside the slice; keeping the range unsplit disconnects s. 69.4 from the encoded stay rules.",
+          "anchor": "A creditor who is affected by the operation of sections 69 to 69.31 or any other person affected by the operation of section 69.31 may apply to the court for a declaration that those sections no longer operate in respect of that creditor or person",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.41-1",
+      "provision": "69.41(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Encodes 'sections 69 to 69.31' as a single unencoded target (targetEncoded=false), even though all five sections (69, 69.1, 69.2, 69.3, 69.31) are encoded in this slice; keeping the range unsplit disconnects s. 69.41(1) from the encoded stay rules.",
+          "anchor": "Sections 69 to 69.31 do not apply in respect of a claim referred to in subsection 121(4).",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.41-2",
+      "provision": "69.41(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.42",
+      "provision": "69.42",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.5",
+      "provision": "69.5",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.6-1",
+      "provision": "69.6(1)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.6-2",
+      "provision": "69.6(2)",
+      "sitting": 1,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.6-3",
+      "provision": "69.6(3)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-69.6-4",
+      "provision": "69.6(4)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-70-1",
+      "provision": "70(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Section 70(1) expressly preserves the rights of a secured creditor ('and except the rights of a secured creditor' / 'et sauf les droits d’un créancier garanti'), but overrides is empty and the saving is carried only in conditions (Error Pattern 14; cf. BIA-71 which encodes 'subject to this Act and to the rights of secured creditors' as an override edge).",
+          "anchor": "and except the rights of a secured creditor.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-70-2",
+      "provision": "70(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-71",
+      "provision": "71",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-72-1",
+      "provision": "72(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-72-2",
+      "provision": "72(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-72.1-1",
+      "provision": "72.1(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-72.1-2",
+      "provision": "72.1(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement omits the licensee's explicit statutory right to enforce an exclusive use ('including the other party’s right to enforce an exclusive use' / 'ni d’en faire respecter l’utilisation exclusive'), which is included in sibling rule BIA-72.1-1.",
+          "anchor": "including the other party’s right to enforce an exclusive use",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-73-1",
+      "provision": "73(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-73-2",
+      "provision": "73(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-73-3",
+      "provision": "73(3)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-73-4",
+      "provision": "73(4)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-74-1",
+      "provision": "74(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-74-2",
+      "provision": "74(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-74-3",
+      "provision": "74(3)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-74-4",
+      "provision": "74(4)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-75",
+      "provision": "75",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-76",
+      "provision": "76",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-77-1",
+      "provision": "77(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-77-2",
+      "provision": "77(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-78",
+      "provision": "78",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-79",
+      "provision": "79",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-80",
+      "provision": "80",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81-1",
+      "provision": "81(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81-2",
+      "provision": "81(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81-3",
+      "provision": "81(3)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81-4",
+      "provision": "81(4)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81-5",
+      "provision": "81(5)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Section 81(5) contains an explicit internal exception ('except as provided in this section' / 'sauf disposition contraire du présent article') that is omitted from overrides (and conditions); cf. BIA-72-2 which encodes 'except as otherwise provided in this Act' as an exception override edge (Error Pattern 18).",
+          "anchor": "except as provided in this section.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81-6",
+      "provision": "81(6)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-1",
+      "provision": "81.1(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-2",
+      "provision": "81.1(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-4",
+      "provision": "81.1(4)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Section 81.1(4) replaces/modifies the 30-day delivery period in s. 81.1(1)(b) when an NOI or proposal is filed—and the French version explicitly frames it as a deeming ('la date visée à l’alinéa (1)b) est réputée être celle du dépôt de l’avis ou de la proposition')—but overrides is empty (Error Pattern 18).",
+          "anchor": "the 30-day period referred to in paragraph (1)(b) is the 30-day period before the filing of the notice of intention",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-5",
+      "provision": "81.1(5)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-6",
+      "provision": "81.1(6)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-7",
+      "provision": "81.1(7)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-8",
+      "provision": "81.1(8)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-9",
+      "provision": "81.1(9)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-10",
+      "provision": "81.1(10)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-11",
+      "provision": "81.1(11)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-12-PSR",
+      "provision": "81.1(12)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.1-12-R",
+      "provision": "81.1(12)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-1",
+      "provision": "81.2(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-1-L",
+      "provision": "81.2(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-AQUACULTURE",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-AQOP",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-AQUACULTURIST",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-APA",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-FARM",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-FARMER",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-FISH",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-FISHERMAN",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-FISHING",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-PAGR",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-PAQ",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-2-PSEA",
+      "provision": "81.2(2)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-3",
+      "provision": "81.2(3)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-4",
+      "provision": "81.2(4)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.2-5",
+      "provision": "81.2(5)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Section 81.2(5) uses all six defined terms from s. 81.2(2) ('farmer', 'fisherman', 'aquaculturist', 'products of agriculture', 'products of the sea, lakes and rivers', 'products of aquaculture'), but defLinks is empty (Error Pattern 17). Should link BIA-81.2-2-FARMER, BIA-81.2-2-FISHERMAN, BIA-81.2-2-AQUACULTURIST, BIA-81.2-2-PAGR, BIA-81.2-2-PSEA, and BIA-81.2-2-PAQ.",
+          "anchor": "Nothing in this section precludes a farmer, fisherman or aquaculturist from exercising (a) the right that that person may have under section 81.1 to repossess products of agriculture, products of the sea, lakes and rivers, or products of aquaculture",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-1",
+      "provision": "81.3(1)",
+      "sitting": 2,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-2",
+      "provision": "81.3(2)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-3",
+      "provision": "81.3(3)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-4",
+      "provision": "81.3(4)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-5",
+      "provision": "81.3(5)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-6",
+      "provision": "81.3(6)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-7",
+      "provision": "81.3(7)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-8",
+      "provision": "81.3(8)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-9-COMP",
+      "provision": "81.3(9)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.3-9-R",
+      "provision": "81.3(9)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-1",
+      "provision": "81.4(1)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-2",
+      "provision": "81.4(2)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-3",
+      "provision": "81.4(3)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-4",
+      "provision": "81.4(4)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-5",
+      "provision": "81.4(5)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Provision uses the section-defined term 'receiver' (s. 81.4(9), BIA-81.4-9-R), but defLinks is empty (Error Pattern #17).",
+          "anchor": "If the receiver takes possession or in any way disposes of current assets covered by the security, the receiver is liable",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-6",
+      "provision": "81.4(6)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Provision uses the section-defined term 'person who is subject to a receivership' (s. 81.4(9), BIA-81.4-9-PSR), but defLinks is empty (Error Pattern #17).",
+          "anchor": "No officer or director of the person who is subject to a receivership is entitled to have a claim secured under this section.",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-7",
+      "provision": "81.4(7)",
+      "sitting": 3,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Bilingual divergence (R. v. Daoust): EN s. 81.4(7) vests the arm's-length exception opinion in 'the receiver', whereas FR s. 81.4(7) names 'le syndic' (the trustee, likely a statutory drafting copy-paste error from s. 81.3(7)). The statement adopts EN ('the receiver') without noting the EN/FR statutory divergence.",
+          "anchor": "le syndic peut raisonnablement conclure que la transaction en cause est en substance pareille",
+          "anchorLang": "fr"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Provision uses two section-defined terms from s. 81.4(9), 'person who is subject to a receivership' (BIA-81.4-9-PSR) and 'receiver' (BIA-81.4-9-R), but defLinks is empty (Error Pattern #17).",
+          "anchor": "was not dealing at arm’s length with a person who is subject to a receivership is not entitled to have a claim arising from that transaction secured by this section unless, in the opinion of the receiver",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-8",
+      "provision": "81.4(8)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Provision uses the section-defined term 'receiver' (s. 81.4(9), BIA-81.4-9-R), but defLinks is empty (Error Pattern #17).",
+          "anchor": "A claim referred to in this section is proved by delivering to the receiver a proof of claim in the prescribed form.",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-9-COMP",
+      "provision": "81.4(9)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-9-PSR",
+      "provision": "81.4(9)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Definition of 'person who is subject to a receivership' relies on the defined term 'receiver' in the same subsection (BIA-81.4-9-R), but defLinks is empty (contrast BIA-81.7-7-STR, which links BIA-81.7-7-R) (Error Pattern #17).",
+          "anchor": "person who is subject to a receivership means a person any of whose property is in the possession or under the control of a receiver.",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.4-9-R",
+      "provision": "81.4(9)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.5-1",
+      "provision": "81.5(1)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.5-2",
+      "provision": "81.5(2)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 81.5(2)(c) excepts 'securities under sections 81.3 and 81.4', which covers both wage securities (ss. 81.3(1), 81.4(1)) and travelling salesperson disbursement securities (ss. 81.3(3), 81.4(3)), all encoded in this slice. Overrides includes exception edges for 81.3(1) and 81.4(1) but omits 81.3(3) and 81.4(3) (Error Pattern #18).",
+          "anchor": "securities under sections 81.3 and 81.4.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.5-3",
+      "provision": "81.5(3)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.6-1",
+      "provision": "81.6(1)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.6-2",
+      "provision": "81.6(2)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Subsection 81.6(2) excepts 'securities under sections 81.3 and 81.4', which covers both wage securities (ss. 81.3(1), 81.4(1)) and travelling salesperson disbursement securities (ss. 81.3(3), 81.4(3)), all encoded in this slice. Overrides includes exception edges for 81.3(1) and 81.4(1) but omits 81.3(3) and 81.4(3) (Error Pattern #18).",
+          "anchor": "except rights under sections 81.1 and 81.2 and securities under sections 81.3 and 81.4.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.6-3",
+      "provision": "81.6(3)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Provision uses the section-defined term 'receiver' (s. 81.6(4), BIA-81.6-4-R), but defLinks is empty (Error Pattern #17).",
+          "anchor": "If the receiver disposes of assets covered by the security, the receiver is liable for the amounts referred to in subsection (1)",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.6-4-PSR",
+      "provision": "81.6(4)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Definition of 'person who is subject to a receivership' relies on the defined term 'receiver' in the same subsection (BIA-81.6-4-R), but defLinks is empty (contrast BIA-81.7-7-STR, which links BIA-81.7-7-R) (Error Pattern #17).",
+          "anchor": "person who is subject to a receivership means a person any of whose property is in the possession or under the control of a receiver.",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.6-4-R",
+      "provision": "81.6(4)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-1",
+      "provision": "81.7(1)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-2",
+      "provision": "81.7(2)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-3",
+      "provision": "81.7(3)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Provision uses the section-defined term 'receiver' (s. 81.7(7), BIA-81.7-7-R), but defLinks is empty (Error Pattern #17).",
+          "anchor": "The purchaser, trustee or receiver may apply to the court for directions in relation to any matter relating to this section",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-4",
+      "provision": "81.7(4)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Provision uses the section-defined term 'receiver' (s. 81.7(7), BIA-81.7-7-R), but defLinks is empty (Error Pattern #17).",
+          "anchor": "If a supplier is aggrieved by any act, omission or decision of the purchaser, trustee or receiver",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-5",
+      "provision": "81.7(5)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-6",
+      "provision": "81.7(6)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-7-PFV",
+      "provision": "81.7(7)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-7-POS",
+      "provision": "81.7(7)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-7-R",
+      "provision": "81.7(7)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-81.7-7-STR",
+      "provision": "81.7(7)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-82-1",
+      "provision": "82(1)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-82-2",
+      "provision": "82(2)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-1",
+      "provision": "83(1)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-1-a",
+      "provision": "83(1)(a)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-1-b",
+      "provision": "83(1)(b)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-1-c",
+      "provision": "83(1)(c)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-2",
+      "provision": "83(2)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-2-a",
+      "provision": "83(2)(a)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-2-b",
+      "provision": "83(2)(b)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-2-c",
+      "provision": "83(2)(c)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-83-3",
+      "provision": "83(3)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84",
+      "provision": "84",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.1-1",
+      "provision": "84.1(1)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.1-2-a",
+      "provision": "84.1(2)(a)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.1-2-b",
+      "provision": "84.1(2)(b)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.1-3",
+      "provision": "84.1(3)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.1-4",
+      "provision": "84.1(4)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.1-5",
+      "provision": "84.1(5)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.1-6",
+      "provision": "84.1(6)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-1",
+      "provision": "84.2(1)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-2",
+      "provision": "84.2(2)",
+      "sitting": 3,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement paraphrases the prohibition as 'terminate, amend or accelerate it', omitting 'forfeiture of the term' ('claim an accelerated payment or forfeiture of the term under, the lease'; FR carries s. 84.2(1)'s 'se prévaloir d’une clause de déchéance du terme'), which in lease law is legally distinct from accelerating payment.",
+          "anchor": "the lessor may not terminate or amend, or claim an accelerated payment or forfeiture of the term under, the lease",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-3",
+      "provision": "84.2(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-4",
+      "provision": "84.2(4)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-5",
+      "provision": "84.2(5)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-6",
+      "provision": "84.2(6)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-7",
+      "provision": "84.2(7)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-8",
+      "provision": "84.2(8)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Section 84.2(8) applies only to an individual bankrupt ('individual bankrupt' / 'failli qui est une personne physique'), as reflected in BIA-84.2-3 and BIA-84.2-9, but neither conditions nor statement in BIA-84.2-8 restricts the bankrupt to an individual.",
+          "anchor": "the netting or setting off or compensation of obligations between the individual bankrupt and the other parties to the eligible financial contract;",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-84.2-9",
+      "provision": "84.2(9)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-85-1",
+      "provision": "85(1)",
+      "sitting": 4,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The rule encodes both the application of the Act to limited partnerships and the vesting of limited partnership property in the trustee, but conditions omits the statutory trigger for vesting ('on all the general partners of a limited partnership becoming bankrupt').",
+          "anchor": "on all the general partners of a limited partnership becoming bankrupt, the property of the limited partnership vests in the trustee.",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-85-2",
+      "provision": "85(2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-85-3",
+      "provision": "85(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-86-1",
+      "provision": "86(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-86-1-WCB",
+      "provision": "86(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-86-2-a",
+      "provision": "86(2)(a)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-86-2-b",
+      "provision": "86(2)(b)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-86-3",
+      "provision": "86(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-87-1",
+      "provision": "87(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-87-2-a",
+      "provision": "87(2)(a)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-87-2-b",
+      "provision": "87(2)(b)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-88",
+      "provision": "88",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-95-1-a",
+      "provision": "95(1)(a)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-95-1-b",
+      "provision": "95(1)(b)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-95-2",
+      "provision": "95(2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-95-2.1",
+      "provision": "95(2.1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-95-3-CH",
+      "provision": "95(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The definition of 'clearing house' relies on the term 'clearing members', which is defined in the same subsection and encoded as BIA-95-3-CM, but defLinks is empty (error pattern 17: dropped definition link).",
+          "anchor": "clearing house means a body that acts as an intermediary for its clearing members in effecting securities transactions;",
+          "anchorLang": "en"
+        }
+      }
+    },
+    {
+      "id": "BIA-95-3-CM",
+      "provision": "95(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-95-3-CREDITOR",
+      "provision": "95(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-95-3-MD",
+      "provision": "95(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-96-1",
+      "provision": "96(1)",
+      "sitting": 4,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-96-1-a",
+      "provision": "96(1)(a)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-96-1-b",
+      "provision": "96(1)(b)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-96-2",
+      "provision": "96(2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-96-3",
+      "provision": "96(3)",
+      "sitting": 4,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-97-1",
+      "provision": "97(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-97-2",
+      "provision": "97(2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-97-3",
+      "provision": "97(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "First, 'in the same manner and to the same extent as if the bankrupt were plaintiff or defendant' is a deeming/equivalence clause analogous to BIA-85-1 and BIA-101.1-3, but carries no deeming edge. Second, the exception for 'frauds or fraudulent preferences' targets only 95(1)(a) and 95(1)(b), omitting 96(1) (fraudulent transfers at undervalue) or an unencoded fraud-provisions target.",
+          "anchor": "in the same manner and to the same extent as if the bankrupt were plaintiff or defendant, as the case may be, except in so far as any claim for set-off or compensation is affected by the provisions of this Act respecting frauds or fraudulent preferences.",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-98-1",
+      "provision": "98(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-98-2",
+      "provision": "98(2)",
+      "sitting": 4,
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-98-3",
+      "provision": "98(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-98-4",
+      "provision": "98(4)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-98.1-1",
+      "provision": "98.1(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-98.1-2",
+      "provision": "98.1(2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-98.1-3",
+      "provision": "98.1(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-98.1-4",
+      "provision": "98.1(4)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-99-1",
+      "provision": "99(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-99-2",
+      "provision": "99(2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-1",
+      "provision": "101(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-2",
+      "provision": "101(2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-2.01",
+      "provision": "101(2.01)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-2.1",
+      "provision": "101(2.1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-2.2",
+      "provision": "101(2.2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-3",
+      "provision": "101(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-3.1",
+      "provision": "101(3.1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-4",
+      "provision": "101(4)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-5",
+      "provision": "101(5)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-5.1",
+      "provision": "101(5.1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101-6",
+      "provision": "101(6)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101.1-1",
+      "provision": "101.1(1)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101.1-2",
+      "provision": "101.1(2)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    },
+    {
+      "id": "BIA-101.1-3",
+      "provision": "101.1(3)",
+      "sitting": 4,
+      "bilingual": "agree",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      }
+    }
+  ]
+}

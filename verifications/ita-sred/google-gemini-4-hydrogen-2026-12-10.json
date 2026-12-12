@@ -1,0 +1,3678 @@
+{
+  "block": "ita-sred",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-92c024c0",
+  "layer": "second-reading",
+  "layerNote": "Independent blind bilingual verification run: Google Gemini 4 Hydrogen (High) runner with isolated Gemini Pro advisor escalation on 16 hard/borderline provisions, judged against official EN and FR I-3.3.xml. Filed as second-reading because the block's drafter model family is not recorded in docs/rules-blocks.json on main; qualifies as cross-family-judge if ita-sred was not drafted by Google Gemini.",
+  "who": "independent blind bilingual lawyer agent (Google Gemini 4 Hydrogen (High), with isolated Gemini Pro escalation advisor); filed as second-reading per docs/judge-prompt.md because drafter model family is unrecorded on main",
+  "model": "google/gemini-4-hydrogen",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act as consolidated 2026-10-30 (lims pit-date 2026-06-18, current-date 2026-10-29), from src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+  "scope": "60 of 60 rules, 480 of 480 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with every non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "mechanicalLayers": {
+    "check_golden": "PASSED (--committed-only)",
+    "check_counts": "PASSED",
+    "rules_ita-sred": "PASSED (60 rules, 25 override edges, 94 definition links)",
+    "lean_kernel": "PASSED (CaLaw/Rules/SredCredits.lean, CaLaw/Rules/SredCreditsProperties.lean, tests/boundary/BoundarySredCredits.lean; 0 sorry, 0 native_decide)",
+    "accounting": "25 flags (10 T1 ordinary-sense/quoted triggers, 13 D1 shared-span/substring flags, 2 N1 fraction-tuple formatting flags; 1 genuine missing deeming in ITA-127-9-ITC (e.2) surfaced by T1)",
+    "comparators": "19 flags (16 $60M/$15M units artifacts EN/FR, 2 365-day non-dollar cap flags EN/FR, 1 FR shared-span 2000 cap false positive)"
+  },
+  "summary": {
+    "rulesTotal": 60,
+    "rulesAllOk": 14,
+    "fieldsTotal": 480,
+    "countsByVerdict": {
+      "ok": 370,
+      "wrong": 13,
+      "missing": 56,
+      "contestable": 41
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 58,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 33,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 26
+      },
+      "statement": {
+        "ok": 43,
+        "wrong": 8,
+        "missing": 0,
+        "contestable": 9
+      },
+      "conditions": {
+        "ok": 34,
+        "wrong": 1,
+        "missing": 24,
+        "contestable": 1
+      },
+      "amounts": {
+        "ok": 51,
+        "wrong": 1,
+        "missing": 7,
+        "contestable": 1
+      },
+      "formula": {
+        "ok": 58,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "overrides": {
+        "ok": 49,
+        "wrong": 2,
+        "missing": 9,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 44,
+        "wrong": 0,
+        "missing": 16,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 51,
+      "diverge-shared-meaning": 8,
+      "diverge-escalate": 1
+    },
+    "gapCallsTotal": 3,
+    "escalationsTotal": 2
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date",
+    "whether this run is cross-family (drafter model family not recorded in docs/rules-blocks.json)"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-37-1",
+      "provision": "37(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Official FR XML at 37(1)(e)(i) is truncated mid-phrase ('à un montant de remplacement visé par'), omitting 'règlement pour une année d’imposition antérieure'; EN supplies the intact text. FR (a)(ii) also places the business-relation and right-to-exploit qualifiers in the (ii) chapeau, confirming they govern clauses (A) to (E)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer who carried on a business in Canada in a taxation year' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Mis-cites section 61.3 as 'subsection 61.3' in (f.1), omits 'of a current nature' from (e)(ii) (implying prior s. 127(5) deductions on capital qualified expenditures reduce the s. 37(1) pool), condenses (b)(ii)'s hypothetical depreciable-property test, and calls lesser(claim, excess(incl, red)) 'the cap' when excess(incl, red) is the cap.",
+          "anchor": "an expenditure of a current nature incurred in a preceding taxation year that was a qualified expenditure"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the entitlement-to-exploit condition in (a)(i.1) and (a)(ii), the corporate-only basic/applied research requirements in (a)(iii), the direct-undertaking requirement in (b)(i), and the loss-restriction-event trigger in (h).",
+          "anchor": "only where the taxpayer is entitled to exploit the results of that scientific research and experimental development"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the factor of 2 ('twice the amount') in paragraph (g) and the 1973 cutoff year in paragraphs (a) and (c).",
+          "anchor": "an amount equal to twice the amount claimed under subparagraph 194(2)(a)(ii)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph (f) contains an explicit exception carving out subsection 37(6) amounts ('except amounts described in subsection 37(6)'), which is encoded as ITA-37-6, yet overrides is empty. (Layer 1 T1 flag on 'subject to a loss restriction event' in (h) is an ordinary-sense false positive.)",
+          "anchor": "except amounts described in subsection 37(6)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits encoded definitions ITA-37-8 (s. 37(8) fixes the meaning of SR&ED expenditures and current-nature expenditures across s. 37), ITA-37-6-1 (cited in (h)), ITA-37-6 (cited in (f)), and ITA-127-13 (cited in (e)(iii)).",
+          "anchor": "the amount determined for the year under subsection (6.1) with respect to the taxpayer"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Truncated French XML text at 37(1)(e)(i) ('à un montant de remplacement visé par') and unencoded external provisions (12(1)(v), 61.3, 149(1)(j), 194(2)(a)(ii), s. 248(1) SR&ED definition, Reg. 2900).",
+          "where": "src-data/laws-lois-xml/fra/lois/I-3.3.xml s. 37(1)(e)(i); external ITA/Reg provisions",
+          "limitsFields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-1-1",
+      "provision": "37(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be considered to be related to a business of the taxpayer at that time' and FR 'sont considérées comme étant exercées en rapport avec une entreprise du contribuable à ce moment' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "where a taxpayer is a corporation"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory scope condition 'for the purposes of subsection 37(1)' (it does not apply to s. 37(2)).",
+          "anchor": "for the purposes of subsection 37(1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The notwithstanding edge sets target '37(8)(c)' with targetEncoded=false, even though 37(8) is encoded in this slice as ITA-37-8 ('37(8)'), leaving the edge unverified by the kernel.",
+          "anchor": "Notwithstanding paragraph 37(8)(c)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-1-2",
+      "provision": "37(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'available for use' and FR 'prêt à être mis en service' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "an expenditure made by a taxpayer in respect of property"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-1-3",
+      "provision": "37(1.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the exclusive economic zone deeming."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "an expenditure is deemed to have been made by a taxpayer in Canada"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory scope condition limiting the deeming to s. 37, s. 127, and Part XXIX of the Regulations.",
+          "anchor": "For the purposes of this section and section 127 of this Act and Part XXIX of the Income Tax Regulations"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-1-4",
+      "provision": "37(1.4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on deeming the s. 37(1.5) amount to be made in Canada."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "the amount of a taxpayer’s expenditure for a taxation year determined under subsection (1.5)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory scope condition limiting the deeming to s. 37, s. 127, and Part XXIX of the Regulations.",
+          "anchor": "For the purposes of this section, section 127 and Part XXIX of the Income Tax Regulations"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-1-5",
+      "provision": "37(1.5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 10% cap formula and employee-residency test."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "The amount of a taxpayer’s expenditure for a taxation year determined under this subsection"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Drops 'in respect of an expense incurred in the taxation year' in (a) and 'incurred in the year' in (b), omitting the requirement that the underlying salary/wages expense be incurred in the same taxation year.",
+          "anchor": "in respect of an expense incurred in the taxation year for salary or wages paid to the taxpayer’s employee"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the 'directly undertaken by the taxpayer' and 'related to a business of the taxpayer' requirements and the same-year expense-incurred requirement.",
+          "anchor": "(ii) that was directly undertaken by the taxpayer, (iii) that related to a business of the taxpayer"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-37-1-4 (cited in paragraph (b)'s counterfactual 'without reference to subsection (1.4)') and ITA-37-9 (s. 37(9)(b) defines expenditures for paragraph (1.5)(a)).",
+          "anchor": "if this Act were read without reference to subsection (1.4)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-2",
+      "provision": "37(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'there may be deducted' and FR 'Sont déductibles' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer computing income from a business' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits paragraph (b)'s requirements that the recipient institution be 'approved' and the payment be used for outside-Canada SR&ED related to the business.",
+          "anchor": "by payments to an approved association, university, college, research institute or other similar institution to be used for scientific research and experimental development carried on outside Canada related to the business"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph (a) contains an explicit exception referencing encoded subsection 37(1.4) ('except to the extent that subsection (1.4) deems the expenditures to have been made in Canada'), yet overrides is empty.",
+          "anchor": "(except to the extent that subsection (1.4) deems the expenditures to have been made in Canada)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-37-8, whose subclause 37(8)(a)(i) specifically governs expenditure references in subsection 37(2) (and which the statement itself cites).",
+          "anchor": "expenditures of a current nature made by the taxpayer in the year"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-3",
+      "provision": "37(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the Minister's advisory power."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Minister' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-4",
+      "provision": "37(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on prohibiting deductions to acquire rights in or arising out of SR&ED."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer claiming a deduction under section 37' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Prohibits any deduction under s. 37 ('No deduction may be made under this section'), displacing the deduction permissions in encoded s. 37(1) and s. 37(2), yet overrides is empty (unlike sibling prohibitions ITA-37-5 and ITA-37-11-1).",
+          "anchor": "No deduction may be made under this section"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-5",
+      "provision": "37(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on barring duplicate deductions under ss. 110.1 and 118.1."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer whose SR&ED expenditure is deductible under section 37 and under section 110.1 or 118.1' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-6",
+      "provision": "37(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'an amount claimed under subsection (1)', whereas FR says 'la somme déduite en application du paragraphe (1)' (amount deducted). Under R. v. Daoust and the CCA recapture scheme of s. 13, the shared meaning is the amount deducted under s. 37(1)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "an amount claimed under subsection (1)"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Uses EN 'claimed' without noting FR 'déduite' (deducted) under R. v. Daoust, and adds an unanchored external cross-reference to s. 37(1)(f).",
+          "anchor": "an amount claimed under subsection (1)"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory scope condition 'For the purpose of section 13'.",
+          "anchor": "For the purpose of section 13"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Error Pattern 15 (second deeming missed): s. 37(6) contains two distinct deemings — deeming the amount allowed under para. 20(1)(a) regulations, and deeming the property to be of a separate prescribed class — but encodes only one deeming edge targeting the first deeming.",
+          "anchor": "and for that purpose the property is deemed to be of a separate prescribed class"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-6-1",
+      "provision": "37(6.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the loss-restriction-event nested excess computation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "If a taxpayer was, at any time (in this subsection referred to as “that time”) before the end of a taxation year of the taxpayer, last subject to a loss restriction event"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the profit/reasonable-expectation-of-profit-throughout-the-year condition on (b)(i) and the 'ended after that time' condition on (b)(ii).",
+          "anchor": "carried on by the taxpayer for profit or with a reasonable expectation of profit throughout the year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-7-APPR",
+      "provision": "37(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'approved' and FR 'agréé' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-8",
+      "provision": "37(8)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In (e)(i), FR places '— sauf s’il s’agit d’un bâtiment destiné à une fin particulière visée par règlement —' before ', y compris un droit de tenure à bail dans ce bâtiment', clarifying under R. v. Daoust that leasehold interests in prescribed special-purpose buildings are excluded from the building bar."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Falsely characterizes the proxy-method branch (a)(ii)(B) as 'the listed current expenditures' when subclause (B)(III) explicitly includes capital expenditures ('an expenditure described in subclause (A)(III)'), omits (a)(ii)(B)(II) (contract SR&ED on behalf of the taxpayer), omits the general-purpose office equipment/furniture exclusions in (B)(I)/(III)/(VI), and omits the (B)(IV) deeming rule from prose.",
+          "anchor": "(III) an expenditure described in subclause (A)(III), other than an expenditure in respect of general purpose office equipment or furniture"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits (a)(ii)(A)(III)'s intent-at-time-incurred test, (B)(IV)'s directly-engaged/time-spent criteria, (c)'s all-or-substantially-all-revenue carve-out, and (e)'s non-arm's-length and building-interest conditions.",
+          "anchor": "except in the case of a taxpayer who derives all or substantially all of the taxpayer’s revenue from the prosecution of scientific research and experimental development"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Omits the negative deeming and carve-out in paragraph (c) ('except in the case of ... the prosecution of scientific research and experimental development shall not be considered to be a business of the taxpayer').",
+          "anchor": "the prosecution of scientific research and experimental development shall not be considered to be a business of the taxpayer to which scientific research and experimental development is related"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-9",
+      "provision": "37(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'includes ... only if' and FR 'ne comprend ... que si' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Violates docs/rule-shape.md ('Definition rules carry \"the Act\"') AND inaccurately restricts the actor to 'a taxpayer paying remuneration to a specified employee', whereas paragraph (9)(b) applies to any 'employee'.",
+          "anchor": "paid in respect of an expense incurred for salary or wages paid to an employee"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Falsely asserts '(only the head of paragraph (b) is encoded; the balance of the paragraph is not)', when the entire statutory text of paragraph (9)(b) is already encoded in the statement.",
+          "anchor": "only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed, because of the employee’s presence or activity in a country other than Canada, by a government of that other country"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the paragraph (b) condition (taxpayer's reasonable belief that the salary or wages is not subject to a foreign income or profits tax).",
+          "anchor": "only if the taxpayer reasonably believes that the salary or wages is not subject to an income or profits tax imposed"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph (a) explicitly excludes specified-employee bonuses and profit-based remuneration 'for the purposes of clauses (8)(a)(ii)(A) and (B)', requiring an exception edge targeting encoded '37(8)'. (Layer 1 T1 flag on 'subject to an income or profits tax' is an ordinary-sense false positive.)",
+          "anchor": "does not include, for the purposes of clauses (8)(a)(ii)(A) and (B), remuneration based on profits or a bonus"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-37-8, which paragraph (a) directly modifies ('for the purposes of clauses (8)(a)(ii)(A) and (B)').",
+          "anchor": "for the purposes of clauses (8)(a)(ii)(A) and (B)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-9-1",
+      "provision": "37(9.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 5 x YMPE x B/365 specified-employee cap."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "expenditures incurred by a taxpayer in a taxation year do not include"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-37-8, whose clauses (8)(a)(ii)(A) and (B) this cap modifies.",
+          "anchor": "For the purposes of clauses (8)(a)(ii)(A) and (B)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-9-2",
+      "provision": "37(9.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on associated-corporation specified-employee exclusion."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "Where (a) in a taxation year of a corporation that ends in a calendar year, the corporation employs an individual"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-37-8, whose clauses (8)(a)(ii)(A) and (B) this exclusion modifies.",
+          "anchor": "for the purposes of clauses (8)(a)(ii)(A) and (B)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-9-3",
+      "provision": "37(9.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the lesser of 365 and the number of days' and FR 'le moins élevé de 365 et du nombre de jours' agree (Layer 1 comparators C1 flag on 365 is a dollar-unit tool limitation, not a defect)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "Where all of the members of a group of associated corporations"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-37-8, whose clauses (8)(a)(ii)(A) and (B) this allocation limit governs.",
+          "anchor": "for the purposes of clauses (8)(a)(ii)(A) and (B)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-9-4",
+      "provision": "37(9.4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'deemed not to have been filed ... unless' and FR 'n’est considérée comme présentée ... que si' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-9-5",
+      "provision": "37(9.5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the deemed association of related individuals and partnerships."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "is deemed to be a corporation associated with the particularcorporation"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the substantive criteria in (a)-(c) (individual related to corporation; partnership with majority-interest partner; limited partnership with general partner) from the conditions list.",
+          "anchor": "majority-interest partner is (i) an individual related to a particular corporation, or (ii) a corporation associated with a particular corporation"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-10",
+      "provision": "37(10)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the proxy-election filing timing."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer who elects under clause 37(8)(a)(ii)(B)' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-11",
+      "provision": "37(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 12-month prescribed-form filing requirement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer claiming a deduction under section 37' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-11-1",
+      "provision": "37(11.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the deduction prohibition subject to s. 37(12)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer whose prescribed information is missing from the subsection 37(11) form' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-12",
+      "provision": "37(12)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on deeming unfiled expenditures not to be SR&ED expenditures."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "If a taxpayer has not filed a prescribed form"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-37-13",
+      "provision": "37(13)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on non-arm's-length linked-work deeming."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "work is performed by a taxpayer for a person or partnership"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory scope condition 'For the purposes of this section and sections 127 and 127.1'.",
+          "anchor": "For the purposes of this section and sections 127 and 127.1"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-GA",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on government assistance definition and exclusions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-NGA",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on non-government assistance definition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-CP",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'a Canadian government' and FR 'le gouvernement fédéral, un gouvernement provincial' agree in scope."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Omits 'on all or part of the person's taxable income' in paragraph (b), which matters for entities partially exempt under s. 149.",
+          "anchor": "from tax under this Part on all or part of the person’s taxable income"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the arm's-length timing condition in (a)(ii) ('at a time when the taxpayer is dealing at arm's length with the person or partnership').",
+          "anchor": "at a time when the taxpayer is dealing at arm’s length with the person or partnership"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-TS",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (b) places 'in the course of carrying on a business through a permanent establishment (as defined by regulation) in Canada' only in (ii) (receivable), leaving (i) (payable) unrestricted. FR b) attaches 'dans le cadre de l’exploitation d’une entreprise par l’entremise d’un établissement stable, au sens du Règlement de l’impôt sur le revenu , au Canada' to BOTH payable ('par qui le montant était payable') and receivable ('ou par qui ou pour qui le montant était à recevoir dans ce cadre'). Under R. v. Daoust, the unambiguous narrower FR text is the shared meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Reproduces EN's (b)(i)/(ii) structure without adopting or noting the narrower French shared meaning under R. v. Daoust requiring a Canadian permanent establishment for both payable and receivable amounts.",
+          "anchor": "par qui le montant était payable dans le cadre de l’exploitation d’une entreprise par l’entremise d’un établissement stable, au sens du Règlement de l’impôt sur le revenu , au Canada, ou par qui ou pour qui le montant était à recevoir dans ce cadre"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the Canadian-residency, Canadian-partnership, and Canadian-permanent-establishment conditions.",
+          "anchor": "carrying on a business through a permanent establishment (as defined by regulation) in Canada"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-QE",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Official FR XML at (c) has a source-text truncation ('une dépense prévue par r contribuable a engagée au cours de l’année', missing 'èglement que le '); under R. v. Daoust, EN ('a prescribed expenditure incurred in the year by the taxpayer') supplies the intact text."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Omits the extent limit ('to the extent that') and the payee/timing restriction ('at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm's length') in paragraph (f).",
+          "anchor": "to the extent that it is performed by another person or partnership at a time when the taxpayer and the person or partnership to which the expenditure is paid or payable do not deal with each other at arm’s length"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the employee-salary carve-out in (f) and the taxpayer-directly-undertaken carve-out in (g).",
+          "anchor": "other than an expenditure in respect of scientific research and experimental development directly undertaken by the taxpayer"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Truncated French XML text at 127(9) 'dépense admissible' (c) ('une dépense prévue par r contribuable'); unencoded Reg. 2900 (prescribed proxy amount / prescribed expenditures), first/second term shared-use-equipment, and ss. 127(18)-(20).",
+          "where": "src-data/laws-lois-xml/fra/lois/I-3.3.xml s. 127(9); external ITA/Reg provisions",
+          "limitsFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-POOL",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on A + B - C and the 12-month filing deadline. (Layer 1 comparators FR C2 flag on 2000 is a tool false positive; 2000 does not appear in this definition's FR text.)"
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 12-month filing deadline in variable B ('by the day that is 12 months after the taxpayer's filing-due date for the year'), unlike ITA-37-11 which carries the analogous 12-month deadline in amounts.",
+          "anchor": "by the day that is 12 months after the taxpayer’s filing-due date for the year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-SAB",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on (A - B) x C and the $200,000 assumption in C(b)(ii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Fabricates a nonexistent 'two-branch computation (including the 0.1 factor in the paragraph (b) branch)' for variable B; in the statutory text, B has a single branch with no 0.1 factor, while C has branches (a) and (b) (also with no 0.1 factor).",
+          "anchor": "B is the amount by which the amount of the expenditure exceeds the total of all amounts that would be required by subsections (18) to (20)"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the three cumulative counterfactual assumptions in C(b)(i)-(iii) (not associated, taxable income < $200,000, active business earned in province) and A's provincial-tax-calculation nexus.",
+          "anchor": "(i) it were not associated with any other corporation in the year, (ii) its taxable income for the year were less than $200,000, and (iii) its taxable income for the year were earned in the province in respect of an active business carried on in the province"
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "Misattributes the $200,000 taxable income threshold to 'the subsection 127(11.1) rate computation', whereas $200,000 sits directly in clause (b)(ii) of variable C in this s. 127(9) definition.",
+          "anchor": "its taxable income for the year were less than $200,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits encoded rules ITA-127-10-21, ITA-127-10-22, and ITA-127-10-3, which govern whether 'the corporation's expenditure limit for the particular year is nil' in C(a).",
+          "anchor": "where the corporation’s expenditure limit for the particular year is nil"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-ITC",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN omits 'or' between closing proviso paragraphs (l) and (m); FR 'si, selon le cas : l)... m)...' unambiguously establishes that (l) and (m) are disjunctive (OR). FR also places shared-use equipment in the chapeau of (e.2), confirming it governs both (i) and (ii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Mislabels paragraphs (a.3) (corporate pre-production mining expenditure) and (a.4) (apprenticeship expenditure) as 'flow-through amounts (paragraphs (a.2) to (a.4))', omits (a.21) (30% critical mineral mining), and omits the (e.2) repayment deeming clause.",
+          "anchor": "(a.3) if the taxpayer is a taxable Canadian corporation, the total of (i) the specified percentage of the portion of the taxpayer’s pre-production mining expenditure"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Truncates the closing (l)/(m) proviso in conditions[0] into an unconditional exclusion of outlays/expenditures, omitting both 'in the course of earning income' and the triggering condition 'if (l) any of the income is exempt income ... [or] (m) the taxpayer does not file...'.",
+          "anchor": "in the course of earning income in a particular taxation year, and no amount shall be added under paragraph (b) in computing the taxpayer’s investment tax credit at the end of a particular taxation year in respect of an outlay, expense or expenditure made or incurred by a trust or a partnership in the course of earning income, if (l) any of the income is exempt income or is exempt from tax under this Part, (m) the taxpayer does not file with the Minister a prescribed form"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 15% rate in (a.1), the 1-year filing deadline in (m), and the carryback/carryforward year counts (10, 3, 2, 9 across (c) and (e)-(i)). (Layer 1 N1 flag on 1/4 is a tool artifact; 1/4 is recorded in amounts.)",
+          "anchor": "on or before the day that is one year after the taxpayer’s filing-due date for the particular year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Omits the explicit deeming edge in paragraph (e.2) ('is deemed to have been incurred by the taxpayer in that first taxation year', also flagged by Layer 1 T1) and the closing 'except that' proviso. (Layer 1 T1 flags on 'subject to a loss restriction event' in (j)/(k) are ordinary-sense false positives.)",
+          "anchor": "is deemed to have been incurred by the taxpayer in that first taxation year"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits encoded rules ITA-127-10-1 (explicitly cited in paragraph (e)) and ITA-127-7 (cited in (b) and (h)).",
+          "anchor": "required by subsection 127(10.1) to be added in computing the taxpayer’s investment tax credit"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-ITC-A1",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on 15% of the pool over super-allowance amounts (floor sits on ITA-127-9-ITC chapeau; Layer 1 T1/D1 flags from shared XML Definition element are artifacts for (a.1) specifically)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "15% of the amount by which the taxpayer’s SR&ED qualified expenditure pool"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-9-ECPC",
+      "provision": "127(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the eligible Canadian public corporation definition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Drops 'including information filed pursuant to applicable securities laws before the year' from subparagraph (a)(iv).",
+          "anchor": "including information filed pursuant to applicable securities laws before the year"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the conjunctive eligibility requirements in (a)(i)-(iv) from the conditions list.",
+          "anchor": "is not controlled, directly or indirectly in any manner whatever, by one or more non-resident persons"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-5",
+      "provision": "127(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the ITC deduction cap (Layer 1 D1 flags for ITA-127-9-ITC-A1 and ITA-127-9-QE are false positives)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer with an investment tax credit' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The typed formula lesser(a5, b5) omits the conditional guard that paragraph (b) applies only where Division E.1 applies to the taxpayer for the year (a limitation of CaLaw.Rules.Expr noted in statement and conditions).",
+          "anchor": "where Division E.1 applies to the taxpayer for the year"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-6",
+      "provision": "127(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the cooperative corporation ITC remittance deduction (Layer 1 D1 flag for ITA-127-9-ITC-A1 is a false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a cooperative corporation that has deducted or withheld an amount under subsection 135(3)' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the patronage-allocation deduction/withholding trigger from conditions.",
+          "anchor": "deducted or withheld an amount from a payment made by it to any person pursuant to an allocation in proportion to patronage"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-7",
+      "provision": "127(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'designate' / 'is to be added' and FR 'attribuer' / 'doit être ajoutée' agree (Layer 1 T1 flag on s. 143 trust is a false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'power', whereas docs/rule-shape.md defines 'power' as state/official authority ('inspect and enter') and 'permission' as 'something may be deducted, done, or allowed'; a trust's elective return designation fits 'permission'.",
+          "anchor": "the trust may, in its return of income for its taxation year that ends in that particular taxation year, designate"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a trust that is a graduated rate estate or a section 143 trust' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Omits 'having regard to all the circumstances including the terms and conditions of the trust' from the reasonableness standard.",
+          "anchor": "having regard to all the circumstances including the terms and conditions of the trust"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the return-of-income filing requirement, the (a)/(a.1)/(a.4)/(b)/(e.1) trust-amount prerequisite, and the 'having regard to all the circumstances including the terms and conditions of the trust' constraint.",
+          "anchor": "in its return of income for its taxation year that ends in that particular taxation year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-10-1",
+      "provision": "127(10.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the 20% enhanced ITC addition (Layer 1 D1 flags for ITA-127-9-ITC-A1 and ITA-127-9-QE are false positives)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "if a corporation was throughout a taxation year a Canadian-controlled private corporation"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits encoded rules ITA-127-10-21, ITA-127-10-22, and ITA-127-10-3, which govern 'the corporation's expenditure limit for the year' for associated CCPCs.",
+          "anchor": "the corporation’s expenditure limit for the year"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-10-2",
+      "provision": "127(10.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the CCPC expenditure limit grind formula (Layer 1 comparators C1/C2 flags on $60M/$15M vs 60/15 are units-parsing artifacts; formula is exact)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "a particular Canadian-controlled private corporation’s expenditure limit"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-10-21",
+      "provision": "127(10.21)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'nil' and FR 'nul' (minor grammatical gender mismatch with 'la limite') agree in meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'definition' with a statement describing it as fixing when s. 127(10.2) applies at all — which under Stage 1 CaLaw/Rules.lean is 'applicationGate' — though substantively s. 127(10.21) defines an associated CCPC's expenditure limit as nil (notwithstanding s. 127(10.2)).",
+          "anchor": "Notwithstanding subsection (10.2), the expenditure limit for a taxation year of a corporation that is associated in the taxation year with one or more other Canadian-controlled private corporations is, except as otherwise provided in this section, nil."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "a corporation that is associated in the taxation year with one or more other Canadian-controlled private corporations"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Claims the provision fixes when s. 127(10.2) applies at all and invokes the pre-Stage-1 rule-shape.md workaround ('carried as a definition of the limit's reach, with the strain recorded here') despite Stage 1 adding applicationGate and despite s. 127(10.2) remaining operative via s. 127(10.3)(a).",
+          "anchor": "the expenditure limit for a taxation year of a corporation that is associated in the taxation year with one or more other Canadian-controlled private corporations is, except as otherwise provided in this section, nil"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Omits an exception/subjectTo edge for 'except as otherwise provided in this section' (such as s. 127(10.3) and s. 127(10.22)).",
+          "anchor": "except as otherwise provided in this section"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-127-10-22, which deems non-association for determining the expenditure limit.",
+          "anchor": "except as otherwise provided in this section"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-10-22",
+      "provision": "127(10.22)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'or one shareholder of the other corporation who is not a shareholder of the particular corporation' and FR 'ou inversement' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "If a particular Canadian-controlled private corporation is associated with another corporation"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Notes parallel s. 127.1(2.2)/(2.3) but fails to note that subsection 127(10.23) (which exists in I-3.3.xml and gates s. 127(10.22)) is omitted from the block and unencoded.",
+          "anchor": "the particular corporation is deemed not to be associated with the other corporation for the purpose of determining the particular corporation’s expenditure limit under subsection (10.2)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Omits the cross-shareholding issuance condition ('the particular corporation has issued shares to one or more persons who have been issued shares by the other corporation') while importing conditions from unencoded subsection 127(10.23) without a marked gap.",
+          "anchor": "the particular corporation has issued shares to one or more persons who have been issued shares by the other corporation"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits ITA-127-10-21 (whose nil associated-CCPC expenditure limit this deeming avoids).",
+          "anchor": "deemed not to be associated with the other corporation for the purpose of determining the particular corporation’s expenditure limit under subsection (10.2)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Subsection 127(10.23) (ministerial anti-avoidance gate on s. 127(10.22), parallel to encoded ITA-127.1-2-3) exists in I-3.3.xml but is neither encoded in this block nor listed as a named gap.",
+          "where": "src-data/laws-lois-xml/eng/acts/I-3.3.xml s. 127(10.23)",
+          "limitsFields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-10-3",
+      "provision": "127(10.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the associated-CCPC shared-limit allocation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "If all of the Canadian-controlled private corporations that are associated with each other"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-10-6",
+      "provision": "127(10.6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN says 'immediately preceding and ending before', whereas FR says 'précédant immédiatement et se terminant immédiatement avant' (minor; both mean the three fiscal years immediately preceding the year)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "a particular eligible Canadian public corporation’s expenditure limit"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory scope condition 'For the purpose of subsection (10.1)'.",
+          "anchor": "For the purpose of subsection (10.1)"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 3-year averaging window ('three fiscal years'). (Layer 1 comparators C1/C2 flags on $60M/$15M are units artifacts.)",
+          "anchor": "over the period of three fiscal years immediately preceding and ending before the particular taxation year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-13",
+      "provision": "127(13)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN chapeau defines 'transferee' only for 'this subsection and subsection 127(15)', whereas FR defines 'cessionnaire' for 'au présent paragraphe et aux paragraphes (15) et (16)'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "Where a taxpayer (referred to in this subsection and subsections 127(15) and 127(16) as the “transferor”) and another taxpayer"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Omits clause (c)(iii)(A)(II) (requiring the transferor to pay its underlying expenditure on or before 180 days after year-end), omits clause (c)(iii)(B) (cascade transfers of prior s. 127(13) pool additions), and omits (c)(iii)(A)(I)'s counterfactual reading without ss. 127(26) and 78(4).",
+          "anchor": "(II) is paid by the transferor on or before the day that is 180 days after the end of the particular year, or (B) an amount added because of this subsection to the transferor’s SR&ED qualified expenditure pool at the end of the particular year"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the transferor's 180-day payment condition in (c)(iii)(A)(II), the cascade branch in (c)(iii)(B), and the aggregate-specification cap condition triggering the nil deeming.",
+          "anchor": "is paid by the transferor on or before the day that is 180 days after the end of the particular year"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "Labels 180 as 'the paragraph (c) payment deadline' (singular), obscuring that (c)(ii) and (c)(iii)(A)(II) impose two separate 180-day payment deadlines.",
+          "anchor": "on or before the day that is 180 days after the end of the particular year"
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Models only a single valid agreement via lesser(lesser(spec, pool), contracts) and does not represent the closing rule deeming all agreements nil if total specified amounts exceed the transferor's pool.",
+          "anchor": "the least of the amounts determined under paragraphs 127(13)(a) to 127(13)(c) in respect of each such agreement is deemed to be nil"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the s. 127(13) chapeau defined term 'transferee' / 'cessionnaire' apply to subsection 127(16)?",
+          "readingA": "EN limits 'transferee' to 'this subsection and subsection 127(15)'.",
+          "readingB": "FR includes '(16)' for both 'cédant' and 'cessionnaire' ('au présent paragraphe et aux paragraphes (15) et (16)').",
+          "turnsOn": "Scope of 'cessionnaire'/'transferee' if subsection 127(16) is read with 127(13)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-27",
+      "provision": "127(27)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on ITC recapture (Layer 1 D1 flag for ITA-127-9-ITC-A1 is a false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer who converts to commercial use, or disposes of, property whose cost was a qualified expenditure' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits paragraphs (b) (qualified expenditure), (c) (included in ITC), and (d)'s 'without having previously converted to commercial use' from conditions.",
+          "anchor": "converts to commercial use, or disposes of without having previously converted to commercial use"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 10-year lookback window ('10 preceding taxation years').",
+          "anchor": "in any of the 10 preceding taxation years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-29",
+      "provision": "127(29)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on transferor ITC recapture (Layer 1 D1 flag for ITA-127-9-ITC-A1 is a false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer who acquired a property whose cost was a qualified expenditure that was the subject of a subsection 127(13) agreement' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits paragraphs (a) (10-year acquisition window), (b) (qualified expenditure), and (d)'s 'without having previously converted to commercial use' from conditions.",
+          "anchor": "in a taxation year or in any of the 10 preceding taxation years"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 10-year lookback window ('10 preceding taxation years').",
+          "anchor": "in any of the 10 preceding taxation years"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-30",
+      "provision": "127(30)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on partnership excess ITC recapture addition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a taxpayer who is a member of a partnership at the end of a fiscal period of the partnership' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127-34",
+      "provision": "127(34)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on non-arm's-length purchaser ITC recapture (Layer 1 D1 flag for ITA-127-9-ITC-A1 is a false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a purchaser (other than a partnership) who converts to commercial use, or disposes of, property acquired from a non-arm’s-length original user' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Omits the 10-year lookback window ('10 preceding taxation years or fiscal periods').",
+          "anchor": "in any of the original user’s 10 preceding taxation years or fiscal periods"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-1",
+      "provision": "127.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the deemed payment of refundable ITC (Layer 1 D1 flag for ITA-127-9-ITC-A1 is a substring false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "Where a taxpayer (other than a person exempt from tax under section 149) files"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links ITA-127.1-2-RITC but omits ITA-127.1-2-01 (which computes 'refundable investment tax credit' for non-qualifying CCPCs and ECPCs) and ITA-127.1-2-1.",
+          "anchor": "the taxpayer’s refundable investment tax credit for the year"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-2-EC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the excluded corporation definition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-2-QC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the qualifying corporation definition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-2-QIL",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the qualifying income limit formula (Layer 1 comparators C1/C2 flags on $60M/$15M are units artifacts; formula rate 1/120 is exact)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-2-RITC",
+      "provision": "127.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN paragraphs (d)-(g) correspond cleanly to FR paragraphs a)-d); singular/plural differences in (f)/c) carry the same meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Describes the s. 127(5) subtraction in (e)(i) and (g)(i) as 'prior subsection 127(5) deductions', dropping current-year s. 127(5) deductions ('for the year') and omitting the essential carve-out '(other than an amount deemed by subsection 127.1(3) to be so deducted for the year)'; also inaccurately describes s. 127.1(2.01) as replacing this definition.",
+          "anchor": "deducted under subsection 127(5) for the year or a preceding taxation year (other than an amount deemed by subsection 127.1(3) to be so deducted for the year)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Omits an exception edge for '(other than an amount deemed by subsection 127.1(3) to be so deducted for the year)' targeting encoded '127.1(3)'.",
+          "anchor": "(other than an amount deemed by subsection 127.1(3) to be so deducted for the year)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits encoded rules ITA-127.1-3 (explicitly cited in (e)(i) and (g)(i)) and ITA-127-7 (cited in (e)(ii)).",
+          "anchor": "other than an amount deemed by subsection 127.1(3) to be so deducted for the year"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-2-01",
+      "provision": "127.1(2.01)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Severe enacted statutory contradiction: EN A(a) covers qualified expenditures '(other than expenditures of a current nature)' (capital, at 40%) and C(a) covers '(other than expenditures of a capital nature)' (current, at 100%); enacted FR XML states '(sauf une dépense en capital)' in BOTH A(a) and C(a), giving 0% refundability to capital expenditures and 140% to current expenditures. Under R. v. Daoust, Step 1 fails (mutually exclusive complements); Step 2 statutory scheme favors EN, escalated for formal adjudication."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "In the case of a taxpayer that is a Canadian-controlled private corporation or an eligible Canadian public corporation"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Describes the s. 127(5) subtraction in B(a) and D(a) as 'prior subsection 127(5) deductions', dropping current-year s. 127(5) deductions ('for the year') and omitting '(other than an amount deemed by subsection (3) to have been so deducted for the year)'; also silently adopts EN A(a) without noting the severe EN/FR conflict.",
+          "anchor": "deducted by the taxpayer under subsection 127(5) for the year or a preceding taxation year (other than an amount deemed by subsection (3) to have been so deducted for the year)"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits 'incurred by the taxpayer in the year' (A(a), C(a)) and 'at the end of the year' (B(b), D(b)).",
+          "anchor": "incurred by the taxpayer in the year"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Omits an exception edge for '(other than an amount deemed by subsection (3) to have been so deducted for the year)' targeting encoded '127.1(3)'.",
+          "anchor": "(other than an amount deemed by subsection (3) to have been so deducted for the year)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits encoded rule ITA-127.1-3 ('subsection (3)' explicitly cited in B(a) and D(a)).",
+          "anchor": "deemed by subsection (3) to have been so deducted for the year"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under s. 127.1(2.01), does variable A cover capital qualified expenditures or current qualified expenditures?",
+          "readingA": "EN A(a): 'qualified expenditures (other than expenditures of a current nature)' — capital expenditures (at 40%) paired with C(a) current expenditures (at 100%).",
+          "readingB": "FR A a): 'dépense admissible (sauf une dépense en capital)' — identical to FR C a), excluding capital expenditures (0%) and counting current expenditures in both A and C (140%).",
+          "turnsOn": "Whether non-qualifying CCPCs/ECPCs receive 40% refundable ITC on capital SR&ED and 100% on current SR&ED (EN), or 0% on capital and 140% on current (FR)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-2-1",
+      "provision": "127.1(2.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on applying s. 127(9) definitions to s. 127.1."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-2-2",
+      "provision": "127.1(2.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on non-association for qualified-expenditure RITC (Layer 1 D1 flag for ITA-127-9-ITC-A1 is a substring false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "If a particular Canadian-controlled private corporation is associated with another corporation"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-2-3",
+      "provision": "127.1(2.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the ministerial satisfaction gate for s. 127.1(2.2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'applicationGate' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Minister, whose satisfaction gates subsection 127.1(2.2)' matches the statutory norm-bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits encoded rule ITA-127-10-22, which is explicitly referenced in paragraph (b) ('requirements of subsection (2.2) or 127(10.22)').",
+          "anchor": "satisfying the requirements of subsection (2.2) or 127(10.22)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-3",
+      "provision": "127.1(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on deeming the s. 127.1(1) refund paid to be deducted under s. 127(5)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "the amount deemed under subsection 127.1(1) to have been paid"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-127.1-4",
+      "provision": "127.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on short-year taxable income gross-up (365 / days)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the statutory norm.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Uses a descriptive actor on a definition rule, whereas docs/rule-shape.md specifies that definition rules carry 'the Act' (though the block follows a descriptive-actor convention on computation/deeming definitions).",
+          "anchor": "where a Canadian-controlled private corporation has a taxation year that is less than 51 weeks"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the provision's operative text and any marked scope limits.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately reflect the statutory prerequisites and carve-outs.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the numeric thresholds, rates, or counts in the provision text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula (or null for prose rules) matches the statutory computation and floor structure.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately capture the provision's override/deeming triggers and directions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links cover the encoded definitions consumed by this provision.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

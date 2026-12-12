@@ -22,8 +22,14 @@ tools/rules_oas-gis.py:
   deeming edges, whose target is a subject matter);
 - renders CaLaw/Rules/CppContributions.lean, whose theorems
   kernel-prove the internal checks of CaLaw/Rules.lean,
-  combination edges, and golden fact patterns;
+  combination edges, golden fact patterns, and the lifted
+  contribution conditions both ways;
 - writes results/cpp-contributions-rules.json.
+
+The 19 rules that carry prose conditions also carry a
+`contributionCond` tree (ContributionCond in CaLaw/Rules.lean).
+The prose strings stay in `conditions`. Year 0 fails every
+year test. Cash of 0 and working days of 0 are real amounts.
 
 Run: python3 tools/rules_cpp-contributions.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
@@ -260,7 +266,7 @@ DATA = [
     ),
     rule(
         'CPP-2-PENSIONABLEEMP', '2', '2', 'definition', 'the Act',
-        '“pensionable employment” has the meaning assigned by section 6, which is encoded in this block.',
+        '“pensionable employment” means employment specified in subsection 6(1), which is encoded in this block.',
         quote='pensionable employment means employment specified in subsection 6(1);',
         def_links=['CPP-6-1'],
     ),
@@ -417,7 +423,7 @@ DATA = [
     ),
     rule(
         'CPP-4.1E', '4.1', '4.1', 'power', 'the Minister of National Revenue',
-        'The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Part, as section 4.1 provides in full.',
+        'The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act, as section 4.1 provides in full.',
         quote='The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act. 2007, c. 11, s. 1; 2012, c. 19, s. 226',
     ),
     rule(
@@ -438,7 +444,7 @@ DATA = [
     ),
     rule(
         'CPP-6-2', '6(2)', '6', 'definition', 'the Act',
-        '“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, unpaid employment of a child of or a person maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.',
+        '“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, employment for which no cash remuneration is paid where the person employed is the child of or maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.',
         conditions=['paragraph (a): the employer pays the employee less than $250 in cash remuneration in a year, or employs the employee for less than 25 working days in a year on terms providing for payment of cash remuneration'],
         quote='Excepted employment is (a) employment in agriculture or an agricultural enterprise, horticulture, fishing, hunting, trapping, forestry, logging or lumbering by an employer who either pays the employee less than two hundred and fifty dollars in cash remuneration in a year or employs the employee, on terms providing for payment of cash remuneration, for a period of less than twenty-five working days in a year;',
         amounts=[('250 dollars', 250, 1), ('25 working days', 25, 1)],
@@ -723,7 +729,7 @@ DATA = [
     ),
     rule(
         'CPP-13-1B', '13(1)(b) to (e)', '13', 'definition', 'the Act',
-        'Despite paragraph (a): for a year in which a retirement pension is payable and the person makes an election to exclude self-employed earnings (paragraph (b)), or revokes such an election (paragraph (c)), or makes or revokes an election referred to in subparagraph 12(1)(c)(ii) (paragraphs (d) and (e)), the contributory self-employed earnings are the proportion of the self-employed earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The four branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.',
+        'Despite paragraph (a): for a year in which a retirement pension is payable and the person makes an election to exclude self-employed earnings (paragraph (b)), or revokes such an election (paragraph (c)), or makes or revokes an election referred to in subparagraph 12(1)(c)(ii) (paragraphs (d) and (e)), the contributory self-employed earnings are the proportion of the self-employed earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraphs (b) and (d)) or the months after reaching seventy years of age (paragraphs (c) and (e)), is of 12. The four branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.',
         overrides=[
             edge('exception', '13(1)(a)', 'despite paragraph (a)', 'The full note sits on the first of the four despite-paragraph-(a) branches, paragraphs (b) to (e); each branch carries the same words.'),
         ],
@@ -888,7 +894,7 @@ DATA = [
     ),
     rule(
         'CPP-17B', '17(b)', '17', 'definition', 'the Act',
-        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the maximum pensionable earnings are the proportion of the Year’s Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The two branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.',
+        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the maximum pensionable earnings are the proportion of the Year’s Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching seventy years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.',
         overrides=[
             edge('exception', '17(a)', 'despite paragraph (a)', 'The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words.'),
         ],
@@ -910,7 +916,7 @@ DATA = [
     ),
     rule(
         'CPP-17.1B', '17.1(b)', '17.1', 'definition', 'the Act',
-        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the additional maximum pensionable earnings are the proportion of the Year’s Additional Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching 70 or dying as the paragraph provides, is of 12. The two branches are carried together in prose, in parallel with paragraph (a).',
+        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the additional maximum pensionable earnings are the proportion of the Year’s Additional Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching 70 years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose, in parallel with paragraph (a).',
         overrides=[
             edge('exception', '17.1(a)', 'despite paragraph (a)', 'The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words.'),
         ],
@@ -1011,7 +1017,7 @@ DATA = [
     ),
     rule(
         'CPP-19B', '19(b)', '19', 'definition', 'the Act',
-        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the basic exemption is the proportion of the Year’s Basic Exemption that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The two branches are carried together in prose, in parallel with paragraph (a).',
+        'Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the basic exemption is the proportion of the Year’s Basic Exemption that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching seventy years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose, in parallel with paragraph (a).',
         overrides=[
             edge('exception', '19(a)', 'despite paragraph (a)', 'The full note sits on the first despite-paragraph-(a) branch; paragraph (c) carries the same words.'),
         ],
@@ -1805,6 +1811,367 @@ def section_texts(path):
     return out
 
 
+def cfact(name):
+    return {"fact": name}
+
+
+def cand(a, b):
+    return {"and": [a, b]}
+
+
+def cor(a, b):
+    return {"or": [a, b]}
+
+
+def cnot(a):
+    return {"not": a}
+
+
+def year_at_least(n):
+    return {"yearAtLeast": n}
+
+
+def year_after(n):
+    return {"yearAfter": n}
+
+
+def year_eq(n):
+    return {"yearEq": n}
+
+
+def cash_below(n):
+    return {"cashBelow": n}
+
+
+def days_below(n):
+    return {"workingDaysBelow": n}
+
+
+def and_all(nodes):
+    acc = nodes[0]
+    for node in nodes[1:]:
+        acc = cand(acc, node)
+    return acc
+
+
+# Facts a ContributionCond tree may name. A string that is not
+# in this set is rejected: there is no string atom.
+CONTRIB_FACTS = {
+    "noticeGivenAsInParagraph3_1_b",
+    "legislatureProvidedForPlanAndAssumptionInTime",
+    "agreementUnderSubsection4_3InForce",
+    "employmentInParagraph6_2_aIndustries",
+    "termsProvideForCashRemuneration",
+    "residentInCanadaForItaDuringYear",
+    "hasContributorySelfEmployedEarnings",
+    "sectExistedInCanadaOn1966Jan1",
+    "sectMaintainedTenetsSince1966Jan1",
+    "electionMadeUnderSubsection13_3",
+    "isIndianAsDefinedInIndianAct",
+    "withinExtentProvidedByRegulations",
+    "prescribedRegulatoryConditionsMet",
+    "excessPaymentFromClericalAdministrativeOrSystemError",
+    "employerElectedBeforeEndOfThirdYear",
+    "employeeRepaidOrArrangedBeforeEndOfThirdYear",
+    "noCorrectingReturnFiledBeforeElection",
+    "ministerSpecifiedConditionsMet",
+    "appealAddressedToAssistantDirectorAndDeliveredOrMailed",
+}
+
+RESIDENT_WITH_EARNINGS = cand(
+    cfact("residentInCanadaForItaDuringYear"),
+    cfact("hasContributorySelfEmployedEarnings"))
+
+# One tree per rule that carries prose conditions. The prose
+# strings are left in place. A tree may be stricter than the
+# prose where the official text of that condition says more
+# (the industry class in s. 6(2)(a), both limbs of
+# s. 11(6)(a)(iii), the s. 10(1) earnings chapeau, the
+# s. 13(3) election, the s. 21.01(1) "if" limbs).
+CONTRIB_CONDS = {
+    "CPP-3-2": cand(
+        cfact("noticeGivenAsInParagraph3_1_b"),
+        cfact("legislatureProvidedForPlanAndAssumptionInTime")),
+    "CPP-4-2": cnot(cfact("agreementUnderSubsection4_3InForce")),
+    "CPP-6-2": cand(
+        cfact("employmentInParagraph6_2_aIndustries"),
+        cor(cash_below(250),
+            cand(cfact("termsProvideForCashRemuneration"),
+                 days_below(25)))),
+    "CPP-8-1.1": year_at_least(2019),
+    "CPP-8-1.2": year_at_least(2024),
+    "CPP-9-1.1": year_at_least(2019),
+    "CPP-9-1.2": year_at_least(2024),
+    "CPP-10-1": RESIDENT_WITH_EARNINGS,
+    "CPP-10-1.1": cand(year_at_least(2019), RESIDENT_WITH_EARNINGS),
+    "CPP-10-1.2": cand(year_at_least(2024), RESIDENT_WITH_EARNINGS),
+    "CPP-11-6": cand(
+        cfact("sectExistedInCanadaOn1966Jan1"),
+        cfact("sectMaintainedTenetsSince1966Jan1")),
+    "CPP-13-3.1": cand(year_at_least(2019),
+                       cfact("electionMadeUnderSubsection13_3")),
+    "CPP-13-3.2": cand(year_at_least(2024),
+                       cfact("electionMadeUnderSubsection13_3")),
+    "CPP-14": and_all([
+        cfact("isIndianAsDefinedInIndianAct"),
+        cfact("withinExtentProvidedByRegulations"),
+        cfact("prescribedRegulatoryConditionsMet"),
+    ]),
+    "CPP-18.1-1A": year_eq(2024),
+    "CPP-18.1-1B": year_at_least(2025),
+    "CPP-20-2": year_after(1997),
+    "CPP-21.01-1": and_all([
+        year_after(2015),
+        cfact("excessPaymentFromClericalAdministrativeOrSystemError"),
+        cfact("employerElectedBeforeEndOfThirdYear"),
+        cfact("employeeRepaidOrArrangedBeforeEndOfThirdYear"),
+        cfact("noCorrectingReturnFiledBeforeElection"),
+        cfact("ministerSpecifiedConditionsMet"),
+    ]),
+    "CPP-27.2-1": cfact(
+        "appealAddressedToAssistantDirectorAndDeliveredOrMailed"),
+}
+
+# (theorem, fixture name, field overrides, rule id, expected).
+# Every lifted rule is decided true and false. Year and amount
+# boundaries are the year before and the year of the test, or
+# the dollar and the day on each side of "less than".
+CONTRIB_CASES = [
+    ("cond_cpp_3_2_both", "case_cpp_3_2_both",
+     {"noticeGivenAsInParagraph3_1_b": True,
+      "legislatureProvidedForPlanAndAssumptionInTime": True},
+     "CPP-3-2", True),
+    ("cond_cpp_3_2_no_notice", "case_cpp_3_2_no_notice",
+     {"legislatureProvidedForPlanAndAssumptionInTime": True},
+     "CPP-3-2", False),
+    ("cond_cpp_3_2_no_legislature", "case_cpp_3_2_no_legislature",
+     {"noticeGivenAsInParagraph3_1_b": True},
+     "CPP-3-2", False),
+    ("cond_cpp_4_2_no_agreement", "case_bare",
+     {}, "CPP-4-2", True),
+    ("cond_cpp_4_2_agreement", "case_cpp_4_2_agreement",
+     {"agreementUnderSubsection4_3InForce": True},
+     "CPP-4-2", False),
+    ("cond_cpp_6_2_cash_249", "case_cpp_6_2_cash_249",
+     {"employmentInParagraph6_2_aIndustries": True,
+      "cashRemuneration": 249, "workingDays": 25},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_cash_250", "case_cpp_6_2_cash_250",
+     {"employmentInParagraph6_2_aIndustries": True,
+      "cashRemuneration": 250, "workingDays": 25},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_cash_0", "case_cpp_6_2_cash_0",
+     {"employmentInParagraph6_2_aIndustries": True,
+      "cashRemuneration": 0, "workingDays": 25},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_days_24", "case_cpp_6_2_days_24",
+     {"employmentInParagraph6_2_aIndustries": True,
+      "termsProvideForCashRemuneration": True,
+      "cashRemuneration": 250, "workingDays": 24},
+     "CPP-6-2", True),
+    ("cond_cpp_6_2_days_25", "case_cpp_6_2_days_25",
+     {"employmentInParagraph6_2_aIndustries": True,
+      "termsProvideForCashRemuneration": True,
+      "cashRemuneration": 250, "workingDays": 25},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_days_no_terms", "case_cpp_6_2_days_no_terms",
+     {"employmentInParagraph6_2_aIndustries": True,
+      "cashRemuneration": 250, "workingDays": 24},
+     "CPP-6-2", False),
+    ("cond_cpp_6_2_not_industry", "case_cpp_6_2_not_industry",
+     {"cashRemuneration": 249, "workingDays": 24,
+      "termsProvideForCashRemuneration": True},
+     "CPP-6-2", False),
+    ("cond_cpp_8_1_1_2018", "case_y2018", {"year": 2018}, "CPP-8-1.1", False),
+    ("cond_cpp_8_1_1_2019", "case_y2019", {"year": 2019}, "CPP-8-1.1", True),
+    ("cond_cpp_8_1_1_2026", "case_y2026", {"year": 2026}, "CPP-8-1.1", True),
+    ("cond_cpp_8_1_1_year0", "case_bare", {}, "CPP-8-1.1", False),
+    ("cond_cpp_8_1_2_2023", "case_y2023", {"year": 2023}, "CPP-8-1.2", False),
+    ("cond_cpp_8_1_2_2024", "case_y2024", {"year": 2024}, "CPP-8-1.2", True),
+    ("cond_cpp_8_1_2_2026", "case_y2026", {"year": 2026}, "CPP-8-1.2", True),
+    ("cond_cpp_9_1_1_2018", "case_y2018", {"year": 2018}, "CPP-9-1.1", False),
+    ("cond_cpp_9_1_1_2019", "case_y2019", {"year": 2019}, "CPP-9-1.1", True),
+    ("cond_cpp_9_1_1_2026", "case_y2026", {"year": 2026}, "CPP-9-1.1", True),
+    ("cond_cpp_9_1_2_2023", "case_y2023", {"year": 2023}, "CPP-9-1.2", False),
+    ("cond_cpp_9_1_2_2024", "case_y2024", {"year": 2024}, "CPP-9-1.2", True),
+    ("cond_cpp_9_1_2_2026", "case_y2026", {"year": 2026}, "CPP-9-1.2", True),
+    ("cond_cpp_10_1_resident", "case_cpp_10_resident",
+     {"residentInCanadaForItaDuringYear": True,
+      "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1", True),
+    ("cond_cpp_10_1_nonresident", "case_cpp_10_nonresident",
+     {"hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1", False),
+    ("cond_cpp_10_1_no_earnings", "case_cpp_10_no_earnings",
+     {"residentInCanadaForItaDuringYear": True},
+     "CPP-10-1", False),
+    ("cond_cpp_10_1_1_2018", "case_cpp_10_2018",
+     {"year": 2018, "residentInCanadaForItaDuringYear": True,
+      "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1.1", False),
+    ("cond_cpp_10_1_1_2019", "case_cpp_10_2019",
+     {"year": 2019, "residentInCanadaForItaDuringYear": True,
+      "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1.1", True),
+    ("cond_cpp_10_1_1_2026", "case_cpp_10_2026",
+     {"year": 2026, "residentInCanadaForItaDuringYear": True,
+      "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1.1", True),
+    ("cond_cpp_10_1_1_2019_nonresident", "case_cpp_10_2019_nonresident",
+     {"year": 2019, "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1.1", False),
+    ("cond_cpp_10_1_1_2019_no_earnings", "case_cpp_10_2019_no_earnings",
+     {"year": 2019, "residentInCanadaForItaDuringYear": True},
+     "CPP-10-1.1", False),
+    ("cond_cpp_10_1_2_2023", "case_cpp_10_2023",
+     {"year": 2023, "residentInCanadaForItaDuringYear": True,
+      "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1.2", False),
+    ("cond_cpp_10_1_2_2024", "case_cpp_10_2024",
+     {"year": 2024, "residentInCanadaForItaDuringYear": True,
+      "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1.2", True),
+    ("cond_cpp_10_1_2_2026", "case_cpp_10_2026",
+     {"year": 2026, "residentInCanadaForItaDuringYear": True,
+      "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1.2", True),
+    ("cond_cpp_10_1_2_2024_nonresident", "case_cpp_10_2024_nonresident",
+     {"year": 2024, "hasContributorySelfEmployedEarnings": True},
+     "CPP-10-1.2", False),
+    ("cond_cpp_11_6_both", "case_cpp_11_6_both",
+     {"sectExistedInCanadaOn1966Jan1": True,
+      "sectMaintainedTenetsSince1966Jan1": True},
+     "CPP-11-6", True),
+    ("cond_cpp_11_6_existence_only", "case_cpp_11_6_existence_only",
+     {"sectExistedInCanadaOn1966Jan1": True},
+     "CPP-11-6", False),
+    ("cond_cpp_11_6_maintenance_only", "case_cpp_11_6_maintenance_only",
+     {"sectMaintainedTenetsSince1966Jan1": True},
+     "CPP-11-6", False),
+    ("cond_cpp_13_3_1_2018", "case_cpp_13_2018",
+     {"year": 2018, "electionMadeUnderSubsection13_3": True},
+     "CPP-13-3.1", False),
+    ("cond_cpp_13_3_1_2019", "case_cpp_13_2019",
+     {"year": 2019, "electionMadeUnderSubsection13_3": True},
+     "CPP-13-3.1", True),
+    ("cond_cpp_13_3_1_2026", "case_cpp_13_2026",
+     {"year": 2026, "electionMadeUnderSubsection13_3": True},
+     "CPP-13-3.1", True),
+    ("cond_cpp_13_3_1_2019_no_election", "case_y2019",
+     {"year": 2019}, "CPP-13-3.1", False),
+    ("cond_cpp_13_3_2_2023", "case_cpp_13_2023",
+     {"year": 2023, "electionMadeUnderSubsection13_3": True},
+     "CPP-13-3.2", False),
+    ("cond_cpp_13_3_2_2024", "case_cpp_13_2024",
+     {"year": 2024, "electionMadeUnderSubsection13_3": True},
+     "CPP-13-3.2", True),
+    ("cond_cpp_13_3_2_2026", "case_cpp_13_2026",
+     {"year": 2026, "electionMadeUnderSubsection13_3": True},
+     "CPP-13-3.2", True),
+    ("cond_cpp_13_3_2_2024_no_election", "case_y2024",
+     {"year": 2024}, "CPP-13-3.2", False),
+    ("cond_cpp_14_all", "case_cpp_14_all",
+     {"isIndianAsDefinedInIndianAct": True,
+      "withinExtentProvidedByRegulations": True,
+      "prescribedRegulatoryConditionsMet": True},
+     "CPP-14", True),
+    ("cond_cpp_14_not_indian", "case_cpp_14_not_indian",
+     {"withinExtentProvidedByRegulations": True,
+      "prescribedRegulatoryConditionsMet": True},
+     "CPP-14", False),
+    ("cond_cpp_14_no_extent", "case_cpp_14_no_extent",
+     {"isIndianAsDefinedInIndianAct": True,
+      "prescribedRegulatoryConditionsMet": True},
+     "CPP-14", False),
+    ("cond_cpp_14_no_prescribed", "case_cpp_14_no_prescribed",
+     {"isIndianAsDefinedInIndianAct": True,
+      "withinExtentProvidedByRegulations": True},
+     "CPP-14", False),
+    ("cond_cpp_18_1_1a_2023", "case_y2023", {"year": 2023}, "CPP-18.1-1A", False),
+    ("cond_cpp_18_1_1a_2024", "case_y2024", {"year": 2024}, "CPP-18.1-1A", True),
+    ("cond_cpp_18_1_1a_2025", "case_y2025", {"year": 2025}, "CPP-18.1-1A", False),
+    ("cond_cpp_18_1_1a_year0", "case_bare", {}, "CPP-18.1-1A", False),
+    ("cond_cpp_18_1_1b_2024", "case_y2024", {"year": 2024}, "CPP-18.1-1B", False),
+    ("cond_cpp_18_1_1b_2025", "case_y2025", {"year": 2025}, "CPP-18.1-1B", True),
+    ("cond_cpp_18_1_1b_2026", "case_y2026", {"year": 2026}, "CPP-18.1-1B", True),
+    ("cond_cpp_20_2_1997", "case_y1997", {"year": 1997}, "CPP-20-2", False),
+    ("cond_cpp_20_2_1998", "case_y1998", {"year": 1998}, "CPP-20-2", True),
+    ("cond_cpp_20_2_2026", "case_y2026", {"year": 2026}, "CPP-20-2", True),
+    ("cond_cpp_20_2_year0", "case_bare", {}, "CPP-20-2", False),
+    ("cond_cpp_21_01_1_2016", "case_cpp_21_2016",
+     {"year": 2016,
+      "excessPaymentFromClericalAdministrativeOrSystemError": True,
+      "employerElectedBeforeEndOfThirdYear": True,
+      "employeeRepaidOrArrangedBeforeEndOfThirdYear": True,
+      "noCorrectingReturnFiledBeforeElection": True,
+      "ministerSpecifiedConditionsMet": True},
+     "CPP-21.01-1", True),
+    ("cond_cpp_21_01_1_2015", "case_cpp_21_2015",
+     {"year": 2015,
+      "excessPaymentFromClericalAdministrativeOrSystemError": True,
+      "employerElectedBeforeEndOfThirdYear": True,
+      "employeeRepaidOrArrangedBeforeEndOfThirdYear": True,
+      "noCorrectingReturnFiledBeforeElection": True,
+      "ministerSpecifiedConditionsMet": True},
+     "CPP-21.01-1", False),
+    ("cond_cpp_21_01_1_2026", "case_cpp_21_2026",
+     {"year": 2026,
+      "excessPaymentFromClericalAdministrativeOrSystemError": True,
+      "employerElectedBeforeEndOfThirdYear": True,
+      "employeeRepaidOrArrangedBeforeEndOfThirdYear": True,
+      "noCorrectingReturnFiledBeforeElection": True,
+      "ministerSpecifiedConditionsMet": True},
+     "CPP-21.01-1", True),
+    ("cond_cpp_21_01_1_no_error", "case_cpp_21_no_error",
+     {"year": 2016,
+      "employerElectedBeforeEndOfThirdYear": True,
+      "employeeRepaidOrArrangedBeforeEndOfThirdYear": True,
+      "noCorrectingReturnFiledBeforeElection": True,
+      "ministerSpecifiedConditionsMet": True},
+     "CPP-21.01-1", False),
+    ("cond_cpp_21_01_1_no_election", "case_cpp_21_no_election",
+     {"year": 2016,
+      "excessPaymentFromClericalAdministrativeOrSystemError": True,
+      "employeeRepaidOrArrangedBeforeEndOfThirdYear": True,
+      "noCorrectingReturnFiledBeforeElection": True,
+      "ministerSpecifiedConditionsMet": True},
+     "CPP-21.01-1", False),
+    ("cond_cpp_21_01_1_no_repayment", "case_cpp_21_no_repayment",
+     {"year": 2016,
+      "excessPaymentFromClericalAdministrativeOrSystemError": True,
+      "employerElectedBeforeEndOfThirdYear": True,
+      "noCorrectingReturnFiledBeforeElection": True,
+      "ministerSpecifiedConditionsMet": True},
+     "CPP-21.01-1", False),
+    ("cond_cpp_21_01_1_return_filed", "case_cpp_21_return_filed",
+     {"year": 2016,
+      "excessPaymentFromClericalAdministrativeOrSystemError": True,
+      "employerElectedBeforeEndOfThirdYear": True,
+      "employeeRepaidOrArrangedBeforeEndOfThirdYear": True,
+      "ministerSpecifiedConditionsMet": True},
+     "CPP-21.01-1", False),
+    ("cond_cpp_21_01_1_no_minister", "case_cpp_21_no_minister",
+     {"year": 2016,
+      "excessPaymentFromClericalAdministrativeOrSystemError": True,
+      "employerElectedBeforeEndOfThirdYear": True,
+      "employeeRepaidOrArrangedBeforeEndOfThirdYear": True,
+      "noCorrectingReturnFiledBeforeElection": True},
+     "CPP-21.01-1", False),
+    ("cond_cpp_21_01_1_year0", "case_cpp_21_year0",
+     {"excessPaymentFromClericalAdministrativeOrSystemError": True,
+      "employerElectedBeforeEndOfThirdYear": True,
+      "employeeRepaidOrArrangedBeforeEndOfThirdYear": True,
+      "noCorrectingReturnFiledBeforeElection": True,
+      "ministerSpecifiedConditionsMet": True},
+     "CPP-21.01-1", False),
+    ("cond_cpp_27_2_1_sent", "case_cpp_27_2_sent",
+     {"appealAddressedToAssistantDirectorAndDeliveredOrMailed": True},
+     "CPP-27.2-1", True),
+    ("cond_cpp_27_2_1_not_sent", "case_bare",
+     {}, "CPP-27.2-1", False),
+]
+
+
 def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -1826,6 +2193,64 @@ def parse_lit(s):
     if "/" in s:
         return parse_rate(s)
     return (int(s), 1)
+
+
+def check_ccond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed contributionCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in CONTRIB_FACTS:
+            failures.append(f"{rid}: unknown contribution fact {v!r}")
+    elif k in ("yearAtLeast", "yearAfter", "yearEq", "cashBelow", "workingDaysBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad contribution bound {k} {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts")
+            return
+        check_ccond(v[0], rid, failures)
+        check_ccond(v[1], rid, failures)
+    elif k == "not":
+        check_ccond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown contributionCond node {k!r}")
+
+
+def render_ccond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"ContributionCond.fact .{v}"
+    if k in ("yearAtLeast", "yearAfter", "yearEq", "cashBelow", "workingDaysBelow"):
+        return f"ContributionCond.{k} {v}"
+    if k in ("and", "or"):
+        return (f"ContributionCond.{k} ({render_ccond(v[0])}) "
+                f"({render_ccond(v[1])})")
+    if k == "not":
+        return f"ContributionCond.not ({render_ccond(v)})"
+    raise ValueError(f"unknown contributionCond node {k!r}")
+
+
+def render_contrib_case(name, overrides):
+    parts = []
+    for key, val in overrides.items():
+        if isinstance(val, bool):
+            parts.append(f"{key} := {'true' if val else 'false'}")
+        else:
+            parts.append(f"{key} := {val}")
+    body = ", ".join(parts)
+    return f"def {name} : ContributionCase := {{ {body} }}"
+
+
+CONTRIB_EVALUATOR = """
+/-- Whether a rule's lifted contributions condition holds of a
+    scenario; false where the rule carries no lifted condition. -/
+def contribCondHolds (r : Rule) (c : ContributionCase) : Bool :=
+  match r.contributionCond with
+  | some k => evalContributionCond c k
+  | none => false
+"""
 
 
 def render_expr(e):
@@ -1921,7 +2346,13 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("contributionCond"):
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                "    contributionCond := some "
+                f"({render_ccond(r['contributionCond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1944,6 +2375,18 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append(CONTRIB_EVALUATOR)
+    seen_cases = set()
+    for _th, fx, overrides, _rid, _exp in CONTRIB_CASES:
+        if fx in seen_cases:
+            continue
+        seen_cases.add(fx)
+        lines.append(render_contrib_case(fx, overrides))
+        lines.append("")
+    for th, fx, _overrides, rid, exp in CONTRIB_CASES:
+        lines.append(
+            f"theorem {th} : contribCondHolds {lean_name(rid)} {fx} = "
+            f"{'true' if exp else 'false'} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -1963,6 +2406,41 @@ def main():
     texts = section_texts(os.path.join(XML_DIR, inst["file"]))
     rules = DATA
     failures = []
+    prose_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(CONTRIB_CONDS) != prose_ids:
+        missing = sorted(prose_ids - set(CONTRIB_CONDS))
+        extra = sorted(set(CONTRIB_CONDS) - prose_ids)
+        failures.append(
+            f"contributionCond coverage mismatch: missing {missing}, extra {extra}")
+    by_id = {r["id"]: r for r in rules}
+    for rid, tree in CONTRIB_CONDS.items():
+        if rid not in by_id:
+            failures.append(f"{rid}: contributionCond on an unknown rule")
+            continue
+        by_id[rid]["contributionCond"] = tree
+        check_ccond(tree, rid, failures)
+    decided = {}
+    fixtures = {}
+    theorem_names = []
+    for th, fx, overrides, rid, exp in CONTRIB_CASES:
+        if th in theorem_names:
+            failures.append(f"duplicate contribution theorem {th}")
+        theorem_names.append(th)
+        if not th.replace("_", "").isalnum():
+            failures.append(f"bad theorem name {th}")
+        if rid not in CONTRIB_CONDS:
+            failures.append(f"{th}: rule {rid} is not a lifted condition")
+        if fx in fixtures and fixtures[fx] != overrides:
+            failures.append(f"fixture {fx} is defined twice with different fields")
+        fixtures[fx] = overrides
+        for key in overrides:
+            if key not in (
+                "year", "cashRemuneration", "workingDays", *CONTRIB_FACTS):
+                failures.append(f"{th}: unknown case field {key}")
+        decided.setdefault(rid, set()).add(bool(exp))
+    for rid in CONTRIB_CONDS:
+        if decided.get(rid) != {True, False}:
+            failures.append(f"{rid}: lifted condition is not decided both ways")
     ids = [r["id"] for r in rules]
     if len(ids) != len(set(ids)):
         failures.append("duplicate rule ids")
@@ -2013,10 +2491,12 @@ def main():
         f.write("\n")
     edges = [o for r in rules for o in r["overrides"]]
     resolved = sum(1 for o in edges if o["targetEncoded"])
+    n_lifted = sum(1 for r in rules if r.get("contributionCond"))
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
-        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems"
+        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems, "
+        f"{n_lifted} lifted contribution conditions ({len(CONTRIB_CASES)} contributionCond cases)"
     )
     print("all quote, override-words and section checks pass")
 

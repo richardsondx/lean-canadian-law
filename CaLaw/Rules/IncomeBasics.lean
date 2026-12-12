@@ -26,7 +26,8 @@ def rule_ITA_248_ER : Rule :=
     quote := "eligible relocation means a relocation of a taxpayer in respect of which the following apply:",
     formula := none,
     amounts := [("min_distance_advantage_km", ⟨40, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .relocationForBusinessEmploymentOrFullTimePostSecondary) (ItaIbCond.fact .ordinarilyResidedAtOldBeforeAndNewAfter)) (ItaIbCond.or (ItaIbCond.fact .absentFromButResidentInCanada) (ItaIbCond.fact .bothOldAndNewResidencesInCanada))) (ItaIbCond.distanceReductionKmGe 40)) }
 
 def rule_ITA_248_EMPL : Rule :=
   { id := "ITA-248-EMPL",
@@ -96,7 +97,8 @@ def rule_ITA_62_3_ME : Rule :=
     quote := "moving expenses includes any expense incurred as or on account of",
     formula := none,
     amounts := [("para_g_cap_dollars", ⟨5000, 1⟩), ("para_c_max_days", ⟨15, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .isQualifyingMovingExpenseAToH) (ItaIbCond.or (ItaIbCond.not (ItaIbCond.fact .isMealsAndLodgingNearResidenceParaC)) (ItaIbCond.daysLe 15))) (ItaIbCond.or (ItaIbCond.not (ItaIbCond.fact .isOldResidenceCarryingCostsParaG)) (ItaIbCond.fact .oldResidenceVacantUnrentedAndListedForSale))) }
 
 def rule_ITA_63_3_ACCEA : Rule :=
   { id := "ITA-63-3-ACCEA",
@@ -110,7 +112,8 @@ def rule_ITA_63_3_ACCEA : Rule :=
     quote := "annual child care expense amount , in respect of an eligible child of a taxpayer for a taxation year, means (a) $11,000, if the child is a person in respect of whom an amount may be deducted under section 118.3 in computing a taxpayer’s tax payable under this Part for the year, and (b) if the child is not a person referred to in paragraph (a), (i) $8,000, if the child is under 7 years of age at the end of the year, and (ii) $5,000, in any other case;",
     formula := none,
     amounts := [("disability_tier_dollars", ⟨11000, 1⟩), ("under7_tier_dollars", ⟨8000, 1⟩), ("other_tier_dollars", ⟨5000, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .isEligibleChild) (ItaIbCond.or (ItaIbCond.or (ItaIbCond.and (ItaIbCond.fact .isDtcEligibleS118_3) (ItaIbCond.fact .tierIs11000)) (ItaIbCond.and (ItaIbCond.and (ItaIbCond.not (ItaIbCond.fact .isDtcEligibleS118_3)) (ItaIbCond.ageLt 7)) (ItaIbCond.fact .tierIs8000))) (ItaIbCond.and (ItaIbCond.and (ItaIbCond.not (ItaIbCond.fact .isDtcEligibleS118_3)) (ItaIbCond.not (ItaIbCond.ageLt 7))) (ItaIbCond.fact .tierIs5000)))) }
 
 def rule_ITA_63_3_CCE : Rule :=
   { id := "ITA-63-3-CCE",
@@ -124,7 +127,8 @@ def rule_ITA_63_3_CCE : Rule :=
     quote := "child care expense means an expense incurred in a taxation year for the purpose of providing in Canada, for an eligible child of a taxpayer, child care services including baby sitting services, day nursery services or services provided at a boarding school or camp if the services were provided",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-63-3-ELIG", "ITA-63-3-SUPP", "ITA-63-3-PCCEA"] }
+    defLinks := ["ITA-63-3-ELIG", "ITA-63-3-SUPP", "ITA-63-3-PCCEA"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .servicesProvidedInCanadaForEligibleChild) (ItaIbCond.or (ItaIbCond.fact .purposeIsWorkBusinessOrResearch) (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .purposeIsQualifyingSchoolProgram) (ItaIbCond.programWeeksGe 3)) (ItaIbCond.or (ItaIbCond.programHoursPerWeekGe 10) (ItaIbCond.programHoursPerMonthGe 12))))) (ItaIbCond.fact .providerIsResidentOfCanada)) (ItaIbCond.not (ItaIbCond.fact .providerIsParentOrSupportingPerson))) (ItaIbCond.not (ItaIbCond.fact .providerIsRelatedPersonUnder18))) (ItaIbCond.not (ItaIbCond.fact .providerIsS118DependantOfTaxpayerOrSupporting))) (ItaIbCond.not (ItaIbCond.fact .isExcludedMedicalClothingTransportEducationOrBoardExpense))) }
 
 def rule_ITA_63_3_EARN : Rule :=
   { id := "ITA-63-3-EARN",
@@ -152,7 +156,8 @@ def rule_ITA_63_3_ELIG : Rule :=
     quote := "eligible child of a taxpayer for a taxation year means (a) a child of the taxpayer or of the taxpayer’s spouse or common-law partner, or (b) a child dependent on the taxpayer or the taxpayer’s spouse or common-law partner for support and whose income for the year does not exceed the amount determined for F in subsection 118(1.1) for the year if at any time during the year, the child (c) is under 16 years of age, or (d) is dependent on the taxpayer or on the taxpayer’s spouse or common-law partner and has a mental or physical infirmity;",
     formula := none,
     amounts := [("eligibility_age_years", ⟨16, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.or (ItaIbCond.fact .isChildOfTaxpayerOrSpouseClp) (ItaIbCond.and (ItaIbCond.fact .isDependentChildForSupport) (ItaIbCond.fact .childIncomeLeS118_1_1F))) (ItaIbCond.or (ItaIbCond.ageLt 16) (ItaIbCond.fact .isDependentWithMentalOrPhysicalInfirmity))) }
 
 def rule_ITA_63_3_PCCEA : Rule :=
   { id := "ITA-63-3-PCCEA",
@@ -180,7 +185,8 @@ def rule_ITA_63_3_SUPP : Rule :=
     quote := "supporting person of an eligible child of a taxpayer for a taxation year means a person, other than the taxpayer, who is (a) a parent of the child, (b) the taxpayer’s spouse or common-law partner, or (c) an individual who deducted an amount under section 118 for the year in respect of the child if the parent, spouse or common-law partner or individual, as the case may be, resided with the taxpayer at any time during the year and at any time within 60 days after the end of the year.",
     formula := none,
     amounts := [("residence_window_days_after_year_end", ⟨60, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .personOtherThanTaxpayer) (ItaIbCond.or (ItaIbCond.or (ItaIbCond.fact .isParentOfChild) (ItaIbCond.fact .isSpouseOrClpOfTaxpayer)) (ItaIbCond.fact .deductedS118ForChild))) (ItaIbCond.fact .residedWithTaxpayerDuringYear)) (ItaIbCond.fact .residedWithTaxpayerAfterYearEnd)) (ItaIbCond.daysLe 60)) }
 
 def rule_ITA_3 : Rule :=
   { id := "ITA-3",
@@ -196,7 +202,8 @@ def rule_ITA_3 : Rule :=
     quote := "The income of a taxpayer for a taxation year for the purposes of this Part is the taxpayer’s income for the year determined by the following rules:",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .computingPartIIncomeUnderS3) }
 
 def rule_ITA_5_1 : Rule :=
   { id := "ITA-5-1",
@@ -240,7 +247,8 @@ def rule_ITA_6_1A : Rule :=
     quote := "the value of board, lodging and other benefits of any kind whatever received or enjoyed by the taxpayer, or by a person who does not deal at arm’s length with the taxpayer, in the year in respect of, in the course of, or by virtue of the taxpayer’s office or employment, except any benefit",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-248-EMPL", "ITA-248-OFFICE"] }
+    defLinks := ["ITA-248-EMPL", "ITA-248-OFFICE"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .benefitReceivedOrEnjoyedInYear) (ItaIbCond.fact .inCourseOfOrByVirtueOfEmployment)) (ItaIbCond.not (ItaIbCond.fact .derivedFromExceptedEmployerPlanOrCarveOut))) }
 
 def rule_ITA_6_1B : Rule :=
   { id := "ITA-6-1B",
@@ -254,7 +262,8 @@ def rule_ITA_6_1B : Rule :=
     quote := "all amounts received by the taxpayer in the year as an allowance for personal or living expenses or as an allowance for any other purpose, except",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-248-EMPL", "ITA-248-OFFICE"] }
+    defLinks := ["ITA-248-EMPL", "ITA-248-OFFICE"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .receivedAsAllowanceInYear) (ItaIbCond.not (ItaIbCond.fact .isExceptedAllowanceS6_1bItoIx))) }
 
 def rule_ITA_6_1C : Rule :=
   { id := "ITA-6-1C",
@@ -296,7 +305,8 @@ def rule_ITA_6_1E : Rule :=
     quote := "if at any time in the year an automobile is made available to the taxpayer, or to a particular person who does not deal at arm’s length with the taxpayer, by another person (referred to in this paragraph as “the employer”) because of or as a consequence of a previous, the current or an intended office or employment of the taxpayer, the amount, if any, by which",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .autoMadeAvailableByEmployerForEmployment) }
 
 def rule_ITA_6_1E1 : Rule :=
   { id := "ITA-6-1E1",
@@ -312,7 +322,8 @@ def rule_ITA_6_1E1 : Rule :=
     quote := "the total of all amounts contributed in the year in respect of the taxpayer by the taxpayer’s employer to a group sickness or accident insurance plan, except to the extent that the contributions are attributable to benefits under the plan that, if received by the taxpayer, would be included in the taxpayer’s income under paragraph (f) in the year the benefits are received if that paragraph were read without regard to its subparagraph (v);",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .employerContributedToGroupSicknessOrAccidentPlan) (ItaIbCond.not (ItaIbCond.fact .attributableToPara6_1fTaxableBenefits))) }
 
 def rule_ITA_6_1F : Rule :=
   { id := "ITA-6-1F",
@@ -326,7 +337,8 @@ def rule_ITA_6_1F : Rule :=
     quote := "the total of all amounts received by the taxpayer in the year that were payable to the taxpayer on a periodic basis in respect of the loss of all or any part of the taxpayer’s income from an office or employment, pursuant to",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .periodicLossOfEmploymentIncomePaymentReceived) (ItaIbCond.fact .fromListedEmployerContributedInsurancePlan)) }
 
 def rule_ITA_6_1G : Rule :=
   { id := "ITA-6-1G",
@@ -340,7 +352,8 @@ def rule_ITA_6_1G : Rule :=
     quote := "the total of all amounts each of which is an amount received by the taxpayer in the year out of or under an employee benefit plan or from the disposition of any interest in any such plan, other than the portion thereof that is",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .receivedOutOfOrOnDispositionOfEbp) (ItaIbCond.not (ItaIbCond.fact .isExcludedEbpPortionS6_1gItoIv))) }
 
 def rule_ITA_6_1H : Rule :=
   { id := "ITA-6-1H",
@@ -368,7 +381,8 @@ def rule_ITA_6_1I : Rule :=
     quote := "the amount, if any, by which the total of all amounts received by any person as benefits (other than amounts received by or from a trust governed by a salary deferral arrangement) in the year out of or under a salary deferral arrangement in respect of the taxpayer exceeds the amount, if any, by which",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .receivedBenefitUnderSalaryDeferralArrangement) (ItaIbCond.not (ItaIbCond.fact .receivedByOrFromSdaTrust))) }
 
 def rule_ITA_6_1J : Rule :=
   { id := "ITA-6-1J",
@@ -382,7 +396,8 @@ def rule_ITA_6_1J : Rule :=
     quote := "amounts received by the taxpayer in the year as an award or reimbursement in respect of an amount that would, if the taxpayer were entitled to no reimbursements or awards, be deductible under subsection 8(1) in computing the income of the taxpayer, except to the extent that the amounts so received",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .receivedAwardOrReimbursementForS8_1Amount) (ItaIbCond.not (ItaIbCond.fact .otherwiseIncludedOrCountedInS8_1Claim))) }
 
 def rule_ITA_6_1K : Rule :=
   { id := "ITA-6-1K",
@@ -396,7 +411,8 @@ def rule_ITA_6_1K : Rule :=
     quote := "in any other case, the amount equal to the product obtained when the amount prescribed for the year is multiplied by the total number of kilometres that the automobile is driven (otherwise than in connection with or in the course of the taxpayer’s office or employment) during the period or periods referred to in subparagraph 6(1)(k)(ii), and",
     formula := none,
     amounts := [("standby_fraction", ⟨1, 2⟩), ("repayment_window_days", ⟨45, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .s6_1eStandbyChargeDetermined) (ItaIbCond.fact .employerPaysNonEmploymentAutoOperatingCosts)) (ItaIbCond.not (ItaIbCond.and (ItaIbCond.fact .autoOperatingCostsRepaidToPayor) (ItaIbCond.daysLe 45)))) }
 
 def rule_ITA_6_1L : Rule :=
   { id := "ITA-6-1L",
@@ -412,7 +428,8 @@ def rule_ITA_6_1L : Rule :=
     quote := "the value of a benefit in respect of the operation of an automobile (other than a benefit to which paragraph (k) applies or would apply but for subparagraph (k)(iii)) received or enjoyed by the taxpayer, or by a person related to the taxpayer, in the year in respect of, in the course of or because of, the taxpayer’s office or employment.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .isAutoOperatingBenefitInCourseOfEmployment) (ItaIbCond.not (ItaIbCond.fact .s6_1kAppliesOrWouldApplyButForRepayment))) }
 
 def rule_ITA_6_2 : Rule :=
   { id := "ITA-6-2",
@@ -428,7 +445,8 @@ def rule_ITA_6_2 : Rule :=
     quote := "a reasonable standby charge for an automobile for the total number of days (in this subsection referred to as the “total available days”) in a taxation year during which the automobile is made available",
     formula := none,
     amounts := [("standby_rate_percent_per_month", ⟨2, 1⟩), ("personal_km_factor", ⟨1667, 1⟩), ("leasing_fraction", ⟨2, 3⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .autoMadeAvailableByEmployerForEmployment) }
 
 def rule_ITA_6_3 : Rule :=
   { id := "ITA-6-3",
@@ -458,7 +476,8 @@ def rule_ITA_6_4 : Rule :=
     quote := "Where at any time in a taxation year a taxpayer’s life is insured under a group term life insurance policy, there shall be included in computing the taxpayer’s income for the year from an office or employment the amount, if any, prescribed",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .lifeInsuredUnderGroupTermLifePolicyInYear) }
 
 def rule_ITA_6_6 : Rule :=
   { id := "ITA-6-6",
@@ -474,7 +493,8 @@ def rule_ITA_6_6 : Rule :=
     quote := "Notwithstanding subsection 6(1), in computing the income of a taxpayer for a taxation year from an office or employment, there shall not be included any amount received or enjoyed by the taxpayer in respect of, in the course or by virtue of the office or employment",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .receivedBoardLodgingOrTransportAtSpecialOrRemoteSite) (ItaIbCond.fact .meetsS6_6SpecialOrRemoteSiteConditions)) }
 
 def rule_ITA_6_16 : Rule :=
   { id := "ITA-6-16",
@@ -513,7 +533,8 @@ def rule_ITA_7_1 : Rule :=
     quote := "Subject to subsection (1.1), where a particular qualifying person has agreed to sell or issue securities of the particular qualifying person (or of a qualifying person with which the particular qualifying person does not deal at arm’s length) to an employee",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-7-7-QP", "ITA-7-7-SEC", "ITA-248-EMPL"] }
+    defLinks := ["ITA-7-7-QP", "ITA-7-7-SEC", "ITA-248-EMPL"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee) (ItaIbCond.fact .employeeAcquiredSecuritiesUnderAgreement)) }
 
 def rule_ITA_7_1_1 : Rule :=
   { id := "ITA-7-1.1",
@@ -529,7 +550,8 @@ def rule_ITA_7_1_1 : Rule :=
     quote := "in applying paragraph (1)(a) in respect of the employee’s acquisition of the share, the reference in that paragraph to “the taxation year in which the employee acquired the securities” shall be read as a reference to “the taxation year in which the employee disposed of or exchanged the securities”.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-7-7-SEC"] }
+    defLinks := ["ITA-7-7-SEC"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.yyyymmGe 197704) (ItaIbCond.fact .agreementMadeByCcpc)) (ItaIbCond.fact .shareOfCcpcOrNonArmsLengthCcpc)) (ItaIbCond.fact .employeeAtArmsLengthImmediatelyAfterAgreement)) }
 
 def rule_ITA_7_2 : Rule :=
   { id := "ITA-7-2",
@@ -562,7 +584,8 @@ def rule_ITA_7_3 : Rule :=
     quote := "If a particular qualifying person has agreed to sell or issue securities of the particular person, or of a qualifying person with which it does not deal at arm’s length, to an employee of the particular person or of a qualifying person with which it does not deal at arm’s length",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-7-7-QP", "ITA-7-7-SEC"] }
+    defLinks := ["ITA-7-7-QP", "ITA-7-7-SEC"],
+    itaIbCond := some (ItaIbCond.fact .qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee) }
 
 def rule_ITA_7_5 : Rule :=
   { id := "ITA-7-5",
@@ -578,7 +601,8 @@ def rule_ITA_7_5 : Rule :=
     quote := "This section does not apply if the benefit conferred by the agreement was not received in respect of, in the course of, or by virtue of, the employment.",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-248-EMPL"] }
+    defLinks := ["ITA-248-EMPL"],
+    itaIbCond := some (ItaIbCond.fact .benefitNotReceivedByVirtueOfEmployment) }
 
 def rule_ITA_8_1B : Rule :=
   { id := "ITA-8-1B",
@@ -606,7 +630,8 @@ def rule_ITA_8_1C : Rule :=
     quote := "the amount, not exceeding the taxpayer’s remuneration for the year from the office or employment, equal to",
     formula := none,
     amounts := [("monthly_amount_dollars", ⟨1000, 1⟩), ("max_months", ⟨10, 1⟩), ("remuneration_fraction", ⟨1, 3⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .holdsQualifyingClergyOrderOrMinisterRole) }
 
 def rule_ITA_8_1F : Rule :=
   { id := "ITA-8-1F",
@@ -620,7 +645,8 @@ def rule_ITA_8_1F : Rule :=
     quote := "where the taxpayer was employed in the year in connection with the selling of property or negotiating of contracts for the taxpayer’s employer, and",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .employedSellingPropertyOrNegotiatingContracts) (ItaIbCond.fact .requiredByContractToPayOwnExpenses)) (ItaIbCond.fact .ordinarilyRequiredDutiesAwayFromEmployerPlace)) (ItaIbCond.fact .remuneratedByCommissionsOrSalesVolume)) (ItaIbCond.not (ItaIbCond.fact .receivedNonTaxableTravelAllowanceS6_1bV))) }
 
 def rule_ITA_8_1H : Rule :=
   { id := "ITA-8-1H",
@@ -634,7 +660,8 @@ def rule_ITA_8_1H : Rule :=
     quote := "where the taxpayer, in the year, (i) was ordinarily required to carry on the duties of the office or employment away from the employer’s place of business or in different places, and (ii) was required under the contract of employment to pay the travel expenses incurred by the taxpayer in the performance of the duties of the office or employment, amounts expended by the taxpayer in the year (other than motor vehicle expenses) for travelling in the course of the office or employment,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .ordinarilyRequiredDutiesAwayFromEmployerPlace) (ItaIbCond.fact .requiredByContractToPayTravelExpenses)) (ItaIbCond.not (ItaIbCond.fact .isMotorVehicleExpense))) (ItaIbCond.not (ItaIbCond.fact .receivedNonTaxableTravelAllowanceS6_1bVToVii))) (ItaIbCond.not (ItaIbCond.fact .claimsDeductionUnderS8_1eFOrG))) }
 
 def rule_ITA_8_1H1 : Rule :=
   { id := "ITA-8-1H1",
@@ -648,7 +675,8 @@ def rule_ITA_8_1H1 : Rule :=
     quote := "where the taxpayer, in the year, (i) was ordinarily required to carry on the duties of the office or employment away from the employer’s place of business or in different places, and (ii) was required under the contract of employment to pay motor vehicle expenses incurred in the performance of the duties of the office or employment, amounts expended by the taxpayer in the year in respect of motor vehicle expenses incurred for travelling in the course of the office or employment,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .ordinarilyRequiredDutiesAwayFromEmployerPlace) (ItaIbCond.fact .requiredByContractToPayMotorVehicleExpenses)) (ItaIbCond.not (ItaIbCond.fact .receivedNonTaxableMotorVehicleAllowanceS6_1b))) (ItaIbCond.not (ItaIbCond.fact .claimsDeductionUnderS8_1f))) }
 
 def rule_ITA_8_1I : Rule :=
   { id := "ITA-8-1I",
@@ -662,7 +690,8 @@ def rule_ITA_8_1I : Rule :=
     quote := "an amount paid by the taxpayer in the year, or on behalf of the taxpayer in the year if the amount paid on behalf of the taxpayer is required to be included in the taxpayer’s income for the year, as (i) annual professional membership dues the payment of which was necessary to maintain a professional status recognized by statute, (ii) office rent, or salary to an assistant or substitute, the payment of which by the officer or employee was required by the",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .paidOrIncludedQualifyingS8_1iDuesOrExpenses) (ItaIbCond.not (ItaIbCond.fact .reimbursedOrEntitledToReimbursement))) }
 
 def rule_ITA_8_1J : Rule :=
   { id := "ITA-8-1J",
@@ -676,7 +705,8 @@ def rule_ITA_8_1J : Rule :=
     quote := "where a deduction may be made under paragraph 8(1)(f), 8(1)(h) or 8(1)(h.1) in computing the taxpayer’s income from an office or employment for a taxation year, (i) any interest paid by the taxpayer in the year on borrowed money used for the purpose of acquiring, or on an amount payable for the acquisition of, property that is",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .deductionAllowedUnderS8_1fHOrH1) (ItaIbCond.fact .interestOnVehicleOrAircraftUsedInDuties)) }
 
 def rule_ITA_8_1M : Rule :=
   { id := "ITA-8-1M",
@@ -704,7 +734,8 @@ def rule_ITA_8_1S : Rule :=
     quote := "if the taxpayer is employed as a tradesperson at any time in the taxation year, the lesser of $1,000 and the amount determined by the formula A - $1,000 where A is the lesser of (i) the total of all amounts each of which is the cost of an eligible tool acquired by the taxpayer in the year, and (ii) the total of",
     formula := none,
     amounts := [("deduction_cap_dollars", ⟨1000, 1⟩), ("formula_threshold_dollars", ⟨1000, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .employedAsTradespersonInYear) }
 
 def rule_ITA_8_1T : Rule :=
   { id := "ITA-8-1T",
@@ -718,7 +749,8 @@ def rule_ITA_8_1T : Rule :=
     quote := "if the taxpayer is an eligible tradesperson for the year, an amount equal to the lesser of (i) $10,000, and (ii) the total of all amounts each of which is a temporary relocation deduction of the taxpayer for the year in respect of an eligible temporary relocation of the taxpayer.",
     formula := none,
     amounts := [("deduction_cap_dollars", ⟨10000, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .isEligibleTradespersonS8_14) }
 
 def rule_ITA_8_2 : Rule :=
   { id := "ITA-8-2",
@@ -750,7 +782,8 @@ def rule_ITA_8_10 : Rule :=
     quote := "An amount otherwise deductible for a taxation year under paragraph (1)(c), (f), (h) or (h.1) or subparagraph (1)(i)(ii) or (iii) by a taxpayer shall not be deducted unless the taxpayer’s employer confirms in prescribed form",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .isDeductionUnderS8_1cFHh1OrIiiIii) (ItaIbCond.not (ItaIbCond.and (ItaIbCond.fact .employerConfirmedInPrescribedForm) (ItaIbCond.fact .confirmationFiledWithReturn)))) }
 
 def rule_ITA_8_13 : Rule :=
   { id := "ITA-8-13",
@@ -767,7 +800,8 @@ def rule_ITA_8_13 : Rule :=
     quote := "Notwithstanding paragraphs 8(1)(f) and 8(1)(i), (a) no amount is deductible in computing an individual’s income for a taxation year from an office or employment in respect of any part (in this subsection referred to as the “work space”) of a self-contained domestic establishment in which the individual resides, except to the extent that the work space is either (i) the place where the individual principally performs the duties of the office or employment, or (ii) used exclusively during the period in respect of which the amount relates for the purpose of earning income from the office or employment",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .expenseForHomeWorkSpace) (ItaIbCond.not (ItaIbCond.or (ItaIbCond.fact .workSpaceIsPrincipalPlaceOfDuties) (ItaIbCond.and (ItaIbCond.fact .workSpaceUsedExclusivelyForEmployment) (ItaIbCond.fact .workSpaceUsedRegularlyForMeetingCustomers))))) }
 
 def rule_ITA_9_3 : Rule :=
   { id := "ITA-9-3",
@@ -811,7 +845,8 @@ def rule_ITA_56_1A : Rule :=
     quote := "any amount received by the taxpayer in the year as, on account or in lieu of payment of, or in satisfaction of, (i) a superannuation or pension benefit including, without limiting the generality of the foregoing,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .receivedListedPensionOrRetiringAllowanceS56_1a) }
 
 def rule_ITA_56_1A1 : Rule :=
   { id := "ITA-56-1A1",
@@ -839,7 +874,8 @@ def rule_ITA_56_1B : Rule :=
     quote := "the total of all amounts each of which is an amount determined by the formula A - (B + C) where A is the total of all amounts each of which is a support amount received after 1996 and before the end of the year by the taxpayer from a particular person where the taxpayer and the particular person were living separate and apart at the time the amount was received,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.yearGt 1996) (ItaIbCond.fact .supportAmountReceivedWhileLivingSeparateAndApart)) }
 
 def rule_ITA_56_1D : Rule :=
   { id := "ITA-56-1D",
@@ -853,7 +889,8 @@ def rule_ITA_56_1D : Rule :=
     quote := "any amount received by the taxpayer in the year as an annuity payment other than an amount (i) otherwise required to be included in computing the taxpayer’s income for the year, (ii) with respect to an interest in an annuity contract to which subsection 12.2(1) applies (or would apply if the contract had an anniversary day in the year at a time when the taxpayer held the interest), (iii) received out of or under an annuity contract issued or effected as a TFSA, or",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .receivedAnnuityPaymentInYear) (ItaIbCond.not (ItaIbCond.fact .isExcludedAnnuityS56_1d))) }
 
 def rule_ITA_56_1H : Rule :=
   { id := "ITA-56-1H",
@@ -895,7 +932,8 @@ def rule_ITA_56_1N : Rule :=
     quote := "exceeds (ii) the taxpayer’s scholarship exemption for the year computed under subsection (3);",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .receivedScholarshipFellowshipBursaryOrQualifyingPrize) (ItaIbCond.not (ItaIbCond.fact .isExcludedS56_1qBusinessEmploymentOrPrescribedPrize))) }
 
 def rule_ITA_56_1O : Rule :=
   { id := "ITA-56-1O",
@@ -909,7 +947,8 @@ def rule_ITA_56_1O : Rule :=
     quote := "the amount, if any, by which any grant received by the taxpayer in the year to enable the taxpayer to carry on research or any similar work exceeds the total of expenses incurred by the taxpayer in the year for the purpose of carrying on the work, other than",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .receivedResearchGrantInYear) }
 
 def rule_ITA_56_1R : Rule :=
   { id := "ITA-56-1R",
@@ -937,7 +976,8 @@ def rule_ITA_56_1U : Rule :=
     quote := "a social assistance payment made on the basis of a means, needs or income test and received in the year by",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .isMeansNeedsOrIncomeTestedSocialAssistance) (ItaIbCond.or (ItaIbCond.and (ItaIbCond.fact .receivedByTaxpayerInYear) (ItaIbCond.not (ItaIbCond.and (ItaIbCond.fact .residedWithSpouseOrClpWhenReceived) (ItaIbCond.fact .taxpayerIncomeLtSpouseIncome)))) (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .receivedBySpouseOrClpInYear) (ItaIbCond.fact .residedWithSpouseOrClpWhenReceived)) (ItaIbCond.fact .spouseIncomeLtTaxpayerIncome)))) (ItaIbCond.not (ItaIbCond.fact .otherwiseRequiredIncludedInIncome))) }
 
 def rule_ITA_56_1V : Rule :=
   { id := "ITA-56-1V",
@@ -965,7 +1005,8 @@ def rule_ITA_56_1X : Rule :=
     quote := "any amount, including a return of contributions, received in the year by the taxpayer or another person, other than an amount required to be included in that other person’s income for a taxation year under paragraph 12(1)(n.3), out of or under a retirement compensation arrangement that can reasonably be considered to have been received in respect of an office or employment of the taxpayer;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .receivedRcaAmountInRespectOfEmployment) (ItaIbCond.not (ItaIbCond.fact .requiredIncludedInOtherPersonIncomeS12_1n3))) }
 
 def rule_ITA_56_2 : Rule :=
   { id := "ITA-56-2",
@@ -993,7 +1034,8 @@ def rule_ITA_56_4 : Rule :=
     quote := "Where a taxpayer has, at any time before the end of a taxation year, transferred or assigned to a person with whom the taxpayer was not dealing at arm’s length the right to an amount (other than any portion of a retirement pension assigned by the taxpayer under section 65.1 of the Canada Pension Plan or a comparable provision of a provincial pension plan as defined in section 3 of that Act)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .transferredRightToNonArmsLengthBeforeYearEnd) (ItaIbCond.fact .amountWouldOtherwiseBeIncludedInIncome)) (ItaIbCond.not (ItaIbCond.fact .isCppOrProvincialPensionAssignment))) (ItaIbCond.fact .relatesToCanadianResidencePeriod)) (ItaIbCond.not (ItaIbCond.and (ItaIbCond.fact .incomeIsFromProperty) (ItaIbCond.fact .alsoTransferredOrAssignedProperty)))) }
 
 def rule_ITA_56_6 : Rule :=
   { id := "ITA-56-6",
@@ -1007,7 +1049,8 @@ def rule_ITA_56_6 : Rule :=
     quote := "There shall be included in computing the income of a taxpayer for a taxation year the total of all amounts each of which is a benefit paid under section 4 of the Universal Child Care Benefit Act that is received in the taxation year by",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .isUccbBenefitPaidUnderS4) (ItaIbCond.or (ItaIbCond.or (ItaIbCond.or (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .receivedByTaxpayerInYear) (ItaIbCond.not (ItaIbCond.fact .hasCohabitingSpouseOrClpAtYearEnd))) (ItaIbCond.not (ItaIbCond.fact .madeS56_6_1Designation))) (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .receivedByTaxpayerInYear) (ItaIbCond.fact .hasCohabitingSpouseOrClpAtYearEnd)) (ItaIbCond.fact .spouseIncomeGeTaxpayerIncome))) (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .receivedBySpouseOrClpInYear) (ItaIbCond.fact .hasCohabitingSpouseOrClpAtYearEnd)) (ItaIbCond.fact .spouseIncomeGtTaxpayerIncome))) (ItaIbCond.fact .designatedToTaxpayerUnderS56_6_1))) }
 
 def rule_ITA_60 : Rule :=
   { id := "ITA-60",
@@ -1035,7 +1078,8 @@ def rule_ITA_60_A : Rule :=
     quote := "the capital element of each annuity payment included by virtue of paragraph 56(1)(d) in computing the taxpayer’s income for the year, that is to say,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.fact .annuityPaymentIncludedUnderS56_1d) }
 
 def rule_ITA_60_B : Rule :=
   { id := "ITA-60-B",
@@ -1049,7 +1093,8 @@ def rule_ITA_60_B : Rule :=
     quote := "the total of all amounts each of which is an amount determined by the formula A - (B + C) where A is the total of all amounts each of which is a support amount paid after 1996 and before the end of the year by the taxpayer to a particular person, where the taxpayer and the particular person were living separate and apart at the time the amount was paid,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.yearGt 1996) (ItaIbCond.fact .supportAmountPaidWhileLivingSeparateAndApart)) }
 
 def rule_ITA_60_I : Rule :=
   { id := "ITA-60-I",
@@ -1077,7 +1122,8 @@ def rule_ITA_60_J : Rule :=
     quote := "such part of the total of all amounts each of which is (i) a superannuation or pension benefit (other than any amount in respect of the benefit that is deducted in computing the taxable income of the taxpayer for a taxation year because of subparagraph 110(1)(f)(i)",
     formula := none,
     amounts := [("transfer_window_days_after_year_end", ⟨60, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.or (ItaIbCond.fact .isNonRppForeignServicePensionIncludedS56_1aI) (ItaIbCond.fact .isEligibleAmountUnderS60_01Or104_27Or147_10_2d)) (ItaIbCond.fact .designatedInReturnForYear)) (ItaIbCond.fact .paidToRppRrspOrRrif)) (ItaIbCond.daysLe 60)) }
 
 def rule_ITA_60_L : Rule :=
   { id := "ITA-60-L",
@@ -1091,7 +1137,8 @@ def rule_ITA_60_L : Rule :=
     quote := "the total of all amounts each of which is an amount paid by or on behalf of the taxpayer in the year or within 60 days after the end of the year (or within such longer period after the end of the year as is acceptable to the Minister) (i) as a premium under",
     formula := none,
     amounts := [("payment_window_days_after_year_end", ⟨60, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .paidQualifyingRrspOrListedS60lAmount) (ItaIbCond.or (ItaIbCond.daysLe 60) (ItaIbCond.fact .withinLongerMinisterAcceptedPeriod))) }
 
 def rule_ITA_60_N : Rule :=
   { id := "ITA-60-N",
@@ -1105,7 +1152,8 @@ def rule_ITA_60_N : Rule :=
     quote := "any amount paid by the taxpayer in the year as a repayment (otherwise than because of Part VII of the Employment Insurance Act or section 8 of the Canada Recovery Benefits Act ) of any of the following amounts to the extent that the amount was included in computing the taxpayer’s income, and not deducted in computing",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .paidListedBenefitRepaymentS60nInYear) (ItaIbCond.fact .includedInIncomeAndNotDeductedInTaxableIncome)) (ItaIbCond.not (ItaIbCond.fact .repaymentUnderEiPartVIIOrCrbaS8))) }
 
 def rule_ITA_60_O : Rule :=
   { id := "ITA-60-O",
@@ -1133,7 +1181,8 @@ def rule_ITA_60_V1 : Rule :=
     quote := "any benefit repayment payable by the taxpayer under Part VII of the Employment Insurance Act on or before April 30 of the following year, to the extent that the amount was not deductible in computing the taxpayer’s income for any preceding taxation year;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .eiPartVIIRepaymentPayableByApril30FollowingYear) (ItaIbCond.not (ItaIbCond.fact .deductibleForPrecedingTaxationYear))) }
 
 def rule_ITA_60_W : Rule :=
   { id := "ITA-60-W",
@@ -1161,7 +1210,8 @@ def rule_ITA_62_1 : Rule :=
     quote := "There may be deducted in computing a taxpayer’s income for a taxation year amounts paid by the taxpayer as or on account of moving expenses incurred in respect of an eligible relocation, to the extent that",
     formula := some (Expr.lesser (Expr.var "paid") (Expr.var "newWorkIncome")),
     amounts := [],
-    defLinks := ["ITA-248-ER", "ITA-62-3-ME"] }
+    defLinks := ["ITA-248-ER", "ITA-62-3-ME"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .paidMovingExpensesForEligibleRelocation) (ItaIbCond.not (ItaIbCond.fact .paidOnTaxpayersBehalfForEmployment))) (ItaIbCond.not (ItaIbCond.fact .deductibleForPrecedingTaxationYear))) (ItaIbCond.fact .reimbursementsAndAllowancesIncludedInIncome)) }
 
 def rule_ITA_62_2 : Rule :=
   { id := "ITA-62-2",
@@ -1191,7 +1241,8 @@ def rule_ITA_63_1 : Rule :=
     quote := "Subject to subsection 63(2), where a prescribed form containing prescribed information is filed with a taxpayer’s return of income (other than a return filed under subsection 70(2) or 104(23), paragraph 128(2)(e) or subsection 150(4)) under this Part for a taxation year, there may be deducted in computing the taxpayer’s income for the year such amount as the taxpayer claims not exceeding the total of all amounts each of which is an amount paid, as or on account of child care expenses incurred for services rendered in the year in respect of an eligible child of the taxpayer,",
     formula := some (Expr.lesser (Expr.var "paid") (Expr.excess (Expr.lesser (Expr.rate ⟨2, 3⟩ (Expr.var "earned")) (Expr.var "annual")) (Expr.var "other"))),
     amounts := [],
-    defLinks := ["ITA-63-3-CCE", "ITA-63-3-ELIG", "ITA-63-3-EARN", "ITA-63-3-ACCEA", "ITA-63-3-SUPP"] }
+    defLinks := ["ITA-63-3-CCE", "ITA-63-3-ELIG", "ITA-63-3-EARN", "ITA-63-3-ACCEA", "ITA-63-3-SUPP"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .prescribedFormFiledWithReturn) (ItaIbCond.not (ItaIbCond.fact .isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4))) (ItaIbCond.fact .isChildCareExpenseForEligibleChildInYear)) (ItaIbCond.not (ItaIbCond.fact .includedInOtherIndividualS63_1Deduction))) (ItaIbCond.not (ItaIbCond.fact .entitledToNonTaxableReimbursementOrAssistance))) (ItaIbCond.fact .provenByPayeeReceiptsWithIndividualSin)) }
 
 def rule_ITA_63_2 : Rule :=
   { id := "ITA-63-2",
@@ -1205,7 +1256,8 @@ def rule_ITA_63_2 : Rule :=
     quote := "the amount that may be deducted by the taxpayer under subsection 63(1) for the year as or on account of child care expenses shall not exceed the lesser of (a) the amount that would, but for this subsection, be deductible by the taxpayer for the year under subsection 63(1), and (b) the amount determined by the formula A × C where A is the total of all amounts each of which is the periodic child care expense amount in respect of an eligible child of the taxpayer for the year, and",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-63-3-ELIG", "ITA-63-3-SUPP", "ITA-63-3-PCCEA"] }
+    defLinks := ["ITA-63-3-ELIG", "ITA-63-3-SUPP", "ITA-63-3-PCCEA"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .isEligibleChild) (ItaIbCond.fact .taxpayerIncomeGtSupportingPersonIncome)) }
 
 def rule_ITA_63_2_2 : Rule :=
   { id := "ITA-63-2.2",
@@ -1219,7 +1271,8 @@ def rule_ITA_63_2_2 : Rule :=
     quote := "There may be deducted in computing a taxpayer’s income for a taxation year such part of the amount determined under subsection 63(2.3) as the taxpayer claims, where",
     formula := none,
     amounts := [("program_min_weeks", ⟨3, 1⟩), ("program_hours_per_week", ⟨10, 1⟩), ("program_hours_per_month", ⟨12, 1⟩)],
-    defLinks := ["ITA-63-3-ELIG", "ITA-63-3-SUPP"] }
+    defLinks := ["ITA-63-3-ELIG", "ITA-63-3-SUPP"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .purposeIsQualifyingSchoolProgram) (ItaIbCond.programWeeksGe 3)) (ItaIbCond.or (ItaIbCond.programHoursPerWeekGe 10) (ItaIbCond.programHoursPerMonthGe 12))) (ItaIbCond.or (ItaIbCond.not (ItaIbCond.fact .hasSupportingPersonForYear)) (ItaIbCond.fact .taxpayerIncomeGtSupportingPersonIncome))) (ItaIbCond.fact .prescribedFormFiledWithReturn)) (ItaIbCond.not (ItaIbCond.fact .isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4))) }
 
 def rule_ITA_63_4 : Rule :=
   { id := "ITA-63-4",
@@ -1235,7 +1288,8 @@ def rule_ITA_63_4 : Rule :=
     quote := "those expenses (other than expenses paid for a child’s attendance at a boarding school or camp outside Canada) shall be deemed to be child care expenses for the purpose of this section if the child care services are provided at a place that is closer to the person’s principal place of residence by a reasonably accessible route, having regard to the circumstances, than any place in Canada where such child care services are available",
     formula := none,
     amounts := [],
-    defLinks := ["ITA-63-3-CCE"] }
+    defLinks := ["ITA-63-3-CCE"],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .residesInCanadaNearUsBoundary) (ItaIbCond.fact .servicesCloserByAccessibleRouteThanInCanada)) (ItaIbCond.not (ItaIbCond.fact .isBoardingSchoolOrCampOutsideCanada))) }
 
 def rules : List Rule := [rule_ITA_248_ER, rule_ITA_248_EMPL, rule_ITA_248_OFFICE, rule_ITA_7_7_QP, rule_ITA_7_7_SEC, rule_ITA_62_3_ME, rule_ITA_63_3_ACCEA, rule_ITA_63_3_CCE, rule_ITA_63_3_EARN, rule_ITA_63_3_ELIG, rule_ITA_63_3_PCCEA, rule_ITA_63_3_SUPP, rule_ITA_3, rule_ITA_5_1, rule_ITA_5_2, rule_ITA_6_1A, rule_ITA_6_1B, rule_ITA_6_1C, rule_ITA_6_1D, rule_ITA_6_1E, rule_ITA_6_1E1, rule_ITA_6_1F, rule_ITA_6_1G, rule_ITA_6_1H, rule_ITA_6_1I, rule_ITA_6_1J, rule_ITA_6_1K, rule_ITA_6_1L, rule_ITA_6_2, rule_ITA_6_3, rule_ITA_6_4, rule_ITA_6_6, rule_ITA_6_16, rule_ITA_7_1, rule_ITA_7_1_1, rule_ITA_7_2, rule_ITA_7_3, rule_ITA_7_5, rule_ITA_8_1B, rule_ITA_8_1C, rule_ITA_8_1F, rule_ITA_8_1H, rule_ITA_8_1H1, rule_ITA_8_1I, rule_ITA_8_1J, rule_ITA_8_1M, rule_ITA_8_1S, rule_ITA_8_1T, rule_ITA_8_2, rule_ITA_8_10, rule_ITA_8_13, rule_ITA_9_3, rule_ITA_56_1, rule_ITA_56_1A, rule_ITA_56_1A1, rule_ITA_56_1B, rule_ITA_56_1D, rule_ITA_56_1H, rule_ITA_56_1I, rule_ITA_56_1N, rule_ITA_56_1O, rule_ITA_56_1R, rule_ITA_56_1U, rule_ITA_56_1V, rule_ITA_56_1X, rule_ITA_56_2, rule_ITA_56_4, rule_ITA_56_6, rule_ITA_60, rule_ITA_60_A, rule_ITA_60_B, rule_ITA_60_I, rule_ITA_60_J, rule_ITA_60_L, rule_ITA_60_N, rule_ITA_60_O, rule_ITA_60_V1, rule_ITA_60_W, rule_ITA_62_1, rule_ITA_62_2, rule_ITA_63_1, rule_ITA_63_2, rule_ITA_63_2_2, rule_ITA_63_4]
 
@@ -1280,6 +1334,234 @@ theorem golden_fp4_moving_expenses_bind : amountEq (moving (d 1500) (d 50000)) (
 
 theorem combo_child_care_never_exceeds_paid : amountLe (childCare (d 9000) (d 30000) (d 8000) (d 0)) (d 9000) = true := by decide
 theorem combo_moving_never_exceeds_new_work_income : amountLe (moving (d 3000) (d 2000)) (d 2000) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaIbCond.isSome) = true := by decide
+theorem cond_ib_248_er_pos_1 : evalRuleItaIbCond rule_ITA_248_ER { facts := [.absentFromButResidentInCanada, .ordinarilyResidedAtOldBeforeAndNewAfter, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 40 } = true := by decide
+theorem cond_ib_248_er_pos_2 : evalRuleItaIbCond rule_ITA_248_ER { facts := [.bothOldAndNewResidencesInCanada, .ordinarilyResidedAtOldBeforeAndNewAfter, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 40 } = true := by decide
+theorem cond_ib_248_er_neg_1 : evalRuleItaIbCond rule_ITA_248_ER { facts := [.bothOldAndNewResidencesInCanada, .ordinarilyResidedAtOldBeforeAndNewAfter], distanceReductionKm := 40 } = false := by decide
+theorem cond_ib_248_er_neg_2 : evalRuleItaIbCond rule_ITA_248_ER { facts := [.bothOldAndNewResidencesInCanada, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 40 } = false := by decide
+theorem cond_ib_248_er_neg_3 : evalRuleItaIbCond rule_ITA_248_ER { facts := [.ordinarilyResidedAtOldBeforeAndNewAfter, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 40 } = false := by decide
+theorem cond_ib_248_er_neg_4 : evalRuleItaIbCond rule_ITA_248_ER { facts := [.bothOldAndNewResidencesInCanada, .ordinarilyResidedAtOldBeforeAndNewAfter, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 39 } = false := by decide
+theorem cond_ib_62_3_me_pos_1 : evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isQualifyingMovingExpenseAToH], days := 16 } = true := by decide
+theorem cond_ib_62_3_me_pos_2 : evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isOldResidenceCarryingCostsParaG, .isQualifyingMovingExpenseAToH, .oldResidenceVacantUnrentedAndListedForSale], days := 16 } = true := by decide
+theorem cond_ib_62_3_me_pos_3 : evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isMealsAndLodgingNearResidenceParaC, .isOldResidenceCarryingCostsParaG, .isQualifyingMovingExpenseAToH, .oldResidenceVacantUnrentedAndListedForSale], days := 15 } = true := by decide
+theorem cond_ib_62_3_me_neg_1 : evalRuleItaIbCond rule_ITA_62_3_ME { days := 16 } = false := by decide
+theorem cond_ib_62_3_me_neg_2 : evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isMealsAndLodgingNearResidenceParaC, .isQualifyingMovingExpenseAToH], days := 16 } = false := by decide
+theorem cond_ib_62_3_me_neg_3 : evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isOldResidenceCarryingCostsParaG, .isQualifyingMovingExpenseAToH], days := 16 } = false := by decide
+theorem cond_ib_63_3_accea_pos_1 : evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isEligibleChild, .tierIs5000], ageYears := 7 } = true := by decide
+theorem cond_ib_63_3_accea_pos_2 : evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isDtcEligibleS118_3, .isEligibleChild, .tierIs11000], ageYears := 7 } = true := by decide
+theorem cond_ib_63_3_accea_pos_3 : evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isEligibleChild, .tierIs11000, .tierIs8000], ageYears := 6 } = true := by decide
+theorem cond_ib_63_3_accea_neg_1 : evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.tierIs5000], ageYears := 7 } = false := by decide
+theorem cond_ib_63_3_accea_neg_2 : evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isEligibleChild, .tierIs8000], ageYears := 7 } = false := by decide
+theorem cond_ib_63_3_accea_neg_3 : evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isDtcEligibleS118_3, .isEligibleChild, .tierIs5000], ageYears := 7 } = false := by decide
+theorem cond_ib_63_3_accea_neg_4 : evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isDtcEligibleS118_3, .isEligibleChild, .tierIs8000], ageYears := 6 } = false := by decide
+theorem cond_ib_63_3_accea_neg_5 : evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isEligibleChild, .tierIs11000, .tierIs5000], ageYears := 6 } = false := by decide
+theorem cond_ib_63_3_cce_pos_1 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = true := by decide
+theorem cond_ib_63_3_cce_pos_2 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 11, programHoursPerWeek := 10, programWeeks := 3 } = true := by decide
+theorem cond_ib_63_3_cce_pos_3 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsWorkBusinessOrResearch, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 11, programHoursPerWeek := 9, programWeeks := 2 } = true := by decide
+theorem cond_ib_63_3_cce_neg_1 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_3_cce_neg_2 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_3_cce_neg_3 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_3_cce_neg_4 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 11, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_3_cce_neg_5 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 2 } = false := by decide
+theorem cond_ib_63_3_cce_neg_6 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.isExcludedMedicalClothingTransportEducationOrBoardExpense, .providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_3_cce_neg_7 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsParentOrSupportingPerson, .providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_3_cce_neg_8 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsRelatedPersonUnder18, .providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_3_cce_neg_9 : evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .providerIsS118DependantOfTaxpayerOrSupporting, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_3_elig_pos_1 : evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.childIncomeLeS118_1_1F, .isDependentChildForSupport], ageYears := 15 } = true := by decide
+theorem cond_ib_63_3_elig_pos_2 : evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.isChildOfTaxpayerOrSpouseClp, .isDependentWithMentalOrPhysicalInfirmity], ageYears := 16 } = true := by decide
+theorem cond_ib_63_3_elig_neg_1 : evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.isChildOfTaxpayerOrSpouseClp], ageYears := 16 } = false := by decide
+theorem cond_ib_63_3_elig_neg_2 : evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.isDependentChildForSupport], ageYears := 15 } = false := by decide
+theorem cond_ib_63_3_elig_neg_3 : evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.childIncomeLeS118_1_1F, .isDependentWithMentalOrPhysicalInfirmity], ageYears := 16 } = false := by decide
+theorem cond_ib_63_3_supp_pos_1 : evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = true := by decide
+theorem cond_ib_63_3_supp_pos_2 : evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.isParentOfChild, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = true := by decide
+theorem cond_ib_63_3_supp_pos_3 : evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.isSpouseOrClpOfTaxpayer, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = true := by decide
+theorem cond_ib_63_3_supp_neg_1 : evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd], days := 60 } = false := by decide
+theorem cond_ib_63_3_supp_neg_2 : evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .personOtherThanTaxpayer, .residedWithTaxpayerDuringYear], days := 60 } = false := by decide
+theorem cond_ib_63_3_supp_neg_3 : evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = false := by decide
+theorem cond_ib_63_3_supp_neg_4 : evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = false := by decide
+theorem cond_ib_63_3_supp_neg_5 : evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 61 } = false := by decide
+theorem cond_ib_3_pos_1 : evalRuleItaIbCond rule_ITA_3 { facts := [.computingPartIIncomeUnderS3] } = true := by decide
+theorem cond_ib_3_neg_1 : evalRuleItaIbCond rule_ITA_3 {} = false := by decide
+theorem cond_ib_6_1a_pos_1 : evalRuleItaIbCond rule_ITA_6_1A { facts := [.benefitReceivedOrEnjoyedInYear, .inCourseOfOrByVirtueOfEmployment] } = true := by decide
+theorem cond_ib_6_1a_neg_1 : evalRuleItaIbCond rule_ITA_6_1A { facts := [.benefitReceivedOrEnjoyedInYear] } = false := by decide
+theorem cond_ib_6_1a_neg_2 : evalRuleItaIbCond rule_ITA_6_1A { facts := [.inCourseOfOrByVirtueOfEmployment] } = false := by decide
+theorem cond_ib_6_1a_neg_3 : evalRuleItaIbCond rule_ITA_6_1A { facts := [.benefitReceivedOrEnjoyedInYear, .derivedFromExceptedEmployerPlanOrCarveOut, .inCourseOfOrByVirtueOfEmployment] } = false := by decide
+theorem cond_ib_6_1b_pos_1 : evalRuleItaIbCond rule_ITA_6_1B { facts := [.receivedAsAllowanceInYear] } = true := by decide
+theorem cond_ib_6_1b_neg_1 : evalRuleItaIbCond rule_ITA_6_1B {} = false := by decide
+theorem cond_ib_6_1b_neg_2 : evalRuleItaIbCond rule_ITA_6_1B { facts := [.isExceptedAllowanceS6_1bItoIx, .receivedAsAllowanceInYear] } = false := by decide
+theorem cond_ib_6_1e_pos_1 : evalRuleItaIbCond rule_ITA_6_1E { facts := [.autoMadeAvailableByEmployerForEmployment] } = true := by decide
+theorem cond_ib_6_1e_neg_1 : evalRuleItaIbCond rule_ITA_6_1E {} = false := by decide
+theorem cond_ib_6_1e1_pos_1 : evalRuleItaIbCond rule_ITA_6_1E1 { facts := [.employerContributedToGroupSicknessOrAccidentPlan] } = true := by decide
+theorem cond_ib_6_1e1_neg_1 : evalRuleItaIbCond rule_ITA_6_1E1 {} = false := by decide
+theorem cond_ib_6_1e1_neg_2 : evalRuleItaIbCond rule_ITA_6_1E1 { facts := [.attributableToPara6_1fTaxableBenefits, .employerContributedToGroupSicknessOrAccidentPlan] } = false := by decide
+theorem cond_ib_6_1f_pos_1 : evalRuleItaIbCond rule_ITA_6_1F { facts := [.fromListedEmployerContributedInsurancePlan, .periodicLossOfEmploymentIncomePaymentReceived] } = true := by decide
+theorem cond_ib_6_1f_neg_1 : evalRuleItaIbCond rule_ITA_6_1F { facts := [.fromListedEmployerContributedInsurancePlan] } = false := by decide
+theorem cond_ib_6_1f_neg_2 : evalRuleItaIbCond rule_ITA_6_1F { facts := [.periodicLossOfEmploymentIncomePaymentReceived] } = false := by decide
+theorem cond_ib_6_1g_pos_1 : evalRuleItaIbCond rule_ITA_6_1G { facts := [.receivedOutOfOrOnDispositionOfEbp] } = true := by decide
+theorem cond_ib_6_1g_neg_1 : evalRuleItaIbCond rule_ITA_6_1G {} = false := by decide
+theorem cond_ib_6_1g_neg_2 : evalRuleItaIbCond rule_ITA_6_1G { facts := [.isExcludedEbpPortionS6_1gItoIv, .receivedOutOfOrOnDispositionOfEbp] } = false := by decide
+theorem cond_ib_6_1i_pos_1 : evalRuleItaIbCond rule_ITA_6_1I { facts := [.receivedBenefitUnderSalaryDeferralArrangement] } = true := by decide
+theorem cond_ib_6_1i_neg_1 : evalRuleItaIbCond rule_ITA_6_1I {} = false := by decide
+theorem cond_ib_6_1i_neg_2 : evalRuleItaIbCond rule_ITA_6_1I { facts := [.receivedBenefitUnderSalaryDeferralArrangement, .receivedByOrFromSdaTrust] } = false := by decide
+theorem cond_ib_6_1j_pos_1 : evalRuleItaIbCond rule_ITA_6_1J { facts := [.receivedAwardOrReimbursementForS8_1Amount] } = true := by decide
+theorem cond_ib_6_1j_neg_1 : evalRuleItaIbCond rule_ITA_6_1J {} = false := by decide
+theorem cond_ib_6_1j_neg_2 : evalRuleItaIbCond rule_ITA_6_1J { facts := [.otherwiseIncludedOrCountedInS8_1Claim, .receivedAwardOrReimbursementForS8_1Amount] } = false := by decide
+theorem cond_ib_6_1k_pos_1 : evalRuleItaIbCond rule_ITA_6_1K { facts := [.employerPaysNonEmploymentAutoOperatingCosts, .s6_1eStandbyChargeDetermined], days := 45 } = true := by decide
+theorem cond_ib_6_1k_pos_2 : evalRuleItaIbCond rule_ITA_6_1K { facts := [.autoOperatingCostsRepaidToPayor, .employerPaysNonEmploymentAutoOperatingCosts, .s6_1eStandbyChargeDetermined], days := 46 } = true := by decide
+theorem cond_ib_6_1k_neg_1 : evalRuleItaIbCond rule_ITA_6_1K { facts := [.employerPaysNonEmploymentAutoOperatingCosts], days := 46 } = false := by decide
+theorem cond_ib_6_1k_neg_2 : evalRuleItaIbCond rule_ITA_6_1K { facts := [.s6_1eStandbyChargeDetermined], days := 46 } = false := by decide
+theorem cond_ib_6_1k_neg_3 : evalRuleItaIbCond rule_ITA_6_1K { facts := [.autoOperatingCostsRepaidToPayor, .employerPaysNonEmploymentAutoOperatingCosts, .s6_1eStandbyChargeDetermined], days := 45 } = false := by decide
+theorem cond_ib_6_1l_pos_1 : evalRuleItaIbCond rule_ITA_6_1L { facts := [.isAutoOperatingBenefitInCourseOfEmployment] } = true := by decide
+theorem cond_ib_6_1l_neg_1 : evalRuleItaIbCond rule_ITA_6_1L {} = false := by decide
+theorem cond_ib_6_1l_neg_2 : evalRuleItaIbCond rule_ITA_6_1L { facts := [.isAutoOperatingBenefitInCourseOfEmployment, .s6_1kAppliesOrWouldApplyButForRepayment] } = false := by decide
+theorem cond_ib_6_2_pos_1 : evalRuleItaIbCond rule_ITA_6_2 { facts := [.autoMadeAvailableByEmployerForEmployment] } = true := by decide
+theorem cond_ib_6_2_neg_1 : evalRuleItaIbCond rule_ITA_6_2 {} = false := by decide
+theorem cond_ib_6_4_pos_1 : evalRuleItaIbCond rule_ITA_6_4 { facts := [.lifeInsuredUnderGroupTermLifePolicyInYear] } = true := by decide
+theorem cond_ib_6_4_neg_1 : evalRuleItaIbCond rule_ITA_6_4 {} = false := by decide
+theorem cond_ib_6_6_pos_1 : evalRuleItaIbCond rule_ITA_6_6 { facts := [.meetsS6_6SpecialOrRemoteSiteConditions, .receivedBoardLodgingOrTransportAtSpecialOrRemoteSite] } = true := by decide
+theorem cond_ib_6_6_neg_1 : evalRuleItaIbCond rule_ITA_6_6 { facts := [.meetsS6_6SpecialOrRemoteSiteConditions] } = false := by decide
+theorem cond_ib_6_6_neg_2 : evalRuleItaIbCond rule_ITA_6_6 { facts := [.receivedBoardLodgingOrTransportAtSpecialOrRemoteSite] } = false := by decide
+theorem cond_ib_7_1_pos_1 : evalRuleItaIbCond rule_ITA_7_1 { facts := [.employeeAcquiredSecuritiesUnderAgreement, .qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee] } = true := by decide
+theorem cond_ib_7_1_neg_1 : evalRuleItaIbCond rule_ITA_7_1 { facts := [.employeeAcquiredSecuritiesUnderAgreement] } = false := by decide
+theorem cond_ib_7_1_neg_2 : evalRuleItaIbCond rule_ITA_7_1 { facts := [.qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee] } = false := by decide
+theorem cond_ib_7_1_1_pos_1 : evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.agreementMadeByCcpc, .employeeAtArmsLengthImmediatelyAfterAgreement, .shareOfCcpcOrNonArmsLengthCcpc], yyyymm := 197704 } = true := by decide
+theorem cond_ib_7_1_1_neg_1 : evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.agreementMadeByCcpc, .employeeAtArmsLengthImmediatelyAfterAgreement], yyyymm := 197704 } = false := by decide
+theorem cond_ib_7_1_1_neg_2 : evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.agreementMadeByCcpc, .shareOfCcpcOrNonArmsLengthCcpc], yyyymm := 197704 } = false := by decide
+theorem cond_ib_7_1_1_neg_3 : evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.employeeAtArmsLengthImmediatelyAfterAgreement, .shareOfCcpcOrNonArmsLengthCcpc], yyyymm := 197704 } = false := by decide
+theorem cond_ib_7_1_1_neg_4 : evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.agreementMadeByCcpc, .employeeAtArmsLengthImmediatelyAfterAgreement, .shareOfCcpcOrNonArmsLengthCcpc], yyyymm := 197703 } = false := by decide
+theorem cond_ib_7_3_pos_1 : evalRuleItaIbCond rule_ITA_7_3 { facts := [.qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee] } = true := by decide
+theorem cond_ib_7_3_neg_1 : evalRuleItaIbCond rule_ITA_7_3 {} = false := by decide
+theorem cond_ib_7_5_pos_1 : evalRuleItaIbCond rule_ITA_7_5 { facts := [.benefitNotReceivedByVirtueOfEmployment] } = true := by decide
+theorem cond_ib_7_5_neg_1 : evalRuleItaIbCond rule_ITA_7_5 {} = false := by decide
+theorem cond_ib_8_1c_pos_1 : evalRuleItaIbCond rule_ITA_8_1C { facts := [.holdsQualifyingClergyOrderOrMinisterRole] } = true := by decide
+theorem cond_ib_8_1c_neg_1 : evalRuleItaIbCond rule_ITA_8_1C {} = false := by decide
+theorem cond_ib_8_1f_pos_1 : evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .remuneratedByCommissionsOrSalesVolume, .requiredByContractToPayOwnExpenses] } = true := by decide
+theorem cond_ib_8_1f_neg_1 : evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .remuneratedByCommissionsOrSalesVolume] } = false := by decide
+theorem cond_ib_8_1f_neg_2 : evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayOwnExpenses] } = false := by decide
+theorem cond_ib_8_1f_neg_3 : evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .remuneratedByCommissionsOrSalesVolume, .requiredByContractToPayOwnExpenses] } = false := by decide
+theorem cond_ib_8_1f_neg_4 : evalRuleItaIbCond rule_ITA_8_1F { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .remuneratedByCommissionsOrSalesVolume, .requiredByContractToPayOwnExpenses] } = false := by decide
+theorem cond_ib_8_1f_neg_5 : evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .receivedNonTaxableTravelAllowanceS6_1bV, .remuneratedByCommissionsOrSalesVolume, .requiredByContractToPayOwnExpenses] } = false := by decide
+theorem cond_ib_8_1h_pos_1 : evalRuleItaIbCond rule_ITA_8_1H { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayTravelExpenses] } = true := by decide
+theorem cond_ib_8_1h_neg_1 : evalRuleItaIbCond rule_ITA_8_1H { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace] } = false := by decide
+theorem cond_ib_8_1h_neg_2 : evalRuleItaIbCond rule_ITA_8_1H { facts := [.requiredByContractToPayTravelExpenses] } = false := by decide
+theorem cond_ib_8_1h_neg_3 : evalRuleItaIbCond rule_ITA_8_1H { facts := [.claimsDeductionUnderS8_1eFOrG, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayTravelExpenses] } = false := by decide
+theorem cond_ib_8_1h_neg_4 : evalRuleItaIbCond rule_ITA_8_1H { facts := [.isMotorVehicleExpense, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayTravelExpenses] } = false := by decide
+theorem cond_ib_8_1h_neg_5 : evalRuleItaIbCond rule_ITA_8_1H { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .receivedNonTaxableTravelAllowanceS6_1bVToVii, .requiredByContractToPayTravelExpenses] } = false := by decide
+theorem cond_ib_8_1h1_pos_1 : evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayMotorVehicleExpenses] } = true := by decide
+theorem cond_ib_8_1h1_neg_1 : evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace] } = false := by decide
+theorem cond_ib_8_1h1_neg_2 : evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.requiredByContractToPayMotorVehicleExpenses] } = false := by decide
+theorem cond_ib_8_1h1_neg_3 : evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.claimsDeductionUnderS8_1f, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayMotorVehicleExpenses] } = false := by decide
+theorem cond_ib_8_1h1_neg_4 : evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .receivedNonTaxableMotorVehicleAllowanceS6_1b, .requiredByContractToPayMotorVehicleExpenses] } = false := by decide
+theorem cond_ib_8_1i_pos_1 : evalRuleItaIbCond rule_ITA_8_1I { facts := [.paidOrIncludedQualifyingS8_1iDuesOrExpenses] } = true := by decide
+theorem cond_ib_8_1i_neg_1 : evalRuleItaIbCond rule_ITA_8_1I {} = false := by decide
+theorem cond_ib_8_1i_neg_2 : evalRuleItaIbCond rule_ITA_8_1I { facts := [.paidOrIncludedQualifyingS8_1iDuesOrExpenses, .reimbursedOrEntitledToReimbursement] } = false := by decide
+theorem cond_ib_8_1j_pos_1 : evalRuleItaIbCond rule_ITA_8_1J { facts := [.deductionAllowedUnderS8_1fHOrH1, .interestOnVehicleOrAircraftUsedInDuties] } = true := by decide
+theorem cond_ib_8_1j_neg_1 : evalRuleItaIbCond rule_ITA_8_1J { facts := [.deductionAllowedUnderS8_1fHOrH1] } = false := by decide
+theorem cond_ib_8_1j_neg_2 : evalRuleItaIbCond rule_ITA_8_1J { facts := [.interestOnVehicleOrAircraftUsedInDuties] } = false := by decide
+theorem cond_ib_8_1s_pos_1 : evalRuleItaIbCond rule_ITA_8_1S { facts := [.employedAsTradespersonInYear] } = true := by decide
+theorem cond_ib_8_1s_neg_1 : evalRuleItaIbCond rule_ITA_8_1S {} = false := by decide
+theorem cond_ib_8_1t_pos_1 : evalRuleItaIbCond rule_ITA_8_1T { facts := [.isEligibleTradespersonS8_14] } = true := by decide
+theorem cond_ib_8_1t_neg_1 : evalRuleItaIbCond rule_ITA_8_1T {} = false := by decide
+theorem cond_ib_8_10_pos_1 : evalRuleItaIbCond rule_ITA_8_10 { facts := [.confirmationFiledWithReturn, .isDeductionUnderS8_1cFHh1OrIiiIii] } = true := by decide
+theorem cond_ib_8_10_pos_2 : evalRuleItaIbCond rule_ITA_8_10 { facts := [.employerConfirmedInPrescribedForm, .isDeductionUnderS8_1cFHh1OrIiiIii] } = true := by decide
+theorem cond_ib_8_10_neg_1 : evalRuleItaIbCond rule_ITA_8_10 {} = false := by decide
+theorem cond_ib_8_10_neg_2 : evalRuleItaIbCond rule_ITA_8_10 { facts := [.confirmationFiledWithReturn, .employerConfirmedInPrescribedForm, .isDeductionUnderS8_1cFHh1OrIiiIii] } = false := by decide
+theorem cond_ib_8_13_pos_1 : evalRuleItaIbCond rule_ITA_8_13 { facts := [.expenseForHomeWorkSpace, .workSpaceUsedExclusivelyForEmployment] } = true := by decide
+theorem cond_ib_8_13_pos_2 : evalRuleItaIbCond rule_ITA_8_13 { facts := [.expenseForHomeWorkSpace, .workSpaceUsedRegularlyForMeetingCustomers] } = true := by decide
+theorem cond_ib_8_13_neg_1 : evalRuleItaIbCond rule_ITA_8_13 {} = false := by decide
+theorem cond_ib_8_13_neg_2 : evalRuleItaIbCond rule_ITA_8_13 { facts := [.expenseForHomeWorkSpace, .workSpaceIsPrincipalPlaceOfDuties] } = false := by decide
+theorem cond_ib_8_13_neg_3 : evalRuleItaIbCond rule_ITA_8_13 { facts := [.expenseForHomeWorkSpace, .workSpaceUsedExclusivelyForEmployment, .workSpaceUsedRegularlyForMeetingCustomers] } = false := by decide
+theorem cond_ib_56_1a_pos_1 : evalRuleItaIbCond rule_ITA_56_1A { facts := [.receivedListedPensionOrRetiringAllowanceS56_1a] } = true := by decide
+theorem cond_ib_56_1a_neg_1 : evalRuleItaIbCond rule_ITA_56_1A {} = false := by decide
+theorem cond_ib_56_1b_pos_1 : evalRuleItaIbCond rule_ITA_56_1B { facts := [.supportAmountReceivedWhileLivingSeparateAndApart], year := 1997 } = true := by decide
+theorem cond_ib_56_1b_neg_1 : evalRuleItaIbCond rule_ITA_56_1B { year := 1997 } = false := by decide
+theorem cond_ib_56_1b_neg_2 : evalRuleItaIbCond rule_ITA_56_1B { facts := [.supportAmountReceivedWhileLivingSeparateAndApart], year := 1996 } = false := by decide
+theorem cond_ib_56_1d_pos_1 : evalRuleItaIbCond rule_ITA_56_1D { facts := [.receivedAnnuityPaymentInYear] } = true := by decide
+theorem cond_ib_56_1d_neg_1 : evalRuleItaIbCond rule_ITA_56_1D {} = false := by decide
+theorem cond_ib_56_1d_neg_2 : evalRuleItaIbCond rule_ITA_56_1D { facts := [.isExcludedAnnuityS56_1d, .receivedAnnuityPaymentInYear] } = false := by decide
+theorem cond_ib_56_1n_pos_1 : evalRuleItaIbCond rule_ITA_56_1N { facts := [.receivedScholarshipFellowshipBursaryOrQualifyingPrize] } = true := by decide
+theorem cond_ib_56_1n_neg_1 : evalRuleItaIbCond rule_ITA_56_1N {} = false := by decide
+theorem cond_ib_56_1n_neg_2 : evalRuleItaIbCond rule_ITA_56_1N { facts := [.isExcludedS56_1qBusinessEmploymentOrPrescribedPrize, .receivedScholarshipFellowshipBursaryOrQualifyingPrize] } = false := by decide
+theorem cond_ib_56_1o_pos_1 : evalRuleItaIbCond rule_ITA_56_1O { facts := [.receivedResearchGrantInYear] } = true := by decide
+theorem cond_ib_56_1o_neg_1 : evalRuleItaIbCond rule_ITA_56_1O {} = false := by decide
+theorem cond_ib_56_1u_pos_1 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedByTaxpayerInYear, .residedWithSpouseOrClpWhenReceived] } = true := by decide
+theorem cond_ib_56_1u_pos_2 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedByTaxpayerInYear, .taxpayerIncomeLtSpouseIncome] } = true := by decide
+theorem cond_ib_56_1u_pos_3 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedBySpouseOrClpInYear, .residedWithSpouseOrClpWhenReceived, .spouseIncomeLtTaxpayerIncome] } = true := by decide
+theorem cond_ib_56_1u_neg_1 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.receivedByTaxpayerInYear] } = false := by decide
+theorem cond_ib_56_1u_neg_2 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .otherwiseRequiredIncludedInIncome, .receivedByTaxpayerInYear] } = false := by decide
+theorem cond_ib_56_1u_neg_3 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedBySpouseOrClpInYear, .spouseIncomeLtTaxpayerIncome, .taxpayerIncomeLtSpouseIncome] } = false := by decide
+theorem cond_ib_56_1u_neg_4 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedBySpouseOrClpInYear, .receivedByTaxpayerInYear, .residedWithSpouseOrClpWhenReceived, .taxpayerIncomeLtSpouseIncome] } = false := by decide
+theorem cond_ib_56_1u_neg_5 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedByTaxpayerInYear, .residedWithSpouseOrClpWhenReceived, .spouseIncomeLtTaxpayerIncome, .taxpayerIncomeLtSpouseIncome] } = false := by decide
+theorem cond_ib_56_1x_pos_1 : evalRuleItaIbCond rule_ITA_56_1X { facts := [.receivedRcaAmountInRespectOfEmployment] } = true := by decide
+theorem cond_ib_56_1x_neg_1 : evalRuleItaIbCond rule_ITA_56_1X {} = false := by decide
+theorem cond_ib_56_1x_neg_2 : evalRuleItaIbCond rule_ITA_56_1X { facts := [.receivedRcaAmountInRespectOfEmployment, .requiredIncludedInOtherPersonIncomeS12_1n3] } = false := by decide
+theorem cond_ib_56_4_pos_1 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.alsoTransferredOrAssignedProperty, .amountWouldOtherwiseBeIncludedInIncome, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = true := by decide
+theorem cond_ib_56_4_pos_2 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.amountWouldOtherwiseBeIncludedInIncome, .incomeIsFromProperty, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = true := by decide
+theorem cond_ib_56_4_neg_1 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.amountWouldOtherwiseBeIncludedInIncome, .transferredRightToNonArmsLengthBeforeYearEnd] } = false := by decide
+theorem cond_ib_56_4_neg_2 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = false := by decide
+theorem cond_ib_56_4_neg_3 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.alsoTransferredOrAssignedProperty, .amountWouldOtherwiseBeIncludedInIncome, .relatesToCanadianResidencePeriod] } = false := by decide
+theorem cond_ib_56_4_neg_4 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.amountWouldOtherwiseBeIncludedInIncome, .isCppOrProvincialPensionAssignment, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = false := by decide
+theorem cond_ib_56_4_neg_5 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.alsoTransferredOrAssignedProperty, .amountWouldOtherwiseBeIncludedInIncome, .incomeIsFromProperty, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = false := by decide
+theorem cond_ib_56_6_pos_1 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.designatedToTaxpayerUnderS56_6_1, .isUccbBenefitPaidUnderS4] } = true := by decide
+theorem cond_ib_56_6_pos_2 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.isUccbBenefitPaidUnderS4, .receivedByTaxpayerInYear] } = true := by decide
+theorem cond_ib_56_6_pos_3 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.hasCohabitingSpouseOrClpAtYearEnd, .isUccbBenefitPaidUnderS4, .receivedBySpouseOrClpInYear, .spouseIncomeGtTaxpayerIncome] } = true := by decide
+theorem cond_ib_56_6_pos_4 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.hasCohabitingSpouseOrClpAtYearEnd, .isUccbBenefitPaidUnderS4, .receivedByTaxpayerInYear, .spouseIncomeGeTaxpayerIncome] } = true := by decide
+theorem cond_ib_56_6_pos_5 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.isUccbBenefitPaidUnderS4, .receivedBySpouseOrClpInYear, .receivedByTaxpayerInYear, .spouseIncomeGeTaxpayerIncome, .spouseIncomeGtTaxpayerIncome] } = true := by decide
+theorem cond_ib_56_6_neg_1 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.designatedToTaxpayerUnderS56_6_1] } = false := by decide
+theorem cond_ib_56_6_neg_2 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.isUccbBenefitPaidUnderS4] } = false := by decide
+theorem cond_ib_56_6_neg_3 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.hasCohabitingSpouseOrClpAtYearEnd, .isUccbBenefitPaidUnderS4, .receivedBySpouseOrClpInYear, .spouseIncomeGeTaxpayerIncome] } = false := by decide
+theorem cond_ib_56_6_neg_4 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.hasCohabitingSpouseOrClpAtYearEnd, .isUccbBenefitPaidUnderS4, .receivedByTaxpayerInYear, .spouseIncomeGtTaxpayerIncome] } = false := by decide
+theorem cond_ib_56_6_neg_5 : evalRuleItaIbCond rule_ITA_56_6 { facts := [.isUccbBenefitPaidUnderS4, .madeS56_6_1Designation, .receivedBySpouseOrClpInYear, .receivedByTaxpayerInYear, .spouseIncomeGeTaxpayerIncome, .spouseIncomeGtTaxpayerIncome] } = false := by decide
+theorem cond_ib_60_a_pos_1 : evalRuleItaIbCond rule_ITA_60_A { facts := [.annuityPaymentIncludedUnderS56_1d] } = true := by decide
+theorem cond_ib_60_a_neg_1 : evalRuleItaIbCond rule_ITA_60_A {} = false := by decide
+theorem cond_ib_60_b_pos_1 : evalRuleItaIbCond rule_ITA_60_B { facts := [.supportAmountPaidWhileLivingSeparateAndApart], year := 1997 } = true := by decide
+theorem cond_ib_60_b_neg_1 : evalRuleItaIbCond rule_ITA_60_B { year := 1997 } = false := by decide
+theorem cond_ib_60_b_neg_2 : evalRuleItaIbCond rule_ITA_60_B { facts := [.supportAmountPaidWhileLivingSeparateAndApart], year := 1996 } = false := by decide
+theorem cond_ib_60_j_pos_1 : evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isEligibleAmountUnderS60_01Or104_27Or147_10_2d, .paidToRppRrspOrRrif], days := 60 } = true := by decide
+theorem cond_ib_60_j_pos_2 : evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isNonRppForeignServicePensionIncludedS56_1aI, .paidToRppRrspOrRrif], days := 60 } = true := by decide
+theorem cond_ib_60_j_neg_1 : evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isEligibleAmountUnderS60_01Or104_27Or147_10_2d], days := 60 } = false := by decide
+theorem cond_ib_60_j_neg_2 : evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .paidToRppRrspOrRrif], days := 60 } = false := by decide
+theorem cond_ib_60_j_neg_3 : evalRuleItaIbCond rule_ITA_60_J { facts := [.isEligibleAmountUnderS60_01Or104_27Or147_10_2d, .paidToRppRrspOrRrif], days := 60 } = false := by decide
+theorem cond_ib_60_j_neg_4 : evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isEligibleAmountUnderS60_01Or104_27Or147_10_2d, .paidToRppRrspOrRrif], days := 61 } = false := by decide
+theorem cond_ib_60_l_pos_1 : evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount], days := 60 } = true := by decide
+theorem cond_ib_60_l_pos_2 : evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount, .withinLongerMinisterAcceptedPeriod], days := 61 } = true := by decide
+theorem cond_ib_60_l_neg_1 : evalRuleItaIbCond rule_ITA_60_L { days := 60 } = false := by decide
+theorem cond_ib_60_l_neg_2 : evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount], days := 61 } = false := by decide
+theorem cond_ib_60_n_pos_1 : evalRuleItaIbCond rule_ITA_60_N { facts := [.includedInIncomeAndNotDeductedInTaxableIncome, .paidListedBenefitRepaymentS60nInYear] } = true := by decide
+theorem cond_ib_60_n_neg_1 : evalRuleItaIbCond rule_ITA_60_N { facts := [.includedInIncomeAndNotDeductedInTaxableIncome] } = false := by decide
+theorem cond_ib_60_n_neg_2 : evalRuleItaIbCond rule_ITA_60_N { facts := [.paidListedBenefitRepaymentS60nInYear] } = false := by decide
+theorem cond_ib_60_n_neg_3 : evalRuleItaIbCond rule_ITA_60_N { facts := [.includedInIncomeAndNotDeductedInTaxableIncome, .paidListedBenefitRepaymentS60nInYear, .repaymentUnderEiPartVIIOrCrbaS8] } = false := by decide
+theorem cond_ib_60_v1_pos_1 : evalRuleItaIbCond rule_ITA_60_V1 { facts := [.eiPartVIIRepaymentPayableByApril30FollowingYear] } = true := by decide
+theorem cond_ib_60_v1_neg_1 : evalRuleItaIbCond rule_ITA_60_V1 {} = false := by decide
+theorem cond_ib_60_v1_neg_2 : evalRuleItaIbCond rule_ITA_60_V1 { facts := [.deductibleForPrecedingTaxationYear, .eiPartVIIRepaymentPayableByApril30FollowingYear] } = false := by decide
+theorem cond_ib_62_1_pos_1 : evalRuleItaIbCond rule_ITA_62_1 { facts := [.paidMovingExpensesForEligibleRelocation, .reimbursementsAndAllowancesIncludedInIncome] } = true := by decide
+theorem cond_ib_62_1_neg_1 : evalRuleItaIbCond rule_ITA_62_1 { facts := [.paidMovingExpensesForEligibleRelocation] } = false := by decide
+theorem cond_ib_62_1_neg_2 : evalRuleItaIbCond rule_ITA_62_1 { facts := [.reimbursementsAndAllowancesIncludedInIncome] } = false := by decide
+theorem cond_ib_62_1_neg_3 : evalRuleItaIbCond rule_ITA_62_1 { facts := [.deductibleForPrecedingTaxationYear, .paidMovingExpensesForEligibleRelocation, .reimbursementsAndAllowancesIncludedInIncome] } = false := by decide
+theorem cond_ib_62_1_neg_4 : evalRuleItaIbCond rule_ITA_62_1 { facts := [.paidMovingExpensesForEligibleRelocation, .paidOnTaxpayersBehalfForEmployment, .reimbursementsAndAllowancesIncludedInIncome] } = false := by decide
+theorem cond_ib_63_1_pos_1 : evalRuleItaIbCond rule_ITA_63_1 { facts := [.isChildCareExpenseForEligibleChildInYear, .prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = true := by decide
+theorem cond_ib_63_1_neg_1 : evalRuleItaIbCond rule_ITA_63_1 { facts := [.isChildCareExpenseForEligibleChildInYear, .prescribedFormFiledWithReturn] } = false := by decide
+theorem cond_ib_63_1_neg_2 : evalRuleItaIbCond rule_ITA_63_1 { facts := [.isChildCareExpenseForEligibleChildInYear, .provenByPayeeReceiptsWithIndividualSin] } = false := by decide
+theorem cond_ib_63_1_neg_3 : evalRuleItaIbCond rule_ITA_63_1 { facts := [.prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = false := by decide
+theorem cond_ib_63_1_neg_4 : evalRuleItaIbCond rule_ITA_63_1 { facts := [.entitledToNonTaxableReimbursementOrAssistance, .isChildCareExpenseForEligibleChildInYear, .prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = false := by decide
+theorem cond_ib_63_1_neg_5 : evalRuleItaIbCond rule_ITA_63_1 { facts := [.includedInOtherIndividualS63_1Deduction, .isChildCareExpenseForEligibleChildInYear, .prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = false := by decide
+theorem cond_ib_63_1_neg_6 : evalRuleItaIbCond rule_ITA_63_1 { facts := [.isChildCareExpenseForEligibleChildInYear, .isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4, .prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = false := by decide
+theorem cond_ib_63_2_pos_1 : evalRuleItaIbCond rule_ITA_63_2 { facts := [.isEligibleChild, .taxpayerIncomeGtSupportingPersonIncome] } = true := by decide
+theorem cond_ib_63_2_neg_1 : evalRuleItaIbCond rule_ITA_63_2 { facts := [.isEligibleChild] } = false := by decide
+theorem cond_ib_63_2_neg_2 : evalRuleItaIbCond rule_ITA_63_2 { facts := [.taxpayerIncomeGtSupportingPersonIncome] } = false := by decide
+theorem cond_ib_63_2_2_pos_1 : evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = true := by decide
+theorem cond_ib_63_2_2_pos_2 : evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.hasSupportingPersonForYear, .prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram, .taxpayerIncomeGtSupportingPersonIncome], programHoursPerMonth := 11, programHoursPerWeek := 10, programWeeks := 3 } = true := by decide
+theorem cond_ib_63_2_2_neg_1 : evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.prescribedFormFiledWithReturn], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_2_2_neg_2 : evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_2_2_neg_3 : evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 11, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_2_2_neg_4 : evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 2 } = false := by decide
+theorem cond_ib_63_2_2_neg_5 : evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.hasSupportingPersonForYear, .prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_2_2_neg_6 : evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4, .prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false := by decide
+theorem cond_ib_63_4_pos_1 : evalRuleItaIbCond rule_ITA_63_4 { facts := [.residesInCanadaNearUsBoundary, .servicesCloserByAccessibleRouteThanInCanada] } = true := by decide
+theorem cond_ib_63_4_neg_1 : evalRuleItaIbCond rule_ITA_63_4 { facts := [.residesInCanadaNearUsBoundary] } = false := by decide
+theorem cond_ib_63_4_neg_2 : evalRuleItaIbCond rule_ITA_63_4 { facts := [.servicesCloserByAccessibleRouteThanInCanada] } = false := by decide
+theorem cond_ib_63_4_neg_3 : evalRuleItaIbCond rule_ITA_63_4 { facts := [.isBoardingSchoolOrCampOutsideCanada, .residesInCanadaNearUsBoundary, .servicesCloserByAccessibleRouteThanInCanada] } = false := by decide
 
 end CaLaw.Rules.IncomeBasics
 

@@ -82,3 +82,26 @@ provision text, judging every rule field by field.
 - If this block was lifted or proved bilingually, the stage it
   reaches (prose encoded / logic lifted / bilingual and M3
   verified):
+
+## Lift (fill in when the track above is Lift)
+
+- Claim issue: #<!-- number; also add "Closes #N" below so the claim closes at merge -->
+- Families, side by side: drafting family, exactly as declared
+  on the claim: <!-- family --> / second reading reader family:
+  <!-- family -->. If the two are the same family, this is a
+  second reading, and the pull request says so plainly; it does
+  not claim cross-family credit.
+- Rule accounting: every conditional rule in the block is either
+  lifted here or named below as remaining debt with a reason. No
+  rule is left unaccounted.
+  - Lifted (rule IDs or count):
+  - Remaining debt (each rule ID, with the reason it stays
+    prose):
+- Overlay record: this pull request adds its block's paragraph
+  to the note in tools/federal-picture.json, naming the lift and
+  its remaining debt. A stage flip to logic-lifted with a silent
+  note fails review.
+- Branch: this branch starts from current main and does not
+  build on another unmerged pull request.
+
+Closes #<!-- lift claim issue number -->

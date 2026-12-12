@@ -1,0 +1,2920 @@
+{
+  "header": {
+    "block": "ei-regular-benefits",
+    "title": "Regular benefits: qualification, rate and duration",
+    "act": "Employment Insurance Act (E-5.6)",
+    "statementHash": "stmt-8499d340",
+    "layer": "second-reading",
+    "role": "independent lawyer agent (blind bilingual verification run)",
+    "modelFamilyAndVersion": "Google Gemini (Gemini 4 Hydrogen, High runner; Gemini Pro isolated advisor on hard/borderline statutory calls)",
+    "sameFamilyAsDrafter": "unknown (ei-regular-benefits registry entry on main does not name the drafter's model family, recording only holder 'djennings016' and 'same model family as drafter' on the second-reading entry; filed as second-reading per docs/judge-prompt.md)",
+    "date": "2026-12-10",
+    "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (2026-11-16), lims:pit-date 2026-06-18, lims:lastAmendedDate 2026-06-18, lims:current-date 2026-06-21, English and French",
+    "packetPath": "src-data/laws-lois-xml/eng/acts/E-5.6.xml, src-data/laws-lois-xml/fra/lois/E-5.6.xml, results/ei-regular-benefits-rules.json, docs/rule-shape.md, docs/error-patterns.md",
+    "scope": "46 of 46 rules, 368 of 368 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass (R. v. Daoust)"
+  },
+  "mechanicalLayers": {
+    "check_golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "check_counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "rules_ei_regular_benefits": "E-5.6 regular benefits regime: 46 rules, 29 override edges (14 encoded, 15 unencoded), 25 definition links, rendered EiRegularBenefits.lean; all quote, override-words, section, defLink and formula checks pass",
+    "accounting": {
+      "exitCode": 1,
+      "varsFileExists": false,
+      "unaccountedCount": 30,
+      "breakdown": {
+        "quote_T0_false_positive": "EIA-26 [quote/T0] (XML <XRefExternal>Canada Pension Plan</XRefExternal>, whitespace artifact in accounting.elem_text; rules_ei-regular-benefits.py verifies EIA-26 quote verbatim)",
+        "defLinks_D1_true_defect": "EIA-30-2 -> EIA-29 (included as defLinks=missing, Pattern 17)",
+        "defLinks_D1_scope_false_positives": "9 rules outside ss. 30-33 (EIA-6-1-MAJ, EIA-6-1-MIN, EIA-7-2, EIA-8-2, EIA-12-2, EIA-18-1, EIA-25-1, EIA-27-1, EIA-36-1) flagged for 'employment' -> EIA-29 (s. 29 applies only 'For the purposes of sections 30 to 33'; s. 2(1) governs elsewhere) + 1 circular self-definition flag on EIA-8-1 ('qualifying period' -> EIA-6-1-QP)",
+        "amounts_N1_table_debt": "18 percentage items across EIA-7-2 (8%-12%), EIA-7.1-1 (6%, 8%-13%), and EIA-14-2 (7%-12%) — reflected as amounts=missing (marked prose-table debt)"
+      }
+    },
+    "comparators": "comparator accounting: 6 formula rules, 0 unaccounted items (EN and FR)",
+    "boundary": "BoundaryEiRegularBenefits.lean: 12 theorems over 6 formula rules, all passing by decide (note: EIA-19-2 generates only 2 boundary cases because 90% of WIE is a non-literal threshold; Lean golden cases cover $400, $900, $1000)",
+    "properties": "EiRegularBenefitsProperties.lean: 10 full-range kernel-checked theorems passing (0 sorry, 0 native_decide)"
+  },
+  "summary": {
+    "rulesTotal": 46,
+    "rulesAllEightFieldsOk": 22,
+    "fieldsTotal": 368,
+    "totals": {
+      "ok": 325,
+      "wrong": 12,
+      "missing": 11,
+      "contestable": 20
+    },
+    "byField": {
+      "kind": {
+        "ok": 34,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 11
+      },
+      "actor": {
+        "ok": 38,
+        "wrong": 8,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 40,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 4
+      },
+      "conditions": {
+        "ok": 38,
+        "wrong": 0,
+        "missing": 6,
+        "contestable": 2
+      },
+      "amounts": {
+        "ok": 43,
+        "wrong": 0,
+        "missing": 3,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 46,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 42,
+        "wrong": 1,
+        "missing": 1,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 44,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 1
+      }
+    },
+    "bilingualPassCounts": {
+      "agree": 43,
+      "diverge-shared-meaning": 1,
+      "diverge-escalate": 2
+    },
+    "gapCallsTotal": 45,
+    "escalationsTotal": 5,
+    "anchorFailures": 0
+  },
+  "notChecked": [
+    "case law: outside the packet by design (needed for 'capable of and available for work', 'suitable employment', 'good cause', 'misconduct', 'just cause' / 'no reasonable alternative', and s. 42(1) 'anticipated')",
+    "guidance divergence: none consulted (Service Canada / EI Digest of Benefit Entitlement Principles not in packet)",
+    "provisions outside the closure: unencoded Part I provisions (ss. 6(2)-(5), 7.1(2.1)-(7), 8(4)-(5), 10(3)-(9), 10(11)-(15), 11(2)-(4), 12(2.1)-(8), 13.1, 14(3), 15, 16(2)-(3), 18(2), 19(3)-(4), 20(2), 25(2), 27(1.1), 28(2)-(7), 30(3)-(7), 32(2), 33(2), 34-35, 36(2)-(5), 38-41.1, 42(2)-(3), 43-47 including s. 46.1 director liability, 48(2)-(3), 49(2)-(3), 50(2)-(10), 51-55), Schedule I/IV/V/VI tables, adjacent blocks ei-premiums-earnings (ss. 2(1), 4, 5) and ei-special-benefits (ss. 21-24), Employment Insurance Regulations (SOR/96-332), and 1942 Canada-U.S. Agreement Article VI",
+    "versions after the pinned date: not checked (pinned to lims:pit-date 2026-06-18, lims:current-date 2026-06-21, snapshot 855cdfc)",
+    "whether this run is cross-family: ei-regular-benefits entry on main does not record the drafter's model family (filed as second-reading per docs/judge-prompt.md)"
+  ],
+  "verdicts": [
+    {
+      "rule": "EIA-6-1-INIT",
+      "provision": "6(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"initial claim for benefits means a claim made for the purpose of establishing a claimant’s benefit period;\" defines a Part I term; kind `definition` matches docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\" under docs/rule-shape.md."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 6(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 6(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 6(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 6(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 6(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 6(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'initial claim for benefits means a claim made for the purpose of establishing a claimant’s benefit period;' and FR 'demande initiale de prestations Demande formulée aux fins d’établir une période de prestations au profit du prestataire.' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'claimant' and 'benefit period'",
+          "where": "E-5.6 s. 2(1)",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-6-1-MAJ",
+      "provision": "6(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 6(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 6(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 6(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 6(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 6(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 6(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 6(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links EIA-6-1-QP ('qualifying period'). Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, which is a scope false positive because s. 29 applies only '[f]or the purposes of sections 30 to 33', whereas 'insurable employment' is governed by s. 2(1)/s. 5 (named gap)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN '600 or more hours' and FR 'au moins 600 heures' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'insurable employment' (ei-premiums-earnings) and hours calculation rules (s. 55 / Regs s. 54(z.1))",
+          "where": "E-5.6 ss. 2(1), 5, 54(z.1), 55",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-6-1-MIN",
+      "provision": "6(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 6(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 6(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 6(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 6(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 6(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 6(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 6(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links EIA-6-1-QP ('qualifying period'). Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, which is a scope false positive because s. 29 applies only to ss. 30-33."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'fewer than 600 hours' and FR 'moins de 600 heures' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'insurable employment' (ei-premiums-earnings) and s. 55 hours calculation",
+          "where": "E-5.6 ss. 2(1), 5, 55",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-6-1-QP",
+      "provision": "6(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 6(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 6(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition 'qualifying period means the period described in section 8;' accurately recorded in statement without an override edge per docs/rule-shape.md."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 6(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 6(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 6(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 6(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 6(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'qualifying period means the period described in section 8;' and FR 'période de référence La période que vise l’article 8.' agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-7-1",
+      "provision": "7(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory payment obligation ('Unemployment benefits are payable as provided in this Part to an insured person who qualifies to receive them') is appropriately encoded as `duty` on the Commission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 7(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 7(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 7(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 7(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 7(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 7(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded Part I definition rule is consumed directly ('insured person' is in s. 2(1), and s. 7(2) is an applicationGate)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'Unemployment benefits are payable as provided in this Part' and FR 'Les prestations de chômage sont payables, ainsi que le prévoit la présente partie' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'insured person' and 'benefits'",
+          "where": "E-5.6 s. 2(1)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-7-2",
+      "provision": "7(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 7(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 7(2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 7(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 7(2) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "anchor": "has had during their qualifying period at least the number of hours of insurable employment set out in the following table in relation to the regional rate of unemployment that applies to the person.",
+          "reason": "Amounts carries only the endpoint hours (700 and 420), omitting the intermediate table hour counts (665, 630, 595, 560, 525, 490, 455) and regional unemployment rate percentages (6% to 13%; tools/accounting.py N1 flagged 8%, 9%, 10%, 11%, 12%), recorded as prose-table debt."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 7(2) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 7(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links EIA-6-1-QP ('qualifying period'). Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, which is a scope false positive because s. 29 applies only to ss. 30-33."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'at least the number of hours of insurable employment set out in the following table' and FR 'exercé un emploi assurable pendant au moins le nombre d’heures indiqué au tableau qui suit' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'interruption of earnings', 'insurable employment', and 'rate of unemployment'",
+          "where": "E-5.6 s. 2(1), s. 5, EI Regulations",
+          "limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "what": "Intermediate rows of s. 7(2) regional unemployment hours table (prose-table debt)",
+          "where": "E-5.6 s. 7(2) Table",
+          "limits": [
+            "amounts",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-7-6",
+      "provision": "7(6)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "anchor": "An insured person is not qualified to receive benefits if it is jointly determined that the insured person must first exhaust or end benefit rights under the laws of another jurisdiction",
+          "reason": "Provision states a negative qualification rule ('is not qualified to receive benefits if...'), directly negating s. 7(2) ('An insured person qualifies if...'), which is encoded as `applicationGate`. Under docs/rule-shape.md, `prohibition` covers conduct or actions prohibited, whereas negative qualification criteria belong to `applicationGate`."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "anchor": "An insured person is not qualified to receive benefits if it is jointly determined",
+          "reason": "Pairing `kind: prohibition` with `actor: \"an insured person\"` treats the claimant as bearing a prohibition not to qualify, rather than bearing a statutory qualification bar (`applicationGate`) or placing a payment prohibition on the Commission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 7(6)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "anchor": "must first exhaust or end benefit rights under the laws of another jurisdiction",
+          "reason": "Condition summarizes only 'requires exhausting other jurisdiction's benefit rights', omitting the statutory alternative 'or end benefit rights' ('ou y mettre fin' in FR)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 7(6)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 7(6) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge sits on s. 7(6) and points to s. 7(2), matching the negative qualification relationship."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 7(6)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'exhaust or end benefit rights' and FR 'épuiser ses droits de recevoir des prestations, ou y mettre fin' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Article VI of the 1942 Canada-U.S. Unemployment Insurance Agreement",
+          "where": "External treaty (1942 Canada-U.S. Agreement)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-7.1-1",
+      "provision": "7.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "The number of hours that an insured person requires under section 7 to qualify for benefits is increased to the number set out in the following table",
+          "reason": "Encoded as `penalty`, which docs/rule-shape.md defines as 'liability to a penalty and its measure (s. 163)'. Section 7.1(1) increases the qualifying hours threshold under s. 7(2) following prior violations (whose penalties live in ss. 38, 39, 41.1, 65.1) and thus operates as an escalated `applicationGate` rather than a direct penalty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 7.1(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 7.1(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 7.1(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "anchor": "The number of hours that an insured person requires under section 7 to qualify for benefits is increased to the number set out in the following table",
+          "reason": "Amounts lists 260 weeks, 525, and 1400, omitting the regional rate percentages (6% to 13%; tools/accounting.py N1 flagged 6%, 8%, 9%, 10%, 11%, 12%, 13%) and 34 intermediate table hour cells (875, 1050, 1225, etc.), recorded as prose-table debt."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 7.1(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 7.1(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 7.1(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'accumulates one or more violations' and FR 'est responsable d’une ou de plusieurs violations' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded violation accumulation, classification, value, and 2-claim limitation rules",
+          "where": "E-5.6 ss. 7.1(2.1), (3)-(7)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Full 9x4 table cells in s. 7.1(1) (prose-table debt)",
+          "where": "E-5.6 s. 7.1(1) Table",
+          "limits": [
+            "amounts",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should EIA-7.1-1 be classified as `applicationGate` (modifying s. 7(2) qualification threshold) or `penalty`?",
+          "readingA": "penalty: increases required hours as a sanction for prior EI violations.",
+          "readingB": "applicationGate: modifies the s. 7(2) qualifying hours threshold ('number of hours ... requires under section 7 to qualify for benefits is increased'), whereas actual penalties are imposed under ss. 38, 39, 41.1, 65.1.",
+          "whatTurnsOnIt": "Consistency of RuleKind classification between qualification-gate modifiers and statutory penalties."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-8-1",
+      "provision": "8(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 8(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 8(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 8(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 8(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 8(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 8(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three `subjectTo` edges cover ss. 8(2), 8(7), and unencoded ss. 8(3)-(6) (note: ss. 8(3) and 8(6) are repealed; ss. 8(4) and 8(5) are live)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No outgoing defLinks needed: s. 8(1) is the substantive definition of 'qualifying period' cross-referenced by EIA-6-1-QP. Note: tools/accounting.py D1 flagged EIA-8-1 -> EIA-6-1-QP, which is a circular self-definition false positive."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'immediately before' / 'immediately preceding' vs FR 'qui précède' / 'précédente' agree in context."
+      },
+      "gapCalls": [
+        {
+          "what": "Further extension and non-counting of benefit weeks",
+          "where": "E-5.6 ss. 8(4), 8(5)",
+          "limits": [
+            "overrides",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-8-2",
+      "provision": "8(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 8(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 8(2)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "incapable of work because of a prescribed illness, injury, quarantine or pregnancy;",
+          "reason": "Statement compresses para. (a) to 'not in insurable employment ... because of (a) prescribed illness, injury, quarantine, or pregnancy', dropping the mandatory causal requirement 'incapable of work' ('incapable de travailler' in FR). Illness or pregnancy without incapacity to work does not extend the qualifying period."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "incapable of work because of a prescribed illness, injury, quarantine or pregnancy;",
+          "reason": "Condition 2 ('Person proves non-employment throughout the week for a reason in paragraphs (a)-(d)') omits the para. (a) requirement that the person was 'incapable of work', and omits the para. (c) carve-out 'other than one referred to in paragraph 59(c) or (d)'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 8(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 8(2) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 8(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links EIA-6-1-QP. Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, a scope false positive because s. 29 applies only to ss. 30-33."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'throughout the week ... incapable of work' and FR 'pendant une ou plusieurs semaines ... incapable de travailler' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed illness/injury/quarantine/pregnancy rules, s. 59(c)/(d) support measures, and provincial preventative-withdrawal laws",
+          "where": "EI Regulations, E-5.6 s. 59(c)/(d), provincial law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-8-7",
+      "provision": "8(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 8(7)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 8(7)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 8(7)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 8(7) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 8(7)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 8(7) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edges sit on s. 8(7) and target s. 8(2) (encoded) and s. 8(4) (unencoded), matching 'No extension under subsection (2) or (4)...'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 8(7)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'more than 104 weeks' and FR 'à plus de cent quatre semaines' agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-9",
+      "provision": "9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 9."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 9."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 9."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 9 (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 9."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 9 carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 9."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 9."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'a benefit period shall be established' and FR 'on doit établir à son profit une période de prestations' agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-10-1",
+      "provision": "10(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 10(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 10(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 10(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 10(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 10(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 10(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 10(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 10(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'later of' and FR 'selon le cas ... si cette semaine est postérieure' agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-10-2",
+      "provision": "10(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 10(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 10(2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 10(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 10(2) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 10(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 10(2) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "Except as otherwise provided in subsections (10) to (15) and section 24, the length of a benefit period is 52 weeks.",
+          "reason": "Override edges encode the yielding clause as `exception` targeting s. 10(10) and ss. 10(11)-(15)/24. While EN says 'Except as otherwise provided', FR says 'Sous réserve des paragraphes (10) à (15) et de l’article 24', showing s. 10(2) is subordinate (`subjectTo`) rather than overriding those provisions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 10(2)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'Except as otherwise provided in subsections (10) to (15) and section 24' and FR 'Sous réserve des paragraphes (10) à (15) et de l’article 24' agree on subordination."
+      },
+      "gapCalls": [
+        {
+          "what": "Benefit period extension and work-sharing provisions",
+          "where": "E-5.6 ss. 10(11)-(15), s. 24",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-10-10",
+      "provision": "10(10)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 10(10)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 10(10)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 10(10)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 10(10) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 10(10)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 10(10) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 10(10)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 10(10)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'danger to the claimant, her unborn child or a child whom she was breast-feeding' and FR 'mettait en danger ou, dans le cas d’une prestataire, mettait en danger son enfant à naître ou l’enfant qu’elle allaitait' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Remaining benefit period rules (late claims, cancellation, termination, further/special extensions, 104-week cap)",
+          "where": "E-5.6 ss. 10(3)-(9), (11)-(15)",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-11-1",
+      "provision": "11(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 11(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 11(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 11(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 11(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 11(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 11(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 11(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 11(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'does not work a full working week' and FR 'n’effectue pas une semaine entière de travail' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Exceptions deeming full working week or non-unemployment (no duties, deferred-remuneration leave, compensatory leave) and regulatory 'working week'",
+          "where": "E-5.6 ss. 11(2)-(4), EI Regulations",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-12-1",
+      "provision": "12(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 12(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 12(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 12(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 12(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 12(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 12(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "subject to the maximums established by this section.",
+          "reason": "Second override edge targets only '12(3) to (6)', omitting other maximum-establishing subsections of s. 12: ss. 12(2.1) (COVID 50-week maximum), 12(2.3) (seasonal worker Schedule V maximum), 12(4)-(4.5) (single-event and caregiver maximums), and 12(7) (conversion rule)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 12(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'benefits may be paid ... subject to the maximums established by this section' and FR 'des prestations peuvent, à concurrence des maximums prévus au présent article, être versées' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Special-benefit, seasonal-worker, and combined-week maximums",
+          "where": "E-5.6 ss. 12(2.1)-(8)",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-12-2",
+      "provision": "12(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 12(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 12(2)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "shall be determined in accordance with the table in Schedule I by reference to the regional rate of unemployment that applies to the claimant and the number of hours of insurable employment of the claimant in their qualifying period.",
+          "reason": "Statement inserts '(14 to 45 weeks)', which does not appear in s. 12(2) itself (it comes from unencoded Schedule I), and omits unencoded 'Despite subsection (2)' overrides in s. 12(2.1) (50 weeks) and s. 12(2.3) (Schedule V seasonal workers)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 12(2) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 12(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 12(2) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 12(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links EIA-6-1-QP. Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, a scope false positive because s. 29 applies only to ss. 30-33."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'determined in accordance with the table in Schedule I' and FR 'déterminé selon le tableau de l’annexe I' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Schedule I regular-benefit duration table and seasonal/COVID exceptions",
+          "where": "E-5.6 Schedule I, ss. 12(2.1)-(2.5), Schedule V, Schedule VI",
+          "limits": [
+            "statement",
+            "amounts",
+            "formula"
+          ]
+        },
+        {
+          "what": "Definitions of 'insurable employment' and 'rate of unemployment'",
+          "where": "E-5.6 s. 2(1), s. 5, EI Regulations",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-13",
+      "provision": "13",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 13."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 13."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 13."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 13 (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 13."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 13 carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 13."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 13."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'waiting period of one week of unemployment' and FR 'un délai de carence d’une semaine de chômage' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'waiting period' (s. 6(1)) and presumption in s. 13.1",
+          "where": "E-5.6 ss. 6(1), 13.1",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-14-1",
+      "provision": "14(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 14(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 14(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 14(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 14(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 14(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula 55/100 * weeklyInsurableEarnings accurately computes the standard regular-benefit rate (33% extended parental rate under s. 23 belongs to ei-special-benefits and is noted in statement and amounts)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 14(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 14(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN '55% of their weekly insurable earnings, or 33%' and FR 'cinquante-cinq pour cent de sa rémunération hebdomadaire assurable ou de trente-trois pour cent' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Part I dollar-rounding rule (nearest dollar, 0.50 rounded up) and interaction with s. 14(1.1) weekly insurable earnings cap",
+          "where": "E-5.6 s. 6(2), s. 14(1.1)",
+          "limits": [
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-14-1-1",
+      "provision": "14(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 14(1.1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 14(1.1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 14(1.1)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "if the claimant’s benefit period begins during the years 1997 to 2000; and (b) if the claimant’s benefit period begins in a subsequent year, the maximum yearly insurable earnings divided by 52.",
+          "reason": "Conditions is empty ([]), omitting the statutory temporal conditions distinguishing the $750 rate (1997-2000) from the typed formula (1/52 * maxYearlyInsurableEarnings, which applies only if the benefit period begins in a year after 2000)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 14(1.1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 14(1.1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 14(1.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 14(1.1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'during the years 1997 to 2000' / 'in a subsequent year' and FR 'au cours des années 1997 à 2000' / 'au cours des années subséquentes' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Maximum yearly insurable earnings (MYIE) formula and s. 6(2) rounding",
+          "where": "E-5.6 s. 4 (ei-premiums-earnings), s. 6(2)",
+          "limits": [
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-14-2",
+      "provision": "14(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 14(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 14(2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 14(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 14(2) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "anchor": "divided by the number of weeks determined in accordance with the following table by reference to the applicable regional rate of unemployment.",
+          "reason": "Amounts lists only 22 and 14 weeks, omitting intermediate divisors (21, 20, 19, 18, 17, 16, 15) and regional unemployment rate percentages (6% to 13%; tools/accounting.py N1 flagged 7%, 8%, 9%, 10%, 11%, 12%), recorded as prose-table debt."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula is null with prose-formula debt explicitly recorded in statement because Expr lacks variable-divisor division."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 14(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 14(2)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'divided by the number of weeks determined in accordance with the following table' and FR 'quotient obtenu par division ... par le nombre de semaines prévu au tableau ci-après' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Insurable earnings in calculation period (s. 14(3)) and regulatory calculation rules",
+          "where": "E-5.6 s. 14(3), EI Regulations",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        },
+        {
+          "what": "Intermediate table divisors and regional rates in s. 14(2) Table (prose-table debt)",
+          "where": "E-5.6 s. 14(2) Table",
+          "limits": [
+            "amounts",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-14-4",
+      "provision": "14(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 14(4)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 14(4)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 14(4)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 14(4) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 14(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 14(4) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 14(4)."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "determined in accordance with the table set out in subsection (2) by reference to the applicable regional rate of unemployment, in the claimant’s qualifying period",
+          "reason": "DefLinks includes EIA-6-1-QP but omits EIA-14-2, even though s. 14(4) expressly depends on the divisor table encoded in EIA-14-2 (note: EIA-14-2 already links EIA-14-4, so adding EIA-14-2 creates a mutual link)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'whether consecutive or not' and FR 'consécutives ou non' agree."
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should EIA-14-4 include EIA-14-2 in `defLinks` given the mutual cross-reference to the s. 14(2) table?",
+          "readingA": "Do not link (ok): defLinks tracks defined terms used; s. 14(4) does not use 'weekly insurable earnings' and linking EIA-14-2 creates a cycle with EIA-14-2 -> EIA-14-4.",
+          "readingB": "Link EIA-14-2 (missing): s. 14(4) explicitly incorporates the s. 14(2) table ('determined in accordance with the table set out in subsection (2)') and carries amounts=[].",
+          "whatTurnsOnIt": "Whether structural table cross-references in mutual definitions require bidirectional defLinks."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-16-1",
+      "provision": "16(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 16(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 16(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 16(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 16(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 16(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 16(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 16(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 16(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'who has one or more dependent children ... meets the prescribed low-income family eligibility criteria' and FR 'prestataire à faible revenu ayant un ou plusieurs enfants à charge ... répond aux critères d’admissibilité liés au revenu familial prévus par règlement' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Family supplement computation, low-income criteria (ss. 16(2)-(3), ITA CCB), and Commission proof manner",
+          "where": "EI Regulations, E-5.6 ss. 16(2)-(3), ITA s. 122.6",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-16-4",
+      "provision": "16(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 16(4)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 16(4)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "The amount of the increase in the claimant’s rate of weekly benefits shall not exceed the prescribed percentage of the claimant’s weekly insurable earnings or, if no percentage is prescribed, 25%.",
+          "reason": "Statement asserts '(bringing maximum combined rate to 55% + 25% = 80%)', which does not appear in s. 16(4), overlooks any lower/higher prescribed regulatory percentage, and ignores s. 14(1)'s 33% extended parental rate (33% + 25% = 58%)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "the prescribed percentage of the claimant’s weekly insurable earnings or, if no percentage is prescribed, 25%.",
+          "reason": "Conditions is empty ([]), omitting the explicit statutory condition 'if no percentage is prescribed' ('à défaut' in FR) under which the typed 25% formula applies."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 16(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 16(4) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "anchor": "the prescribed percentage of the claimant’s weekly insurable earnings or, if no percentage is prescribed, 25%.",
+          "reason": "First edge ('exception' -> 16(1)) is ok, but the second edge encodes the regulatory fallback as `exception` targeting 'prescribed percentage (EI Regulations)'. Section 16(4) does not carve out an exception from the Regulations; it yields to (`subjectTo`) a prescribed percentage when one exists."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 16(4)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'or, if no percentage is prescribed, 25%' and FR 'ou, à défaut, vingt-cinq pour cent de cette rémunération' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Whether any family-supplement cap percentage is prescribed in EI Regulations",
+          "where": "EI Regulations",
+          "limits": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-17",
+      "provision": "17",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 17."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 17."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 17."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 17 (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 17."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 17 carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 17."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 17."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN '55 % of the maximum yearly insurable earnings divided by 52' and FR 'division de cinquante-cinq pour cent du maximum de la rémunération annuelle assurable par cinquante-deux' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Maximum yearly insurable earnings (s. 4) and Part I dollar-rounding rule (s. 6(2))",
+          "where": "E-5.6 s. 4 (ei-premiums-earnings), s. 6(2)",
+          "limits": [
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-18-1",
+      "provision": "18(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "A claimant is not entitled to be paid benefits for a working day in a benefit period for which the claimant fails to prove that on that day the claimant was",
+          "reason": "Encoded as `prohibition`, whereas identical statutory wording ('is not entitled to be paid/receive benefits') in EIA-13 and EIA-49-1 is encoded as `applicationGate` (with edges to s. 12(1)), and s. 18(1) is an evidentiary precondition (`fails to prove`)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "anchor": "A claimant is not entitled to be paid benefits for a working day in a benefit period",
+          "reason": "Pairing `kind: prohibition` with `actor: \"a claimant\"` treats a claimant unable to prove availability as breaching a conduct prohibition; under `prohibition`, the actor barred from paying benefits is `the Commission`, whereas `\"a claimant\"` fits `applicationGate`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 18(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 18(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 18(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 18(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 18(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded Part I definition consumed. Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, which is a scope false positive because s. 29 applies only to ss. 30-33; 'suitable employment' here is governed by s. 6(4) (unencoded gap)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'capable of and available for work' and FR 'capable de travailler et disponible à cette fin' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Non-suitable employment rules (s. 6(4)-(5)) and parental/caregiving exception (s. 18(2))",
+          "where": "E-5.6 ss. 6(4)-(5), 18(2)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Case-law standards for 'capable of and available for work' and 'unable to obtain suitable employment'",
+          "where": "Case law / EI Regulations",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should statutory disentitlement provisions ('not entitled to be paid/receive benefits' in ss. 18(1), 31, 32(1), 33(1), 36(1), 37, 50(1)) be `applicationGate` or `prohibition` (and with which actor)?",
+          "readingA": "prohibition (requires actor 'the Commission' as payer barred from paying, since claimant does not bear a conduct prohibition).",
+          "readingB": "applicationGate (matches EIA-13 and EIA-49-1 in this same slice, with claimant as actor and subjectTo edge gating s. 12(1)).",
+          "whatTurnsOnIt": "Internal taxonomy consistency across 9 disentitlement rules in ei-regular-benefits."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-19-1",
+      "provision": "19(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "Si le prestataire reçoit une rémunération à l’égard d’une période comprise dans le délai de carence, une somme ne dépassant pas cette rémunération peut, ainsi qu’il est prévu par règlement, être déduite des prestations afférentes aux trois premières semaines pour lesquelles des prestations seraient sans cela versées.",
+          "reason": "Encoded as `duty` based on EN 'shall, as prescribed, be deducted', whereas FR uses permissive 'peut, ainsi qu’il est prévu par règlement, être déduite' (`permission`/`power`). Under R. v. Daoust, selecting mandatory `duty` without Layer 6 adjudication is contestable."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 19(1)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "If a claimant has earnings during their waiting period, an amount not exceeding those earnings shall, as prescribed, be deducted from the benefits payable for the first three weeks for which benefits are otherwise payable.",
+          "reason": "Statement asserts EN's mandatory 'shall, as prescribed, be deducted' and 'has earnings during their waiting period' as the operative rule while relegating FR's permissive 'peut ... être déduite' and 'reçoit une rémunération à l’égard d’une période comprise dans le délai de carence' to a bilingual note."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 19(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 19(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 19(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 19(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 19(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-escalate",
+        "note": "Two EN/FR divergences (R. v. Daoust): (1) EN mandatory 'shall ... be deducted' vs FR permissive 'peut ... être déduite'; (2) EN 'has earnings during their waiting period' vs FR 'reçoit une rémunération à l’égard d’une période comprise dans le délai de carence'."
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed waiting-period earnings allocation rules and s. 6(1) definition of 'waiting period'",
+          "where": "EI Regulations, E-5.6 s. 6(1)",
+          "limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 19(1) impose a mandatory deduction (`duty`, EN 'shall') or confer permissive/regulatory authority (`permission`/`power`, FR 'peut'), and what is the scope of 'has earnings during' vs 'reçoit ... à l’égard d’une période comprise dans'?",
+          "readingA": "Mandatory deduction (EN 'shall, as prescribed, be deducted'; 'has earnings during their waiting period').",
+          "readingB": "Permissive/discretionary or regulation-dependent deduction (FR 'peut, ainsi qu’il est prévu par règlement, être déduite'; 'reçoit une rémunération à l’égard d’une période comprise dans le délai de carence').",
+          "whatTurnsOnIt": "RuleKind (`duty` vs `permission`/`power`) and operative statement of EIA-19-1."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-19-2",
+      "provision": "19(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 19(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 19(2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 19(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 19(2) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 19(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula 50/100 * lesser(earnings, 90/100 * weeklyInsurableEarnings) + excess(earnings, 90/100 * weeklyInsurableEarnings) matches (a) and (b) exactly at and across the 90% threshold (verified by golden cases at $0, $400, $900, $1000 on $1000 WIE; boundary.py generates only $0/$100000 because the 90% threshold is non-literal)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 19(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 19(2)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'less than or equivalent to 90% ... greater than 90%' and FR 'jusqu’à concurrence de 90 % ... supérieure à 90 %' agree; both versions use mandatory 'shall be deducted' / 'il est déduit'."
+      },
+      "gapCalls": [
+        {
+          "what": "Undeclared-earnings (s. 19(3)), training/support-measure exclusions (s. 19(4)), special-benefit earnings rules (ss. 21(3), 22(5)), and s. 6(2) rounding",
+          "where": "E-5.6 ss. 6(2), 19(3)-(4), 21(3), 22(5)",
+          "limits": [
+            "overrides",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-20-1",
+      "provision": "20(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 20(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 20(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 20(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 20(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 20(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 20(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 20(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 20(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN '1/5 of their weekly rate of benefits for each such working day' and FR 'un cinquième de son taux de prestations hebdomadaires pour chacun de ces jours ouvrables' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Non-waiting-period excluded days (s. 20(2)) and s. 6(1) definition of 'waiting period'",
+          "where": "E-5.6 ss. 6(1), 20(2)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-25-1",
+      "provision": "25(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 25(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 25(1)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "at the claimant’s own expense, under an employment support measure referred to in paragraph 59(a) or under a measure that is the subject of an agreement under section 63",
+          "reason": "Statement omits the para. (a) funding qualifiers ('at the claimant’s own expense', s. 59(a), s. 63) and drops the explicit statutory carve-out in subpara. (b)(i) ('other than one referred to in paragraph 59(a) or (c)')."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "other than one referred to in paragraph 59(a) or (c)",
+          "reason": "Single condition omits the para. (a) funding scope ('at the claimant’s own expense' / s. 59(a) / s. 63), 'for which assistance has been provided' in (b)(i), and the explicit carve-out 'other than one referred to in paragraph 59(a) or (c)'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 25(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 25(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 25(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded Part I definition consumed. Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, a scope false positive because s. 29 applies only to ss. 30-33."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'unemployed and capable of and available for work' and FR 'en chômage, capable de travailler et disponible à cette fin' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Employment support measures (s. 59), s. 63 agreements, prescribed measures, and non-reviewability of referral decisions (s. 25(2))",
+          "where": "E-5.6 ss. 25(2), 59, 63, EI Regulations",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-26",
+      "provision": "26",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 26."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 26."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 26 non-earnings deeming including the para. 59(c)/(d) carve-out. Note: tools/accounting.py [quote/T0] failed on EIA-26 solely because accounting.elem_text inserts a space before the comma after <XRefExternal>Canada Pension Plan</XRefExternal>; tools/rules_ei-regular-benefits.py verifies the quote verbatim."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 26 (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 26."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 26 carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 26."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 26."
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'paid to a claimant while employed under an employment support measure' includes 'while employed', whereas FR 'reçues par un prestataire dans le cadre d’une mesure de soutien à l’emploi' omits 'while employed'; shared context (benefits received under the measure) aligns."
+      },
+      "gapCalls": [
+        {
+          "what": "Employment support measures (s. 59(c)/(d)), s. 63 agreements, and cross-Act effects in Part IV, ITA, and CPP",
+          "where": "E-5.6 ss. 59, 63, Part IV, ITA, CPP",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-27-1",
+      "provision": "27(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "A claimant is disqualified from receiving benefits under this Part if, without good cause since the interruption of earnings giving rise to the claim, the claimant",
+          "reason": "Encoded as `penalty`, whereas the EIA distinguishes disqualification (ss. 27-30) from penalties (ss. 38-39, 41.1, 65.1) and the duration measure lives separately in s. 28(1) (`power`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 27(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 27(1)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "anchor": "without good cause since the interruption of earnings giving rise to the claim",
+          "reason": "First condition compresses 'since the interruption of earnings giving rise to the claim' to 'since the interruption of earnings', omitting the nexus 'giving rise to the claim' ('qui est à l’origine de sa demande' in FR)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 27(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 27(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 27(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded Part I definition consumed. Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, a scope false positive because s. 29 applies only to ss. 30-33; 'suitable employment' here is governed by s. 6(4) (unencoded gap)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'without good cause' and FR 'sans motif valable' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of non-suitable employment (s. 6(4)-(5)), referral termination disqualification (s. 27(1.1)), and case-law 'good cause'",
+          "where": "E-5.6 ss. 6(4)-(5), 27(1.1), case law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-28-1",
+      "provision": "28(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 28(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 28(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 28(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 28(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 28(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 28(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 28(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 28(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'not fewer than 7 or more than 12' / 'not more than 6' and FR 'd’au moins sept et ne peut dépasser douze' / 'ne peut dépasser six' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Serving, carry-forward, 700-hour limitation, special-benefit deferral, and deemed-paid presumption for disqualifications",
+          "where": "E-5.6 ss. 28(2)-(7)",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-29",
+      "provision": "29",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 29."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 29."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 29."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 29 (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 29."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 29 carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two deeming edges accurately cover para. 29(b) (suspension / union carve-out) and para. 29(b.1) (refusal of alternative, resumed, or transferred employment)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 29."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'voluntarily leaving an employment includes' and FR 'sont assimilés à un départ volontaire' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Full enumeration and case-law 'no reasonable alternative' / 'just cause' standards in para. 29(c)(i)-(xiv) and prescribed circumstances under (xiv)",
+          "where": "E-5.6 s. 29(c), EI Regulations, case law",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-30-1",
+      "provision": "30(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "A claimant is disqualified from receiving any benefits if the claimant lost any employment because of their misconduct or voluntarily left any employment without just cause",
+          "reason": "Encoded as `penalty`, whereas the EIA distinguishes disqualification (ss. 27-30, including lawful voluntary quitting without just cause) from penalties (ss. 38-39, 41.1, 65.1), and the duration rule lives in s. 30(2) (`definition`)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 30(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 30(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 30(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 30(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 30(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "unless (a) the claimant has, since losing or leaving the employment, been employed in insurable employment for the number of hours required by section 7 or 7.1 to qualify to receive benefits; or (b) the claimant is disentitled under sections 31 to 33 in relation to the employment.",
+          "reason": "Override edges targeting ss. 31, 32(1), and 33(1) use `exception` rather than `subjectTo`; s. 30(1) yields to ss. 31-33 ('unless ... disentitled under sections 31 to 33') rather than overriding them."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 30(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'lost any employment because of their misconduct or voluntarily left any employment without just cause' and FR 'perd un emploi en raison de son inconduite ou s’il quitte volontairement un emploi sans justification' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Non-retroactivity, special-benefit suspension, hours restrictions (ss. 30(3)-(7)), and case-law 'misconduct' / 'just cause'",
+          "where": "E-5.6 ss. 30(3)-(7), case law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-30-2",
+      "provision": "30(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 30(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 30(2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 30(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 30(2) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 30(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 30(2) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 30(2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "anchor": "and, for greater certainty, the length of the disqualification is not affected by any subsequent loss of employment by the claimant during the benefit period.",
+          "reason": "Pattern 17 (also flagged by tools/accounting.py D1): s. 30(2) sits inside 'For the purposes of sections 30 to 33' and uses 'loss of employment', which s. 29(a)-(b) (EIA-29) specifically defines, yet `defLinks` is empty ([])."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'for greater certainty, the length of the disqualification is not affected' and FR 'Il demeure par ailleurs entendu que la durée de cette exclusion n’est pas affectée' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'waiting period' (s. 6(1)) and non-retroactivity/suspension rules (ss. 30(3)-(4))",
+          "where": "E-5.6 ss. 6(1), 30(3)-(4)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-31",
+      "provision": "31",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "A claimant who is suspended from their employment because of their misconduct is not entitled to receive benefits until",
+          "reason": "Encoded as `prohibition`, inconsistent with `applicationGate` in companion rules EIA-13 and EIA-49-1 using the same 'not entitled to receive benefits until' gating construction (and carries no override edge to s. 12(1))."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "anchor": "A claimant who is suspended from their employment because of their misconduct is not entitled to receive benefits",
+          "reason": "Pairing `kind: prohibition` with `actor: \"a claimant suspended from employment for misconduct\"` treats a suspended claimant as bearing a prohibition rather than a statutory disentitlement (`applicationGate`, or `prohibition` with `actor: \"the Commission\"`)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 31."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "until (a) the period of suspension expires; (b) the claimant loses or voluntarily leaves the employment; or (c) the claimant, after the beginning of the period of suspension, accumulates with another employer the number of hours of insurable employment required by section 7 or 7.1 to qualify to receive benefits.",
+          "reason": "Conditions carries only the trigger ('Claimant is suspended from employment because of their misconduct') and omits the statutory duration/termination limbs ('until (a)... (b)... or (c)...') required under docs/rule-shape.md."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 31."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 31 carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 31."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 31."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'is not entitled to receive benefits until' and FR 'n’est pas admissible au bénéfice des prestations jusqu’à' agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-32-1",
+      "provision": "32(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "A claimant who voluntarily takes a period of leave from their employment without just cause is not entitled to receive benefits if",
+          "reason": "Encoded as `prohibition`, inconsistent with `applicationGate` in EIA-13 and EIA-49-1 using the same 'not entitled to receive benefits' predicate."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "anchor": "A claimant who voluntarily takes a period of leave from their employment without just cause is not entitled to receive benefits",
+          "reason": "Pairing `kind: prohibition` with `actor: \"a claimant on authorized leave without just cause\"` misplaces the norm-bearer: the Commission is barred from paying (`prohibition`), or the claimant's entitlement is gated (`applicationGate`)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 32(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 32(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 32(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 32(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 32(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 32(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'before or after the beginning of the period of leave' and FR 'avant ou après le début de cette période' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Duration of disentitlement under s. 32(2) and special-benefit suspension under s. 34",
+          "where": "E-5.6 ss. 32(2), 34",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-33-1",
+      "provision": "33(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "A claimant is not entitled to receive benefits if the claimant loses an employment because of their misconduct or voluntarily leaves without just cause within three weeks before",
+          "reason": "Encoded as `prohibition`, inconsistent with `applicationGate` in EIA-13 and EIA-49-1 using the same 'not entitled to receive benefits' predicate."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "anchor": "A claimant is not entitled to receive benefits if the claimant loses an employment because of their misconduct",
+          "reason": "Pairing `kind: prohibition` with `actor: \"a claimant losing or leaving employment within 3 weeks of term end or layoff\"` misplaces the norm-bearer and embeds conditions in `actor`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 33(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 33(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 33(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 33(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 33(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 33(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'expiration of a term of employment, in the case of employment for a set term' and FR 'la fin de son contrat de travail, si celui-ci est à durée déterminée' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Duration of disentitlement under s. 33(2) and suspension under s. 34",
+          "where": "E-5.6 ss. 33(2), 34",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-36-1",
+      "provision": "36(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "the claimant is not entitled to receive benefits until the earlier of",
+          "reason": "Encoded as `prohibition`, inconsistent with `applicationGate` in EIA-13 and EIA-49-1 using the same 'not entitled to receive benefits until' gating predicate."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "anchor": "the claimant is not entitled to receive benefits until the earlier of",
+          "reason": "Pairing `kind: prohibition` with `actor: \"a claimant affected by a labour dispute work stoppage\"` misplaces the norm-bearer: under `prohibition` the Commission is barred from paying, whereas the claimant is only subject to a statutory gate (`applicationGate`)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 36(1)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "until the earlier of (a) the end of the work stoppage, and (b) the day on which the claimant becomes regularly engaged elsewhere in insurable employment.",
+          "reason": "Conditions omits the statutory termination limbs ('until the earlier of (a) ... and (b) ...'), carrying them only in `statement`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 36(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 36(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 36(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded Part I definition consumed. Note: tools/accounting.py D1 flagged 'employment' -> EIA-29, a scope false positive because s. 29 applies only to ss. 30-33."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'until the earlier of' and FR 'avant : soit ... soit, s’il est antérieur, ...' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Part-time regulation power, suspension, non-participation exception, and separate-branch rule (ss. 36(2)-(5)), plus 'labour dispute' (s. 2(1))",
+          "where": "E-5.6 ss. 2(1), 36(2)-(5), EI Regulations",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-37",
+      "provision": "37",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "Except as may otherwise be prescribed, a claimant is not entitled to receive benefits for any period during which the claimant",
+          "reason": "Encoded as `prohibition`, inconsistent with `applicationGate` in EIA-13 and EIA-49-1 using the same 'not entitled to receive benefits' predicate."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "anchor": "a claimant is not entitled to receive benefits for any period during which the claimant (a) is an inmate of a prison or similar institution; or (b) is not in Canada.",
+          "reason": "Pairing `kind: prohibition` with `actor: \"a claimant in prison or outside Canada\"` misplaces the norm-bearer (Commission barred from paying vs claimant gated) and embeds conditions in `actor`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 37."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 37 (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 37."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 37 carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 37."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 37."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'is not in Canada' and FR 'soit à l’étranger' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed inmate and outside-Canada exceptions (EI Regulations s. 55)",
+          "where": "EI Regulations s. 55",
+          "limits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-42-1",
+      "provision": "42(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 42(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 42(1)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "Sous réserve des paragraphes (2) et (3), les prestations ne peuvent être cédées, grevées, saisies ni données en garantie et toute opération en ce sens est nulle.",
+          "reason": "EN lists five void modes ('assigned, charged, attached, anticipated or given as security'), whereas FR lists only four ('cédées, grevées, saisies ni données en garantie'), omitting 'anticipated'. Under R. v. Daoust, adopting 'anticipated' without flagging the EN/FR divergence is contestable."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 42(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 42(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 42(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 42(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 42(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "diverge-escalate",
+        "note": "EN 'assigned, charged, attached, anticipated or given as security' has 5 items; FR 'cédées, grevées, saisies ni données en garantie' has 4 items, omitting 'anticipated' (R. v. Daoust)."
+      },
+      "gapCalls": [
+        {
+          "what": "Recovery of EI Act debts and third-party government assistance deductions",
+          "where": "E-5.6 ss. 42(2)-(3)",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 42(1) bar benefits from being 'anticipated' (EN) or is the shared meaning limited to the four enumerated modes in FR ('cédées, grevées, saisies ni données en garantie')?",
+          "readingA": "Broad EN protective scope (includes 'anticipated' / advance commutation or discounting).",
+          "readingB": "Narrower FR shared meaning ('cédées, grevées, saisies ni données en garantie' only, omitting 'anticipated').",
+          "whatTurnsOnIt": "Scope of anti-alienation / voidness rule in EIA-42-1 statement."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-48-1",
+      "provision": "48(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 48(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 48(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 48(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 48(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 48(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 48(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 48(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 48(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'No benefit period shall be established for a person unless' and FR 'Une personne ne peut faire établir une période de prestations à son profit à moins qu’elle...' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Information and notification subsections (ss. 48(2)-(3)) and claim procedures (ss. 50(2)-(10), EI Regulations)",
+          "where": "E-5.6 ss. 48(2)-(3), 50(2)-(10), EI Regulations",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-49-1",
+      "provision": "49(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Norm kind accurately reflects s. 49(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor accurately reflects the bearer of the norm in s. 49(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 49(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 49(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 49(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 49(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 49(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 49(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'A person is not entitled to receive benefits for a week of unemployment until' and FR 'Nul n’est admissible au bénéfice des prestations pour une semaine de chômage avant...' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Benefit-of-the-doubt evidentiary rule (s. 49(2)) and Commission notification (s. 49(3))",
+          "where": "E-5.6 ss. 49(2)-(3)",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "EIA-50-1",
+      "provision": "50(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "A claimant who fails to fulfil or comply with a condition or requirement under this section is not entitled to receive benefits for as long as the condition or requirement is not fulfilled or complied with.",
+          "reason": "Encoded as `prohibition`, inconsistent with `applicationGate` in its immediate procedural companion EIA-49-1 ('not entitled to receive benefits ... until') and lacking a `subjectTo` edge to s. 12(1)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "anchor": "A claimant who fails to fulfil or comply with a condition or requirement under this section is not entitled to receive benefits",
+          "reason": "Pairing `kind: prohibition` with `actor: \"a claimant failing to comply with section 50 claim procedures\"` misplaces the norm-bearer (Commission barred from paying vs claimant gated) and embeds conditions in `actor`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the operative text of s. 50(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match s. 50(1) (prose conditions marked debt per Design Plan v2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts capture the numeric quantities in s. 50(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula field accurately reflects whether s. 50(1) carries a typed arithmetic Expr."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming phrases in s. 50(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links accurately resolve encoded Part I definitions used by s. 50(1)."
+        }
+      },
+      "bilingualPass": {
+        "status": "agree",
+        "note": "EN 'for as long as the condition or requirement is not fulfilled or complied with' and FR 'tant qu’il n’a pas rempli cette condition ou satisfait à cette exigence' agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Section 50 claim procedures, additional proof, and Commission waiver power",
+          "where": "E-5.6 ss. 50(2)-(10)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

@@ -34,7 +34,28 @@
   "defLinks": [
    "RF-123-SUPPLY",
    "RF-123-PROPERTY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "isProfessionCallingTradeManufactureOrUndertaking"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isRegularOrContinuousLeaseLicenceActivity"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isOfficeOrEmployment"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-CAPITAL-PROPERTY",
@@ -53,7 +74,21 @@
   "defLinks": [
    "RF-123-PERSON",
    "RF-123-PROPERTY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isOrWouldBeItaCapitalProperty"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isItaRegSchIIClass12_14_14_1Or44"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-COMMERCIAL-ACTIVITY",
@@ -79,7 +114,75 @@
    "RF-123-SUPPLY",
    "RF-123-REAL-PROPERTY",
    "RF-123-PROPERTY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isBusinessCarriedOnByPerson"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isNoReopByIndividualPersonalTrustOrAllIndivPartnership"
+       }
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "involvesMakingExemptSupplies"
+      }
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isAdventureOrConcernInNatureOfTrade"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isNoReopByIndividualPersonalTrustOrAllIndivPartnership"
+       }
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "involvesMakingExemptSupplies"
+      }
+     }
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isSupplyOfPersonsRealProperty"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isExemptSupply"
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-123-CONSIDERATION",
@@ -131,7 +234,56 @@
    "RF-123-PRESCRIBED",
    "RF-123-PROPERTY",
    "RF-123-GOVERNMENT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "isAllowanceCreditOrSimilarInstrument"
+       },
+       "right": {
+        "op": "not",
+        "arg": {
+         "op": "fact",
+         "fact": "isPrescribedAllowanceCreditOrInstrument"
+        }
+       }
+      },
+      "right": {
+       "op": "fact",
+       "fact": "issuedOrCreatedByRegulatorOrBodyOrAgency"
+      }
+     },
+     "right": {
+      "op": "or",
+      "left": {
+       "op": "fact",
+       "fact": "usableUnderRegulatorGhgScheme"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "usableUnderPrescribedGhgScheme"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "representsSpecificCo2eQuantity"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isPrescribedEmissionAllowanceProperty"
+   }
+  }
  },
  {
   "id": "RF-123-EXEMPT-SUPPLY",
@@ -171,7 +323,18 @@
    "RF-123-CONSIDERATION",
    "RF-123-CAPITAL-PROPERTY",
    "RF-123-IMPORT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isPropertyOrServiceSuppliedOrGoodsImportedToImproveProperty"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "considerationOrValueIncludedInItaCostOrAcb"
+   }
+  }
  },
  {
   "id": "RF-123-INDIVIDUAL",
@@ -218,7 +381,42 @@
   "quote": "month means a period beginning on a particular day in a calendar month and ending on (a) the day immediately before the day in the next calendar month that has the same calendar number as the particular day, or (b) where the next calendar month does not have a day that has the same calendar number as the particular day, the last day of that next calendar month;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "periodBeginsOnDayInCalendarMonth"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "nextCalendarMonthHasSameCalendarDay"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "endsDayBeforeSameCalendarDayNextMonth"
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "nextCalendarMonthHasSameCalendarDay"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "endsLastDayOfNextCalendarMonth"
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-123-MUNICIPALITY",
@@ -269,7 +467,42 @@
    "RF-123-PROVINCE",
    "RF-123-PRESCRIBED",
    "RF-123-GOVERNMENT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isProvinceOrAreaInScheduleVIII"
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isNsOrNlOffshoreArea"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "offshoreActivitiesCarriedOnInArea"
+     }
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isPrescribedHarmonizedProvince"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "hasSalesTaxHarmonizationAgreement"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-PE",
@@ -290,7 +523,49 @@
    "RF-123-PERSON",
    "RF-123-BUSINESS",
    "RF-123-SUPPLY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isFixedPlaceOfBusinessOfPerson"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "personMakesSuppliesThroughPlace"
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isFixedPlaceOfBusinessOfAnotherPerson"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "otherPersonIsIndependentBrokerOrAgentInOrdinaryCourse"
+       }
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "otherPersonActsInCanadaOnBehalfOfPerson"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "personMakesSuppliesThroughOtherInOrdinaryCourse"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-PERSON",
@@ -373,7 +648,21 @@
   "amounts": [],
   "defLinks": [
    "RF-123-MONEY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRealPersonalTangibleIntangibleRightShareOrChoseInAction"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isMoney"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-PROVINCE",
@@ -440,7 +729,69 @@
    "RF-123-CONSIDERATION",
    "RF-123-PERSON",
    "RF-123-SALE"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "considerationPayableUnderAgreement"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "personLiableUnderAgreementToPay"
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "considerationPayableUnderAgreement"
+       }
+      },
+      "right": {
+       "op": "fact",
+       "fact": "considerationPayableOtherwise"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "personLiableOtherwiseToPay"
+     }
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "considerationPayableUnderAgreement"
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "considerationPayableOtherwise"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "personReceivingDeliveryPossessionOrService"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-REGISTRANT",
@@ -502,7 +853,73 @@
    "RF-123-REAL-PROPERTY",
    "RF-123-SALE",
    "RF-123-SUPPLY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "or",
+      "left": {
+       "op": "or",
+       "left": {
+        "op": "fact",
+        "fact": "isBuildingPartWithResidentialUnits"
+       },
+       "right": {
+        "op": "fact",
+        "fact": "isSeparateParcelResidentialUnit"
+       }
+      },
+      "right": {
+       "op": "fact",
+       "fact": "isIndividualOwnedPrimaryResidenceBuilding"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isMobileHome"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isFloatingHome"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "isHotelMotelInnBoardingOrLodgingPremises"
+       },
+       "right": {
+        "op": "not",
+        "arg": {
+         "op": "fact",
+         "fact": "isIndividualOwnedPrimaryResidenceBuilding"
+        }
+       }
+      },
+      "right": {
+       "op": "fact",
+       "fact": "substantiallyAllLeasesProvideShortTermPossession"
+      }
+     },
+     "right": {
+      "op": "daysLt",
+      "value": 60
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-123-SALE",
@@ -540,7 +957,34 @@
    "RF-123-PERSON",
    "RF-123-MONEY",
    "RF-123-EMPLOYEE"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isProperty"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isMoney"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isEmployeeSupplyToEmployerInOfficeOrEmployment"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-SMALL-SUPPLIER",
@@ -689,7 +1133,28 @@
   "amounts": [],
   "defLinks": [
    "RF-123-PUBLIC-INSTITUTION"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "isItaRegisteredCharity"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isItaRegisteredCaaa"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isPublicInstitution"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-CREDIT-NOTE",
@@ -787,7 +1252,21 @@
    "RF-123-PRESCRIBED",
    "RF-123-CONSIDERATION",
    "RF-123-PERSON"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isListedFinancialActivityParasAToM"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isExcludedFinancialActivityParasNToT"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-FISCAL-MONTH",
@@ -840,7 +1319,69 @@
   "defLinks": [
    "RF-123-PERSON",
    "RF-123-TAXATION-YEAR"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "s244_1Applies"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "periodDeterminedUnderS244_1"
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "s244_1Applies"
+       }
+      },
+      "right": {
+       "op": "fact",
+       "fact": "s244ElectionInEffect"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "periodIsS244ElectedPeriod"
+     }
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "s244_1Applies"
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "s244ElectionInEffect"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "periodIsTaxationYear"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-GAME-OF-CHANCE",
@@ -916,7 +1457,21 @@
   "quote": "money includes any currency, cheque, promissory note, letter of credit, draft, traveller’s cheque, bill of exchange, postal note, money order, postal remittance and other similar instrument, whether Canadian or foreign,",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isCurrencyOrNegotiablePaymentInstrument"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isCurrencyFmvExceedsFaceValueOrNumismatic"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-PUBLIC-INSTITUTION",
@@ -986,7 +1541,59 @@
   "defLinks": [
    "RF-123-PERSON",
    "RF-123-BUSINESS"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isItaTaxpayer"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isUnincPersonExemptUnderItaS149_1"
+       }
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "periodIsItaTaxationYear"
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isItaS249_1_1biiPartnership"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "periodIsPartnershipFiscalPeriod"
+     }
+    }
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isItaTaxpayerOrS249PartnershipBranch"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "periodIsHypotheticalNonProfCorpTaxYear"
+    }
+   }
+  }
  },
  {
   "id": "RF-123-TAXI-BUSINESS",
@@ -1011,7 +1618,48 @@
    "RF-123-TAXABLE-SUPPLY",
    "RF-123-SERVICE",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "isRegulatedTaxiPassengerTransportBusinessInCanada"
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isPlatformArrangedAutomobilePassengerTransportInCanada"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isNonTaxableSupplyPartOfPlatformBusiness"
+       }
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isSightseeingOrSchoolTransportOperation"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isPrescribedExcludedTaxiBusinessOrActivity"
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-148-1",
@@ -1071,7 +1719,28 @@
    "RF-123-MONEY",
    "RF-123-PROPERTY",
    "RF-123-SERVICE"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isPublicServiceBody"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "testingFourPrecedingCalendarQuarters"
+    }
+   },
+   "right": {
+    "op": "consLePlusPrizes",
+    "value": 30000
+   }
+  }
  },
  {
   "id": "RF-148-1-PSB",
@@ -1132,7 +1801,25 @@
    "RF-123-MONEY",
    "RF-123-PROPERTY",
    "RF-123-SERVICE"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isPublicServiceBody"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "testingFourPrecedingCalendarQuarters"
+    }
+   },
+   "right": {
+    "op": "consLePlusPrizes",
+    "value": 50000
+   }
+  }
  },
  {
   "id": "RF-148-2",
@@ -1190,7 +1877,28 @@
    "RF-123-MONEY",
    "RF-123-PROPERTY",
    "RF-123-SERVICE"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isPublicServiceBody"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "testingSingleCalendarQuarter"
+    }
+   },
+   "right": {
+    "op": "consGtPlusPrizes",
+    "value": 30000
+   }
+  }
  },
  {
   "id": "RF-148-2-PSB",
@@ -1249,7 +1957,25 @@
    "RF-123-MONEY",
    "RF-123-PROPERTY",
    "RF-123-SERVICE"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isPublicServiceBody"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "testingSingleCalendarQuarter"
+    }
+   },
+   "right": {
+    "op": "consGtPlusPrizes",
+    "value": 50000
+   }
+  }
  },
  {
   "id": "RF-148-3",
@@ -1287,7 +2013,32 @@
    "RF-123-SUPPLY",
    "RF-123-PLACE-OF-AMUSEMENT",
    "RF-123-BUSINESS"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "isRegisteredUnderSubdivEDivII"
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isNonResident"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "makesSupplyInCanadaOfAdmissions"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "onlyBusinessInCanadaIsAdmissionsSupplies"
+    }
+   }
+  }
  },
  {
   "id": "RF-148-4",
@@ -1368,7 +2119,31 @@
    "RF-123-MUNICIPALITY",
    "RF-123-PROPERTY",
    "RF-123-BUSINESS"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "revenueRecognizedUnderAccountingMethodOrItaForYear"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "amountPreviouslyIncludedInPrecedingFiscalYear"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isExcludedTaxDutyOrFeeRefundRebateOrCredit"
+    }
+   }
+  }
  },
  {
   "id": "RF-148.1-2",
@@ -1397,7 +2172,49 @@
    "RF-123-PUBLIC-INSTITUTION",
    "RF-123-FISCAL-YEAR",
    "RF-148.1-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "isCharityInFiscalYear"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isPublicInstitutionInFiscalYear"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "fact",
+      "fact": "isFirstFiscalYear"
+     },
+     "right": {
+      "op": "prevYr1GrossRevLe",
+      "value": 250000
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isSecondFiscalYear"
+      }
+     },
+     "right": {
+      "op": "prevYr2GrossRevLe",
+      "value": 250000
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-225-1",
@@ -1449,7 +2266,21 @@
    "RF-123-PERSON",
    "RF-123-AMOUNT",
    "RF-123-TAX"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "computingNetTaxForReportingPeriod"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "overriddenBySpecializedSubdivBNetTaxRegime"
+    }
+   }
+  }
  },
  {
   "id": "RF-225-2",
@@ -1514,7 +2345,52 @@
    "RF-123-MONTH",
    "RF-123-ASSESSMENT",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "amountPreviouslyClaimedOrIncludedInPrecedingPeriod"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "priorDisentitlementSolelyForS169_4BeforeFiling"
+     },
+     "right": {
+      "op": "or",
+      "left": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "claimingInReturnWithoutMinisterialDisallowance"
+       }
+      },
+      "right": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "reportedPriorErrorInWritingAtOrBeforeFiling"
+       },
+       "right": {
+        "op": "or",
+        "left": {
+         "op": "fact",
+         "fact": "reportedAtLeast3MonthsBeforeS298_1Expiry"
+        },
+        "right": {
+         "op": "fact",
+         "fact": "paidAmountAndInterestAtOrBeforeFiling"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-225-3.1",
@@ -1590,7 +2466,45 @@
    "RF-123-TAX",
    "RF-123-SUPPLY",
    "RF-123-FISCAL-YEAR"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isSpecifiedPersonInPeriod"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "supplierDidNotChargeTaxBeforeEndOfPeriod"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "personPaidTaxAfterPeriodEndAndBeforeClaim"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s225_4cApplies"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "claimedOnOrBeforeEarlierOf2YrAfterChargeFyAnd4YrAfterPeriod"
+    }
+   }
+  }
  },
  {
   "id": "RF-225-4A-ii",
@@ -1637,7 +2551,45 @@
    "RF-123-IMPORT",
    "RF-123-PROPERTY",
    "RF-123-SERVICE"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isSpecifiedPersonInPeriod"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "personPaidTaxPayableOnAcquisitionOrImportation"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s225_4cApplies"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "claimedOnOrBefore4YrReturnDueDate"
+    }
+   }
+  }
  },
  {
   "id": "RF-225-4A-iii",
@@ -1673,7 +2625,41 @@
    "RF-123-REPORTING-PERIOD",
    "RF-225-4.1",
    "RF-123-FISCAL-YEAR"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isSpecifiedPersonInPeriod"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "s225_4aiOr4aiiApplies"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s225_4cApplies"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "claimedOnOrBefore2YrAfterFyReturnDueDate"
+    }
+   }
+  }
  },
  {
   "id": "RF-225-4B",
@@ -1708,7 +2694,34 @@
    "RF-123-PERSON",
    "RF-123-REPORTING-PERIOD",
    "RF-225-4.1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isSpecifiedPersonInPeriod"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s225_4cApplies"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "claimedOnOrBefore4YrReturnDueDate"
+    }
+   }
+  }
  },
  {
   "id": "RF-225-4C",
@@ -1750,7 +2763,35 @@
    "RF-123-SUPPLY",
    "RF-123-MINISTER",
    "RF-123-ASSESSMENT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "supplierDidNotChargeTaxBeforeEndOf4YrWindow"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "supplierDisclosedInWritingMinisterAssessedSupplier"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "personPaidTaxAfter4YrWindowAndBeforeClaim"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "claimedOnOrBeforeDueDateOfPaymentPeriodReturn"
+    }
+   }
+  }
  },
  {
   "id": "RF-225-4.1",
@@ -1783,7 +2824,45 @@
    "RF-123-SUPPLY",
    "RF-123-FINANCIAL-SERVICE",
    "RF-123-TAXABLE-SUPPLY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "isLfiS149_1aItoX"
+   },
+   "right": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "currThresholdGt",
+       "value": 6000000
+      },
+      "right": {
+       "op": "prevThresholdGt",
+       "value": 6000000
+      }
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isCharityInPeriod"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "substantiallyAllNonFinServSuppliesTaxableInEitherPrev2Fy"
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-225-5",
@@ -1864,7 +2943,28 @@
    "RF-123-TAX",
    "RF-123-REAL-PROPERTY",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "biaTrusteeAppointedForBankruptRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "returnFiledAfterAppointmentForPreAppointmentPeriod"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "allPreAppointmentReturnsFiledAndAmountsRemittedOnOrBeforeFiling"
+    }
+   }
+  }
  },
  {
   "id": "RF-225-6B",
@@ -1897,7 +2997,28 @@
    "RF-123-TAX",
    "RF-123-REAL-PROPERTY",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "biaTrusteeAppointedForBankruptRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "preAppointmentItcOrDeductionClaimedInPostAppointmentPeriodReturn"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "allPreAppointmentReturnsFiledAndAmountsRemittedOnOrBeforeFiling"
+    }
+   }
+  }
  },
  {
   "id": "RF-228-1",
@@ -1968,7 +3089,62 @@
    "RF-123-AMOUNT",
    "RF-123-INDIVIDUAL",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "netTaxIsPositive"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "s228_2_1Applies"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s228_2_3Applies"
+     }
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isS238_1aiiJune15Individual"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "remitDeadlineIsApril30FollowingYear"
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isS238_1aiiJune15Individual"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "remitDeadlineIsReturnDueDate"
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-228-2.1A-INT",
@@ -2010,7 +3186,21 @@
    "RF-123-TAXATION-YEAR",
    "RF-123-PRESCRIBED",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfiRequiredToFileS238_2_1InterimReturn"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s228_2_2FirstFyModificationApplies"
+    }
+   }
+  }
  },
  {
   "id": "RF-228-2.1A",
@@ -2041,7 +3231,11 @@
    "RF-123-AMOUNT",
    "RF-228-2.1A-INT",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "isSlfiRequiredToFileS238_2_1InterimReturn"
+  }
  },
  {
   "id": "RF-228-2.1B",
@@ -2065,7 +3259,18 @@
    "RF-123-AMOUNT",
    "RF-228-2.1A-INT",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfiRequiredToFileS238_2_1InterimReturn"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "interimNetTaxIsPositive"
+   }
+  }
  },
  {
   "id": "RF-228-2.2",
@@ -2107,7 +3312,18 @@
    "RF-123-PRESCRIBED",
    "RF-228-2.1A-INT",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "becomesSlfiDuringPeriodEndingInFiscalYear"
+   },
+   "right": {
+    "op": "yyyymmGe",
+    "value": 199704
+   }
+  }
  },
  {
   "id": "RF-228-2.3A",
@@ -2128,7 +3344,11 @@
    "RF-123-SLFI",
    "RF-123-REPORTING-PERIOD",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "isSlfiRequiredToFileS238_2_1FinalReturn"
+  }
  },
  {
   "id": "RF-228-2.3B",
@@ -2151,7 +3371,18 @@
    "RF-123-REPORTING-PERIOD",
    "RF-123-AMOUNT",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfiRequiredToFileS238_2_1FinalReturn"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "netTaxIsPositive"
+   }
+  }
  },
  {
   "id": "RF-228-2.3C",
@@ -2173,7 +3404,11 @@
    "RF-123-AMOUNT",
    "RF-228-2.1A-INT",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "isSlfiRequiredToFileS238_2_1FinalReturn"
+  }
  },
  {
   "id": "RF-228-2.3D-i",
@@ -2213,7 +3448,25 @@
    "RF-123-AMOUNT",
    "RF-123-REPORTING-PERIOD",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isSlfiRequiredToFileS238_2_1FinalReturn"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "claimedS228_2_4InterimNetTaxRefund"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "interimRefundExceedsCounterfactualS228_3Refund"
+   }
+  }
  },
  {
   "id": "RF-228-2.3D-ii",
@@ -2238,7 +3491,25 @@
    "RF-123-AMOUNT",
    "RF-123-REPORTING-PERIOD",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isSlfiRequiredToFileS238_2_1FinalReturn"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "claimedS228_2_4InterimNetTaxRefund"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "netTaxIsPositive"
+   }
+  }
  },
  {
   "id": "RF-228-2.4",
@@ -2262,7 +3533,25 @@
    "RF-123-SLFI",
    "RF-123-MINISTER",
    "RF-228-2.1A-INT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isSlfiRequiredToFileS238_2_1InterimReturn"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "interimNetTaxIsNegative"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "interimReturnFiledBeforeFinalReturnDueDate"
+   }
+  }
  },
  {
   "id": "RF-228-3A",
@@ -2296,7 +3585,18 @@
    "RF-123-MINISTER",
    "RF-123-AMOUNT",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "netTaxIsNegative"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isSlfiRequiredToFileS238_2_1FinalReturn"
+   }
+  }
  },
  {
   "id": "RF-228-3B",
@@ -2322,7 +3622,21 @@
    "RF-123-AMOUNT",
    "RF-123-MINISTER",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "netTaxIsNegative"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isSlfiRequiredToFileS238_2_1FinalReturn"
+    }
+   }
+  }
  },
  {
   "id": "RF-228-4A",
@@ -2350,7 +3664,35 @@
    "RF-123-REGISTRANT",
    "RF-123-COMMERCIAL-ACTIVITY",
    "RF-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "divIITaxPayableOnRealPropertyOrEmissionAllowance"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "supplierRequiredOrDeemedToCollectTax"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "acquiredForUseOrSupplyPrimarilyInCommercialActivities"
+   }
+  }
  },
  {
   "id": "RF-228-4B",
@@ -2378,7 +3720,38 @@
    "RF-123-MONTH",
    "RF-123-MINISTER",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "divIITaxPayableOnRealPropertyOrEmissionAllowance"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "supplierRequiredOrDeemedToCollectTax"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "acquiredForUseOrSupplyPrimarilyInCommercialActivities"
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-228-6",
@@ -2423,7 +3796,18 @@
    "RF-123-PERSON",
    "RF-123-AMOUNT",
    "RF-123-MINISTER"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "filesReturnReportingRequiredRemittanceOrPayment"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "claimsPartIXNonDivIIIRefundOrRebatePayableAtThatTime"
+   }
+  }
  },
  {
   "id": "RF-228-7",
@@ -2452,7 +3836,18 @@
    "RF-123-PRESCRIBED",
    "RF-123-TAX",
    "RF-123-AMOUNT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "prescribedCircumstancesAndConditionsForThirdPartyOffsetMet"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "otherPersonEntitledToPartIXRefundOrRebateAtThatTime"
+   }
+  }
  },
  {
   "id": "RF-229-1",
@@ -2472,7 +3867,11 @@
    "RF-123-PERSON",
    "RF-123-MINISTER",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "netTaxRefundPayableClaimedInDivVReturn"
+  }
  },
  {
   "id": "RF-229-2",
@@ -2501,7 +3900,21 @@
    "RF-123-PERSON",
    "RF-123-MINISTER",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "netTaxRefundPayableClaimedInDivVReturn"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "allKnownRequiredReturnsUnderSevenListedActsFiled"
+    }
+   }
+  }
  },
  {
   "id": "RF-229-2.1",
@@ -2531,7 +3944,21 @@
    "RF-123-REGISTRANT",
    "RF-123-BUSINESS",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "ministerSatisfiedS240RegistrationInfoProvidedAndAccurate"
+    }
+   }
+  }
  },
  {
   "id": "RF-229-3",
@@ -2559,7 +3986,11 @@
    "RF-123-PRESCRIBED",
    "RF-123-MINISTER",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "netTaxRefundPaidUnderS229_1"
+  }
  },
  {
   "id": "RF-238-1A-i",
@@ -2597,7 +4028,25 @@
    "RF-123-FISCAL-YEAR",
    "RF-123-LFI",
    "RF-123-MONTH"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isLfiS149_1aItoX"
+   }
+  }
  },
  {
   "id": "RF-238-1A-ii",
@@ -2629,7 +4078,49 @@
    "RF-123-FISCAL-YEAR",
    "RF-123-INDIVIDUAL",
    "RF-123-BUSINESS"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "isRegistrant"
+       },
+       "right": {
+        "op": "fact",
+        "fact": "reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1"
+       }
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "fact",
+        "fact": "isLfiS149_1aItoX"
+       }
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isIndividualWithCalendarFiscalYear"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "carriedOnBusinessInYearForItaPurposes"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "itaFilingDueDateIsJune15FollowingYear"
+   }
+  }
  },
  {
   "id": "RF-238-1A-iii",
@@ -2666,7 +4157,38 @@
    "RF-123-REPORTING-PERIOD",
    "RF-123-FISCAL-YEAR",
    "RF-123-MONTH"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isRegistrant"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "isLfiS149_1aItoX"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isS238_1aiiJune15Individual"
+    }
+   }
+  }
  },
  {
   "id": "RF-238-1B",
@@ -2693,7 +4215,21 @@
    "RF-123-MINISTER",
    "RF-123-REPORTING-PERIOD",
    "RF-123-MONTH"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1"
+    }
+   }
+  }
  },
  {
   "id": "RF-238-2",
@@ -2722,7 +4258,21 @@
    "RF-123-REPORTING-PERIOD",
    "RF-123-MONTH",
    "RF-225-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "netTaxIsRemittableForPeriod"
+   }
+  }
  },
  {
   "id": "RF-238-2.1",
@@ -2773,7 +4323,25 @@
    "RF-123-MINISTER",
    "RF-123-MONTH",
    "RF-123-FISCAL-YEAR"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfi"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "reportingPeriodIsFiscalMonth"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "reportingPeriodIsFiscalQuarter"
+    }
+   }
+  }
  },
  {
   "id": "RF-238-3A",
@@ -2828,7 +4396,18 @@
    "RF-123-EMPLOYEE",
    "RF-123-COMMERCIAL-ACTIVITY",
    "RF-123-SUPPLY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isNonResident"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "makesTaxableSupplyInCanadaOfAdmissionInPeriod"
+   }
+  }
  },
  {
   "id": "RF-238-3B",
@@ -2849,7 +4428,18 @@
    "RF-123-PERSON",
    "RF-123-AMOUNT",
    "RF-123-TAX"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isNonResident"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "makesTaxableSupplyInCanadaOfAdmissionInPeriod"
+   }
+  }
  },
  {
   "id": "RF-238-4",
@@ -2892,7 +4482,51 @@
    "RF-123-SALE",
    "RF-123-BUSINESS",
    "RF-123-NON-RESIDENT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "makesTaxableSupplyInCanadaInCanadianCommercialActivity"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isSmallSupplier"
+      }
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "onlyCommercialActivityIsNonBusinessRealPropertySale"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isNonResident"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "carriesOnBusinessInCanada"
+      }
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-240-1.1",
@@ -2920,7 +4554,18 @@
    "RF-123-SMALL-SUPPLIER",
    "RF-123-TAXI-BUSINESS",
    "RF-123-BUSINESS"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSmallSupplier"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "carriesOnTaxiBusiness"
+   }
+  }
  },
  {
   "id": "RF-240-1.2",
@@ -2939,7 +4584,18 @@
   "defLinks": [
    "RF-123-SLFI",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfi"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "isPrescribedSlfiForS240_1_2"
+   }
+  }
  },
  {
   "id": "RF-240-1.3A",
@@ -2958,7 +4614,11 @@
   "defLinks": [
    "RF-123-PRESCRIBED",
    "RF-123-SLFI"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "isPrescribedSlfiGroup"
+  }
  },
  {
   "id": "RF-240-1.3B",
@@ -2979,7 +4639,11 @@
    "RF-123-PRESCRIBED",
    "RF-123-MINISTER",
    "RF-123-SLFI"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "isPersonPrescribedForPrescribedSlfiGroup"
+  }
  },
  {
   "id": "RF-240-1.3C",
@@ -3061,7 +4725,18 @@
   "defLinks": [
    "RF-123-SLFI",
    "RF-123-FINANCIAL-INSTITUTION"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfi"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "becomesMemberOfExistingGroupRequiredToBeRegistered"
+   }
+  }
  },
  {
   "id": "RF-240-1.4B",
@@ -3089,7 +4764,18 @@
    "RF-123-PERSON",
    "RF-123-PRESCRIBED",
    "RF-123-MINISTER"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfi"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "becomesMemberOfExistingGroupRegisteredUnderSubdivD"
+   }
+  }
  },
  {
   "id": "RF-240-1.4C",
@@ -3117,7 +4803,25 @@
    "RF-123-SLFI",
    "RF-123-FINANCIAL-INSTITUTION",
    "RF-123-REGISTRANT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfi"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "becomesMemberOfExistingGroupRequiredToBeRegistered"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "becomesMemberOfExistingGroupRegisteredUnderSubdivD"
+    }
+   }
+  }
  },
  {
   "id": "RF-240-1.4D",
@@ -3158,7 +4862,25 @@
   "defLinks": [
    "RF-123-SLFI",
    "RF-123-FINANCIAL-INSTITUTION"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isSlfi"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "becomesMemberOfExistingGroupRequiredToBeRegistered"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "becomesMemberOfExistingGroupRegisteredUnderSubdivD"
+    }
+   }
+  }
  },
  {
   "id": "RF-240-1.5",
@@ -3184,7 +4906,11 @@
   "amounts": [],
   "defLinks": [
    "RF-123-PERSON"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "requiredUnderS211_22ToBeRegisteredUnderSubdivD"
+  }
  },
  {
   "id": "RF-240-2",
@@ -3208,7 +4934,21 @@
    "RF-123-PLACE-OF-AMUSEMENT",
    "RF-123-SUPPLY",
    "RF-123-MINISTER"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "entersCanadaToMakeTaxableSuppliesOfAdmissions"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isRegisteredUnderSubdivEDivII"
+    }
+   }
+  }
  },
  {
   "id": "RF-240-2.1",
@@ -3240,7 +4980,11 @@
    "RF-123-PRESCRIBED",
    "RF-123-SMALL-SUPPLIER",
    "RF-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "requiredToBeRegisteredUnderS240_1To1_2Or1_5"
+  }
  },
  {
   "id": "RF-240-3",
@@ -3287,7 +5031,112 @@
    "RF-123-IMPORT",
    "RF-123-RECIPIENT",
    "RF-123-REGISTRANT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "requiredToBeRegisteredOrIncludedInGroupUnderS240"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "or",
+      "left": {
+       "op": "or",
+       "left": {
+        "op": "or",
+        "left": {
+         "op": "fact",
+         "fact": "engagedInCommercialActivityInCanada"
+        },
+        "right": {
+         "op": "and",
+         "left": {
+          "op": "and",
+          "left": {
+           "op": "fact",
+           "fact": "isNonResident"
+          },
+          "right": {
+           "op": "fact",
+           "fact": "carriesOnBusinessOutsideCanadaOrdinaryCourse"
+          }
+         },
+         "right": {
+          "op": "or",
+          "left": {
+           "op": "or",
+           "left": {
+            "op": "fact",
+            "fact": "regularlySolicitsOrdersForTppExportOrDeliveryToCanada"
+           },
+           "right": {
+            "op": "fact",
+            "fact": "agreedToSupplyCanadianPerformedServices"
+           }
+          },
+          "right": {
+           "op": "fact",
+           "fact": "agreedToSupplyIppForCanadianUseOrCanadianPropertyOrService"
+          }
+         }
+        }
+       },
+       "right": {
+        "op": "and",
+        "left": {
+         "op": "fact",
+         "fact": "isListedFinancialInstitution"
+        },
+        "right": {
+         "op": "fact",
+         "fact": "isResidentInCanada"
+        }
+       }
+      },
+      "right": {
+       "op": "and",
+       "left": {
+        "op": "fact",
+        "fact": "isResidentInCanada"
+       },
+       "right": {
+        "op": "or",
+        "left": {
+         "op": "fact",
+         "fact": "isCorpPartnershipOrTrustHoldingS186OperatingCorpUnitsOrDebt"
+        },
+        "right": {
+         "op": "fact",
+         "fact": "isCorpAcquiringSubstantiallyAllVotingSharesOfCommercialPropCorp"
+        }
+       }
+      }
+     },
+     "right": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "isRecipientOfS167_11QualifyingOrHypotheticalSupply"
+      },
+      "right": {
+       "op": "fact",
+       "fact": "filesS167_11_2ElectionBeforeS167_11_7aDay"
+      }
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "isCorpThatWouldBeS156_1TempMemberAbsentParaA"
+    }
+   }
+  }
  },
  {
   "id": "RF-240-3.1",
@@ -3310,7 +5159,25 @@
    "RF-123-MINISTER",
    "RF-123-PRESCRIBED",
    "RF-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isSmallSupplier"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "carriesOnTaxiBusiness"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "filesPrescribedRequestToExtendRegistrationToAllCanadianActivities"
+   }
+  }
  },
  {
   "id": "RF-240-4A",
@@ -3345,7 +5212,21 @@
    "RF-123-COURIER",
    "RF-123-RECIPIENT",
    "RF-123-BUSINESS"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isSmallSupplier"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty"
+   }
+  }
  },
  {
   "id": "RF-240-4B",
@@ -3371,7 +5252,21 @@
    "RF-123-PRESCRIBED",
    "RF-123-COURIER",
    "RF-123-RECIPIENT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isSmallSupplier"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty"
+   }
+  }
  },
  {
   "id": "RF-240-5",
@@ -3427,7 +5322,52 @@
    "RF-123-PE",
    "RF-123-AMOUNT",
    "RF-123-MINISTER"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "isResidentInCanada"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "residentOnlyBecauseOfS132_2"
+     }
+    },
+    "right": {
+     "op": "or",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "hasPermanentEstablishmentInCanada"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "peInCanadaOnlyBecauseOfParaB"
+     }
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "appliesForPartIXRegistration"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "requiredToBeRegisteredForPartIX"
+    }
+   }
+  }
  },
  {
   "id": "RF-240-7",
@@ -3471,7 +5411,18 @@
    "RF-123-PERSON",
    "RF-123-AMOUNT",
    "RF-123-MINISTER"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isS240_6SecurityRequiredPerson"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "failsToGiveOrMaintainSatisfactorySecurity"
+   }
+  }
  },
  {
   "id": "RF-241-1",
@@ -3510,7 +5461,11 @@
    "RF-123-PRESCRIBED",
    "RF-123-MINISTER",
    "RF-123-FINANCIAL-INSTITUTION"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "appliesToRegisterPrescribedS240_1_3SlfiGroup"
+  }
  },
  {
   "id": "RF-241-1.1B",
@@ -3529,7 +5484,18 @@
   "defLinks": [
    "RF-123-SLFI",
    "RF-123-REGISTRANT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "ministerRegistersSlfiGroupUnderS241_1_1"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate"
+   }
+  }
  },
  {
   "id": "RF-241-1.1C",
@@ -3563,7 +5529,11 @@
   "defLinks": [
    "RF-123-SLFI",
    "RF-123-REGISTRANT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "ministerRegistersSlfiGroupUnderS241_1_1"
+  }
  },
  {
   "id": "RF-241-1.2",
@@ -3585,7 +5555,11 @@
    "RF-123-FINANCIAL-INSTITUTION",
    "RF-123-PERSON",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "applicationMadeUnderS240_1_4bToAddSlfiToGroup"
+  }
  },
  {
   "id": "RF-241-1.2B",
@@ -3604,7 +5578,18 @@
   "defLinks": [
    "RF-123-FINANCIAL-INSTITUTION",
    "RF-123-REGISTRANT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "ministerAddsSlfiToGroupUnderS241_1_2"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate"
+   }
+  }
  },
  {
   "id": "RF-241-1.2C",
@@ -3639,7 +5624,11 @@
    "RF-123-FINANCIAL-INSTITUTION",
    "RF-123-SLFI",
    "RF-123-REGISTRANT"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "ministerAddsSlfiToGroupUnderS241_1_2"
+  }
  },
  {
   "id": "RF-241-1.3",
@@ -3658,7 +5647,21 @@
   "defLinks": [
    "RF-123-MINISTER",
    "RF-123-PERSON"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "isRegisteredUnderSubdivD"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "ministerHasReasonToBelieveRegistrationRequiredAndApplicationMissed"
+   }
+  }
  },
  {
   "id": "RF-241-1.4",
@@ -3677,7 +5680,11 @@
   "defLinks": [
    "RF-123-PERSON",
    "RF-123-MINISTER"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "receivedS241_1_3NoticeOfIntent"
+  }
  },
  {
   "id": "RF-241-1.5",
@@ -3704,7 +5711,38 @@
   "defLinks": [
    "RF-123-MINISTER",
    "RF-123-PERSON"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "receivedS241_1_3NoticeOfIntent"
+     },
+     "right": {
+      "op": "daysGt",
+      "value": 60
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "appliedForRegistrationUnderSubdivD"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "ministerSatisfiedRegistrationNotRequired"
+    }
+   }
+  }
  },
  {
   "id": "RF-241-2",
@@ -3741,7 +5779,35 @@
    "RF-123-SMALL-SUPPLIER",
    "RF-123-TAXI-BUSINESS",
    "RF-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "onEffectiveDateOfS241_1RegOrS242_2_1Variation"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isSmallSupplier"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "carriesOnTaxiBusiness"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "s240_3_1ApprovalEffectiveOnThatDay"
+    }
+   }
+  }
  },
  {
   "id": "RF-242-1",
@@ -3761,7 +5827,25 @@
   "defLinks": [
    "RF-123-MINISTER",
    "RF-123-PERSON"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isRegisteredUnderSubdivD"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "ministerGaveReasonableWrittenNotice"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "ministerSatisfiedRegistrationNotRequired"
+   }
+  }
  },
  {
   "id": "RF-242-1.1",
@@ -3782,7 +5866,25 @@
    "RF-123-MINISTER",
    "RF-123-PERSON",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "groupRegisteredUnderSubdivD"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "ministerSatisfiedGroupRegistrationNotRequired"
+   }
+  }
  },
  {
   "id": "RF-242-1.2",
@@ -3801,7 +5903,18 @@
   "defLinks": [
    "RF-123-MINISTER",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "groupRegisteredUnderSubdivD"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "prescribedMandatoryGroupCancellationCircumstancesApply"
+   }
+  }
  },
  {
   "id": "RF-242-1.3",
@@ -3822,7 +5935,25 @@
    "RF-123-MINISTER",
    "RF-123-PERSON",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "groupRegisteredUnderSubdivD"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "ministerSatisfiedMemberInclusionNotRequired"
+   }
+  }
  },
  {
   "id": "RF-242-1.4",
@@ -3842,7 +5973,18 @@
    "RF-123-MINISTER",
    "RF-123-PERSON",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "groupRegisteredUnderSubdivD"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "prescribedMandatoryGroupRemovalCircumstancesApply"
+   }
+  }
  },
  {
   "id": "RF-242-2",
@@ -3872,7 +6014,35 @@
    "RF-123-FISCAL-YEAR",
    "RF-123-SMALL-SUPPLIER",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "fact",
+       "fact": "carriesOnTaxiBusiness"
+      }
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isSmallSupplier"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "filesPrescribedCancellationRequest"
+    }
+   },
+   "right": {
+    "op": "completedYearsGe",
+    "value": 1
+   }
+  }
  },
  {
   "id": "RF-242-2.1",
@@ -3904,7 +6074,32 @@
    "RF-123-BUSINESS",
    "RF-123-FISCAL-YEAR",
    "RF-123-COMMERCIAL-ACTIVITY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "isSmallSupplier"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "carriesOnTaxiBusiness"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "filesPrescribedVariationRequestToTaxiOnly"
+    }
+   },
+   "right": {
+    "op": "completedYearsGe",
+    "value": 1
+   }
+  }
  },
  {
   "id": "RF-242-2.2",
@@ -3926,7 +6121,32 @@
    "RF-123-SMALL-SUPPLIER",
    "RF-123-MINISTER",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "s178_2_3DirectSellerApprovalInEffect"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isS178_1IndependentSalesContractor"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "wouldBeSmallSupplierIfApprovalAlwaysInEffect"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "filesPrescribedCancellationRequest"
+   }
+  }
  },
  {
   "id": "RF-242-2.3",
@@ -3948,7 +6168,32 @@
    "RF-123-SMALL-SUPPLIER",
    "RF-123-MINISTER",
    "RF-123-PRESCRIBED"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "s178_5NetworkSellerApprovalInEffect"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "isS178_1SalesRepresentative"
+     }
+    },
+    "right": {
+     "op": "fact",
+     "fact": "wouldBeSmallSupplierIfApprovalAlwaysInEffect"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "filesPrescribedCancellationRequest"
+   }
+  }
  },
  {
   "id": "RF-242-3",
@@ -4148,7 +6393,179 @@
    "RF-123-FISCAL-MONTH",
    "RF-249-1",
    "RF-249-2"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "isRegistrant"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "fact",
+      "fact": "s248_3OrS251OrS265To267OrS322_1Applies"
+     }
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "or",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "periodIsFiscalYear"
+      },
+      "right": {
+       "op": "or",
+       "left": {
+        "op": "fact",
+        "fact": "s248ElectionEffective"
+       },
+       "right": {
+        "op": "and",
+        "left": {
+         "op": "and",
+         "left": {
+          "op": "not",
+          "arg": {
+           "op": "fact",
+           "fact": "s246ElectionEffective"
+          }
+         },
+         "right": {
+          "op": "not",
+          "arg": {
+           "op": "fact",
+           "fact": "s247ElectionEffective"
+          }
+         }
+        },
+        "right": {
+         "op": "or",
+         "left": {
+          "op": "or",
+          "left": {
+           "op": "and",
+           "left": {
+            "op": "fact",
+            "fact": "hypotheticalS248ElectionAtYearStartWouldBeEffective"
+           },
+           "right": {
+            "op": "or",
+            "left": {
+             "op": "fact",
+             "fact": "lastReportingPeriodWasFiscalYear"
+            },
+            "right": {
+             "op": "fact",
+             "fact": "periodDeemedSeparateUnderS251_1OrS265To267"
+            }
+           }
+          },
+          "right": {
+           "op": "fact",
+           "fact": "isCharityInPeriod"
+          }
+         },
+         "right": {
+          "op": "fact",
+          "fact": "isLfiS149_1aItoX"
+         }
+        }
+       }
+      }
+     },
+     "right": {
+      "op": "and",
+      "left": {
+       "op": "fact",
+       "fact": "periodIsFiscalMonth"
+      },
+      "right": {
+       "op": "or",
+       "left": {
+        "op": "or",
+        "left": {
+         "op": "and",
+         "left": {
+          "op": "and",
+          "left": {
+           "op": "or",
+           "left": {
+            "op": "currThresholdGt",
+            "value": 6000000
+           },
+           "right": {
+            "op": "qtrThresholdGt",
+            "value": 6000000
+           }
+          },
+          "right": {
+           "op": "not",
+           "arg": {
+            "op": "fact",
+            "fact": "isLfiS149_1aItoX"
+           }
+          }
+         },
+         "right": {
+          "op": "not",
+          "arg": {
+           "op": "fact",
+           "fact": "isCharityInPeriod"
+          }
+         }
+        },
+        "right": {
+         "op": "and",
+         "left": {
+          "op": "and",
+          "left": {
+           "op": "fact",
+           "fact": "lastReportingPeriodWasFiscalMonth"
+          },
+          "right": {
+           "op": "not",
+           "arg": {
+            "op": "fact",
+            "fact": "s247ElectionEffective"
+           }
+          }
+         },
+         "right": {
+          "op": "not",
+          "arg": {
+           "op": "fact",
+           "fact": "s248ElectionEffective"
+          }
+         }
+        }
+       },
+       "right": {
+        "op": "fact",
+        "fact": "s246ElectionEffective"
+       }
+      }
+     }
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "fact",
+      "fact": "periodIsFiscalQuarter"
+     },
+     "right": {
+      "op": "fact",
+      "fact": "neitherAnnualNorMonthlyPeriodApplies"
+     }
+    }
+   }
+  }
  },
  {
   "id": "RF-246-1",
@@ -4189,7 +6606,18 @@
    "RF-123-FISCAL-QUARTER",
    "RF-123-REPORTING-PERIOD",
    "RF-123-FISCAL-MONTH"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "madeS248Election"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "s248ElectionCeasesAtStartOfQuarterUnderS248_2b"
+   }
+  }
  },
  {
   "id": "RF-246-3",
@@ -4255,7 +6683,18 @@
    "RF-123-FISCAL-QUARTER",
    "RF-123-REGISTRANT",
    "RF-249-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "or",
+   "left": {
+    "op": "fact",
+    "fact": "isCharityOnFirstDayOfFiscalYear"
+   },
+   "right": {
+    "op": "currThresholdLe",
+    "value": 6000000
+   }
+  }
  },
  {
   "id": "RF-247-2",
@@ -4330,7 +6769,25 @@
    "RF-123-FISCAL-YEAR",
    "RF-123-REPORTING-PERIOD",
    "RF-249-1"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "isRegistrant"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "fact",
+     "fact": "isCharityOnFirstDayOfFiscalYear"
+    },
+    "right": {
+     "op": "currThresholdLe",
+     "value": 1500000
+    }
+   }
+  }
  },
  {
   "id": "RF-248-2",
@@ -4386,7 +6843,21 @@
    "RF-123-REPORTING-PERIOD",
    "RF-123-FISCAL-YEAR",
    "RF-123-FISCAL-MONTH"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "ceasesAnnualReportingAtStartOfFiscalMonth"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "fact",
+     "fact": "fiscalMonthIsFirstInFiscalYear"
+    }
+   }
+  }
  },
  {
   "id": "RF-249-1",
@@ -4443,7 +6914,25 @@
    "RF-123-SALE",
    "RF-123-REAL-PROPERTY",
    "RF-123-CAPITAL-PROPERTY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "fact",
+     "fact": "computingAnnualThresholdForS245S247S248OrS225_4_1"
+    },
+    "right": {
+     "op": "fact",
+     "fact": "baseYearDaysPositive"
+    }
+   },
+   "right": {
+    "op": "fact",
+    "fact": "thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV"
+   }
+  }
  },
  {
   "id": "RF-249-2",
@@ -4483,7 +6972,18 @@
    "RF-123-SALE",
    "RF-123-REAL-PROPERTY",
    "RF-123-CAPITAL-PROPERTY"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "and",
+   "left": {
+    "op": "fact",
+    "fact": "computingQuarterlyThresholdForS245S247OrS248"
+   },
+   "right": {
+    "op": "fact",
+    "fact": "thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV"
+   }
+  }
  },
  {
   "id": "RF-250",
@@ -4553,7 +7053,11 @@
    "RF-123-REGISTRANT",
    "RF-123-MONTH",
    "RF-123-REPORTING-PERIOD"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "becomesRegistrantOnParticularDay"
+  }
  },
  {
   "id": "RF-251-2",
@@ -4589,6 +7093,10 @@
    "RF-123-REGISTRANT",
    "RF-123-REPORTING-PERIOD",
    "RF-123-MONTH"
-  ]
+  ],
+  "etaRfCond": {
+   "op": "fact",
+   "fact": "ceasesToBeRegistrantOnParticularDay"
+  }
  }
 ]

@@ -71,7 +71,18 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "cohabitingInConjugalRelationship"
+   },
+   "right": {
+    "op": "cohabitationMonthsAtLeast",
+    "value": 12
+   }
+  }
  },
  {
   "id": "OAS-2-CPI",
@@ -110,7 +121,10 @@
   "defLinks": [
    "OAS-2-PQ",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "paymentQuarterIsSpecified"
+  }
  },
  {
   "id": "OAS-2-SAQ",
@@ -132,7 +146,10 @@
   "defLinks": [
    "OAS-2-PQ",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "paymentQuarterIsSpecified"
+  }
  },
  {
   "id": "OAS-2-INC",
@@ -191,7 +208,25 @@
   ],
   "defLinks": [
    "OAS-2-INC-B1"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "computedUnderIta"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "adjustedByS2IncomeParagraphs"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "paraCDeductionsLimitedToIncludedAmounts"
+   }
+  }
  },
  {
   "id": "OAS-2-INC-B1",
@@ -282,7 +317,11 @@
     2
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "oasAllowCond": {
+   "op": "yyyymmAfter",
+   "value": 202006
+  }
  },
  {
   "id": "OAS-2-PP",
@@ -371,7 +410,18 @@
   ],
   "defLinks": [
    "OAS-2-SQI"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "yyyymmAfter",
+    "value": 199603
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "isSpeciallyQualifiedIndividual"
+   }
+  }
  },
  {
   "id": "OAS-2-SQI",
@@ -402,7 +452,38 @@
   ],
   "defLinks": [
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "canadaResYearsBelow",
+     "value": 10
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "pensionOrAllowancePayableByMarch1996"
+     }
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "pensionOrAllowancePayableByJan2001"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "residedInCanadaAsCitizenOrPrBefore19960307"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OAS-2-SUPP",
@@ -495,7 +576,99 @@
    "OAS-2-PENS",
    "OAS-2-CLP",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "or",
+      "left": {
+       "op": "or",
+       "left": {
+        "op": "and",
+        "left": {
+         "op": "hasFact",
+         "fact": "isSpouseOfPensioner"
+        },
+        "right": {
+         "op": "or",
+         "left": {
+          "op": "not",
+          "arg": {
+           "op": "hasFact",
+           "fact": "separatedFromPensioner"
+          }
+         },
+         "right": {
+          "op": "and",
+          "left": {
+           "op": "separationDateAfter",
+           "value": 19990630
+          },
+          "right": {
+           "op": "monthsSinceSeparationAtMost",
+           "value": 3
+          }
+         }
+        }
+       },
+       "right": {
+        "op": "hasFact",
+        "fact": "isCommonLawPartnerOfPensioner"
+       }
+      },
+      "right": {
+       "op": "and",
+       "left": {
+        "op": "and",
+        "left": {
+         "op": "and",
+         "left": {
+          "op": "hasFact",
+          "fact": "isFormerCommonLawPartnerOfPensioner"
+         },
+         "right": {
+          "op": "hasFact",
+          "fact": "separatedFromPensioner"
+         }
+        },
+        "right": {
+         "op": "separationDateAfter",
+         "value": 19990630
+        }
+       },
+       "right": {
+        "op": "monthsSinceSeparationAtMost",
+        "value": 3
+       }
+      }
+     },
+     "right": {
+      "op": "ageInRange",
+      "lo": 60,
+      "hi": 65
+     }
+    },
+    "right": {
+     "op": "canadaResYearsAtLeast",
+     "value": 10
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "canadaResYearsAtLeast",
+     "value": 20
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "residentInCanadaDayBeforeApproval"
+    }
+   }
+  }
  },
  {
   "id": "OAS-19-1.1",
@@ -522,7 +695,11 @@
   "amounts": [],
   "defLinks": [
    "OAS-2-CLP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "soleReasonForSeparationIsIncarcerationS5_3Or19_6_f"
+  }
  },
  {
   "id": "OAS-19-1.2",
@@ -549,7 +726,11 @@
   "amounts": [],
   "defLinks": [
    "OAS-2-PENS"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "soleReasonForSeparationIsPensionerIncarceratedS5_3"
+  }
  },
  {
   "id": "OAS-19-2",
@@ -576,7 +757,18 @@
   "amounts": [],
   "defLinks": [
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "citizenOrLegallyResidentDayBeforeApproval"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "citizenOrLegallyResidentDayBeforeCeasingResidence"
+   }
+  }
  },
  {
   "id": "OAS-19-3",
@@ -620,7 +812,21 @@
    "OAS-2-PENS",
    "OAS-2-CLP",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "not",
+   "arg": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "jointAppOrS30AppMadeForPaymentPeriod"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "paymentApprovedUnderPartIII"
+    }
+   }
+  }
  },
  {
   "id": "OAS-19-4.01",
@@ -648,7 +854,11 @@
    "OAS-2-PENS",
    "OAS-2-CLP",
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "pensionerIsIncarceratedS5_3"
+  }
  },
  {
   "id": "OAS-19-4.1",
@@ -675,7 +885,11 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "appMadeForEarlierPaymentPeriod"
+  }
  },
  {
   "id": "OAS-19-4.2",
@@ -702,7 +916,18 @@
    "OAS-2-ALLOW",
    "OAS-2-CLP",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "requirementWaivedUnderS19_4_1"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "appRequiredForSubsequentMonthsInPeriod"
+   }
+  }
  },
  {
   "id": "OAS-19-4.3A",
@@ -728,7 +953,11 @@
   "amounts": [],
   "defLinks": [
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "requirementWaivedUnderS19_4_1"
+  }
  },
  {
   "id": "OAS-19-4.3B",
@@ -752,7 +981,11 @@
   ],
   "defLinks": [
    "OAS-2-CLP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "ministerRequiredAppUnderS19_4_3"
+  }
  },
  {
   "id": "OAS-19-5",
@@ -771,7 +1004,28 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-CLP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "personDied"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "becameSpouseOrPartnerOfAnother"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "meetsS19_1Conditions"
+    }
+   }
+  }
  },
  {
   "id": "OAS-19-6-a",
@@ -797,7 +1051,11 @@
    "OAS-2-ALLOW",
    "OAS-2-PENS",
    "OAS-2-CLP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "monthsBeforeAppOrWaiverAbove",
+   "value": 11
+  }
  },
  {
   "id": "OAS-19-6-b",
@@ -818,7 +1076,14 @@
    "OAS-2-PENS",
    "OAS-2-CLP",
    "OAS-2-SUPP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "not",
+   "arg": {
+    "op": "hasFact",
+    "fact": "supplementPayableToPensionerForMonth"
+   }
+  }
  },
  {
   "id": "OAS-19-6-c",
@@ -845,7 +1110,18 @@
    "OAS-2-ALLOW",
    "OAS-2-PENS",
    "OAS-2-CLP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "absentFromCanadaThroughoutMonth"
+   },
+   "right": {
+    "op": "consecutiveAbsenceMonthsAtLeast",
+    "value": 6
+   }
+  }
  },
  {
   "id": "OAS-19-6-d",
@@ -865,7 +1141,11 @@
    "OAS-2-ALLOW",
    "OAS-2-PENS",
    "OAS-2-CLP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "irpaSponsorUndertakingInEffect"
+  }
  },
  {
   "id": "OAS-19-6-e",
@@ -894,7 +1174,18 @@
    "OAS-2-ALLOW",
    "OAS-2-PENS",
    "OAS-2-CLP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "commonLawPartnerNotFormerSpouseBeforeS19_6_e"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "monthBeforeS19_6_eInForce"
+   }
+  }
  },
  {
   "id": "OAS-19-6-f",
@@ -922,7 +1213,35 @@
    "OAS-2-ALLOW",
    "OAS-2-PENS",
    "OAS-2-CLP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "firstMonthOfIncarceration"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "incarceratedInPenitentiary"
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "prisonSentenceDaysAbove",
+      "value": 90
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "incarceratedInProvincialPrisonWithDesdS41Agreement"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OAS-19-6.1",
@@ -952,7 +1271,18 @@
    "OAS-2-PENS",
    "OAS-2-SUPP",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "supplementPayableIfSqfWereOne"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "supplementPayableAbsentS5_3Preclusion"
+   }
+  }
  },
  {
   "id": "OAS-19-6.2",
@@ -980,7 +1310,18 @@
   "defLinks": [
    "OAS-2-CLP",
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "prescribedEventUnderRegsOccurred"
+   }
+  }
  },
  {
   "id": "OAS-19-6.3",
@@ -1002,7 +1343,25 @@
    "OAS-2-ALLOW",
    "OAS-2-CLP",
    "OAS-2-REL"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "allowanceSuspendedUnderS19_6_f"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "notifiedMinisterInWritingBeforeOrAfterRelease"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "continuesEligibleForAllowance"
+   }
+  }
  },
  {
   "id": "OAS-19-7",
@@ -1054,7 +1413,18 @@
    "OAS-2-INC",
    "OAS-22-1-BCY",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "s19_4AppMadeForPaymentPeriod"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerSatisfiedLivingApartNoFaultAtAppTime"
+   }
+  }
  },
  {
   "id": "OAS-19-9A",
@@ -1112,7 +1482,18 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-BEN"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "allowancePayableUnderS19OrS21"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "beneficiaryFailedToComplyWithActOrRegs"
+   }
+  }
  },
  {
   "id": "OAS-20B",
@@ -1132,7 +1513,18 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-BEN"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "paymentSuspendedUnderS20"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "beneficiaryCompliedWithProvisions"
+   }
+  }
  },
  {
   "id": "OAS-21-1",
@@ -1187,7 +1579,33 @@
    "OAS-2-ALLOW",
    "OAS-2-SURV",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "ageInRange",
+     "lo": 60,
+     "hi": 65
+    },
+    "right": {
+     "op": "canadaResYearsAtLeast",
+     "value": 10
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "canadaResYearsAtLeast",
+     "value": 20
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "residentInCanadaDayBeforeApproval"
+    }
+   }
+  }
  },
  {
   "id": "OAS-21-2",
@@ -1215,7 +1633,18 @@
   "defLinks": [
    "OAS-2-SURV",
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "citizenOrLegallyResidentDayBeforeApproval"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "citizenOrLegallyResidentDayBeforeCeasingResidence"
+   }
+  }
  },
  {
   "id": "OAS-21-3",
@@ -1265,7 +1694,21 @@
    "OAS-2-ALLOW",
    "OAS-2-SURV",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "not",
+   "arg": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "survivorAppliedForPaymentPeriod"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "paymentApprovedUnderPartIII"
+    }
+   }
+  }
  },
  {
   "id": "OAS-21-5",
@@ -1296,7 +1739,18 @@
    "OAS-2-PENS",
    "OAS-2-SURV",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "jointS19AppMadeBeforeDeathForDeathOrNextPeriod"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "monthInJointAppPaymentPeriod"
+   }
+  }
  },
  {
   "id": "OAS-21-5.1",
@@ -1323,7 +1777,11 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "appMadeForEarlierPaymentPeriod"
+  }
  },
  {
   "id": "OAS-21-5.2",
@@ -1350,7 +1808,18 @@
    "OAS-2-ALLOW",
    "OAS-2-SURV",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "requirementWaivedUnderS21_5_1"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "appRequiredForSubsequentMonthsInPeriod"
+   }
+  }
  },
  {
   "id": "OAS-21-5.3A",
@@ -1377,7 +1846,11 @@
   "defLinks": [
    "OAS-2-SURV",
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "requirementWaivedUnderS21_5_1"
+  }
  },
  {
   "id": "OAS-21-5.3B",
@@ -1401,7 +1874,11 @@
   ],
   "defLinks": [
    "OAS-2-SURV"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "ministerRequiredAppUnderS21_5_3"
+  }
  },
  {
   "id": "OAS-21-6",
@@ -1427,7 +1904,11 @@
    "OAS-2-ALLOW",
    "OAS-2-APPL",
    "OAS-2-SURV"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "monthAfterLaterOfSurvivorAndAge60Month"
+  }
  },
  {
   "id": "OAS-21-7",
@@ -1460,7 +1941,11 @@
   "amounts": [],
   "defLinks": [
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "yyyymmBefore",
+   "value": 198509
+  }
  },
  {
   "id": "OAS-21-7.1",
@@ -1481,7 +1966,28 @@
   "defLinks": [
    "OAS-2-SURV",
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "wasFormerWidowBeforeS21_7_1"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "becameSurvivorDateBefore",
+     "value": 19980101
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "monthBeforeS21_7_1InForce"
+    }
+   }
+  }
  },
  {
   "id": "OAS-21-8",
@@ -1506,7 +2012,25 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-SURV"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "or",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "personDied"
+    },
+    "right": {
+     "op": "ageAtLeast",
+     "value": 65
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ceasedToBeSurvivor"
+   }
+  }
  },
  {
   "id": "OAS-21-9-a",
@@ -1531,7 +2055,11 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-SURV"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "monthsBeforeAppOrWaiverAbove",
+   "value": 11
+  }
  },
  {
   "id": "OAS-21-9-b",
@@ -1557,7 +2085,18 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-SURV"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "absentFromCanadaThroughoutMonth"
+   },
+   "right": {
+    "op": "consecutiveAbsenceMonthsAtLeast",
+    "value": 6
+   }
+  }
  },
  {
   "id": "OAS-21-9-c",
@@ -1576,7 +2115,11 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-SURV"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "irpaSponsorUndertakingInEffect"
+  }
  },
  {
   "id": "OAS-21-9-d",
@@ -1603,7 +2146,35 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-SURV"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "firstMonthOfIncarceration"
+    }
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "incarceratedInPenitentiary"
+    },
+    "right": {
+     "op": "and",
+     "left": {
+      "op": "prisonSentenceDaysAbove",
+      "value": 90
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "incarceratedInProvincialPrisonWithDesdS41Agreement"
+     }
+    }
+   }
+  }
  },
  {
   "id": "OAS-21-9.1",
@@ -1631,7 +2202,18 @@
   "defLinks": [
    "OAS-2-SURV",
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "qualifiedImmediatelyBeforeS19_6_2Or21_9_1InForce"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "prescribedEventUnderRegsOccurred"
+   }
+  }
  },
  {
   "id": "OAS-21-9.2",
@@ -1653,7 +2235,25 @@
    "OAS-2-ALLOW",
    "OAS-2-SURV",
    "OAS-2-REL"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "allowanceSuspendedUnderS21_9_d"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "notifiedMinisterInWritingBeforeOrAfterRelease"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "continuesEligibleForAllowance"
+   }
+  }
  },
  {
   "id": "OAS-21-10",
@@ -1698,7 +2298,18 @@
   "defLinks": [
    "OAS-2-PENS",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "s21_5Applies"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "monthInJointAppPeriodAfterPensionerDeath"
+   }
+  }
  },
  {
   "id": "OAS-21-12",
@@ -1745,7 +2356,18 @@
    "OAS-2-CLP",
    "OAS-21.1-6",
    "OAS-21.1-7"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "otherwiseEntitledToS21OnSpouseOrPartnerDeath"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner"
+   }
+  }
  },
  {
   "id": "OAS-21.1-2A",
@@ -1776,7 +2398,25 @@
    "OAS-2-CLP",
    "OAS-21.1-6",
    "OAS-21.1-7"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "convictionReversedOrWithdrawnOrStayedUnrecommenced"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "allAppealRightsExhausted"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerSatisfiedOfReversalAndExhaustion"
+   }
+  }
  },
  {
   "id": "OAS-21.1-2B",
@@ -1800,7 +2440,11 @@
   "quote": "any amount recovered from the person shall be repaid",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "s21_1_2ConditionsMet"
+  }
  },
  {
   "id": "OAS-21.1-3",
@@ -1828,7 +2472,11 @@
   "defLinks": [
    "OAS-21.1-6",
    "OAS-21.1-7"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "convictedByForeignCourtOfEquivalentHomicideOffence"
+  }
  },
  {
   "id": "OAS-21.1-4A",
@@ -1858,7 +2506,18 @@
    "OAS-2-CLP",
    "OAS-21.1-6",
    "OAS-21.1-7"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "receivedS21_1Allowance"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerSatisfiedConvictedOfMurderOrManslaughterOfPartner"
+   }
+  }
  },
  {
   "id": "OAS-21.1-4B",
@@ -1876,7 +2535,11 @@
   "amounts": [],
   "defLinks": [
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "deemedNotEntitledUnderS21_1_4"
+  }
  },
  {
   "id": "OAS-21.1-5",
@@ -1970,7 +2633,18 @@
   "amounts": [],
   "defLinks": [
    "OAS-21.1-7"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "convictedOfManslaughter"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "releasedOnCriminalCodeS731_1_aProbation"
+   }
+  }
  },
  {
   "id": "OAS-22-1-BCY",
@@ -2017,7 +2691,11 @@
   "quote": "income , for the purposes of determining the amount of benefits under this Part that may be paid for a month before July 1, 1999, means the income calculated as prescribed by section 13",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "oasAllowCond": {
+   "op": "yyyymmBefore",
+   "value": 199907
+  }
  },
  {
   "id": "OAS-22-1-MIS",
@@ -2093,7 +2771,14 @@
    "OAS-2-INC",
    "OAS-22-1-INC",
    "OAS-22-1-BCY"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "not",
+   "arg": {
+    "op": "hasFact",
+    "fact": "s22_1SpouseOnlyPeriodApplies"
+   }
+  }
  },
  {
   "id": "OAS-22-1-MJI-SP",
@@ -2135,7 +2820,25 @@
    "OAS-22-1-BCY",
    "OAS-2-REL",
    "OAS-19-9A"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "forS22_3AllowanceCalculation"
+   },
+   "right": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "pensionerIncarceratedS5_3ExcludingFirstAndReleaseMonth"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "s19_8DirectionUncancelledLivingApartAfterFirstMonth"
+    }
+   }
+  }
  },
  {
   "id": "OAS-22-1-PE",
@@ -2194,7 +2897,11 @@
    "OAS-22-1-MIS",
    "OAS-22-1-RPE",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "hasMonthlySurvivorIncomeAndRoundedThreshold"
+  }
  },
  {
   "id": "OAS-22-1-RJI",
@@ -2239,7 +2946,11 @@
    "OAS-22-1-MJI-SP",
    "OAS-22-1-RPE",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "hasMonthlyJointIncomeAndRoundedThreshold"
+  }
  },
  {
   "id": "OAS-22-1-RPE",
@@ -2401,7 +3112,18 @@
    "OAS-2-SQF",
    "OAS-22-1-RJI",
    "OAS-2-PQ"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "partIIIAppApprovedOrWaivedForMonth"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "hasRoundedResidualJointIncome"
+   }
+  }
  },
  {
   "id": "OAS-22-2.1",
@@ -2428,7 +3150,18 @@
   "amounts": [],
   "defLinks": [
    "OAS-2-SUPP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "pensionerIsIncarceratedS5_3"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "noPensionPayableForMonth"
+   }
+  }
  },
  {
   "id": "OAS-22-3-a",
@@ -2478,7 +3211,10 @@
    "OAS-22-1-PE",
    "OAS-22-1-SE",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "monthlyIncomeIsZero"
+  }
  },
  {
   "id": "OAS-22-3-b",
@@ -2565,7 +3301,17 @@
    "OAS-22-1-RPE",
    "OAS-22-1-SE",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "monthlyIncomePositiveAtMostThreshold"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "hasRoundedMonthlyIncome"
+   }
+  }
  },
  {
   "id": "OAS-22-3-c",
@@ -2631,7 +3377,17 @@
    "OAS-22-1-RPE",
    "OAS-22-1-SE",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "monthlyIncomeAboveThreshold"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "hasRoundedResidualJointIncome"
+   }
+  }
  },
  {
   "id": "OAS-22-4-a",
@@ -2679,7 +3435,10 @@
    "OAS-22-1-PE",
    "OAS-22-1-SES",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "monthlyIncomeIsZero"
+  }
  },
  {
   "id": "OAS-22-4-b",
@@ -2764,7 +3523,17 @@
    "OAS-22-1-RPE",
    "OAS-22-1-SES",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "monthlyIncomePositiveAtMostThreshold"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "hasRoundedMonthlyIncome"
+   }
+  }
  },
  {
   "id": "OAS-22-4-c",
@@ -2833,7 +3602,17 @@
    "OAS-22-1-RPE",
    "OAS-22-1-SES",
    "OAS-2-SQF"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "monthlyIncomeAboveThreshold"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "hasRoundedResidualSurvivorIncome"
+   }
+  }
  },
  {
   "id": "OAS-22-4.1-a",
@@ -2860,7 +3639,11 @@
   "defLinks": [
    "OAS-22-1-SES",
    "OAS-2-PQ"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "paymentQuarterStartEq",
+   "value": 200504
+  }
  },
  {
   "id": "OAS-22-4.1-b",
@@ -2894,7 +3677,11 @@
   "defLinks": [
    "OAS-22-1-SES",
    "OAS-2-PQ"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "paymentQuarterStartEq",
+   "value": 200601
+  }
  },
  {
   "id": "OAS-22-4.1-c",
@@ -2928,7 +3715,11 @@
   "defLinks": [
    "OAS-22-1-SES",
    "OAS-2-PQ"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "paymentQuarterStartEq",
+   "value": 200701
+  }
  },
  {
   "id": "OAS-22-4.2",
@@ -2975,7 +3766,18 @@
    "OAS-2-CPI",
    "OAS-2-FAQ",
    "OAS-2-SAQ"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "paymentQuarterStartAfter",
+    "value": 200506
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "cpiRatioSuppliedForQuarter"
+   }
+  }
  },
  {
   "id": "OAS-22-4.3",
@@ -3053,7 +3855,11 @@
    "OAS-2-SAQ",
    "OAS-22-1-SES",
    "OAS-2-PQ"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "cpiFirstAdjustmentQuarterLowerThanSecond"
+  }
  },
  {
   "id": "OAS-22-5",
@@ -3082,7 +3888,11 @@
    "OAS-2-CLP",
    "OAS-2-PENS",
    "OAS-2-SUPP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "s19AllowanceSuspendedOrTerminatedForMonth"
+  }
  },
  {
   "id": "OAS-22-6",
@@ -3121,7 +3931,11 @@
    "OAS-2-PENS",
    "OAS-2-SUPP",
    "OAS-22-1-MJI"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "partIIIAllowancePlusSuppLessThanPartIISuppDueToMji"
+  }
  },
  {
   "id": "OAS-22-7",
@@ -3145,7 +3959,11 @@
   "quote": "For the purposes of subsections (5) and (6), an application made and approved under this Part shall be deemed to have been made and approved under Part II.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "forS22_5OrS22_6Purposes"
+  }
  },
  {
   "id": "OAS-22.1-1",
@@ -3200,7 +4018,18 @@
    "OAS-2-PQ",
    "OAS-2-SQF",
    "OAS-22.1-1-C"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "paymentQuarterStartAfter",
+    "value": 201106
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "pensionerReferredToInS22_2"
+   }
+  }
  },
  {
   "id": "OAS-22.1-1-C",
@@ -3258,7 +4087,11 @@
    "OAS-2-PENS",
    "OAS-2-CLP",
    "OAS-22-1-BCY"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "hasRoundedExcessC"
+  }
  },
  {
   "id": "OAS-22.1-2",
@@ -3313,7 +4146,18 @@
    "OAS-2-PQ",
    "OAS-2-SQF",
    "OAS-22.1-2-C"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "paymentQuarterStartAfter",
+    "value": 201106
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "spouseOrPartnerReferredToInS22_3"
+   }
+  }
  },
  {
   "id": "OAS-22.1-2-C",
@@ -3371,7 +4215,11 @@
    "OAS-2-PENS",
    "OAS-2-CLP",
    "OAS-22-1-BCY"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "hasRoundedExcessC"
+  }
  },
  {
   "id": "OAS-22.1-3",
@@ -3426,7 +4274,18 @@
    "OAS-2-PQ",
    "OAS-2-SQF",
    "OAS-22.1-3-C"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "paymentQuarterStartAfter",
+    "value": 201106
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "survivorReferredToInS22_4"
+   }
+  }
  },
  {
   "id": "OAS-22.1-3-C",
@@ -3476,7 +4335,11 @@
    "OAS-2-INC",
    "OAS-2-SURV",
    "OAS-22-1-BCY"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "hasRoundedExcessC"
+  }
  },
  {
   "id": "OAS-22.1-3.1",
@@ -3511,7 +4374,11 @@
    "OAS-2-PQ",
    "OAS-22.1-3",
    "OAS-22.1-4"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "paymentQuarterStartEq",
+   "value": 201607
+  }
  },
  {
   "id": "OAS-22.1-4",
@@ -3553,7 +4420,18 @@
    "OAS-22.1-1",
    "OAS-22.1-2",
    "OAS-22.1-3"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "paymentQuarterStartAfter",
+    "value": 201109
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "cpiRatioSuppliedForQuarter"
+   }
+  }
  },
  {
   "id": "OAS-22.1-5",
@@ -3632,7 +4510,11 @@
    "OAS-2-FAQ",
    "OAS-2-SAQ",
    "OAS-2-PQ"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "cpiFirstAdjustmentQuarterLowerThanSecond"
+  }
  },
  {
   "id": "OAS-23-1",
@@ -3650,7 +4532,11 @@
   "amounts": [],
   "defLinks": [
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "appApprovedAfterReceiptMonthEnd"
+  }
  },
  {
   "id": "OAS-23-1.1",
@@ -3674,7 +4560,18 @@
   ],
   "defLinks": [
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "requirementWaivedUnderPartIII"
+   },
+   "right": {
+    "op": "monthsBeforeAppOrWaiverAbove",
+    "value": 11
+   }
+  }
  },
  {
   "id": "OAS-23-2",
@@ -3712,7 +4609,18 @@
   ],
   "defLinks": [
    "OAS-2-ALLOW"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "attainedAge60BeforeReceiptDay"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "effectiveDateNotBeforeLaterOf1YrPriorAndAge60"
+   }
+  }
  },
  {
   "id": "OAS-23-3",
@@ -3749,7 +4657,32 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-REL"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "personDescribedInS19_6_fOrS21_9_d"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "appApprovedWhileIncarcerated"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "notifiedMinisterInWritingBeforeOrAfterRelease"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "continuesEligibleForAllowance"
+   }
+  }
  },
  {
   "id": "OAS-24-1A",
@@ -3768,7 +4701,11 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-APPL"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "appReceivedOrWaivedUnderPartIII"
+  }
  },
  {
   "id": "OAS-24-1B",
@@ -3803,7 +4740,18 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-APPL"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "applicantRequestsBasisParticulars"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerDeterminesNoAllowancePayable"
+   }
+  }
  },
  {
   "id": "OAS-25",
@@ -3822,7 +4770,11 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-PP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "approvedAfterFirstPayableMonthEnd"
+  }
  },
  {
   "id": "OAS-26-1",
@@ -3873,7 +4825,11 @@
   "defLinks": [
    "OAS-2-ALLOW",
    "OAS-2-SUPP"
-  ]
+  ],
+  "oasAllowCond": {
+   "op": "hasFact",
+   "fact": "s14AndS15InfoAlreadySubmittedForPartIISupp"
+  }
  },
  {
   "id": "OAS-26-2",

@@ -1,0 +1,1622 @@
+{
+  "block": "ita-capital-gains-core",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-a8aae5f6",
+  "date": "2026-12-10",
+  "layer": "second-reading",
+  "layerNote": "Filed as second-reading because docs/rules-blocks.json does not record the drafter's model family (holder: eddanger; prior fix-cycle review was Anthropic Claude Sonnet 5.5). If not drafted by Google Gemini, this run qualifies as cross-family-judge.",
+  "who": "lawyer agent, two independent blind bilingual sittings (rules 1-23 and 24-46), Google Gemini (contributed run, djennings016)",
+  "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (lims:pit-date 2026-06-18, current-date 2026-10-29), English and French",
+  "layer0_2": {
+    "blockChecker": "I-3.3 ita-capital-gains-core: 46 rules (44 definitions), 31 override edges (13 resolved inside the block, 18 marked unencoded), 10 combination theorems; all quote, override-words and section checks pass",
+    "comparators": "18 formula rules, 9 unaccounted items (same 7 C3 floor flags under s. 257 / 'the amount, if any, by which the total ... exceeds' and 2 FR C1 greater-of flags on s. 46(1) previously adjudicated in verifications/ita-capital-gains-core/comparators-2026-12-10.json)",
+    "boundary": "tests/boundary/BoundaryCapitalGains.lean passing (42 theorems over 18 formula rules)",
+    "kernel": "lake build CaLaw clean"
+  },
+  "summary": {
+    "rulesJudged": 46,
+    "fieldsJudged": 368,
+    "rulesAllOk": 41,
+    "tally": {
+      "ok": 363,
+      "wrong": 0,
+      "missing": 5,
+      "contestable": 0
+    },
+    "byField": {
+      "kind": {
+        "ok": 46,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 46,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 46,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 45,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 46,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 46,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 46,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 4,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualAgree": 46,
+    "bilingualDivergeEscalate": 0
+  },
+  "notChecked": [
+    "case law: outside the packet by design",
+    "guidance divergence: CRA administrative guidance and folios were not consulted",
+    "provisions outside the closure: unencoded sibling blocks (ita-capital-gains-dispositions, ita-capital-gains-acb, ita-capital-gains-definitions) and external referenced sections (ss. 3, 13, 39(9)-(10), 40(1.2)-(1.4), 45(2)-(3), 50, 53, 55, 66, 70, 79, 84, 84.1, 85, 87, 88, 95(1), 104, 108, 110.1, 110.6, 118.1, 118.3, 122(3), 125(7), 131, 132, 138.1, 142.4, 142.5, 144-149.1, 212.1, 212.2, 249, 251, 251.1, 252, 256(5.1), Income Tax Regulations, Cultural Property Export and Import Act)",
+    "versions after the pinned date (lims:pit-date 2026-06-18)",
+    "whether this run is cross-family: docs/rules-blocks.json does not record the drafter's model family"
+  ],
+  "verdicts": [
+    {
+      "id": "ITA-248-DISP",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree; bijural terminology (EN 'mortgage, hypothecary claim' vs FR 'créance hypothécaire') and negative-scope conjunctions carry the same legal meaning."
+    },
+    {
+      "id": "ITA-248-PROP",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree; bijural phrasing ('a right of any kind whatever, a share or a chose in action' vs 'les droits de quelque nature qu’ils soient, les actions ou parts')."
+    },
+    {
+      "id": "ITA-248-CG",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-248-CL",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-248-ACL",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-248-ABIL",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-248-ACB",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-248-CP",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-248-LPP",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-248-PUP",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-248-TNG",
+      "provision": "248(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-257",
+      "provision": "257",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-54-ACB",
+      "provision": "54",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-54-CP",
+      "provision": "54",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree; stray words 'disposition de biens' in FR XML para. (a) are a consolidation artifact, not a substantive divergence."
+    },
+    {
+      "id": "ITA-54-LPP",
+      "provision": "54",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-54-PUP",
+      "provision": "54",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-54-PR",
+      "provision": "54",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions list explicitly enumerates the para. (c) designation and family-unit conditions for an individual, as well as paras. (d) and (e), and covers personal trusts in condition 3, but omits the parallel para. (c.1) conditions for a personal trust (designation, naming specified beneficiaries, no corporate/partnership beneficiary, post-2016 eligible-trust types under (c.1)(iii.1), and no other property designated by a specified beneficiary or their family unit).",
+          "anchor": "(c.1) where the taxpayer is a personal trust, unless (i) the particular property was designated by the trust in prescribed form and manner to be the taxpayer’s principal residence for the year,",
+          "anchor_lang": "en"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR agree on the rule as summarized; minor statutory omission in FR para. (c.1)(iv) omits 'vivant en union de fait' for a specified beneficiary's child (present in EN and in FR (c)(ii)(C) and the following clause of (c.1)(iv)); under R. v. Daoust the shared meaning matches EN."
+    },
+    {
+      "id": "ITA-54-POD",
+      "provision": "54",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-54-SL",
+      "provision": "54",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-54.1-1",
+      "provision": "54.1(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-54.1-2",
+      "provision": "54.1(2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-38-AF",
+      "provision": "38(a)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-38-A1",
+      "provision": "38(a.1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-38-A2",
+      "provision": "38(a.2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-38-A3",
+      "provision": "38(a.3)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The formula input tcgUnadjusted consumes the taxpayer's taxable capital gain determined without reference to para. (a.3) (defined in s. 38(a), ITA-38-AF), but defLinks omits ITA-38-AF (error pattern #17).",
+          "anchor": "that taxable capital gain determined without reference to this paragraph",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN uses 'the amount, if any, by which ... exceeds' and FR uses 'l’excédent de ... sur'; both share the same non-negative excess meaning under the outer lesser-of with a non-negative taxable capital gain."
+    },
+    {
+      "id": "ITA-38-B",
+      "provision": "38(b)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-38-C",
+      "provision": "38(c)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-39-1A",
+      "provision": "39(1)(a)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR agree; minor citation variance in subpara. (i.1) (EN cites paragraph 29(3)(b), FR cites paragraphe 29(3) of the Cultural Property Export and Import Act) does not affect the encoded rule."
+    },
+    {
+      "id": "ITA-39-1B",
+      "provision": "39(1)(b)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-39-1C",
+      "provision": "39(1)(c)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-39-1.1B",
+      "provision": "39(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The chapeau defines the particular losses entering B (fxLosses) as losses that would otherwise be capital losses under s. 39(1), so ITA-39-1.1B consumes ITA-39-1B as well as ITA-39-1A, but defLinks omits ITA-39-1B (error pattern #17).",
+          "anchor": "would, in the absence of this subsection, be capital gains or losses described under subsection (1)",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-39-1.1C",
+      "provision": "39(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The chapeau defines the particular gains entering E (fxGains) as gains that would otherwise be capital gains under s. 39(1), so ITA-39-1.1C consumes ITA-39-1A as well as ITA-39-1B, but defLinks omits ITA-39-1A (error pattern #17).",
+          "anchor": "would, in the absence of this subsection, be capital gains or losses described under subsection (1)",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-40-1A",
+      "provision": "40(1)(a)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-40-1A3",
+      "provision": "40(1)(a)(iii)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The formula input dispositionGain (and reasonableReserve) refers directly to 'the amount determined under subparagraph 40(1)(a)(i) in respect of the property' (encoded in ITA-40-1A), but defLinks omits ITA-40-1A (contrast ITA-40-1.1, which includes it; error pattern #17).",
+          "anchor": "the amount determined under subparagraph 40(1)(a)(i) in respect of the property",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN uses clauses (A)/(B) for filing manner and (C)/(D) for ceiling arms while FR puts filing manner inline and uses (A)/(B) for ceiling arms; substantive rule, 1/5, 4, and floor agree completely."
+    },
+    {
+      "id": "ITA-40-1B",
+      "provision": "40(1)(b)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-40-1.1",
+      "provision": "40(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-40-2A",
+      "provision": "40(2)(a)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-40-2B",
+      "provision": "40(2)(b)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-40-2C",
+      "provision": "40(2)(c)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR agree on both subpara. (i) and subpara. (ii) ('less the total of' / 'moins le total des montants suivants', $1,000 + $1,000/yr, no statutory floor)."
+    },
+    {
+      "id": "ITA-40-2G",
+      "provision": "40(2)(g)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-41-1",
+      "provision": "41(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-41-2",
+      "provision": "41(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-41-3",
+      "provision": "41(3)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-46-1A",
+      "provision": "46(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-46-1B",
+      "provision": "46(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "ITA-46-5",
+      "provision": "46(5)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    }
+  ]
+}

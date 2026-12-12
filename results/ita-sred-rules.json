@@ -40,7 +40,10 @@
    "ITA-127-9-POOL",
    "ITA-37-7-APPR",
    "ITA-127-9-QE"
-  ]
+  ],
+  "sredCond": {
+   "fact": "carriedOnBusinessInCanadaInYear"
+  }
  },
  {
   "id": "ITA-37-1-1",
@@ -75,7 +78,24 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-8"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "taxpayerIsCorporation"
+      },
+      {
+       "fact": "relatedToOtherCorpIgnoringS251_5_b"
+      }
+     ]
+    },
+    {
+     "fact": "otherCorpActivelyEngagedInBusinessAtExpenditureTime"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-1-2",
@@ -100,7 +120,17 @@
   "quote": "For the purposes of paragraph 37(1)(b), an expenditure made by a taxpayer in respect of property shall be deemed not to have been made before the property is considered to have become available for use by the taxpayer.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "forPara37_1_bPurposes"
+    },
+    {
+     "fact": "expenditureInRespectOfProperty"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-1-3",
@@ -125,7 +155,17 @@
   "quote": "an expenditure is deemed to have been made by a taxpayer in Canada if the expenditure is (a) made by the taxpayer in the course of a business carried on by the taxpayer in Canada",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "expenditureInCourseOfCanadianBusiness"
+    },
+    {
+     "fact": "forSredInExclusiveEconomicZoneAirspaceOrSeabed"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-1-4",
@@ -151,7 +191,10 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-1-5"
-  ]
+  ],
+  "sredCond": {
+   "fact": "hasS37_1_5DeterminedAmount"
+  }
  },
  {
   "id": "ITA-37-1-5",
@@ -189,7 +232,31 @@
     100
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "dateGt": 20080225
+        },
+        {
+         "fact": "employeeResidentInCanadaWhenExpenseIncurred"
+        }
+       ]
+      },
+      {
+       "fact": "outsideCanadaSredDirectlyUndertakenRelatedToBusiness"
+      }
+     ]
+    },
+    {
+     "fact": "solelyInSupportOfCanadianSred"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-2",
@@ -211,7 +278,47 @@
   "defLinks": [
    "ITA-37-7-APPR",
    "ITA-37-1-4"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "currentNatureExpenditureInYear"
+      },
+      {
+       "fact": "outsideCanadaSredRelatedToBusiness"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "and": [
+        {
+         "fact": "directlyUndertakenByOrOnBehalfOfTaxpayer"
+        },
+        {
+         "not": {
+          "fact": "deemedMadeInCanadaByS37_1_4"
+         }
+        }
+       ]
+      },
+      {
+       "and": [
+        {
+         "fact": "paidToApprovedOutsideCanadaInstitution"
+        },
+        {
+         "fact": "entitledToExploitSredResults"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-3",
@@ -241,7 +348,10 @@
   "quote": "No deduction may be made under this section in respect of an expenditure made to acquire rights in, or arising out of, scientific research and experimental development.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "fact": "expenditureToAcquireRightsInOrArisingOutOfSred"
+  }
  },
  {
   "id": "ITA-37-5",
@@ -265,7 +375,17 @@
   "quote": "Where, in respect of an expenditure on scientific research and experimental development made by a taxpayer in a taxation year, an amount is otherwise deductible under this section and under section 110.1 or 118.1, no deduction may be made in respect of the expenditure under section 110.1 or 118.1",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "otherwiseDeductibleUnderS37"
+    },
+    {
+     "fact": "otherwiseDeductibleUnderS110_1Or118_1"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-6",
@@ -289,7 +409,17 @@
   "quote": "an amount claimed under subsection (1) that may reasonably be considered to be in respect of a property described in paragraph (1)(b) is deemed to be an amount allowed to the taxpayer in respect of the property under regulations made under paragraph 20(1)(a), and for that purpose the property is deemed to be of a separate prescribed class.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "amountClaimedUnderS37_1"
+    },
+    {
+     "fact": "reasonablyAttributableToPara37_1_bProperty"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-6-1",
@@ -322,7 +452,17 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "subjectToLossRestrictionEventBeforeYearEnd"
+    },
+    {
+     "fact": "determinedInRespectOfBusiness"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-7-APPR",
@@ -383,7 +523,33 @@
   ],
   "defLinks": [
    "ITA-37-7-APPR"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "excludedBuildingExpenditureUnderS37_8_e"
+     }
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "fact": "forS37_2OutsideCanada"
+        },
+        {
+         "fact": "usesTraditionalMethodUnderS37_8_a_ii_A"
+        }
+       ]
+      },
+      {
+       "fact": "electedProxyMethodInPrescribedFormUnderS37_10"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9",
@@ -401,7 +567,33 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-1-5"
-  ]
+  ],
+  "sredCond": {
+   "or": [
+    {
+     "and": [
+      {
+       "fact": "forClauses37_8_a_ii_AOrB"
+      },
+      {
+       "fact": "profitBasedRemunerationOrBonusForSpecifiedEmployee"
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "fact": "forPara37_1_5_a"
+      },
+      {
+       "not": {
+        "fact": "reasonablyBelievesNotSubjectToForeignIncomeOrProfitsTax"
+       }
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-1",
@@ -448,7 +640,17 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "forClauses37_8_a_ii_AOrB"
+    },
+    {
+     "fact": "specifiedEmployeeSalaryExceeds5xYmpeProRata"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-2",
@@ -470,7 +672,40 @@
   "defLinks": [
    "ITA-37-9-1",
    "ITA-37-9-3"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "taxpayerIsCorporation"
+          },
+          {
+           "fact": "employsSpecifiedEmployeeInCalendarYear"
+          }
+         ]
+        },
+        {
+         "fact": "associatedWithAnotherCorpInSameCalendarYear"
+        }
+       ]
+      },
+      {
+       "fact": "individualAlsoSpecifiedEmployeeOfAssociatedCorp"
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "allAssociatedCorpsFiledS37_9_3Agreement"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-3",
@@ -528,7 +763,24 @@
   "defLinks": [
    "ITA-37-9-1",
    "ITA-37-9-4"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "allAssociatedGroupMembersFiledS37_9_3Agreement"
+      },
+      {
+       "fact": "satisfiesS37_9_4FilingRules"
+      }
+     ]
+    },
+    {
+     "fact": "allocatedTotalWithin5xYmpeProRataCap"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-4",
@@ -555,7 +807,26 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-9-3"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "agreementInPrescribedForm"
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "fact": "taxpayerIsCorporation"
+       }
+      },
+      {
+       "fact": "accompaniedByCertifiedAuthorizingResolutionOrDocument"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-9-5",
@@ -582,7 +853,31 @@
   "defLinks": [
    "ITA-37-9-2",
    "ITA-37-9-3"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "forS37_9_2_Or_9_3_Or_9_5Purposes"
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "fact": "individualRelatedToParticularCorp"
+        },
+        {
+         "fact": "partnershipWithRelatedOrAssociatedMajorityPartner"
+        }
+       ]
+      },
+      {
+       "fact": "limitedPartnershipWithRelatedOrAssociatedGeneralPartner"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-10",
@@ -600,7 +895,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-37-8"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "electedProxyMethodUnderS37_8_a_ii_B"
+    },
+    {
+     "fact": "filedOnFirstS37_11FormFilingDay"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-11",
@@ -623,7 +928,31 @@
    ]
   ],
   "formula": null,
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "expenditureClaimedUnderS37InPost1995Year"
+        },
+        {
+         "monthsLe": 12
+        }
+       ]
+      },
+      {
+       "fact": "formContainsPrescribedExpenditureInfo"
+      }
+     ]
+    },
+    {
+     "fact": "formContainsClaimPreparerInfo"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-37-11-1",
@@ -655,7 +984,12 @@
   "quote": "if the prescribed information in respect of an expenditure referred to in paragraph (11)(a) is not contained in the form referred to in subsection (11), no amount in respect of the expenditure may be deducted under subsection (1).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "not": {
+    "fact": "formContainsPrescribedExpenditureInfo"
+   }
+  }
  },
  {
   "id": "ITA-37-12",
@@ -679,7 +1013,12 @@
   "quote": "If a taxpayer has not filed a prescribed form in respect of an expenditure in accordance with subsection 37(11), for the purposes of this Act, the expenditure is deemed not to be an expenditure on or in respect of scientific research and experimental development.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "not": {
+    "fact": "filedPrescribedFormInAccordanceWithS37_11"
+   }
+  }
  },
  {
   "id": "ITA-37-13",
@@ -704,7 +1043,17 @@
   "quote": "where (a) work is performed by a taxpayer for a person or partnership at a time when the person or partnership does not deal at arm’s length with the taxpayer, and (b) the work would be scientific research and experimental development if it were performed by the person or partnership, the work is deemed to be scientific research and experimental development.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "workPerformedForNonArmsLengthPersonOrPartnership"
+    },
+    {
+     "fact": "workWouldBeSredIfPerformedByRecipient"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-GA",
@@ -787,7 +1136,44 @@
   ],
   "defLinks": [
    "ITA-127-9-TS"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "or": [
+          {
+           "fact": "isS37_1_a_iOrS37_1_bOrSharedUseOrProxyAmount"
+          },
+          {
+           "fact": "isS37_1_a_i01ToIiiContractExpenditure"
+          }
+         ]
+        },
+        {
+         "not": {
+          "fact": "isPrescribedExpenditure"
+         }
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "isNonArmsLengthPerformedNonSalaryExpenditure"
+       }
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "isPaidToNonTaxableSupplierNonDirect"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-POOL",
@@ -822,7 +1208,31 @@
   "defLinks": [
    "ITA-127-9-QE",
    "ITA-127-13"
-  ]
+  ],
+  "sredCond": {
+   "or": [
+    {
+     "fact": "hasQualifiedExpenditureOrS127_13_d_Adjustment"
+    },
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "hasS127_13_eTransferIn"
+        },
+        {
+         "fact": "filedPrescribedFormForS127_13_e"
+        }
+       ]
+      },
+      {
+       "monthsLe": 12
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-SAB",
@@ -867,7 +1277,17 @@
    "ITA-127-9-QE",
    "ITA-127-9-GA",
    "ITA-127-9-NGA"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "taxpayerIsCorporation"
+    },
+    {
+     "fact": "hasProvincialSredDeduction"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-ITC",
@@ -917,7 +1337,19 @@
    "ITA-127-9-NGA",
    "ITA-127-9-CP",
    "ITA-127-9-QE"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "incomeIsExemptUnderPartI"
+     }
+    },
+    {
+     "fact": "filedPrescribedItcFormWithin12Months"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-9-ITC-A1",
@@ -998,7 +1430,17 @@
   "defLinks": [
    "ITA-127-9-ITC",
    "ITA-127-9-POOL"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "hasTaxOtherwisePayableUnderPartI"
+    },
+    {
+     "fact": "hasEligibleItcForYearOrCarryover"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-6",
@@ -1041,7 +1483,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "isCooperativeCorpUnderS136_2"
+    },
+    {
+     "fact": "withheldPatronageAmountUnderS135_3"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-7",
@@ -1061,7 +1513,33 @@
   "defLinks": [
    "ITA-127-9-ITC",
    "ITA-127-9-ITC-A1"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "or": [
+        {
+         "fact": "trustIsGraduatedRateEstate"
+        },
+        {
+         "fact": "trustDeemedByS143"
+        }
+       ]
+      },
+      {
+       "fact": "portionReasonablyAttributableToBeneficiary"
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "portionDesignatedToOtherBeneficiary"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-10-1",
@@ -1119,7 +1597,10 @@
    "ITA-127-10-6",
    "ITA-127-9-ECPC",
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "fact": "ccpcOrEcpcThroughoutYear"
+  }
  },
  {
   "id": "ITA-127-10-2",
@@ -1180,7 +1661,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "fact": "isCcpcInParticularYear"
+  }
  },
  {
   "id": "ITA-127-10-21",
@@ -1208,7 +1692,19 @@
   "defLinks": [
    "ITA-127-10-2",
    "ITA-127-10-3"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "associatedWithOtherCcpcInYear"
+    },
+    {
+     "not": {
+      "fact": "otherwiseProvidedInS127"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-10-22",
@@ -1236,7 +1732,31 @@
   "amounts": [],
   "defLinks": [
    "ITA-127-10-2"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "associatedOnlyDueToPara256_1_2_a"
+        },
+        {
+         "fact": "hasCommonShareholder"
+        }
+       ]
+      },
+      {
+       "fact": "hasNonCommonShareholderOnEitherSide"
+      }
+     ]
+    },
+    {
+     "fact": "ministerSatisfiedS127_10_23"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-10-3",
@@ -1256,7 +1776,17 @@
   "defLinks": [
    "ITA-127-10-2",
    "ITA-127-10-21"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "allAssociatedCcpcsFiledPrescribedAgreement"
+    },
+    {
+     "fact": "allocatedExpenditureLimitWithinCap"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-10-6",
@@ -1319,7 +1849,10 @@
   ],
   "defLinks": [
    "ITA-127-9-ECPC"
-  ]
+  ],
+  "sredCond": {
+   "fact": "isEligibleCanadianPublicCorpInYear"
+  }
  },
  {
   "id": "ITA-127-13",
@@ -1385,7 +1918,31 @@
    "ITA-127-9-POOL",
    "ITA-127-9-CP",
    "ITA-127-9-QE"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "transferorAndTransfereeFiledS127_13Agreement"
+      },
+      {
+       "or": [
+        {
+         "fact": "sredPerformedWhileNonArmsLength"
+        },
+        {
+         "fact": "transferredAmountAddedUnderS127_13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "daysLe": 180
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-27",
@@ -1425,7 +1982,31 @@
   "defLinks": [
    "ITA-127-9-QE",
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "acqYearsLe": 10
+        },
+        {
+         "fact": "costWasQualifiedExpenditureInItc"
+        }
+       ]
+      },
+      {
+       "fact": "convertedOrDisposedWithoutPriorCommercialUse"
+      }
+     ]
+    },
+    {
+     "dateGt": 19980223
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-29",
@@ -1469,7 +2050,31 @@
    "ITA-127-9-QE",
    "ITA-127-13",
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "acqYearsLe": 10
+        },
+        {
+         "fact": "qualifiedExpenditureSubjectToS127_13Agreement"
+        }
+       ]
+      },
+      {
+       "fact": "convertedOrDisposedWithoutPriorCommercialUse"
+      }
+     ]
+    },
+    {
+     "dateGt": 19980223
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127-30",
@@ -1501,7 +2106,10 @@
    ]
   },
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "fact": "memberOfPartnershipAtFiscalPeriodEnd"
+  }
  },
  {
   "id": "ITA-127-34",
@@ -1531,7 +2139,47 @@
   "amounts": [],
   "defLinks": [
    "ITA-127-9-ITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "not": {
+              "fact": "purchaserIsPartnership"
+             }
+            },
+            {
+             "dateGt": 19980223
+            }
+           ]
+          },
+          {
+           "fact": "convertedOrDisposedWithoutPriorCommercialUse"
+          }
+         ]
+        },
+        {
+         "fact": "acquiredInS127_33Circumstances"
+        }
+       ]
+      },
+      {
+       "fact": "purchaserNonArmsLengthWithOriginalUser"
+      }
+     ]
+    },
+    {
+     "acqYearsLe": 10
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-1",
@@ -1567,7 +2215,19 @@
   "amounts": [],
   "defLinks": [
    "ITA-127.1-2-RITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "exemptUnderS149"
+     }
+    },
+    {
+     "fact": "filedS127_1PrescribedFormWithQualifyingOrAmendedReturn"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-EC",
@@ -1600,7 +2260,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-127.1-2-QIL"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "isCcpcInParticularYear"
+    },
+    {
+     "fact": "priorYearCombinedTaxableIncomeWithinQil"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-QIL",
@@ -1660,7 +2330,10 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "sredCond": {
+   "fact": "taxpayerIsCorporation"
+  }
  },
  {
   "id": "ITA-127.1-2-RITC",
@@ -1718,7 +2391,24 @@
    "ITA-127-10-1",
    "ITA-127-9-ITC-A1",
    "ITA-127-9-QE"
-  ]
+  ],
+  "sredCond": {
+   "or": [
+    {
+     "or": [
+      {
+       "fact": "isQualifyingCorporation"
+      },
+      {
+       "fact": "isIndividualOtherThanTrust"
+      }
+     ]
+    },
+    {
+     "fact": "isTrustAllBeneficiariesQualifyingOrIndividual"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-01",
@@ -1776,7 +2466,35 @@
    "ITA-127-9-ITC-A1",
    "ITA-127-9-QE",
    "ITA-127.1-2-RITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "or": [
+        {
+         "fact": "isCcpcInParticularYear"
+        },
+        {
+         "fact": "isEligibleCanadianPublicCorpInYear"
+        }
+       ]
+      },
+      {
+       "not": {
+        "fact": "isQualifyingCorporation"
+       }
+      }
+     ]
+    },
+    {
+     "not": {
+      "fact": "isExcludedCorporation"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-1",
@@ -1824,7 +2542,38 @@
   "defLinks": [
    "ITA-127-9-QE",
    "ITA-127.1-2-RITC"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "associatedOnlyDueToPara256_1_2_a"
+          },
+          {
+           "fact": "hasCommonShareholder"
+          }
+         ]
+        },
+        {
+         "fact": "hasNonCommonShareholderOnEitherSide"
+        }
+       ]
+      },
+      {
+       "fact": "ministerSatisfiedNotOtherwiseAssociated"
+      }
+     ]
+    },
+    {
+     "fact": "ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-2-3",
@@ -1851,7 +2600,17 @@
   "amounts": [],
   "defLinks": [
    "ITA-127.1-2-2"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "ministerSatisfiedNotOtherwiseAssociated"
+    },
+    {
+     "fact": "ministerSatisfiedNonCommonShareholderNotForS127_1_2_2Or127_10_22"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-127.1-3",
@@ -1906,6 +2665,16 @@
   "defLinks": [
    "ITA-127.1-2-QC",
    "ITA-127.1-2-QIL"
-  ]
+  ],
+  "sredCond": {
+   "and": [
+    {
+     "fact": "isCcpcInParticularYear"
+    },
+    {
+     "weeksLt": 51
+    }
+   ]
+  }
  }
 ]

@@ -1,0 +1,1387 @@
+{
+  "block": "cpp-disability",
+  "act": "Canada Pension Plan (C-8)",
+  "statementHash": "stmt-207a56b5",
+  "layer": "second-reading",
+  "layerNote": "Anthropic Claude Fable 5.2 independent blind bilingual verification (labelled second-reading because docs/rules-blocks.json does not record the drafter's model family)",
+  "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+  "model": "claude-fable-5-2",
+  "date": "2026-12-11",
+  "sourceVersion": "laws-lois-xml 855cdfc (C-8 EN/FR pit-date 2024-12-17)",
+  "scope": "26 of 26 rules, 208 of 208 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 26,
+    "rulesAllOk": 14,
+    "fieldsTotal": 208,
+    "countsByVerdict": {
+      "ok": 190,
+      "wrong": 1,
+      "missing": 3,
+      "contestable": 14
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 21,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 4
+      },
+      "conditions": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 2
+      },
+      "amounts": {
+        "ok": 24,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "formula": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 24,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 20,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 4
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 16,
+      "diverge-shared-meaning": 10,
+      "diverge-escalate": 0
+    },
+    "escalationsTotal": 0
+  },
+  "notChecked": [
+    "Canada Pension Plan Regulations (C.R.C., c. 385) and external CPP provisions outside the cpp-disability slice (e.g. ss. 44(5), 56(6), 60)",
+    "Case law and ESDC / Social Security Tribunal guidance on severe and prolonged disability",
+    "No Lean files or rule encodings were modified by this verification run"
+  ],
+  "verdicts": [
+    {
+      "rule": "CPP-42-2",
+      "provision": "42(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'incapable regularly of pursuing any substantially gainful occupation' vs FR 'régulièrement incapable de détenir une occupation véritablement rémunératrice' (adverb attaches to the incapacity in both; 'pursuing' vs 'détenir'), and EN 'long continued and of indefinite duration' vs FR 'longue, continue et indéfinie'. The shared meaning is the one the encoding carries. The 15-month cap agrees: 'earlier than fifteen months before' = 'antérieure de plus de quinze mois'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when a person is considered disabled and when deemed to have become or ceased to be disabled; definition is right.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs of (a) and the deeming and cap of (b) are stated; the cap is tied to onset by the parenthetical and by the second edge's target. Prescribed terms are named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No external condition; the 'only if' tests are the content of the definition and sit in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "15 months is the only quantity in s. 42(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both deeming occurrences in (b) carry an edge (pattern 15). The second is a limit on a deeming; deeming is the nearest of the five kinds. Words are in the text.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is consumed; 'substantially gainful' (s. 42(1)) is external.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-44-1-DIS",
+      "provision": "44(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (b)(iii), (e)(iii), (h)(iii) 'section 55 or 55.1' vs FR 'des articles 55 et 55.1'; the shared meaning is a division under either section. EN (h) 'if' vs FR 'dans les cas ci-après'; same alternatives. Ages (65) and 'after 2018'/'après 2018' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be paid' / 'doit être payée' is a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The passive text names no payer; the Minister (s. 42(1)) administers Part II, a fair reading of who bears the duty.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Paragraphs (b), (e), (h) and their three pathways are stated correctly, with (a), (c), (d), (f), (g) named as out of scope.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Under 65, no retirement pension payable, disabled, and the three alternative pathways are carried per paragraph; (h)(i) 'ends after 2018' is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 is the only threshold in (b), (e), (h); 2018 is a date carried in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The 'Subject to this Part' fan-out is selective. It targets amount rules (56(1), 59(1), 59.2) but not the encoded cessation rules (70(1), 70.02, 76(1)), 70.1 or 75(1), which limit 'shall be paid' at least as directly. The catch-all edge covers only unencoded provisions, so those encoded ones are named by no edge.",
+          "anchor": "Subject to this Part"
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CPP-44-2-2 but not CPP-44-2-1, though s. 44(2.1) also fixes an input to the minimum qualifying period of the (1)(b)(ii) contributor this rule names. The link may belong on CPP-44-2 instead, so contestable.",
+          "anchor": "For the purpose of determining the minimum qualifying period of a contributor referred to in subparagraph (1)(b)(ii)"
+        }
+      }
+    },
+    {
+      "rule": "CPP-44-2",
+      "provision": "44(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN (a)(ii) 'the contributor’s previous disability benefit' vs FR 'la pension d’invalidité': EN is broader on its face and FR omits 'previous'. The narrower shared meaning is a disability pension (compare s. 44(4)(c), where both versions name both benefits). Counts 4 of 6, 25 and 3 of 6, and 'not less than' / 'au moins égaux' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deemed test fixing what meeting the minimum qualifying period means; definition by the computation convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement carries (a)(ii) in the English wording ('a previous disability benefit'). The French says disability pension only, and the divergence is not recorded.",
+          "anchor": "pour chaque année subséquente au mois de la cessation de la pension d’invalidité"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The provision applies to paragraph (1)(e) only if a disability pension is payable to the contributor. Conditions are empty and the statement says only 'for disability pension and child's benefit' (CPP-44-4 does carry the parallel qualifier).",
+          "anchor": "if a disability pension is payable to a contributor, paragraph (1)(e)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "4, 6, 25, 3 and 18 are all present; 1966 and 1977 are dates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A counting test the Expr type does not state; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'deemed ... only if' sentence carries a deeming edge and 'without regard to subsection 20(2)' an exception edge to an external target.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule consumes 'basic exemption', and s. 44(2.1) (CPP-44-2-1, in block) fixes that quantity for the late applicant's disability year. No link (pattern 17). CPP-42-2 is used by para. (b)(ii).",
+          "anchor": "the basic exemption for the year in which they would have been considered to have become disabled"
+        }
+      }
+    },
+    {
+      "rule": "CPP-44-2-1",
+      "provision": "44(2.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR counts 'le nombre de mois dans l’année' that would not have been excluded; EN says 'the number of months' without 'in the year'. The shared meaning is months in that year, which 'of 12' / 'par rapport à douze' confirms. The comparator 'less than' / 'inférieurs' agrees."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount (the basic exemption for one year); definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Proration of the Year's Basic Exemption by non-excluded months over 12, for the late applicant's disability year, is stated correctly.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Late applicant under (1)(b)(ii) and base unadjusted pensionable earnings below the Year's Basic Exemption are both carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "12 is the only literal.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "ybe x (1/12 x nonExcludedMonths) equals the stated proportion of the Year's Basic Exemption. No floor words and no comparator inside the computation.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-44-2 (minimum qualifying period) and CPP-42-2 (become disabled) are both used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-44-2-2",
+      "provision": "44(2.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'if (a)...; (b)...; and (c)' and FR 'si, à la fois' are both cumulative. 'seven years of age' / 'sept ans', 'less than' / 'inférieurs', and 'the year immediately before' / 'l’année précédant celle' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deeming rule; definition is the stated convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Conditions (a), (b)(i), (b)(ii) and both limbs of (c) are stated as cumulative.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three cumulative conditions are carried, including the counterfactual in (c).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "7 is the only quantity.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming sentence, one deeming edge; 'without regard to subsection 20(2)' carries an exception edge. No express words displace s. 44(2)(a), so no further edge is required.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-44-2 (minimum qualifying period) and CPP-42-2 (became disabled) are both used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-44-4",
+      "provision": "44(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions give the three alternatives ('selon le cas' / 'or'), the same counts (4 of 6; 25 with 3 of 6), and in (c) both name a disability pension or a post-retirement disability benefit."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deemed test fixing the minimum qualifying period; definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The test runs over 'their contributory period', which s. 44(5) fixes for this subsection. The statement neither states it nor names it as a gap, unlike CPP-44-2, which notes para. (b).",
+          "anchor": "For the purposes of subsection (4), the contributory period of a contributor is the period"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The scope qualifier for paragraph (1)(e) ('when PRDB is payable') is recorded in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "4, 6, 25 and 3 are all present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A counting test; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge for 'deemed ... only if' and exception edge for 'without regard to subsection 20(2)'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The text of s. 44(4) does not use the s. 42(2) term 'disabled'; it speaks of cessation of a previous pension or benefit. The link to CPP-42-2 looks surplus (pattern 19) unless it is meant to reach s. 44(5), which this rule does not encode.",
+          "anchor": "for each year after the month of cessation of the contributor’s previous disability pension or post-retirement disability benefit"
+        }
+      }
+    },
+    {
+      "rule": "CPP-56-1",
+      "provision": "56(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'consisting of' / 'comprenant', '75%' / '75 pour cent', 'aggregate' / 'somme' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount; definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Flat rate plus 75% of the aggregate of the three portions, with (3.1) and (3.2) named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attached by the subsection.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "75% is the only literal.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "flatRate + 75/100 x (baseRet + firstAddRet + secondAddRet) matches (a) + (b)(i) to (iii). No floor words.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 56(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-56-2 and CPP-56-3 are the in-block inputs; (3.1) and (3.2) are unencoded.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-56-2",
+      "provision": "56(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Amounts in words agree ($91.06; $233.38). Both versions use 'commencing to be payable' / 'qui commence à être payable' in (a) and (c) and plain 'payable' in (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount; definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Paras. (a) and (c) fix the rate by the year the benefit commences to be payable, and the ratio in (c) uses that commencement year. The statement says 'in 1986' and 'in 1988 and subsequent years', which reads as the payment year.",
+          "anchor": "in the case of a flat rate benefit commencing to be payable for a month in the year 1988 or any subsequent year"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attached.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$91.06 and $233.38 are present as exact rationals.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "priorFlatRate x indexRatio matches para. (c); the statement says the formula covers (c) only. No floor or comparator.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension Index (s. 43) is external.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-56-3",
+      "provision": "56(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'25%' / '25 pour cent' of average monthly pensionable earnings calculated under subsections (4) and (5) in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount; definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Section 56(6) replaces this portion where a division of unadjusted pensionable earnings reduces the pension. It is not encoded and the statement does not name it as a gap (nor s. 56(4.1) for 1997 onsets).",
+          "anchor": "if the division reduces the disability pension otherwise payable, is to be calculated by dividing"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attached.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "25% is the only literal.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "25/100 x avgMonthlyPE matches the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 56(3); the replacement words sit in s. 56(6), where an edge would belong.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-56-4 and CPP-56-5 are both named by the text.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-56-4",
+      "provision": "56(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'whichever is greater' / 'le plus grand entre', 48 / 'quarante-huit', 'after December 31, 1997' / 'après le 31 décembre 1997', and the 'subject to subsections 48(2) and (4)' clause agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount; definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Total pensionable earnings divided by the greater of contributory months and 48; the comparator direction is right and the prose-formula debt is stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Deemed disabled after December 31, 1997 is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "48 is present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null with the reason stated (no division in Expr); permitted by the rule shape.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two subjectTo edges for ss. 48(2) and 48(4), external targets.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-56-5 (contributory period) and CPP-42-2 (deemed to have become disabled) are both used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-56-5",
+      "provision": "56(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Start (later of January 1, 1966 and age 18), end month, and both exclusions agree, including 'equal to or less than' / 'égaux ou inférieurs' in (d)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes what the contributory period means for s. 56(4); definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Para. (d) is described as 'post-1977 child-rearing months'. The text limits by the benefit month (benefits payable for any month after December 1977), not by when the family allowance months fell, so earlier months are excluded too. The statement also drops the test that base unadjusted pensionable earnings were equal to or less than the basic exemption. 'Partial coverage' does not cure an affirmative misdescription.",
+          "anchor": "in relation to any benefits payable under this Act for any month after December, 1977, any month for which the contributor was a family allowance recipient in a year for which the contributor’s base unadjusted pensionable earnings were equal to or less than the contributor’s basic exemption for the year"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attached; the exclusions are the definition's content.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18 is present; 1966 and 1977 are dates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is used ('determined to have become disabled').",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-59-1",
+      "provision": "59(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Para. (b): EN multiplies $113.14 by the ratio in (c)(ii) and adds $35; FR says 'majoré du montant fixé aux termes du sous-alinéa c)(ii) plus trente-cinq dollars', which reads as an addition of an 'amount', though (c)(ii) is a ratio. The only coherent shared meaning is the English multiplication. It affects 1992 only and is outside the typed formula. Para. (c) agrees."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount; definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "1991, 1992 and 1993-onward amounts are stated as the English text gives them; the part-time carve-out and the orphan's benefit overlap are noted.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only carve-out is carried as the exception edge and in the statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$113.14 and $35 are present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "priorChildBenefit x indexRatio matches para. (c); the statement limits the formula to post-1992.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to s. 59(2) for the part-time class, on the provision whose text holds the words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'dependent child' and Pension Index are external.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-59-2",
+      "provision": "59(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'a basic monthly amount equal to 50%' vs FR 'un montant égal à cinquante pour cent' (FR omits 'mensuel de base'). The shared meaning is a basic monthly amount, since it is half of the para. (1)(c) amount. The rate and the reference to (1)(c) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount; definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "50% of the amount otherwise calculated under para. (1)(c), for the (b)(ii) part-time class.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The part-time class is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "50% is present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "50/100 x fullChildBenefit matches.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 59(2); the carve-out edge sits on s. 59(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-59-1 supplies the (1)(c) amount.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-59p2",
+      "provision": "59.2",
+      "bilingual": {
+        "status": "agree",
+        "note": "$485.20 / 'quatre cent quatre-vingt-cinq dollars et vingt cents' and both ratios agree. The French chapeau repeats 'égal au montant obtenu par la multiplication', a drafting redundancy with no change of meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a computed amount; definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "2019 base times the 2019/2018 ratio, then the prior-year amount times the index ratio for the year payable.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None attached.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$485.20 is present as 48520/100.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "priorPrdb x indexRatio matches para. (b); the statement limits the formula to post-2019.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Pension Index (s. 43) is external.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-69",
+      "provision": "69",
+      "bilingual": {
+        "status": "agree",
+        "note": "'fourth month following' / 'quatrième mois qui suit', 'five year period next before' / 'cinq années qui ont précédé', and the fifteen-to-twelve reading direction agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when the pension becomes payable; carried as definition under the scope and computation convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Fourth-month commencement, the five-year exception with next-month commencement, and the 15-to-12 reading are stated. The '3-month waiting period' gloss is the three whole months between onset month and first payment month.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Only 'payment approved' is listed. The trigger for the exception branch (in receipt of a disability pension under this Act or a provincial plan within the five years before onset) is in the statement but not in conditions.",
+          "anchor": "at any time during the five year period next before the month in which the applicant became disabled"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The provision text carries 15 as the value being replaced. The amounts list has 4, 5 and 12 but not 15, so a number-accounting pass over this text leaves it unmatched.",
+          "anchor": "the reference to “fifteen months” in paragraph 42(2)(b)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A month-offset rule in prose; null is acceptable.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to s. 62 and an edge on the read-as words targeting s. 42(2) (pattern 18 satisfied).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is used (became disabled; para. 42(2)(b)).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-70-1",
+      "provision": "70(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The four cessation events agree; 'immediately preceding' / 'précédant'; 'sixty-five' / 'soixante-cinq'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when the pension stops being payable; definition under the scope convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All four alternatives (a) to (d) are stated, including the month before a retirement pension starts.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None beyond the listed alternatives.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 is present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is used (ceases to be disabled).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-70-2",
+      "provision": "70(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'shall be deemed' / 'il est réputé' in the enacted text. The French marginal note says 'présumée', but marginal notes are not part of the provision."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deeming rule; definition is the stated convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Deemed s. 60 application made and received in the age-65 month, for a retirement pension starting the following month.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Cessation by reason of reaching 65 is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 is present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming sentence, one deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The trigger is cessation under s. 70(1)(c), encoded as CPP-70-1 (a definition-kind rule in the block). No link to it.",
+          "anchor": "Where a disability pension ceases to be payable to a person by reason of his having reached sixty-five years of age"
+        }
+      }
+    },
+    {
+      "rule": "CPP-70-3",
+      "provision": "70(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'thereafter ineligible ... at any time' vs FR 'n’est en aucun cas admissible ... si elle a commencé à recevoir': FR states it as 'in no case' with no temporal words. The shared meaning is permanent ineligibility once the retirement pension has started. The s. 66.1 exception agrees."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'ineligible to apply or re-apply' bars an act; prohibition is the nearest kind.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person who has commenced to receive a retirement pension bears the bar.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The bar and its s. 66.1 / provincial exception are stated; the gloss on s. 66.1 is external to the packet and marked as such.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and the in-text carve-out are carried; the carve-out also has its edge.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantities in the subsection.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to s. 66.1, external target.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is consumed.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-70p01",
+      "provision": "70.01",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In (a), EN places 'after December 2018' on the month of onset ('the month after December 2018 in which the applicant became disabled'); FR places 'postérieur à décembre 2018' on the first payment month ('le mois postérieur à décembre 2018 qui suit le mois au cours duquel est survenue l’invalidité'). They differ only for a December 2018 onset. The chapeau ties it to onset in both languages, and the narrower English reading satisfies both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when the benefit becomes payable; definition under the scope convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Fourth-month commencement after a post-December 2018 onset, the five-year exception (pension or PRDB), next-month commencement and the 15-to-12 reading are stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Only 'payment approved' is listed. The exception trigger (in receipt of a disability pension or a post-retirement disability benefit within the five years before onset) is in the statement but not in conditions.",
+          "anchor": "at any time during the five-year period next before the month in which the applicant became disabled"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The provision text carries 15 as the value being replaced. The amounts list has 4, 5 and 12 but not 15.",
+          "anchor": "the reference to “fifteen months” in paragraph 42(2)(b)"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A month-offset rule in prose; null is acceptable.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to s. 62 and an edge on the read-as words targeting s. 42(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-70p02",
+      "provision": "70.02",
+      "bilingual": {
+        "status": "agree",
+        "note": "The three cessation events and the age of 65 agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when the benefit stops being payable; definition under the scope convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three alternatives are stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None beyond the listed alternatives.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 is present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-42-2 is used (ceases to be disabled).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-70p1-1",
+      "provision": "70.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'Subject to this section' / 'Sous réserve des autres dispositions du présent article', 'within two years after the month' / 'dans les deux ans suivant le mois', 'incapable again of working' / 'redevient incapable de travailler' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'is entitled to have ... reinstated' is carried as permission, the nearest of the seven kinds for an entitlement held by the person.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The former recipient who returned to work holds the entitlement.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The entitlement, its cause of cessation and the two-year window are stated; subsections (3) to (10) are named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three conditions are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "2 years is present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edges to s. 70.1(2) (encoded) and to subsections (3) to (10) (unencoded).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is consumed; 'incapable again of working' is not the s. 42(2) term.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-70p1-2",
+      "provision": "70.1(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN has two sentences: the request 'shall be made to the Minister', and the s. 60 subsections 'apply to the request'. FR has one: the request 'est présentée au ministre ... et est assujettie ... aux paragraphes 60(2), (4), (5) et (8) à (12)'. 'Apply to' vs 'is subject to': the shared meaning is that those subsections govern the request with modifications."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be made to the Minister in accordance with the regulations' is a duty of manner.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person making the request bears it.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The request procedure and the incorporated s. 60 subsections are stated, with the regulations and s. 60 named as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies when a person requests reinstatement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantities.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The English only incorporates the s. 60 subsections ('apply to the request'), which overrides nothing; the rule shape records a bare cross-reference in the statement. The subjectTo edge rests on the French 'est assujettie'. Defensible, but it is the French reading only.",
+          "anchor": "est assujettie, compte tenu des adaptations nécessaires, aux paragraphes 60(2), (4), (5) et (8) à (12)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is consumed.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-74-1",
+      "provision": "74(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'may be made' / 'peut être faite', by the child or by any other person or agency to whom the benefit would be payable under this Part, in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be made' is a permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The child, or the person or agency who would be paid, is who may apply.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Who may apply is stated, with the orphan's benefit overlap noted.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The application-on-behalf condition is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantities.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is consumed.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-74-2",
+      "provision": "74(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'the later of' / 'du dernier en date des mois suivants', and the closing limit 'in no case earlier than the twelfth month preceding the month following the month in which the application was received' / 'ne peut en aucun cas être antérieur au douzième précédant le mois suivant celui où la demande a été reçue' agree, and apply to both (a) and (b) in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when the benefit becomes payable; definition under the scope convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Later-of rule and the retroactivity limit are stated. The '11 months' gloss is correct: the twelfth month before the month after receipt is 11 months before the receipt month.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Approval is carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "12 is present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A month-offset rule in prose; null is acceptable.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to s. 62.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Para. (a)(i) consumes the month from which the contributor's disability pension or post-retirement disability benefit is payable. Sections 69 and 70.01 fix that month and are encoded as CPP-69 and CPP-70p01 (both valid in-block targets). No link to either (pattern 17).",
+          "anchor": "the month commencing with which a disability pension is payable to the contributor under this Act or under a provincial pension plan or a post-retirement disability benefit is payable under this Act"
+        }
+      }
+    },
+    {
+      "rule": "CPP-75-1",
+      "provision": "75(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'has not reached 18 years of age' / 'n’a pas atteint l’âge de dix-huit ans', 'must be made' / 'doit en être fait', and the fallback to a person or agency the Minister may direct agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'payment ... must be made to' is a duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister pays and directs the fallback payee.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Payee rule and fallback are stated; the s. 75(2) presumption is named as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Benefit payable and child under 18 are carried.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18 is present; 'has not reached' is under 18.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'decision-making responsibility' (s. 42(1)) is external.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "CPP-76-1",
+      "provision": "76(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Para. (e): EN is conditional ('if the child is a child as defined in subsection 42(1) by reason of the disabled contributor having had that parenting time'); FR uses a descriptive relative clause ('à l’égard de l’enfant, qui est un enfant visé par la définition ... du fait que'). The shared meaning is that (e) reaches only a child who qualifies through parenting time or decision-making responsibility. Paras. (a) to (d) agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when the benefit stops being payable; definition under the scope convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The five events are stated; the 65 exception in (c) and the 'unless maintaining' proviso in (d) are carried, and (e) is marked partial.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "None beyond the listed alternatives.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65 is present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is correct.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Para. (c) turns on the contributor's disability pension or post-retirement disability benefit ceasing to be payable. Sections 70(1) and 70.02 fix that, and are encoded as CPP-70-1 and CPP-70p02 (both valid in-block targets). No link to either (pattern 17).",
+          "anchor": "the contributor’s disability pension or post-retirement disability benefit ceases to be payable for any reason other than that the contributor has reached 65 years of age"
+        }
+      }
+    }
+  ]
+}

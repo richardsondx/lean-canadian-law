@@ -7,6 +7,13 @@ acquisition / non-acquisition of control).
 Block id: ita-losses (docs/rules-blocks.json). Claim issue #85.
 Statement hash: stmt-0c79a26d.
 
+Design Plan v2 (docs/design-plan.md) notice:
+- Stage: logic-lifted (Lift claim issue #817).
+- Typed predicates: all 19 conditional rules carry typed `LossCond`
+  predicates over `LossCase` (0 conditional rules remaining as prose
+  debt; the 8 unconditional definition rules carry `conditions: []` and
+  `lossCond: none`).
+
 Depends on: ita-capital-gains (ss. 38-55; PR #78 in review) and pilot-ita
 (s. 38(a), s. 248(1)). Capital gains/losses and s. 38 inclusion fractions are
 referenced as external dependencies/named gaps rather than duplicated here.
@@ -1481,6 +1488,574 @@ INTERACTIONS = [
 ]
 
 
+# ----------------------------------------------------------------
+# Lift: ita-losses (Claim #817, Design Plan v2 Stage 4a / Stage 7)
+# Typed LossCond AST for all 19 conditional rules in ita-losses
+# (0 conditional rules remaining as prose debt; the 8 unconditional
+# definition rules carry conditions: [] and lossCond: none).
+# ----------------------------------------------------------------
+
+def lf(name):
+    return {"fact": name}
+
+def lkind(k):
+    return {"lossKindIs": k}
+
+def lprec_any():
+    return {"offsetPrecedingAny": True}
+
+def lprec_le(y):
+    return {"offsetPrecedingAtMost": y}
+
+def lfoll_le(y):
+    return {"offsetFollowingAtMost": y}
+
+def land(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"and": [acc, x]}
+    return acc
+
+def lor(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"or": [acc, x]}
+    return acc
+
+def lnot(x):
+    return {"not": x}
+
+
+LOSS_CONDS = {
+    # s. 111(1)(a): non-capital loss from 20 preceding or 3 following taxation years
+    "ITA-111-1-A": land(
+        lkind("nonCapitalLoss"),
+        lor(lprec_le(20), lfoll_le(3)),
+    ),
+    # s. 111(1)(a.1): RIFE from preceding taxation years (indefinite carryforward only), capped at A + B
+    "ITA-111-1-A-1": land(
+        lkind("rife"),
+        lprec_any(),
+        lf("withinRifeExcessPlusReceivedCapacityCap"),
+    ),
+    # s. 111(1)(b): net capital loss from any preceding year or 3 following taxation years
+    "ITA-111-1-B": land(
+        lkind("netCapitalLoss"),
+        lor(lprec_any(), lfoll_le(3)),
+    ),
+    # s. 111(1)(c): restricted farm loss from 20 preceding or 3 following years, capped at farming business income
+    "ITA-111-1-C": land(
+        lkind("restrictedFarmLoss"),
+        lor(lprec_le(20), lfoll_le(3)),
+        lf("withinFarmingBusinessIncomeCap"),
+    ),
+    # s. 111(1)(d): farm loss from 20 preceding or 3 following taxation years
+    "ITA-111-1-D": land(
+        lkind("farmLoss"),
+        lor(lprec_le(20), lfoll_le(3)),
+    ),
+    # s. 111(1)(e): limited partnership loss from preceding taxation years (indefinite carryforward only), capped at net at-risk amount
+    "ITA-111-1-E": land(
+        lkind("limitedPartnershipLoss"),
+        lprec_any(),
+        lf("withinNetAtRiskAmountCap"),
+    ),
+    # s. 111(2): taxpayer dies in taxation year AND computing taxable income for year of death or immediately preceding year
+    "ITA-111-2": land(
+        lf("taxpayerDiedInTaxationYear"),
+        lor(lf("computingYearOfDeath"), lf("computingImmediatelyPrecedingYearOfDeath")),
+    ),
+    # s. 111(3) prohibition: bars deduction if (a) claimed amount exceeds undeducted balance OR (b) earlier-year same-class losses remain undeducted
+    "ITA-111-3": lor(
+        lf("claimedAmountExceedsUndeductedBalance"),
+        lf("earlierYearSameClassLossesRemainUndeducted"),
+    ),
+    # s. 111(4): taxpayer is subject to a loss restriction event (s. 111(5.5) partial carve-out for paras (c)-(f) carried on subjectTo override edge)
+    "ITA-111-4": lf("subjectToLossRestrictionEvent"),
+    # s. 111(5) prohibition: bars deduction across LRE for non-capital losses, RIFE, or farm losses unless business-loss portion AND business carried on for profit throughout AND within same/similar business income
+    "ITA-111-5": land(
+        lor(lkind("nonCapitalLoss"), lkind("rife"), lkind("farmLoss")),
+        lf("subjectToLossRestrictionEvent"),
+        lf("lossCrossesLreBoundary"),
+        lnot(
+            land(
+                lf("isBusinessLossPortion"),
+                lf("businessCarriedOnForProfitThroughout"),
+                lf("withinSameOrSimilarBusinessIncome"),
+            )
+        ),
+    ),
+    # s. 111(5.1): LRE AND pre-LRE UCC exceeds FMV + CCA/terminal loss (s. 111(5.5) carried on subjectTo override edge)
+    "ITA-111-5-1": land(
+        lf("subjectToLossRestrictionEvent"),
+        lf("preLreUccExceedsFmvPlusCcaOrTerminalLoss"),
+    ),
+    # s. 111(5.3): LRE doubtful/bad debt rules (s. 111(5.5) carried on subjectTo override edge)
+    "ITA-111-5-3": lf("subjectToLossRestrictionEvent"),
+    # s. 111(5.5): LRE AND ((a) becomes/ceases to be tax-exempt at LRE OR (b) main reason for LRE is to trigger write-down)
+    "ITA-111-5-5": land(
+        lf("subjectToLossRestrictionEvent"),
+        lor(
+            lf("becomesOrCeasesToBeTaxExemptAtLre"),
+            lf("mainReasonForLreIsToTriggerWriteDown"),
+        ),
+    ),
+    # s. 111(9): taxpayer was not resident in Canada during taxation year (or part under s. 114)
+    "ITA-111-9": lf("notResidentInCanadaDuringYearOrPart"),
+    # s. 111(12): taxpayer owes foreign currency debt AND repayment at measurement time would yield capital gain or loss
+    "ITA-111-12": land(
+        lf("owesForeignCurrencyDebt"),
+        lf("repaymentWouldYieldCapitalGainOrLoss"),
+    ),
+    # s. 111.1(1): taxpayer is an individual computing taxable income
+    "ITA-111.1-1-ORD": lf("taxpayerIsIndividual"),
+    # s. 111.1(2) prohibition: individual AND portion of taxable capital gain already deducted under s. 110.61 OR s. 110.62
+    "ITA-111.1-2-NODUP": land(
+        lf("taxpayerIsIndividual"),
+        lor(
+            lf("gainPortionDeductedUnderS110_61"),
+            lf("gainPortionDeductedUnderS110_62"),
+        ),
+    ),
+    # s. 251.2(3): any of the 6 statutory exempt trust equity acquisition paragraphs (a)-(f)
+    "ITA-251.2-3": lor(
+        lf("trustExceptionParaA_AffiliatedOrDeath"),
+        lf("trustExceptionParaB_VariationAffiliated"),
+        lf("trustExceptionParaC_CleanAcquirerTransfer"),
+        lf("trustExceptionParaD_SameControllerTransfer"),
+        lf("trustExceptionParaE_PreMarch21_2013Agreement"),
+        lf("trustExceptionParaF_InvestmentFund"),
+    ),
+    # s. 256(8): acquired para. 251(5)(b) share right AND one of the main purposes is any of paras. (a)-(e)
+    "ITA-256-8": land(
+        lf("acquiredPara251_5_bShareRight"),
+        lor(
+            lf("mainPurposeAvoidLossLimit_256_8_a"),
+            lf("mainPurposeAvoidAntiAvoidance_256_8_b"),
+            lf("mainPurposeAvoidItcDef_256_8_c"),
+            lf("mainPurposeAvoidS251_1_256_8_d"),
+            lf("mainPurposeAffectS80_256_8_e"),
+        ),
+    ),
+}
+
+
+def render_loss_cond(c):
+    if "lossKindIs" in c:
+        return f".lossKindIs .{c['lossKindIs']}"
+    if "offsetPrecedingAny" in c:
+        return ".offsetPrecedingAny"
+    if "offsetPrecedingAtMost" in c:
+        return f".offsetPrecedingAtMost {c['offsetPrecedingAtMost']}"
+    if "offsetFollowingAtMost" in c:
+        return f".offsetFollowingAtMost {c['offsetFollowingAtMost']}"
+    if "fact" in c:
+        return f".hasFact .{c['fact']}"
+    if "and" in c:
+        a, b = c["and"]
+        return f".and ({render_loss_cond(a)}) ({render_loss_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f".or ({render_loss_cond(a)}) ({render_loss_cond(b)})"
+    if "not" in c:
+        return f".not ({render_loss_cond(c['not'])})"
+    raise ValueError(f"unknown LossCond: {c}")
+
+
+LIFT_THEOREMS_LEAN = """/-! ## Lifted condition theorems (Lift claim #817, Stage 4a / Stage 7, kernel-checked by decide) -/
+
+/-- Evaluate a rule's lifted `LossCond` against a concrete `LossCase`. -/
+def lossCondHolds (r : Rule) (c : LossCase) : Bool :=
+  match r.lossCond with
+  | some cond => evalLossCond c cond
+  | none => false
+
+-- Structural guarantee: every conditional rule in ita-losses is lifted (0 prose debt)
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.lossCond.isSome) = true := by
+  decide
+
+-- 1. ITA-111-1-A (s. 111(1)(a)): non-capital losses (20 preceding / 3 following)
+theorem cond_loss_111_1_a_preceding_20 :
+    lossCondHolds rule_ITA_111_1_A { lossKind := .nonCapitalLoss, yearOffset := .preceding 20 } = true := by
+  decide
+
+theorem cond_loss_111_1_a_preceding_21_expired :
+    lossCondHolds rule_ITA_111_1_A { lossKind := .nonCapitalLoss, yearOffset := .preceding 21 } = false := by
+  decide
+
+theorem cond_loss_111_1_a_preceding_0_guarded :
+    lossCondHolds rule_ITA_111_1_A { lossKind := .nonCapitalLoss, yearOffset := .preceding 0 } = false := by
+  decide
+
+theorem cond_loss_111_1_a_following_3 :
+    lossCondHolds rule_ITA_111_1_A { lossKind := .nonCapitalLoss, yearOffset := .following 3 } = true := by
+  decide
+
+theorem cond_loss_111_1_a_following_4_barred :
+    lossCondHolds rule_ITA_111_1_A { lossKind := .nonCapitalLoss, yearOffset := .following 4 } = false := by
+  decide
+
+theorem cond_loss_111_1_a_following_0_guarded :
+    lossCondHolds rule_ITA_111_1_A { lossKind := .nonCapitalLoss, yearOffset := .following 0 } = false := by
+  decide
+
+theorem cond_loss_111_1_a_same_year_false :
+    lossCondHolds rule_ITA_111_1_A { lossKind := .nonCapitalLoss, yearOffset := .sameYear } = false := by
+  decide
+
+theorem cond_loss_111_1_a_wrong_kind_false :
+    lossCondHolds rule_ITA_111_1_A { lossKind := .netCapitalLoss, yearOffset := .preceding 1 } = false := by
+  decide
+
+-- 2. ITA-111-1-A-1 (s. 111(1)(a.1)): RIFE (indefinite preceding only, capped at A + B)
+theorem cond_loss_111_1_a1_preceding_50_within_cap :
+    lossCondHolds rule_ITA_111_1_A_1 { lossKind := .rife, yearOffset := .preceding 50, facts := [.withinRifeExcessPlusReceivedCapacityCap] } = true := by
+  decide
+
+theorem cond_loss_111_1_a1_indefinite_carryforward (y : Nat) (hy : 1 ≤ y) :
+    lossCondHolds rule_ITA_111_1_A_1 { lossKind := .rife, yearOffset := .preceding y, facts := [.withinRifeExcessPlusReceivedCapacityCap] } = true := by
+  simp [lossCondHolds, rule_ITA_111_1_A_1, evalLossCond, lossFactHolds, hy]
+
+theorem cond_loss_111_1_a1_wrong_kind_fails :
+    lossCondHolds rule_ITA_111_1_A_1 { lossKind := .nonCapitalLoss, yearOffset := .preceding 1, facts := [.withinRifeExcessPlusReceivedCapacityCap] } = false := by
+  decide
+
+theorem cond_loss_111_1_a1_following_1_no_carryback :
+    lossCondHolds rule_ITA_111_1_A_1 { lossKind := .rife, yearOffset := .following 1, facts := [.withinRifeExcessPlusReceivedCapacityCap] } = false := by
+  decide
+
+theorem cond_loss_111_1_a1_preceding_0_guarded :
+    lossCondHolds rule_ITA_111_1_A_1 { lossKind := .rife, yearOffset := .preceding 0, facts := [.withinRifeExcessPlusReceivedCapacityCap] } = false := by
+  decide
+
+theorem cond_loss_111_1_a1_exceeds_cap_fails :
+    lossCondHolds rule_ITA_111_1_A_1 { lossKind := .rife, yearOffset := .preceding 1 } = false := by
+  decide
+
+-- 3. ITA-111-1-B (s. 111(1)(b)): net capital losses (indefinite preceding / 3 following)
+theorem cond_loss_111_1_b_preceding_50 :
+    lossCondHolds rule_ITA_111_1_B { lossKind := .netCapitalLoss, yearOffset := .preceding 50 } = true := by
+  decide
+
+theorem cond_loss_111_1_b_indefinite_carryforward (y : Nat) (hy : 1 ≤ y) :
+    lossCondHolds rule_ITA_111_1_B { lossKind := .netCapitalLoss, yearOffset := .preceding y } = true := by
+  simp [lossCondHolds, rule_ITA_111_1_B, evalLossCond, hy]
+
+theorem cond_loss_111_1_b_following_3 :
+    lossCondHolds rule_ITA_111_1_B { lossKind := .netCapitalLoss, yearOffset := .following 3 } = true := by
+  decide
+
+theorem cond_loss_111_1_b_following_4_barred :
+    lossCondHolds rule_ITA_111_1_B { lossKind := .netCapitalLoss, yearOffset := .following 4 } = false := by
+  decide
+
+theorem cond_loss_111_1_b_same_year_false :
+    lossCondHolds rule_ITA_111_1_B { lossKind := .netCapitalLoss, yearOffset := .sameYear } = false := by
+  decide
+
+theorem cond_loss_111_1_b_wrong_kind_false :
+    lossCondHolds rule_ITA_111_1_B { lossKind := .nonCapitalLoss, yearOffset := .preceding 1 } = false := by
+  decide
+
+-- 4. ITA-111-1-C (s. 111(1)(c)): restricted farm losses (20 preceding / 3 following, capped at farming income)
+theorem cond_loss_111_1_c_preceding_20_within_cap :
+    lossCondHolds rule_ITA_111_1_C { lossKind := .restrictedFarmLoss, yearOffset := .preceding 20, facts := [.withinFarmingBusinessIncomeCap] } = true := by
+  decide
+
+theorem cond_loss_111_1_c_following_3_within_cap :
+    lossCondHolds rule_ITA_111_1_C { lossKind := .restrictedFarmLoss, yearOffset := .following 3, facts := [.withinFarmingBusinessIncomeCap] } = true := by
+  decide
+
+theorem cond_loss_111_1_c_preceding_21_expired :
+    lossCondHolds rule_ITA_111_1_C { lossKind := .restrictedFarmLoss, yearOffset := .preceding 21, facts := [.withinFarmingBusinessIncomeCap] } = false := by
+  decide
+
+theorem cond_loss_111_1_c_following_4_barred :
+    lossCondHolds rule_ITA_111_1_C { lossKind := .restrictedFarmLoss, yearOffset := .following 4, facts := [.withinFarmingBusinessIncomeCap] } = false := by
+  decide
+
+theorem cond_loss_111_1_c_wrong_kind_fails :
+    lossCondHolds rule_ITA_111_1_C { lossKind := .farmLoss, yearOffset := .preceding 1, facts := [.withinFarmingBusinessIncomeCap] } = false := by
+  decide
+
+theorem cond_loss_111_1_c_exceeds_farming_income_fails :
+    lossCondHolds rule_ITA_111_1_C { lossKind := .restrictedFarmLoss, yearOffset := .preceding 1 } = false := by
+  decide
+
+-- 5. ITA-111-1-D (s. 111(1)(d)): farm losses (20 preceding / 3 following)
+theorem cond_loss_111_1_d_preceding_20 :
+    lossCondHolds rule_ITA_111_1_D { lossKind := .farmLoss, yearOffset := .preceding 20 } = true := by
+  decide
+
+theorem cond_loss_111_1_d_following_3 :
+    lossCondHolds rule_ITA_111_1_D { lossKind := .farmLoss, yearOffset := .following 3 } = true := by
+  decide
+
+theorem cond_loss_111_1_d_preceding_21_expired :
+    lossCondHolds rule_ITA_111_1_D { lossKind := .farmLoss, yearOffset := .preceding 21 } = false := by
+  decide
+
+theorem cond_loss_111_1_d_following_4_barred :
+    lossCondHolds rule_ITA_111_1_D { lossKind := .farmLoss, yearOffset := .following 4 } = false := by
+  decide
+
+theorem cond_loss_111_1_d_wrong_kind_fails :
+    lossCondHolds rule_ITA_111_1_D { lossKind := .restrictedFarmLoss, yearOffset := .preceding 1 } = false := by
+  decide
+
+-- 6. ITA-111-1-E (s. 111(1)(e)): limited partnership losses (indefinite preceding only, capped at net at-risk amount)
+theorem cond_loss_111_1_e_preceding_50_within_cap :
+    lossCondHolds rule_ITA_111_1_E { lossKind := .limitedPartnershipLoss, yearOffset := .preceding 50, facts := [.withinNetAtRiskAmountCap] } = true := by
+  decide
+
+theorem cond_loss_111_1_e_indefinite_carryforward (y : Nat) (hy : 1 ≤ y) :
+    lossCondHolds rule_ITA_111_1_E { lossKind := .limitedPartnershipLoss, yearOffset := .preceding y, facts := [.withinNetAtRiskAmountCap] } = true := by
+  simp [lossCondHolds, rule_ITA_111_1_E, evalLossCond, lossFactHolds, hy]
+
+theorem cond_loss_111_1_e_wrong_kind_fails :
+    lossCondHolds rule_ITA_111_1_E { lossKind := .nonCapitalLoss, yearOffset := .preceding 1, facts := [.withinNetAtRiskAmountCap] } = false := by
+  decide
+
+theorem cond_loss_111_1_e_following_1_no_carryback :
+    lossCondHolds rule_ITA_111_1_E { lossKind := .limitedPartnershipLoss, yearOffset := .following 1, facts := [.withinNetAtRiskAmountCap] } = false := by
+  decide
+
+theorem cond_loss_111_1_e_exceeds_at_risk_cap_fails :
+    lossCondHolds rule_ITA_111_1_E { lossKind := .limitedPartnershipLoss, yearOffset := .preceding 1 } = false := by
+  decide
+
+-- 7. ITA-111-2 (s. 111(2)): year of death net capital loss rules
+theorem cond_loss_111_2_year_of_death :
+    lossCondHolds rule_ITA_111_2 { facts := [.taxpayerDiedInTaxationYear, .computingYearOfDeath] } = true := by
+  decide
+
+theorem cond_loss_111_2_preceding_year :
+    lossCondHolds rule_ITA_111_2 { facts := [.taxpayerDiedInTaxationYear, .computingImmediatelyPrecedingYearOfDeath] } = true := by
+  decide
+
+theorem cond_loss_111_2_no_death_fails :
+    lossCondHolds rule_ITA_111_2 { facts := [.computingYearOfDeath] } = false := by
+  decide
+
+theorem cond_loss_111_2_other_year_fails :
+    lossCondHolds rule_ITA_111_2 { facts := [.taxpayerDiedInTaxationYear] } = false := by
+  decide
+
+-- 8. ITA-111-3 (s. 111(3)): prohibition on double-claiming or out-of-order claiming
+theorem cond_loss_111_3_exceeds_balance_barred :
+    lossCondHolds rule_ITA_111_3 { facts := [.claimedAmountExceedsUndeductedBalance] } = true := by
+  decide
+
+theorem cond_loss_111_3_earlier_year_undeducted_barred :
+    lossCondHolds rule_ITA_111_3 { facts := [.earlierYearSameClassLossesRemainUndeducted] } = true := by
+  decide
+
+theorem cond_loss_111_3_valid_fifo_claim_not_barred :
+    lossCondHolds rule_ITA_111_3 {} = false := by
+  decide
+
+-- 9. ITA-111-4 (s. 111(4)): LRE capital loss restriction and write-down
+theorem cond_loss_111_4_lre_applies :
+    lossCondHolds rule_ITA_111_4 { facts := [.subjectToLossRestrictionEvent] } = true := by
+  decide
+
+theorem cond_loss_111_4_no_lre :
+    lossCondHolds rule_ITA_111_4 {} = false := by
+  decide
+
+-- 10. ITA-111-5 (s. 111(5)): LRE business-loss streaming prohibition (non-capital / RIFE / farm losses only; same-or-similar continuity exception)
+theorem cond_loss_111_5_non_business_loss_barred :
+    lossCondHolds rule_ITA_111_5 { lossKind := .nonCapitalLoss, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary, .businessCarriedOnForProfitThroughout, .withinSameOrSimilarBusinessIncome] } = true := by
+  decide
+
+theorem cond_loss_111_5_rife_barred :
+    lossCondHolds rule_ITA_111_5 { lossKind := .rife, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary] } = true := by
+  decide
+
+theorem cond_loss_111_5_farm_loss_barred :
+    lossCondHolds rule_ITA_111_5 { lossKind := .farmLoss, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary] } = true := by
+  decide
+
+theorem cond_loss_111_5_restricted_farm_loss_not_in_scope :
+    lossCondHolds rule_ITA_111_5 { lossKind := .restrictedFarmLoss, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary] } = false := by
+  decide
+
+theorem cond_loss_111_5_limited_partnership_loss_not_in_scope :
+    lossCondHolds rule_ITA_111_5 { lossKind := .limitedPartnershipLoss, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary] } = false := by
+  decide
+
+theorem cond_loss_111_5_net_capital_loss_governed_by_111_4 :
+    lossCondHolds rule_ITA_111_5 { lossKind := .netCapitalLoss, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary] } = false := by
+  decide
+
+theorem cond_loss_111_5_discontinued_business_barred :
+    lossCondHolds rule_ITA_111_5 { lossKind := .nonCapitalLoss, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary, .isBusinessLossPortion, .withinSameOrSimilarBusinessIncome] } = true := by
+  decide
+
+theorem cond_loss_111_5_exceeds_similar_income_barred :
+    lossCondHolds rule_ITA_111_5 { lossKind := .nonCapitalLoss, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary, .isBusinessLossPortion, .businessCarriedOnForProfitThroughout] } = true := by
+  decide
+
+theorem cond_loss_111_5_continuity_exception_saves :
+    lossCondHolds rule_ITA_111_5 { lossKind := .nonCapitalLoss, facts := [.subjectToLossRestrictionEvent, .lossCrossesLreBoundary, .isBusinessLossPortion, .businessCarriedOnForProfitThroughout, .withinSameOrSimilarBusinessIncome] } = false := by
+  decide
+
+theorem cond_loss_111_5_no_lre_not_barred :
+    lossCondHolds rule_ITA_111_5 { lossKind := .nonCapitalLoss, facts := [.lossCrossesLreBoundary] } = false := by
+  decide
+
+theorem cond_loss_111_5_same_side_of_lre_not_barred :
+    lossCondHolds rule_ITA_111_5 { lossKind := .nonCapitalLoss, facts := [.subjectToLossRestrictionEvent] } = false := by
+  decide
+
+-- 11. ITA-111-5-1 (s. 111(5.1)): LRE UCC write-down
+theorem cond_loss_111_5_1_writedown_applies :
+    lossCondHolds rule_ITA_111_5_1 { facts := [.subjectToLossRestrictionEvent, .preLreUccExceedsFmvPlusCcaOrTerminalLoss] } = true := by
+  decide
+
+theorem cond_loss_111_5_1_no_lre :
+    lossCondHolds rule_ITA_111_5_1 { facts := [.preLreUccExceedsFmvPlusCcaOrTerminalLoss] } = false := by
+  decide
+
+theorem cond_loss_111_5_1_no_ucc_excess :
+    lossCondHolds rule_ITA_111_5_1 { facts := [.subjectToLossRestrictionEvent] } = false := by
+  decide
+
+-- 12. ITA-111-5-3 (s. 111(5.3)): LRE doubtful debts and bad debts
+theorem cond_loss_111_5_3_lre_applies :
+    lossCondHolds rule_ITA_111_5_3 { facts := [.subjectToLossRestrictionEvent] } = true := by
+  decide
+
+theorem cond_loss_111_5_3_no_lre :
+    lossCondHolds rule_ITA_111_5_3 {} = false := by
+  decide
+
+-- 13. ITA-111-5-5 (s. 111(5.5)): LRE write-down carve-outs
+theorem cond_loss_111_5_5_tax_exempt_change :
+    lossCondHolds rule_ITA_111_5_5 { facts := [.subjectToLossRestrictionEvent, .becomesOrCeasesToBeTaxExemptAtLre] } = true := by
+  decide
+
+theorem cond_loss_111_5_5_main_reason_writedown :
+    lossCondHolds rule_ITA_111_5_5 { facts := [.subjectToLossRestrictionEvent, .mainReasonForLreIsToTriggerWriteDown] } = true := by
+  decide
+
+theorem cond_loss_111_5_5_no_lre_fails :
+    lossCondHolds rule_ITA_111_5_5 { facts := [.becomesOrCeasesToBeTaxExemptAtLre] } = false := by
+  decide
+
+theorem cond_loss_111_5_5_neither_ground_fails :
+    lossCondHolds rule_ITA_111_5_5 { facts := [.subjectToLossRestrictionEvent] } = false := by
+  decide
+
+-- 14. ITA-111-9 (s. 111(9)): non-resident loss determination
+theorem cond_loss_111_9_non_resident :
+    lossCondHolds rule_ITA_111_9 { facts := [.notResidentInCanadaDuringYearOrPart] } = true := by
+  decide
+
+theorem cond_loss_111_9_resident :
+    lossCondHolds rule_ITA_111_9 {} = false := by
+  decide
+
+-- 15. ITA-111-12 (s. 111(12)): foreign currency debt on LRE
+theorem cond_loss_111_12_fx_debt_with_gain_or_loss :
+    lossCondHolds rule_ITA_111_12 { facts := [.owesForeignCurrencyDebt, .repaymentWouldYieldCapitalGainOrLoss] } = true := by
+  decide
+
+theorem cond_loss_111_12_no_fx_debt :
+    lossCondHolds rule_ITA_111_12 { facts := [.repaymentWouldYieldCapitalGainOrLoss] } = false := by
+  decide
+
+theorem cond_loss_111_12_no_gain_or_loss :
+    lossCondHolds rule_ITA_111_12 { facts := [.owesForeignCurrencyDebt] } = false := by
+  decide
+
+-- 16. ITA-111.1-1-ORD (s. 111.1(1)): Division C deduction ordering for individuals
+theorem cond_loss_111_1_1_ord_individual :
+    lossCondHolds rule_ITA_111_1_1_ORD { facts := [.taxpayerIsIndividual] } = true := by
+  decide
+
+theorem cond_loss_111_1_1_ord_non_individual :
+    lossCondHolds rule_ITA_111_1_1_ORD {} = false := by
+  decide
+
+-- 17. ITA-111.1-2-NODUP (s. 111.1(2)): no double deduction under s. 110.6
+theorem cond_loss_111_1_2_nodup_s110_61 :
+    lossCondHolds rule_ITA_111_1_2_NODUP { facts := [.taxpayerIsIndividual, .gainPortionDeductedUnderS110_61] } = true := by
+  decide
+
+theorem cond_loss_111_1_2_nodup_s110_62 :
+    lossCondHolds rule_ITA_111_1_2_NODUP { facts := [.taxpayerIsIndividual, .gainPortionDeductedUnderS110_62] } = true := by
+  decide
+
+theorem cond_loss_111_1_2_nodup_non_individual :
+    lossCondHolds rule_ITA_111_1_2_NODUP { facts := [.gainPortionDeductedUnderS110_61] } = false := by
+  decide
+
+theorem cond_loss_111_1_2_nodup_not_previously_deducted :
+    lossCondHolds rule_ITA_111_1_2_NODUP { facts := [.taxpayerIsIndividual] } = false := by
+  decide
+
+-- 18. ITA-251.2-3 (s. 251.2(3)): all 6 exempt trust equity acquisition paragraphs (a)-(f)
+theorem cond_loss_251_2_3_para_a :
+    lossCondHolds rule_ITA_251_2_3 { facts := [.trustExceptionParaA_AffiliatedOrDeath] } = true := by
+  decide
+
+theorem cond_loss_251_2_3_para_b :
+    lossCondHolds rule_ITA_251_2_3 { facts := [.trustExceptionParaB_VariationAffiliated] } = true := by
+  decide
+
+theorem cond_loss_251_2_3_para_c :
+    lossCondHolds rule_ITA_251_2_3 { facts := [.trustExceptionParaC_CleanAcquirerTransfer] } = true := by
+  decide
+
+theorem cond_loss_251_2_3_para_d :
+    lossCondHolds rule_ITA_251_2_3 { facts := [.trustExceptionParaD_SameControllerTransfer] } = true := by
+  decide
+
+theorem cond_loss_251_2_3_para_e :
+    lossCondHolds rule_ITA_251_2_3 { facts := [.trustExceptionParaE_PreMarch21_2013Agreement] } = true := by
+  decide
+
+theorem cond_loss_251_2_3_para_f :
+    lossCondHolds rule_ITA_251_2_3 { facts := [.trustExceptionParaF_InvestmentFund] } = true := by
+  decide
+
+theorem cond_loss_251_2_3_none_apply :
+    lossCondHolds rule_ITA_251_2_3 {} = false := by
+  decide
+
+-- 19. ITA-256-8 (s. 256(8)): anti-avoidance deemed exercise of para. 251(5)(b) right (all 5 purposes (a)-(e))
+theorem cond_loss_256_8_purpose_a :
+    lossCondHolds rule_ITA_256_8 { facts := [.acquiredPara251_5_bShareRight, .mainPurposeAvoidLossLimit_256_8_a] } = true := by
+  decide
+
+theorem cond_loss_256_8_purpose_b :
+    lossCondHolds rule_ITA_256_8 { facts := [.acquiredPara251_5_bShareRight, .mainPurposeAvoidAntiAvoidance_256_8_b] } = true := by
+  decide
+
+theorem cond_loss_256_8_purpose_c :
+    lossCondHolds rule_ITA_256_8 { facts := [.acquiredPara251_5_bShareRight, .mainPurposeAvoidItcDef_256_8_c] } = true := by
+  decide
+
+theorem cond_loss_256_8_purpose_d :
+    lossCondHolds rule_ITA_256_8 { facts := [.acquiredPara251_5_bShareRight, .mainPurposeAvoidS251_1_256_8_d] } = true := by
+  decide
+
+theorem cond_loss_256_8_purpose_e :
+    lossCondHolds rule_ITA_256_8 { facts := [.acquiredPara251_5_bShareRight, .mainPurposeAffectS80_256_8_e] } = true := by
+  decide
+
+theorem cond_loss_256_8_no_right_acquired :
+    lossCondHolds rule_ITA_256_8 { facts := [.mainPurposeAvoidLossLimit_256_8_a] } = false := by
+  decide
+
+theorem cond_loss_256_8_no_avoidance_purpose :
+    lossCondHolds rule_ITA_256_8 { facts := [.acquiredPara251_5_bShareRight] } = false := by
+  decide
+"""
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_ita-losses.py from its encoded "
@@ -1543,7 +2118,12 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lc = LOSS_CONDS.get(r["id"])
+        if lc is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    lossCond := some ({render_loss_cond(lc)}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1568,6 +2148,7 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.append(LIFT_THEOREMS_LEAN)
     lines.append("end CaLaw.Rules.LossesCarryovers")
     lines.append("")
     lines.append("namespace CaLaw.Rules")
@@ -1621,10 +2202,22 @@ def main():
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    cond_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(LOSS_CONDS.keys()) != cond_ids:
+        failures.append(
+            f"LOSS_CONDS mismatch: missing={cond_ids - set(LOSS_CONDS)}, "
+            f"extra={set(LOSS_CONDS) - cond_ids}"
+        )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
+    out_rules = []
+    for r in rules:
+        entry = dict(r)
+        if r["id"] in LOSS_CONDS:
+            entry["lossCond"] = LOSS_CONDS[r["id"]]
+        out_rules.append(entry)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
-        json.dump(rules, f, indent=1, ensure_ascii=False)
+        json.dump(out_rules, f, indent=1, ensure_ascii=False)
     total_edges = sum(len(r["overrides"]) for r in rules)
     encoded_edges = sum(1 for r in rules for o in r["overrides"] if o["targetEncoded"])
     unencoded_edges = total_edges - encoded_edges

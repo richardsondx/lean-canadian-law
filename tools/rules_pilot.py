@@ -27,6 +27,20 @@ renderer, not the encoder:
 - it writes results/f6-rules.json (the full rule data, for the
   second-reading sample and the pilot report).
 
+Stage 4a lift (design plan v2, Dec 11, 2026; Lift claim
+issue #670): this generator also carries the pilot-ita lift.
+The prose conditions of 18 of the 20 ITA rules that carry
+conditions are encoded a second time as typed Cond values in
+CONDS below, over the core's Taxpayer structure (extended in
+CaLaw/Rules.lean with the facts these condition sets need),
+and rendered into Rules/IncomeTaxAct.lean beside the prose,
+with kernel-checked sample cases. 30 of the block's 35 prose
+conditions are lifted. The other 5 stay prose as named gaps
+in GAPS below, each with the machinery it needs; the 11 ITA
+rules with no prose conditions have nothing to lift. The
+prose stays in the conditions field of every rule, as the
+plan requires.
+
 Run: python3 tools/rules_pilot.py
 Then: lake build CaLaw && lake env lean Rules/CriminalCode.lean
       && lake env lean Rules/IncomeTaxAct.lean
@@ -582,6 +596,317 @@ ITA = [
 ]
 
 # ----------------------------------------------------------------
+# Stage 4a lift: typed conditions for the ITA rules, as data
+# over the core's Taxpayer structure, in the same one-key-dict
+# pattern as tools/rules_cwb.py. FACTS is the core's full
+# TaxpayerFact vocabulary; the pilot-ita lift added the facts
+# from employedInCanada on. A rule's Cond is the conjunction
+# of its prose conditions, each condition keeping its own
+# internal structure (a disjunction stays a disjunction, an
+# unless-clause stays a negation).
+# ----------------------------------------------------------------
+
+FACTS = {"ineligibleIndividual", "filesReturn",
+         "hasCohabitingSpouseOrPartner", "isParentOfResidentChild",
+         "hasEligibleSpouse", "hasEligibleDependant",
+         "mayDeductDisabilityAmount", "spouseMayDeductDisabilityAmount",
+         "employedInCanada", "carriedOnBusinessInCanada",
+         "disposedOfTaxableCanadianProperty",
+         "amountListedInSectionEight", "amountListedInSectionTwenty",
+         "amountApplicableToSource", "outlayOrExpenseForIncomePurpose",
+         "expenseIsBusinessTravelAwayFromHome",
+         "multipleTrustsPropertyFromOnePerson",
+         "trustsIncomeAccruesToSameBeneficiary",
+         "trusteesDesignatedByMinister", "assessedWithDueDispatch",
+         "withholdingDeterminedUnderPrescribedRules",
+         "remittedAtPrescribedTime", "prescribedPayer",
+         "remittanceViaDesignatedFinancialInstitution",
+         "unreportedAmount500OrMore",
+         "priorFailureToReport500OrMore",
+         "liableToFalseStatementPenaltyForSameAmount",
+         "falseStatementKnowingOrGrosslyNegligent",
+         "penaltyIsGreaterOf100OrHalfTotal",
+         "recordsKeptAtRequiredPlace", "recordsEnableTaxDetermination",
+         "inspectionAtReasonableTime",
+         "purposeRelatedToAdministrationOrEnforcement",
+         "dwellingHouseEntryWithoutConsentUnderWarrant",
+         "informationProvidedOrUsedKnowingly",
+         "proceedingsAreCriminalOrTaxAdministration",
+         "transactionIsAvoidanceTransaction",
+         "misuseOrAbuseOfListedProvisions", "taxBenefitNotMainPurpose"}
+
+
+def _f(name):
+    return {"fact": name}
+
+
+def _and(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"and": [p, out]}
+    return out
+
+
+def _or(*parts):
+    out = parts[-1]
+    for p in reversed(parts[:-1]):
+        out = {"or": [p, out]}
+    return out
+
+
+CONDS = {
+    # s. 2(3): employed in Canada, carried on a business in
+    # Canada, or disposed of a taxable Canadian property.
+    "ITA-2-3": _or(_f("employedInCanada"),
+                   _f("carriedOnBusinessInCanada"),
+                   _f("disposedOfTaxableCanadianProperty")),
+    "ITA-8-1": _and(_f("amountListedInSectionEight"),
+                    _f("amountApplicableToSource")),
+    "ITA-18-1A": _f("outlayOrExpenseForIncomePurpose"),
+    "ITA-18-1H": _f("expenseIsBusinessTravelAwayFromHome"),
+    "ITA-20-1": _and(_f("amountListedInSectionTwenty"),
+                     _f("amountApplicableToSource")),
+    # s. 104(2): the conditional (multi-trust) deeming only;
+    # the single-trust deeming's two scope conditions are
+    # named gaps in GAPS below.
+    "ITA-104-2": _and(_f("multipleTrustsPropertyFromOnePerson"),
+                      _f("trustsIncomeAccruesToSameBeneficiary"),
+                      _f("trusteesDesignatedByMinister")),
+    "ITA-152-1": _f("assessedWithDueDispatch"),
+    "ITA-153-1": _and(
+        _f("withholdingDeterminedUnderPrescribedRules"),
+        _f("remittedAtPrescribedTime"),
+        _or({"not": _f("prescribedPayer")},
+            _f("remittanceViaDesignatedFinancialInstitution"))),
+    "ITA-163-1": _and(
+        _f("unreportedAmount500OrMore"),
+        _f("priorFailureToReport500OrMore"),
+        {"not": _f("liableToFalseStatementPenaltyForSameAmount")}),
+    "ITA-163-2": _and(_f("falseStatementKnowingOrGrosslyNegligent"),
+                      _f("penaltyIsGreaterOf100OrHalfTotal")),
+    "ITA-230-1": _and(_f("recordsKeptAtRequiredPlace"),
+                      _f("recordsEnableTaxDetermination")),
+    "ITA-231-1": _and(_f("inspectionAtReasonableTime"),
+                      _f("purposeRelatedToAdministrationOrEnforcement")),
+    "ITA-231-1C": _f("dwellingHouseEntryWithoutConsentUnderWarrant"),
+    "ITA-241-1": _f("informationProvidedOrUsedKnowingly"),
+    "ITA-241-3": _f("proceedingsAreCriminalOrTaxAdministration"),
+    "ITA-245-2": _and(_f("transactionIsAvoidanceTransaction"),
+                      _f("misuseOrAbuseOfListedProvisions")),
+    "ITA-245-3": _f("taxBenefitNotMainPurpose"),
+    "ITA-245-4": _f("misuseOrAbuseOfListedProvisions"),
+}
+
+# Prose conditions not lifted, each with the machinery it
+# needs. A named gap is a result; a silent one is not.
+GAPS = {
+    "ITA-4-1": [
+        ("the computation assumes no income or loss except from "
+         "the one source or the sources in the one place",
+         "a source-computation context structure in the core: "
+         "these conditions are assumptions of a computation, "
+         "not facts about a taxpayer"),
+        ("only deductions reasonably regarded as wholly "
+         "applicable to that source, and the applicable part of "
+         "other deductions, are allowed in the assumption",
+         "the same source-computation context structure"),
+    ],
+    "ITA-104-2": [
+        ("the deeming is in respect of the trust property",
+         "a deeming-scope representation in the core (the "
+         "design plan's Trust structure): this states the scope "
+         "of the unconditional single-trust deeming"),
+        ("the trustee's or legal representative's own tax "
+         "liability is not affected",
+         "the same deeming-scope representation: this is a "
+         "saving of the trustee's own liability, not a "
+         "condition on an actor"),
+    ],
+    "ITA-117-2": [
+        ("the amounts are those determined for the taxation "
+         "year in respect of the stated thresholds",
+         "tax-year-indexed threshold amounts in the core: the "
+         "condition points at amounts determined for the year, "
+         "and the schedule itself is a computation"),
+    ],
+}
+
+
+def check_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared taxpayer fact {v!r}")
+    elif k == "residentThroughout":
+        if v is not True:
+            failures.append(f"{rid}: bad residentThroughout node {c!r}")
+    elif k in ("ageAtLeast", "ageBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad age bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_cond(v[0], rid, failures)
+        check_cond(v[1], rid, failures)
+    elif k == "not":
+        check_cond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cond node {k!r}")
+
+
+def render_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"Cond.fact .{v}"
+    if k == "residentThroughout":
+        return "Cond.residentThroughout"
+    if k in ("ageAtLeast", "ageBelow"):
+        return f"Cond.{k} {v}"
+    if k in ("and", "or"):
+        return f"Cond.{k} ({render_cond(v[0])}) ({render_cond(v[1])})"
+    if k == "not":
+        return f"Cond.not ({render_cond(v)})"
+    raise ValueError(f"unknown cond node {k!r}")
+
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted condition holds of a taxpayer;
+    false where the rule carries no lifted condition. -/
+def condHolds (r : Rule) (t : Taxpayer) : Bool :=
+  match r.cond with
+  | some c => evalCond t c
+  | none => false
+
+/-- A base taxpayer record for the cond cases: resident
+    throughout 2026, age 40, and no lifted fact holds. The
+    pilot-ita facts default to false in the core, so a sample
+    taxpayer is the base with the facts it needs set true. -/
+def tp_base : Taxpayer :=
+  { taxYear := { year := 2026 }, ageAtYearEnd := 40,
+    residency := .residentThroughout,
+    ineligibleIndividual := false, filesReturn := false,
+    hasCohabitingSpouseOrPartner := false,
+    isParentOfResidentChild := false, hasEligibleSpouse := false,
+    hasEligibleDependant := false,
+    mayDeductDisabilityAmount := false,
+    spouseMayDeductDisabilityAmount := false }
+'''
+
+# Sample taxpayers for the cond cases: (name, facts that
+# hold). Every fact not listed is false.
+COND_TAXPAYERS = [
+    ("tp_base", []),
+    ("tp_employed_ca", ["employedInCanada"]),
+    ("tp_listed8", ["amountListedInSectionEight",
+                    "amountApplicableToSource"]),
+    ("tp_listed8_only", ["amountListedInSectionEight"]),
+    ("tp_income_purpose", ["outlayOrExpenseForIncomePurpose"]),
+    ("tp_business_travel", ["expenseIsBusinessTravelAwayFromHome"]),
+    ("tp_listed20", ["amountListedInSectionTwenty",
+                     "amountApplicableToSource"]),
+    ("tp_listed20_only", ["amountListedInSectionTwenty"]),
+    ("tp_multi_trust", ["multipleTrustsPropertyFromOnePerson",
+                        "trustsIncomeAccruesToSameBeneficiary",
+                        "trusteesDesignatedByMinister"]),
+    ("tp_multi_trust_partial", ["multipleTrustsPropertyFromOnePerson",
+                                "trustsIncomeAccruesToSameBeneficiary"]),
+    ("tp_dispatch", ["assessedWithDueDispatch"]),
+    ("tp_withheld", ["withholdingDeterminedUnderPrescribedRules",
+                     "remittedAtPrescribedTime"]),
+    ("tp_withheld_prescribed",
+     ["withholdingDeterminedUnderPrescribedRules",
+      "remittedAtPrescribedTime", "prescribedPayer"]),
+    ("tp_withheld_prescribed_dfi",
+     ["withholdingDeterminedUnderPrescribedRules",
+      "remittedAtPrescribedTime", "prescribedPayer",
+      "remittanceViaDesignatedFinancialInstitution"]),
+    ("tp_repeat_failure", ["unreportedAmount500OrMore",
+                           "priorFailureToReport500OrMore"]),
+    ("tp_repeat_failure_liable",
+     ["unreportedAmount500OrMore", "priorFailureToReport500OrMore",
+      "liableToFalseStatementPenaltyForSameAmount"]),
+    ("tp_false_statement", ["falseStatementKnowingOrGrosslyNegligent",
+                            "penaltyIsGreaterOf100OrHalfTotal"]),
+    ("tp_false_statement_only", ["falseStatementKnowingOrGrosslyNegligent"]),
+    ("tp_records", ["recordsKeptAtRequiredPlace",
+                    "recordsEnableTaxDetermination"]),
+    ("tp_records_place_only", ["recordsKeptAtRequiredPlace"]),
+    ("tp_inspection", ["inspectionAtReasonableTime",
+                       "purposeRelatedToAdministrationOrEnforcement"]),
+    ("tp_inspection_time_only", ["inspectionAtReasonableTime"]),
+    ("tp_dwelling_warrant",
+     ["dwellingHouseEntryWithoutConsentUnderWarrant"]),
+    ("tp_knowing_provision", ["informationProvidedOrUsedKnowingly"]),
+    ("tp_proceedings", ["proceedingsAreCriminalOrTaxAdministration"]),
+    ("tp_avoidance", ["transactionIsAvoidanceTransaction",
+                      "misuseOrAbuseOfListedProvisions"]),
+    ("tp_avoidance_only", ["transactionIsAvoidanceTransaction"]),
+    ("tp_benefit_not_main", ["taxBenefitNotMainPurpose"]),
+    ("tp_misuse", ["misuseOrAbuseOfListedProvisions"]),
+]
+
+# (theorem name, taxpayer, rule id, expected value). Together
+# they show each lifted condition discriminating: every rule's
+# Cond decides at least one case each way.
+COND_CASES = [
+    ("cond_2_3_employed", "tp_employed_ca", "ITA-2-3", True),
+    ("cond_2_3_base", "tp_base", "ITA-2-3", False),
+    ("cond_8_1_listed", "tp_listed8", "ITA-8-1", True),
+    ("cond_8_1_listed_only", "tp_listed8_only", "ITA-8-1", False),
+    ("cond_18_1a_purpose", "tp_income_purpose", "ITA-18-1A", True),
+    ("cond_18_1a_base", "tp_base", "ITA-18-1A", False),
+    ("cond_18_1h_travel", "tp_business_travel", "ITA-18-1H", True),
+    ("cond_18_1h_base", "tp_base", "ITA-18-1H", False),
+    ("cond_20_1_listed", "tp_listed20", "ITA-20-1", True),
+    ("cond_20_1_listed_only", "tp_listed20_only", "ITA-20-1", False),
+    ("cond_104_2_multi", "tp_multi_trust", "ITA-104-2", True),
+    ("cond_104_2_partial", "tp_multi_trust_partial", "ITA-104-2", False),
+    ("cond_152_1_dispatch", "tp_dispatch", "ITA-152-1", True),
+    ("cond_152_1_base", "tp_base", "ITA-152-1", False),
+    ("cond_153_1_remitted", "tp_withheld", "ITA-153-1", True),
+    ("cond_153_1_prescribed", "tp_withheld_prescribed", "ITA-153-1", False),
+    ("cond_153_1_prescribed_dfi", "tp_withheld_prescribed_dfi",
+     "ITA-153-1", True),
+    ("cond_163_1_repeat", "tp_repeat_failure", "ITA-163-1", True),
+    ("cond_163_1_liable", "tp_repeat_failure_liable", "ITA-163-1", False),
+    ("cond_163_2_statement", "tp_false_statement", "ITA-163-2", True),
+    ("cond_163_2_only", "tp_false_statement_only", "ITA-163-2", False),
+    ("cond_230_1_records", "tp_records", "ITA-230-1", True),
+    ("cond_230_1_place_only", "tp_records_place_only", "ITA-230-1", False),
+    ("cond_231_1_inspection", "tp_inspection", "ITA-231-1", True),
+    ("cond_231_1_time_only", "tp_inspection_time_only", "ITA-231-1", False),
+    ("cond_231_1c_warrant", "tp_dwelling_warrant", "ITA-231-1C", True),
+    ("cond_231_1c_base", "tp_base", "ITA-231-1C", False),
+    ("cond_241_1_knowing", "tp_knowing_provision", "ITA-241-1", True),
+    ("cond_241_1_base", "tp_base", "ITA-241-1", False),
+    ("cond_241_3_proceedings", "tp_proceedings", "ITA-241-3", True),
+    ("cond_241_3_base", "tp_base", "ITA-241-3", False),
+    ("cond_245_2_avoidance", "tp_avoidance", "ITA-245-2", True),
+    ("cond_245_2_only", "tp_avoidance_only", "ITA-245-2", False),
+    ("cond_245_3_not_main", "tp_benefit_not_main", "ITA-245-3", True),
+    ("cond_245_3_base", "tp_base", "ITA-245-3", False),
+    ("cond_245_4_misuse", "tp_misuse", "ITA-245-4", True),
+    ("cond_245_4_base", "tp_base", "ITA-245-4", False),
+]
+
+
+def render_taxpayer(tp):
+    name, facts = tp
+    if not facts:
+        return f"def {name} : Taxpayer := tpBase"
+    sets = ", ".join(f"{f} := true" for f in facts)
+    return f"def {name} : Taxpayer := {{ tp_base with {sets} }}"
+
+
+def rule_name(rid):
+    return "rule_" + rid.replace("-", "_").replace(".", "_")
+
+
+# ----------------------------------------------------------------
 # Checker and renderer
 # ----------------------------------------------------------------
 
@@ -635,11 +960,377 @@ COMBOS = {
 }
 
 
+
+# ----------------------------------------------------------------
+# Lift: pilot-cc (Claim #779, Design Plan v2 Stage 4a / Stage 7)
+# Typed CriminalCond AST for all 18 conditional rules in pilot-cc
+# (0 conditional rules remaining as unlifted prose debt; the 14
+# unconditional rules carry conditions: [] and criminalCond: none).
+# ----------------------------------------------------------------
+
+def cfact(name):
+    return {"fact": name}
+
+def cval_gt(n):
+    return {"valueExceeds": n}
+
+def cval_le(n):
+    return {"valueAtMost": n}
+
+def ctotal_gt(n):
+    return {"totalValueExceeds": n}
+
+def cand(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"and": [acc, x]}
+    return acc
+
+def cor(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"or": [acc, x]}
+    return acc
+
+def cnot(x):
+    return {"not": x}
+
+CC_CRIMINAL_CONDS = {
+    # s. 2 "motor vehicle": drawn/propelled/driven by non-muscular power, excluding railway equipment
+    "CC-2-MV": cand(cfact("drawnByNonMuscularPower"), cnot(cfact("isRailwayEquipment"))),
+    # s. 21(2): common unlawful intention + offence committed in common purpose + knew/ought to have known probable consequence
+    "CC-21-2": cand(
+        cfact("commonUnlawfulIntention"),
+        cfact("offenceCommittedInCommonPurpose"),
+        cfact("knewOrOughtToKnowProbableConsequence"),
+    ),
+    # s. 22(1): counselled another to be a party AND person counselled is afterwards a party
+    "CC-22-1": cand(cfact("counselledOtherToBeParty"), cfact("personCounselledIsParty")),
+    # s. 25(1): required or authorized by law + acts on reasonable grounds + force no more than necessary
+    "CC-25-1": cand(
+        cfact("requiredOrAuthorizedByLaw"),
+        cfact("actsOnReasonableGrounds"),
+        cfact("forceNoMoreThanNecessary"),
+    ),
+    # s. 25(3) prohibition: force intended/likely to cause death/GBH UNLESS reasonable-grounds belief necessary for preservation
+    "CC-25-3": cand(
+        cfact("forceIntendedOrLikelyDeathOrGBH"),
+        cnot(cfact("believesForceNecessaryForPreservation")),
+    ),
+    # s. 25(4) permission: (peace officer OR lawful assistant) + (a) lawfully arresting + (b) arrestable w/o warrant
+    # + (c) takes flight + (d) reasonable belief necessary from imminent/future death/GBH + (e) less violent means unavailable
+    "CC-25-4": cand(
+        cor(cfact("isPeaceOfficer"), cfact("isLawfullyAssistingPeaceOfficer")),
+        cfact("proceedingLawfullyToArrest"),
+        cfact("offenceArrestableWithoutWarrant"),
+        cfact("personTakesFlightToAvoidArrest"),
+        cfact("believesForceNecessaryFromImminentOrFutureGBH"),
+        cfact("lessViolentMeansUnavailable"),
+    ),
+    # s. 25(5) permission: peace officer + inmate escaping penitentiary + (a) threat of death/GBH + (b) less violent means unavailable
+    "CC-25-5": cand(
+        cfact("isPeaceOfficer"),
+        cfact("inmateEscapingPenitentiary"),
+        cfact("believesInmatePosesDeathOrGBHThreat"),
+        cfact("lessViolentMeansUnavailable"),
+    ),
+    # s. 34(1) self-defence exemption: (a) reasonable belief force used/threatened + (b) defensive purpose + (c) act reasonable
+    "CC-34-1": cand(
+        cfact("believesForceUsedOrThreatened"),
+        cfact("purposeToDefendOrProtect"),
+        cfact("actReasonableInCircumstances"),
+    ),
+    # s. 34(3) bar on self-defence: other person's law-enforcement act UNLESS accused reasonably believes other acting unlawfully
+    "CC-34-3": cand(
+        cfact("otherPersonLawEnforcementAct"),
+        cnot(cfact("believesOtherActingUnlawfully")),
+    ),
+    # s. 46(1) high treason in Canada
+    "CC-46-1": cand(cfact("doneInCanada"), cfact("highTreasonAct")),
+    # s. 46(2) treason in Canada
+    "CC-46-2": cand(cfact("doneInCanada"), cfact("treasonAct")),
+    # s. 46(3) Canadian citizen or owes allegiance, in or out of Canada, commits high treason or treason act
+    "CC-46-3": cand(
+        cor(cfact("isCanadianCitizen"), cfact("owesAllegianceToCrown")),
+        cor(cfact("highTreasonAct"), cfact("treasonAct")),
+    ),
+    # s. 47(3) single-witness corroboration bar: single witness ONLY AND NOT corroborated in material particular
+    "CC-47-3": cand(
+        cfact("singleWitnessOnly"),
+        cnot(cfact("corroboratedInMaterialParticular")),
+    ),
+    # s. 264(1) criminal harassment: (intent OR knowledge OR recklessness) + without lawful authority + s. 264(2) conduct + reasonable fear for safety
+    "CC-264-1": cand(
+        cor(cfact("intentToHarass"), cfact("knowsWouldHarass"), cfact("recklessAsToHarassment")),
+        cnot(cfact("hasLawfulAuthority")),
+        cfact("prohibitedHarassmentConduct"),
+        cfact("conductReasonablyExpectedToCauseSafetyBelief"),
+    ),
+    # s. 380(1) fraud: fraudulent means + defrauds of property/money/valuable security/service
+    "CC-380-1": cand(cfact("byFraudulentMeans"), cfact("defraudsOfCoveredSubjectMatter")),
+    # s. 380(1)(a) indictable fraud up to 14 yrs: testamentary instrument OR value > $5,000
+    "CC-380-1A": cor(cfact("isTestamentaryInstrument"), cval_gt(5000)),
+    # s. 380(1)(b) hybrid fraud: value <= $5,000
+    "CC-380-1B": cval_le(5000),
+    # s. 380(1.1) mandatory 2-year minimum: prosecuted on indictment AND total value > $1,000,000
+    "CC-380-11": cand(cfact("prosecutedOnIndictment"), ctotal_gt(1000000)),
+}
+
+def render_criminal_cond(c):
+    if "fact" in c:
+        return f"CriminalCond.fact .{c['fact']}"
+    if "valueExceeds" in c:
+        return f"CriminalCond.valueExceeds {c['valueExceeds']}"
+    if "valueAtMost" in c:
+        return f"CriminalCond.valueAtMost {c['valueAtMost']}"
+    if "totalValueExceeds" in c:
+        return f"CriminalCond.totalValueExceeds {c['totalValueExceeds']}"
+    if "not" in c:
+        return f"CriminalCond.not ({render_criminal_cond(c['not'])})"
+    if "and" in c:
+        a, b = c["and"]
+        return f"CriminalCond.and ({render_criminal_cond(a)}) ({render_criminal_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f"CriminalCond.or ({render_criminal_cond(a)}) ({render_criminal_cond(b)})"
+    raise ValueError(f"Unknown CriminalCond node: {c}")
+
+CC_LIFT_THEOREMS = """
+-- Typed condition evaluation helper and kernel-checked cases for Lift: pilot-cc (#779).
+-- Every lifted rule is decided both ways (true and false), including disjunctive
+-- branches, unless-negations, and exact s. 380 dollar boundaries.
+def criminalCondHolds (r : Rule) (c : CriminalCase) : Bool :=
+  match r.criminalCond with
+  | some cond => evalCriminalCond c cond
+  | none => false
+
+-- CC-2-MV (motor vehicle definition: non-muscular power, excluding railway equipment)
+def cc_car : CriminalCase := { actusReus := { drawnByNonMuscularPower := true } }
+def cc_train : CriminalCase := { actusReus := { drawnByNonMuscularPower := true, isRailwayEquipment := true } }
+def cc_bicycle : CriminalCase := { actusReus := { drawnByNonMuscularPower := false } }
+theorem cond_cc_2_mv_car : criminalCondHolds rule_CC_2_MV cc_car = true := by decide
+theorem cond_cc_2_mv_train : criminalCondHolds rule_CC_2_MV cc_train = false := by decide
+theorem cond_cc_2_mv_bicycle : criminalCondHolds rule_CC_2_MV cc_bicycle = false := by decide
+
+-- CC-21-2 (common intention)
+def cc_common_party : CriminalCase := {
+  actusReus := { offenceCommittedInCommonPurpose := true },
+  mensRea := { commonUnlawfulIntention := true, knewOrOughtToKnowProbableConsequence := true }
+}
+def cc_common_unforeseeable : CriminalCase := {
+  actusReus := { offenceCommittedInCommonPurpose := true },
+  mensRea := { commonUnlawfulIntention := true, knewOrOughtToKnowProbableConsequence := false }
+}
+theorem cond_cc_21_2_party : criminalCondHolds rule_CC_21_2 cc_common_party = true := by decide
+theorem cond_cc_21_2_unforeseeable : criminalCondHolds rule_CC_21_2 cc_common_unforeseeable = false := by decide
+
+-- CC-22-1 (counselling an offence)
+def cc_counsel_carried_out : CriminalCase := { actusReus := { counselledOtherToBeParty := true, personCounselledIsParty := true } }
+def cc_counsel_refused : CriminalCase := { actusReus := { counselledOtherToBeParty := true, personCounselledIsParty := false } }
+theorem cond_cc_22_1_party : criminalCondHolds rule_CC_22_1 cc_counsel_carried_out = true := by decide
+theorem cond_cc_22_1_not_party : criminalCondHolds rule_CC_22_1 cc_counsel_refused = false := by decide
+
+-- CC-25-1 (use of necessary force under legal authority)
+def cc_auth_necessary : CriminalCase := {
+  accused := { requiredOrAuthorizedByLaw := true },
+  actusReus := { forceNoMoreThanNecessary := true },
+  mensRea := { actsOnReasonableGrounds := true }
+}
+def cc_auth_excessive : CriminalCase := {
+  accused := { requiredOrAuthorizedByLaw := true },
+  actusReus := { forceNoMoreThanNecessary := false },
+  mensRea := { actsOnReasonableGrounds := true }
+}
+theorem cond_cc_25_1_justified : criminalCondHolds rule_CC_25_1 cc_auth_necessary = true := by decide
+theorem cond_cc_25_1_excessive : criminalCondHolds rule_CC_25_1 cc_auth_excessive = false := by decide
+
+-- CC-25-3 (prohibition on deadly/GBH force unless necessary for preservation)
+def cc_deadly_unjustified : CriminalCase := {
+  actusReus := { forceIntendedOrLikelyDeathOrGBH := true },
+  mensRea := { believesForceNecessaryForPreservation := false }
+}
+def cc_deadly_preservation : CriminalCase := {
+  actusReus := { forceIntendedOrLikelyDeathOrGBH := true },
+  mensRea := { believesForceNecessaryForPreservation := true }
+}
+theorem cond_cc_25_3_barred : criminalCondHolds rule_CC_25_3 cc_deadly_unjustified = true := by decide
+theorem cond_cc_25_3_preservation_excepts : criminalCondHolds rule_CC_25_3 cc_deadly_preservation = false := by decide
+
+-- CC-25-4 (fleeing suspect deadly force: officer or assistant, all 5 paragraphs)
+def cc_flee_officer : CriminalCase := {
+  accused := { isPeaceOfficer := true },
+  actusReus := { proceedingLawfullyToArrest := true, offenceArrestableWithoutWarrant := true, personTakesFlightToAvoidArrest := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesForceNecessaryFromImminentOrFutureGBH := true }
+}
+def cc_flee_assistant : CriminalCase := {
+  accused := { isLawfullyAssistingPeaceOfficer := true },
+  actusReus := { proceedingLawfullyToArrest := true, offenceArrestableWithoutWarrant := true, personTakesFlightToAvoidArrest := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesForceNecessaryFromImminentOrFutureGBH := true }
+}
+def cc_flee_less_violent_available : CriminalCase := {
+  accused := { isPeaceOfficer := true },
+  actusReus := { proceedingLawfullyToArrest := true, offenceArrestableWithoutWarrant := true, personTakesFlightToAvoidArrest := true, lessViolentMeansUnavailable := false },
+  mensRea := { believesForceNecessaryFromImminentOrFutureGBH := true }
+}
+theorem cond_cc_25_4_officer : criminalCondHolds rule_CC_25_4 cc_flee_officer = true := by decide
+theorem cond_cc_25_4_assistant : criminalCondHolds rule_CC_25_4 cc_flee_assistant = true := by decide
+def cc_flee_private_citizen : CriminalCase := {
+  accused := { isPeaceOfficer := false, isLawfullyAssistingPeaceOfficer := false },
+  actusReus := { proceedingLawfullyToArrest := true, offenceArrestableWithoutWarrant := true, personTakesFlightToAvoidArrest := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesForceNecessaryFromImminentOrFutureGBH := true }
+}
+theorem cond_cc_25_4_less_violent : criminalCondHolds rule_CC_25_4 cc_flee_less_violent_available = false := by decide
+theorem cond_cc_25_4_neither_officer_nor_assistant : criminalCondHolds rule_CC_25_4 cc_flee_private_citizen = false := by decide
+
+-- CC-25-5 (penitentiary escape deadly force)
+def cc_escape_justified : CriminalCase := {
+  accused := { isPeaceOfficer := true },
+  actusReus := { inmateEscapingPenitentiary := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesInmatePosesDeathOrGBHThreat := true }
+}
+def cc_escape_no_threat : CriminalCase := {
+  accused := { isPeaceOfficer := true },
+  actusReus := { inmateEscapingPenitentiary := true, lessViolentMeansUnavailable := true },
+  mensRea := { believesInmatePosesDeathOrGBHThreat := false }
+}
+theorem cond_cc_25_5_justified : criminalCondHolds rule_CC_25_5 cc_escape_justified = true := by decide
+theorem cond_cc_25_5_no_threat : criminalCondHolds rule_CC_25_5 cc_escape_no_threat = false := by decide
+
+-- CC-34-1 (self-defence exemption)
+def cc_self_defence_valid : CriminalCase := {
+  actusReus := { actReasonableInCircumstances := true },
+  mensRea := { believesForceUsedOrThreatened := true, purposeToDefendOrProtect := true }
+}
+def cc_self_defence_unreasonable : CriminalCase := {
+  actusReus := { actReasonableInCircumstances := false },
+  mensRea := { believesForceUsedOrThreatened := true, purposeToDefendOrProtect := true }
+}
+theorem cond_cc_34_1_valid : criminalCondHolds rule_CC_34_1 cc_self_defence_valid = true := by decide
+theorem cond_cc_34_1_unreasonable : criminalCondHolds rule_CC_34_1 cc_self_defence_unreasonable = false := by decide
+
+-- CC-34-3 (law-enforcement bar on self-defence, unless reasonable belief unlawful)
+def cc_34_3_lawful_enforcement : CriminalCase := {
+  actusReus := { otherPersonLawEnforcementAct := true },
+  mensRea := { believesOtherActingUnlawfully := false }
+}
+def cc_34_3_believed_unlawful : CriminalCase := {
+  actusReus := { otherPersonLawEnforcementAct := true },
+  mensRea := { believesOtherActingUnlawfully := true }
+}
+theorem cond_cc_34_3_bars_defence : criminalCondHolds rule_CC_34_3 cc_34_3_lawful_enforcement = true := by decide
+theorem cond_cc_34_3_unlawful_belief_lifts_bar : criminalCondHolds rule_CC_34_3 cc_34_3_believed_unlawful = false := by decide
+
+-- CC-46-1, CC-46-2, CC-46-3 (high treason, treason, extraterritorial citizen/allegiance)
+def cc_high_treason_canada : CriminalCase := { actusReus := { doneInCanada := true, highTreasonAct := true } }
+def cc_high_treason_abroad_foreign : CriminalCase := { actusReus := { doneInCanada := false, highTreasonAct := true } }
+def cc_treason_canada : CriminalCase := { actusReus := { doneInCanada := true, treasonAct := true } }
+def cc_treason_abroad_citizen : CriminalCase := {
+  accused := { isCanadianCitizen := true },
+  actusReus := { doneInCanada := false, treasonAct := true }
+}
+def cc_high_treason_abroad_allegiance : CriminalCase := {
+  accused := { owesAllegianceToCrown := true },
+  actusReus := { doneInCanada := false, highTreasonAct := true }
+}
+theorem cond_cc_46_1_in_canada : criminalCondHolds rule_CC_46_1 cc_high_treason_canada = true := by decide
+theorem cond_cc_46_1_abroad : criminalCondHolds rule_CC_46_1 cc_high_treason_abroad_foreign = false := by decide
+theorem cond_cc_46_2_in_canada : criminalCondHolds rule_CC_46_2 cc_treason_canada = true := by decide
+theorem cond_cc_46_2_abroad : criminalCondHolds rule_CC_46_2 cc_treason_abroad_citizen = false := by decide
+theorem cond_cc_46_3_citizen_abroad : criminalCondHolds rule_CC_46_3 cc_treason_abroad_citizen = true := by decide
+theorem cond_cc_46_3_allegiance_abroad : criminalCondHolds rule_CC_46_3 cc_high_treason_abroad_allegiance = true := by decide
+def cc_citizen_no_act : CriminalCase := { accused := { isCanadianCitizen := true } }
+theorem cond_cc_46_3_foreign_abroad : criminalCondHolds rule_CC_46_3 cc_high_treason_abroad_foreign = false := by decide
+theorem cond_cc_46_3_citizen_no_act : criminalCondHolds rule_CC_46_3 cc_citizen_no_act = false := by decide
+
+-- CC-47-3 (single-witness corroboration bar)
+def cc_one_witness_uncorroborated : CriminalCase := { actusReus := { singleWitnessOnly := true, corroboratedInMaterialParticular := false } }
+def cc_one_witness_corroborated : CriminalCase := { actusReus := { singleWitnessOnly := true, corroboratedInMaterialParticular := true } }
+def cc_two_witnesses : CriminalCase := { actusReus := { singleWitnessOnly := false, corroboratedInMaterialParticular := false } }
+theorem cond_cc_47_3_barred : criminalCondHolds rule_CC_47_3 cc_one_witness_uncorroborated = true := by decide
+theorem cond_cc_47_3_corroborated : criminalCondHolds rule_CC_47_3 cc_one_witness_corroborated = false := by decide
+theorem cond_cc_47_3_two_witnesses : criminalCondHolds rule_CC_47_3 cc_two_witnesses = false := by decide
+
+-- CC-264-1 (criminal harassment: 3-way mens rea, no lawful authority, conduct, fear)
+def cc_harass_intent : CriminalCase := {
+  accused := { hasLawfulAuthority := false },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true },
+  mensRea := { intentToHarass := true }
+}
+def cc_harass_reckless : CriminalCase := {
+  accused := { hasLawfulAuthority := false },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true },
+  mensRea := { recklessAsToHarassment := true }
+}
+def cc_harass_lawful_auth : CriminalCase := {
+  accused := { hasLawfulAuthority := true },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true },
+  mensRea := { intentToHarass := true }
+}
+def cc_harass_no_mens_rea : CriminalCase := {
+  accused := { hasLawfulAuthority := false },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true }
+}
+theorem cond_cc_264_1_intent : criminalCondHolds rule_CC_264_1 cc_harass_intent = true := by decide
+def cc_harass_knows : CriminalCase := {
+  accused := { hasLawfulAuthority := false },
+  actusReus := { prohibitedHarassmentConduct := true, conductReasonablyExpectedToCauseSafetyBelief := true },
+  mensRea := { knowsWouldHarass := true }
+}
+theorem cond_cc_264_1_knows : criminalCondHolds rule_CC_264_1 cc_harass_knows = true := by decide
+theorem cond_cc_264_1_reckless : criminalCondHolds rule_CC_264_1 cc_harass_reckless = true := by decide
+theorem cond_cc_264_1_lawful_auth : criminalCondHolds rule_CC_264_1 cc_harass_lawful_auth = false := by decide
+theorem cond_cc_264_1_no_mens_rea : criminalCondHolds rule_CC_264_1 cc_harass_no_mens_rea = false := by decide
+
+-- CC-380-1, CC-380-1A, CC-380-1B, CC-380-11 (fraud and exact $5,000 / $1,000,000 thresholds)
+def cc_fraud_5000 : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 5000 }
+}
+def cc_fraud_5001 : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 5001 }
+}
+def cc_fraud_will_100 : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, isTestamentaryInstrument := true, subjectMatterValueDollars := 100 }
+}
+def cc_not_fraud : CriminalCase := {
+  actusReus := { byFraudulentMeans := false, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 5001 }
+}
+def cc_fraud_1m_indictment : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 500000, totalSubjectMatterValueDollars := 1000000, prosecutedOnIndictment := true }
+}
+def cc_fraud_1m_plus_1_indictment : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 400000, totalSubjectMatterValueDollars := 1000001, prosecutedOnIndictment := true }
+}
+def cc_fraud_1m_plus_1_summary : CriminalCase := {
+  actusReus := { byFraudulentMeans := true, defraudsOfCoveredSubjectMatter := true, subjectMatterValueDollars := 400000, totalSubjectMatterValueDollars := 1000001, prosecutedOnIndictment := false }
+}
+theorem cond_cc_380_1_fraud : criminalCondHolds rule_CC_380_1 cc_fraud_5000 = true := by decide
+theorem cond_cc_380_1_no_deceit : criminalCondHolds rule_CC_380_1 cc_not_fraud = false := by decide
+theorem cond_cc_380_1a_at_5000 : criminalCondHolds rule_CC_380_1A cc_fraud_5000 = false := by decide
+theorem cond_cc_380_1a_at_5001 : criminalCondHolds rule_CC_380_1A cc_fraud_5001 = true := by decide
+theorem cond_cc_380_1a_will : criminalCondHolds rule_CC_380_1A cc_fraud_will_100 = true := by decide
+theorem cond_cc_380_1b_at_5000 : criminalCondHolds rule_CC_380_1B cc_fraud_5000 = true := by decide
+theorem cond_cc_380_1b_at_5001 : criminalCondHolds rule_CC_380_1B cc_fraud_5001 = false := by decide
+theorem cond_cc_380_1b_will_overlap : criminalCondHolds rule_CC_380_1B cc_fraud_will_100 = true := by decide
+theorem cond_cc_380_11_at_1m : criminalCondHolds rule_CC_380_11 cc_fraud_1m_indictment = false := by decide
+theorem cond_cc_380_11_over_1m : criminalCondHolds rule_CC_380_11 cc_fraud_1m_plus_1_indictment = true := by decide
+theorem cond_cc_380_11_summary : criminalCondHolds rule_CC_380_11 cc_fraud_1m_plus_1_summary = false := by decide
+"""
+
 def render(chapter, rules, labels, combos, path, title):
     lines = []
     lines.append("-- Generated by tools/rules_pilot.py from its "
                  "hand-encoded rule data. Do not edit by hand.")
     lines.append(f"-- {title}: F6 rules-layer pilot slice.")
+    if chapter == "I-3.3":
+        lines.append("-- Stage 4a (design plan v2): the conditions of 18 of")
+        lines.append("-- these rules are also carried as typed Cond values")
+        lines.append("-- beside their prose, under Lift claim issue #670: 30 of")
+        lines.append("-- the block's 35 prose conditions are lifted. The other")
+        lines.append("-- 5 stay prose as named gaps in tools/rules_pilot.py")
+        lines.append("-- (ITA-4-1, two computation-assumption conditions;")
+        lines.append("-- ITA-104-2, two deeming-scope conditions; ITA-117-2,")
+        lines.append("-- one threshold-index condition), each with the")
+        lines.append("-- machinery it needs.")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")
@@ -676,7 +1367,15 @@ def render(chapter, rules, labels, combos, path, title):
             lines.append("    ],")
         else:
             lines.append("    overrides := [],")
-        lines.append(f"    quote := {lean_str(r['quote'])} }}")
+        if r["id"] in CONDS:
+            lines.append(f"    quote := {lean_str(r['quote'])},")
+            lines.append(f"    cond := some "
+                         f"({render_cond(CONDS[r['id']])}) }}")
+        elif r.get("criminalCond") is not None:
+            lines.append(f"    quote := {lean_str(r['quote'])},")
+            lines.append(f"    criminalCond := some ({render_criminal_cond(r['criminalCond'])}) }}")
+        else:
+            lines.append(f"    quote := {lean_str(r['quote'])} }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -693,6 +1392,21 @@ def render(chapter, rules, labels, combos, path, title):
         lines.append(f"theorem combo_{i + 1} : edgeExists rules "
                      f"{lean_str(rid)} {lean_str(target)} .{kind} "
                      f"= true := by decide")
+    if chapter == "I-3.3":
+        lines.append("")
+        lines.append(COND_EVALUATOR.strip("\n"))
+        lines.append("")
+        for tp in COND_TAXPAYERS:
+            if tp[0] != "tp_base":
+                lines.append(render_taxpayer(tp))
+                lines.append("")
+        for name, tp, rid, expected in COND_CASES:
+            lines.append(f"theorem {name} : condHolds "
+                         f"{rule_name(rid)} {tp} = "
+                         f"{'true' if expected else 'false'} "
+                         f":= by decide")
+    if chapter == "C-46":
+        lines.append(CC_LIFT_THEOREMS.rstrip())
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -718,6 +1432,8 @@ def main():
         if len(ids) != len(set(ids)):
             failures.append(f"{chapter}: duplicate rule ids")
         for r in rules:
+            if chapter == "C-46" and r["id"] in CC_CRIMINAL_CONDS:
+                r["criminalCond"] = CC_CRIMINAL_CONDS[r["id"]]
             if r["kind"] not in KINDS:
                 failures.append(f"{r['id']}: bad kind {r['kind']}")
             if r["section"] not in labels:
@@ -754,6 +1470,30 @@ def main():
     with open(os.path.join(ROOT, "results", "f6-rules.json"),
               "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
+    ita_by_id = {r["id"]: r for r in ITA}
+    for rid, c in CONDS.items():
+        if rid not in ita_by_id:
+            failures.append(f"{rid}: cond for an unknown ITA rule")
+            continue
+        if not ita_by_id[rid]["conditions"]:
+            failures.append(f"{rid}: cond on a rule with no prose "
+                            f"conditions")
+        check_cond(c, rid, failures)
+    for rid, gaps in GAPS.items():
+        if rid not in ita_by_id:
+            failures.append(f"{rid}: gap for an unknown ITA rule")
+            continue
+        for prose, _machinery in gaps:
+            if prose not in ita_by_id[rid]["conditions"]:
+                failures.append(f"{rid}: gap prose is not one of "
+                                f"the rule's conditions: {prose!r}")
+    lifted = sum(len(ita_by_id[rid]["conditions"]) for rid in CONDS)
+    lifted -= sum(len(GAPS[rid]) for rid in GAPS if rid in CONDS)
+    gap_count = sum(len(g) for g in GAPS.values())
+    total = sum(len(r["conditions"]) for r in ITA)
+    print(f"I-3.3 lift: {len(CONDS)} rules carry a Cond, {lifted} "
+          f"of {total} prose conditions lifted, {gap_count} named "
+          f"gaps")
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")
         for x in failures:

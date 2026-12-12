@@ -24,10 +24,11 @@ denominators), the hypothesis is stated.
    zero and so is the monthly tax on it
    (rrspCumulativeExcess_zero_inside_room,
    rrspExcessTax_zero_inside_room).
-4. The s. 146.6(5) FHSA deduction ceiling never exceeds the
-   $40,000 lifetime limit when prior deductions and the net
-   RRSP-to-FHSA transfer amount are nonnegative
-   (fhsaDeductionCap_le_lifetime).
+4. The s. 146.6(5) FHSA deduction ceiling is never negative at any
+   input (`fhsaDeductionCap_nonneg`, ITA s. 257 nil floor on
+   paragraph (a)) and never exceeds the $40,000 lifetime limit
+   when prior deductions and the net RRSP-to-FHSA transfer
+   amount are nonnegative (`fhsaDeductionCap_le_lifetime`).
 5. The s. 207.02 TFSA and s. 207.021 FHSA monthly taxes are
    never negative on a nonnegative input and never fall as the
    input rises (tfsaExcessTax_nonneg, tfsaExcessTax_monotone,
@@ -82,7 +83,7 @@ theorem fhsaExcessTax_eq (x : Amount) :
 
 theorem fhsaDeductionCap_eq (t p n : Amount) :
     fhsaDeductionCap t p n =
-      amountMin (amountSub t p)
+      amountMin (amountExcess t p)
         (amountExcess ⟨40000, 1⟩ (amountAdd p n)) := rfl
 
 /-! ## Helpers -/
@@ -178,6 +179,14 @@ theorem rrspExcessTax_zero_inside_room
     (rrspCumulativeExcess_zero_inside_room u a l i pa r c g e h)
 
 /-! ## 4. The FHSA lifetime cap -/
+
+/-- The FHSA deduction ceiling is never negative at any input:
+    paragraph (a) is floored at zero by s. 257 and paragraph (b)
+    is an excess over $40,000. -/
+theorem fhsaDeductionCap_nonneg (t p n : Amount) :
+    ale (Amount.ofInt 0) (fhsaDeductionCap t p n) := by
+  rw [fhsaDeductionCap_eq]
+  exact min_nonneg excess_nonneg excess_nonneg
 
 /-- The FHSA deduction ceiling never exceeds the $40,000
     lifetime limit when prior deductions and the net

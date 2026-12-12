@@ -28,11 +28,23 @@ tools/rules_cwb.py:
   and every formula is well-formed over the declared
   variables;
 - it computes each override edge's targetEncoded flag;
+- it checks the lifted corporate conditions (CorpCond in
+  CaLaw/Rules.lean) and evaluates each kernel case in Python
+  before the slice is rendered, so a wrong expected value
+  fails here;
 - it renders CaLaw/Rules/CorpBasics.lean, whose theorems
   kernel-prove the internal checks of CaLaw/Rules.lean over
-  the rendered data and evaluate the encoded formulas against
-  the golden fact patterns;
+  the rendered data, evaluate the encoded formulas against
+  the golden fact patterns, and decide each lifted condition
+  both ways;
 - it writes results/ita-corp-basics-rules.json.
+
+The Lift of claim #843 types the conditions of five rules
+(ITA-123-1, ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B,
+ITA-125-8: 14 prose entries). ITA-123.4-1B stays prose
+because findings #222, #224 and #492 name it. The formulas
+and the override edges are not part of this lift: findings
+#232 and #478 stay open.
 
 Run: python3 tools/rules_ita-corp-basics.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
@@ -675,6 +687,618 @@ INTERACTIONS = [
 ]
 
 
+# --- Lift: typed corporate conditions (claim #843) ---
+# The prose `conditions` strings stay. A CorpCond tree is added
+# beside them for the five rules this claim lifts. ITA-123.4-1B
+# is the one conditional rule left as prose debt.
+
+LIFT_IDS = {
+    "ITA-123-1",
+    "ITA-123.1-SURTAX",
+    "ITA-125-3.2",
+    "ITA-125-5B",
+    "ITA-125-8",
+}
+
+# 51 weeks = 357 days. Less than 51 weeks is days < 357.
+WEEKS_51 = 51 * 7
+
+
+def cfact(name):
+    return {"fact": name}
+
+
+def cand(a, b):
+    return {"and": [a, b]}
+
+
+def cnot(a):
+    return {"not": a}
+
+
+def and_all(nodes):
+    acc = nodes[0]
+    for node in nodes[1:]:
+        acc = cand(acc, node)
+    return acc
+
+
+def leaf(kind):
+    return {kind: True}
+
+
+CORP_FACTS = {
+    "otherwiseProvided",
+    "investmentCorporationThroughoutYear",
+    "nonResidentOwnedInvestmentCorporationThroughoutYear",
+    "ccpcToWhichSubsection125_1Applies",
+    "mutualFundCorporation",
+    "secondHasSpecifiedCorporateIncomeDirectlyToFirst",
+    "prescribedFormFiledByFirstCorporation",
+    "prescribedFormFiledBySecondCorporation",
+    "firstCorporationIsCcpc",
+    "secondCorporationIsCcpc",
+    "isCcpc",
+    "personIsMemberOfThePartnership",
+    "assigneeIsDesignatedMember",
+    "personDescribedInDesignatedMemberParagraphB",
+    "prescribedFormFiledByDesignatedMember",
+    "prescribedFormFiledByThePerson",
+}
+
+CORP_NULLARY = {
+    "assignedWithinBusinessLimit",
+    "assignedDoesNotExceedAMinusB",
+    "firstYearEndsInSecond",
+    "fiscalPeriodEndsInDesignatedMemberYear",
+    "surtaxBranchMatches",
+    "surtaxWindowMatches",
+}
+
+CORP_CONDS = {
+    "ITA-123-1": cnot(cfact("otherwiseProvided")),
+    "ITA-123.1-SURTAX": and_all([
+        cnot(cfact("investmentCorporationThroughoutYear")),
+        cnot(cfact("nonResidentOwnedInvestmentCorporationThroughoutYear")),
+        leaf("surtaxBranchMatches"),
+        leaf("surtaxWindowMatches"),
+    ]),
+    "ITA-125-3.2": and_all([
+        cfact("firstCorporationIsCcpc"),
+        cfact("secondCorporationIsCcpc"),
+        cfact("secondHasSpecifiedCorporateIncomeDirectlyToFirst"),
+        leaf("firstYearEndsInSecond"),
+        leaf("assignedWithinBusinessLimit"),
+        leaf("assignedDoesNotExceedAMinusB"),
+        cfact("prescribedFormFiledByFirstCorporation"),
+        cfact("prescribedFormFiledBySecondCorporation"),
+    ]),
+    "ITA-125-5B": cand(cfact("isCcpc"), {"daysInYearBelow": WEEKS_51}),
+    "ITA-125-8": and_all([
+        cfact("personIsMemberOfThePartnership"),
+        cfact("assigneeIsDesignatedMember"),
+        cfact("personDescribedInDesignatedMemberParagraphB"),
+        leaf("fiscalPeriodEndsInDesignatedMemberYear"),
+        cfact("prescribedFormFiledByDesignatedMember"),
+        cfact("prescribedFormFiledByThePerson"),
+    ]),
+}
+
+
+def ymd(prefix, y, m, d):
+    return {f"{prefix}Y": y, f"{prefix}M": m, f"{prefix}D": d}
+
+
+def merged(*parts):
+    out = {}
+    for part in parts:
+        out.update(part)
+    return out
+
+
+def with_(base, **kw):
+    out = dict(base)
+    out.update(kw)
+    return out
+
+
+SURTAX_1986 = merged(
+    ymd("yearStart", 1986, 1, 1),
+    ymd("yearEnd", 1986, 12, 31),
+    {"surtaxWindowDays": 365, "surtaxBranch": "other"},
+)
+
+SURTAX_B = with_(
+    SURTAX_1986,
+    surtaxBranch="ccpc125",
+    ccpcToWhichSubsection125_1Applies=True,
+    leastOf125_1=200,
+    amount125_1_b=30,
+    branchAmountCents=0,
+)
+
+SURTAX_C = with_(
+    SURTAX_1986,
+    surtaxBranch="mutualFund",
+    mutualFundCorporation=True,
+    mutualFundLeastCents=25000,
+    branchAmountCents=25000,
+)
+
+ASSIGN_OK = merged(
+    {
+        "firstCorporationIsCcpc": True,
+        "secondCorporationIsCcpc": True,
+        "secondHasSpecifiedCorporateIncomeDirectlyToFirst": True,
+        "prescribedFormFiledByFirstCorporation": True,
+        "prescribedFormFiledBySecondCorporation": True,
+        "assignedAmount": 60000,
+        "incomeAmountA": 100000,
+        "deductiblePortionB": 40000,
+        "businessLimit": 500000,
+    },
+    ymd("yearEnd", 2024, 6, 30),
+    ymd("otherYearStart", 2024, 1, 1),
+    ymd("otherYearEnd", 2024, 12, 31),
+)
+
+PARTNER_OK = merged(
+    {
+        "personIsMemberOfThePartnership": True,
+        "assigneeIsDesignatedMember": True,
+        "personDescribedInDesignatedMemberParagraphB": True,
+        "prescribedFormFiledByDesignatedMember": True,
+        "prescribedFormFiledByThePerson": True,
+    },
+    ymd("yearStart", 2024, 1, 1),
+    ymd("yearEnd", 2024, 12, 31),
+    ymd("fiscalEnd", 2024, 6, 30),
+)
+
+
+def window(sy, sm, sd, ey, em, ed, claimed):
+    return with_(
+        SURTAX_1986,
+        **ymd("yearStart", sy, sm, sd),
+        **ymd("yearEnd", ey, em, ed),
+        surtaxWindowDays=claimed,
+    )
+
+
+# (theorem, fixture overrides, rule id, expected).
+# Every lifted rule is decided true and false. Amount, day and
+# date boundaries sit on each side of the statutory test.
+CORP_CASES = [
+    ("cond_123_1_applies", {}, "ITA-123-1", True),
+    ("cond_123_1_otherwise",
+     {"otherwiseProvided": True}, "ITA-123-1", False),
+
+    ("cond_123_1_surtax_other_1986", SURTAX_1986, "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_investment",
+     with_(SURTAX_1986, investmentCorporationThroughoutYear=True),
+     "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_nroic",
+     with_(SURTAX_1986,
+           nonResidentOwnedInvestmentCorporationThroughoutYear=True),
+     "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_both_excluded",
+     with_(SURTAX_1986,
+           investmentCorporationThroughoutYear=True,
+           nonResidentOwnedInvestmentCorporationThroughoutYear=True),
+     "ITA-123.1-SURTAX", False),
+
+    ("cond_123_1_surtax_b_excess_nil", SURTAX_B, "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_b_excess_nil_over",
+     with_(SURTAX_B, branchAmountCents=1), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_b_one_dollar",
+     with_(SURTAX_B, amount125_1_b=29, branchAmountCents=100),
+     "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_b_one_dollar_under",
+     with_(SURTAX_B, amount125_1_b=29, branchAmountCents=99),
+     "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_b_one_dollar_over",
+     with_(SURTAX_B, amount125_1_b=29, branchAmountCents=101),
+     "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_b_para_above",
+     with_(SURTAX_B, amount125_1_b=31, branchAmountCents=0),
+     "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_b_para_above_over",
+     with_(SURTAX_B, amount125_1_b=31, branchAmountCents=1),
+     "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_b_not_ccpc",
+     with_(SURTAX_B, ccpcToWhichSubsection125_1Applies=False),
+     "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_b_tagged_fund",
+     with_(SURTAX_B, surtaxBranch="mutualFund"),
+     "ITA-123.1-SURTAX", False),
+
+    ("cond_123_1_surtax_c", SURTAX_C, "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_c_amount_off",
+     with_(SURTAX_C, branchAmountCents=25001), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_c_tagged_other",
+     with_(SURTAX_C, surtaxBranch="other"), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_not_fund",
+     with_(SURTAX_C, mutualFundCorporation=False),
+     "ITA-123.1-SURTAX", False),
+
+    ("cond_123_1_surtax_overlap",
+     with_(SURTAX_B, mutualFundCorporation=True),
+     "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_other_nonzero",
+     with_(SURTAX_1986, branchAmountCents=1), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_unset_branch",
+     with_(SURTAX_1986, surtaxBranch="unset"), "ITA-123.1-SURTAX", False),
+
+    ("cond_123_1_surtax_through_jun30",
+     window(1985, 1, 1, 1985, 6, 30, 0), "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_counts_jun30",
+     window(1985, 1, 1, 1985, 6, 30, 1), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_jul1",
+     window(1985, 7, 1, 1985, 7, 1, 1), "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_jul1_zero",
+     window(1985, 7, 1, 1985, 7, 1, 0), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_jul1_two",
+     window(1985, 7, 1, 1985, 7, 1, 2), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_jun30_jul1",
+     window(1985, 6, 30, 1985, 7, 1, 1), "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_jun30_jul1_two",
+     window(1985, 6, 30, 1985, 7, 1, 2), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_dec31_jan1",
+     window(1986, 12, 31, 1987, 1, 1, 1), "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_dec31_jan1_zero",
+     window(1986, 12, 31, 1987, 1, 1, 0), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_year_1987",
+     window(1987, 1, 1, 1987, 12, 31, 0), "ITA-123.1-SURTAX", True),
+    ("cond_123_1_surtax_year_1987_one",
+     window(1987, 1, 1, 1987, 12, 31, 1), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_1986_under",
+     with_(SURTAX_1986, surtaxWindowDays=364), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_1986_over",
+     with_(SURTAX_1986, surtaxWindowDays=366), "ITA-123.1-SURTAX", False),
+    ("cond_123_1_surtax_no_dates",
+     {"surtaxBranch": "other", "surtaxWindowDays": 0},
+     "ITA-123.1-SURTAX", False),
+
+    ("cond_125_3_2_assigns", ASSIGN_OK, "ITA-125-3.2", True),
+    ("cond_125_3_2_first_not_ccpc",
+     with_(ASSIGN_OK, firstCorporationIsCcpc=False), "ITA-125-3.2", False),
+    ("cond_125_3_2_second_not_ccpc",
+     with_(ASSIGN_OK, secondCorporationIsCcpc=False), "ITA-125-3.2", False),
+    ("cond_125_3_2_no_direct_income",
+     with_(ASSIGN_OK,
+           secondHasSpecifiedCorporateIncomeDirectlyToFirst=False),
+     "ITA-125-3.2", False),
+    ("cond_125_3_2_ends_on_start",
+     with_(ASSIGN_OK, **ymd("yearEnd", 2024, 1, 1)), "ITA-125-3.2", True),
+    ("cond_125_3_2_ends_day_before",
+     with_(ASSIGN_OK, **ymd("yearEnd", 2023, 12, 31)), "ITA-125-3.2", False),
+    ("cond_125_3_2_ends_on_end",
+     with_(ASSIGN_OK, **ymd("yearEnd", 2024, 12, 31)), "ITA-125-3.2", True),
+    ("cond_125_3_2_ends_day_after",
+     with_(ASSIGN_OK, **ymd("yearEnd", 2025, 1, 1)), "ITA-125-3.2", False),
+    ("cond_125_3_2_no_year_end",
+     with_(ASSIGN_OK, yearEndY=0, yearEndM=0, yearEndD=0),
+     "ITA-125-3.2", False),
+    ("cond_125_3_2_cap_equal", ASSIGN_OK, "ITA-125-3.2", True),
+    ("cond_125_3_2_cap_over",
+     with_(ASSIGN_OK, assignedAmount=60001), "ITA-125-3.2", False),
+    ("cond_125_3_2_cap_zero_equal",
+     with_(ASSIGN_OK, assignedAmount=0, incomeAmountA=100,
+           deductiblePortionB=100),
+     "ITA-125-3.2", True),
+    ("cond_125_3_2_cap_negative",
+     with_(ASSIGN_OK, assignedAmount=0, incomeAmountA=100,
+           deductiblePortionB=101),
+     "ITA-125-3.2", False),
+    ("cond_125_3_2_limit_500000",
+     with_(ASSIGN_OK, assignedAmount=500000, incomeAmountA=500000,
+           deductiblePortionB=0),
+     "ITA-125-3.2", True),
+    ("cond_125_3_2_limit_500001",
+     with_(ASSIGN_OK, assignedAmount=500001, incomeAmountA=500001,
+           deductiblePortionB=0),
+     "ITA-125-3.2", False),
+    ("cond_125_3_2_limit_nil",
+     with_(ASSIGN_OK, assignedAmount=0, businessLimit=0,
+           incomeAmountA=0, deductiblePortionB=0),
+     "ITA-125-3.2", True),
+    ("cond_125_3_2_limit_nil_over",
+     with_(ASSIGN_OK, assignedAmount=1, businessLimit=0,
+           incomeAmountA=1, deductiblePortionB=0),
+     "ITA-125-3.2", False),
+    ("cond_125_3_2_no_first_form",
+     with_(ASSIGN_OK, prescribedFormFiledByFirstCorporation=False),
+     "ITA-125-3.2", False),
+    ("cond_125_3_2_no_second_form",
+     with_(ASSIGN_OK, prescribedFormFiledBySecondCorporation=False),
+     "ITA-125-3.2", False),
+
+    ("cond_125_5b_356",
+     {"isCcpc": True, "daysInTaxationYear": 356}, "ITA-125-5B", True),
+    ("cond_125_5b_357",
+     {"isCcpc": True, "daysInTaxationYear": 357}, "ITA-125-5B", False),
+    ("cond_125_5b_358",
+     {"isCcpc": True, "daysInTaxationYear": 358}, "ITA-125-5B", False),
+    ("cond_125_5b_zero_days",
+     {"isCcpc": True, "daysInTaxationYear": 0}, "ITA-125-5B", True),
+    ("cond_125_5b_one_day",
+     {"isCcpc": True, "daysInTaxationYear": 1}, "ITA-125-5B", True),
+    ("cond_125_5b_not_ccpc",
+     {"daysInTaxationYear": 356}, "ITA-125-5B", False),
+
+    ("cond_125_8_assigns", PARTNER_OK, "ITA-125-8", True),
+    ("cond_125_8_not_member",
+     with_(PARTNER_OK, personIsMemberOfThePartnership=False),
+     "ITA-125-8", False),
+    ("cond_125_8_not_designated",
+     with_(PARTNER_OK, assigneeIsDesignatedMember=False),
+     "ITA-125-8", False),
+    ("cond_125_8_not_paragraph_b",
+     with_(PARTNER_OK, personDescribedInDesignatedMemberParagraphB=False),
+     "ITA-125-8", False),
+    ("cond_125_8_period_on_start",
+     with_(PARTNER_OK, **ymd("fiscalEnd", 2024, 1, 1)), "ITA-125-8", True),
+    ("cond_125_8_period_day_before",
+     with_(PARTNER_OK, **ymd("fiscalEnd", 2023, 12, 31)), "ITA-125-8", False),
+    ("cond_125_8_period_on_end",
+     with_(PARTNER_OK, **ymd("fiscalEnd", 2024, 12, 31)), "ITA-125-8", True),
+    ("cond_125_8_period_day_after",
+     with_(PARTNER_OK, **ymd("fiscalEnd", 2025, 1, 1)), "ITA-125-8", False),
+    ("cond_125_8_no_period",
+     with_(PARTNER_OK, fiscalEndY=0, fiscalEndM=0, fiscalEndD=0),
+     "ITA-125-8", False),
+    ("cond_125_8_no_member_form",
+     with_(PARTNER_OK, prescribedFormFiledByDesignatedMember=False),
+     "ITA-125-8", False),
+    ("cond_125_8_no_person_form",
+     with_(PARTNER_OK, prescribedFormFiledByThePerson=False),
+     "ITA-125-8", False),
+]
+
+
+def check_ccond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed corpCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in CORP_FACTS:
+            failures.append(f"{rid}: unknown corporate fact {v!r}")
+    elif k == "daysInYearBelow":
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad daysInYearBelow {v!r}")
+    elif k in CORP_NULLARY:
+        if v is not True:
+            failures.append(f"{rid}: {k} node must be true")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts")
+            return
+        check_ccond(v[0], rid, failures)
+        check_ccond(v[1], rid, failures)
+    elif k == "not":
+        check_ccond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown corpCond node {k!r}")
+
+
+def render_ccond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"CorpCond.fact .{v}"
+    if k == "daysInYearBelow":
+        return f"CorpCond.daysInYearBelow {v}"
+    if k in CORP_NULLARY:
+        return f"CorpCond.{k}"
+    if k in ("and", "or"):
+        return (f"CorpCond.{k} ({render_ccond(v[0])}) "
+                f"({render_ccond(v[1])})")
+    if k == "not":
+        return f"CorpCond.not ({render_ccond(v)})"
+    raise ValueError(f"unknown corpCond node {k!r}")
+
+
+CASE_FIELDS = [
+    "yearStartY", "yearStartM", "yearStartD",
+    "yearEndY", "yearEndM", "yearEndD",
+    "otherYearStartY", "otherYearStartM", "otherYearStartD",
+    "otherYearEndY", "otherYearEndM", "otherYearEndD",
+    "fiscalEndY", "fiscalEndM", "fiscalEndD",
+    "daysInTaxationYear", "surtaxWindowDays",
+    "assignedAmount", "incomeAmountA", "deductiblePortionB",
+    "businessLimit", "leastOf125_1", "amount125_1_b",
+    "branchAmountCents", "mutualFundLeastCents", "surtaxBranch",
+    *sorted(CORP_FACTS),
+]
+
+
+def render_corp_case(name, overrides):
+    parts = []
+    for key in CASE_FIELDS:
+        if key not in overrides:
+            continue
+        val = overrides[key]
+        if key == "surtaxBranch":
+            parts.append(f"surtaxBranch := .{val}")
+        elif isinstance(val, bool):
+            parts.append(f"{key} := {'true' if val else 'false'}")
+        else:
+            parts.append(f"{key} := {val}")
+    unknown = set(overrides) - set(CASE_FIELDS)
+    if unknown:
+        raise ValueError(f"{name}: unknown CorpCase fields {sorted(unknown)}")
+    body = ", ".join(parts)
+    return f"def {name} : CorpCase := {{ {body} }}"
+
+
+def civil_day(y, m, d):
+    """Twin of CaLaw.Rules.civilDay. Dates before 1970-01-01 are 0."""
+    if y < 1970 or m < 1 or m > 12 or d < 1 or d > 31:
+        return 0
+    y_adj = y - 1 if m <= 2 else y
+    era = y_adj // 400
+    yoe = y_adj % 400
+    mp = m - 3 if m > 2 else m + 9
+    doy = (153 * mp + 2) // 5 + d - 1
+    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+    return era * 146097 + doe - 719468
+
+
+def _get(overrides, key, default=0):
+    return overrides.get(key, default)
+
+
+def counted_surtax_days(overrides):
+    s = civil_day(_get(overrides, "yearStartY"),
+                  _get(overrides, "yearStartM"),
+                  _get(overrides, "yearStartD"))
+    e = civil_day(_get(overrides, "yearEndY"),
+                  _get(overrides, "yearEndM"),
+                  _get(overrides, "yearEndD"))
+    if s == 0 or e == 0 or e < s:
+        return 0
+    lo = max(s, civil_day(1985, 7, 1))
+    hi = min(e, civil_day(1986, 12, 31))
+    if lo <= hi:
+        return hi + 1 - lo
+    return 0
+
+
+def day_on_or_between(y, m, d, sy, sm, sd, ey, em, ed):
+    day = civil_day(y, m, d)
+    start = civil_day(sy, sm, sd)
+    stop = civil_day(ey, em, ed)
+    return day != 0 and start != 0 and stop != 0 and start <= day <= stop
+
+
+def excess_if_any(left, right):
+    return left - right if right <= left else 0
+
+
+def branch_b_cents(least, para):
+    return excess_if_any(15 * least, 100 * para)
+
+
+def surtax_branch_matches(overrides):
+    branch = overrides.get("surtaxBranch", "unset")
+    ccpc = bool(overrides.get("ccpcToWhichSubsection125_1Applies", False))
+    fund = bool(overrides.get("mutualFundCorporation", False))
+    cents = _get(overrides, "branchAmountCents")
+    if branch == "ccpc125":
+        return (ccpc and not fund and
+                cents == branch_b_cents(_get(overrides, "leastOf125_1"),
+                                        _get(overrides, "amount125_1_b")))
+    if branch == "mutualFund":
+        return (not ccpc and fund and
+                cents == _get(overrides, "mutualFundLeastCents"))
+    if branch == "other":
+        return not ccpc and not fund and cents == 0
+    return False
+
+
+def surtax_window_matches(overrides):
+    s = civil_day(_get(overrides, "yearStartY"),
+                  _get(overrides, "yearStartM"),
+                  _get(overrides, "yearStartD"))
+    e = civil_day(_get(overrides, "yearEndY"),
+                  _get(overrides, "yearEndM"),
+                  _get(overrides, "yearEndD"))
+    return (s != 0 and e != 0 and s <= e and
+            _get(overrides, "surtaxWindowDays") == counted_surtax_days(overrides))
+
+
+def eval_ccond(c, overrides):
+    (k, v), = c.items()
+    if k == "fact":
+        return bool(overrides.get(v, False))
+    if k == "daysInYearBelow":
+        return _get(overrides, "daysInTaxationYear") < v
+    if k == "assignedWithinBusinessLimit":
+        return _get(overrides, "assignedAmount") <= _get(overrides, "businessLimit")
+    if k == "assignedDoesNotExceedAMinusB":
+        return (_get(overrides, "assignedAmount") +
+                _get(overrides, "deductiblePortionB")
+                <= _get(overrides, "incomeAmountA"))
+    if k == "firstYearEndsInSecond":
+        return day_on_or_between(
+            _get(overrides, "yearEndY"), _get(overrides, "yearEndM"),
+            _get(overrides, "yearEndD"),
+            _get(overrides, "otherYearStartY"),
+            _get(overrides, "otherYearStartM"),
+            _get(overrides, "otherYearStartD"),
+            _get(overrides, "otherYearEndY"),
+            _get(overrides, "otherYearEndM"),
+            _get(overrides, "otherYearEndD"))
+    if k == "fiscalPeriodEndsInDesignatedMemberYear":
+        return day_on_or_between(
+            _get(overrides, "fiscalEndY"), _get(overrides, "fiscalEndM"),
+            _get(overrides, "fiscalEndD"),
+            _get(overrides, "yearStartY"), _get(overrides, "yearStartM"),
+            _get(overrides, "yearStartD"),
+            _get(overrides, "yearEndY"), _get(overrides, "yearEndM"),
+            _get(overrides, "yearEndD"))
+    if k == "surtaxBranchMatches":
+        return surtax_branch_matches(overrides)
+    if k == "surtaxWindowMatches":
+        return surtax_window_matches(overrides)
+    if k == "and":
+        return eval_ccond(v[0], overrides) and eval_ccond(v[1], overrides)
+    if k == "or":
+        return eval_ccond(v[0], overrides) or eval_ccond(v[1], overrides)
+    if k == "not":
+        return not eval_ccond(v, overrides)
+    raise ValueError(k)
+
+
+CORP_EVALUATOR = """
+/-- Whether a rule's lifted corporate condition holds of a
+    scenario; false where the rule carries no lifted condition. -/
+def corpCondHolds (r : Rule) (c : CorpCase) : Bool :=
+  match r.corpCond with
+  | some k => evalCorpCond c k
+  | none => false
+"""
+
+
+def render_corp_tail(lines):
+    lines.append(CORP_EVALUATOR.rstrip("\n"))
+    lines.append("")
+    lines.append("theorem civil_1970_01_01 : civilDay 1970 1 1 = 0 := by decide")
+    lines.append("theorem civil_1985_06_30 : civilDay 1985 6 30 = 5659 := by decide")
+    lines.append("theorem civil_1985_07_01 : civilDay 1985 7 1 = 5660 := by decide")
+    lines.append("theorem civil_1986_12_31 : civilDay 1986 12 31 = 6208 := by decide")
+    lines.append("theorem civil_1987_01_01 : civilDay 1987 1 1 = 6209 := by decide")
+    lines.append("theorem weeks_51 : 51 * 7 = 357 := by decide")
+    lines.append("")
+    seen = {}
+    for th, overrides, _rid, _exp in CORP_CASES:
+        if th in seen:
+            raise ValueError(f"duplicate cond theorem {th}")
+        seen[th] = overrides
+    # One fixture def per distinct override dict, named by the
+    # first theorem that uses it. Later theorems with the same
+    # fields reuse that def.
+    fixtures = {}
+    order = []
+    for th, overrides, _rid, _exp in CORP_CASES:
+        key = tuple(sorted(
+            (k, v) for k, v in overrides.items()))
+        if key not in fixtures:
+            fixtures[key] = "case_" + th[len("cond_"):]
+            order.append(key)
+    for key in order:
+        lines.append(render_corp_case(fixtures[key], dict(key)))
+    lines.append("")
+    for th, overrides, rid, exp in CORP_CASES:
+        key = tuple(sorted((k, v) for k, v in overrides.items()))
+        fx = fixtures[key]
+        rule = "rule_" + rid.replace("-", "_").replace(".", "_")
+        bit = "true" if exp else "false"
+        lines.append(
+            f"theorem {th} : corpCondHolds {rule} {fx} = {bit} "
+            f":= by decide")
+    lines.append("")
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append("-- Generated by tools/rules_ita-corp-basics.py from its "
@@ -683,6 +1307,11 @@ def render(rules, labels, definition_ids, path):
                  "corporate basics and rates")
     lines.append("-- (ss. 123-125.1 and the definitions they use in "
                  "ss. 2, 125(7) and 248(1)).")
+    lines.append("-- Lifted corporate conditions: ITA-123-1, "
+                 "ITA-123.1-SURTAX, ITA-125-3.2, ITA-125-5B, ITA-125-8.")
+    lines.append("-- ITA-123.4-1B stays prose (findings #222, #224, #492).")
+    lines.append("-- Formulas and override edges are unchanged "
+                 "(findings #232 and #478 stay open).")
     lines.append("import CaLaw.Rules")
     lines.append("")
     lines.append("set_option maxRecDepth 8192")
@@ -734,7 +1363,13 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("corpCond"):
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                "    corpCond := some "
+                f"({render_ccond(r['corpCond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -760,6 +1395,7 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    render_corp_tail(lines)
     lines.append("end CaLaw.Rules.CorpBasics")
     lines.append("")
     exported = ["rule_" + r["id"].replace("-", "_").replace(".", "_")
@@ -824,23 +1460,74 @@ def main():
             if len(a) != 3 or not isinstance(a[1], int) \
                     or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    if set(CORP_CONDS) != LIFT_IDS:
+        failures.append(
+            "corpCond coverage "
+            f"{sorted(set(CORP_CONDS) ^ LIFT_IDS)}")
+    if WEEKS_51 != 357:
+        failures.append("51 weeks is not 357 days")
+    by_id = {r["id"]: r for r in rules}
+    prose_entries = 0
+    for rid, tree in CORP_CONDS.items():
+        rule = by_id.get(rid)
+        if rule is None:
+            failures.append(f"{rid}: corpCond on an unknown rule")
+            continue
+        if not rule["conditions"]:
+            failures.append(f"{rid}: corpCond on a rule with no prose")
+        prose_entries += len(rule["conditions"])
+        check_ccond(tree, rid, failures)
+        rule["corpCond"] = tree
+    if prose_entries != 14:
+        failures.append(
+            f"lifted prose condition entries {prose_entries}, "
+            f"expected 14")
+    debt = by_id.get("ITA-123.4-1B")
+    if (debt is None or not debt["conditions"]
+            or debt.get("corpCond")):
+        failures.append("ITA-123.4-1B must stay prose debt")
+    for r in rules:
+        if r.get("corpCond") and r["id"] not in LIFT_IDS:
+            failures.append(f"{r['id']}: unexpected corpCond")
+    seen_th = set()
+    true_ids, false_ids = set(), set()
+    for th, overrides, rid, exp in CORP_CASES:
+        if th in seen_th:
+            failures.append(f"duplicate cond theorem {th}")
+        seen_th.add(th)
+        if rid not in CORP_CONDS:
+            failures.append(f"{th}: case for unlifted {rid}")
+            continue
+        got = eval_ccond(CORP_CONDS[rid], overrides)
+        if got != exp:
+            failures.append(
+                f"{th}: python eval {got} != expected {exp}")
+        (true_ids if exp else false_ids).add(rid)
+    if LIFT_IDS - true_ids or LIFT_IDS - false_ids:
+        failures.append(
+            "cond cases missing "
+            f"true {sorted(LIFT_IDS - true_ids)} "
+            f"false {sorted(LIFT_IDS - false_ids)}")
     path = os.path.join(ROOT, "CaLaw", "Rules", "CorpBasics.lean")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     render(rules, labels, definition_ids, path)
     with open(os.path.join(ROOT, "results", "ita-corp-basics-rules.json"),
               "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
+    n_lifted = sum(1 for r in rules if r.get("corpCond"))
     print(f"I-3.3 corp-basics block: {len(rules)} rules, "
           f"{sum(len(r['overrides']) for r in rules)} override edges, "
           f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+          f"{n_lifted} lifted corporate conditions "
+          f"({len(CORP_CASES)} corpCond cases), "
           f"rendered CorpBasics.lean")
     if failures:
         print(f"\n{len(failures)} CHECK FAILURES:")
         for x in failures:
             print(" -", x)
         sys.exit(1)
-    print("all quote, override-words, section, defLink and formula "
-          "checks pass")
+    print("all quote, override-words, section, defLink, formula "
+          "and cond checks pass")
 
 
 if __name__ == "__main__":

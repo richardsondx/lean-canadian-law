@@ -40,6 +40,7 @@
           "type": "object",
           "properties": {
             "blocksLifted": { "type": "integer" },
+            "blocksLiftClaimed": { "type": "integer" },
             "bilingualVerified": { "type": "integer" }
           }
         },
@@ -68,6 +69,21 @@
       "type": "object",
       "description": "Overlay keyed by block ID. A block with no entry is prose-encoded. The registry does not carry this field, so block pull requests cannot conflict with it.",
       "additionalProperties": { "enum": ["prose-encoded", "logic-lifted", "bilingual-m3-verified"] }
+    },
+    "blockLiftClaims": {
+      "type": "object",
+      "description": "Lift claim state keyed by block ID, read from the open lift claim issues (the lift-claim label, title 'Lift: <block-id>'). state is lifted when the block's stage is logic-lifted or bilingual-m3-verified, claimed when an open lift claim names the block, and unclaimed otherwise. claimant is the claim author's GitHub login and issue the claim issue number; both are null when no open lift claim names the block. On a lifted entry, lifter is the GitHub login of the author of the merged pull request that closed the block's lift claim (or, for a block lifted before the claim track, the pull request its stage note names) and liftPr is that pull request's number; both are null when no pull request can be resolved.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["state", "claimant", "issue"],
+        "properties": {
+          "state": { "enum": ["lifted", "claimed", "unclaimed"] },
+          "claimant": { "type": ["string", "null"] },
+          "issue": { "type": ["integer", "null"] },
+          "lifter": { "type": ["string", "null"] },
+          "liftPr": { "type": ["integer", "null"] }
+        }
+      }
     }
   }
 }

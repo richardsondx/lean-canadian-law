@@ -1,18 +1,86 @@
 {
-  "note": "One line per jurisdiction. This file is the single source for the provinces table in README.md, which tools/make_readme_status.py regenerates. When a jurisdiction lands, change only its status here.",
+  "note": "One line per jurisdiction. The README table is generated from this file. repo_exists records public GitHub repository existence checked against repository metadata on checked_at; status reflects each jurisdiction's results/status.json and current run state. Update both when a jurisdiction changes.",
+  "checked_at": "2026-12-11",
   "jurisdictions": [
-    { "name": "Ontario", "repo": "lean-ontario-law", "status": "Done" },
-    { "name": "Alberta", "repo": "lean-alberta-law", "status": "Done" },
-    { "name": "British Columbia", "repo": "lean-british-columbia-law", "status": "Done" },
-    { "name": "Quebec", "repo": "lean-quebec-law", "status": "Skipped" },
-    { "name": "Manitoba", "repo": "lean-manitoba-law", "status": "Done" },
-    { "name": "Saskatchewan", "repo": "lean-saskatchewan-law", "status": "In progress" },
-    { "name": "Nova Scotia", "repo": "lean-nova-scotia-law", "status": "Not started" },
-    { "name": "New Brunswick", "repo": "lean-new-brunswick-law", "status": "Not started" },
-    { "name": "Newfoundland and Labrador", "repo": "lean-newfoundland-law", "status": "Not started" },
-    { "name": "Prince Edward Island", "repo": "lean-pei-law", "status": "Not started" },
-    { "name": "Yukon", "repo": "lean-yukon-law", "status": "Not started" },
-    { "name": "Northwest Territories", "repo": "lean-northwest-territories-law", "status": "Not started" },
-    { "name": "Nunavut", "repo": "lean-nunavut-law", "status": "Not started" }
+    {
+      "name": "Ontario",
+      "repo": "lean-ontario-law",
+      "repo_exists": true,
+      "status": "Done"
+    },
+    {
+      "name": "Alberta",
+      "repo": "lean-alberta-law",
+      "repo_exists": true,
+      "status": "Done"
+    },
+    {
+      "name": "British Columbia",
+      "repo": "lean-british-columbia-law",
+      "repo_exists": true,
+      "status": "Done"
+    },
+    {
+      "name": "Quebec",
+      "repo": "lean-quebec-law",
+      "repo_exists": false,
+      "status": "Permission required",
+      "status_note": "User-designated permission gate; no public repository exists."
+    },
+    {
+      "name": "Manitoba",
+      "repo": "lean-manitoba-law",
+      "repo_exists": true,
+      "status": "Done"
+    },
+    {
+      "name": "Saskatchewan",
+      "repo": "lean-saskatchewan-law",
+      "repo_exists": true,
+      "status": "Done"
+    },
+    {
+      "name": "Nova Scotia",
+      "repo": "lean-nova-scotia-law",
+      "repo_exists": false,
+      "status": "Not started"
+    },
+    {
+      "name": "New Brunswick",
+      "repo": "lean-new-brunswick-law",
+      "repo_exists": true,
+      "status": "Not started"
+    },
+    {
+      "name": "Newfoundland and Labrador",
+      "repo": "lean-newfoundland-law",
+      "repo_exists": false,
+      "status": "Not started"
+    },
+    {
+      "name": "Prince Edward Island",
+      "repo": "lean-pei-law",
+      "repo_exists": false,
+      "status": "Not started"
+    },
+    {
+      "name": "Yukon",
+      "repo": "lean-yukon-law",
+      "repo_exists": true,
+      "status": "In progress"
+    },
+    {
+      "name": "Northwest Territories",
+      "repo": "lean-northwest-territories-law",
+      "repo_exists": true,
+      "status": "In progress",
+      "status_note": "The hosted grouped proof job hit the runner time limit; a one-shard CI retry is pending."
+    },
+    {
+      "name": "Nunavut",
+      "repo": "lean-nunavut-law",
+      "repo_exists": true,
+      "status": "In progress"
+    }
   ]
 }

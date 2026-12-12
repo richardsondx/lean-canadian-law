@@ -1088,6 +1088,257 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+
+# =====================================================================
+# Track B Lift: typed ItaIbCond predicates for all 54 conditional rules
+# =====================================================================
+
+ITA_IB_COND = {'ITA-248-ER': ('and', ('and', ('and', ('fact', 'relocationForBusinessEmploymentOrFullTimePostSecondary'), ('fact', 'ordinarilyResidedAtOldBeforeAndNewAfter')), ('or', ('fact', 'absentFromButResidentInCanada'), ('fact', 'bothOldAndNewResidencesInCanada'))), ('distanceReductionKmGe', 40)), 'ITA-62-3-ME': ('and', ('and', ('fact', 'isQualifyingMovingExpenseAToH'), ('or', ('not', ('fact', 'isMealsAndLodgingNearResidenceParaC')), ('daysLe', 15))), ('or', ('not', ('fact', 'isOldResidenceCarryingCostsParaG')), ('fact', 'oldResidenceVacantUnrentedAndListedForSale'))), 'ITA-63-3-ACCEA': ('and', ('fact', 'isEligibleChild'), ('or', ('or', ('and', ('fact', 'isDtcEligibleS118_3'), ('fact', 'tierIs11000')), ('and', ('and', ('not', ('fact', 'isDtcEligibleS118_3')), ('ageLt', 7)), ('fact', 'tierIs8000'))), ('and', ('and', ('not', ('fact', 'isDtcEligibleS118_3')), ('not', ('ageLt', 7))), ('fact', 'tierIs5000')))), 'ITA-63-3-CCE': ('and', ('and', ('and', ('and', ('and', ('and', ('fact', 'servicesProvidedInCanadaForEligibleChild'), ('or', ('fact', 'purposeIsWorkBusinessOrResearch'), ('and', ('and', ('fact', 'purposeIsQualifyingSchoolProgram'), ('programWeeksGe', 3)), ('or', ('programHoursPerWeekGe', 10), ('programHoursPerMonthGe', 12))))), ('fact', 'providerIsResidentOfCanada')), ('not', ('fact', 'providerIsParentOrSupportingPerson'))), ('not', ('fact', 'providerIsRelatedPersonUnder18'))), ('not', ('fact', 'providerIsS118DependantOfTaxpayerOrSupporting'))), ('not', ('fact', 'isExcludedMedicalClothingTransportEducationOrBoardExpense'))), 'ITA-63-3-ELIG': ('and', ('or', ('fact', 'isChildOfTaxpayerOrSpouseClp'), ('and', ('fact', 'isDependentChildForSupport'), ('fact', 'childIncomeLeS118_1_1F'))), ('or', ('ageLt', 16), ('fact', 'isDependentWithMentalOrPhysicalInfirmity'))), 'ITA-63-3-SUPP': ('and', ('and', ('and', ('and', ('fact', 'personOtherThanTaxpayer'), ('or', ('or', ('fact', 'isParentOfChild'), ('fact', 'isSpouseOrClpOfTaxpayer')), ('fact', 'deductedS118ForChild'))), ('fact', 'residedWithTaxpayerDuringYear')), ('fact', 'residedWithTaxpayerAfterYearEnd')), ('daysLe', 60)), 'ITA-3': ('fact', 'computingPartIIncomeUnderS3'), 'ITA-6-1A': ('and', ('and', ('fact', 'benefitReceivedOrEnjoyedInYear'), ('fact', 'inCourseOfOrByVirtueOfEmployment')), ('not', ('fact', 'derivedFromExceptedEmployerPlanOrCarveOut'))), 'ITA-6-1B': ('and', ('fact', 'receivedAsAllowanceInYear'), ('not', ('fact', 'isExceptedAllowanceS6_1bItoIx'))), 'ITA-6-1E': ('fact', 'autoMadeAvailableByEmployerForEmployment'), 'ITA-6-1E1': ('and', ('fact', 'employerContributedToGroupSicknessOrAccidentPlan'), ('not', ('fact', 'attributableToPara6_1fTaxableBenefits'))), 'ITA-6-1F': ('and', ('fact', 'periodicLossOfEmploymentIncomePaymentReceived'), ('fact', 'fromListedEmployerContributedInsurancePlan')), 'ITA-6-1G': ('and', ('fact', 'receivedOutOfOrOnDispositionOfEbp'), ('not', ('fact', 'isExcludedEbpPortionS6_1gItoIv'))), 'ITA-6-1I': ('and', ('fact', 'receivedBenefitUnderSalaryDeferralArrangement'), ('not', ('fact', 'receivedByOrFromSdaTrust'))), 'ITA-6-1J': ('and', ('fact', 'receivedAwardOrReimbursementForS8_1Amount'), ('not', ('fact', 'otherwiseIncludedOrCountedInS8_1Claim'))), 'ITA-6-1K': ('and', ('and', ('fact', 's6_1eStandbyChargeDetermined'), ('fact', 'employerPaysNonEmploymentAutoOperatingCosts')), ('not', ('and', ('fact', 'autoOperatingCostsRepaidToPayor'), ('daysLe', 45)))), 'ITA-6-1L': ('and', ('fact', 'isAutoOperatingBenefitInCourseOfEmployment'), ('not', ('fact', 's6_1kAppliesOrWouldApplyButForRepayment'))), 'ITA-6-2': ('fact', 'autoMadeAvailableByEmployerForEmployment'), 'ITA-6-4': ('fact', 'lifeInsuredUnderGroupTermLifePolicyInYear'), 'ITA-6-6': ('and', ('fact', 'receivedBoardLodgingOrTransportAtSpecialOrRemoteSite'), ('fact', 'meetsS6_6SpecialOrRemoteSiteConditions')), 'ITA-7-1': ('and', ('fact', 'qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee'), ('fact', 'employeeAcquiredSecuritiesUnderAgreement')), 'ITA-7-1.1': ('and', ('and', ('and', ('yyyymmGe', 197704), ('fact', 'agreementMadeByCcpc')), ('fact', 'shareOfCcpcOrNonArmsLengthCcpc')), ('fact', 'employeeAtArmsLengthImmediatelyAfterAgreement')), 'ITA-7-3': ('fact', 'qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee'), 'ITA-7-5': ('fact', 'benefitNotReceivedByVirtueOfEmployment'), 'ITA-8-1C': ('fact', 'holdsQualifyingClergyOrderOrMinisterRole'), 'ITA-8-1F': ('and', ('and', ('and', ('and', ('fact', 'employedSellingPropertyOrNegotiatingContracts'), ('fact', 'requiredByContractToPayOwnExpenses')), ('fact', 'ordinarilyRequiredDutiesAwayFromEmployerPlace')), ('fact', 'remuneratedByCommissionsOrSalesVolume')), ('not', ('fact', 'receivedNonTaxableTravelAllowanceS6_1bV'))), 'ITA-8-1H': ('and', ('and', ('and', ('and', ('fact', 'ordinarilyRequiredDutiesAwayFromEmployerPlace'), ('fact', 'requiredByContractToPayTravelExpenses')), ('not', ('fact', 'isMotorVehicleExpense'))), ('not', ('fact', 'receivedNonTaxableTravelAllowanceS6_1bVToVii'))), ('not', ('fact', 'claimsDeductionUnderS8_1eFOrG'))), 'ITA-8-1H1': ('and', ('and', ('and', ('fact', 'ordinarilyRequiredDutiesAwayFromEmployerPlace'), ('fact', 'requiredByContractToPayMotorVehicleExpenses')), ('not', ('fact', 'receivedNonTaxableMotorVehicleAllowanceS6_1b'))), ('not', ('fact', 'claimsDeductionUnderS8_1f'))), 'ITA-8-1I': ('and', ('fact', 'paidOrIncludedQualifyingS8_1iDuesOrExpenses'), ('not', ('fact', 'reimbursedOrEntitledToReimbursement'))), 'ITA-8-1J': ('and', ('fact', 'deductionAllowedUnderS8_1fHOrH1'), ('fact', 'interestOnVehicleOrAircraftUsedInDuties')), 'ITA-8-1S': ('fact', 'employedAsTradespersonInYear'), 'ITA-8-1T': ('fact', 'isEligibleTradespersonS8_14'), 'ITA-8-10': ('and', ('fact', 'isDeductionUnderS8_1cFHh1OrIiiIii'), ('not', ('and', ('fact', 'employerConfirmedInPrescribedForm'), ('fact', 'confirmationFiledWithReturn')))), 'ITA-8-13': ('and', ('fact', 'expenseForHomeWorkSpace'), ('not', ('or', ('fact', 'workSpaceIsPrincipalPlaceOfDuties'), ('and', ('fact', 'workSpaceUsedExclusivelyForEmployment'), ('fact', 'workSpaceUsedRegularlyForMeetingCustomers'))))), 'ITA-56-1A': ('fact', 'receivedListedPensionOrRetiringAllowanceS56_1a'), 'ITA-56-1B': ('and', ('yearGt', 1996), ('fact', 'supportAmountReceivedWhileLivingSeparateAndApart')), 'ITA-56-1D': ('and', ('fact', 'receivedAnnuityPaymentInYear'), ('not', ('fact', 'isExcludedAnnuityS56_1d'))), 'ITA-56-1N': ('and', ('fact', 'receivedScholarshipFellowshipBursaryOrQualifyingPrize'), ('not', ('fact', 'isExcludedS56_1qBusinessEmploymentOrPrescribedPrize'))), 'ITA-56-1O': ('fact', 'receivedResearchGrantInYear'), 'ITA-56-1U': ('and', ('and', ('fact', 'isMeansNeedsOrIncomeTestedSocialAssistance'), ('or', ('and', ('fact', 'receivedByTaxpayerInYear'), ('not', ('and', ('fact', 'residedWithSpouseOrClpWhenReceived'), ('fact', 'taxpayerIncomeLtSpouseIncome')))), ('and', ('and', ('fact', 'receivedBySpouseOrClpInYear'), ('fact', 'residedWithSpouseOrClpWhenReceived')), ('fact', 'spouseIncomeLtTaxpayerIncome')))), ('not', ('fact', 'otherwiseRequiredIncludedInIncome'))), 'ITA-56-1X': ('and', ('fact', 'receivedRcaAmountInRespectOfEmployment'), ('not', ('fact', 'requiredIncludedInOtherPersonIncomeS12_1n3'))), 'ITA-56-4': ('and', ('and', ('and', ('and', ('fact', 'transferredRightToNonArmsLengthBeforeYearEnd'), ('fact', 'amountWouldOtherwiseBeIncludedInIncome')), ('not', ('fact', 'isCppOrProvincialPensionAssignment'))), ('fact', 'relatesToCanadianResidencePeriod')), ('not', ('and', ('fact', 'incomeIsFromProperty'), ('fact', 'alsoTransferredOrAssignedProperty')))), 'ITA-56-6': ('and', ('fact', 'isUccbBenefitPaidUnderS4'), ('or', ('or', ('or', ('and', ('and', ('fact', 'receivedByTaxpayerInYear'), ('not', ('fact', 'hasCohabitingSpouseOrClpAtYearEnd'))), ('not', ('fact', 'madeS56_6_1Designation'))), ('and', ('and', ('fact', 'receivedByTaxpayerInYear'), ('fact', 'hasCohabitingSpouseOrClpAtYearEnd')), ('fact', 'spouseIncomeGeTaxpayerIncome'))), ('and', ('and', ('fact', 'receivedBySpouseOrClpInYear'), ('fact', 'hasCohabitingSpouseOrClpAtYearEnd')), ('fact', 'spouseIncomeGtTaxpayerIncome'))), ('fact', 'designatedToTaxpayerUnderS56_6_1'))), 'ITA-60-A': ('fact', 'annuityPaymentIncludedUnderS56_1d'), 'ITA-60-B': ('and', ('yearGt', 1996), ('fact', 'supportAmountPaidWhileLivingSeparateAndApart')), 'ITA-60-J': ('and', ('and', ('and', ('or', ('fact', 'isNonRppForeignServicePensionIncludedS56_1aI'), ('fact', 'isEligibleAmountUnderS60_01Or104_27Or147_10_2d')), ('fact', 'designatedInReturnForYear')), ('fact', 'paidToRppRrspOrRrif')), ('daysLe', 60)), 'ITA-60-L': ('and', ('fact', 'paidQualifyingRrspOrListedS60lAmount'), ('or', ('daysLe', 60), ('fact', 'withinLongerMinisterAcceptedPeriod'))), 'ITA-60-N': ('and', ('and', ('fact', 'paidListedBenefitRepaymentS60nInYear'), ('fact', 'includedInIncomeAndNotDeductedInTaxableIncome')), ('not', ('fact', 'repaymentUnderEiPartVIIOrCrbaS8'))), 'ITA-60-V1': ('and', ('fact', 'eiPartVIIRepaymentPayableByApril30FollowingYear'), ('not', ('fact', 'deductibleForPrecedingTaxationYear'))), 'ITA-62-1': ('and', ('and', ('and', ('fact', 'paidMovingExpensesForEligibleRelocation'), ('not', ('fact', 'paidOnTaxpayersBehalfForEmployment'))), ('not', ('fact', 'deductibleForPrecedingTaxationYear'))), ('fact', 'reimbursementsAndAllowancesIncludedInIncome')), 'ITA-63-1': ('and', ('and', ('and', ('and', ('and', ('fact', 'prescribedFormFiledWithReturn'), ('not', ('fact', 'isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4'))), ('fact', 'isChildCareExpenseForEligibleChildInYear')), ('not', ('fact', 'includedInOtherIndividualS63_1Deduction'))), ('not', ('fact', 'entitledToNonTaxableReimbursementOrAssistance'))), ('fact', 'provenByPayeeReceiptsWithIndividualSin')), 'ITA-63-2': ('and', ('fact', 'isEligibleChild'), ('fact', 'taxpayerIncomeGtSupportingPersonIncome')), 'ITA-63-2.2': ('and', ('and', ('and', ('and', ('and', ('fact', 'purposeIsQualifyingSchoolProgram'), ('programWeeksGe', 3)), ('or', ('programHoursPerWeekGe', 10), ('programHoursPerMonthGe', 12))), ('or', ('not', ('fact', 'hasSupportingPersonForYear')), ('fact', 'taxpayerIncomeGtSupportingPersonIncome'))), ('fact', 'prescribedFormFiledWithReturn')), ('not', ('fact', 'isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4'))), 'ITA-63-4': ('and', ('and', ('fact', 'residesInCanadaNearUsBoundary'), ('fact', 'servicesCloserByAccessibleRouteThanInCanada')), ('not', ('fact', 'isBoardingSchoolOrCampOutsideCanada')))}
+
+
+def render_ita_ib_cond(e):
+    k = e[0]
+    if k == "fact":
+        return f"ItaIbCond.fact .{e[1]}"
+    if k == "and":
+        return f"ItaIbCond.and ({render_ita_ib_cond(e[1])}) ({render_ita_ib_cond(e[2])})"
+    if k == "or":
+        return f"ItaIbCond.or ({render_ita_ib_cond(e[1])}) ({render_ita_ib_cond(e[2])})"
+    if k == "not":
+        return f"ItaIbCond.not ({render_ita_ib_cond(e[1])})"
+    return f"ItaIbCond.{k} {e[1]}"
+
+
+ITA_IB_COND_THEOREMS = [
+    ('cond_ib_248_er_pos_1', 'evalRuleItaIbCond rule_ITA_248_ER { facts := [.absentFromButResidentInCanada, .ordinarilyResidedAtOldBeforeAndNewAfter, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 40 } = true'),
+    ('cond_ib_248_er_pos_2', 'evalRuleItaIbCond rule_ITA_248_ER { facts := [.bothOldAndNewResidencesInCanada, .ordinarilyResidedAtOldBeforeAndNewAfter, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 40 } = true'),
+    ('cond_ib_248_er_neg_1', 'evalRuleItaIbCond rule_ITA_248_ER { facts := [.bothOldAndNewResidencesInCanada, .ordinarilyResidedAtOldBeforeAndNewAfter], distanceReductionKm := 40 } = false'),
+    ('cond_ib_248_er_neg_2', 'evalRuleItaIbCond rule_ITA_248_ER { facts := [.bothOldAndNewResidencesInCanada, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 40 } = false'),
+    ('cond_ib_248_er_neg_3', 'evalRuleItaIbCond rule_ITA_248_ER { facts := [.ordinarilyResidedAtOldBeforeAndNewAfter, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 40 } = false'),
+    ('cond_ib_248_er_neg_4', 'evalRuleItaIbCond rule_ITA_248_ER { facts := [.bothOldAndNewResidencesInCanada, .ordinarilyResidedAtOldBeforeAndNewAfter, .relocationForBusinessEmploymentOrFullTimePostSecondary], distanceReductionKm := 39 } = false'),
+    ('cond_ib_62_3_me_pos_1', 'evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isQualifyingMovingExpenseAToH], days := 16 } = true'),
+    ('cond_ib_62_3_me_pos_2', 'evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isOldResidenceCarryingCostsParaG, .isQualifyingMovingExpenseAToH, .oldResidenceVacantUnrentedAndListedForSale], days := 16 } = true'),
+    ('cond_ib_62_3_me_pos_3', 'evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isMealsAndLodgingNearResidenceParaC, .isOldResidenceCarryingCostsParaG, .isQualifyingMovingExpenseAToH, .oldResidenceVacantUnrentedAndListedForSale], days := 15 } = true'),
+    ('cond_ib_62_3_me_neg_1', 'evalRuleItaIbCond rule_ITA_62_3_ME { days := 16 } = false'),
+    ('cond_ib_62_3_me_neg_2', 'evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isMealsAndLodgingNearResidenceParaC, .isQualifyingMovingExpenseAToH], days := 16 } = false'),
+    ('cond_ib_62_3_me_neg_3', 'evalRuleItaIbCond rule_ITA_62_3_ME { facts := [.isOldResidenceCarryingCostsParaG, .isQualifyingMovingExpenseAToH], days := 16 } = false'),
+    ('cond_ib_63_3_accea_pos_1', 'evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isEligibleChild, .tierIs5000], ageYears := 7 } = true'),
+    ('cond_ib_63_3_accea_pos_2', 'evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isDtcEligibleS118_3, .isEligibleChild, .tierIs11000], ageYears := 7 } = true'),
+    ('cond_ib_63_3_accea_pos_3', 'evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isEligibleChild, .tierIs11000, .tierIs8000], ageYears := 6 } = true'),
+    ('cond_ib_63_3_accea_neg_1', 'evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.tierIs5000], ageYears := 7 } = false'),
+    ('cond_ib_63_3_accea_neg_2', 'evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isEligibleChild, .tierIs8000], ageYears := 7 } = false'),
+    ('cond_ib_63_3_accea_neg_3', 'evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isDtcEligibleS118_3, .isEligibleChild, .tierIs5000], ageYears := 7 } = false'),
+    ('cond_ib_63_3_accea_neg_4', 'evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isDtcEligibleS118_3, .isEligibleChild, .tierIs8000], ageYears := 6 } = false'),
+    ('cond_ib_63_3_accea_neg_5', 'evalRuleItaIbCond rule_ITA_63_3_ACCEA { facts := [.isEligibleChild, .tierIs11000, .tierIs5000], ageYears := 6 } = false'),
+    ('cond_ib_63_3_cce_pos_1', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = true'),
+    ('cond_ib_63_3_cce_pos_2', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 11, programHoursPerWeek := 10, programWeeks := 3 } = true'),
+    ('cond_ib_63_3_cce_pos_3', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsWorkBusinessOrResearch, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 11, programHoursPerWeek := 9, programWeeks := 2 } = true'),
+    ('cond_ib_63_3_cce_neg_1', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_3_cce_neg_2', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_3_cce_neg_3', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_3_cce_neg_4', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 11, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_3_cce_neg_5', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 2 } = false'),
+    ('cond_ib_63_3_cce_neg_6', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.isExcludedMedicalClothingTransportEducationOrBoardExpense, .providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_3_cce_neg_7', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsParentOrSupportingPerson, .providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_3_cce_neg_8', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsRelatedPersonUnder18, .providerIsResidentOfCanada, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_3_cce_neg_9', 'evalRuleItaIbCond rule_ITA_63_3_CCE { facts := [.providerIsResidentOfCanada, .providerIsS118DependantOfTaxpayerOrSupporting, .purposeIsQualifyingSchoolProgram, .servicesProvidedInCanadaForEligibleChild], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_3_elig_pos_1', 'evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.childIncomeLeS118_1_1F, .isDependentChildForSupport], ageYears := 15 } = true'),
+    ('cond_ib_63_3_elig_pos_2', 'evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.isChildOfTaxpayerOrSpouseClp, .isDependentWithMentalOrPhysicalInfirmity], ageYears := 16 } = true'),
+    ('cond_ib_63_3_elig_neg_1', 'evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.isChildOfTaxpayerOrSpouseClp], ageYears := 16 } = false'),
+    ('cond_ib_63_3_elig_neg_2', 'evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.isDependentChildForSupport], ageYears := 15 } = false'),
+    ('cond_ib_63_3_elig_neg_3', 'evalRuleItaIbCond rule_ITA_63_3_ELIG { facts := [.childIncomeLeS118_1_1F, .isDependentWithMentalOrPhysicalInfirmity], ageYears := 16 } = false'),
+    ('cond_ib_63_3_supp_pos_1', 'evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = true'),
+    ('cond_ib_63_3_supp_pos_2', 'evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.isParentOfChild, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = true'),
+    ('cond_ib_63_3_supp_pos_3', 'evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.isSpouseOrClpOfTaxpayer, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = true'),
+    ('cond_ib_63_3_supp_neg_1', 'evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd], days := 60 } = false'),
+    ('cond_ib_63_3_supp_neg_2', 'evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .personOtherThanTaxpayer, .residedWithTaxpayerDuringYear], days := 60 } = false'),
+    ('cond_ib_63_3_supp_neg_3', 'evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = false'),
+    ('cond_ib_63_3_supp_neg_4', 'evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 60 } = false'),
+    ('cond_ib_63_3_supp_neg_5', 'evalRuleItaIbCond rule_ITA_63_3_SUPP { facts := [.deductedS118ForChild, .personOtherThanTaxpayer, .residedWithTaxpayerAfterYearEnd, .residedWithTaxpayerDuringYear], days := 61 } = false'),
+    ('cond_ib_3_pos_1', 'evalRuleItaIbCond rule_ITA_3 { facts := [.computingPartIIncomeUnderS3] } = true'),
+    ('cond_ib_3_neg_1', 'evalRuleItaIbCond rule_ITA_3 {} = false'),
+    ('cond_ib_6_1a_pos_1', 'evalRuleItaIbCond rule_ITA_6_1A { facts := [.benefitReceivedOrEnjoyedInYear, .inCourseOfOrByVirtueOfEmployment] } = true'),
+    ('cond_ib_6_1a_neg_1', 'evalRuleItaIbCond rule_ITA_6_1A { facts := [.benefitReceivedOrEnjoyedInYear] } = false'),
+    ('cond_ib_6_1a_neg_2', 'evalRuleItaIbCond rule_ITA_6_1A { facts := [.inCourseOfOrByVirtueOfEmployment] } = false'),
+    ('cond_ib_6_1a_neg_3', 'evalRuleItaIbCond rule_ITA_6_1A { facts := [.benefitReceivedOrEnjoyedInYear, .derivedFromExceptedEmployerPlanOrCarveOut, .inCourseOfOrByVirtueOfEmployment] } = false'),
+    ('cond_ib_6_1b_pos_1', 'evalRuleItaIbCond rule_ITA_6_1B { facts := [.receivedAsAllowanceInYear] } = true'),
+    ('cond_ib_6_1b_neg_1', 'evalRuleItaIbCond rule_ITA_6_1B {} = false'),
+    ('cond_ib_6_1b_neg_2', 'evalRuleItaIbCond rule_ITA_6_1B { facts := [.isExceptedAllowanceS6_1bItoIx, .receivedAsAllowanceInYear] } = false'),
+    ('cond_ib_6_1e_pos_1', 'evalRuleItaIbCond rule_ITA_6_1E { facts := [.autoMadeAvailableByEmployerForEmployment] } = true'),
+    ('cond_ib_6_1e_neg_1', 'evalRuleItaIbCond rule_ITA_6_1E {} = false'),
+    ('cond_ib_6_1e1_pos_1', 'evalRuleItaIbCond rule_ITA_6_1E1 { facts := [.employerContributedToGroupSicknessOrAccidentPlan] } = true'),
+    ('cond_ib_6_1e1_neg_1', 'evalRuleItaIbCond rule_ITA_6_1E1 {} = false'),
+    ('cond_ib_6_1e1_neg_2', 'evalRuleItaIbCond rule_ITA_6_1E1 { facts := [.attributableToPara6_1fTaxableBenefits, .employerContributedToGroupSicknessOrAccidentPlan] } = false'),
+    ('cond_ib_6_1f_pos_1', 'evalRuleItaIbCond rule_ITA_6_1F { facts := [.fromListedEmployerContributedInsurancePlan, .periodicLossOfEmploymentIncomePaymentReceived] } = true'),
+    ('cond_ib_6_1f_neg_1', 'evalRuleItaIbCond rule_ITA_6_1F { facts := [.fromListedEmployerContributedInsurancePlan] } = false'),
+    ('cond_ib_6_1f_neg_2', 'evalRuleItaIbCond rule_ITA_6_1F { facts := [.periodicLossOfEmploymentIncomePaymentReceived] } = false'),
+    ('cond_ib_6_1g_pos_1', 'evalRuleItaIbCond rule_ITA_6_1G { facts := [.receivedOutOfOrOnDispositionOfEbp] } = true'),
+    ('cond_ib_6_1g_neg_1', 'evalRuleItaIbCond rule_ITA_6_1G {} = false'),
+    ('cond_ib_6_1g_neg_2', 'evalRuleItaIbCond rule_ITA_6_1G { facts := [.isExcludedEbpPortionS6_1gItoIv, .receivedOutOfOrOnDispositionOfEbp] } = false'),
+    ('cond_ib_6_1i_pos_1', 'evalRuleItaIbCond rule_ITA_6_1I { facts := [.receivedBenefitUnderSalaryDeferralArrangement] } = true'),
+    ('cond_ib_6_1i_neg_1', 'evalRuleItaIbCond rule_ITA_6_1I {} = false'),
+    ('cond_ib_6_1i_neg_2', 'evalRuleItaIbCond rule_ITA_6_1I { facts := [.receivedBenefitUnderSalaryDeferralArrangement, .receivedByOrFromSdaTrust] } = false'),
+    ('cond_ib_6_1j_pos_1', 'evalRuleItaIbCond rule_ITA_6_1J { facts := [.receivedAwardOrReimbursementForS8_1Amount] } = true'),
+    ('cond_ib_6_1j_neg_1', 'evalRuleItaIbCond rule_ITA_6_1J {} = false'),
+    ('cond_ib_6_1j_neg_2', 'evalRuleItaIbCond rule_ITA_6_1J { facts := [.otherwiseIncludedOrCountedInS8_1Claim, .receivedAwardOrReimbursementForS8_1Amount] } = false'),
+    ('cond_ib_6_1k_pos_1', 'evalRuleItaIbCond rule_ITA_6_1K { facts := [.employerPaysNonEmploymentAutoOperatingCosts, .s6_1eStandbyChargeDetermined], days := 45 } = true'),
+    ('cond_ib_6_1k_pos_2', 'evalRuleItaIbCond rule_ITA_6_1K { facts := [.autoOperatingCostsRepaidToPayor, .employerPaysNonEmploymentAutoOperatingCosts, .s6_1eStandbyChargeDetermined], days := 46 } = true'),
+    ('cond_ib_6_1k_neg_1', 'evalRuleItaIbCond rule_ITA_6_1K { facts := [.employerPaysNonEmploymentAutoOperatingCosts], days := 46 } = false'),
+    ('cond_ib_6_1k_neg_2', 'evalRuleItaIbCond rule_ITA_6_1K { facts := [.s6_1eStandbyChargeDetermined], days := 46 } = false'),
+    ('cond_ib_6_1k_neg_3', 'evalRuleItaIbCond rule_ITA_6_1K { facts := [.autoOperatingCostsRepaidToPayor, .employerPaysNonEmploymentAutoOperatingCosts, .s6_1eStandbyChargeDetermined], days := 45 } = false'),
+    ('cond_ib_6_1l_pos_1', 'evalRuleItaIbCond rule_ITA_6_1L { facts := [.isAutoOperatingBenefitInCourseOfEmployment] } = true'),
+    ('cond_ib_6_1l_neg_1', 'evalRuleItaIbCond rule_ITA_6_1L {} = false'),
+    ('cond_ib_6_1l_neg_2', 'evalRuleItaIbCond rule_ITA_6_1L { facts := [.isAutoOperatingBenefitInCourseOfEmployment, .s6_1kAppliesOrWouldApplyButForRepayment] } = false'),
+    ('cond_ib_6_2_pos_1', 'evalRuleItaIbCond rule_ITA_6_2 { facts := [.autoMadeAvailableByEmployerForEmployment] } = true'),
+    ('cond_ib_6_2_neg_1', 'evalRuleItaIbCond rule_ITA_6_2 {} = false'),
+    ('cond_ib_6_4_pos_1', 'evalRuleItaIbCond rule_ITA_6_4 { facts := [.lifeInsuredUnderGroupTermLifePolicyInYear] } = true'),
+    ('cond_ib_6_4_neg_1', 'evalRuleItaIbCond rule_ITA_6_4 {} = false'),
+    ('cond_ib_6_6_pos_1', 'evalRuleItaIbCond rule_ITA_6_6 { facts := [.meetsS6_6SpecialOrRemoteSiteConditions, .receivedBoardLodgingOrTransportAtSpecialOrRemoteSite] } = true'),
+    ('cond_ib_6_6_neg_1', 'evalRuleItaIbCond rule_ITA_6_6 { facts := [.meetsS6_6SpecialOrRemoteSiteConditions] } = false'),
+    ('cond_ib_6_6_neg_2', 'evalRuleItaIbCond rule_ITA_6_6 { facts := [.receivedBoardLodgingOrTransportAtSpecialOrRemoteSite] } = false'),
+    ('cond_ib_7_1_pos_1', 'evalRuleItaIbCond rule_ITA_7_1 { facts := [.employeeAcquiredSecuritiesUnderAgreement, .qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee] } = true'),
+    ('cond_ib_7_1_neg_1', 'evalRuleItaIbCond rule_ITA_7_1 { facts := [.employeeAcquiredSecuritiesUnderAgreement] } = false'),
+    ('cond_ib_7_1_neg_2', 'evalRuleItaIbCond rule_ITA_7_1 { facts := [.qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee] } = false'),
+    ('cond_ib_7_1_1_pos_1', 'evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.agreementMadeByCcpc, .employeeAtArmsLengthImmediatelyAfterAgreement, .shareOfCcpcOrNonArmsLengthCcpc], yyyymm := 197704 } = true'),
+    ('cond_ib_7_1_1_neg_1', 'evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.agreementMadeByCcpc, .employeeAtArmsLengthImmediatelyAfterAgreement], yyyymm := 197704 } = false'),
+    ('cond_ib_7_1_1_neg_2', 'evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.agreementMadeByCcpc, .shareOfCcpcOrNonArmsLengthCcpc], yyyymm := 197704 } = false'),
+    ('cond_ib_7_1_1_neg_3', 'evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.employeeAtArmsLengthImmediatelyAfterAgreement, .shareOfCcpcOrNonArmsLengthCcpc], yyyymm := 197704 } = false'),
+    ('cond_ib_7_1_1_neg_4', 'evalRuleItaIbCond rule_ITA_7_1_1 { facts := [.agreementMadeByCcpc, .employeeAtArmsLengthImmediatelyAfterAgreement, .shareOfCcpcOrNonArmsLengthCcpc], yyyymm := 197703 } = false'),
+    ('cond_ib_7_3_pos_1', 'evalRuleItaIbCond rule_ITA_7_3 { facts := [.qualifyingPersonAgreedToSellOrIssueSecuritiesToEmployee] } = true'),
+    ('cond_ib_7_3_neg_1', 'evalRuleItaIbCond rule_ITA_7_3 {} = false'),
+    ('cond_ib_7_5_pos_1', 'evalRuleItaIbCond rule_ITA_7_5 { facts := [.benefitNotReceivedByVirtueOfEmployment] } = true'),
+    ('cond_ib_7_5_neg_1', 'evalRuleItaIbCond rule_ITA_7_5 {} = false'),
+    ('cond_ib_8_1c_pos_1', 'evalRuleItaIbCond rule_ITA_8_1C { facts := [.holdsQualifyingClergyOrderOrMinisterRole] } = true'),
+    ('cond_ib_8_1c_neg_1', 'evalRuleItaIbCond rule_ITA_8_1C {} = false'),
+    ('cond_ib_8_1f_pos_1', 'evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .remuneratedByCommissionsOrSalesVolume, .requiredByContractToPayOwnExpenses] } = true'),
+    ('cond_ib_8_1f_neg_1', 'evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .remuneratedByCommissionsOrSalesVolume] } = false'),
+    ('cond_ib_8_1f_neg_2', 'evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayOwnExpenses] } = false'),
+    ('cond_ib_8_1f_neg_3', 'evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .remuneratedByCommissionsOrSalesVolume, .requiredByContractToPayOwnExpenses] } = false'),
+    ('cond_ib_8_1f_neg_4', 'evalRuleItaIbCond rule_ITA_8_1F { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .remuneratedByCommissionsOrSalesVolume, .requiredByContractToPayOwnExpenses] } = false'),
+    ('cond_ib_8_1f_neg_5', 'evalRuleItaIbCond rule_ITA_8_1F { facts := [.employedSellingPropertyOrNegotiatingContracts, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .receivedNonTaxableTravelAllowanceS6_1bV, .remuneratedByCommissionsOrSalesVolume, .requiredByContractToPayOwnExpenses] } = false'),
+    ('cond_ib_8_1h_pos_1', 'evalRuleItaIbCond rule_ITA_8_1H { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayTravelExpenses] } = true'),
+    ('cond_ib_8_1h_neg_1', 'evalRuleItaIbCond rule_ITA_8_1H { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace] } = false'),
+    ('cond_ib_8_1h_neg_2', 'evalRuleItaIbCond rule_ITA_8_1H { facts := [.requiredByContractToPayTravelExpenses] } = false'),
+    ('cond_ib_8_1h_neg_3', 'evalRuleItaIbCond rule_ITA_8_1H { facts := [.claimsDeductionUnderS8_1eFOrG, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayTravelExpenses] } = false'),
+    ('cond_ib_8_1h_neg_4', 'evalRuleItaIbCond rule_ITA_8_1H { facts := [.isMotorVehicleExpense, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayTravelExpenses] } = false'),
+    ('cond_ib_8_1h_neg_5', 'evalRuleItaIbCond rule_ITA_8_1H { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .receivedNonTaxableTravelAllowanceS6_1bVToVii, .requiredByContractToPayTravelExpenses] } = false'),
+    ('cond_ib_8_1h1_pos_1', 'evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayMotorVehicleExpenses] } = true'),
+    ('cond_ib_8_1h1_neg_1', 'evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace] } = false'),
+    ('cond_ib_8_1h1_neg_2', 'evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.requiredByContractToPayMotorVehicleExpenses] } = false'),
+    ('cond_ib_8_1h1_neg_3', 'evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.claimsDeductionUnderS8_1f, .ordinarilyRequiredDutiesAwayFromEmployerPlace, .requiredByContractToPayMotorVehicleExpenses] } = false'),
+    ('cond_ib_8_1h1_neg_4', 'evalRuleItaIbCond rule_ITA_8_1H1 { facts := [.ordinarilyRequiredDutiesAwayFromEmployerPlace, .receivedNonTaxableMotorVehicleAllowanceS6_1b, .requiredByContractToPayMotorVehicleExpenses] } = false'),
+    ('cond_ib_8_1i_pos_1', 'evalRuleItaIbCond rule_ITA_8_1I { facts := [.paidOrIncludedQualifyingS8_1iDuesOrExpenses] } = true'),
+    ('cond_ib_8_1i_neg_1', 'evalRuleItaIbCond rule_ITA_8_1I {} = false'),
+    ('cond_ib_8_1i_neg_2', 'evalRuleItaIbCond rule_ITA_8_1I { facts := [.paidOrIncludedQualifyingS8_1iDuesOrExpenses, .reimbursedOrEntitledToReimbursement] } = false'),
+    ('cond_ib_8_1j_pos_1', 'evalRuleItaIbCond rule_ITA_8_1J { facts := [.deductionAllowedUnderS8_1fHOrH1, .interestOnVehicleOrAircraftUsedInDuties] } = true'),
+    ('cond_ib_8_1j_neg_1', 'evalRuleItaIbCond rule_ITA_8_1J { facts := [.deductionAllowedUnderS8_1fHOrH1] } = false'),
+    ('cond_ib_8_1j_neg_2', 'evalRuleItaIbCond rule_ITA_8_1J { facts := [.interestOnVehicleOrAircraftUsedInDuties] } = false'),
+    ('cond_ib_8_1s_pos_1', 'evalRuleItaIbCond rule_ITA_8_1S { facts := [.employedAsTradespersonInYear] } = true'),
+    ('cond_ib_8_1s_neg_1', 'evalRuleItaIbCond rule_ITA_8_1S {} = false'),
+    ('cond_ib_8_1t_pos_1', 'evalRuleItaIbCond rule_ITA_8_1T { facts := [.isEligibleTradespersonS8_14] } = true'),
+    ('cond_ib_8_1t_neg_1', 'evalRuleItaIbCond rule_ITA_8_1T {} = false'),
+    ('cond_ib_8_10_pos_1', 'evalRuleItaIbCond rule_ITA_8_10 { facts := [.confirmationFiledWithReturn, .isDeductionUnderS8_1cFHh1OrIiiIii] } = true'),
+    ('cond_ib_8_10_pos_2', 'evalRuleItaIbCond rule_ITA_8_10 { facts := [.employerConfirmedInPrescribedForm, .isDeductionUnderS8_1cFHh1OrIiiIii] } = true'),
+    ('cond_ib_8_10_neg_1', 'evalRuleItaIbCond rule_ITA_8_10 {} = false'),
+    ('cond_ib_8_10_neg_2', 'evalRuleItaIbCond rule_ITA_8_10 { facts := [.confirmationFiledWithReturn, .employerConfirmedInPrescribedForm, .isDeductionUnderS8_1cFHh1OrIiiIii] } = false'),
+    ('cond_ib_8_13_pos_1', 'evalRuleItaIbCond rule_ITA_8_13 { facts := [.expenseForHomeWorkSpace, .workSpaceUsedExclusivelyForEmployment] } = true'),
+    ('cond_ib_8_13_pos_2', 'evalRuleItaIbCond rule_ITA_8_13 { facts := [.expenseForHomeWorkSpace, .workSpaceUsedRegularlyForMeetingCustomers] } = true'),
+    ('cond_ib_8_13_neg_1', 'evalRuleItaIbCond rule_ITA_8_13 {} = false'),
+    ('cond_ib_8_13_neg_2', 'evalRuleItaIbCond rule_ITA_8_13 { facts := [.expenseForHomeWorkSpace, .workSpaceIsPrincipalPlaceOfDuties] } = false'),
+    ('cond_ib_8_13_neg_3', 'evalRuleItaIbCond rule_ITA_8_13 { facts := [.expenseForHomeWorkSpace, .workSpaceUsedExclusivelyForEmployment, .workSpaceUsedRegularlyForMeetingCustomers] } = false'),
+    ('cond_ib_56_1a_pos_1', 'evalRuleItaIbCond rule_ITA_56_1A { facts := [.receivedListedPensionOrRetiringAllowanceS56_1a] } = true'),
+    ('cond_ib_56_1a_neg_1', 'evalRuleItaIbCond rule_ITA_56_1A {} = false'),
+    ('cond_ib_56_1b_pos_1', 'evalRuleItaIbCond rule_ITA_56_1B { facts := [.supportAmountReceivedWhileLivingSeparateAndApart], year := 1997 } = true'),
+    ('cond_ib_56_1b_neg_1', 'evalRuleItaIbCond rule_ITA_56_1B { year := 1997 } = false'),
+    ('cond_ib_56_1b_neg_2', 'evalRuleItaIbCond rule_ITA_56_1B { facts := [.supportAmountReceivedWhileLivingSeparateAndApart], year := 1996 } = false'),
+    ('cond_ib_56_1d_pos_1', 'evalRuleItaIbCond rule_ITA_56_1D { facts := [.receivedAnnuityPaymentInYear] } = true'),
+    ('cond_ib_56_1d_neg_1', 'evalRuleItaIbCond rule_ITA_56_1D {} = false'),
+    ('cond_ib_56_1d_neg_2', 'evalRuleItaIbCond rule_ITA_56_1D { facts := [.isExcludedAnnuityS56_1d, .receivedAnnuityPaymentInYear] } = false'),
+    ('cond_ib_56_1n_pos_1', 'evalRuleItaIbCond rule_ITA_56_1N { facts := [.receivedScholarshipFellowshipBursaryOrQualifyingPrize] } = true'),
+    ('cond_ib_56_1n_neg_1', 'evalRuleItaIbCond rule_ITA_56_1N {} = false'),
+    ('cond_ib_56_1n_neg_2', 'evalRuleItaIbCond rule_ITA_56_1N { facts := [.isExcludedS56_1qBusinessEmploymentOrPrescribedPrize, .receivedScholarshipFellowshipBursaryOrQualifyingPrize] } = false'),
+    ('cond_ib_56_1o_pos_1', 'evalRuleItaIbCond rule_ITA_56_1O { facts := [.receivedResearchGrantInYear] } = true'),
+    ('cond_ib_56_1o_neg_1', 'evalRuleItaIbCond rule_ITA_56_1O {} = false'),
+    ('cond_ib_56_1u_pos_1', 'evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedByTaxpayerInYear, .residedWithSpouseOrClpWhenReceived] } = true'),
+    ('cond_ib_56_1u_pos_2', 'evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedByTaxpayerInYear, .taxpayerIncomeLtSpouseIncome] } = true'),
+    ('cond_ib_56_1u_pos_3', 'evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedBySpouseOrClpInYear, .residedWithSpouseOrClpWhenReceived, .spouseIncomeLtTaxpayerIncome] } = true'),
+    ('cond_ib_56_1u_neg_1', 'evalRuleItaIbCond rule_ITA_56_1U { facts := [.receivedByTaxpayerInYear] } = false'),
+    ('cond_ib_56_1u_neg_2', 'evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .otherwiseRequiredIncludedInIncome, .receivedByTaxpayerInYear] } = false'),
+    ('cond_ib_56_1u_neg_3', 'evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedBySpouseOrClpInYear, .spouseIncomeLtTaxpayerIncome, .taxpayerIncomeLtSpouseIncome] } = false'),
+    ('cond_ib_56_1u_neg_4', 'evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedBySpouseOrClpInYear, .receivedByTaxpayerInYear, .residedWithSpouseOrClpWhenReceived, .taxpayerIncomeLtSpouseIncome] } = false'),
+    ('cond_ib_56_1u_neg_5', 'evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMeansNeedsOrIncomeTestedSocialAssistance, .receivedByTaxpayerInYear, .residedWithSpouseOrClpWhenReceived, .spouseIncomeLtTaxpayerIncome, .taxpayerIncomeLtSpouseIncome] } = false'),
+    ('cond_ib_56_1x_pos_1', 'evalRuleItaIbCond rule_ITA_56_1X { facts := [.receivedRcaAmountInRespectOfEmployment] } = true'),
+    ('cond_ib_56_1x_neg_1', 'evalRuleItaIbCond rule_ITA_56_1X {} = false'),
+    ('cond_ib_56_1x_neg_2', 'evalRuleItaIbCond rule_ITA_56_1X { facts := [.receivedRcaAmountInRespectOfEmployment, .requiredIncludedInOtherPersonIncomeS12_1n3] } = false'),
+    ('cond_ib_56_4_pos_1', 'evalRuleItaIbCond rule_ITA_56_4 { facts := [.alsoTransferredOrAssignedProperty, .amountWouldOtherwiseBeIncludedInIncome, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = true'),
+    ('cond_ib_56_4_pos_2', 'evalRuleItaIbCond rule_ITA_56_4 { facts := [.amountWouldOtherwiseBeIncludedInIncome, .incomeIsFromProperty, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = true'),
+    ('cond_ib_56_4_neg_1', 'evalRuleItaIbCond rule_ITA_56_4 { facts := [.amountWouldOtherwiseBeIncludedInIncome, .transferredRightToNonArmsLengthBeforeYearEnd] } = false'),
+    ('cond_ib_56_4_neg_2', 'evalRuleItaIbCond rule_ITA_56_4 { facts := [.relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = false'),
+    ('cond_ib_56_4_neg_3', 'evalRuleItaIbCond rule_ITA_56_4 { facts := [.alsoTransferredOrAssignedProperty, .amountWouldOtherwiseBeIncludedInIncome, .relatesToCanadianResidencePeriod] } = false'),
+    ('cond_ib_56_4_neg_4', 'evalRuleItaIbCond rule_ITA_56_4 { facts := [.amountWouldOtherwiseBeIncludedInIncome, .isCppOrProvincialPensionAssignment, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = false'),
+    ('cond_ib_56_4_neg_5', 'evalRuleItaIbCond rule_ITA_56_4 { facts := [.alsoTransferredOrAssignedProperty, .amountWouldOtherwiseBeIncludedInIncome, .incomeIsFromProperty, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = false'),
+    ('cond_ib_56_6_pos_1', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.designatedToTaxpayerUnderS56_6_1, .isUccbBenefitPaidUnderS4] } = true'),
+    ('cond_ib_56_6_pos_2', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.isUccbBenefitPaidUnderS4, .receivedByTaxpayerInYear] } = true'),
+    ('cond_ib_56_6_pos_3', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.hasCohabitingSpouseOrClpAtYearEnd, .isUccbBenefitPaidUnderS4, .receivedBySpouseOrClpInYear, .spouseIncomeGtTaxpayerIncome] } = true'),
+    ('cond_ib_56_6_pos_4', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.hasCohabitingSpouseOrClpAtYearEnd, .isUccbBenefitPaidUnderS4, .receivedByTaxpayerInYear, .spouseIncomeGeTaxpayerIncome] } = true'),
+    ('cond_ib_56_6_pos_5', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.isUccbBenefitPaidUnderS4, .receivedBySpouseOrClpInYear, .receivedByTaxpayerInYear, .spouseIncomeGeTaxpayerIncome, .spouseIncomeGtTaxpayerIncome] } = true'),
+    ('cond_ib_56_6_neg_1', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.designatedToTaxpayerUnderS56_6_1] } = false'),
+    ('cond_ib_56_6_neg_2', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.isUccbBenefitPaidUnderS4] } = false'),
+    ('cond_ib_56_6_neg_3', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.hasCohabitingSpouseOrClpAtYearEnd, .isUccbBenefitPaidUnderS4, .receivedBySpouseOrClpInYear, .spouseIncomeGeTaxpayerIncome] } = false'),
+    ('cond_ib_56_6_neg_4', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.hasCohabitingSpouseOrClpAtYearEnd, .isUccbBenefitPaidUnderS4, .receivedByTaxpayerInYear, .spouseIncomeGtTaxpayerIncome] } = false'),
+    ('cond_ib_56_6_neg_5', 'evalRuleItaIbCond rule_ITA_56_6 { facts := [.isUccbBenefitPaidUnderS4, .madeS56_6_1Designation, .receivedBySpouseOrClpInYear, .receivedByTaxpayerInYear, .spouseIncomeGeTaxpayerIncome, .spouseIncomeGtTaxpayerIncome] } = false'),
+    ('cond_ib_60_a_pos_1', 'evalRuleItaIbCond rule_ITA_60_A { facts := [.annuityPaymentIncludedUnderS56_1d] } = true'),
+    ('cond_ib_60_a_neg_1', 'evalRuleItaIbCond rule_ITA_60_A {} = false'),
+    ('cond_ib_60_b_pos_1', 'evalRuleItaIbCond rule_ITA_60_B { facts := [.supportAmountPaidWhileLivingSeparateAndApart], year := 1997 } = true'),
+    ('cond_ib_60_b_neg_1', 'evalRuleItaIbCond rule_ITA_60_B { year := 1997 } = false'),
+    ('cond_ib_60_b_neg_2', 'evalRuleItaIbCond rule_ITA_60_B { facts := [.supportAmountPaidWhileLivingSeparateAndApart], year := 1996 } = false'),
+    ('cond_ib_60_j_pos_1', 'evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isEligibleAmountUnderS60_01Or104_27Or147_10_2d, .paidToRppRrspOrRrif], days := 60 } = true'),
+    ('cond_ib_60_j_pos_2', 'evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isNonRppForeignServicePensionIncludedS56_1aI, .paidToRppRrspOrRrif], days := 60 } = true'),
+    ('cond_ib_60_j_neg_1', 'evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isEligibleAmountUnderS60_01Or104_27Or147_10_2d], days := 60 } = false'),
+    ('cond_ib_60_j_neg_2', 'evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .paidToRppRrspOrRrif], days := 60 } = false'),
+    ('cond_ib_60_j_neg_3', 'evalRuleItaIbCond rule_ITA_60_J { facts := [.isEligibleAmountUnderS60_01Or104_27Or147_10_2d, .paidToRppRrspOrRrif], days := 60 } = false'),
+    ('cond_ib_60_j_neg_4', 'evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isEligibleAmountUnderS60_01Or104_27Or147_10_2d, .paidToRppRrspOrRrif], days := 61 } = false'),
+    ('cond_ib_60_l_pos_1', 'evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount], days := 60 } = true'),
+    ('cond_ib_60_l_pos_2', 'evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount, .withinLongerMinisterAcceptedPeriod], days := 61 } = true'),
+    ('cond_ib_60_l_neg_1', 'evalRuleItaIbCond rule_ITA_60_L { days := 60 } = false'),
+    ('cond_ib_60_l_neg_2', 'evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount], days := 61 } = false'),
+    ('cond_ib_60_n_pos_1', 'evalRuleItaIbCond rule_ITA_60_N { facts := [.includedInIncomeAndNotDeductedInTaxableIncome, .paidListedBenefitRepaymentS60nInYear] } = true'),
+    ('cond_ib_60_n_neg_1', 'evalRuleItaIbCond rule_ITA_60_N { facts := [.includedInIncomeAndNotDeductedInTaxableIncome] } = false'),
+    ('cond_ib_60_n_neg_2', 'evalRuleItaIbCond rule_ITA_60_N { facts := [.paidListedBenefitRepaymentS60nInYear] } = false'),
+    ('cond_ib_60_n_neg_3', 'evalRuleItaIbCond rule_ITA_60_N { facts := [.includedInIncomeAndNotDeductedInTaxableIncome, .paidListedBenefitRepaymentS60nInYear, .repaymentUnderEiPartVIIOrCrbaS8] } = false'),
+    ('cond_ib_60_v1_pos_1', 'evalRuleItaIbCond rule_ITA_60_V1 { facts := [.eiPartVIIRepaymentPayableByApril30FollowingYear] } = true'),
+    ('cond_ib_60_v1_neg_1', 'evalRuleItaIbCond rule_ITA_60_V1 {} = false'),
+    ('cond_ib_60_v1_neg_2', 'evalRuleItaIbCond rule_ITA_60_V1 { facts := [.deductibleForPrecedingTaxationYear, .eiPartVIIRepaymentPayableByApril30FollowingYear] } = false'),
+    ('cond_ib_62_1_pos_1', 'evalRuleItaIbCond rule_ITA_62_1 { facts := [.paidMovingExpensesForEligibleRelocation, .reimbursementsAndAllowancesIncludedInIncome] } = true'),
+    ('cond_ib_62_1_neg_1', 'evalRuleItaIbCond rule_ITA_62_1 { facts := [.paidMovingExpensesForEligibleRelocation] } = false'),
+    ('cond_ib_62_1_neg_2', 'evalRuleItaIbCond rule_ITA_62_1 { facts := [.reimbursementsAndAllowancesIncludedInIncome] } = false'),
+    ('cond_ib_62_1_neg_3', 'evalRuleItaIbCond rule_ITA_62_1 { facts := [.deductibleForPrecedingTaxationYear, .paidMovingExpensesForEligibleRelocation, .reimbursementsAndAllowancesIncludedInIncome] } = false'),
+    ('cond_ib_62_1_neg_4', 'evalRuleItaIbCond rule_ITA_62_1 { facts := [.paidMovingExpensesForEligibleRelocation, .paidOnTaxpayersBehalfForEmployment, .reimbursementsAndAllowancesIncludedInIncome] } = false'),
+    ('cond_ib_63_1_pos_1', 'evalRuleItaIbCond rule_ITA_63_1 { facts := [.isChildCareExpenseForEligibleChildInYear, .prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = true'),
+    ('cond_ib_63_1_neg_1', 'evalRuleItaIbCond rule_ITA_63_1 { facts := [.isChildCareExpenseForEligibleChildInYear, .prescribedFormFiledWithReturn] } = false'),
+    ('cond_ib_63_1_neg_2', 'evalRuleItaIbCond rule_ITA_63_1 { facts := [.isChildCareExpenseForEligibleChildInYear, .provenByPayeeReceiptsWithIndividualSin] } = false'),
+    ('cond_ib_63_1_neg_3', 'evalRuleItaIbCond rule_ITA_63_1 { facts := [.prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = false'),
+    ('cond_ib_63_1_neg_4', 'evalRuleItaIbCond rule_ITA_63_1 { facts := [.entitledToNonTaxableReimbursementOrAssistance, .isChildCareExpenseForEligibleChildInYear, .prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = false'),
+    ('cond_ib_63_1_neg_5', 'evalRuleItaIbCond rule_ITA_63_1 { facts := [.includedInOtherIndividualS63_1Deduction, .isChildCareExpenseForEligibleChildInYear, .prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = false'),
+    ('cond_ib_63_1_neg_6', 'evalRuleItaIbCond rule_ITA_63_1 { facts := [.isChildCareExpenseForEligibleChildInYear, .isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4, .prescribedFormFiledWithReturn, .provenByPayeeReceiptsWithIndividualSin] } = false'),
+    ('cond_ib_63_2_pos_1', 'evalRuleItaIbCond rule_ITA_63_2 { facts := [.isEligibleChild, .taxpayerIncomeGtSupportingPersonIncome] } = true'),
+    ('cond_ib_63_2_neg_1', 'evalRuleItaIbCond rule_ITA_63_2 { facts := [.isEligibleChild] } = false'),
+    ('cond_ib_63_2_neg_2', 'evalRuleItaIbCond rule_ITA_63_2 { facts := [.taxpayerIncomeGtSupportingPersonIncome] } = false'),
+    ('cond_ib_63_2_2_pos_1', 'evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = true'),
+    ('cond_ib_63_2_2_pos_2', 'evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.hasSupportingPersonForYear, .prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram, .taxpayerIncomeGtSupportingPersonIncome], programHoursPerMonth := 11, programHoursPerWeek := 10, programWeeks := 3 } = true'),
+    ('cond_ib_63_2_2_neg_1', 'evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.prescribedFormFiledWithReturn], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_2_2_neg_2', 'evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_2_2_neg_3', 'evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 11, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_2_2_neg_4', 'evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 2 } = false'),
+    ('cond_ib_63_2_2_neg_5', 'evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.hasSupportingPersonForYear, .prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_2_2_neg_6', 'evalRuleItaIbCond rule_ITA_63_2_2 { facts := [.isExcludedSeparateReturnS70_2Or104_23Or128_2eOr150_4, .prescribedFormFiledWithReturn, .purposeIsQualifyingSchoolProgram], programHoursPerMonth := 12, programHoursPerWeek := 9, programWeeks := 3 } = false'),
+    ('cond_ib_63_4_pos_1', 'evalRuleItaIbCond rule_ITA_63_4 { facts := [.residesInCanadaNearUsBoundary, .servicesCloserByAccessibleRouteThanInCanada] } = true'),
+    ('cond_ib_63_4_neg_1', 'evalRuleItaIbCond rule_ITA_63_4 { facts := [.residesInCanadaNearUsBoundary] } = false'),
+    ('cond_ib_63_4_neg_2', 'evalRuleItaIbCond rule_ITA_63_4 { facts := [.servicesCloserByAccessibleRouteThanInCanada] } = false'),
+    ('cond_ib_63_4_neg_3', 'evalRuleItaIbCond rule_ITA_63_4 { facts := [.isBoardingSchoolOrCampOutsideCanada, .residesInCanadaNearUsBoundary, .servicesCloserByAccessibleRouteThanInCanada] } = false'),
+]
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -1141,7 +1392,11 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r["id"] in ITA_IB_COND:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    itaIbCond := some ({render_ita_ib_cond(ITA_IB_COND[r['id']])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1163,6 +1418,10 @@ def render(rules, labels, definition_ids, combos, path):
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     for name, stmt in INTERACTIONS:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append("theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaIbCond.isSome) = true := by decide")
+    for name, stmt in ITA_IB_COND_THEOREMS:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
@@ -1228,6 +1487,9 @@ def main():
         sys.exit(1)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, COMBOS, SLICE)
+    for r in rules:
+        if r["id"] in ITA_IB_COND:
+            r["itaIbCond"] = ITA_IB_COND[r["id"]]
     with open(EXPORT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
         f.write("\n")

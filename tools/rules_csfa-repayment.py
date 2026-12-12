@@ -763,6 +763,491 @@ DATA = [
     },
 ]
 
+
+def F(name):
+    return {"fact": name}
+
+
+def TERM(t):
+    return {"regTerm": t}
+
+
+def PROF(p):
+    return {"prof": p}
+
+
+def DATE_GE(d):
+    return {"dateGe": d}
+
+
+def DATE_LT(d):
+    return {"dateLt": d}
+
+
+def DATE_BETWEEN(lo, hi):
+    return {"dateBetween": [lo, hi]}
+
+
+def MONTHS_LE(n):
+    return {"monthsLe": n}
+
+
+def AND(*xs):
+    assert len(xs) >= 2
+    res = xs[0]
+    for x in xs[1:]:
+        res = {"and": [res, x]}
+    return res
+
+
+def OR(*xs):
+    assert len(xs) >= 2
+    res = xs[0]
+    for x in xs[1:]:
+        res = {"or": [res, x]}
+    return res
+
+
+def NOT(x):
+    return {"not": x}
+
+
+CSFA_REPAY_CONDS = {
+    "CSFA-D-MINISTER": AND(F("memberOfPrivyCouncilForCanada"), F("designatedByGovernorInCouncilAsMinister")),
+    "CSFA-D-LENDER": AND(OR(F("bankActFinancialInstitution"), F("otherCorporation")), F("partyToS5AgreementWithMinister")),
+    "CSFA-D-PRESCRIBED": OR(
+        AND(F("isFormOrFormInformation"), F("prescribedByMinister")),
+        AND(NOT(F("isFormOrFormInformation")), F("prescribedByRegulations")),
+    ),
+    "CSFA-D-BORROWER": AND(F("usedInCsfaAct"), TERM("borrower")),
+    "CSFA-D-STUDENT-LOAN": AND(F("usedInCsfaAct"), TERM("studentLoan")),
+    "CSFA-D-FT-STUDENT": AND(F("usedInCsfaAct"), TERM("fullTimeStudent")),
+    "CSFA-D-PT-STUDENT": AND(F("usedInCsfaAct"), TERM("partTimeStudent")),
+    "CSFA-D-LOAN-YEAR": AND(F("usedInCsfaAct"), TERM("loanYear")),
+    "CSFA-D-FAMILY-PHYSICIAN": AND(F("usedInCsfaAct"), TERM("familyPhysician")),
+    "CSFA-D-NURSE": AND(F("usedInCsfaAct"), TERM("nurse")),
+    "CSFA-D-NURSE-PRACTITIONER": AND(F("usedInCsfaAct"), TERM("nursePractitioner")),
+    "CSFA-D-ECE": AND(F("usedInCsfaAct"), TERM("earlyChildhoodEducator")),
+    "CSFA-D-DENTIST": AND(F("usedInCsfaAct"), TERM("dentist")),
+    "CSFA-D-DENTAL-HYGIENIST": AND(F("usedInCsfaAct"), TERM("dentalHygienist")),
+    "CSFA-D-PHARMACIST": AND(F("usedInCsfaAct"), TERM("pharmacist")),
+    "CSFA-D-MIDWIFE": AND(F("usedInCsfaAct"), TERM("midwife")),
+    "CSFA-D-TEACHER": AND(F("usedInCsfaAct"), TERM("teacher")),
+    "CSFA-D-SOCIAL-WORKER": AND(F("usedInCsfaAct"), TERM("socialWorker")),
+    "CSFA-D-PSYCHOLOGIST": AND(F("usedInCsfaAct"), TERM("psychologist")),
+    "CSFA-D-PSW": AND(F("usedInCsfaAct"), TERM("personalSupportWorker")),
+    "CSFA-D-PHYSIOTHERAPIST": AND(F("usedInCsfaAct"), TERM("physiotherapist")),
+    "CSFA-D-URRC": AND(F("usedInCsfaAct"), TERM("underservedRuralOrRemoteCommunity")),
+    "CSFA-2-3": AND(F("usedInCsfaAct"), F("loanYearBeforeS2InForce")),
+    "CSFA-7-1": AND(F("isBorrowerOnStudentLoan"), DATE_GE(20230401)),
+    "CSFA-7-1.1": AND(F("isBorrowerOnStudentLoan"), F("interestAccruedOnLoan"), DATE_LT(20230401)),
+    "CSFA-7-2": AND(
+        F("isBorrowerOnStudentLoan"),
+        OR(
+            F("inPeriodOfStudiesAsFtOrPtStudent"),
+            AND(
+                MONTHS_LE(6),
+                OR(
+                    AND(F("loanMadeToFullTimeStudent"), F("ceasedFullTimeStudent")),
+                    AND(F("loanMadeToPartTimeStudent"), F("ceasedAllStudiesFtAndPt")),
+                ),
+            ),
+        ),
+    ),
+    "CSFA-8-1": AND(
+        F("isBorrowerOnStudentLoan"),
+        F("loanPrescribedUnderS15_1_j"),
+        F("loanMadeToFullTimeStudent"),
+        OR(NOT(F("ceasedFullTimeStudent")), MONTHS_LE(7)),
+    ),
+    "CSFA-8-2": AND(
+        F("isBorrowerOnStudentLoan"),
+        F("loanMadeToPartTimeStudent"),
+        OR(NOT(F("ceasedAllStudiesFtAndPt")), MONTHS_LE(7)),
+    ),
+    "CSFA-9-1": AND(
+        OR(F("agreementWithLenderForInterest"), F("agreementWithProvinceForProvincialLoanInterest")),
+        F("borrowerReferredToInS15_1_k2Reg"),
+    ),
+    "CSFA-9-2": AND(NOT(F("s9_1AgreementExists")), F("borrowerReferredToInS15_1_k2Reg")),
+    "CSFA-9.1": AND(
+        F("isPrivacyActS3PersonalInfo"),
+        F("underControlOfPrivacyActGovInstitution"),
+        F("informationRequested"),
+        F("forS15_1_k1_k2_k3RegPurpose"),
+    ),
+    "CSFA-9.2-1": AND(
+        F("isBorrowerOnStudentLoan"),
+        F("meetsS9_2PrescribedConditions"),
+        F("beginsWorkInUnderservedRuralOrRemoteCommunity"),
+        OR(
+            PROF("familyPhysician"),
+            PROF("nurse"),
+            PROF("nursePractitioner"),
+            PROF("earlyChildhoodEducator"),
+            PROF("dentist"),
+            PROF("dentalHygienist"),
+            PROF("pharmacist"),
+            PROF("midwife"),
+            PROF("teacher"),
+            PROF("socialWorker"),
+            PROF("psychologist"),
+            PROF("personalSupportWorker"),
+            PROF("physiotherapist"),
+        ),
+    ),
+    "CSFA-9.2-2": AND(F("forgivenessGrantedUnderS9_2_1"), F("isPrescribedEffectiveDay")),
+    "CSFA-9.2-3": AND(F("forS9_2_1Purposes"), F("counterpartyIsLender"), F("agreementForPurchaseOfLendersStudentLoan")),
+    "CSFA-9.3-A": AND(F("isBorrowerOnStudentLoan"), F("loanPrescribedUnderS15_1_j"), DATE_BETWEEN(20200330, 20200930)),
+    "CSFA-9.3-B": AND(F("isBorrowerOnStudentLoan"), F("loanPrescribedUnderS15_1_j"), DATE_BETWEEN(20200330, 20200930)),
+    "CSFA-9.4": AND(F("isBorrowerOnStudentLoan"), DATE_BETWEEN(20210401, 20230331)),
+    "CSFA-20.1-1": AND(
+        F("isBorrowerOnStudentLoan"),
+        F("loanReferredToInFormerS7_1_a"),
+        F("ceasedFullTimeWithin6MonthsBeforeS325InForce"),
+        F("onOrAfterS325InForce"),
+        MONTHS_LE(6),
+    ),
+    "CSFA-20.1-2": AND(
+        F("isBorrowerOnStudentLoan"),
+        F("loanReferredToInFormerS7_1_b"),
+        F("ceasedAllStudiesWithin6MonthsBeforeS325InForce"),
+        F("onOrAfterS325InForce"),
+        MONTHS_LE(6),
+    ),
+}
+
+for _r in DATA:
+    if _r["id"] in CSFA_REPAY_CONDS:
+        _r["csfaRepayCond"] = CSFA_REPAY_CONDS[_r["id"]]
+
+
+def render_csfa_repay_cond(c):
+    if "fact" in c:
+        return f".hasFact .{c['fact']}"
+    if "regTerm" in c:
+        return f".hasRegTerm .{c['regTerm']}"
+    if "prof" in c:
+        return f".hasProfession .{c['prof']}"
+    if "dateGe" in c:
+        return f".dateOnOrAfter {c['dateGe']}"
+    if "dateLt" in c:
+        return f".dateBefore {c['dateLt']}"
+    if "dateBetween" in c:
+        lo, hi = c["dateBetween"]
+        return f".dateBetween {lo} {hi}"
+    if "monthsLe" in c:
+        return f".monthsAfterCessationAtMost {c['monthsLe']}"
+    if "and" in c:
+        a, b = c["and"]
+        return f".and ({render_csfa_repay_cond(a)}) ({render_csfa_repay_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f".or ({render_csfa_repay_cond(a)}) ({render_csfa_repay_cond(b)})"
+    if "not" in c:
+        return f".not ({render_csfa_repay_cond(c['not'])})"
+    raise ValueError(f"unknown csfaRepayCond {c}")
+
+
+def generate_lift_theorems():
+    reg_terms = [
+        ("CSFA-D-BORROWER", "borrower", "borrower"),
+        ("CSFA-D-STUDENT-LOAN", "student_loan", "studentLoan"),
+        ("CSFA-D-FT-STUDENT", "ft_student", "fullTimeStudent"),
+        ("CSFA-D-PT-STUDENT", "pt_student", "partTimeStudent"),
+        ("CSFA-D-LOAN-YEAR", "loan_year", "loanYear"),
+        ("CSFA-D-FAMILY-PHYSICIAN", "family_physician", "familyPhysician"),
+        ("CSFA-D-NURSE", "nurse", "nurse"),
+        ("CSFA-D-NURSE-PRACTITIONER", "nurse_practitioner", "nursePractitioner"),
+        ("CSFA-D-ECE", "ece", "earlyChildhoodEducator"),
+        ("CSFA-D-DENTIST", "dentist", "dentist"),
+        ("CSFA-D-DENTAL-HYGIENIST", "dental_hygienist", "dentalHygienist"),
+        ("CSFA-D-PHARMACIST", "pharmacist", "pharmacist"),
+        ("CSFA-D-MIDWIFE", "midwife", "midwife"),
+        ("CSFA-D-TEACHER", "teacher", "teacher"),
+        ("CSFA-D-SOCIAL-WORKER", "social_worker", "socialWorker"),
+        ("CSFA-D-PSYCHOLOGIST", "psychologist", "psychologist"),
+        ("CSFA-D-PSW", "psw", "personalSupportWorker"),
+        ("CSFA-D-PHYSIOTHERAPIST", "physiotherapist", "physiotherapist"),
+        ("CSFA-D-URRC", "urrc", "underservedRuralOrRemoteCommunity"),
+    ]
+    out = [
+        "",
+        "/-! ## Typed condition evaluation theorems (kernel-checked by decide) -/",
+        "",
+        "private def evalRuleCsfaRepayCond (r : Rule) (c : CsfaRepayCase) : Bool :=",
+        "  match r.csfaRepayCond with",
+        "  | some cond => evalCsfaRepayCond c cond",
+        "  | none => false",
+        "",
+        "/-- Every rule in `csfa-repayment` with non-empty prose `conditions` carries",
+        "    a typed `CsfaRepayCond` predicate (`0` conditional rules remaining as prose debt). -/",
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty || r.csfaRepayCond.isSome) = true := by",
+        "  decide",
+        "",
+        "-- 1. CSFA-D-MINISTER (s. 2(1))",
+        "theorem cond_csfar_d_minister_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_MINISTER { facts := [.memberOfPrivyCouncilForCanada, .designatedByGovernorInCouncilAsMinister] } = true := by decide",
+        "theorem cond_csfar_d_minister_not_privy_council_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_MINISTER { facts := [.designatedByGovernorInCouncilAsMinister] } = false := by decide",
+        "theorem cond_csfar_d_minister_not_designated_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_MINISTER { facts := [.memberOfPrivyCouncilForCanada] } = false := by decide",
+        "",
+        "-- 2. CSFA-D-LENDER (s. 2(1))",
+        "theorem cond_csfar_d_lender_bank_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_LENDER { facts := [.bankActFinancialInstitution, .partyToS5AgreementWithMinister] } = true := by decide",
+        "theorem cond_csfar_d_lender_other_corp_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_LENDER { facts := [.otherCorporation, .partyToS5AgreementWithMinister] } = true := by decide",
+        "theorem cond_csfar_d_lender_neither_entity_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_LENDER { facts := [.partyToS5AgreementWithMinister] } = false := by decide",
+        "theorem cond_csfar_d_lender_no_s5_agreement_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_LENDER { facts := [.bankActFinancialInstitution] } = false := by decide",
+        "",
+        "-- 3. CSFA-D-PRESCRIBED (s. 2(1))",
+        "theorem cond_csfar_d_prescribed_form_by_minister_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_PRESCRIBED { facts := [.isFormOrFormInformation, .prescribedByMinister] } = true := by decide",
+        "theorem cond_csfar_d_prescribed_other_by_regs_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_PRESCRIBED { facts := [.prescribedByRegulations] } = true := by decide",
+        "theorem cond_csfar_d_prescribed_form_by_regs_only_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_PRESCRIBED { facts := [.isFormOrFormInformation, .prescribedByRegulations] } = false := by decide",
+        "theorem cond_csfar_d_prescribed_other_by_minister_only_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_D_PRESCRIBED { facts := [.prescribedByMinister] } = false := by decide",
+        "",
+        "-- 4-22. s. 2(2) regulatory-pointer definitions (19 terms)",
+    ]
+    for rid, slug, ctor in reg_terms:
+        rvar = lean_name(rid)
+        out.append(f"theorem cond_csfar_d_{slug}_applies :")
+        out.append(f"    evalRuleCsfaRepayCond {rvar} {{ regTerm := .{ctor}, facts := [.usedInCsfaAct] }} = true := by decide")
+        out.append(f"theorem cond_csfar_d_{slug}_outside_act_fails :")
+        out.append(f"    evalRuleCsfaRepayCond {rvar} {{ regTerm := .{ctor}, facts := [] }} = false := by decide")
+        out.append(f"theorem cond_csfar_d_{slug}_wrong_term_fails :")
+        out.append(f"    evalRuleCsfaRepayCond {rvar} {{ regTerm := .otherTerm, facts := [.usedInCsfaAct] }} = false := by decide")
+    out += [
+        "",
+        "-- 23. CSFA-2-3 (s. 2(3))",
+        "theorem cond_csfar_2_3_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_2_3 { facts := [.usedInCsfaAct, .loanYearBeforeS2InForce] } = true := by decide",
+        "theorem cond_csfar_2_3_outside_act_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_2_3 { facts := [.loanYearBeforeS2InForce] } = false := by decide",
+        "theorem cond_csfar_2_3_after_s2_in_force_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_2_3 { facts := [.usedInCsfaAct] } = false := by decide",
+        "",
+        "-- 24. CSFA-7-1 (s. 7(1): permanent interest elimination beginning April 1, 2023)",
+        "theorem cond_csfar_7_1_on_20230401_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_1 { yyyymmdd := 20230401, facts := [.isBorrowerOnStudentLoan] } = true := by decide",
+        "theorem cond_csfar_7_1_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_1 { yyyymmdd := 20230401, facts := [] } = false := by decide",
+        "theorem cond_csfar_7_1_on_20230331_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_1 { yyyymmdd := 20230331, facts := [.isBorrowerOnStudentLoan] } = false := by decide",
+        "",
+        "-- 25. CSFA-7-1.1 (s. 7(1.1): saving for interest accrued before April 1, 2023)",
+        "theorem cond_csfar_7_1_1_on_20230331_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_1_d1 { yyyymmdd := 20230331, facts := [.isBorrowerOnStudentLoan, .interestAccruedOnLoan] } = true := by decide",
+        "theorem cond_csfar_7_1_1_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_1_d1 { yyyymmdd := 20230331, facts := [.interestAccruedOnLoan] } = false := by decide",
+        "theorem cond_csfar_7_1_1_no_accrued_interest_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_1_d1 { yyyymmdd := 20230331, facts := [.isBorrowerOnStudentLoan] } = false := by decide",
+        "theorem cond_csfar_7_1_1_on_20230401_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_1_d1 { yyyymmdd := 20230401, facts := [.isBorrowerOnStudentLoan, .interestAccruedOnLoan] } = false := by decide",
+        "theorem cond_csfar_7_1_1_zero_date_guard_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_1_d1 { yyyymmdd := 0, facts := [.isBorrowerOnStudentLoan, .interestAccruedOnLoan] } = false := by decide",
+        "",
+        "-- 26. CSFA-7-2 (s. 7(2): no fees during study or 6 months after cessation)",
+        "theorem cond_csfar_7_2_in_studies_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 99, facts := [.isBorrowerOnStudentLoan, .inPeriodOfStudiesAsFtOrPtStudent] } = true := by decide",
+        "theorem cond_csfar_7_2_ft_6m_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .loanMadeToFullTimeStudent, .ceasedFullTimeStudent] } = true := by decide",
+        "theorem cond_csfar_7_2_pt_6m_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .loanMadeToPartTimeStudent, .ceasedAllStudiesFtAndPt] } = true := by decide",
+        "theorem cond_csfar_7_2_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 0, facts := [.inPeriodOfStudiesAsFtOrPtStudent] } = false := by decide",
+        "theorem cond_csfar_7_2_ft_7m_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 7, facts := [.isBorrowerOnStudentLoan, .loanMadeToFullTimeStudent, .ceasedFullTimeStudent] } = false := by decide",
+        "theorem cond_csfar_7_2_ft_not_ceased_without_in_studies_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 3, facts := [.isBorrowerOnStudentLoan, .loanMadeToFullTimeStudent] } = false := by decide",
+        "theorem cond_csfar_7_2_ceased_ft_without_ft_loan_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 3, facts := [.isBorrowerOnStudentLoan, .ceasedFullTimeStudent] } = false := by decide",
+        "theorem cond_csfar_7_2_pt_not_ceased_all_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 3, facts := [.isBorrowerOnStudentLoan, .loanMadeToPartTimeStudent] } = false := by decide",
+        "theorem cond_csfar_7_2_ceased_all_without_pt_loan_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_7_2 { monthsAfterCessation := 3, facts := [.isBorrowerOnStudentLoan, .ceasedAllStudiesFtAndPt] } = false := by decide",
+        "",
+        "-- 27. CSFA-8-1 (s. 8(1): payment deferred for FT student until 7th month after ceasing FT)",
+        "theorem cond_csfar_8_1_still_ft_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_1 { monthsAfterCessation := 99, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j, .loanMadeToFullTimeStudent] } = true := by decide",
+        "theorem cond_csfar_8_1_ceased_7m_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_1 { monthsAfterCessation := 7, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j, .loanMadeToFullTimeStudent, .ceasedFullTimeStudent] } = true := by decide",
+        "theorem cond_csfar_8_1_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_1 { monthsAfterCessation := 7, facts := [.loanPrescribedUnderS15_1_j, .loanMadeToFullTimeStudent, .ceasedFullTimeStudent] } = false := by decide",
+        "theorem cond_csfar_8_1_not_prescribed_s15_1_j_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_1 { monthsAfterCessation := 7, facts := [.isBorrowerOnStudentLoan, .loanMadeToFullTimeStudent, .ceasedFullTimeStudent] } = false := by decide",
+        "theorem cond_csfar_8_1_not_ft_loan_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_1 { monthsAfterCessation := 7, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j, .ceasedFullTimeStudent] } = false := by decide",
+        "theorem cond_csfar_8_1_ceased_8m_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_1 { monthsAfterCessation := 8, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j, .loanMadeToFullTimeStudent, .ceasedFullTimeStudent] } = false := by decide",
+        "",
+        "-- 28. CSFA-8-2 (s. 8(2): payment deferred for PT student until 7th month after ceasing all studies)",
+        "theorem cond_csfar_8_2_still_studying_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_2 { monthsAfterCessation := 99, facts := [.isBorrowerOnStudentLoan, .loanMadeToPartTimeStudent] } = true := by decide",
+        "theorem cond_csfar_8_2_ceased_7m_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_2 { monthsAfterCessation := 7, facts := [.isBorrowerOnStudentLoan, .loanMadeToPartTimeStudent, .ceasedAllStudiesFtAndPt] } = true := by decide",
+        "theorem cond_csfar_8_2_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_2 { monthsAfterCessation := 7, facts := [.loanMadeToPartTimeStudent, .ceasedAllStudiesFtAndPt] } = false := by decide",
+        "theorem cond_csfar_8_2_not_pt_loan_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_2 { monthsAfterCessation := 7, facts := [.isBorrowerOnStudentLoan, .ceasedAllStudiesFtAndPt] } = false := by decide",
+        "theorem cond_csfar_8_2_ceased_8m_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_8_2 { monthsAfterCessation := 8, facts := [.isBorrowerOnStudentLoan, .loanMadeToPartTimeStudent, .ceasedAllStudiesFtAndPt] } = false := by decide",
+        "",
+        "-- 29. CSFA-9-1 (s. 9(1): agreement with lender or province for s. 15(1)(k.2) borrowers)",
+        "theorem cond_csfar_9_1_lender_agreement_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_1 { facts := [.agreementWithLenderForInterest, .borrowerReferredToInS15_1_k2Reg] } = true := by decide",
+        "theorem cond_csfar_9_1_province_agreement_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_1 { facts := [.agreementWithProvinceForProvincialLoanInterest, .borrowerReferredToInS15_1_k2Reg] } = true := by decide",
+        "theorem cond_csfar_9_1_no_agreement_subject_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_1 { facts := [.borrowerReferredToInS15_1_k2Reg] } = false := by decide",
+        "theorem cond_csfar_9_1_not_k2_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_1 { facts := [.agreementWithLenderForInterest] } = false := by decide",
+        "",
+        "-- 30. CSFA-9-2 (s. 9(2): Minister payment absent s. 9(1) agreement)",
+        "theorem cond_csfar_9_2_no_agreement_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_2 { facts := [.borrowerReferredToInS15_1_k2Reg] } = true := by decide",
+        "theorem cond_csfar_9_2_agreement_exists_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_2 { facts := [.s9_1AgreementExists, .borrowerReferredToInS15_1_k2Reg] } = false := by decide",
+        "theorem cond_csfar_9_2_not_k2_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_2 { facts := [] } = false := by decide",
+        "",
+        "-- 31. CSFA-9.1 (s. 9.1: Privacy Act personal information access)",
+        "theorem cond_csfar_9_d1_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d1 { facts := [.isPrivacyActS3PersonalInfo, .underControlOfPrivacyActGovInstitution, .informationRequested, .forS15_1_k1_k2_k3RegPurpose] } = true := by decide",
+        "theorem cond_csfar_9_d1_not_personal_info_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d1 { facts := [.underControlOfPrivacyActGovInstitution, .informationRequested, .forS15_1_k1_k2_k3RegPurpose] } = false := by decide",
+        "theorem cond_csfar_9_d1_not_gov_institution_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d1 { facts := [.isPrivacyActS3PersonalInfo, .informationRequested, .forS15_1_k1_k2_k3RegPurpose] } = false := by decide",
+        "theorem cond_csfar_9_d1_not_requested_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d1 { facts := [.isPrivacyActS3PersonalInfo, .underControlOfPrivacyActGovInstitution, .forS15_1_k1_k2_k3RegPurpose] } = false := by decide",
+        "theorem cond_csfar_9_d1_wrong_purpose_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d1 { facts := [.isPrivacyActS3PersonalInfo, .underControlOfPrivacyActGovInstitution, .informationRequested] } = false := by decide",
+        "",
+        "-- 32. CSFA-9.2-1 (s. 9.2(1): rural/remote forgiveness across all 13 designated professions)",
+    ]
+    for slug, ctor in [
+        ("family_physician", "familyPhysician"),
+        ("nurse", "nurse"),
+        ("nurse_practitioner", "nursePractitioner"),
+        ("ece", "earlyChildhoodEducator"),
+        ("dentist", "dentist"),
+        ("dental_hygienist", "dentalHygienist"),
+        ("pharmacist", "pharmacist"),
+        ("midwife", "midwife"),
+        ("teacher", "teacher"),
+        ("social_worker", "socialWorker"),
+        ("psychologist", "psychologist"),
+        ("psw", "personalSupportWorker"),
+        ("physiotherapist", "physiotherapist"),
+    ]:
+        out.append(f"theorem cond_csfar_9_d2_1_{slug}_applies :")
+        out.append(f"    evalRuleCsfaRepayCond rule_CSFA_9_d2_1 {{ profession := .{ctor}, facts := [.isBorrowerOnStudentLoan, .meetsS9_2PrescribedConditions, .beginsWorkInUnderservedRuralOrRemoteCommunity] }} = true := by decide")
+    out += [
+        "theorem cond_csfar_9_d2_1_other_profession_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_1 { profession := .otherProfession, facts := [.isBorrowerOnStudentLoan, .meetsS9_2PrescribedConditions, .beginsWorkInUnderservedRuralOrRemoteCommunity] } = false := by decide",
+        "theorem cond_csfar_9_d2_1_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_1 { profession := .familyPhysician, facts := [.meetsS9_2PrescribedConditions, .beginsWorkInUnderservedRuralOrRemoteCommunity] } = false := by decide",
+        "theorem cond_csfar_9_d2_1_missing_prescribed_conds_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_1 { profession := .familyPhysician, facts := [.isBorrowerOnStudentLoan, .beginsWorkInUnderservedRuralOrRemoteCommunity] } = false := by decide",
+        "theorem cond_csfar_9_d2_1_not_underserved_community_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_1 { profession := .familyPhysician, facts := [.isBorrowerOnStudentLoan, .meetsS9_2PrescribedConditions] } = false := by decide",
+        "",
+        "-- 33. CSFA-9.2-2 (s. 9.2(2): forgiveness effective date)",
+        "theorem cond_csfar_9_d2_2_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_2 { facts := [.forgivenessGrantedUnderS9_2_1, .isPrescribedEffectiveDay] } = true := by decide",
+        "theorem cond_csfar_9_d2_2_not_granted_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_2 { facts := [.isPrescribedEffectiveDay] } = false := by decide",
+        "theorem cond_csfar_9_d2_2_not_prescribed_day_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_2 { facts := [.forgivenessGrantedUnderS9_2_1] } = false := by decide",
+        "",
+        "-- 34. CSFA-9.2-3 (s. 9.2(3): loan purchase agreement with lender)",
+        "theorem cond_csfar_9_d2_3_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_3 { facts := [.forS9_2_1Purposes, .counterpartyIsLender, .agreementForPurchaseOfLendersStudentLoan] } = true := by decide",
+        "theorem cond_csfar_9_d2_3_wrong_purpose_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_3 { facts := [.counterpartyIsLender, .agreementForPurchaseOfLendersStudentLoan] } = false := by decide",
+        "theorem cond_csfar_9_d2_3_not_lender_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_3 { facts := [.forS9_2_1Purposes, .agreementForPurchaseOfLendersStudentLoan] } = false := by decide",
+        "theorem cond_csfar_9_d2_3_not_loan_purchase_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d2_3 { facts := [.forS9_2_1Purposes, .counterpartyIsLender] } = false := by decide",
+        "",
+        "-- 35. CSFA-9.3-A (s. 9.3(a): COVID-19 interest suspension Mar 30 - Sep 30, 2020)",
+        "theorem cond_csfar_9_d3_a_start_20200330_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_A { yyyymmdd := 20200330, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j] } = true := by decide",
+        "theorem cond_csfar_9_d3_a_end_20200930_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_A { yyyymmdd := 20200930, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j] } = true := by decide",
+        "theorem cond_csfar_9_d3_a_before_20200329_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_A { yyyymmdd := 20200329, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j] } = false := by decide",
+        "theorem cond_csfar_9_d3_a_after_20201001_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_A { yyyymmdd := 20201001, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j] } = false := by decide",
+        "theorem cond_csfar_9_d3_a_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_A { yyyymmdd := 20200601, facts := [.loanPrescribedUnderS15_1_j] } = false := by decide",
+        "theorem cond_csfar_9_d3_a_not_prescribed_s15_1_j_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_A { yyyymmdd := 20200601, facts := [.isBorrowerOnStudentLoan] } = false := by decide",
+        "",
+        "-- 36. CSFA-9.3-B (s. 9.3(b): COVID-19 payment deferral Mar 30 - Sep 30, 2020)",
+        "theorem cond_csfar_9_d3_b_start_20200330_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_B { yyyymmdd := 20200330, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j] } = true := by decide",
+        "theorem cond_csfar_9_d3_b_end_20200930_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_B { yyyymmdd := 20200930, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j] } = true := by decide",
+        "theorem cond_csfar_9_d3_b_before_20200329_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_B { yyyymmdd := 20200329, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j] } = false := by decide",
+        "theorem cond_csfar_9_d3_b_after_20201001_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_B { yyyymmdd := 20201001, facts := [.isBorrowerOnStudentLoan, .loanPrescribedUnderS15_1_j] } = false := by decide",
+        "theorem cond_csfar_9_d3_b_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_B { yyyymmdd := 20200601, facts := [.loanPrescribedUnderS15_1_j] } = false := by decide",
+        "theorem cond_csfar_9_d3_b_not_prescribed_s15_1_j_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d3_B { yyyymmdd := 20200601, facts := [.isBorrowerOnStudentLoan] } = false := by decide",
+        "",
+        "-- 37. CSFA-9.4 (s. 9.4: interest suspension Apr 1, 2021 - Mar 31, 2023)",
+        "theorem cond_csfar_9_d4_start_20210401_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d4 { yyyymmdd := 20210401, facts := [.isBorrowerOnStudentLoan] } = true := by decide",
+        "theorem cond_csfar_9_d4_end_20230331_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d4 { yyyymmdd := 20230331, facts := [.isBorrowerOnStudentLoan] } = true := by decide",
+        "theorem cond_csfar_9_d4_before_20210331_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d4 { yyyymmdd := 20210331, facts := [.isBorrowerOnStudentLoan] } = false := by decide",
+        "theorem cond_csfar_9_d4_after_20230401_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d4 { yyyymmdd := 20230401, facts := [.isBorrowerOnStudentLoan] } = false := by decide",
+        "theorem cond_csfar_9_d4_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_9_d4 { yyyymmdd := 20220601, facts := [] } = false := by decide",
+        "",
+        "-- 38. CSFA-20.1-1 (s. 20.1(1): transitional 6-month FT interest-free grace period)",
+        "theorem cond_csfar_20_d1_1_at_6m_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_1 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .loanReferredToInFormerS7_1_a, .ceasedFullTimeWithin6MonthsBeforeS325InForce, .onOrAfterS325InForce] } = true := by decide",
+        "theorem cond_csfar_20_d1_1_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_1 { monthsAfterCessation := 6, facts := [.loanReferredToInFormerS7_1_a, .ceasedFullTimeWithin6MonthsBeforeS325InForce, .onOrAfterS325InForce] } = false := by decide",
+        "theorem cond_csfar_20_d1_1_not_former_7_1_a_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_1 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .ceasedFullTimeWithin6MonthsBeforeS325InForce, .onOrAfterS325InForce] } = false := by decide",
+        "theorem cond_csfar_20_d1_1_not_ceased_within_6m_before_in_force_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_1 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .loanReferredToInFormerS7_1_a, .onOrAfterS325InForce] } = false := by decide",
+        "theorem cond_csfar_20_d1_1_before_s325_in_force_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_1 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .loanReferredToInFormerS7_1_a, .ceasedFullTimeWithin6MonthsBeforeS325InForce] } = false := by decide",
+        "theorem cond_csfar_20_d1_1_at_7m_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_1 { monthsAfterCessation := 7, facts := [.isBorrowerOnStudentLoan, .loanReferredToInFormerS7_1_a, .ceasedFullTimeWithin6MonthsBeforeS325InForce, .onOrAfterS325InForce] } = false := by decide",
+        "",
+        "-- 39. CSFA-20.1-2 (s. 20.1(2): transitional 6-month PT interest-free grace period)",
+        "theorem cond_csfar_20_d1_2_at_6m_applies :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_2 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .loanReferredToInFormerS7_1_b, .ceasedAllStudiesWithin6MonthsBeforeS325InForce, .onOrAfterS325InForce] } = true := by decide",
+        "theorem cond_csfar_20_d1_2_not_borrower_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_2 { monthsAfterCessation := 6, facts := [.loanReferredToInFormerS7_1_b, .ceasedAllStudiesWithin6MonthsBeforeS325InForce, .onOrAfterS325InForce] } = false := by decide",
+        "theorem cond_csfar_20_d1_2_not_former_7_1_b_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_2 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .ceasedAllStudiesWithin6MonthsBeforeS325InForce, .onOrAfterS325InForce] } = false := by decide",
+        "theorem cond_csfar_20_d1_2_not_ceased_within_6m_before_in_force_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_2 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .loanReferredToInFormerS7_1_b, .onOrAfterS325InForce] } = false := by decide",
+        "theorem cond_csfar_20_d1_2_before_s325_in_force_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_2 { monthsAfterCessation := 6, facts := [.isBorrowerOnStudentLoan, .loanReferredToInFormerS7_1_b, .ceasedAllStudiesWithin6MonthsBeforeS325InForce] } = false := by decide",
+        "theorem cond_csfar_20_d1_2_at_7m_fails :",
+        "    evalRuleCsfaRepayCond rule_CSFA_20_d1_2 { monthsAfterCessation := 7, facts := [.isBorrowerOnStudentLoan, .loanReferredToInFormerS7_1_b, .ceasedAllStudiesWithin6MonthsBeforeS325InForce, .onOrAfterS325InForce] } = false := by decide",
+        "",
+    ]
+    return out
+
 KINDS = {"duty", "prohibition", "permission", "power", "definition",
          "penalty", "exemption", "applicationGate", "saving"}
 OKINDS = {"subjectTo", "notwithstanding", "forGreaterCertainty",
@@ -855,7 +1340,11 @@ def render(rules, labels, definition_ids, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("csfaRepayCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    csfaRepayCond := some ({render_csfa_repay_cond(r['csfaRepayCond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -871,6 +1360,7 @@ def render(rules, labels, definition_ids, path):
     lines.append("theorem def_links_resolve : defLinksResolve "
                  "definitionIds rules = true := by decide")
     lines.append("")
+    lines.extend(generate_lift_theorems())
     lines.append("end CaLaw.Rules.CsfaRepayment")
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:

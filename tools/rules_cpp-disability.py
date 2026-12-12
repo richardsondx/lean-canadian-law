@@ -10,9 +10,16 @@ Block id: cpp-disability (docs/rules-blocks.json). Claim issue #115.
 Statement hash: stmt-207a56b5.
 
 Design Plan v2 (docs/design-plan.md) notice:
-- Stage: prose-encoded.
-- Marked debt: prose conditions are carried in the `conditions` field until
-  this block is lifted to typed `Cond` predicates under Stage 4a/7.
+- Stage: logic-lifted for the first slice in Lift claim #804
+  (statement hash stmt-207a56b5). Ten rules carry a `benefitCond`.
+- Shared vocabulary: `BenefitClaimant` / `BenefitFact` / `BenefitCond` /
+  `Rule.benefitCond` match the unmerged cpp-retirement proposal (claim #798,
+  PR #801) and are extended only by new constructors. PR #801 has not merged,
+  so this lift carries that vocabulary in CaLaw/Rules.lean rather than a
+  second benefits type.
+- Marked debt, kept as prose in `conditions`: CPP-44-1-DIS, CPP-44-2-1,
+  CPP-44-2-2 and CPP-70p1-1 (12 prose condition entries). The other 12 rules
+  already have `conditions: []`.
 
 Depends on & cross-block division:
 - `cpp-contributions` (merged on `main`): reuses YMPE, Year's Basic Exemption,
@@ -152,27 +159,60 @@ DATA = [
         "disability pension shall be paid to a contributor under age 65 to "
         "whom no retirement pension is payable, who is disabled and meets "
         "(i) the minimum qualifying period (MQP), (ii) the late-application "
-        "pathway, or (iii) the s. 55/55.1 credit-split savings pathway; (e) a "
-        "disabled contributor's child's benefit shall be paid to each child "
-        "of a disabled contributor (s. 42(1), named gap) meeting (i) MQP, "
-        "(ii) late-application, or (iii) s. 55/55.1 credit-split pathway; "
-        "and (h) a post-retirement disability benefit shall be paid to a "
-        "disabled retirement-pension beneficiary under age 65 meeting "
-        "(i) the s. 44(4) MQP ending after 2018, (ii) late-application, or "
-        "(iii) s. 55/55.1 credit-split pathway. Paras. (a), (c), (d), (f), "
-        "(g) and ss. 55/55.1 belong to sibling blocks (partial coverage; "
-        "prose conditions marked debt).",
+        "test (disability pension would have been payable at the deemed "
+        "disability date under CPP-42-2 had the application for a disability "
+        "pension been received earlier), or (iii) the s. 55/55.1 credit-split "
+        "savings test (disability pension would have been payable at that "
+        "deemed disability date had the s. 55 or 55.1 division of unadjusted "
+        "pensionable earnings not occurred); (e) a disabled contributor's "
+        "child's benefit shall be paid to each child of a disabled "
+        "contributor (s. 42(1), named gap) meeting (i) MQP, (ii) the "
+        "late-application test (either disability benefit named in (e) — a "
+        "disability pension or post-retirement disability benefit — would "
+        "have been payable at the deemed disability date under CPP-42-2 had "
+        "the applicable application been received earlier), or (iii) the "
+        "s. 55/55.1 credit-split savings test (either such disability benefit "
+        "would have been payable at that deemed disability date had the "
+        "s. 55 or 55.1 earnings division not occurred); and (h) a "
+        "post-retirement disability benefit shall be paid to a disabled "
+        "retirement-pension beneficiary under age 65 meeting (i) the s. 44(4) "
+        "MQP ending after 2018, (ii) the late-application test "
+        "(post-retirement disability benefit would have been payable at the "
+        "deemed disability date under CPP-42-2 had the application for a "
+        "post-retirement disability benefit been received earlier), or (iii) "
+        "the s. 55/55.1 credit-split savings test (post-retirement disability "
+        "benefit would have been payable at that deemed disability date had "
+        "the s. 55 or 55.1 earnings division not occurred). Paras. (a), (c), "
+        "(d), (f), (g) and ss. 55/55.1 belong to sibling blocks (partial "
+        "coverage; prose conditions marked debt).",
         [
             "Subject to Part II (including application and approval under "
             "s. 60(1), cpp-retirement)",
             "For (b): contributor is under age 65, no retirement pension is "
             "payable, disabled under s. 42(2), and satisfies (i) MQP, (ii) "
-            "late-application, or (iii) s. 55/55.1 credit-split pathway",
+            "late-application hypothetical test (disability pension would have "
+            "been payable at the CPP-42-2 deemed disability date had the "
+            "application been received earlier), or (iii) s. 55/55.1 "
+            "credit-split hypothetical test (disability pension would have "
+            "been payable at that deemed disability date had the s. 55 or "
+            "55.1 division of unadjusted pensionable earnings not occurred)",
             "For (e): child of a disabled contributor satisfying (i) MQP, "
-            "(ii) late-application, or (iii) s. 55/55.1 pathway",
+            "(ii) late-application hypothetical test (either disability "
+            "benefit named in (e) would have been payable at the CPP-42-2 "
+            "deemed disability date had the applicable application been "
+            "received earlier), or (iii) s. 55/55.1 credit-split hypothetical "
+            "test (either such disability benefit would have been payable at "
+            "that deemed disability date had the s. 55 or 55.1 earnings "
+            "division not occurred)",
             "For (h): beneficiary of a retirement pension under age 65, "
             "disabled under s. 42(2), satisfying (i) s. 44(4) MQP ending "
-            "after 2018, (ii) late-application, or (iii) s. 55/55.1 pathway",
+            "after 2018, (ii) late-application hypothetical test "
+            "(post-retirement disability benefit would have been payable at "
+            "the CPP-42-2 deemed disability date had the application been "
+            "received earlier), or (iii) s. 55/55.1 credit-split hypothetical "
+            "test (post-retirement disability benefit would have been payable "
+            "at that deemed disability date had the s. 55 or 55.1 earnings "
+            "division not occurred)",
         ],
         "Subject to this Part, (a) a retirement pension shall be paid to a "
         "contributor who has reached sixty years of age; (b) a disability "
@@ -508,8 +548,9 @@ DATA = [
         "the Act",
         "Disability contributory period (for s. 56(4)): starts the later of "
         "Jan 1, 1966 and age 18, ends with the month determined disabled "
-        "under s. 44(1)(b), excluding prior disability months (para. (c)) and "
-        "post-1977 child-rearing months (para. (d), partial coverage).",
+        "under s. 44(1)(b), excluding prior disability months (para. (c)) and, "
+        "for benefits payable for any month after December 1977, family-allowance "
+        "child-rearing months in low-earnings years (para. (d), partial coverage).",
         [],
         "For the purposes of subsection (4), the contributory period of a "
         "contributor is the period (a) commencing January 1, 1966 or when he "
@@ -994,6 +1035,317 @@ EDGE_KINDS = {
 }
 
 
+# Lift claim #804. Each value is a BenefitCond tree. Prose `conditions` stay.
+# `paymentApproved` from PR #801 is the s. 60(1) general approval gate. These
+# three approvals name three different benefits, so they are new constructors
+# rather than that one fact. `ageAtLeast` / `ageBelow` are the PR #801
+# comparisons and are reused for the age-65 and under-18 tests.
+LIFTED_IDS = (
+    "CPP-56-4",
+    "CPP-59-2",
+    "CPP-69",
+    "CPP-70-2",
+    "CPP-70-3",
+    "CPP-70p01",
+    "CPP-70p1-2",
+    "CPP-74-1",
+    "CPP-74-2",
+    "CPP-75-1",
+)
+PROSE_DEBT_IDS = (
+    "CPP-44-1-DIS",
+    "CPP-44-2-1",
+    "CPP-44-2-2",
+    "CPP-70p1-1",
+)
+
+# Facts from PR #801, then the cpp-disability constructors, in Lean order.
+BENEFIT_FACTS = {
+    "isContributor",
+    "benefitPayable",
+    "isFormerDisabilityRecipient",
+    "divisionApprovedUnder55Or55_1",
+    "divisionReducesRetirementPension",
+    "divisionIncreasesAlreadyPayablePension",
+    "divisionAfterAge65BeforeCommencement",
+    "commencesInMonthOfAge65",
+    "ministerOfFinanceRecommends",
+    "wasFamilyAllowanceRecipient",
+    "earningsBelowAverageMonthly",
+    "preservesBasicContributoryMonths",
+    "applicationMade",
+    "paymentApproved",
+    "isDeathBenefit",
+    "deceasedEntitledPriorToDeath",
+    "appliedByEstateOrEligibleRepresentative",
+    "isEstateApplicant",
+    "cancellationRequestedInPrescribedMannerAndTime",
+    "disabilityPensionCeasedByReversal",
+    "disabilityPensionCeasedByRecovery",
+    "ministerAllowedLongerPeriod",
+    "appliedForRetirementPension",
+    "inPartTimeAttendanceAtSchoolOrUniversity",
+    "isChildOfContributor",
+    "disabilityPensionPaymentApproved",
+    "disabilityPensionCeasedByReachingAge65",
+    "commencedReceivingRetirementPensionCppOrProvincial",
+    "section66_1OrSimilarProvincialCancellationApplies",
+    "postRetirementDisabilityBenefitPaymentApproved",
+    "requestsReinstatementUnder70_1",
+    "applicationOnBehalfOfDisabledContributorsChild",
+    "disabledContributorsChildBenefitPaymentApproved",
+    "disabledContributorsChildBenefitPayable",
+    "applicantIsDisabledContributorsChild",
+    "applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable",
+}
+
+CLAIMANT_FIELDS = {
+    "ageYears",
+    "commencementYear",
+    "benefitPayableYear",
+    "currentYear",
+    "monthsAfterDeath",
+    "daysAfterNotice",
+    "includedProvinces",
+    "consentingProvinces",
+    "includedPopulation",
+    "consentingPopulation",
+    "deemedDisabledYear",
+} | BENEFIT_FACTS
+
+BENEFIT_CONDS = {
+    # s. 56(4): deemed disabled after December 31, 1997, i.e. year >= 1998.
+    # Year 0 is unset and fails. s. 56(4.1) (deemed disabled in 1997) is
+    # already outside this block and is not lifted here.
+    "CPP-56-4": {"deemedDisabledYearAtLeast": 1998},
+    # s. 59(2) incorporates s. 42(1) "dependent child" (b)(ii): a child of the
+    # contributor, 18 or older and under 25, in part-time attendance.
+    # The regulation's definition of school or university stays inside the
+    # attendance fact. Paragraph (b)'s age chapeau is in the Act.
+    "CPP-59-2": {"and": [
+        {"and": [
+            {"fact": "isChildOfContributor"},
+            {"and": [
+                {"ageAtLeast": 18},
+                {"ageBelow": 25},
+            ]},
+        ]},
+        {"fact": "inPartTimeAttendanceAtSchoolOrUniversity"},
+    ]},
+    "CPP-69": {"fact": "disabilityPensionPaymentApproved"},
+    # s. 70(2): ceases by reason of reaching 65 (s. 70(1)(c)), not merely
+    # being 65 after some other cessation.
+    "CPP-70-2": {"and": [
+        {"fact": "disabilityPensionCeasedByReachingAge65"},
+        {"ageAtLeast": 65},
+    ]},
+    # s. 70(3): ineligible once a CPP or provincial retirement pension has
+    # commenced, unless s. 66.1 or a substantially similar provincial
+    # cancellation provision applies.
+    "CPP-70-3": {"and": [
+        {"fact": "commencedReceivingRetirementPensionCppOrProvincial"},
+        {"not": {"fact": "section66_1OrSimilarProvincialCancellationApplies"}},
+    ]},
+    "CPP-70p01": {"fact": "postRetirementDisabilityBenefitPaymentApproved"},
+    "CPP-70p1-2": {"fact": "requestsReinstatementUnder70_1"},
+    # s. 74(1) child limb: an application on behalf of a disabled contributor's
+    # child, made by the child or by a person or agency to whom the benefit
+    # would be payable under Part II if approved. A stranger's application
+    # does not satisfy the section. The orphan limb stays with
+    # cpp-survivor-death. Second reading of the first slice sustained this
+    # standing disjunction; the prose condition string is unchanged.
+    "CPP-74-1": {"and": [
+        {"fact": "applicationOnBehalfOfDisabledContributorsChild"},
+        {"or": [
+            {"fact": "applicantIsDisabledContributorsChild"},
+            {"fact": "applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable"},
+        ]},
+    ]},
+    "CPP-74-2": {"fact": "disabledContributorsChildBenefitPaymentApproved"},
+    # s. 75(1) child limb: the child's benefit is payable and the child has
+    # not reached 18. The orphan limb stays with cpp-survivor-death.
+    "CPP-75-1": {"and": [
+        {"fact": "disabledContributorsChildBenefitPayable"},
+        {"ageBelow": 18},
+    ]},
+}
+
+# (name, fields). Unset fields keep the BenefitClaimant defaults.
+BENEFIT_CLAIMANTS = [
+    ("cpp_dis_56_1998", {"deemedDisabledYear": 1998}),
+    ("cpp_dis_56_1997", {"deemedDisabledYear": 1997}),
+    ("cpp_dis_56_unset", {}),
+    ("cpp_dis_59_age18_part", {
+        "isChildOfContributor": True,
+        "ageYears": 18,
+        "inPartTimeAttendanceAtSchoolOrUniversity": True,
+    }),
+    ("cpp_dis_59_age17_part", {
+        "isChildOfContributor": True,
+        "ageYears": 17,
+        "inPartTimeAttendanceAtSchoolOrUniversity": True,
+    }),
+    ("cpp_dis_59_age24_part", {
+        "isChildOfContributor": True,
+        "ageYears": 24,
+        "inPartTimeAttendanceAtSchoolOrUniversity": True,
+    }),
+    ("cpp_dis_59_age25_part", {
+        "isChildOfContributor": True,
+        "ageYears": 25,
+        "inPartTimeAttendanceAtSchoolOrUniversity": True,
+    }),
+    ("cpp_dis_59_age18_not_part", {
+        "isChildOfContributor": True,
+        "ageYears": 18,
+    }),
+    ("cpp_dis_59_not_child", {
+        "ageYears": 18,
+        "inPartTimeAttendanceAtSchoolOrUniversity": True,
+    }),
+    ("cpp_dis_69_approved", {"disabilityPensionPaymentApproved": True}),
+    ("cpp_dis_69_unapproved", {}),
+    ("cpp_dis_70_2_age65", {
+        "disabilityPensionCeasedByReachingAge65": True,
+        "ageYears": 65,
+    }),
+    ("cpp_dis_70_2_age64", {
+        "disabilityPensionCeasedByReachingAge65": True,
+        "ageYears": 64,
+    }),
+    ("cpp_dis_70_2_age66", {
+        "disabilityPensionCeasedByReachingAge65": True,
+        "ageYears": 66,
+    }),
+    ("cpp_dis_70_2_age65_recovery", {
+        "disabilityPensionCeasedByRecovery": True,
+        "ageYears": 65,
+    }),
+    ("cpp_dis_70_3_bar", {
+        "commencedReceivingRetirementPensionCppOrProvincial": True,
+    }),
+    ("cpp_dis_70_3_s66_1", {
+        "commencedReceivingRetirementPensionCppOrProvincial": True,
+        "section66_1OrSimilarProvincialCancellationApplies": True,
+    }),
+    ("cpp_dis_70_3_no_retirement", {}),
+    ("cpp_dis_70p01_approved", {
+        "postRetirementDisabilityBenefitPaymentApproved": True,
+    }),
+    ("cpp_dis_70p01_unapproved", {}),
+    ("cpp_dis_70p1_2_requested", {"requestsReinstatementUnder70_1": True}),
+    ("cpp_dis_70p1_2_none", {}),
+    ("cpp_dis_74_1_by_child", {
+        "applicationOnBehalfOfDisabledContributorsChild": True,
+        "applicantIsDisabledContributorsChild": True,
+    }),
+    ("cpp_dis_74_1_by_payee", {
+        "applicationOnBehalfOfDisabledContributorsChild": True,
+        "applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable": True,
+    }),
+    ("cpp_dis_74_1_stranger", {
+        "applicationOnBehalfOfDisabledContributorsChild": True,
+    }),
+    ("cpp_dis_74_1_no_application", {
+        "applicantIsDisabledContributorsChild": True,
+    }),
+    ("cpp_dis_74_2_approved", {
+        "disabledContributorsChildBenefitPaymentApproved": True,
+    }),
+    ("cpp_dis_74_2_unapproved", {}),
+    ("cpp_dis_75_age17", {
+        "disabledContributorsChildBenefitPayable": True,
+        "ageYears": 17,
+    }),
+    ("cpp_dis_75_age18", {
+        "disabledContributorsChildBenefitPayable": True,
+        "ageYears": 18,
+    }),
+    ("cpp_dis_75_age17_not_payable", {"ageYears": 17}),
+]
+
+# (theorem, claimant, rule id, expected). Both directions, and the
+# age-65 / under-18 / 18-and-under-25 boundaries on their own.
+BENEFIT_CASES = [
+    ("cond_cpp_56_4_1998", "cpp_dis_56_1998", "CPP-56-4", True),
+    ("cond_cpp_56_4_1997", "cpp_dis_56_1997", "CPP-56-4", False),
+    ("cond_cpp_56_4_unset", "cpp_dis_56_unset", "CPP-56-4", False),
+    ("cond_cpp_59_2_age18_part", "cpp_dis_59_age18_part", "CPP-59-2", True),
+    ("cond_cpp_59_2_age17_part", "cpp_dis_59_age17_part", "CPP-59-2", False),
+    ("cond_cpp_59_2_age24_part", "cpp_dis_59_age24_part", "CPP-59-2", True),
+    ("cond_cpp_59_2_age25_part", "cpp_dis_59_age25_part", "CPP-59-2", False),
+    ("cond_cpp_59_2_age18_not_part", "cpp_dis_59_age18_not_part", "CPP-59-2", False),
+    ("cond_cpp_59_2_not_child", "cpp_dis_59_not_child", "CPP-59-2", False),
+    ("cond_cpp_69_approved", "cpp_dis_69_approved", "CPP-69", True),
+    ("cond_cpp_69_unapproved", "cpp_dis_69_unapproved", "CPP-69", False),
+    ("cond_cpp_70_2_age65", "cpp_dis_70_2_age65", "CPP-70-2", True),
+    ("cond_cpp_70_2_age64", "cpp_dis_70_2_age64", "CPP-70-2", False),
+    ("cond_cpp_70_2_age66", "cpp_dis_70_2_age66", "CPP-70-2", True),
+    ("cond_cpp_70_2_age65_recovery", "cpp_dis_70_2_age65_recovery", "CPP-70-2", False),
+    ("cond_cpp_70_3_bar", "cpp_dis_70_3_bar", "CPP-70-3", True),
+    ("cond_cpp_70_3_s66_1", "cpp_dis_70_3_s66_1", "CPP-70-3", False),
+    ("cond_cpp_70_3_no_retirement", "cpp_dis_70_3_no_retirement", "CPP-70-3", False),
+    ("cond_cpp_70p01_approved", "cpp_dis_70p01_approved", "CPP-70p01", True),
+    ("cond_cpp_70p01_unapproved", "cpp_dis_70p01_unapproved", "CPP-70p01", False),
+    ("cond_cpp_70p1_2_requested", "cpp_dis_70p1_2_requested", "CPP-70p1-2", True),
+    ("cond_cpp_70p1_2_none", "cpp_dis_70p1_2_none", "CPP-70p1-2", False),
+    ("cond_cpp_74_1_by_child", "cpp_dis_74_1_by_child", "CPP-74-1", True),
+    ("cond_cpp_74_1_by_payee", "cpp_dis_74_1_by_payee", "CPP-74-1", True),
+    ("cond_cpp_74_1_stranger", "cpp_dis_74_1_stranger", "CPP-74-1", False),
+    ("cond_cpp_74_1_no_application", "cpp_dis_74_1_no_application", "CPP-74-1", False),
+    ("cond_cpp_74_2_approved", "cpp_dis_74_2_approved", "CPP-74-2", True),
+    ("cond_cpp_74_2_unapproved", "cpp_dis_74_2_unapproved", "CPP-74-2", False),
+    ("cond_cpp_75_1_age17", "cpp_dis_75_age17", "CPP-75-1", True),
+    ("cond_cpp_75_1_age18", "cpp_dis_75_age18", "CPP-75-1", False),
+    ("cond_cpp_75_1_age17_not_payable", "cpp_dis_75_age17_not_payable", "CPP-75-1", False),
+]
+
+
+def check_benefit_cond(c, rid):
+    assert isinstance(c, dict) and len(c) == 1, f"{rid}: benefitCond node {c!r}"
+    (k, v), = c.items()
+    if k == "fact":
+        assert v in BENEFIT_FACTS, f"{rid}: unknown benefit fact {v!r}"
+    elif k in ("ageAtLeast", "ageBelow", "deemedDisabledYearAtLeast"):
+        assert isinstance(v, int) and not isinstance(v, bool) and v >= 0, (
+            f"{rid}: bad {k} bound {v!r}"
+        )
+    elif k in ("and", "or"):
+        assert isinstance(v, list) and len(v) == 2, f"{rid}: {k} needs two parts"
+        check_benefit_cond(v[0], rid)
+        check_benefit_cond(v[1], rid)
+    elif k == "not":
+        check_benefit_cond(v, rid)
+    else:
+        raise AssertionError(f"{rid}: unknown benefitCond node {k!r}")
+
+
+def render_benefit_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"BenefitCond.fact .{v}"
+    if k in ("ageAtLeast", "ageBelow", "deemedDisabledYearAtLeast"):
+        return f"BenefitCond.{k} {v}"
+    if k in ("and", "or"):
+        return f"BenefitCond.{k} ({render_benefit_cond(v[0])}) ({render_benefit_cond(v[1])})"
+    if k == "not":
+        return f"BenefitCond.not ({render_benefit_cond(v)})"
+    raise ValueError(f"unknown benefitCond node {k!r}")
+
+
+def render_claimant(name, fields):
+    parts = []
+    for k, v in fields.items():
+        assert k in CLAIMANT_FIELDS, f"{name}: unknown claimant field {k}"
+        if isinstance(v, bool):
+            parts.append(f"{k} := {'true' if v else 'false'}")
+        elif isinstance(v, int) and not isinstance(v, bool):
+            parts.append(f"{k} := {v}")
+        else:
+            raise AssertionError(f"{name}: bad field value {k}={v!r}")
+    return f"def {name} : BenefitClaimant := {{ {', '.join(parts)} }}"
+
+
 def norm_text(s):
     s = s.replace("\u2019", "'").replace("\u2018", "'")
     s = s.replace("\u201c", '"').replace("\u201d", '"')
@@ -1051,6 +1403,39 @@ def check():
         for dl in r["defLinks"]:
             assert dl in ids, f"{r['id']}: defLink {dl} not in block ids"
 
+    assert set(BENEFIT_CONDS) == set(LIFTED_IDS), "lifted benefitCond set drifted from the claim"
+    lifted_entries = sum(len(r["conditions"]) for r in DATA if r["id"] in LIFTED_IDS)
+    debt_entries = sum(len(r["conditions"]) for r in DATA if r["id"] in PROSE_DEBT_IDS)
+    assert lifted_entries == 11, f"expected 11 lifted prose entries, got {lifted_entries}"
+    assert debt_entries == 12, f"expected 12 prose-debt entries, got {debt_entries}"
+    for r in DATA:
+        if r["id"] in LIFTED_IDS:
+            assert r["conditions"], f"{r['id']}: lifted rule must keep its prose conditions"
+        if r["id"] in PROSE_DEBT_IDS:
+            assert r["id"] not in BENEFIT_CONDS
+    for rid, cond in BENEFIT_CONDS.items():
+        assert rid in ids, f"benefitCond on unknown rule {rid}"
+        check_benefit_cond(cond, rid)
+    claimant_names = set()
+    for name, fields in BENEFIT_CLAIMANTS:
+        assert name not in claimant_names, f"duplicate claimant {name}"
+        claimant_names.add(name)
+        for k in fields:
+            assert k in CLAIMANT_FIELDS, f"{name}: unknown claimant field {k}"
+    case_names = set()
+    covered = set()
+    for th, cl, rid, exp in BENEFIT_CASES:
+        assert th not in case_names, f"duplicate cond theorem {th}"
+        case_names.add(th)
+        assert cl in claimant_names, f"{th}: unknown claimant {cl}"
+        assert rid in BENEFIT_CONDS, f"{th}: rule {rid} is not lifted"
+        assert exp in (True, False)
+        covered.add(rid)
+    assert covered == set(LIFTED_IDS), "a lifted rule has no decide case"
+    for rid in LIFTED_IDS:
+        ways = {exp for _, _, r, exp in BENEFIT_CASES if r == rid}
+        assert ways == {True, False}, f"{rid}: decide cases must hold both ways"
+
     total_edges = sum(len(r["overrides"]) for r in DATA)
     enc_edges = sum(1 for r in DATA for e in r["overrides"] if e["targetEncoded"])
     unenc_edges = total_edges - enc_edges
@@ -1058,7 +1443,8 @@ def check():
     print(
         f"C-8 disability benefits regime: {len(DATA)} rules, {total_edges} override "
         f"edges ({enc_edges} encoded, {unenc_edges} unencoded), {total_defs} "
-        f"definition links, rendered CppDisability.lean"
+        f"definition links, {len(BENEFIT_CONDS)} lifted benefit conditions "
+        f"({len(BENEFIT_CASES)} benefitCond cases), rendered CppDisability.lean"
     )
     print("all quote, override-words, section, defLink and formula checks pass")
 
@@ -1133,6 +1519,9 @@ def render_rule(r):
     if r["defLinks"]:
         dls = ", ".join(lean_str(d) for d in r["defLinks"])
         lines.append(f"  defLinks := [{dls}]")
+    cond = BENEFIT_CONDS.get(r["id"])
+    if cond is not None:
+        lines.append(f"  benefitCond := some ({render_benefit_cond(cond)})")
     lines.append("}")
     return "\n".join(lines)
 
@@ -1223,6 +1612,13 @@ def render_lean():
   Block: cpp-disability (Canada Pension Plan, C-8: Part II disability
   benefits ss. 42(2), 44, 56, 59, 59.2, 69-70.1, 74-76).
   Claim issue #115. Statement hash: stmt-207a56b5.
+
+  Lift claim #804, first slice: CPP-56-4, CPP-59-2, CPP-69, CPP-70-2,
+  CPP-70-3, CPP-70p01, CPP-70p1-2, CPP-74-1, CPP-74-2 and CPP-75-1 carry
+  a benefitCond. Prose conditions stay. CPP-44-1-DIS, CPP-44-2-1,
+  CPP-44-2-2 and CPP-70p1-1 stay prose debt (12 entries).
+  One BenefitClaimant is one scenario. ageYears is the contributor or
+  beneficiary on ss. 70(2) and 70(3), and the child on ss. 59(2) and 75(1).
 -/
 import CaLaw.Rules
 
@@ -1263,15 +1659,40 @@ def definitionIds : List String := [{def_list}]
             f"{lean_str(tgt)} .{ekind} = true := by decide"
         )
     closing_str = "\n".join(closing) + "\n"
+    cond_lines = [
+        "/-! ## Lifted benefit-condition checks (Lift: cpp-disability #804, kernel-checked by decide) -/",
+        "",
+        "def benefitCondHolds (r : Rule) (c : BenefitClaimant) : Bool :=",
+        "  match r.benefitCond with",
+        "  | some cond => evalBenefitCond c cond",
+        "  | none => false",
+        "",
+    ]
+    for name, fields in BENEFIT_CLAIMANTS:
+        cond_lines.append(render_claimant(name, fields))
+        cond_lines.append("")
+    for th, cl, rid, exp in BENEFIT_CASES:
+        cond_lines.append(
+            f"theorem {th} : benefitCondHolds {lean_id(rid)} {cl} = "
+            f"{'true' if exp else 'false'} := by decide"
+        )
+    cond_str = "\n".join(cond_lines) + "\n"
     footer = "\nend CaLaw.Rules.CppDisability\n"
-    out = header + "\n\n".join(blocks) + "\n\n" + all_list + "\n" + closing_str + GOLDEN_LEAN + footer
+    out = header + "\n\n".join(blocks) + "\n\n" + all_list + "\n" + closing_str + GOLDEN_LEAN + cond_str + footer
     with open(SLICE, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
 
 
 def write_json():
+    exported = []
+    for r in DATA:
+        row = dict(r)
+        cond = BENEFIT_CONDS.get(r["id"])
+        if cond is not None:
+            row["benefitCond"] = cond
+        exported.append(row)
     with open(JSON_OUT, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(DATA, f, indent=2, ensure_ascii=False)
+        json.dump(exported, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 

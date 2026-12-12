@@ -1,0 +1,7909 @@
+{
+  "block": "cpp-contributions",
+  "act": "Canada Pension Plan (C-8)",
+  "statementHash": "stmt-0774fcfb",
+  "date": "2026-12-11",
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual judge run (Google Gemini judging a non-Gemini block, matching the cross-family-judge layer already established in docs/rules-blocks.json).",
+  "who": "lawyer agent, four independent blind bilingual (EN/FR) sittings (rules 1-58, 59-116, 117-174, and 175-231), Google Gemini (contributed run, djennings016)",
+  "sourceVersion": "Canada Pension Plan (C-8), Justice Canada XML snapshot 855cdfc (lims:pit-date 2024-12-17, current-date 2026-10-19), English and French",
+  "layer0_2": {
+    "blockChecker": "C-8 cpp-contributions: 231 rules (126 definitions), 69 override edges (24 resolved inside the block, 45 marked unencoded), 24 combination theorems; all quote, override-words and section checks pass",
+    "comparators": "26 formula rules, 2 unaccounted items (EN/FR C1 on CPP-34-3 amount 40)",
+    "kernel": "lake build CaLaw clean"
+  },
+  "summary": {
+    "rulesJudged": 231,
+    "fieldsJudged": 1848,
+    "rulesAllOk": 174,
+    "tally": {
+      "ok": 1784,
+      "wrong": 12,
+      "missing": 41,
+      "contestable": 11
+    },
+    "byField": {
+      "kind": {
+        "ok": 230,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 229,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 222,
+        "wrong": 4,
+        "missing": 2,
+        "contestable": 3
+      },
+      "conditions": {
+        "ok": 229,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 227,
+        "wrong": 1,
+        "missing": 3,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 231,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 206,
+        "wrong": 4,
+        "missing": 15,
+        "contestable": 6
+      },
+      "defLinks": {
+        "ok": 210,
+        "wrong": 2,
+        "missing": 19,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualAgree": 228,
+    "bilingualDivergeEscalate": 3
+  },
+  "escalations": [
+    "CPP-27.2-1: EN limits mandatory notification of Minister of ESD to s. 27 ruling appeals, whereas FR requires notification 'dans les cas visés aux articles 27 ou 27.1'.",
+    "CPP-30-5: One-day boundary divergence: EN deems contribution zero if return not filed 'before the day that is four years after' (<), whereas FR uses 'au plus tard quatre ans après' (<=).",
+    "CPP-38-4.1: FR opens with 'Malgré toutes autres dispositions de la présente loi' (explicit notwithstanding clause), completely absent from EN.",
+    "CPP-23-4 / s. 23(4.1): live in-scope subsection 23(4.1) (prescribed security interest carve-out) silently dropped from slice.",
+    "CPP-25-7 / ss. 25(8)-(10): three live in-scope subsections omitted as rules and noted only as a gap inside CPP-25-7."
+  ],
+  "notChecked": [
+    "case law: outside the packet by design",
+    "guidance divergence: CRA / ESDC administrative guidance was not consulted",
+    "provisions outside the closure: CPP Parts II-III (cpp-retirement, cpp-disability, cpp-survivor-death, cpp-adjustments-admin), CPP Regulations, Québec Pension Plan, and external statutes (Income Tax Act, BIA, CCAA, Statistics Act)",
+    "versions after the pinned date (lims:pit-date 2024-12-17)"
+  ],
+  "verdicts": [
+    {
+      "id": "CPP-2-ADDLMAXPE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-BALANCEDUE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-BASECONTRIB",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-BASICEX",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-CONTRIBUTION",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-CONTRIBRATE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-CONTRIBUTOR",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-CSW",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-CSE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-DEDUCT",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-EMPLOYEE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-EMPLOYER",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-EMPLOYMENT",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-EXCEPTEDEMP",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-FIRSTADDCONTRIB",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-MAXCONTRIB",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-MAXPE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-PENSIONABLEEMP",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-PRESCRIBED",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-REPRESENTATIVE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-SECONDADDCONTRIB",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-SE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-SWB",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-SWF",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-SWS",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-YAMPE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-YBE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-YMPE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-YEAR",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-2",
+      "provision": "2(2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Exception clause excludes 10 provisions (13(1)(c), 13(1)(e), 13(1.2)(c), 17(c), 17.1(c), 19(c), 19(d), 44(3)(a), 70, 72(a)(iii)), but only one exception edge targeting '13(1)(c)' is encoded.",
+          "anchor": "other than a reference in paragraph 13(1)(c) or (e) or (1.2)(c), 17(c), 17.1(c), 19(c) or (d) or 44(3)(a), section 70 or subparagraph 72(a)(iii)",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-FIRSTRATE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-2-SECONDRATE",
+      "provision": "2",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-3-PPCPP",
+      "provision": "3(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-3-PPP",
+      "provision": "3(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-3-2",
+      "provision": "3(2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-3-3",
+      "provision": "3(3)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-4-1",
+      "provision": "4(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Surplus defLink (Pattern #19): CPP-3-PPP ('provincial pension plan') is linked, but s. 4(1) never uses that term; also omits CPP-2-PENSIONABLEEMP, CPP-2-SE, CPP-4-4, and CPP-4-5.",
+          "anchor": "do not apply in relation to employment in a province providing a comprehensive pension plan; and (b) the provisions of this Act with respect to the making of contributions by persons for any year in respect of self-employed earnings do not apply in relation to persons who on the last day of that year were resident in a province providing a comprehensive pension plan.",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-4-2",
+      "provision": "4(2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-4-3",
+      "provision": "4(3)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-4-4",
+      "provision": "4(4)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Second deeming in one provision missed (Pattern #15): s. 4(4) has two distinct deeming rules (reporting establishment and fallback paying establishment), but only the first has a deeming edge.",
+          "anchor": "where the employee is not required to report for work at any establishment of his employer, he shall be deemed to be employed in the province in which the establishment of his employer from which his remuneration is paid is situated.",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-4-5",
+      "provision": "4(5)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-4.1E",
+      "provision": "4.1",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement says 'under this Part', whereas both EN ('under this Act') and FR ('sous le régime de la présente loi') confer the power under the entire Act.",
+          "anchor": "The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act.",
+          "anchor_lang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-5-1",
+      "provision": "5(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-5-2",
+      "provision": "5(2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-6-1",
+      "provision": "6(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-6-2",
+      "provision": "6(2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Paragraph 6(2)(g) has an explicit external exception ('except as provided by any other Act of Parliament'), but overrides is empty.",
+          "anchor": "except as provided by any other Act of Parliament;",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-7-1",
+      "provision": "7(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Paragraph 7(1)(g) carves out employment described in paras. 6(2)(g) and (i), recorded in neither overrides nor conditions.",
+          "anchor": "any excepted employment other than employment described in paragraph 6(2)(g) or (i).",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLinks (Pattern #17): relies on 'pensionable employment' (CPP-2-PENSIONABLEEMP) and 'excepted employment' (CPP-2-EXCEPTEDEMP), but defLinks is empty.",
+          "anchor": "The Governor in Council may make regulations for including in pensionable employment",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-7-2",
+      "provision": "7(2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLinks (Pattern #17): relies on 'pensionable employment' (CPP-2-PENSIONABLEEMP) and 'Minister' (CPP-5-1), but defLinks is empty.",
+          "anchor": "The Governor in Council may make regulations for excepting from pensionable employment",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-7-3",
+      "provision": "7(3)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLink (Pattern #17): uses 'pensionable employment' (CPP-2-PENSIONABLEEMP), but defLinks is empty.",
+          "anchor": "to include in pensionable employment any employment described in that subsection",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-7-4",
+      "provision": "7(4)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Prohibition omits explicit statutory carve-out ('unless the regulation is made pursuant to an agreement referred to in paragraph (1)(f)').",
+          "anchor": "unless the regulation is made pursuant to an agreement referred to in paragraph (1)(f).",
+          "anchor_lang": "en"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-1",
+      "provision": "8(1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLinks (Pattern #17): relies on CPP-2-PENSIONABLEEMP, CPP-3-PPP, and CPP-2-PRESCRIBED.",
+          "anchor": "Every employee who is employed by an employer in pensionable employment shall",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-1.1",
+      "provision": "8(1.1)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLinks (Pattern #17): omits CPP-2-FIRSTRATE (consumed directly as rateFirstEmp), CPP-2-PENSIONABLEEMP, CPP-3-PPP, and CPP-2-PRESCRIBED.",
+          "anchor": "when the first additional contribution rate for employees for the year is multiplied by the lesser of",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-1.2",
+      "provision": "8(1.2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLinks (Pattern #17): omits CPP-2-SECONDRATE (consumed directly as rateSecondEmp), CPP-2-PENSIONABLEEMP, CPP-3-PPP, and CPP-2-PRESCRIBED.",
+          "anchor": "when the second additional contribution rate for employees for the year is multiplied by the amount equal to",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-2",
+      "provision": "8(2)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLinks (Pattern #17): links CPP-8-4 and CPP-8-5 but omits the other six prorated-portion rules it invokes (CPP-8-6 through CPP-8-11) and key defined terms.",
+          "anchor": "minus the prorated portion of the employee’s basic exemption for the year calculated under subsection (6), and (ii) the prorated portion of the employee’s maximum contributory earnings for the year calculated under subsection (7);",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-3",
+      "provision": "8(3)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-4",
+      "provision": "8(4)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLinks (Pattern #17): omits CPP-2-MAXPE, CPP-2-ADDLMAXPE, CPP-3-PPP, and CPP-2-PENSIONABLEEMP.",
+          "anchor": "for each year before 2024, the maximum pensionable earnings in respect of each pensionable employment, and (ii) for 2024 and each subsequent year, the additional maximum pensionable earnings in respect of each pensionable employment,",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-5",
+      "provision": "8(5)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLinks (Pattern #17): omits CPP-2-MAXPE, CPP-2-ADDLMAXPE, CPP-3-PPP, and CPP-2-PENSIONABLEEMP.",
+          "anchor": "for each year before 2024, the maximum pensionable earnings in respect of each pensionable employment, and (ii) for 2024 and each subsequent year, the additional maximum pensionable earnings in respect of each pensionable employment,",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-6",
+      "provision": "8(6)",
+      "sitting": 1,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Missing override edges (Pattern #18): expressly displaces paras. 19(b) and (c) ('determined without taking into account paragraphs 19(b) and (c)'), yet overrides is empty.",
+          "anchor": "determined without taking into account paragraphs 19(b) and (c),",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-7",
+      "provision": "8(7)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Expressly displaces paras. 17(b)-(c) and 19(b)-(c), yet overrides is empty (Pattern #18).",
+          "anchor": "determined without taking into account paragraphs 17(b) and (c) and 19(b) and (c)",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-8",
+      "provision": "8(8)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-9",
+      "provision": "8(9)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CPP-2-ADDLMAXPE ('additional maximum pensionable earnings', included on sibling CPP-8-8; Pattern #17).",
+          "anchor": "subject to the additional maximum pensionable earnings in respect of each pensionable employment",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-10",
+      "provision": "8(10)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Expressly displaces paras. 17.1(b) and (c), yet overrides is empty (Pattern #18).",
+          "anchor": "determined without taking into account paragraphs 17.1(b) and (c)",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-8-11",
+      "provision": "8(11)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Expressly displaces paras. 17(b) and (c), yet overrides is empty (Pattern #18).",
+          "anchor": "determined without taking into account paragraphs 17(b) and (c)",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-9-1",
+      "provision": "9(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-9-1.1",
+      "provision": "9(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-9-1.2",
+      "provision": "9(1.2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-9-2",
+      "provision": "9(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Elective deeming ('as if they had been paid, deducted, remitted or contributed by the successor employer') carries no deeming edge.",
+          "anchor": "as if they had been paid, deducted, remitted or contributed by the successor employer",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-9-3",
+      "provision": "9(3)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-10-1",
+      "provision": "10(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-10-1.1",
+      "provision": "10(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-10-1.2",
+      "provision": "10(1.2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-10-2",
+      "provision": "10(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11-1",
+      "provision": "11(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Expressly switches off s. 10 ('section 10 does not apply'), whose subsections are encoded in this slice, yet omits an exception edge targeting s. 10 (Pattern #18).",
+          "anchor": "section 10 does not apply with respect to any year in respect of any individual",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11-2",
+      "provision": "11(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11-3",
+      "provision": "11(3)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11-4",
+      "provision": "11(4)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11-5",
+      "provision": "11(5)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11-6",
+      "provision": "11(6)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11.1-1",
+      "provision": "11.1(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Defines 1966-1986 rates in terms of contributory salary/wages and self-employed earnings, yet defLinks is empty (omits CPP-2-CSW, CPP-2-CSE, CPP-2-CONTRIBRATE; Pattern #17).",
+          "anchor": "1.8% of contributory wages and salaries; (b) for employers, 1.8% of contributory wages and salaries; and (c) for self-employed persons, 3.6% of contributory self-employed earnings.",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11.1-2",
+      "provision": "11.1(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-11.2R",
+      "provision": "11.2",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-12-1",
+      "provision": "12(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-12-1.1",
+      "provision": "12(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-12-1.2",
+      "provision": "12(1.2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-12-2",
+      "provision": "12(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-12-2.1",
+      "provision": "12(2.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits explicit extent limit and regulatory condition ('to the extent provided by regulations pursuant to subsection 7(1) and subject to any conditions prescribed by those regulations').",
+          "anchor": "to the extent provided by regulations pursuant to subsection 7(1) and subject to any conditions prescribed by those regulations",
+          "anchor_lang": "en"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-12-3",
+      "provision": "12(3)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-1",
+      "provision": "13(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-1A",
+      "provision": "13(1)(a)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-1B",
+      "provision": "13(1)(b) to (e)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Falsely asserts that paras. 13(1)(b)-(e) subtract 'the months after reaching seventy or dying'; neither 13(1)(c) nor 13(1)(e) mentions death/dying in EN or FR.",
+          "anchor": "minus the number of months after they reach seventy years of age — is of 12",
+          "anchor_lang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Override edge for 'despite paragraph (a)' ('malgré l’alinéa a)') is encoded as 'exception' instead of 'notwithstanding'.",
+          "anchor": "despite paragraph (a), for a year in which a retirement pension is payable",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-1.1",
+      "provision": "13(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-1.2",
+      "provision": "13(1.2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-2",
+      "provision": "13(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-3",
+      "provision": "13(3)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-3.1",
+      "provision": "13(3.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CPP-2-REPRESENTATIVE ('representative', included on sibling CPP-13-3; Pattern #17).",
+          "anchor": "if a person or their representative makes an election under subsection (3)",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-3.2",
+      "provision": "13(3.2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CPP-2-REPRESENTATIVE as well as CPP-13-3 and CPP-13-3.1 (Pattern #17).",
+          "anchor": "if a person or their representative makes an election under subsection (3)",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-13-4",
+      "provision": "13(4)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-14",
+      "provision": "14",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-14.1",
+      "provision": "14.1",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15-1",
+      "provision": "15(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15-1.1F",
+      "provision": "15(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15-2",
+      "provision": "15(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15.1-1",
+      "provision": "15.1(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15.1-1.1",
+      "provision": "15.1(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15.1-2",
+      "provision": "15.1(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15.2-1",
+      "provision": "15.2(1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15.2-1.1",
+      "provision": "15.2(1.1)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15.2-2",
+      "provision": "15.2(2)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-15.3",
+      "provision": "15.3",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Substitutes a computed amount in calculating encoded ss. 15(1), 15.1(1), and 15.2(1), yet overrides is empty (Pattern #18).",
+          "anchor": "be substituted for the amount shown in the return as the aggregate of the amounts deducted by that employer on account of the employee’s contributions for the year under this Act, in calculating the amount to be determined under subsection 15(1), 15.1(1) or 15.2(1).",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-16",
+      "provision": "16",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-17",
+      "provision": "17",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-17A",
+      "provision": "17(a)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-17B",
+      "provision": "17(b)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Override edge for 'despite paragraph (a)' ('malgré l’alinéa a)') is encoded as 'exception' instead of 'notwithstanding'.",
+          "anchor": "despite paragraph (a), for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-17.1",
+      "provision": "17.1",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-17.1A",
+      "provision": "17.1(a)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-17.1B",
+      "provision": "17.1(b)",
+      "sitting": 2,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Override edge for 'despite paragraph (a)' ('malgré l’alinéa a)') is encoded as 'exception' instead of 'notwithstanding'.",
+          "anchor": "despite paragraph (a), for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18-1",
+      "provision": "18(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLink (Pattern #17): paras. 18(1)(b)-(c) rely on 'Wage Measure' (CPP-18-5), omitted from defLinks.",
+          "anchor": "the average for the twelve month period ending on June 30, 1987 of the Wage Measure for each month in that period",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18-2",
+      "provision": "18(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18-3",
+      "provision": "18(3)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18-5",
+      "provision": "18(5)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Surplus defLink (Pattern #19): CPP-2-YMPE is listed, but s. 18(5) defines 'Wage Measure' and never uses YMPE.",
+          "anchor": "The Wage Measure for a month is the average weekly wages and salaries of (a) the Industrial Aggregate in Canada for the month as published by Statistics Canada under the authority of the Statistics Act ;",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18-6",
+      "provision": "18(6)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLink (Pattern #17): s. 18(6) expressly uses 'Year’s Maximum Pensionable Earnings' twice, yet omits CPP-2-YMPE.",
+          "anchor": "For the purpose of calculating the amount of a Year’s Maximum Pensionable Earnings",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18-7",
+      "provision": "18(7)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18-8",
+      "provision": "18(8)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection 18(8) is a sunset/application gate terminating s. 18(7), encoded as definition while the slice already uses applicationGate.",
+          "anchor": "Subsection (7) shall cease to apply",
+          "anchor_lang": "en"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Missing override edge (Pattern #18): s. 18(8) terminates s. 18(7), yet overrides is empty.",
+          "anchor": "Subsection (7) shall cease to apply when the Industrial Aggregate or the other measure referred to in paragraph (5)(b) for a month has been calculated on the new time or content basis referred to in that subsection for a period of twenty-four consecutive months ending on June 30 of a year.",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18.1-1",
+      "provision": "18.1(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18.1-1A",
+      "provision": "18.1(1)(a)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18.1-1B",
+      "provision": "18.1(1)(b)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-18.1-2",
+      "provision": "18.1(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-19",
+      "provision": "19",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-19A",
+      "provision": "19(a)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-19B",
+      "provision": "19(b)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Override edge for 'despite paragraph (a)' ('malgré l’alinéa a)') uses 'exception' rather than 'notwithstanding'.",
+          "anchor": "despite paragraph (a), for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-19D",
+      "provision": "19(d)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Overrides 'paragraphs (a) to (c)', yet carries only a single edge targeting '19(a)', omitting '19(b)' and '19(c)'.",
+          "anchor": "despite paragraphs (a) to (c), for a year in which a retirement pension becomes payable to them under this Act or under a provincial pension plan",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLink (Pattern #17): uses 'Year’s Maximum Pensionable Earnings' twice, yet omits CPP-2-YMPE.",
+          "anchor": "exceeds the amount, adjusted by that proportion, of the Year’s Maximum Pensionable Earnings",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-20-1",
+      "provision": "20(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-20-2",
+      "provision": "20(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-1",
+      "provision": "21(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-1.1D",
+      "provision": "21(1.1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-2",
+      "provision": "21(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-3",
+      "provision": "21(3)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-3.1",
+      "provision": "21(3.1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-4",
+      "provision": "21(4)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-5",
+      "provision": "21(5)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-6",
+      "provision": "21(6)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21-7",
+      "provision": "21(7)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21.01-1",
+      "provision": "21.01(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21.01-2",
+      "provision": "21.01(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement note claims 'The typed formula carries A minus B; the lesser-of comparison ... is stated here', contradicting the typed formula which already encodes lesser(amtDeducted, sub(...)).",
+          "anchor": "the amount that was deducted by the employer or, if the amount determined by the following formula is less than the amount that was deducted by the employer, the amount determined by the formula A − B",
+          "anchor_lang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "wrong",
+          "reason": "amounts contains ['amount deducted by the employer', 0, 1], encoding an input variable as a fabricated literal constant 0/1.",
+          "anchor": "the amount that is deemed not to have been deducted is the amount that was deducted by the employer or, if the amount determined by the following formula is less than the amount that was deducted by the employer, the amount determined by the formula A − B",
+          "anchor_lang": "en"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21.1-1",
+      "provision": "21.1(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21.1-2",
+      "provision": "21.1(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-21.1-3",
+      "provision": "21.1(3)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-22-1",
+      "provision": "22(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-22-2",
+      "provision": "22(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-22-3",
+      "provision": "22(3)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-23-1",
+      "provision": "23(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-23-2",
+      "provision": "23(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Missing override edge (Pattern #18): para. 23(2)(b) explicitly makes ITA s. 224(1.2) subject to BIA ss. 69(1)/69.1(1) and CCAA s. 11.09, yet overrides is empty.",
+          "anchor": "subject to subsections 69(1) and 69.1(1) of the Bankruptcy and Insolvency Act and section 11.09 of the Companies’ Creditors Arrangement Act",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-23-3",
+      "provision": "23(3)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-23-4",
+      "provision": "23(4)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Omits that deemed-trust property is 'beneficially owned by Her Majesty', and live in-scope s. 23(4.1) (prescribed security interest carve-out) is silently dropped from the slice.",
+          "anchor": "For the purposes of subsections (3) and (4), a security interest does not include a prescribed security interest.",
+          "anchor_lang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Missing second notwithstanding edge overriding security interests in deemed-trust property and proceeds.",
+          "anchor": "and is property beneficially owned by Her Majesty notwithstanding any security interest in such property or in the proceeds thereof, and the proceeds of such property shall be paid to the Receiver General in priority to all such security interests.",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-23-5",
+      "provision": "23(5)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-23-5.1",
+      "provision": "23(5.1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-23-6",
+      "provision": "23(6)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-24-1",
+      "provision": "24(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-24-2",
+      "provision": "24(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-24-2.1",
+      "provision": "24(2.1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-24-2.2",
+      "provision": "24(2.2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "actor is 'an employer or class of employers exempted by the Minister', whereas the exemption power belongs to 'the Minister'.",
+          "anchor": "The Minister may, on such terms and conditions as are acceptable to the Minister, exempt an employer or a class of employers from the requirement in subsection (2.1).",
+          "anchor_lang": "en"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-24-3",
+      "provision": "24(3)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "actor narrows trigger by omitting the case where the employer itself is subject to a ruling under s. 26.1.",
+          "anchor": "If the employer or an employee of the employer is subject to a ruling under section 26.1 or has made an appeal to the Minister under section 27 or 27.1, the employer shall retain every record",
+          "anchor_lang": "en"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-1",
+      "provision": "25(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-2",
+      "provision": "25(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-3",
+      "provision": "25(3)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-4",
+      "provision": "25(4)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Legally overbroad: paras. (d)-(e) apply specifically where the judge is not satisfied of para. (b) (necessity of entry), not where (a) or (c) fails, and statement drops the extent condition.",
+          "anchor": "where the judge is not satisfied that entry into that dwelling-house is necessary for any purpose relating to the administration or enforcement of this Act, the judge shall (d) order the occupant of the dwelling-house to provide an authorized person with reasonable access to any document that is or should be kept therein, and (e) make such other order as is appropriate in the circumstances to carry out the purposes of this Act to the extent that access has been or may be expected to be refused and that the document is or may be expected to be kept in the dwelling-house.",
+          "anchor_lang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-5",
+      "provision": "25(5)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Dropped defLink (Pattern #17): para. 25(5)(b) uses 'document' (CPP-25-1), yet defLinks is empty.",
+          "anchor": "require that any person provide, within such reasonable time as is stipulated in the notice, (a) any information or additional information, including a return of income or a supplementary return; or (b) any document.",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-6",
+      "provision": "25(6)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-7",
+      "provision": "25(7)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Three live in-scope subsections (ss. 25(8), 25(9), 25(10)) are omitted as rules and only noted as a gap inside CPP-25-7.",
+          "anchor": "Where an authorization is granted under subsection (7), a third party on whom a notice is served under subsection (5) may, within 15 days after the service of the notice, apply to the judge who granted the authorization or, where the judge is unable to act, to another judge of the same court for a review of the authorization.",
+          "anchor_lang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-11",
+      "provision": "25(11)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-12",
+      "provision": "25(12)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-25-13",
+      "provision": "25(13)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-26-1",
+      "provision": "26(1)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-26-2",
+      "provision": "26(2)",
+      "sitting": 3,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-26.1-1",
+      "provision": "26.1(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-26.1-2",
+      "provision": "26.1(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-26.1-3",
+      "provision": "26.1(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-26.1-4",
+      "provision": "26.1(4)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses 'pensionable employment', yet defLinks is empty (Pattern #17).",
+          "anchor": "Unless a ruling has been requested with respect to a person in pensionable employment",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-27",
+      "provision": "27",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-27.1",
+      "provision": "27.1",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-27.2-1",
+      "provision": "27.2(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Bilingual divergence (R. v. Daoust): EN limits notification of Minister of ESD to s. 27 ruling appeals, whereas FR requires notification 'dans les cas visés aux articles 27 ou 27.1'.",
+          "anchor": "y compris le ministre de l’Emploi et du Développement social dans les cas visés aux articles 27 ou 27.1;",
+          "anchor_lang": "fr"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-escalate",
+      "bilingual_note": "EN limits mandatory notification of Minister of ESD to s. 27 ruling appeals, whereas FR requires notification 'dans les cas visés aux articles 27 ou 27.1'."
+    },
+    {
+      "id": "CPP-27.2-3",
+      "provision": "27.2(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-27.3",
+      "provision": "27.3",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement says 'carried as a power with the saving recorded in this statement', contradicting its own kind field ('saving').",
+          "anchor": "Nothing in sections 26.1 to 27.2 restricts the authority of the Minister to make a decision under this Part on the Minister’s own initiative",
+          "anchor_lang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Override edge note erroneously cites 'subsection 26.1(3)' instead of 'subsection 26.1(2)'.",
+          "anchor": "or to make an assessment after the date mentioned in subsection 26.1(2).",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-28-1",
+      "provision": "28(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Purports to carry s. 28(1.2) ('application of s. 167 ITA') but omits the explicit carve-out 'except paragraph 167(5)(a)'.",
+          "anchor": "Section 167, except paragraph 167(5)(a), of the Income Tax Act applies, with such modifications as the circumstances require, in respect of applications made under subsection (1).",
+          "anchor_lang": "en"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-28-2",
+      "provision": "28(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-29-1",
+      "provision": "29(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-29-2",
+      "provision": "29(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-29-3",
+      "provision": "29(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-30-1",
+      "provision": "30(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-30-2",
+      "provision": "30(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-30-3",
+      "provision": "30(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-30-4",
+      "provision": "30(4)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-30-5",
+      "provision": "30(5)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-escalate",
+      "bilingual_note": "One-day boundary divergence: EN deems contribution zero if return not filed 'before the day that is four years after' (<), whereas FR uses 'au plus tard quatre ans après' (<=)."
+    },
+    {
+      "id": "CPP-31",
+      "provision": "31",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-32",
+      "provision": "32",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-33-1",
+      "provision": "33(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-33-2",
+      "provision": "33(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-33-3",
+      "provision": "33(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Paragraph 33(3)(b)(ii) specifies 'one half' twice, but amounts records only 1/4 and omits 1/2.",
+          "anchor": "an amount equal to one half of the amount, if any, by which (A) the contributions required in respect of the person’s self-employed earnings for the preceding year exceeds (B) one half of the contributions required in respect of the person’s self-employed earnings for the second preceding year.",
+          "anchor_lang": "en"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-33-4",
+      "provision": "33(4)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Second sentence carves out post-death instalments from paras. 33(2)(a)-(b) and 33(3)(a)-(b), yet overrides is empty (Pattern #18).",
+          "anchor": "However, paragraphs (2)(a) and (b) and (3)(a) and (b) do not require the payment of any amount in respect of the person that would otherwise become due after the person’s death.",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-34-1",
+      "provision": "34(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-34-2",
+      "provision": "34(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-34-3",
+      "provision": "34(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-34-4",
+      "provision": "34(4)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-35-1",
+      "provision": "35(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-35-2",
+      "provision": "35(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-36",
+      "provision": "36",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Statutory fiction ('as though that amount were an amount paid or payable as or on account of tax under that Act') carries no deeming edge.",
+          "anchor": "as though that amount were an amount paid or payable as or on account of tax under that Act.",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-37",
+      "provision": "37",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-1",
+      "provision": "38(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-2",
+      "provision": "38(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-3",
+      "provision": "38(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-3.1",
+      "provision": "38(3.1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-3.2",
+      "provision": "38(3.2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-3.3",
+      "provision": "38(3.3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-4",
+      "provision": "38(4)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-4.1",
+      "provision": "38(4.1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Bilingual divergence (R. v. Daoust): FR opens with 'Malgré toutes autres dispositions de la présente loi', absent from EN; overrides is empty.",
+          "anchor": "Malgré toutes autres dispositions de la présente loi,",
+          "anchor_lang": "fr"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "diverge-escalate",
+      "bilingual_note": "FR opens with 'Malgré toutes autres dispositions de la présente loi' (explicit notwithstanding clause), completely absent from EN."
+    },
+    {
+      "id": "CPP-38-5",
+      "provision": "38(5)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-6",
+      "provision": "38(6)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Authorizes set-off 'Instead of making a refund that might otherwise be made under this section', displacing s. 38(1)/(2)/(4)(b), yet overrides is empty (Pattern #18).",
+          "anchor": "Instead of making a refund that might otherwise be made under this section,",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-7",
+      "provision": "38(7)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Has two explicit 'except that' carve-outs including para. (b) for encoded s. 38(4.1), yet overrides is empty.",
+          "anchor": "except that (a) no interest shall be paid or applied if the amount of the interest is less than one dollar; and (b) no interest shall be paid or applied on an amount that is refundable under subsection (4.1).",
+          "anchor_lang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-38-8",
+      "provision": "38(8)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-39-1",
+      "provision": "39(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-39-2",
+      "provision": "39(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-39-3",
+      "provision": "39(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-40-1",
+      "provision": "40(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Paragraph 40(1)(f) uses 'pensionable employment', omitted from defLinks (Pattern #17).",
+          "anchor": "remuneration of an employee in respect of pensionable employment is paid either wholly or in part",
+          "anchor_lang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-40-3",
+      "provision": "40(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-40-4",
+      "provision": "40(4)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-41-1",
+      "provision": "41(1)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Paragraph 41(1)(b) sets maximum imprisonment of 'six months', omitted from amounts.",
+          "anchor": "imprisonment for a term not exceeding six months.",
+          "anchor_lang": "en"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-41-2",
+      "provision": "41(2)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-41-3",
+      "provision": "41(3)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-41-4",
+      "provision": "41(4)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Paragraphs 41(4)(f)-(g) set additional fine cap of 'double the amount of the contribution' and imprisonment 'not exceeding six months', both omitted from amounts.",
+          "anchor": "an amount not exceeding double the amount of the contribution that should have been shown to be payable or that was sought to be evaded, or (g) both the fine described in paragraph (f) and imprisonment for a term not exceeding six months.",
+          "anchor_lang": "en"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-41-5",
+      "provision": "41(5)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    },
+    {
+      "id": "CPP-41-6",
+      "provision": "41(6)",
+      "sitting": 4,
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": "agree",
+      "bilingual_note": "EN and FR versions agree."
+    }
+  ]
+}

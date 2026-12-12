@@ -1,0 +1,2394 @@
+{
+  "block": "ei-special-benefits",
+  "act": "Employment Insurance Act (E-5.6)",
+  "statementHash": "stmt-c065f679",
+  "layer": "second-reading",
+  "who": "lawyer agent (independent blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls; filed as second-reading because the drafter's model family is not recorded in ei-special-benefits on main, qualifying as cross-family-judge if not drafted by Google Gemini)",
+  "model": "google/gemini",
+  "date": "2026-12-10",
+  "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada XML snapshot 855cdfc (2026-11-16), lims pit-date 2026-06-18, lims lastAmendedDate 2026-06-18, lims current-date 2026-06-21, English and French",
+  "scope": "35 of 35 rules, 280 of 280 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, each non-ok verdict mechanically anchored to a verbatim substring of the official XML text (0 anchor failures)",
+  "mechanical": [
+    "python3 tools/rules_ei-special-benefits.py check(): 35 rules, 44 override edges (33 encoded, 11 unencoded), 0 definition links; all quote, override-words, section, defLink and formula checks pass",
+    "python3 tools/check_golden.py --committed-only: PASSED",
+    "python3 tools/check_counts.py: PASSED",
+    "lake env lean CaLaw/Rules/EiSpecialBenefits.lean: clean exit 0 (10 golden theorems + 3 worked fact-pattern theorems + 10 combo edge theorems + kernel invariants)",
+    "lake env lean CaLaw/Rules/EiSpecialBenefitsProperties.lean: clean exit 0 (10 full-range theorems, zero sorry/native_decide)",
+    "lake env lean tests/boundary/BoundaryEiSpecialBenefits.lean: clean exit 0 (34 theorems over 5 formula rules)",
+    "tools/boundary.py: 34 theorems over 5 formula rules; all comparator flips and threshold shifts discriminated (0 inertness notes)",
+    "tools/accounting.py (without --vars): 35 rules, 0 unaccounted items",
+    "tools/comparators.py (EN+FR): 5 formula rules, 14 C1 flags on week-count duration caps (40, 35, 69, 61, 26, 35, 15 weeks, EN & FR), adjudicated as expected domain-unit mismatch (comparators.py only matches dollar-amount phrases)"
+  ],
+  "summary": {
+    "rulesTotal": 35,
+    "rulesAllOk": 8,
+    "fieldsTotal": 280,
+    "countsByVerdict": {
+      "ok": 220,
+      "wrong": 7,
+      "missing": 20,
+      "contestable": 33
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 29,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 4
+      },
+      "actor": {
+        "ok": 31,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 2
+      },
+      "statement": {
+        "ok": 27,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 6
+      },
+      "conditions": {
+        "ok": 24,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 11
+      },
+      "amounts": {
+        "ok": 33,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "formula": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 5
+      },
+      "overrides": {
+        "ok": 21,
+        "wrong": 1,
+        "missing": 10,
+        "contestable": 3
+      },
+      "defLinks": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 10,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 32,
+      "diverge-shared-meaning": 3,
+      "diverge-escalate": 0
+    },
+    "gapCallsTotal": 44,
+    "escalationsTotal": 4
+  },
+  "escalations": [
+    {
+      "id": "ESC-1",
+      "rules": [
+        "EIA-23.1-5"
+      ],
+      "question": "Is s. 23.1(5) an 'applicationGate' yielding via 'subjectTo' to ss. 23.1(2) and 23.1(4), or a conditional period-substitution rule overriding ss. 23.1(2) and 23.1(4) via 'exception'?",
+      "readingA": "Encoded reading: s. 23.1(5) is 'applicationGate' with 'subjectTo' edges pointing to 23.1(2) and 23.1(4) (anchor: 'If a shorter period is prescribed for the purposes of this section').",
+      "readingB": "Textual reading: s. 23.1(5) does not gate application of s. 23.1(2)/(4); it substitutes a prescribed shorter period for 26 weeks in s. 23.1(2)(a) and 52 weeks in s. 23.1(4)(b)(iii) via 'exception' replacement edges (anchor: 'that period applies for the purposes of subparagraph (4)(b)(iii)').",
+      "whatTurnsOnIt": "Kind classification ('applicationGate' vs 'definition'/'duty') and opposite override edge direction ('subjectTo' vs 'exception')."
+    },
+    {
+      "id": "ESC-2",
+      "rules": [
+        "EIA-23-4-STD",
+        "EIA-23-4-EXT"
+      ],
+      "question": "Should s. 23(4)'s typed formulas import the 35/61 individual claimant caps from ss. 12(3)(b)/12(4)(b)/unencoded s. 23(4.11) and accept parent2Weeks = 0?",
+      "readingA": "Encoded reading: embeds 35/61 in lesser(lesser(p1, 35/61) + lesser(p2, 35/61), 40/69) so single-parent and two-parent caps are checked together (anchor: 'established under subparagraph 12(3)(b)(i) or 152.14(1)(b)(i)').",
+      "readingB": "Textual reading: s. 23(4) itself states only the two-claimant combined caps 40 and 69 and applies only when two claimants claim; the 35/61 per-claimant cap during sharing sits in unencoded s. 23(4.11) (anchor: 'may be divided between them up to a maximum of 40').",
+      "whatTurnsOnIt": "Provenance of 35/61 literals in s. 23(4) amounts/formulas, defLinks to EIA-12-3/EIA-12-4, and encoding of s. 23(4.11)."
+    },
+    {
+      "id": "ESC-3",
+      "rules": [
+        "EIA-23.1-8",
+        "EIA-23.2-8",
+        "EIA-23.3-6"
+      ],
+      "question": "Do the typed formulas lesser(claimant1Weeks + claimant2Weeks, 26/35/15) faithfully encode 'any remaining weeks of benefits payable ... up to a maximum of [26/35/15] weeks' ('qu'il reste à verser')?",
+      "readingA": "Encoded reading: models total divisible weeks across two claimants capped at the statutory maximum 26/35/15 from zero (anchor: 'up to a maximum of 26 weeks').",
+      "readingB": "Textual reading: both EN ('any remaining weeks') and FR ('qu'il reste à verser') restrict division to unpaid weeks remaining after prior payments, requiring an alreadyPaidWeeks input or explicit limit note (anchor: 'any remaining weeks of benefits payable under this section').",
+      "whatTurnsOnIt": "Whether the three caregiving division formulas overstate divisible weeks when one claimant has already drawn benefits prior to sharing."
+    },
+    {
+      "id": "ESC-4",
+      "rules": [
+        "EIA-23-FIRST"
+      ],
+      "question": "Is s. 23(1.3) ('is binding on both claimants' / 'lie les deux prestataires') a 'duty' borne by both claimants, or a 'definition' ('the Act') / 'prohibition'?",
+      "readingA": "Encoded reading: 'duty' borne by 'both claimants (or the claimant and the Part VII.1 individual)' (anchor: 'is binding on both claimants or on the claimant and the individual').",
+      "readingB": "Textual reading: stating that an earlier election 'is binding' establishes a legal constraint/status of the Act ('definition') or bars a conflicting second election ('prohibition'), rather than imposing an affirmative 'duty' on both claimants (anchor: 'the election made under subsection (1.1) or 152.05(1.1) by the first claimant or individual ... is binding on both').",
+      "whatTurnsOnIt": "Kind ('duty' vs 'definition'/'prohibition'), actor ('both claimants' vs 'the Act'), and override edge to EIA-23-ELECT."
+    }
+  ],
+  "notChecked": [
+    "French version: checked across all 35 encoded rules (32 agree, 3 diverge-shared-meaning, 0 diverge-escalate); French texts of unencoded provisions outside the closure were not checked",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "EIA-12-3",
+      "provision": "12(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 12(3) correspond cleanly; FR para. (c) places feminine singular 'prévue par règlement' after the three feminine nouns."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement compresses para. (b) to 'new-born or adopted child(ren)', whereas the text covers children placed with the claimant for the purpose of adoption (which precedes legal adoption), and amounts labels 35/61 'per claimant' rather than 'in a benefit period'.",
+          "anchor": "one or more children placed with the claimant for the purpose of adoption"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed illness, injury or quarantine (s. 12(3)(c))",
+          "where": "Employment Insurance Regulations (SOR/96-332)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Unencoded special-benefit maximum subsections ss. 12(4.2)-(4.5) and 12(5)-(8) (combined 50-week caps, Schedule IV extended conversion, adoption deeming)",
+          "where": "E-5.6 ss. 12(4.2)-(4.5), 12(5)-(8)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        },
+        {
+          "what": "Cross-block definition 'benefit period' (s. 2(1))",
+          "where": "E-5.6 s. 2(1) / ei-regular-benefits",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-12-4",
+      "provision": "12(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN defines 'The maximum number of weeks ... is' whereas FR frames s. 12(4) as a prohibition ('Les prestations ne peuvent être versées ... pendant plus de'), and FR para. (b) specifies 'placement d'un ou de plusieurs enfants en vue de leur adoption' where EN says 'adopted children' (consistent with s. 12(3)(b) and s. 23(1))."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Paragraph (b) incorporates the standard and extended maximums established under subparagraphs 12(3)(b)(i) and (ii) (encoded as definition rule EIA-12-3), but defLinks is empty.",
+          "anchor": "is established under subparagraph (3)(b)(i)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Simultaneous adoption placement deeming rule (s. 12(8))",
+          "where": "E-5.6 s. 12(8)",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-12-4-01",
+      "provision": "12(4.01)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses positive maximum phrasing ('the maximum number of weeks ... is') whereas FR uses prohibitive phrasing ('ne peuvent être versées pendant plus du nombre de semaines ci-après'); same legal ceiling."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Depends on paragraph 12(4)(b) (EIA-12-4) for the child/children class and subparagraphs 12(3)(b)(i)/(ii) (EIA-12-3) for the elected maximum, but defLinks is empty.",
+          "anchor": "referred to in paragraph (4)(b) and a claim is made under section 152.05"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part VII.1 self-employed parental benefits (s. 152.05)",
+          "where": "E-5.6 s. 152.05 (ei-self-employed-fishing)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-12-4-1",
+      "provision": "12(4.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN uses positive maximum phrasing ('the maximum number of weeks ... is 26 weeks') whereas FR uses prohibitive phrasing ('ne peuvent être versées pendant plus de vingt-six semaines'); same legal ceiling."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement says '(including s. 23.1)' instead of 'at least one of which is made under section 23.1', and states the 52-week window unconditionally without noting the unencoded s. 12(4.2)/(4.3) shorter-period modification.",
+          "anchor": "at least one of which is made under section 23.1"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Expressly computes its 52-week window from the first day of the week defined in paragraph 23.1(4)(a) (encoded as definition rule EIA-23.1-4), but defLinks is empty.",
+          "anchor": "begins on the first day of the week referred to in paragraph 23.1(4)(a)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Shorter prescribed period override and post-expiration waiting interval (ss. 12(4.2)-(4.3))",
+          "where": "E-5.6 ss. 12(4.2)-(4.3)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        },
+        {
+          "what": "Part VII.1 self-employed compassionate care benefits (s. 152.06)",
+          "where": "E-5.6 s. 152.06 (ei-self-employed-fishing)",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-21-1",
+      "provision": "21(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'who ceases work because of illness, injury or quarantine' and FR 'Si la cessation d'emploi ... résulte du fait qu'il est devenu incapable de travailler par suite d'une maladie, d'une blessure ou d'une mise en quarantaine' agree on disentitlement while unable to work."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a minor attachment claimant' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Cross-block definition 'minor attachment claimant' (s. 6(1), EIA-6-1-MIN) and s. 18(1)(b) sickness availability rule",
+          "where": "E-5.6 ss. 6(1), 18(1)(b) (ei-regular-benefits)",
+          "limits": [
+            "defLinks",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-21-2",
+      "provision": "21(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 21(2) correspond cleanly on reduction or elimination as prescribed for provincial illness/injury/quarantine benefits."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed provincial sickness benefit reduction/elimination rules and s. 2(1) 'provincial law'",
+          "where": "Employment Insurance Regulations (SOR/96-332); E-5.6 s. 2(1)",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-21-3",
+      "provision": "21(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'employer's premium has been reduced' corresponds to FR 'réduction du taux de cotisation patronale' (clarifying premium rate)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Undeclared-earnings deduction priority (s. 19(3)) and employer premium reduction (s. 69(1) / Regulations)",
+          "where": "E-5.6 s. 19(3) (unencoded in ei-regular-benefits), s. 69(1) (ei-premiums-earnings), SOR/96-332",
+          "limits": [
+            "overrides",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Cross-block definition 'week of unemployment' (s. 11(1), EIA-11-1)",
+          "where": "E-5.6 s. 11(1) (ei-regular-benefits)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-22-1",
+      "provision": "22(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'benefits are payable' corresponds to mandatory FR 'des prestations doivent être payées'; FR 'sous réserve des autres dispositions du présent article' excludes self-reference."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau says 'subject to this section' ('sous réserve des autres dispositions du présent article') and links encoded subsections 22(2), (3), (5), and (6), omitting unencoded subsection 22(7) (the 52-week cap on hospitalization extensions) and 22(4).",
+          "anchor": "Despite section 18, but subject to this section"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded maternity subsections ss. 22(4) (s. 18 non-application to preceding week) and 22(7) (52-week maximum cap on hospitalization extension)",
+          "where": "E-5.6 ss. 22(4), 22(7)",
+          "limits": [
+            "overrides"
+          ]
+        },
+        {
+          "what": "Cross-block definition 'major attachment claimant' (s. 6(1), EIA-6-1-MAJ) and s. 18 availability rule",
+          "where": "E-5.6 ss. 6(1), 18 (ei-regular-benefits)",
+          "limits": [
+            "defLinks",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-22-2",
+      "provision": "22(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'confinement' corresponds to FR 'accouchement', and 'expected' to 'présumée'; FR uses mandatory 'doivent être payées'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'Subject to section 12' emits edges to 12(3) and 12(4) only, omitting unencoded subsections 12(5) and 12(6) (the 50-week combined special-benefit and regular+special caps).",
+          "anchor": "Subject to section 12, benefits are payable to a major attachment claimant under this section"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded combined 50-week caps (ss. 12(5), 12(6))",
+          "where": "E-5.6 ss. 12(5), 12(6)",
+          "limits": [
+            "overrides"
+          ]
+        },
+        {
+          "what": "Cross-block definitions 'major attachment claimant' (EIA-6-1-MAJ) and 'week of unemployment' (EIA-11-1)",
+          "where": "E-5.6 ss. 6(1), 11(1) (ei-regular-benefits)",
+          "limits": [
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-22-3",
+      "provision": "22(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 22(3) correspond cleanly on provincial pregnancy benefit reduction or elimination as prescribed."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed provincial pregnancy benefit offset rules (e.g. QPIP) and s. 2(1) 'provincial law'",
+          "where": "Employment Insurance Regulations (SOR/96-332); E-5.6 s. 2(1)",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-22-5",
+      "provision": "22(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 22(5) correspond cleanly on deduction of employer premium-reduced plan benefits."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Undeclared-earnings priority (s. 19(3)) and s. 69(1) employer premium reduction",
+          "where": "E-5.6 ss. 19(3), 69(1); SOR/96-332",
+          "limits": [
+            "overrides",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-22-6",
+      "provision": "22(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'a child who is born of the claimant's pregnancy' and FR 'l'enfant dont la naissance est à l'origine du versement des prestations' share the same referent in s. 22."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Extends the period defined in subsection 22(2) and is capped by unencoded subsection 22(7) ('no later than 52 weeks after the week of confinement'), yet carries overrides: [] (even though 22(1) links 22(6) and statement notes 22(7) as a gap).",
+          "anchor": "the period during which benefits are payable under subsection (2) shall be extended"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Directly operates on and extends the maternity benefit period defined in subsection 22(2) (encoded as definition rule EIA-22-2), but defLinks is empty.",
+          "anchor": "the period during which benefits are payable under subsection (2)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded 52-week post-confinement ceiling on maternity hospitalization extension (s. 22(7))",
+          "where": "E-5.6 s. 22(7)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23-1",
+      "provision": "23(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'are payable' corresponds to FR 'doivent être payées'; both specify adoption laws in the province where the claimant resides."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition 2 says 'under provincial law' (and statement says 'under provincial adoption laws'), dropping the statutory requirement that placement be under the laws governing adoption 'in the province in which the claimant resides'.",
+          "anchor": "under the laws governing adoption in the province in which the claimant resides"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'subject to this section' links 23(2), (1.1), (1.2), (1.3), and (4) only, silently omitting unencoded subsections 23(3), (3.01), (3.1), (3.2), (3.21), (3.22), (3.3), (3.4), (3.5) [provincial offset], (4.1), (4.11) [35/61 per-claimant cap], (5), and (6) without targetEncoded=false edges or gap notice.",
+          "anchor": "Despite section 18, but subject to this section, benefits are payable to a major attachment claimant"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded parental subsections: extensions (23(3), (3.01), (3.1), (3.2), (3.21), (3.22), (3.3), (3.4)), provincial offset (23(3.5)), Part I/VII.1 & per-claimant division caps (23(4.1), (4.11)), waiting-period deferrals/exceptions (23(5), (6))",
+          "where": "E-5.6 ss. 23(3)-(3.5), (4.1)-(4.11), (5)-(6)",
+          "limits": [
+            "overrides",
+            "statement"
+          ]
+        },
+        {
+          "what": "Cross-block definition 'major attachment claimant' (EIA-6-1-MAJ) and provincial adoption statutes",
+          "where": "E-5.6 s. 6(1) (ei-regular-benefits); provincial adoption law",
+          "limits": [
+            "defLinks",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23-ELECT",
+      "provision": "23(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall elect' corresponds to FR 'choisit' for subparas. 12(3)(b)(i) or (ii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a claimant claiming parental benefits under section 23' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Election chooses between the maximum numbers of weeks defined in subparagraphs 12(3)(b)(i) and (ii) (encoded as definition rule EIA-12-3), but defLinks is empty.",
+          "anchor": "the maximum number of weeks referred to in either subparagraph 12(3)(b)(i) or (ii)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23-IRREV",
+      "provision": "23(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'The election is irrevocable once benefits are paid' corresponds to FR 'Le choix est irrévocable dès lors que des prestations sont versées'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a claimant who has made a parental election' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part VII.1 self-employed parental benefits (s. 152.05)",
+          "where": "E-5.6 s. 152.05 (ei-self-employed-fishing)",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23-FIRST",
+      "provision": "23(1.3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'is binding on both claimants or on the claimant and the individual' corresponds cleanly to FR 'lie les deux prestataires ou le prestataire et le particulier'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Declaring that the first claimant's election 'is binding on both claimants or on the claimant and the individual' ('lie les deux prestataires') states a binding legal status/constraint ('definition' or 'prohibition'), not an affirmative 'duty' borne by the claimants.",
+          "anchor": "is binding on both claimants or on the claimant and the individual"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Actor 'both claimants (or the claimant and the Part VII.1 individual)...' follows the wrong 'duty' classification; as a binding statutory rule of the Act, the actor is 'the Act' (or if prohibition, the subsequent claimant).",
+          "anchor": "is binding on both claimants or on the claimant and the individual"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition says 'Two claimants claim parental benefits under s. 23 (or s. 23 and s. 152.05)', dropping 'major attachment' for s. 23 claimants and conflating a Part VII.1 'individual' ('un particulier') with a Part I claimant.",
+          "anchor": "two major attachment claimants each make a claim for benefits under this section — or one major attachment claimant makes a claim for benefits under this section and an individual makes a claim for benefits under section 152.05"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries overrides: [], although making the first election binding overrides/displaces the second claimant's election power under s. 23(1.1) (EIA-23-ELECT) and s. 152.05(1.1).",
+          "anchor": "the election made under subsection (1.1) or 152.05(1.1) by the first claimant or individual"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part VII.1 self-employed parental benefits and election (ss. 152.05, 152.05(1.1))",
+          "where": "E-5.6 s. 152.05 (ei-self-employed-fishing)",
+          "limits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        "ESC-4"
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23-2",
+      "provision": "23(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 23(2) correspond cleanly ('actually placed' / 'réellement placés', 'sont payables')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'Subject to section 12' emits edges to 12(3), 12(4), and 12(4.01), omitting unencoded subsections 12(5), 12(6), 12(7), and 12(8).",
+          "anchor": "Subject to section 12, benefits under this section are payable for each week of unemployment"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded parental window extensions (ss. 23(3)-(3.4)) and combined s. 12 maximums (ss. 12(5)-(8))",
+          "where": "E-5.6 ss. 12(5)-(8), 23(3)-(3.4)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23-4-STD",
+      "provision": "23(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may be divided between them up to a maximum of 40' corresponds to FR 'peuvent être partagées entre eux, jusqu'à concurrence de quarante semaines'; both make failure-to-agree division mandatory ('are to be divided' / 'doit être effectué')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Sentence 1 ('may be divided') is a 'permission', but s. 23(4) bundles a mandatory Sentence 2 ('If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules' / FR 'doit être effectué'), which is a 'duty' omitted from quote and conditions.",
+          "anchor": "If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Actor 'two claimants sharing standard parental benefits' drops 'major attachment' and the Part VII.1 'individual' under s. 152.05.",
+          "anchor": "two major attachment claimants each make a claim for benefits under this section — or if one major attachment claimant makes a claim for benefits under this section and an individual makes a claim for benefits under section 152.05"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions say 'Two claimants' (dropping 'major attachment' and 'individual ... under section 152.05') and omit Sentence 2's failure-to-agree trigger.",
+          "anchor": "If two major attachment claimants each make a claim for benefits under this section"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "Includes '35' (attributed to s. 12(3)(b)(i)), which does not appear in s. 23(4)'s own text; the 35-week individual cap when weeks are divided lives in s. 12(3)(b)(i), s. 12(4)(b)(i), and unencoded s. 23(4.11).",
+          "anchor": "may be divided between them up to a maximum of 40, if the maximum number of weeks that has been elected under subsection (1.1) or 152.05(1.1) is established under subparagraph 12(3)(b)(i) or 152.14(1)(b)(i)"
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Formula lesser(lesser(parent1Weeks, 35) + lesser(parent2Weeks, 35), 40) imports 35 from s. 12(3)(b)(i)/12(4)(b)(i)/unencoded s. 23(4.11), returns a single-claimant cap when parent2Weeks=0 even though s. 23(4) requires two claimants, and lacks a non-negativity guard on inputs.",
+          "anchor": "may be divided between them up to a maximum of 40"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Depends on the maximum established under subparagraph 12(3)(b)(i) (EIA-12-3) and s. 12(4)(b)(i) (EIA-12-4, also supplying the formula's 35 cap), but defLinks is empty.",
+          "anchor": "established under subparagraph 12(3)(b)(i) or 152.14(1)(b)(i)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded per-claimant 35-week division cap (s. 23(4.11)), Part I/VII.1 cap (s. 23(4.1)), Part VII.1 provisions (ss. 152.05, 152.14), and prescribed tie-breaking division rules",
+          "where": "E-5.6 ss. 23(4.1), 23(4.11), 152.05, 152.14; SOR/96-332",
+          "limits": [
+            "amounts",
+            "formula",
+            "kind",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        "ESC-2"
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23-4-EXT",
+      "provision": "23(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'up to a maximum of 69' corresponds to FR 'soixante-neuf semaines'; both make failure-to-agree division mandatory ('are to be divided' / 'doit être effectué')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Sentence 1 ('may be divided') is a 'permission', but s. 23(4) bundles a mandatory Sentence 2 ('If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules' / FR 'doit être effectué'), which is a 'duty' omitted from quote and conditions.",
+          "anchor": "If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Actor 'two claimants sharing extended parental benefits' drops 'major attachment' and the Part VII.1 'individual' under s. 152.05.",
+          "anchor": "two major attachment claimants each make a claim for benefits under this section — or if one major attachment claimant makes a claim for benefits under this section and an individual makes a claim for benefits under section 152.05"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions say 'Two claimants' (dropping 'major attachment' and 'individual ... under section 152.05') and omit Sentence 2's failure-to-agree trigger.",
+          "anchor": "If two major attachment claimants each make a claim for benefits under this section"
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "Includes '61' (attributed to s. 12(3)(b)(ii)), which does not appear in s. 23(4)'s own text; the 61-week individual cap when weeks are divided lives in s. 12(3)(b)(ii), s. 12(4)(b)(ii), and unencoded s. 23(4.11).",
+          "anchor": "or up to a maximum of 69, if that number of weeks is established under subparagraph 12(3)(b)(ii) or 152.14(1)(b)(ii)"
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Formula lesser(lesser(parent1Weeks, 61) + lesser(parent2Weeks, 61), 69) imports 61 from s. 12(3)(b)(ii)/12(4)(b)(ii)/unencoded s. 23(4.11), returns a single-claimant cap when parent2Weeks=0 even though s. 23(4) requires two claimants, and lacks a non-negativity guard on inputs.",
+          "anchor": "or up to a maximum of 69, if that number of weeks is established under subparagraph 12(3)(b)(ii) or 152.14(1)(b)(ii)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Depends on the maximum established under subparagraph 12(3)(b)(ii) (EIA-12-3) and s. 12(4)(b)(ii) (EIA-12-4, also supplying the formula's 61 cap), but defLinks is empty.",
+          "anchor": "established under subparagraph 12(3)(b)(ii) or 152.14(1)(b)(ii)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded per-claimant 61-week division cap (s. 23(4.11)), Part I/VII.1 cap (s. 23(4.1)), Part VII.1 provisions (ss. 152.05, 152.14), and prescribed tie-breaking division rules",
+          "where": "E-5.6 ss. 23(4.1), 23(4.11), 152.05, 152.14; SOR/96-332",
+          "limits": [
+            "amounts",
+            "formula",
+            "kind",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        "ESC-2"
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.1-2",
+      "provision": "23.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'serious medical condition with a significant risk of death' corresponds to FR 'est gravement malade et le risque de décès est important'; FR uses mandatory 'doivent être payées'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement asserts 'referencing s. 10(4)/(5) in ei-regular-benefits', which is false: results/ei-regular-benefits-rules.json encodes ss. 10(1), 10(2), and 10(10) only, not ss. 10(4) or 10(5). Also drops 'other' from 'one or more other family members'.",
+          "anchor": "in the case of a claim that is regarded to have been made on an earlier day under subsection 10(4) or (5)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'subject to this section' emits (4), (5), and (8) only, silently omitting unencoded subsections 23.1(3), (4.1), (6), (7), (8.1), (9), and (10) [provincial offset].",
+          "anchor": "Despite section 18, but subject to this section, benefits are payable to a major attachment claimant"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Ante-dated claim deeming rules (ss. 10(4), 10(5) — NOT encoded in ei-regular-benefits) and regulatory definition of 'family member'",
+          "where": "E-5.6 ss. 10(4), 10(5); SOR/96-332",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Unencoded compassionate care subsections ss. 23.1(3) [prescribed medical practitioners], (4.1), (6), (7), (8.1), (9), (10) [provincial offset]",
+          "where": "E-5.6 ss. 23.1(3), (4.1), (6)-(10)",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.1-4",
+      "provision": "23.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'all benefits payable ... are exhausted' corresponds to FR 'les dernières prestations qui peuvent être versées ... sont versées'; both anchor the 52-week end to the first day of the para. (a) week."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Paraphrases subpara. (b)(i) 'all benefits payable under this section in respect of the family member are exhausted' as 'exhaustion of 26 weeks' (exhaustion can occur earlier when combined with s. 152.06 or capped under s. 12(5)/(6)), and writes 'Sunday' without noting s. 2(1)'s 'or any other prescribed period'.",
+          "anchor": "all benefits payable under this section in respect of the family member are exhausted"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'Subject to section 12' emits 12(3) and 12(4.1) only, omitting unencoded subsections 12(4.2), 12(4.3), 12(5), and 12(6).",
+          "anchor": "Subject to section 12, benefits under this section are payable for each week of unemployment"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Cross-references s. 23.1(2) (duty-kind, not a definition rule); no intra-block definition rule is consumed.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded ss. 10(4)/(5), 12(4.2)-(4.3), 12(5)-(6), 23.1(4.1), and 23.1(6) [exceptions to retroactive subpara. (4)(a)(ii) start date]",
+          "where": "E-5.6 ss. 10(4)-(5), 12(4.2)-(6), 23.1(4.1), 23.1(6)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.1-5",
+      "provision": "23.1(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 23.1(5) correspond cleanly on substituting a prescribed shorter period into ss. 23.1(2) and 23.1(4)(b)(iii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as 'applicationGate', which fixes when another rule applies at all (docs/rule-shape.md). Subsection 23.1(5) does not gate application; it substitutes a prescribed shorter period for 26 weeks in s. 23.1(2)(a) and 52 weeks in s. 23.1(4)(b)(iii) (conditional 'definition' / certificate 'duty').",
+          "anchor": "If a shorter period is prescribed for the purposes of this section, (a) the certificate referred to in subsection (2) must state that the family member has a serious medical condition with a significant risk of death within that period; and (b) that period applies for the purposes of subparagraph (4)(b)(iii)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Both override edges use kind 'subjectTo' pointing from 23.1(5) to 23.1(2) and 23.1(4), inverting the direction: 23.1(5) contains no 'subject to' words and instead replaces/displaces the 26-week and 52-week periods in 23.1(2) and 23.1(4) (should be 'exception' edges per error-patterns.md #18).",
+          "anchor": "that period applies for the purposes of subparagraph (4)(b)(iii)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Directly substitutes its prescribed shorter period into the benefit window defined by subparagraph 23.1(4)(b)(iii) (encoded as definition rule EIA-23.1-4), but defLinks is empty.",
+          "anchor": "applies for the purposes of subparagraph (4)(b)(iii)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed shorter compassionate care period in EI Regulations and corresponding s. 12(4.2)-(4.3) rules",
+          "where": "Employment Insurance Regulations (SOR/96-332); E-5.6 ss. 12(4.2)-(4.3)",
+          "limits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        "ESC-1"
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.1-8",
+      "provision": "23.1(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'any remaining weeks ... up to a maximum of 26 weeks' corresponds cleanly to FR 'les semaines de prestations ... qu'il reste à verser ... jusqu'à concurrence d'un maximum de vingt-six semaines'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'claimants sharing compassionate care benefits for the same family member' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Wrongly cites 's. 23.1(8.1)' for failure-to-agree prescribed division rules ('or per prescribed rules if unable to agree, s. 23.1(8.1), named gap'). Subsection 23.1(8.1) is the 26-week Part I/VII.1 cap; the failure-to-agree rule is subsection 23.1(9).",
+          "anchor": "up to a maximum of 26 weeks, may be divided in the manner agreed to by those claimants"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Formula lesser(claimant1Weeks + claimant2Weeks, 26) omits 'any remaining weeks' ('qu'il reste à verser'): if weeks were already paid before sharing, only remaining unpaid weeks can be divided; also lacks a non-negativity guard on inputs.",
+          "anchor": "any remaining weeks of benefits payable under this section, under section 152.06 or under both those sections, up to a maximum of 26 weeks"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries overrides: [] without noting s. 23.1(8.1) ('For greater certainty') or s. 12(4.1) interaction.",
+          "anchor": "under this section, under section 152.06 or under both those sections, up to a maximum of 26 weeks"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded ss. 23.1(8.1) [Part I/VII.1 26-week cap], 23.1(9) [failure-to-agree prescribed rules], 152.06, and SOR/96-332 division rules",
+          "where": "E-5.6 ss. 23.1(8.1), 23.1(9), 152.06; SOR/96-332",
+          "limits": [
+            "statement",
+            "formula",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        "ESC-3"
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.2-1",
+      "provision": "23.2(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'in order to care for or support that child' corresponds to FR 'qui doit en prendre soin ou lui fournir du soutien'; FR uses mandatory 'doivent être payées'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions omit the chapeau's purposive requirement 'in order to care for or support that child' ('qui doit en prendre soin ou lui fournir du soutien').",
+          "anchor": "in order to care for or support that child"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'subject to this section' emits (3), (2), (6), and (8) only, silently omitting unencoded subsections 23.2(5), (9), (10), (10.1), and (11) [provincial offset].",
+          "anchor": "Despite section 18, but subject to this section, benefits are payable to a major attachment claimant"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definitions of 'critically ill child' and 'family member'",
+          "where": "Employment Insurance Regulations (SOR/96-332)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Unencoded subsections ss. 23.2(5), (9), (10) [compassionate care bar], (10.1) [critically ill adult bar], (11) [provincial offset]",
+          "where": "E-5.6 ss. 23.2(5), (9)-(11)",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.2-2",
+      "provision": "23.2(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'member of a prescribed class of medical practitioners' corresponds to FR 'catégorie de spécialistes de la santé prévue par règlement'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a member of a prescribed class of medical practitioners' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed circumstances and classes of medical practitioners in EI Regulations (and parallel unencoded s. 23.1(3))",
+          "where": "Employment Insurance Regulations (SOR/96-332); E-5.6 s. 23.1(3)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.2-3",
+      "provision": "23.2(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 23.2(3) correspond cleanly ('doivent être payées', exhaustion/death/52-week end triggers)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Paraphrases subpara. (b)(i) 'all benefits payable under this section in respect of the child are exhausted' as 'exhaustion of 35 weeks' (exhaustion can occur earlier when shared with s. 152.061 or capped under s. 12(5)/(6)), and drops filing/pre-certificate qualifiers in para. (a).",
+          "anchor": "all benefits payable under this section in respect of the child are exhausted"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'Subject to section 12' emits 12(3) only, silently omitting unencoded s. 12(4.4) (the Act-wide 35-week/52-week critically ill child cap parallel to s. 12(4.1)) as well as ss. 12(5) and 12(6).",
+          "anchor": "Subject to section 12, benefits under this section are payable for each week of unemployment"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded s. 12(4.4) [Act-wide 35-week/52-week critically ill child cap], ss. 12(5)-(6), and s. 23.2(5) [exceptions to subpara. (3)(a)(ii)]",
+          "where": "E-5.6 ss. 12(4.4), 12(5)-(6), 23.2(5)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.2-6",
+      "provision": "23.2(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 23.2(6) correspond cleanly on deferral of the waiting period across paras. (a), (b), and (c)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a claimant claiming critically ill child benefits under section 23.2' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions omit the chapeau precondition ('makes a claim for benefits under this section') and drop 'under s. 23.2 or s. 152.061 in respect of the same child' from branches (b) and (c).",
+          "anchor": "another claimant is making a claim for benefits under this section or section 152.061 in respect of the same child at the same time as the claimant"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Paragraph (a) depends on 'during the period described in subsection (3)' (encoded as definition rule EIA-23.2-3), but defLinks is empty.",
+          "anchor": "during the period described in subsection (3)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed requirements under para. (c), Part VII.1 s. 152.061, and parallel unencoded deferrals in ss. 23(5), 23.1(7), 23.3(5)",
+          "where": "SOR/96-332; E-5.6 ss. 23(5), 23.1(7), 23.3(5), 152.061",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.2-8",
+      "provision": "23.2(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'any remaining weeks ... up to a maximum of 35 weeks' corresponds cleanly to FR 'qu'il reste à verser ... jusqu'à concurrence de trente-cinq semaines'; both make failure-to-agree division mandatory."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Sentence 1 ('may be divided') is a 'permission', but s. 23.2(8) bundles a mandatory Sentence 2 ('If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules' / FR 'doit être effectué'), which is a 'duty' omitted from quote and conditions.",
+          "anchor": "If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'claimants sharing critically ill child benefits for the same child' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions omit Sentence 2's 'If they cannot agree' branch.",
+          "anchor": "If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Formula lesser(claimant1Weeks + claimant2Weeks, 35) omits 'any remaining weeks' ('qu'il reste à verser'): if weeks were already paid before sharing, only remaining unpaid weeks can be divided; also lacks a non-negativity guard on inputs.",
+          "anchor": "any remaining weeks of benefits payable under this section, under section 152.061 or under both those sections, up to a maximum of 35 weeks"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded s. 23.2(9), Part VII.1 s. 152.061, and prescribed failure-to-agree division rules",
+          "where": "E-5.6 ss. 23.2(9), 152.061; SOR/96-332",
+          "limits": [
+            "kind",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        "ESC-3"
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.3-1",
+      "provision": "23.3(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 23.3(1) correspond cleanly ('in order to care for or support that adult' / 'qui doit en prendre soin ou lui fournir du soutien', 'doivent être payées')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement marks 'critically ill adult' as a regulatory definition gap, omitting that 'family member' is likewise defined by regulation.",
+          "anchor": "a major attachment claimant who is a family member of a critically ill adult"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions omit the chapeau's purposive requirement 'in order to care for or support that adult' ('qui doit en prendre soin ou lui fournir du soutien').",
+          "anchor": "in order to care for or support that adult"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'subject to this section' emits (3), (2), (6), and (8) only, silently omitting unencoded subsections 23.3(4), (5), (7), and (9) [provincial offset].",
+          "anchor": "Despite section 18, but subject to this section, benefits are payable to a major attachment claimant"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulatory definitions of 'critically ill adult' and 'family member'",
+          "where": "Employment Insurance Regulations (SOR/96-332)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Unencoded subsections ss. 23.3(4), (5), (7), and (9) [provincial offset]",
+          "where": "E-5.6 ss. 23.3(4), (5), (7), (9)",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.3-2",
+      "provision": "23.3(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'member of a prescribed class of medical practitioners' corresponds to FR 'catégorie de spécialistes de la santé prévue par règlement'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a member of a prescribed class of medical practitioners' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed circumstances and classes of medical practitioners in EI Regulations",
+          "where": "Employment Insurance Regulations (SOR/96-332)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.3-3",
+      "provision": "23.3(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 23.3(3) correspond cleanly ('doivent être payées', exhaustion/death/52-week end triggers)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Paraphrases subpara. (b)(i) 'all benefits payable under this section in respect of the adult are exhausted' as 'exhaustion of 15 weeks' (exhaustion can occur earlier when shared with s. 152.062 or capped under s. 12(5)/(6)), and drops filing/pre-certificate qualifiers in para. (a).",
+          "anchor": "all benefits payable under this section in respect of the adult are exhausted"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Chapeau 'Subject to section 12' emits 12(3) only, silently omitting unencoded s. 12(4.5) (the Act-wide 15-week/52-week critically ill adult cap parallel to s. 12(4.1)) as well as ss. 12(5) and 12(6).",
+          "anchor": "Subject to section 12, benefits under this section are payable for each week of unemployment"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded s. 12(4.5) [Act-wide 15-week/52-week critically ill adult cap], ss. 12(5)-(6), and s. 23.3(4) [exceptions to subpara. (3)(a)(ii)]",
+          "where": "E-5.6 ss. 12(4.5), 12(5)-(6), 23.3(4)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.3-6",
+      "provision": "23.3(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'any remaining weeks ... up to a maximum of 15 weeks' corresponds cleanly to FR 'qu'il reste à verser ... jusqu'à concurrence de quinze semaines'; both make failure-to-agree division mandatory."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Sentence 1 ('may be divided') is a 'permission', but s. 23.3(6) bundles a mandatory Sentence 2 ('If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules' / FR 'doit être effectué'), which is a 'duty' omitted from quote and conditions.",
+          "anchor": "If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'claimants sharing critically ill adult benefits for the same adult' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions omit Sentence 2's 'If they cannot agree' branch.",
+          "anchor": "If they cannot agree, the weeks of benefits are to be divided in accordance with the prescribed rules."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Formula lesser(claimant1Weeks + claimant2Weeks, 15) omits 'any remaining weeks' ('qu'il reste à verser'): if weeks were already paid before sharing, only remaining unpaid weeks can be divided; also lacks a non-negativity guard on inputs.",
+          "anchor": "any remaining weeks of benefits payable under this section, under section 152.062 or under both those sections, up to a maximum of 15 weeks"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded s. 23.3(7), Part VII.1 s. 152.062, and prescribed failure-to-agree division rules",
+          "where": "E-5.6 ss. 23.3(7), 152.062; SOR/96-332",
+          "limits": [
+            "kind",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        "ESC-3"
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-23.3-8",
+      "provision": "23.3(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Benefits under section 23.1 or 152.06 are not payable' corresponds cleanly to FR 'Aucune prestation visée aux articles 23.1 ou 152.06 n'est à payer'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Actor 'a claimant' is wrong: 'Benefits under section 23.1 or 152.06 are not payable' ('Aucune prestation ... n'est à payer') prohibits the Commission from paying compassionate care benefits in respect of the adult during the s. 23.3(3)/152.062(3) period, even if claimed by a different claimant.",
+          "anchor": "Benefits under section 23.1 or 152.06 are not payable in respect of an adult"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture the statutory prerequisites (prose conditions marked as Design Plan v2 debt).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Depends on 'the period referred to in subsection (3)' (encoded as definition rule EIA-23.3-3), but defLinks is empty.",
+          "anchor": "during the period referred to in subsection (3) or 152.062(3)"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part VII.1 ss. 152.06 and 152.062(3) (and parallel unencoded bars in ss. 23.2(10), 23.2(10.1))",
+          "where": "E-5.6 ss. 23.2(10)-(10.1), 152.06, 152.062(3)",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-24-1",
+      "provision": "24(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR s. 24(1) correspond cleanly on Governor in Council approval and Commission regulation-making power for work-sharing."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission (with Governor in Council approval)' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions frame claimant qualification and work-sharing agreement attributes as conditions on the Commission's regulation-making power and omit that approval is 'by special or general direction of the Commission'.",
+          "anchor": "employed under a work-sharing agreement that has been approved for the purposes of this section by special or general direction of the Commission"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Work-sharing regulations in SOR/96-332 and unencoded subsections ss. 24(2) [no review under s. 112] and 24(3) [work-sharing unemployment/availability deeming]",
+          "where": "SOR/96-332; E-5.6 ss. 24(2)-(3)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "EIA-153.1-1",
+      "provision": "153.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Despite anything in this Act' corresponds to FR 'Malgré les autres dispositions de la présente loi'; EN 'shall ... make any regulations it considers necessary' corresponds to FR 'prend ... les règlements qu'elle juge nécessaires'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies this provision under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Commission (with Governor in Council approval)' accurately identifies the norm bearer.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reflects the operative statutory text and marks partial coverage / gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions omit 'it considers necessary' ('qu'elle juge nécessaires') and omit the s. 153.1(3) exclusion of persons subject to a s. 7.1 increase, while the overrides note overstates 'to guarantee 600-hour alternate access'.",
+          "anchor": "make any regulations it considers necessary respecting the establishment and operation of a scheme"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts accurately reflect the numerical week/hour quantities in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula required for this non-computational provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Overrides accurately reflect the override and deeming triggers present in this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No intra-block encoded definition rule is consumed directly outside the linked overrides.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part VIII.1 alternate-access regulations in SOR/96-332 and unencoded subsections ss. 153.1(2) and 153.1(3) [s. 7.1 violation exclusion]",
+          "where": "SOR/96-332; E-5.6 ss. 153.1(2)-(3)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ]
+}

@@ -1,0 +1,2083 @@
+{
+  "block": "ita-international",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-db3056e9",
+  "layer": "second-reading",
+  "who": "lawyer agent (independent blind bilingual judge, Google Gemini — Gemini 4 Hydrogen High runner + isolated Gemini Pro statutory advisor for hard/borderline calls; filed as second-reading because the drafter's model family is not recorded in ita-international on main, qualifying as cross-family-judge if not drafted by Google Gemini)",
+  "model": "google/gemini",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), Justice Canada XML snapshot 855cdfc (2026-11-16), lims pit-date 2026-06-18, lims lastAmendedDate 2026-06-18, lims current-date 2026-10-29, English and French",
+  "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, each non-ok verdict mechanically anchored to a verbatim substring of the official XML text (0 anchor failures)",
+  "mechanical": [
+    "python3 tools/rules_ita-international.py check(): 32 rules, 23 override edges (5 encoded, 18 unencoded), 19 definition links; all quote, override-words, section, defLink and formula checks pass",
+    "python3 tools/check_golden.py --committed-only: PASSED",
+    "python3 tools/check_counts.py: PASSED",
+    "lake build CaLaw.Rules.International CaLaw.Rules.InternationalProperties: clean exit 0 (14 golden theorems + 4 worked fact patterns + 10 combo edge theorems + 11 full-range properties)",
+    "lake env lean tests/boundary/BoundaryInternational.lean: clean exit 0 (49 boundary theorems over 11 formula rules; matches tools/boundary.py output byte-for-byte with 2 flip-inertness notes on ITA-113-1-A1 sub 1/2 and ITA-113-1-B sub 1)",
+    "tools/accounting.py (run without a --vars file): 32 rules, 129 unaccounted items (adjudicated per rule: 35 D1 flags are false positives from section-wide 95(1) matching, 90 T1/T2/T4/N1 flags on ITA-95-1-FA/CFA/RTF are section-wide false positives, 6 T1 flags on 212(1)/212(2)/212(5)/215(6) reflect external deemings, while 11 T1 flags on ITA-214-3 and T4 floor flags on ITA-93-1 and ITA-95-1-FAPI identify genuine omissions)",
+    "tools/comparators.py (EN+FR): 11 formula rules, 4 C1 flags on ITA-113-1-A1 (1/2) and ITA-113-1-B (1), all 4 adjudicated as word-literal/layout false positives ('one-half'/'une demie', 'one'/'l'unité')"
+  ],
+  "summary": {
+    "rulesTotal": 32,
+    "rulesAllOk": 14,
+    "fieldsTotal": 256,
+    "countsByVerdict": {
+      "ok": 219,
+      "wrong": 2,
+      "missing": 20,
+      "contestable": 15
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 29,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "statement": {
+        "ok": 26,
+        "wrong": 0,
+        "missing": 5,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 27,
+        "wrong": 1,
+        "missing": 4,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 2,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 25,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 7
+      },
+      "overrides": {
+        "ok": 20,
+        "wrong": 0,
+        "missing": 9,
+        "contestable": 3
+      },
+      "defLinks": {
+        "ok": 32,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 26,
+      "diverge-shared-meaning": 4,
+      "diverge-escalate": 2
+    },
+    "gapCallsTotal": 28,
+    "escalationsTotal": 3
+  },
+  "notChecked": [
+    "French version: checked across all 32 rules via R. v. Daoust bilingual pass",
+    "case law (de jure control, residency, beneficial ownership, arm's length)",
+    "guidance divergence (CRA Income Tax Folios and administrative positions, except noting external s. 123(1)(a)/123.4 rates in ITA-95-1-RTF)",
+    "provisions outside the closure (ss. 15, 18.2, 18.4, 21, 40, 53, 56, 74.1-75, 80, 88, 90(7)-(15), 93.1, 94.1, 95(2), 102, 104, 118-118.9, 123-123.4, 126(7), 128.1, 130.1, 132.1, 143.1, 146-149, 150, 186, 207.6, 212(3), 212(13), 214(13)(c), 214(15), 216(4), 217(1), 218.3(1), 248(1), 251, 257(1); ITR Part LIX; bilateral tax treaties and MLI)",
+    "versions after the pinned date (2026-06-18)"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-212-1",
+      "provision": "212(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory charge ('Every non-resident person shall pay an income tax of 25%') is a duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "anchor": "Every non-resident person shall pay an income tax of 25% on every amount that a person resident in Canada pays or credits, or is deemed by Part I to pay or credit, to the non-resident person",
+          "reason": "Actor restricts to 'receiving specified Canadian-source passive amounts', omitting credited/deemed payments and mischaracterizing non-passive s. 212(1) items such as (a) management fees, (d)(iii) commercial/scientific services, (h) pensions, (j.1) retiring allowances, and (x) tax informant payments."
+        },
+        "statement": {
+          "verdict": "missing",
+          "anchor": "(e) a timber royalty in respect of a timber resource property or a timber limit in Canada",
+          "reason": "Statement summarizes (a)-(d) and 'enumerated retirement/benefit payments (including pensions, RRSPs, RRIFs)', omitting non-retirement paragraphs (e) timber royalties, (g) patronage dividends, (i) restrictive covenants, (s) energy grants, (t) NISA, (u) amateur athlete trusts, (v) funeral arrangements, (x) tax informant program, and (y) FHSA."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures non-resident payee, Canadian-resident/deemed-resident payer, and enumerated-paragraph/carve-out structure as marked prose debt."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 25% statutory withholding rate (25/100); unencoded (d)(vii) carve-out durations sit outside the typed rate formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula rate(25/100, var('amount')) accurately encodes the 25% gross withholding tax."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "except to the extent that the amount is deemed by subsection 104(21) to be a taxable capital gain of the non-resident person",
+          "reason": "Only encodes (d)(xii) -> 212(5) (and omits its counterfactual 'read without reference to' qualifier); omits external exception edges in (c)(i) s. 104(21), (d)(iv) subpara. (i), (i) s. 214(15), (j) s. 207.6(7), (m) ss. 147(10.1)/(20), and (y) s. 146.6(7). (Layer 1 T1 'deemed' flags reflect external deemings, not deemings created by s. 212(1).)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses none of the 6 encoded ss. 95(1)/95(4) definitions. (Layer 1 D1 flags on 'trust', 'disposition', 'taxation year' are false positives from section-wide 95(1) matching.)"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "anchor": "est à inclure en application de l'alinéa 56(1)g) dans le calcul du revenu de la personne non-résidente en vertu de la partie I pour une année d'imposition",
+        "note": "In s. 212(1)(r)(i), EN cites 'paragraph 56(1)(q)' (RESP income inclusion) whereas FR cites 'l'alinéa 56(1)g)' (wrong paragraph letter, enacted typo). Also in s. 212(1)(c)(ii), EN 'as, on account of, in lieu of payment of or in satisfaction of, a dividend ... other than a taxable dividend' compares to FR 'au titre d'un dividende non imposable' (omits 'ou en paiement intégral ou partiel')."
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'fully exempt interest' and 'participating debt interest' (s. 212(3)), bilateral tax treaty rate reductions, and enumerated paragraph carve-outs",
+          "where": "ITA s. 212(3) and Canada's bilateral tax treaties",
+          "limits": [
+            "statement",
+            "conditions",
+            "formula"
+          ]
+        },
+        {
+          "what": "External Part I / Part XIII cross-referenced exceptions (ss. 104(21), 214(15), 207.6(7), 147(10.1), 147(20), 146.6(7))",
+          "where": "ITA Part I & s. 214(15)",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In s. 212(1)(r)(i), how should the direct cross-reference conflict between EN 'paragraph 56(1)(q)' and FR 'l'alinéa 56(1)g)' be resolved under R. v. Daoust?",
+          "readingA": "Apply paragraph 56(1)(q) (RESP income inclusion), matching EN text and the bilingual marginal note ('Registered education savings plan' / 'Régime enregistré d'épargne-études'). Anchor: 'required by paragraph 56(1)(q) to be included in computing the non-resident person's income under Part I for a taxation year'.",
+          "readingB": "Treat FR 'l'alinéa 56(1)g)' literally as enacted in the French version pending statutory amendment. Anchor: 'est à inclure en application de l'alinéa 56(1)g) dans le calcul du revenu de la personne non-résidente en vertu de la partie I pour une année d'imposition'.",
+          "whatTurnsOnIt": "Whether Part XIII 25% withholding applies to RESP payments included under s. 56(1)(q) without needing judicial/statutory correction of the French cross-reference."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-212-2",
+      "provision": "212(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory 25% tax on dividends paid/credited to non-residents is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every non-resident person receiving (or credited/deemed paid) dividends from a Canadian resident corporation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states 25% tax on taxable dividends (excluding ss. 130.1(4), 131(1), 133(7.1) capital gains dividends) and capital dividends, with named gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures payee, payer, and (a)/(b) dividend classes with capital gains dividend exclusion."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 25/100 Part XIII statutory dividend withholding rate."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula rate(25/100, var('dividend')) matches the 25% charge."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides created by s. 212(2); 'deemed by Part I or Part XIV' refers to external deemings (Layer 1 T1 flag is a false positive) and '(other than a capital gains dividend...)' is a dividend-class carve-out."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions align on parties, dividend classes, and exclusions."
+      },
+      "gapCalls": [
+        {
+          "what": "Bilateral tax treaty dividend rate reductions and capital gains dividend definitions (ss. 130.1(4), 131(1), 133(7.1))",
+          "where": "Bilateral tax treaties and ITA ss. 130.1(4), 131(1), 133(7.1)",
+          "limits": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-212-5",
+      "provision": "212(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory 25% withholding tax on film/video rights is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Every non-resident person paid/credited for Canadian motion picture or TV film/video rights."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states (a) motion picture film and (b) TV film/video (excluding Canadian news programs) to the extent relating to Canadian use/reproduction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures non-resident payee, Canadian-resident payer, film/video right, news carve-out, and Canadian-use apportionment."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 25/100 statutory rate."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula rate(25/100, var('amount')) computes 25% on the apportioned Canadian-use amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override edges; incoming exception from ITA-212-1 (s. 212(1)(d)(xii)) matches. (Layer 1 T1 'deemed' flag reflects external Part I deemings.)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree on scope, Canadian news exclusion, and Canadian-use apportionment."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-212-5-1",
+      "provision": "212(5.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory 23% tax on acting services is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Covers non-resident individual actors and corporations related to such actors (clarified in conditions[0])."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures 23% tax on amounts/benefits for Canadian film/video acting services notwithstanding para. 214(13)(c) regulations."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures actor/related-corporation status and Canadian film/video acting services."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 23/100 statutory tax rate."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula rate(23/100, var('amount')) matches the 23% rate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries notwithstanding edge targeting 'any regulation made under paragraph 214(13)(c)' (targetEncoded: false)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree on actor/related corporation scope and 23% rate."
+      },
+      "gapCalls": [
+        {
+          "what": "Paragraph 214(13)(c) regulations and related-person rules (s. 251)",
+          "where": "Income Tax Regulations / ITA ss. 214(13)(c), 251",
+          "limits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-212-13-1",
+      "provision": "212(13.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision encoded as definition under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for deeming/definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes (a) Canadian-deductible partnership payments, (a.1) s. 212(5.1) partnership payers deemed a person, and (b) non-Canadian partnership payees."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Part XIII scope excluding s. 216; branch conditions are carried in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 212(13.1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge -> 216(1) ('other than section 216') and all three deeming edges for (a), (a.1), and (b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions match across (a), (a.1), and (b)."
+      },
+      "gapCalls": [
+        {
+          "what": "Section 102 'Canadian partnership', section 21, and paragraphs 96(1)(f)-(g)",
+          "where": "ITA ss. 21, 96(1)(f)-(g), 102",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-212-13-2",
+      "provision": "212(13.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision encoded as definition under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for deeming/definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states non-resident-to-non-resident/non-Canadian-partnership deeming for (a) non-treaty-protected Canadian source deductions and (b) s. 216 Part I income."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately lists non-resident payer, s. 212(13) exclusion, and Canadian deductibility limbs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 212(13.2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge -> 212(13) ('other than an amount to which subsection (13) applies') and deeming edge for Canadian residence."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Subsection 212(13) deemed-resident payments and s. 248(1) 'treaty-protected business/property'",
+          "where": "ITA ss. 212(13), 248(1)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-212.1-1",
+      "provision": "212.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Explicitly gates when subsection 212.1(1.1) applies; kind applicationGate matches."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for applicationGate rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures non-resident share disposition to non-arm's-length Canadian purchaser where subject and purchaser corporations are connected under modified s. 186(4)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures share disposition, non-arm's-length test ignoring para. 251(5)(b), and modified s. 186(4) connected test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 212.1(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge -> 212.1(1.1) sitting on the gate provision per docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used. (Layer 1 D1 'disposition' flag is a false positive.)"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Arm's length rules (s. 251, para. 251(5)(b)) and connected corporation rules (s. 186(4), s. 186(6))",
+          "where": "ITA ss. 186(4), 186(6), 251",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-212.1-1-1",
+      "provision": "212.1(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "and (b) in computing the paid-up capital at any particular time after March 31, 1977 of any particular class of shares of the capital stock of the purchaser corporation, there shall be deducted that proportion",
+          "reason": "Bundles two distinct norms under kind 'definition': paragraph (a) is a statutory dividend deeming ('definition'), whereas paragraph (b) ('there shall be deducted' / 'est déduit') is a mandatory PUC reduction duty (cf. ITA-92-1 encoded as 'duty')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' matches the primary dividend-deeming rule in (a) encoded by the typed formula."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes both (a) deemed dividend and (b) PUC reduction, explicitly marking (b) as prose formula debt."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "immediately before the disposition, the purchaser corporation controlled the non-resident person",
+          "reason": "Lists only 'Subsection 212.1(1) applies', omitting the (a)(i)/(ii) control branch condition determining which corporation pays the deemed dividend and paragraph (b)'s post-March 31, 1977 temporal scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "March 31, 1977 is an effective-date boundary in unencoded para. (b), not a numeric threshold of the typed (a) formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula excess(nonShareFmv, subjectPuc) accurately encodes paragraph (a)'s deemed dividend ('the amount, if any, by which... exceeds'); para. (b) is marked prose formula debt."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "computed without reference to this section as it applies to the disposition",
+          "reason": "Carries (a)'s deeming edge, but omits paragraph (b)'s repeated counterfactual self-exclusion ('computed without reference to this section as it applies to the disposition')."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used. (Layer 1 D1 'disposition' flag is a false positive.)"
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "anchor": "sur l'excédent du montant visé au sous-alinéa (i) sur le montant visé au sous-alinéa (ii)",
+        "note": "In s. 212.1(1.1)(b), EN says 'exceeds the amount, if any, by which (i) ... exceeds (ii)' whereas FR omits 'éventuel' on the inner subtraction ('sur l'excédent du montant visé au sous-alinéa (i)...'). Shared meaning via EN and s. 257(1) is floored at zero."
+      },
+      "gapCalls": [
+        {
+          "what": "Paid-up capital definition (s. 89(1)) and paragraph 212.1(1.1)(b) pro-rata PUC reduction formula",
+          "where": "ITA ss. 89(1), 212.1(1.1)(b)",
+          "limits": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-214-1",
+      "provision": "214(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition against any deduction from section 212 gross amounts."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Non-resident person liable for Part XIII tax under section 212."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states no deduction whatever from section 212 amounts."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures applicability when tax is payable under section 212."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 214(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges stated in s. 214(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-214-3",
+      "provision": "214(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rules properly encoded as kind 'definition' under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for deeming/definition rules."
+        },
+        "statement": {
+          "verdict": "missing",
+          "anchor": "where paragraph 132.1(1)(d) would, if Part I were applicable, require an amount to be included in computing a taxpayer's income for a taxation year by reason of a designation by a mutual fund trust under subsection 132.1(1)",
+          "reason": "Summary of (b)-(l) omits (f.1) mutual fund trust s. 132.1(1)(d), (i) RRIF s. 146.3, (k) amateur athlete trust s. 143.1(2), (l) NISA s. 12(10.2), and (f)(i)(C) s. 128.1(4)(a)(i) emigration timing."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "where subsection 130.1(2) would, if Part I were applicable, deem an amount received by a shareholder of a mortgage investment corporation to have been received by the shareholder as interest",
+          "reason": "Condition 'Part I would require inclusion of the amount if Part I applied' is false for paragraph (e), which is triggered when subsection 130.1(2) would deem an amount received by a MIC shareholder to have been received as interest (not a Part I income inclusion)."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "anchor": "the day that is 90 days after the end of the taxation year",
+          "reason": "Amounts is empty [], omitting the 90-day timing rule in subpara. (f)(i)(B) even though statement explicitly cites 'the 90-day timing rule in subpara. (f)(i)(B)' (unlike sibling prose rules ITA-216-1 and ITA-217-2 which record durations in amounts)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "that amount shall be deemed to have been paid to the individual under an income-averaging annuity contract",
+          "reason": "Pattern 15: encodes only paragraph (a)'s deeming edge and omits 10 distinct operative deeming edges in paragraphs (b), (b.1), (c), (d), (e), (f), (f.1), (i), (k), and (l) (flagged by Layer 1 T1). Note: (f)(i)(C) 'deemed by subparagraph 128.1(4)(a)(i)' is an external reference, not a deeming created by s. 214(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used. (Layer 1 D1 'trust'/'taxation year' flags are false positives.)"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree on operative rules; minor stylistic difference in (f)(i)(C) where FR omits 'immédiatement' before 'précède la fin de cette année'."
+      },
+      "gapCalls": [
+        {
+          "what": "Part I provisions referenced in s. 214(3)(a)-(l) (ss. 12(10.2), 15, 56(1)(f)/(y), 56(2), 104(13), 128.1(4)(a)(i), 130.1(2), 132.1(1), 143.1(2), 146, 146.3, 147)",
+          "where": "ITA Part I",
+          "limits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-215-1",
+      "provision": "215(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory withholding, remittance, and reporting obligation is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person paying, crediting, or providing an amount subject to Part XIII tax."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures withholding, forthwith remittance, prescribed statement, notwithstanding clause, and subpara. 94(3)(a)(viii) / s. 216.1(1) counterfactual."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Part XIII taxable/counterfactual payment trigger (prose conditions marked debt)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 215(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "if this Act were read without reference to subparagraph 94(3)(a)(viii) and to subsection 216.1(1)",
+          "reason": "Carries notwithstanding edge ('any agreement or law to the contrary'), but omits an exception/modification edge for the counterfactual reading-without-reference to subpara. 94(3)(a)(viii) and s. 216.1(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'forthwith' aligns with FR 'sans délai'."
+      },
+      "gapCalls": [
+        {
+          "what": "Subparagraph 94(3)(a)(viii), subsection 216.1(1), and prescribed remittance statement form",
+          "where": "ITA ss. 94(3)(a)(viii), 216.1(1); CRA prescribed forms",
+          "limits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-215-6",
+      "provision": "215(6)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "and is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person or otherwise recover from the non-resident person any amount paid by that person as tax under this Part on behalf thereof.",
+          "reason": "Compound deontic norm in one sentence: primary liability to pay unwithheld tax is a 'duty', while the second clause ('is entitled to deduct or withhold ... or otherwise recover') is a statutory 'permission' omitted from quote and kind (cf. rule-shape.md 'one operative statement')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Payer failing to deduct/withhold under s. 215 (minor narrowing of 'a person', which can include agents under ss. 215(2)-(3))."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Explicitly captures both the liability duty and the recovery permission."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "any amount paid by that person as tax under this Part on behalf thereof",
+          "reason": "Lists only failure to deduct/withhold under s. 215, omitting the payment-to-non-resident predicate for the duty and the 'any amount paid by that person as tax' condition triggering the recovery permission."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 215(6)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose liability ('the whole of the amount that should have been deducted or withheld'); formula: null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides created by s. 215(6) (Layer 1 T1 'deemed' flag reflects external deemings)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree (minor FR gender agreement typo 'portée' for 'montant')."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-216-1",
+      "provision": "216(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Elective Part I net-basis filing option is appropriately classified as a permission (with consequential Part I liability noted in statement)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Non-resident person receiving Canadian real/immovable property rent or timber royalties."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures election timing, Part I saving, Part XIII replacement, and (a)-(c) terms while naming (d)-(e) as gaps."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "If an amount has been paid during a taxation year to a non-resident person or to a partnership of which that person was a member",
+          "reason": "Omits receipt through a partnership ('or to a partnership of which that person was a member') from conditions[0]."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records both 2-year general and 6-month undertaking filing deadlines."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation in s. 216(1); formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "in subsection 18.2(1) and section 18.21 do not apply in computing the non-resident person's income.",
+          "reason": "Carries 212(1) exception and Part I saving, but omits paragraph (e)'s explicit 'do not apply' exception edges targeting s. 18.2(1) definitions and s. 18.21 (as well as s. 149 and ss. 118-118.9 exclusions in (a)/(d) and 'as though' deemings in (a)-(c))."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used. (Layer 1 D1 flags are false positives.)"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Section 216(4) undertaking, s. 149, ss. 118-118.9, ss. 18.2(1)/18.21, and prescribed form",
+          "where": "ITA ss. 18.2(1), 18.21, 118-118.9, 149, 216(4)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-217-2",
+      "provision": "217(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exemption ('No tax is payable under this Part ... if') cleanly fits kind 'exemption'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Non-resident person receiving Canadian benefits (defined in s. 217(1), named gap; actor phrasing 'pension/retirement benefits' is slightly narrower shorthand)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states exemption, 6-month filing, election requirement, and s. 217(1) named gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 6-month Part I filing and s. 217 election."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 6-month filing deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge -> 212(1) ('No tax is payable under this Part...')."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used. (Layer 1 D1 'taxation year' flag is a false positive.)"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'Canadian benefits' in s. 217(1)",
+          "where": "ITA s. 217(1)",
+          "limits": [
+            "actor",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-218.3-2",
+      "provision": "218.3(2)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "anchor": "(c) the payer shall, notwithstanding any agreement or law to the contrary, (i) deduct or withhold 15% from the amount paid or credited, (ii) immediately remit that amount to the Receiver General on behalf of the non-resident investor on account of the tax, and (iii) submit with the remittance a statement in prescribed form.",
+          "reason": "Packs three distinct norms across two actors into one 'duty' record: (a) statutory deeming ('definition'), (b) investor tax liability ('duty'), and (c) payer withholding/remittance/filing ('duty'), violating docs/rule-shape.md ('one operative statement')."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "anchor": "the non-resident investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40) from the disposition; and (c) the payer shall, notwithstanding any agreement or law to the contrary",
+          "reason": "Conflates two distinct norm-bearers ('a non-resident investor ... (and its payer)') in one actor field."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes (a), (b), and (c) including s. 218.3(1) named gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures assessable distribution on a Canadian property mutual fund investment."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 15/100 statutory rate."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "the non-resident investor is liable to pay an income tax of 15% on the amount of any gain (for greater certainty as determined under section 40) from the disposition",
+          "reason": "Quote is taken from para. (b) (15% on 'any gain (for greater certainty as determined under section 40)'), whereas formula computes 15/100 * assessableDistribution, which matches payer withholding in para. (c)(i) directly and equals (b) only when s. 40(1)(a)(i) disposition outlays/expenses are nil and assessableDistribution >= 0."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "is deemed for the purposes of this Act, other than section 150, to have disposed at that time",
+          "reason": "Buries 'other than section 150' inside the deeming edge target instead of a dedicated exception edge -> '150', and sets Edge 2 (forGreaterCertainty) target to prose 'section 40 gain determination' rather than provision '40'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded ss. 95(1)/95(4) defined terms used. (Layer 1 D1 'disposition' flag is a false positive.)"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'Canadian property mutual fund investment' and 'assessable distribution' (s. 218.3(1)), and s. 40 gain computation",
+          "where": "ITA ss. 40, 218.3(1)",
+          "limits": [
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-90-1",
+      "provision": "90(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory income inclusion ('there is to be included') is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer resident in Canada receiving a dividend from a non-resident corporation."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 90(1) dividend income inclusion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Canadian residence and receipt of dividend on share of a non-resident corporation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 90(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in s. 90(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Applies to any non-resident corporation (not only foreign affiliates). (Layer 1 D1 'taxation year' flag is a false positive.)"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-90-6",
+      "provision": "90(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory upstream-loan income inclusion ('is to be included') is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer resident in Canada (statement clarifies creditor partnerships as well as creditor foreign affiliates)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes upstream loan rule, creditor affiliate/partnership, s. 15(2) exception, and ss. 90(7)-(15) named gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures non-application of s. 15(2) and specified-debtor loan from FA or creditor partnership."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 90(6)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge -> 15(2) ('Except where subsection 15(2) applies')."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA ('foreign affiliate'), matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'specified debtor' and 'specified amount' and exceptions/deductions in ss. 90(7)-(15)",
+          "where": "ITA ss. 90(7)-(15)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-91-1",
+      "provision": "91(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory FAPI income inclusion ('there shall be included') is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer resident in Canada owning shares of a controlled foreign affiliate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states FAPI inclusion by participating percentage for each CFA taxation year ending in the taxpayer's year."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Canadian residence and CFA shareholding/year-end trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 91(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula computation; formula: null is appropriate (participating percentage defined externally in s. 95(1))."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in s. 91(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-CFA and ITA-95-1-FAPI, covering both encoded defined terms used in s. 91(1)."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'participating percentage' in s. 95(1)",
+          "where": "ITA s. 95(1)",
+          "limits": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-91-4",
+      "provision": "91(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary deduction ('there may be deducted') is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer with s. 91(1) FAPI inclusion in current or 5 preceding taxation years."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures lesser of (a) unclaimed FAT * RTF and (b) excess of income amount over prior 5-year s. 91(4) deductions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 5-year inclusion window and unclaimed FAT condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 5-year carryback/carryforward window."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula lesser(mul(unclaimedFat, rtf), excess(incomeAmount, priorDeducted)) matches (a) and (b) ('the amount, if any, by which... exceeds') exactly."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in s. 91(4)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-RTF ('relevant tax factor'), matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'foreign accrual tax' in s. 95(1)",
+          "where": "ITA s. 95(1)",
+          "limits": [
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-91-5",
+      "provision": "91(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary deduction ('there may be deducted') is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Canadian resident receiving taxable-surplus dividend from a current or former CFA (clarified in conditions/statement)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes (a) and (b), explicitly naming s. 257 / non-negative para. (a) floor and Reg. 5900 as gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Canadian residence, current/former CFA share dividend, and prescribed taxable-surplus portion."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 91(5)."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "the lesser of (a) the amount by which that portion of the dividend exceeds the amount, if any, deductible in respect thereof under paragraph 113(1)(b), and (b) the amount, if any, by which",
+          "reason": "Paragraph (a) uses bare sub(taxableSurplusDividend, s113bDeduction) matching the literal absence of 'if any' in (a) (and s. 257 is named as a gap in statement); however, over unrestricted independent inputs where s113bDeduction > taxableSurplusDividend, the standalone formula can return a negative deduction unless constrained by s. 113(1)(b) or floored by s. 257(1)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in s. 91(5)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-CFA ('controlled foreign affiliate'), matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions match, including the contrast between 'exceeds' ('l'excédent') in (a) and 'the amount, if any, by which ... exceeds' ('l'excédent éventuel') in (b)."
+      },
+      "gapCalls": [
+        {
+          "what": "ITA s. 257(1) non-negative subtraction rule and ITR Part LIX (s. 5900) taxable surplus rules",
+          "where": "ITA s. 257(1); ITR s. 5900",
+          "limits": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should ITA-91-5 paragraph (a) ('the amount by which that portion of the dividend exceeds the amount, if any, deductible ... under paragraph 113(1)(b)') be encoded with bare `sub` (literal text, relying on s. 113(1)(b) cap / s. 257(1)) or `excess` (reflecting s. 257(1) floor)?",
+          "readingA": "Literal encoding using `sub` because paragraph (a) omits 'if any' while paragraph (b) includes 'if any', with s. 257(1) recorded as a named gap. Anchor: '(a) the amount by which that portion of the dividend exceeds the amount, if any, deductible in respect thereof under paragraph 113(1)(b)'.",
+          "readingB": "Statutory-context encoding using `excess` under ITA s. 257(1) so the standalone Expr deduction can never become negative on unconstrained variable assignments. Anchor: 'there may be deducted, in respect of such portion of the dividend as is prescribed to have been paid out of the taxable surplus of the affiliate, in computing the taxpayer's income for the year, the lesser of (a) the amount by which that portion of the dividend exceeds'.",
+          "whatTurnsOnIt": "Whether standalone evaluation of ITA-91-5 and full-range Lean properties satisfy non-negativity without an external s113bDeduction <= taxableSurplusDividend invariant."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-92-1",
+      "provision": "92(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory ACB additions/deductions ('there shall be added ... there shall be deducted') are a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taxpayer resident in Canada computing ACB of foreign affiliate shares."
+        },
+        "statement": {
+          "verdict": "missing",
+          "anchor": "any dividend received by the taxpayer before that time, to the extent of the amount deducted by the taxpayer, in respect of the dividend, under subsection 91(5)",
+          "reason": "Statement omits 'before that time' in (b)(ii), 'for the year or any preceding taxation year', s. 74 of the 1952 Act, prose formula debt, and the substantive EN/FR divergence in s. 92(1)(b)(i)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "anchor": "In computing, at any time in a taxation year, the adjusted cost base to a taxpayer resident in Canada of any share owned by the taxpayer",
+          "reason": "Conditions lists only 'Taxpayer resident in Canada owns a share of a foreign affiliate', omitting the 'at any time in a taxation year' / 'in respect of that share' / 'before that time' qualifiers."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 92(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; formula: null."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "but for subsection 56(4.1) and sections 74.1 to 75 of this Act and section 74 of the Income Tax Act",
+          "reason": "Encodes only clause 95(2)(f.11)(ii)(D) exception; omits counterfactual 'but for' override edges for s. 56(4.1), ss. 74.1-75, and 1952 Act s. 74 in (a), (b)(ii), and FR (b)(i)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA ('foreign affiliate'), matching text."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "anchor": "(i) toute somme qui est déduite par le contribuable, en application des paragraphes 91(2) ou (4), dans le calcul de son revenu pour une année ou pour une année d'imposition antérieure (ou qui aurait été déductible par lui en l'absence du paragraphe 56(4.1) et des articles 74.1 à 75 de la présente loi et de l'article 74 de la Loi de l'impôt sur le revenu , chapitre 148 des Statuts revisés du Canada de 1952)",
+        "note": "Major substantive divergence in s. 92(1)(b)(i): EN reads only 'any amount deducted by the taxpayer under subsection 91(2) or (4)', completely omitting both 'for the year or any preceding taxation year' and the entire attribution 'but for' parenthetical (ss. 56(4.1), 74.1-75, 1952 Act s. 74) that FR includes and that both languages include in (a) and (b)(ii)."
+      },
+      "gapCalls": [
+        {
+          "what": "Attribution rules (ss. 56(4.1), 74.1-75, 1952 Act s. 74), clause 95(2)(f.11)(ii)(D), and ss. 91(2)-(3)",
+          "where": "ITA ss. 56(4.1), 74.1-75, 91(2)-(3), 95(2)(f.11)(ii)(D)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under s. 92(1)(b)(i), does the ACB deduction include attributed-FAPI 'but for' s. 91(2)/(4) deductions per FR (matching (a) and (b)(ii) symmetry), or only amounts actually deducted by the taxpayer per EN (R. v. Daoust Step 1 vs Step 2)?",
+          "readingA": "Literal EN narrower reading: only amounts actually deducted by the taxpayer under ss. 91(2) or (4) are deducted from ACB under (b)(i). Anchor: '(i) any amount deducted by the taxpayer under subsection 91(2) or (4), and'.",
+          "readingB": "Purposive/FR symmetric reading: includes amounts deductible for a year or any preceding year but for ss. 56(4.1), 74.1-75, and 1952 Act s. 74, avoiding unreduced phantom ACB additions matching (a). Anchor: '(i) toute somme qui est déduite par le contribuable, en application des paragraphes 91(2) ou (4), dans le calcul de son revenu pour une année ou pour une année d'imposition antérieure (ou qui aurait été déductible par lui en l'absence du paragraphe 56(4.1) et des articles 74.1 à 75 de la présente loi et de l'article 74 de la'.",
+          "whatTurnsOnIt": "Whether a taxpayer whose FAPI inclusion was attributed to a family member under ss. 56(4.1)/74.1-75 gets an asymmetrical ACB increase under (a) without the offsetting FAT deduction reduction under (b)(i)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-93-1",
+      "provision": "93(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Elective rule ('if a corporation resident in Canada elects') appropriately carries kind 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Corporation resident in Canada disposing (or whose foreign affiliate disposes) of FA shares."
+        },
+        "statement": {
+          "verdict": "missing",
+          "anchor": "deemed to be equal to the amount, if any, by which (i) the amount deemed by that subsection to be the gain from the disposition of the share determined without reference to this paragraph exceeds (ii) the elected amount.",
+          "reason": "Pattern 16 / Layer 1 T4: statement writes only 'is reduced correspondingly', dropping the statutory floor words 'the amount, if any, by which' from para. (b) (even though overrides[1].target mentions '(floored at zero)'), and omits 'except for the purposes of paragraph 53(1)(a)' from statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Canadian corporate share disposition (direct or via FA) and prescribed election up to gain."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in s. 93(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; formula: null."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "is deemed (i) to have been a dividend received on the share from the particular affiliate by the disposing corporation or disposing affiliate, as the case may be, immediately before that time, and (ii) not to have been received by the disposing corporation or disposing affiliate, as the case may be, as proceeds of disposition in respect of the disposition of the share",
+          "reason": "Edge 1 combines two distinct deemings under (a)(i) (deemed dividend) and (a)(ii) (deemed not proceeds of disposition) into one edge (cf. rule-shape.md 'every deeming in it needs its own edge'), and omits counterfactual self-exclusions 'in the absence of this subsection' and 'determined without reference to this paragraph'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA ('foreign affiliate'), matching text."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "anchor": "être égal à l'excédent du montant visé au sous-alinéa (i) sur celui visé au sous-alinéa (ii)",
+        "note": "In s. 93(1)(b), EN specifies 'the amount, if any, by which' (explicit floor), whereas FR uses 'l'excédent' without 'éventuel'; also in (b)(ii), EN uses defined 'the elected amount' while FR says 'le montant indiqué dans le document concernant le choix'. Shared meaning under Daoust + s. 257(1) is floored at zero and capped at (a) gain."
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed election rules (ITR s. 5902), s. 40(3), and para. 53(1)(a)",
+          "where": "ITR s. 5902; ITA ss. 40(3), 53(1)(a)",
+          "limits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-95-1-FA",
+      "provision": "95(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition encoded as kind 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states 1% taxpayer equity percentage, 10% related-group equity percentage, counterfactual exclusion, and NRO exception."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definitional criteria carried cleanly in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 1% (1/100) and 10% (10/100) equity percentage thresholds."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; formula: null."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "where each such equity percentage is determined as if the determinations under paragraph (b) of the definition equity percentage in subsection 95(4) were made without reference to the equity percentage of any person in the taxpayer or in any person related to the taxpayer",
+          "reason": "Overrides is empty [], omitting the explicit counterfactual modification targeting paragraph (b) of the 'equity percentage' definition in subsection 95(4) (encoded in this slice as ITA-95-4-EP). (Layer 1 T1/T2/T4/N1 flags are false positives from section-wide 95(1) scanning.)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-4-EP ('equity percentage'), matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Related persons (s. 251) and NRO definition (s. 133(8))",
+          "where": "ITA ss. 133(8), 251",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-95-1-CFA",
+      "provision": "95(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition encoded as kind 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes (a) direct control and (b)(i)-(iv) 4-other-Canadian-shareholder look-through test, naming control case law and s. 251 as gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definitional criteria carried cleanly in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records maximum 4 other Canadian resident shareholders threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; formula: null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in 'controlled foreign affiliate' definition. (Layer 1 T1/T2/T4 flags are false positives from section-wide 95(1) scanning.)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA ('foreign affiliate'), matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "De jure control case law and arm's length / related rules (s. 251)",
+          "where": "Case law; ITA s. 251",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-95-1-RTF",
+      "provision": "95(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition encoded as kind 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for definition rules."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "A is the percentage set out in paragraph 123(1)(a), and B is (i) in the case of a corporation, the percentage that is the corporation's general rate reduction percentage (as defined by section 123.4) for the taxation year, and (ii) in the case of a partnership, the percentage that would be determined under subparagraph (i) in respect of the partnership if the partnership were a corporation whose taxation year is the partnership's fiscal period",
+          "reason": "Injects external illustrative values ('38%', '13%, giving 1/0.25 = 4') not stated in s. 95(1) (and s. 123.4 general rate reduction can vary), omits (a)(ii)'s partnership computation rule, and narrows (b) 'in any other case' to '(individuals, CCPCs, substantive CCPCs)' omitting trusts and mixed partnerships."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definitional criteria carried cleanly in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 1.9 (19/10) statutory relevant tax factor."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula: null is justified because CaLaw.Rules.Expr lacks division by a variable (1/(A - B))."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "if the partnership were a corporation whose taxation year is the partnership's fiscal period",
+          "reason": "Overrides is empty [], omitting paragraph (a)(ii)'s counterfactual deeming treating a qualifying partnership as a corporation whose taxation year is its fiscal period. (Layer 1 T1/T2/T4 flags are false positives from section-wide 95(1) scanning.)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses none of the other 5 encoded ss. 95(1)/95(4) definitions."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Paragraph 123(1)(a) corporate rate, s. 123.4 general rate reduction percentage, and CCPC / substantive CCPC definitions (ss. 125(7), 248(1))",
+          "where": "ITA ss. 123(1)(a), 123.4, 125(7), 248(1)",
+          "limits": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "field": "statement",
+          "note": "Values '38%', '13%', and '4' in statement come from external provisions (ss. 123(1)(a), 123.4) and practice defaults outside the packet; text-only reading of s. 95(1) specifies 1/(A - B) using A = para. 123(1)(a) percentage and B = s. 123.4 general rate reduction percentage."
+        }
+      ],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-95-1-FAPI",
+      "provision": "95(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory formulaic definition encoded as kind 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for definition rules."
+        },
+        "statement": {
+          "verdict": "missing",
+          "anchor": "G is the amount, if any, by which (a) the total of amounts determined for A.1 and A.2 in respect of the affiliate for the year exceeds (b) the total of all amounts determined for D to F.1 in respect of the affiliate for the year",
+          "reason": "Pattern 16 / Layer 1 T4: drops 'the amount, if any, by which' floor words in F.1(b) and G, omits A.1's 'twice' (2x) multiplier, and omits the post-1975 accrual cutoff in B and E."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definitional criteria carried in statement."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "anchor": "A.1 is twice the total of all amounts included in computing the affiliate's income from property or businesses (other than active businesses) for the year because of subsection 80(13)",
+          "reason": "Amounts is empty [], omitting the multiplier 2 ('twice' / 'le double') in element A.1."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "means the amount determined by the formula (A + A.1 + A.2 + B + C) - (D + E + F + F.1 + G + H)",
+          "reason": "Leaves formula: null as prose debt even though the top-level FAPI formula (and elements A.1, E, F.1, G) can be expressed in CaLaw.Rules.Expr."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "if section 80 did not apply to the affiliate for the year or a preceding taxation year",
+          "reason": "Overrides is empty [], omitting explicit counterfactual exclusions and deemings inside A-H (e.g. 'if section 80 did not apply', 'subsection 18.4(6) were read without reference to...', 'were deemed to be nil', 'subsection 94.1(1) were applicable', 'subsection 88(3.3)', 'deemed by paragraph 93.1(2)(a)')."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA and ITA-95-1-CFA, matching text ('excluded property' is distinct from encoded 'equity percentage')."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "anchor": "l'excédent du total visé au sous-alinéa (i) sur la somme visée au sous-alinéa (ii)",
+        "note": "In element F.1(b), EN writes 'the amount, if any, by which' while FR omits 'éventuel' ('l'excédent du total...'), even though FR includes 'éventuel' in element G. Shared meaning via EN + s. 257(1) is floored at zero."
+      },
+      "gapCalls": [
+        {
+          "what": "Sub-components A through H, s. 95(2) recharacterization rules, ss. 18.4, 80, 80.4(2), 88(3), 93.1, 94.1, and Reg. Part LIX prescribed amounts",
+          "where": "ITA ss. 18.4, 80, 80.4, 88(3), 93.1, 94.1, 95(2); ITR Part LIX",
+          "limits": [
+            "statement",
+            "formula",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-95-4-DEP",
+      "provision": "95(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition encoded as kind 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures class-by-class share proportion and selection of highest class proportion, marking max-over-classes as prose formula debt."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definitional criteria carried in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 100 percentage base."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula: null is justified because CaLaw.Rules.Expr cannot express max over an arbitrary number of share classes."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in 'direct equity percentage' definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses none of the other 5 encoded ss. 95(1)/95(4) definitions."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "anchor": "déterminer le pourcentage que représente le nombre d'actions de cette catégorie, appartenant à cette personne à ce moment, par rapport au nombre total d'actions émises de cette catégorie à ce moment",
+        "note": "EN (a)-(b) uses a two-step phrasing ('determine the proportion of 100 ... when expressed as a percentage'), whereas FR (a) computes 'le pourcentage' directly; both yield the identical percentage."
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-95-4-EP",
+      "provision": "95(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Statutory definition encoded as kind 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' is standard for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes (a) + (b) recursive ownership chain and the 'participating percentage' exception excluding Canadian-resident corporations, marking recursive sum as prose formula debt."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definitional criteria carried in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds or rates in 'equity percentage'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Formula: null is justified because CaLaw.Rules.Expr cannot express recursive summation over arbitrary corporate ownership chains."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "anchor": "except that for the purposes of the definition participating percentage in subsection 95(1), paragraph (b) shall be read as if the reference to \"any corporation\" were a reference to \"any corporation other than a corporation resident in Canada\"",
+          "reason": "Overrides is empty [], omitting the explicit 'except that ... shall be read as if' carve-out modifying paragraph (b) for the s. 95(1) definition 'participating percentage'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-4-DEP ('direct equity percentage'), matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'participating percentage' in s. 95(1)",
+          "where": "ITA s. 95(1)",
+          "limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-113-1-AD",
+      "provision": "113(1)(a),(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary deduction ('there may be deducted') is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Corporation resident in Canada receiving a dividend from a foreign affiliate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states 100% exempt-surplus (a) and pre-acquisition-surplus (d) deductions, naming s. 53(2)(b) and Reg. Part LIX as gaps."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Canadian corporate recipient and prescribed exempt/pre-acquisition surplus dividend portions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds in (a) and (d) (prose summary uses '100%')."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "(a) an amount equal to such portion of the dividend as is prescribed to have been paid out of the exempt surplus, as defined by regulation (in this Part referred to as \"exempt surplus\") of the affiliate,",
+          "reason": "Leaves formula: null without marking prose formula debt, whereas (a)+(d) is directly expressible as add(var('exemptSurplusDiv'), var('preAcqSurplusDiv')) consistently with siblings (a.1), (b), and (c). Also combines two non-contiguous paragraphs '113(1)(a),(d)' and quotes only (a)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in ss. 113(1)(a)/(d)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA ('foreign affiliate'), matching s. 113(1) chapeau."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "ITR Part LIX (ss. 5900-5907) exempt and pre-acquisition surplus rules, and s. 53(2)(b) ACB reduction",
+          "where": "ITR Part LIX; ITA s. 53(2)(b)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-113-1-A1",
+      "provision": "113(1)(a.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary deduction ('there may be deducted') is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Corporation resident in Canada receiving a hybrid-surplus dividend from a foreign affiliate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states 1/2 base plus lesser of hybrid UFT*(RTF - 1/2) + hybrid NBIT*RTF and 1/2 hybrid-surplus dividend."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Canadian corporate recipient and prescribed hybrid-surplus portion."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records both 1/2 fractions from subpara. (i) and clause (ii)(A)(I)."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "the amount by which 1 the corporation's relevant tax factor for the year exceeds 2 one-half",
+          "reason": "Uses bare sub(var('rtf'), lit('1/2')) rather than excess(var('rtf'), lit('1/2')) without naming s. 257(1) as a gap; over unrestricted inputs rtf < 1/2, the subtraction becomes negative and erodes subpara. (i). (Layer 1 comparators.py C1 flags on 1/2 in EN/FR are adjudicated as word-literal/numbered-layout false positives: 'exceeds 2 one-half' / 'l'excédent ... sur celle visée à la sous-subdivision 2 : ... 2 une demie'. Layer 2 boundary.py notes single-node flip on sub 1/2 is not discriminated.)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in s. 113(1)(a.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA and ITA-95-1-RTF, matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree (including 'one-half' / 'une demie')."
+      },
+      "gapCalls": [
+        {
+          "what": "ITA s. 257(1) non-negative floor rule, s. 126(7) NBIT definition, and ITR Part LIX hybrid surplus / foreign tax rules",
+          "where": "ITA ss. 126(7), 257(1); ITR Part LIX",
+          "limits": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-113-1-B",
+      "provision": "113(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary deduction ('there may be deducted') is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Corporation resident in Canada receiving a taxable-surplus dividend from a foreign affiliate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states lesser of UFT*(RTF - 1) and taxable-surplus dividend portion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Canadian corporate recipient and prescribed taxable-surplus portion."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records constant 1 in para. (b)(i)(B)."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "the amount by which (A) the corporation's relevant tax factor for the year exceeds (B) one",
+          "reason": "Uses bare sub(var('rtf'), lit('1')) rather than excess(var('rtf'), lit('1')) without naming s. 257(1) as a gap; over unrestricted inputs rtf < 1, the formula can return a negative deduction. (Layer 1 comparators.py C1 flags on 1 in EN/FR are adjudicated as word-literal false positives: 'exceeds (B) one' / 'l'excédent ... sur l'élément visé à la division (B): ... (B) l'unité'. Layer 2 boundary.py notes single-node flip on sub 1 is not discriminated.)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in s. 113(1)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA and ITA-95-1-RTF, matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree (including 'one' / 'l'unité')."
+      },
+      "gapCalls": [
+        {
+          "what": "ITA s. 257(1) non-negative floor rule and ITR Part LIX taxable surplus / underlying foreign tax rules",
+          "where": "ITA s. 257(1); ITR Part LIX",
+          "limits": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ITA-113-1-C",
+      "provision": "113(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary deduction ('there may be deducted') is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Corporation resident in Canada receiving a taxable-surplus dividend and paying applicable NBIT."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states lesser of NBIT*RTF and (taxable-surplus dividend - s. 113(1)(b) deduction), explicitly noting 'directly as written'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Canadian corporate recipient, taxable-surplus dividend, and applicable NBIT."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants in s. 113(1)(c)."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "the amount by which such portion of the dividend as is prescribed to have been paid out of the taxable surplus of the affiliate exceeds the deduction in respect thereof referred to in paragraph 113(1)(b)",
+          "reason": "Uses bare sub(var('taxableSurplusDiv'), var('s113bDed')) matching the literal absence of 'if any', without naming ITA s. 257(1) as a gap; over unrestricted independent inputs where s113bDed > taxableSurplusDiv, the standalone formula can return a negative deduction."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges in s. 113(1)(c)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ITA-95-1-FA and ITA-95-1-RTF, matching text."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR versions agree."
+      },
+      "gapCalls": [
+        {
+          "what": "ITA s. 257(1) non-negative floor rule and s. 126(7) NBIT definition",
+          "where": "ITA ss. 126(7), 257(1)",
+          "limits": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for all 32 rules via R. v. Daoust bilingual pass",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

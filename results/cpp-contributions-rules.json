@@ -259,7 +259,7 @@
   "section": "2",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "“pensionable employment” has the meaning assigned by section 6, which is encoded in this block.",
+  "statement": "“pensionable employment” means employment specified in subsection 6(1), which is encoded in this block.",
   "conditions": [],
   "overrides": [],
   "quote": "pensionable employment means employment specified in subsection 6(1);",
@@ -553,7 +553,17 @@
   "amounts": [],
   "defLinks": [
    "CPP-3-PPCPP"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "fact": "noticeGivenAsInParagraph3_1_b"
+    },
+    {
+     "fact": "legislatureProvidedForPlanAndAssumptionInTime"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-3-3",
@@ -625,7 +635,12 @@
   "amounts": [],
   "defLinks": [
    "CPP-3-PPCPP"
-  ]
+  ],
+  "contributionCond": {
+   "not": {
+    "fact": "agreementUnderSubsection4_3InForce"
+   }
+  }
  },
  {
   "id": "CPP-4-3",
@@ -694,7 +709,7 @@
   "section": "4.1",
   "kind": "power",
   "actor": "the Minister of National Revenue",
-  "statement": "The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Part, as section 4.1 provides in full.",
+  "statement": "The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act, as section 4.1 provides in full.",
   "conditions": [],
   "overrides": [],
   "quote": "The Minister of National Revenue may use electronic means to create, communicate, make available, collect, receive, store or otherwise deal with documents or information under this Act. 2007, c. 11, s. 1; 2012, c. 19, s. 226",
@@ -753,7 +768,7 @@
   "section": "6",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, unpaid employment of a child of or a person maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.",
+  "statement": "“Excepted employment” is the employments listed in paragraphs (a) to (k): agriculture and similar work under the $250 cash remuneration or 25 working day limits in paragraph (a), casual employment not for the employer’s trade or business, exchange teachers, employment by a spouse or common-law partner (unless the remuneration is deductible under the Income Tax Act), members of a religious order who have taken a vow of perpetual poverty and whose remuneration is paid either directly or by the member to the order, employment for which no cash remuneration is paid where the person employed is the child of or maintained by the employer, Canadian Forces and RCMP employment except as provided by another Act, employment under a reciprocal agreement exemption, employment by Her Majesty in right of a province or a provincial agent, employment by a foreign government or an international organization, employment of an Indian whose earnings are not included in computing income under the Income Tax Act, and employment excepted by regulation under section 7. The paragraph (a) thresholds carry the amounts.",
   "conditions": [
    "paragraph (a): the employer pays the employee less than $250 in cash remuneration in a year, or employs the employee for less than 25 working days in a year on terms providing for payment of cash remuneration"
   ],
@@ -774,7 +789,31 @@
   ],
   "defLinks": [
    "CPP-2-PENSIONABLEEMP"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "fact": "employmentInParagraph6_2_aIndustries"
+    },
+    {
+     "or": [
+      {
+       "cashBelow": 250
+      },
+      {
+       "and": [
+        {
+         "fact": "termsProvideForCashRemuneration"
+        },
+        {
+         "workingDaysBelow": 25
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-7-1",
@@ -931,7 +970,10 @@
    "CPP-2-CSW",
    "CPP-2-BASICEX",
    "CPP-2-MAXCONTRIB"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2019
+  }
  },
  {
   "id": "CPP-8-1.2",
@@ -982,7 +1024,10 @@
    "CPP-2-CSW",
    "CPP-2-ADDLMAXPE",
    "CPP-2-MAXPE"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2024
+  }
  },
  {
   "id": "CPP-8-2",
@@ -1303,7 +1348,10 @@
    "CPP-2-CSW",
    "CPP-2-BASICEX",
    "CPP-2-MAXCONTRIB"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2019
+  }
  },
  {
   "id": "CPP-9-1.2",
@@ -1354,7 +1402,10 @@
    "CPP-2-CSW",
    "CPP-2-ADDLMAXPE",
    "CPP-2-MAXPE"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2024
+  }
  },
  {
   "id": "CPP-9-2",
@@ -1451,7 +1502,17 @@
    "CPP-2-BASICEX",
    "CPP-2-MAXCONTRIB",
    "CPP-2-SWB"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "fact": "residentInCanadaForItaDuringYear"
+    },
+    {
+     "fact": "hasContributorySelfEmployedEarnings"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-10-1.1",
@@ -1517,7 +1578,24 @@
    "CPP-2-BASICEX",
    "CPP-2-MAXCONTRIB",
    "CPP-2-SWF"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "yearAtLeast": 2019
+    },
+    {
+     "and": [
+      {
+       "fact": "residentInCanadaForItaDuringYear"
+      },
+      {
+       "fact": "hasContributorySelfEmployedEarnings"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-10-1.2",
@@ -1576,7 +1654,24 @@
    "CPP-2-ADDLMAXPE",
    "CPP-2-MAXPE",
    "CPP-2-SWS"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "yearAtLeast": 2024
+    },
+    {
+     "and": [
+      {
+       "fact": "residentInCanadaForItaDuringYear"
+      },
+      {
+       "fact": "hasContributorySelfEmployedEarnings"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CPP-10-2",
@@ -1694,7 +1789,17 @@
   "quote": "The Minister shall certify a religious sect or a division of a religious sect for the purposes of this section where (a) he is satisfied that the religious sect (i) is a religious organization that has established tenets and teachings that oppose the acceptance of benefits from any private or public insurance that provides for payments in the event of death, disability, old age or retirement, (ii) does, as a practice, make provisions for the support of dependent members that are reasonable in view of their general level of living, and (iii) was in existence in Canada on January 1, 1966 and has been maintaining the tenets, teachings and practices referred to in subparagraphs (i) and (ii) since that date;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "contributionCond": {
+   "and": [
+    {
+     "fact": "sectExistedInCanadaOn1966Jan1"
+    },
+    {
+     "fact": "sectMaintainedTenetsSince1966Jan1"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-11.1-1",
@@ -1920,7 +2025,7 @@
   "section": "13",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Despite paragraph (a): for a year in which a retirement pension is payable and the person makes an election to exclude self-employed earnings (paragraph (b)), or revokes such an election (paragraph (c)), or makes or revokes an election referred to in subparagraph 12(1)(c)(ii) (paragraphs (d) and (e)), the contributory self-employed earnings are the proportion of the self-employed earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The four branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.",
+  "statement": "Despite paragraph (a): for a year in which a retirement pension is payable and the person makes an election to exclude self-employed earnings (paragraph (b)), or revokes such an election (paragraph (c)), or makes or revokes an election referred to in subparagraph 12(1)(c)(ii) (paragraphs (d) and (e)), the contributory self-employed earnings are the proportion of the self-employed earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraphs (b) and (d)) or the months after reaching seventy years of age (paragraphs (c) and (e)), is of 12. The four branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.",
   "conditions": [],
   "overrides": [
    {
@@ -2049,7 +2154,17 @@
    "CPP-2-MAXPE",
    "CPP-2-SWF",
    "CPP-2-BASICEX"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "yearAtLeast": 2019
+    },
+    {
+     "fact": "electionMadeUnderSubsection13_3"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-13-3.2",
@@ -2072,7 +2187,17 @@
    "CPP-2-SWF",
    "CPP-2-SWS",
    "CPP-2-BASICEX"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "yearAtLeast": 2024
+    },
+    {
+     "fact": "electionMadeUnderSubsection13_3"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-13-4",
@@ -2108,7 +2233,24 @@
   "amounts": [],
   "defLinks": [
    "CPP-2-SE"
-  ]
+  ],
+  "contributionCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isIndianAsDefinedInIndianAct"
+      },
+      {
+       "fact": "withinExtentProvidedByRegulations"
+      }
+     ]
+    },
+    {
+     "fact": "prescribedRegulatoryConditionsMet"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-14.1",
@@ -2406,7 +2548,7 @@
   "section": "17",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the maximum pensionable earnings are the proportion of the Year’s Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The two branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.",
+  "statement": "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the maximum pensionable earnings are the proportion of the Year’s Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching seventy years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose; each is the same months-over-12 proportion shape as paragraph (a), with branch-specific month counts that are inputs.",
   "conditions": [],
   "overrides": [
    {
@@ -2482,7 +2624,7 @@
   "section": "17.1",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the additional maximum pensionable earnings are the proportion of the Year’s Additional Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching 70 or dying as the paragraph provides, is of 12. The two branches are carried together in prose, in parallel with paragraph (a).",
+  "statement": "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the additional maximum pensionable earnings are the proportion of the Year’s Additional Maximum Pensionable Earnings that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching 70 years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose, in parallel with paragraph (a).",
   "conditions": [],
   "overrides": [
    {
@@ -2691,7 +2833,10 @@
   "defLinks": [
    "CPP-2-YAMPE",
    "CPP-2-YMPE"
-  ]
+  ],
+  "contributionCond": {
+   "yearEq": 2024
+  }
  },
  {
   "id": "CPP-18.1-1B",
@@ -2723,7 +2868,10 @@
   "defLinks": [
    "CPP-2-YAMPE",
    "CPP-2-YMPE"
-  ]
+  ],
+  "contributionCond": {
+   "yearAtLeast": 2025
+  }
  },
  {
   "id": "CPP-18.1-2",
@@ -2804,7 +2952,7 @@
   "section": "19",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made, or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or such an election is revoked or deemed revoked (paragraph (c)), the basic exemption is the proportion of the Year’s Basic Exemption that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months or the months after reaching seventy or dying as the paragraph provides, is of 12. The two branches are carried together in prose, in parallel with paragraph (a).",
+  "statement": "Despite paragraph (a): for a year in which an election referred to in subparagraph 12(1)(c)(ii) is made or one referred to in paragraph 13(1)(b) is deemed to be made (paragraph (b)), or an election referred to in subparagraph 12(1)(c)(ii) is revoked or one referred to in paragraph 13(1)(c) is deemed to be revoked (paragraph (c)), the basic exemption is the proportion of the Year’s Basic Exemption that the months in the year before the election is made or deemed made, or after it is revoked or deemed revoked, minus the disability-excluded months (paragraph (b)) or the months after reaching seventy years of age or dying, whichever is earlier (paragraph (c)), is of 12. The two branches are carried together in prose, in parallel with paragraph (a).",
   "conditions": [],
   "overrides": [
    {
@@ -2912,7 +3060,10 @@
   ],
   "defLinks": [
    "CPP-2-YBE"
-  ]
+  ],
+  "contributionCond": {
+   "yearAfter": 1997
+  }
  },
  {
   "id": "CPP-21-1",
@@ -3141,7 +3292,45 @@
   "quote": "an amount deducted by an employer under subsection 21(1) for a year after 2015 in respect of an excess payment that was paid — as a result of a clerical, administrative or system error — as remuneration to an employee in respect of pensionable employment is deemed not to have been deducted for the purposes of this Act if",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "contributionCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "yearAfter": 2015
+            },
+            {
+             "fact": "excessPaymentFromClericalAdministrativeOrSystemError"
+            }
+           ]
+          },
+          {
+           "fact": "employerElectedBeforeEndOfThirdYear"
+          }
+         ]
+        },
+        {
+         "fact": "employeeRepaidOrArrangedBeforeEndOfThirdYear"
+        }
+       ]
+      },
+      {
+       "fact": "noCorrectingReturnFiledBeforeElection"
+      }
+     ]
+    },
+    {
+     "fact": "ministerSpecifiedConditionsMet"
+    }
+   ]
+  }
  },
  {
   "id": "CPP-21.01-2",
@@ -3846,7 +4035,10 @@
   "quote": "Where an appeal is made to the Minister under section 27 or 27.1, the Minister shall (a) notify any person who may be affected by the appeal that the Minister intends to decide the appeal, including the Minister of Employment and Social Development in the case of an appeal of a ruling; and",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "contributionCond": {
+   "fact": "appealAddressedToAssistantDirectorAndDeliveredOrMailed"
+  }
  },
  {
   "id": "CPP-27.2-3",

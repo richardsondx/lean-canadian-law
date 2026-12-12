@@ -769,7 +769,8 @@ def rule_DIV_89_1_ATI : Rule :=
     quote := "adjusted taxable income of a corporation for a taxation year is the amount determined by the formula",
     formula := some (Expr.excess (Expr.var "atiBaseA") (Expr.add (Expr.var "sbdGrossedUpB") (Expr.var "ccpcAiiCapC"))),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-TAXABLE-INC", "DIV-248-CCPC", "DIV-129-4-AII"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-TAXABLE-INC", "DIV-248-CCPC", "DIV-129-4-AII"],
+    itaDivCond := some (ItaDivCond.fact .computingAdjustedTaxableIncome) }
 
 def rule_DIV_89_1_CAN_CORP : Rule :=
   { id := "DIV-89-1-CAN-CORP",
@@ -802,7 +803,8 @@ def rule_DIV_89_1_CDA : Rule :=
     quote := "capital dividend account of a corporation at any particular time means the amount, if any, by which the total of",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.add (Expr.add (Expr.var "cdaNetCapitalGainsA") (Expr.var "cdaCapitalDivsReceivedB")) (Expr.add (Expr.var "cdaPre2000EceC") (Expr.add (Expr.var "cdaEce2000C1") (Expr.var "cdaEcePost2000C2")))) (Expr.add (Expr.var "cdaLifeInsuranceD") (Expr.var "cdaLicdaE"))) (Expr.add (Expr.var "cdaTrustCapGainsF") (Expr.add (Expr.var "cdaTrustCapDivsG") (Expr.var "cdaForeignAffiliateH")))) (Expr.var "cdaPriorCapitalDivsPayable")),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CAP-GAIN", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-LIP", "DIV-248-TRUST", "DIV-248-CCPC", "DIV-248-SCCPC", "DIV-248-FA", "DIV-248-CAP-DIV"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CAP-GAIN", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-LIP", "DIV-248-TRUST", "DIV-248-CCPC", "DIV-248-SCCPC", "DIV-248-FA", "DIV-248-CAP-DIV"],
+    itaDivCond := some (ItaDivCond.fact .corporationIsPrivateCorpPost1971Period) }
 
 def rule_DIV_89_1_DESIG_PROP : Rule :=
   { id := "DIV-89-1-DESIG-PROP",
@@ -846,7 +848,8 @@ def rule_DIV_89_1_EEDD_A : Rule :=
     quote := "unless paragraph (c) applies to the dividend, if the corporation is in the taxation year a Canadian-controlled private corporation or a deposit insurance corporation, the amount, if any, determined by the formula",
     formula := some (Expr.mul (Expr.excess (Expr.var "totalEligDivsPaidYear") (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.var "gripYearEnd"))) (Expr.var "eligDivYearShare")),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-1-ELIG-DIV", "DIV-89-1-GRIP", "DIV-89-15"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-1-ELIG-DIV", "DIV-89-1-GRIP", "DIV-89-15"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .paraCAntiAvoidanceApplies)) (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp)) }
 
 def rule_DIV_89_1_EEDD_B : Rule :=
   { id := "DIV-89-1-EEDD-B",
@@ -862,7 +865,8 @@ def rule_DIV_89_1_EEDD_B : Rule :=
     quote := "unless paragraph (c) applies to the dividend, if the corporation is not a corporation described in paragraph (a), the amount, if any, determined by the formula",
     formula := some (Expr.mul (Expr.lesser (Expr.var "totalEligDivsAtTime") (Expr.var "lripAtTime")) (Expr.var "eligDivTimeShare")),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-ELIG-DIV", "DIV-89-1-LRIP"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-ELIG-DIV", "DIV-89-1-LRIP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .paraCAntiAvoidanceApplies)) (ItaDivCond.not (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp))) }
 
 def rule_DIV_89_1_EEDD_C : Rule :=
   { id := "DIV-89-1-EEDD-C",
@@ -907,7 +911,8 @@ def rule_DIV_89_1_GRIP : Rule :=
     quote := "general rate income pool at the end of a particular taxation year, of a taxable Canadian corporation that is a Canadian-controlled private corporation or a deposit insurance corporation in the particular taxation year, is the positive or negative amount determined by the formula",
     formula := some (Expr.sub (Expr.sub (Expr.add (Expr.add (Expr.add (Expr.var "prevGrip") (Expr.mul (Expr.var "generalRateFactor") (Expr.var "adjustedTaxableIncome"))) (Expr.var "gripEligDivsAndFaE")) (Expr.var "gripAdditions4to6F")) (Expr.excess (Expr.var "prevEligDivsPaid") (Expr.var "prevEedd"))) (Expr.mul (Expr.var "generalRateFactor") (Expr.excess (Expr.var "frtiPreSftcI") (Expr.var "frtiPostSftcJ")))),
     amounts := [],
-    defLinks := ["DIV-89-1-TCC", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRF", "DIV-89-1-ATI", "DIV-89-1-ELIG-DIV", "DIV-248-FA", "DIV-248-SFTC", "DIV-89-1-EEDD-A"] }
+    defLinks := ["DIV-89-1-TCC", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRF", "DIV-89-1-ATI", "DIV-89-1-ELIG-DIV", "DIV-248-FA", "DIV-248-SFTC", "DIV-89-1-EEDD-A"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .isTaxableCanadianCorp) (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp)) }
 
 def rule_DIV_89_1_LRIP : Rule :=
   { id := "DIV-89-1-LRIP",
@@ -923,7 +928,8 @@ def rule_DIV_89_1_LRIP : Rule :=
     quote := "low rate income pool , at any particular time in a particular taxation year, of a corporation (in this definition referred to as the “non-CCPC”) that is resident in Canada and is in the particular taxation year neither a Canadian-controlled private corporation nor a deposit insurance corporation, is the amount determined by the formula",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.add (Expr.var "prevLrip") (Expr.var "lripNonEligS112DivsB")) (Expr.add (Expr.var "lripAdditions8to10C") (Expr.rate ⟨80, 100⟩ (Expr.var "lripAiiBaseD")))) (Expr.add (Expr.rate ⟨80, 100⟩ (Expr.var "lripSbdBaseE")) (Expr.rate ⟨4, 1⟩ (Expr.var "lripInvCorpDedBaseF")))) (Expr.add (Expr.var "lripNonEligDivsPayableG") (Expr.var "lripPriorEeddH"))),
     amounts := [("lripAiiRate", ⟨80, 100⟩), ("lripSbdRate", ⟨80, 100⟩), ("lripInvCorpMultiple", ⟨4, 1⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-TAXABLE-DIV", "DIV-89-1-ELIG-DIV", "DIV-248-SCCPC", "DIV-129-4-AII", "DIV-248-INV-CORP", "DIV-89-1-EEDD-B"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-TAXABLE-DIV", "DIV-89-1-ELIG-DIV", "DIV-248-SCCPC", "DIV-129-4-AII", "DIV-248-INV-CORP", "DIV-89-1-EEDD-B"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .isResidentInCanada) (ItaDivCond.not (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp))) }
 
 def rule_DIV_89_1_PUC : Rule :=
   { id := "DIV-89-1-PUC",
@@ -1110,7 +1116,8 @@ def rule_DIV_89_4 : Rule :=
     quote := "there may be included in computing the corporation’s general rate income pool at the end of the particular taxation year, the amount determined by the formula",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.var "costAmountPropA") (Expr.var "moneyOnHandB")) (Expr.excess (Expr.var "unlimitedS111LossesC1") (Expr.var "deductedS111LossesC2"))) (Expr.add (Expr.add (Expr.add (Expr.var "debtsObligationsD") (Expr.var "paidUpCapitalE")) (Expr.var "reservesDeductedF")) (Expr.add (Expr.var "cdaPriorG") (Expr.var "lripPriorH")))),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-248-PROPERTY", "DIV-89-1-PUC", "DIV-89-1-CDA", "DIV-89-1-LRIP"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-248-PROPERTY", "DIV-89-1-PUC", "DIV-89-1-CDA", "DIV-89-1-LRIP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp) (ItaDivCond.fact .wasNonCcpcNonDicResidentInPrecedingYear)) }
 
 def rule_DIV_89_5A : Rule :=
   { id := "DIV-89-5A",
@@ -1124,7 +1131,8 @@ def rule_DIV_89_5A : Rule :=
     quote := "there shall be included in computing the new corporation’s general rate income pool at the end of its first taxation year the total of all amounts each of which is",
     formula := some (Expr.sub (Expr.var "prevCcpcGripI") (Expr.excess (Expr.var "prevCcpcEligPaidJ1") (Expr.var "prevCcpcEeddJ2"))),
     amounts := [],
-    defLinks := ["DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-89-1-ELIG-DIV", "DIV-89-1-EEDD-A"] }
+    defLinks := ["DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-89-1-ELIG-DIV", "DIV-89-1-EEDD-A"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp) (ItaDivCond.fact .formedByS87_1Amalgamation)) (ItaDivCond.fact .predecessorWasCcpcOrDicInLastYear)) }
 
 def rule_DIV_89_5B : Rule :=
   { id := "DIV-89-5B",
@@ -1138,7 +1146,8 @@ def rule_DIV_89_5B : Rule :=
     quote := "in respect of a predecessor corporation (in this paragraph referred to as the “non-CCPC predecessor”) that was, in its taxation year that ended immediately before the amalgamation",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.var "costAmountPropA") (Expr.var "moneyOnHandB")) (Expr.excess (Expr.var "unlimitedS111LossesC1") (Expr.var "deductedS111LossesC2"))) (Expr.add (Expr.add (Expr.add (Expr.var "debtsObligationsD") (Expr.var "paidUpCapitalE")) (Expr.var "reservesDeductedF")) (Expr.add (Expr.var "cdaPriorG") (Expr.var "lripPriorH")))),
     amounts := [],
-    defLinks := ["DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-89-1-PUC", "DIV-89-1-CDA", "DIV-89-1-LRIP"] }
+    defLinks := ["DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-89-1-PUC", "DIV-89-1-CDA", "DIV-89-1-LRIP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp) (ItaDivCond.fact .formedByS87_1Amalgamation)) (ItaDivCond.not (ItaDivCond.fact .predecessorWasCcpcOrDicInLastYear))) }
 
 def rule_DIV_89_6A : Rule :=
   { id := "DIV-89-6A",
@@ -1152,7 +1161,8 @@ def rule_DIV_89_6A : Rule :=
     quote := "there shall be included in computing the parent’s general rate income pool at the end of its taxation year that immediately follows the taxation year during which it receives the assets of the subsidiary on the winding-up",
     formula := some (Expr.sub (Expr.var "prevCcpcGripI") (Expr.excess (Expr.var "prevCcpcEligPaidJ1") (Expr.var "prevCcpcEeddJ2"))),
     amounts := [],
-    defLinks := ["DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-89-1-ELIG-DIV", "DIV-89-1-EEDD-A"] }
+    defLinks := ["DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-89-1-ELIG-DIV", "DIV-89-1-EEDD-A"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .s88_1WindingUpIntoCcpcOrDicParent) (ItaDivCond.fact .subsidiaryWasCcpcOrDicInLastYear)) }
 
 def rule_DIV_89_6B : Rule :=
   { id := "DIV-89-6B",
@@ -1166,7 +1176,8 @@ def rule_DIV_89_6B : Rule :=
     quote := "in any other case, the amount determined by the formula",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.var "costAmountPropA") (Expr.var "moneyOnHandB")) (Expr.excess (Expr.var "unlimitedS111LossesC1") (Expr.var "deductedS111LossesC2"))) (Expr.add (Expr.add (Expr.add (Expr.var "debtsObligationsD") (Expr.var "paidUpCapitalE")) (Expr.var "reservesDeductedF")) (Expr.add (Expr.var "cdaPriorG") (Expr.var "lripPriorH")))),
     amounts := [],
-    defLinks := ["DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-89-1-PUC", "DIV-89-1-CDA", "DIV-89-1-LRIP"] }
+    defLinks := ["DIV-248-CCPC", "DIV-89-15", "DIV-89-1-GRIP", "DIV-89-1-PUC", "DIV-89-1-CDA", "DIV-89-1-LRIP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .s88_1WindingUpIntoCcpcOrDicParent) (ItaDivCond.not (ItaDivCond.fact .subsidiaryWasCcpcOrDicInLastYear))) }
 
 def rule_DIV_89_7 : Rule :=
   { id := "DIV-89-7",
@@ -1199,7 +1210,8 @@ def rule_DIV_89_8 : Rule :=
     quote := "there shall be included in computing the corporation’s low rate income pool at any time in the particular taxation year the amount determined by the formula",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.var "costAmountPropA") (Expr.var "moneyOnHandB")) (Expr.excess (Expr.var "unlimitedS111LossesC1") (Expr.var "deductedS111LossesC2"))) (Expr.add (Expr.add (Expr.add (Expr.var "debtsObligationsD") (Expr.var "paidUpCapitalE")) (Expr.var "reservesDeductedF")) (Expr.add (Expr.var "cdaPriorG") (Expr.sub (Expr.var "prevCcpcGripI") (Expr.excess (Expr.var "prevCcpcEligPaidJ1") (Expr.var "prevCcpcEeddJ2")))))),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-LRIP", "DIV-89-1-GRIP", "DIV-89-1-PUC", "DIV-89-1-CDA", "DIV-89-1-PRIV-CORP", "DIV-89-1-ELIG-DIV", "DIV-89-1-EEDD-A"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-LRIP", "DIV-89-1-GRIP", "DIV-89-1-PUC", "DIV-89-1-CDA", "DIV-89-1-PRIV-CORP", "DIV-89-1-ELIG-DIV", "DIV-89-1-EEDD-A"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp)) (ItaDivCond.fact .wasCcpcOrDicInPrecedingYear)) }
 
 def rule_DIV_89_9A : Rule :=
   { id := "DIV-89-9A",
@@ -1227,7 +1239,8 @@ def rule_DIV_89_9B : Rule :=
     quote := "in respect of a predecessor corporation (in this paragraph referred to as the “CCPC predecessor”) that was, throughout its taxation year that ended immediately before the amalgamation",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.var "costAmountPropA") (Expr.var "moneyOnHandB")) (Expr.excess (Expr.var "unlimitedS111LossesC1") (Expr.var "deductedS111LossesC2"))) (Expr.add (Expr.add (Expr.add (Expr.var "debtsObligationsD") (Expr.var "paidUpCapitalE")) (Expr.var "reservesDeductedF")) (Expr.add (Expr.var "cdaPriorG") (Expr.sub (Expr.var "prevCcpcGripI") (Expr.excess (Expr.var "prevCcpcEligPaidJ1") (Expr.var "prevCcpcEeddJ2")))))),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-TCC", "DIV-89-1-LRIP", "DIV-89-1-GRIP", "DIV-89-1-CDA", "DIV-89-1-PUC", "DIV-89-1-PRIV-CORP"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-TCC", "DIV-89-1-LRIP", "DIV-89-1-GRIP", "DIV-89-1-CDA", "DIV-89-1-PUC", "DIV-89-1-PRIV-CORP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .isResidentInCanada) (ItaDivCond.not (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp))) (ItaDivCond.fact .formedByAmalgamationWithTaxableCanadianCorp)) (ItaDivCond.fact .predecessorWasCcpcOrDicThroughoutLastYear)) }
 
 def rule_DIV_89_10A : Rule :=
   { id := "DIV-89-10A",
@@ -1255,7 +1268,8 @@ def rule_DIV_89_10B : Rule :=
     quote := "in any other case, the amount determined by the formula",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.var "costAmountPropA") (Expr.var "moneyOnHandB")) (Expr.excess (Expr.var "unlimitedS111LossesC1") (Expr.var "deductedS111LossesC2"))) (Expr.add (Expr.add (Expr.add (Expr.var "debtsObligationsD") (Expr.var "paidUpCapitalE")) (Expr.var "reservesDeductedF")) (Expr.add (Expr.var "cdaPriorG") (Expr.sub (Expr.var "prevCcpcGripI") (Expr.excess (Expr.var "prevCcpcEligPaidJ1") (Expr.var "prevCcpcEeddJ2")))))),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-LRIP", "DIV-89-1-GRIP", "DIV-89-1-CDA", "DIV-89-1-PUC", "DIV-89-1-PRIV-CORP"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-89-15", "DIV-89-1-LRIP", "DIV-89-1-GRIP", "DIV-89-1-CDA", "DIV-89-1-PUC", "DIV-89-1-PRIV-CORP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .isCcpcOrDepositInsuranceCorp)) (ItaDivCond.fact .substantiallyAllSubsidiaryAssetsDistributedOnWindingUp)) (ItaDivCond.fact .subsidiaryWasCcpcOrDicInLastYear)) }
 
 def rule_DIV_89_11 : Rule :=
   { id := "DIV-89-11",
@@ -1383,7 +1397,8 @@ def rule_DIV_82_1A : Rule :=
     quote := "the total of all amounts, other than eligible dividends and amounts described in paragraph (c), (d) or (e), received by the taxpayer in the taxation year from corporations resident in Canada as, on account of, in lieu of payment of or in satisfaction of, taxable dividends,",
     formula := some (Expr.excess (Expr.var "nonEligDivsReceived") (Expr.var "nonEligSlaDeemedPaid")),
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-89-1-ELIG-DIV", "DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-248-INDIVIDUAL", "DIV-248-PERSON"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-89-1-ELIG-DIV", "DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-248-INDIVIDUAL", "DIV-248-PERSON"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .receivedNonEligibleTaxableDividendFromCanadianCorp) (ItaDivCond.not (ItaDivCond.fact .excludedUnderS82_1cDOrE))) }
 
 def rule_DIV_82_1A1 : Rule :=
   { id := "DIV-82-1A1",
@@ -1397,7 +1412,8 @@ def rule_DIV_82_1A1 : Rule :=
     quote := "the total of all amounts, other than amounts included in computing the income of the taxpayer because of paragraph (c), (d) or (e), received by the taxpayer in the taxation year from corporations resident in Canada as, on account of, in lieu of payment of or in satisfaction of, eligible dividends,",
     formula := some (Expr.excess (Expr.var "eligDivsReceived") (Expr.var "eligSlaDeemedPaid")),
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-89-1-ELIG-DIV", "DIV-248-INDIVIDUAL", "DIV-248-PERSON"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-89-1-ELIG-DIV", "DIV-248-INDIVIDUAL", "DIV-248-PERSON"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .receivedEligibleDividendFromCanadianCorp) (ItaDivCond.not (ItaDivCond.fact .excludedUnderS82_1cDOrE))) }
 
 def rule_DIV_82_1B_I : Rule :=
   { id := "DIV-82-1B-I",
@@ -1411,7 +1427,8 @@ def rule_DIV_82_1B_I : Rule :=
     quote := "if the taxpayer is an individual, other than a trust that is a registered charity, the total of (i) the product of the amount determined under paragraph (a) in respect of the taxpayer for the taxation year multiplied by",
     formula := some (Expr.rate ⟨15, 100⟩ (Expr.var "nonEligNetDivs")),
     amounts := [("nonEligGrossUp2018", ⟨16, 100⟩), ("nonEligGrossUpPost2018", ⟨15, 100⟩)],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-INDIVIDUAL", "DIV-248-TRUST"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-INDIVIDUAL", "DIV-248-TRUST"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .taxpayerIsIndividual) (ItaDivCond.not (ItaDivCond.fact .isRegisteredCharityTrust))) (ItaDivCond.yearGe 2018)) }
 
 def rule_DIV_82_1B_II : Rule :=
   { id := "DIV-82-1B-II",
@@ -1425,7 +1442,8 @@ def rule_DIV_82_1B_II : Rule :=
     quote := "the product of the amount determined under paragraph (a.1) in respect of the taxpayer for the taxation year multiplied by",
     formula := some (Expr.rate ⟨38, 100⟩ (Expr.var "eligNetDivs")),
     amounts := [("eligGrossUp2006to2009", ⟨45, 100⟩), ("eligGrossUp2010", ⟨44, 100⟩), ("eligGrossUp2011", ⟨41, 100⟩), ("eligGrossUpPost2011", ⟨38, 100⟩)],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-INDIVIDUAL", "DIV-248-TRUST"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-INDIVIDUAL", "DIV-248-TRUST"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .taxpayerIsIndividual) (ItaDivCond.not (ItaDivCond.fact .isRegisteredCharityTrust))) (ItaDivCond.yearGt 2005)) }
 
 def rule_DIV_82_1C : Rule :=
   { id := "DIV-82-1C",
@@ -1521,7 +1539,8 @@ def rule_DIV_82_3 : Rule :=
     quote := "all amounts described in paragraph (1)(a) or (a.1) received in the year from taxable Canadian corporations by the taxpayer’s spouse or common-law partner are deemed to have been so received by that taxpayer and not by the spouse or common-law partner.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-89-1-TCC", "DIV-248-CLP"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-89-1-TCC", "DIV-248-CLP"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .spousalCreditReducedBySpouseDividends) (ItaDivCond.fact .taxpayerElectsS82_3InReturn)) }
 
 def rule_DIV_121_A : Rule :=
   { id := "DIV-121-A",
@@ -1535,7 +1554,8 @@ def rule_DIV_121_A : Rule :=
     quote := "There may be deducted from the tax otherwise payable under this Part by an individual for a taxation year the total of (a) the product of the amount, if any, that is required by subparagraph 82(1)(b)(i) to be included in computing the individual’s income for the year multiplied by",
     formula := some (Expr.rate ⟨9, 13⟩ (Expr.var "nonEligGrossUp")),
     amounts := [("nonEligDtc2018", ⟨8, 11⟩), ("nonEligDtcPost2018", ⟨9, 13⟩)],
-    defLinks := ["DIV-248-INDIVIDUAL"] }
+    defLinks := ["DIV-248-INDIVIDUAL"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .taxpayerIsIndividual) (ItaDivCond.fact .hasS82_1bINonEligibleGrossUp)) (ItaDivCond.yearGe 2018)) }
 
 def rule_DIV_121_B : Rule :=
   { id := "DIV-121-B",
@@ -1549,7 +1569,8 @@ def rule_DIV_121_B : Rule :=
     quote := "the product of the amount, if any, that is required by subparagraph 82(1)(b)(ii) to be included in computing the individual’s income for the year multiplied by",
     formula := some (Expr.rate ⟨6, 11⟩ (Expr.var "eligGrossUp")),
     amounts := [("eligDtc2009", ⟨11, 18⟩), ("eligDtc2010", ⟨10, 17⟩), ("eligDtc2011", ⟨13, 23⟩), ("eligDtcPost2011", ⟨6, 11⟩)],
-    defLinks := ["DIV-248-INDIVIDUAL"] }
+    defLinks := ["DIV-248-INDIVIDUAL"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .taxpayerIsIndividual) (ItaDivCond.fact .hasS82_1bIiEligibleGrossUp)) (ItaDivCond.yearGe 2009)) }
 
 def rule_DIV_83_1 : Rule :=
   { id := "DIV-83-1",
@@ -1632,7 +1653,8 @@ def rule_DIV_83_2_2 : Rule :=
     quote := "Subsection 83(2.1) does not apply in respect of a particular dividend, in respect of which an election is made under subsection 83(2), paid on a share of the capital stock of a particular corporation to an individual",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-INDIVIDUAL", "DIV-89-1-CDA", "DIV-248-NONRES", "DIV-248-CAP-GAIN"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-INDIVIDUAL", "DIV-89-1-CDA", "DIV-248-NONRES", "DIV-248-CAP-GAIN"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .s83_2DividendPaidToIndividual) (ItaDivCond.fact .allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts)) }
 
 def rule_DIV_83_2_3 : Rule :=
   { id := "DIV-83-2.3",
@@ -1664,7 +1686,8 @@ def rule_DIV_83_2_4 : Rule :=
     quote := "Subsection 83(2.1) does not apply in respect of a particular dividend, in respect of which an election is made under subsection 83(2), paid on a share of the capital stock of a particular corporation to a corporation (in this subsection referred to as the “related corporation”)",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-89-1-CDA", "DIV-248-NONRES", "DIV-248-CAP-GAIN", "DIV-248-PERSON", "DIV-248-PROPERTY"] }
+    defLinks := ["DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-89-1-CDA", "DIV-248-NONRES", "DIV-248-CAP-GAIN", "DIV-248-PERSON", "DIV-248-PROPERTY"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .s83_2DividendPaidToRelatedCorpNotViaS251_5b) (ItaDivCond.fact .allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts)) }
 
 def rule_DIV_83_3 : Rule :=
   { id := "DIV-83-3",
@@ -1727,7 +1750,8 @@ def rule_DIV_83_4 : Rule :=
     quote := "For the purposes of this section, the penalty in respect of an election referred to in paragraph 83(3)(a) is an amount equal to the lesser of",
     formula := some (Expr.lesser (Expr.rate ⟨1, 1200⟩ (Expr.mul (Expr.var "dividendAmount") (Expr.var "monthsLate"))) (Expr.rate ⟨500, 12⟩ (Expr.var "monthsLate"))),
     amounts := [("monthlyRateAnnualized", ⟨1, 1200⟩), ("annualCapDollars", ⟨500, 1⟩), ("monthsPerYear", ⟨12, 1⟩)],
-    defLinks := ["DIV-248-DIVIDEND"] }
+    defLinks := ["DIV-248-DIVIDEND"],
+    itaDivCond := some (ItaDivCond.fact .lateS83_3aCapitalDividendElection) }
 
 def rule_DIV_83_5A : Rule :=
   { id := "DIV-83-5A",
@@ -1741,7 +1765,8 @@ def rule_DIV_83_5A : Rule :=
     quote := "The Minister shall, with all due dispatch, examine each election referred to in paragraph 83(3)(a), assess the penalty payable and send a notice of assessment to the corporation",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-MINISTER", "DIV-248-ASSESSMENT", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-MINISTER", "DIV-248-ASSESSMENT", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.fact .lateS83_3aCapitalDividendElection) }
 
 def rule_DIV_83_5B : Rule :=
   { id := "DIV-83-5B",
@@ -1755,7 +1780,8 @@ def rule_DIV_83_5B : Rule :=
     quote := "the corporation shall pay, forthwith to the Receiver General, the amount, if any, by which the penalty so assessed exceeds the total of all amounts previously paid on account of that penalty.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.fact .penaltyAssessedUnderS83_5) }
 
 def rule_DIV_83_6 : Rule :=
   { id := "DIV-83-6",
@@ -1802,7 +1828,8 @@ def rule_DIV_184_2 : Rule :=
     quote := "the corporation shall, at the time of the election, pay a tax under this Part equal to 3/5 of the excess.",
     formula := some (Expr.rate ⟨3, 5⟩ (Expr.excess (Expr.var "originalDividend") (Expr.var "deemedCapitalDividend"))),
     amounts := [("partIIITaxRate", ⟨3, 5⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CAP-DIV"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-CAP-DIV"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .electedOnFullDividendUnderS83_2Or130_1_4Or131_1) (ItaDivCond.fact .originalDividendExceedsDeemedCapitalDividend)) }
 
 def rule_DIV_184_3 : Rule :=
   { id := "DIV-184-3",
@@ -1855,7 +1882,8 @@ def rule_DIV_184_4B : Rule :=
     quote := "notwithstanding subsections 152(4) to (5), any assessment of the tax, interest and penalties payable by each of those shareholders for any taxation year shall be made that is necessary",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-ASSESSMENT", "DIV-248-SHAREHOLDER", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-ASSESSMENT", "DIV-248-SHAREHOLDER", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.fact .s184_3ElectionWithAllShareholderConcurrence) }
 
 def rule_DIV_184_5 : Rule :=
   { id := "DIV-184-5",
@@ -1886,7 +1914,8 @@ def rule_DIV_185_1_1 : Rule :=
     quote := "A corporation that has made an excessive eligible dividend designation in respect of an eligible dividend paid by it at any time in a taxation year shall, on or before the corporation’s balance-due day for the taxation year, pay a tax under this Part for the taxation year equal to the total of",
     formula := some (Expr.add (Expr.rate ⟨20, 100⟩ (Expr.var "eeddAmount")) (Expr.rate ⟨10, 100⟩ (Expr.var "eeddAntiAvoidanceParaC"))),
     amounts := [("partIII1BaseRate", ⟨20, 100⟩), ("partIII1AntiAvoidanceSurtaxRate", ⟨10, 100⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-EEDD-A", "DIV-89-1-EEDD-B", "DIV-89-1-EEDD-C", "DIV-89-1-ELIG-DIV", "DIV-248-BAL-DUE"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-EEDD-A", "DIV-89-1-EEDD-B", "DIV-89-1-EEDD-C", "DIV-89-1-ELIG-DIV", "DIV-248-BAL-DUE"],
+    itaDivCond := some (ItaDivCond.fact .madeExcessiveEligibleDividendDesignation) }
 
 def rule_DIV_185_1_2 : Rule :=
   { id := "DIV-185.1-2",
@@ -1937,7 +1966,8 @@ def rule_DIV_185_1_3B : Rule :=
     quote := "notwithstanding subsections 152(4) to (5), any assessment of the tax, interest and penalties payable by each of those shareholders for any taxation year shall be made that is necessary",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-ASSESSMENT", "DIV-248-SHAREHOLDER", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-248-ASSESSMENT", "DIV-248-SHAREHOLDER", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.fact .s185_1_2ElectionWithAllShareholderConcurrence) }
 
 def rule_DIV_185_1_4 : Rule :=
   { id := "DIV-185.1-4",
@@ -1982,7 +2012,8 @@ def rule_DIV_112_2 : Rule :=
     quote := "an amount equal to that proportion of the dividend that the paying corporation’s taxable income earned in Canada for the immediately preceding year is of the whole of the amount that its taxable income for that year would have been if it had been resident in Canada throughout that year, may be deducted from the income of the receiving corporation for the taxation year for the purpose of computing its taxable income.",
     formula := some (Expr.mul (Expr.var "nonResDividend") (Expr.var "canadianIncomeRatio")),
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-FA", "DIV-248-BUSINESS", "DIV-248-REGULATION", "DIV-248-TIEC", "DIV-248-TAXABLE-INC"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-FA", "DIV-248-BUSINESS", "DIV-248-REGULATION", "DIV-248-TIEC", "DIV-248-TAXABLE-INC"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .corpReceivesDividendFromNonResidentNonFaS2_3) (ItaDivCond.fact .payerCarriedOnCanadianPeBusinessSince19710618)) }
 
 def rule_DIV_112_2_01 : Rule :=
   { id := "DIV-112-2.01",
@@ -2067,7 +2098,8 @@ def rule_DIV_112_2_2 : Rule :=
     quote := "No deduction may be made under subsection (1), (2) or 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share of the capital stock of a corporation that was issued after 8:00 p.m. Eastern Daylight Saving Time, June 18, 1987 where",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-PERSON", "DIV-248-SFI", "DIV-248-INDIVIDUAL", "DIV-248-TRUST", "DIV-248-PROPERTY"] }
+    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-248-PERSON", "DIV-248-SFI", "DIV-248-INDIVIDUAL", "DIV-248-TRUST", "DIV-248-PROPERTY"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .shareIssuedAfter8pmEdt19870618) (ItaDivCond.fact .guarantorSfiObligatedUnderGuaranteeAgreement)) (ItaDivCond.fact .guaranteeGivenInShareIssuanceSeries)) }
 
 def rule_DIV_112_2_21 : Rule :=
   { id := "DIV-112-2.21",
@@ -2134,7 +2166,8 @@ def rule_DIV_112_2_4 : Rule :=
     quote := "No deduction may be made under subsection 112(1) or 112(2) or subsection 138(6) in computing the taxable income of a particular corporation in respect of a dividend received on a share (in this subsection referred to as the “subject share”), other than an exempt share, of the capital stock of another corporation where",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-112-2.6-EXEMPT", "DIV-112-2.6-INVESTOR", "DIV-112-2.6-ISSUER", "DIV-248-PROPERTY", "DIV-248-PERSON"] }
+    defLinks := ["DIV-248-TAXABLE-INC", "DIV-248-CORPORATION", "DIV-248-DIVIDEND", "DIV-248-SHARE", "DIV-112-2.6-EXEMPT", "DIV-112-2.6-INVESTOR", "DIV-112-2.6-ISSUER", "DIV-248-PROPERTY", "DIV-248-PERSON"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .isNonExemptSubjectShare) (ItaDivCond.or (ItaDivCond.fact .securedLossReductionUndertakingApplies) (ItaDivCond.fact .issuerAcquiredInvestorObligationOrRevertibleRightInSeries))) }
 
 def rule_DIV_112_2_5 : Rule :=
   { id := "DIV-112-2.5",
@@ -2258,7 +2291,8 @@ def rule_DIV_112_3A : Rule :=
     quote := "Subject to subsections 112(5.5) and 112(5.6), the amount of any loss of a taxpayer (other than a trust) from the disposition of a share that is capital property of the taxpayer (other than a share that is property of a partnership) is deemed to be the amount of the loss determined without reference to this subsection minus,",
     formula := some (Expr.excess (Expr.var "rawShareLoss") (Expr.lesser (Expr.var "capitalDivsOnShare") (Expr.excess (Expr.var "rawShareLoss") (Expr.var "taxableDivsOnShare")))),
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CAP-PROP", "DIV-248-INDIVIDUAL", "DIV-248-DIVIDEND", "DIV-89-1-TAXABLE-DIV"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CAP-PROP", "DIV-248-INDIVIDUAL", "DIV-248-DIVIDEND", "DIV-89-1-TAXABLE-DIV"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .taxpayerIsNonTrustIndividual) (ItaDivCond.fact .shareIsCapitalPropertyNotPartnershipProperty)) }
 
 def rule_DIV_112_3B : Rule :=
   { id := "DIV-112-3B",
@@ -2276,7 +2310,8 @@ def rule_DIV_112_3B : Rule :=
     quote := "where the taxpayer is a corporation, the total of all amounts received by the taxpayer on the share each of which is",
     formula := some (Expr.excess (Expr.var "rawShareLoss") (Expr.add (Expr.add (Expr.var "deductibleTaxableDivsOnShare") (Expr.var "capitalDivsOnShare")) (Expr.var "lifeInsCapitalDivsOnShare"))),
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-248-SHARE", "DIV-89-1-TAXABLE-DIV", "DIV-248-TAXABLE-INC", "DIV-248-TIEC", "DIV-248-LICD"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-CORPORATION", "DIV-248-SHARE", "DIV-89-1-TAXABLE-DIV", "DIV-248-TAXABLE-INC", "DIV-248-TIEC", "DIV-248-LICD"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .taxpayerIsCorporation) (ItaDivCond.fact .shareIsCapitalPropertyNotPartnershipProperty)) }
 
 def rule_DIV_112_3_01 : Rule :=
   { id := "DIV-112-3.01",
@@ -2361,7 +2396,8 @@ def rule_DIV_112_3_2 : Rule :=
     quote := "the amount of any loss of a trust (other than a mutual fund trust) from the disposition of a share of the capital stock of a corporation that is capital property of the trust is deemed to be the amount of the loss determined without reference to this subsection minus the total of",
     formula := none,
     amounts := [("greCushionFraction", ⟨1, 2⟩), ("greWindowYears", ⟨3, 1⟩), ("holdingPeriodDays", ⟨365, 1⟩), ("strictLessThanOwnershipPct", ⟨5, 100⟩)],
-    defLinks := ["DIV-248-TRUST", "DIV-248-MFT", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-CAP-PROP", "DIV-89-1-TAXABLE-DIV", "DIV-112-6.1", "DIV-248-INDIVIDUAL", "DIV-248-CAP-GAIN", "DIV-248-LICD"] }
+    defLinks := ["DIV-248-TRUST", "DIV-248-MFT", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-CAP-PROP", "DIV-89-1-TAXABLE-DIV", "DIV-112-6.1", "DIV-248-INDIVIDUAL", "DIV-248-CAP-GAIN", "DIV-248-LICD"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.fact .taxpayerIsTrust) (ItaDivCond.not (ItaDivCond.fact .taxpayerIsMutualFundTrust))) (ItaDivCond.fact .shareIsCapitalPropertyOfTrust)) }
 
 def rule_DIV_112_3_3 : Rule :=
   { id := "DIV-112-3.3",
@@ -2378,7 +2414,8 @@ def rule_DIV_112_3_3 : Rule :=
     quote := "Notwithstanding subsection 112(3.2), where a trust has at any time acquired a share of the capital stock of a corporation because of subsection 104(4), the amount of any loss of the trust from a disposition after that time is deemed to be the amount of the loss determined without reference to subsection 112(3.2) and this subsection minus the total of",
     formula := none,
     amounts := [("s104_4CushionFraction", ⟨1, 2⟩), ("holdingPeriodDays", ⟨365, 1⟩), ("strictLessThanOwnershipPct", ⟨5, 100⟩)],
-    defLinks := ["DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-112-6.1", "DIV-248-INDIVIDUAL", "DIV-248-CAP-GAIN"] }
+    defLinks := ["DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-112-6.1", "DIV-248-INDIVIDUAL", "DIV-248-CAP-GAIN"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .taxpayerIsTrust) (ItaDivCond.fact .trustAcquiredShareUnderS104_4)) }
 
 def rule_DIV_112_3_31 : Rule :=
   { id := "DIV-112-3.31",
@@ -2430,7 +2467,8 @@ def rule_DIV_112_4 : Rule :=
     quote := "Subject to subsections 112(5.5) and 112(5.6), the amount of any loss of a taxpayer (other than a trust) from the disposition of a share of the capital stock of a corporation that is property (other than capital property) of the taxpayer is deemed to be the amount of the loss determined without reference to this subsection minus,",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-PROPERTY", "DIV-248-CAP-PROP", "DIV-248-INDIVIDUAL", "DIV-248-DIVIDEND", "DIV-89-1-TAXABLE-DIV"] }
+    defLinks := ["DIV-248-TAXPAYER", "DIV-248-TRUST", "DIV-248-SHARE", "DIV-248-CORPORATION", "DIV-248-PROPERTY", "DIV-248-CAP-PROP", "DIV-248-INDIVIDUAL", "DIV-248-DIVIDEND", "DIV-89-1-TAXABLE-DIV"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.not (ItaDivCond.fact .taxpayerIsTrust)) (ItaDivCond.fact .shareIsNonCapitalProperty)) }
 
 def rule_DIV_112_4_01 : Rule :=
   { id := "DIV-112-4.01",
@@ -2573,7 +2611,8 @@ def rule_DIV_112_5_2 : Rule :=
     quote := "Subject to subsection 112(5.3), where subsection 112(5) or 112(5.1) provides that this subsection applies to the disposition of a share by a taxpayer at any time, the taxpayer’s proceeds of disposition shall be deemed to be the amount determined by the formula",
     formula := some (Expr.excess (Expr.add (Expr.var "mtmRawProceedsA") (Expr.var "mtmDividendAdjB")) (Expr.sub (Expr.var "mtmPriorIncreasesC") (Expr.var "mtmPriorDecreasesD"))),
     amounts := [],
-    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-248-TRUST"] }
+    defLinks := ["DIV-248-SHARE", "DIV-248-TAXPAYER", "DIV-248-DIVIDEND", "DIV-248-CORPORATION", "DIV-89-1-TAXABLE-DIV", "DIV-248-TRUST"],
+    itaDivCond := some (ItaDivCond.fact .s112_5Or5_1Applies) }
 
 def rule_DIV_112_5_21 : Rule :=
   { id := "DIV-112-5.21",
@@ -2889,7 +2928,8 @@ def rule_DIV_129_1A : Rule :=
     quote := "Where a return of a corporation’s income under this Part for a taxation year is made within 3 years after the end of the year, the Minister (a) may, on sending the notice of assessment for the year, refund without application an amount (in this Act referred to as its “dividend refund” for the year)",
     formula := some (Expr.add (Expr.lesser (Expr.rate ⟨115, 300⟩ (Expr.var "eligDivsPaid")) (Expr.var "erdtohEnd")) (Expr.add (Expr.lesser (Expr.rate ⟨115, 300⟩ (Expr.var "nonEligDivsPaid")) (Expr.var "nerdtohEnd")) (Expr.lesser (Expr.excess (Expr.rate ⟨115, 300⟩ (Expr.var "nonEligDivsPaid")) (Expr.var "nerdtohEnd")) (Expr.excess (Expr.var "erdtohEnd") (Expr.lesser (Expr.rate ⟨115, 300⟩ (Expr.var "eligDivsPaid")) (Expr.var "erdtohEnd")))))),
     amounts := [("dividendRefundRate", ⟨115, 300⟩), ("returnFilingWindowYears", ⟨3, 1⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER", "DIV-248-ASSESSMENT", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-89-1-PRIV-CORP", "DIV-89-1-ELIG-DIV", "DIV-129-4-ERDTOH", "DIV-129-4-NERDTOH"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-MINISTER", "DIV-248-ASSESSMENT", "DIV-89-1-TAXABLE-DIV", "DIV-248-SHARE", "DIV-89-1-PRIV-CORP", "DIV-89-1-ELIG-DIV", "DIV-129-4-ERDTOH", "DIV-129-4-NERDTOH"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.yearsAfterYearEndLe 3) (ItaDivCond.fact .paidTaxableDividendsWhilePrivateOrS186_5)) }
 
 def rule_DIV_129_1B : Rule :=
   { id := "DIV-129-1B",
@@ -2984,7 +3024,8 @@ def rule_DIV_129_2_2A : Rule :=
     quote := "the amount by which the interest that was so paid or applied exceeds the interest, if any, computed in respect of the amount that is determined at the subsequent time to be the dividend refund shall be deemed to be an amount (in this subsection referred to as the “amount payable”) that became payable under this Part by the corporation at the particular time;",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-PRESCRIBED"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-PRESCRIBED"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.fact .interestPaidOrAppliedUnderS129_2_1) (ItaDivCond.fact .dividendRefundSubsequentlyDeterminedLower)) }
 
 def rule_DIV_129_2_2B : Rule :=
   { id := "DIV-129-2.2B",
@@ -3014,7 +3055,8 @@ def rule_DIV_129_3_1 : Rule :=
     quote := "paragraph 3(a) shall apply as if the corporation were a Canadian-controlled private corporation throughout the year, except that the total of the amounts determined under that paragraph in respect of the corporation for the year shall not exceed the amount that would be so determined if the only income of the corporation for the year were the amount included in respect of the disposition of such property.",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-PRIV-CORP", "DIV-248-CCPC", "DIV-248-PROPERTY"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-PRIV-CORP", "DIV-248-CCPC", "DIV-248-PROPERTY"],
+    itaDivCond := some (ItaDivCond.and (ItaDivCond.and (ItaDivCond.and (ItaDivCond.dateGt 19811112) (ItaDivCond.fact .lastBecamePrivateOnOrBefore19811112)) (ItaDivCond.fact .privateNonCcpcThroughoutYear)) (ItaDivCond.fact .includesQualifyingPre19811113PropertyIncome)) }
 
 def rule_DIV_129_4_AII : Rule :=
   { id := "DIV-129-4-AII",
@@ -3058,7 +3100,8 @@ def rule_DIV_129_4_ERDTOH : Rule :=
     quote := "eligible refundable dividend tax on hand , of a particular corporation at the end of a taxation year, means the amount, if any, by which the total of",
     formula := some (Expr.excess (Expr.add (Expr.var "partIvErtdohTaxes") (Expr.var "prevErtdoh")) (Expr.var "prevErtdohDivRefund")),
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-ELIG-DIV", "DIV-186-4", "DIV-89-1-TAXABLE-DIV", "DIV-89-1-PRIV-CORP"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-ELIG-DIV", "DIV-186-4", "DIV-89-1-TAXABLE-DIV", "DIV-89-1-PRIV-CORP"],
+    itaDivCond := some (ItaDivCond.fact .computingErdtohAtYearEnd) }
 
 def rule_DIV_129_4_FII : Rule :=
   { id := "DIV-129-4-FII",
@@ -3076,7 +3119,8 @@ def rule_DIV_129_4_FII : Rule :=
     quote := "foreign investment income of a corporation for a taxation year is the amount that would be its aggregate investment income for the year if",
     formula := none,
     amounts := [],
-    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-AII", "DIV-248-CAP-GAIN", "DIV-248-CAP-LOSS", "DIV-248-TAXABLE-INC", "DIV-129-4-INCOME-LOSS"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-AII", "DIV-248-CAP-GAIN", "DIV-248-CAP-LOSS", "DIV-248-TAXABLE-INC", "DIV-129-4-INCOME-LOSS"],
+    itaDivCond := some (ItaDivCond.fact .computingForeignInvestmentIncome) }
 
 def rule_DIV_129_4_INCOME_LOSS : Rule :=
   { id := "DIV-129-4-INCOME-LOSS",
@@ -3104,7 +3148,8 @@ def rule_DIV_129_4_NERDTOH : Rule :=
     quote := "non-eligible refundable dividend tax on hand , of a corporation at the end of a taxation year, means the amount, if any, by which the total of",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.lesser (Expr.lesser (Expr.excess (Expr.rate ⟨92, 300⟩ (Expr.var "aii")) (Expr.excess (Expr.var "s126_1_ftc") (Expr.rate ⟨8, 100⟩ (Expr.var "fii")))) (Expr.rate ⟨92, 300⟩ (Expr.excess (Expr.var "taxableIncome") (Expr.add (Expr.add (Expr.var "s125_1_least") (Expr.rate ⟨300, 116⟩ (Expr.var "s126_1_ftc"))) (Expr.var "s126_2_grossed"))))) (Expr.var "partITaxPayable")) (Expr.excess (Expr.var "totalPartIvTax") (Expr.var "partIvErtdohTaxes"))) (Expr.var "prevNerdtoh")) (Expr.var "prevNerdtohDivRefund")),
     amounts := [("refundableInvestmentTaxRate", ⟨92, 300⟩), ("foreignInvestmentIncomeFtcOffsetRate", ⟨8, 100⟩), ("nonBusinessFtcGrossUpFactor", ⟨300, 116⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-248-SCCPC", "DIV-129-4-AII", "DIV-129-4-FII", "DIV-248-TAXABLE-INC", "DIV-129-4-ERDTOH", "DIV-89-1-PRIV-CORP"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-248-CCPC", "DIV-248-SCCPC", "DIV-129-4-AII", "DIV-129-4-FII", "DIV-248-TAXABLE-INC", "DIV-129-4-ERDTOH", "DIV-89-1-PRIV-CORP"],
+    itaDivCond := some (ItaDivCond.fact .computingNerdtohAtYearEnd) }
 
 def rule_DIV_129_4_1 : Rule :=
   { id := "DIV-129-4.1",
@@ -3136,7 +3181,8 @@ def rule_DIV_129_4_2 : Rule :=
     quote := "for the purpose of determining the amount under paragraph (a) of the definition eligible refundable dividend tax on hand in subsection (4), in respect of the corporation at the end of the year, the amount determined under subsection 186(1) in respect of the corporation for the year is deemed to be the amount determined by the formula",
     formula := some (Expr.excess (Expr.add (Expr.var "partIvEligNonConn") (Expr.var "partIvEligConn")) (Expr.excess (Expr.rate ⟨115, 300⟩ (Expr.add (Expr.var "lossClaimedC") (Expr.var "lossClaimedD"))) (Expr.add (Expr.var "partIvNonEligNonConn") (Expr.var "partIvNonEligConn")))),
     amounts := [("partIvLossReductionRate", ⟨115, 300⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-ERDTOH", "DIV-89-1-ELIG-DIV", "DIV-129-4-NERDTOH"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-129-4-ERDTOH", "DIV-89-1-ELIG-DIV", "DIV-129-4-NERDTOH"],
+    itaDivCond := some (ItaDivCond.fact .allThreeS129_4_1ConditionsMet) }
 
 def rule_DIV_129_5A_I : Rule :=
   { id := "DIV-129-5A-I",
@@ -3277,7 +3323,8 @@ def rule_DIV_186_1 : Rule :=
     quote := "Every corporation (in this section referred to as the “particular corporation”) that is at any time in a taxation year a private corporation or a subject corporation shall, on or before its balance-due day for the year, pay a tax under this Part for the year equal to the amount, if any, by which the total of",
     formula := some (Expr.excess (Expr.add (Expr.rate ⟨115, 300⟩ (Expr.var "nonConnAssessableDivs")) (Expr.mul (Expr.var "connectedDivShare") (Expr.var "payerDividendRefund"))) (Expr.rate ⟨115, 300⟩ (Expr.add (Expr.var "currentYearLossesClaimed") (Expr.var "carryoverLossesClaimed")))),
     amounts := [("partIvRate", ⟨115, 300⟩), ("lossCarryForwardYears", ⟨20, 1⟩), ("lossCarryBackYears", ⟨3, 1⟩)],
-    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-PRIV-CORP", "DIV-186-3-SUBJECT", "DIV-248-BAL-DUE", "DIV-186-3-ASSESSABLE", "DIV-186-4", "DIV-89-1-TAXABLE-DIV", "DIV-248-NCL", "DIV-248-FARM-LOSS"] }
+    defLinks := ["DIV-248-CORPORATION", "DIV-89-1-PRIV-CORP", "DIV-186-3-SUBJECT", "DIV-248-BAL-DUE", "DIV-186-3-ASSESSABLE", "DIV-186-4", "DIV-89-1-TAXABLE-DIV", "DIV-248-NCL", "DIV-248-FARM-LOSS"],
+    itaDivCond := some (ItaDivCond.fact .isPrivateOrSubjectCorpInYear) }
 
 def rule_DIV_186_1_1 : Rule :=
   { id := "DIV-186-1.1",
@@ -3293,7 +3340,8 @@ def rule_DIV_186_1_1 : Rule :=
     quote := "Notwithstanding subsection 186(1), where an assessable dividend was received by a corporation in a taxation year and was included in an amount in respect of which tax under Part IV.1 was payable by the corporation for the year, the tax otherwise payable under this Part by the corporation for the year shall be reduced",
     formula := some (Expr.add (Expr.rate ⟨10, 100⟩ (Expr.var "partIv1ParaADiv")) (Expr.rate ⟨30, 100⟩ (Expr.var "partIv1ParaBAmount"))),
     amounts := [("partIv1ParaAReductionRate", ⟨10, 100⟩), ("partIv1ParaBReductionRate", ⟨30, 100⟩)],
-    defLinks := ["DIV-186-3-ASSESSABLE", "DIV-248-CORPORATION"] }
+    defLinks := ["DIV-186-3-ASSESSABLE", "DIV-248-CORPORATION"],
+    itaDivCond := some (ItaDivCond.fact .partIV1TaxPayableOnAssessableDividend) }
 
 def rule_DIV_186_2 : Rule :=
   { id := "DIV-186-2",
@@ -3671,6 +3719,151 @@ theorem interaction_part_iv_s129_neutrality : amountEq (partIvTax (d 60000) (d 0
 theorem interaction_connected_sub_parent_neutrality : amountEq (partIvTax (d 0) (d 1) (dividendRefund (d 30000) (d 0) (d 11500) (d 0)) (d 0) (d 0)) (d 11500) = true := by decide
 theorem interaction_part_iii1_surtax_ratio : amountEq (amountMul ⟨3, 2⟩ (partIII1Tax (d 40000) (d 0))) (partIII1Tax (d 40000) (d 40000)) = true := by decide
 theorem interaction_negative_grip_caps_part_iii1 : amountEq (partIII1Tax (ccpcEedd (d 10000) (d (-50000)) (d 1)) (d 0)) (d 2000) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaDivCond.isSome) = true := by decide
+theorem cond_div_89_1_ati_pos_1 : evalRuleItaDivCond rule_DIV_89_1_ATI { facts := [.computingAdjustedTaxableIncome] } = true := by decide
+theorem cond_div_89_1_ati_neg_1 : evalRuleItaDivCond rule_DIV_89_1_ATI {} = false := by decide
+theorem cond_div_89_1_cda_pos_1 : evalRuleItaDivCond rule_DIV_89_1_CDA { facts := [.corporationIsPrivateCorpPost1971Period] } = true := by decide
+theorem cond_div_89_1_cda_neg_1 : evalRuleItaDivCond rule_DIV_89_1_CDA {} = false := by decide
+theorem cond_div_89_1_eedd_a_pos_1 : evalRuleItaDivCond rule_DIV_89_1_EEDD_A { facts := [.isCcpcOrDepositInsuranceCorp] } = true := by decide
+theorem cond_div_89_1_eedd_a_neg_1 : evalRuleItaDivCond rule_DIV_89_1_EEDD_A {} = false := by decide
+theorem cond_div_89_1_eedd_a_neg_2 : evalRuleItaDivCond rule_DIV_89_1_EEDD_A { facts := [.isCcpcOrDepositInsuranceCorp, .paraCAntiAvoidanceApplies] } = false := by decide
+theorem cond_div_89_1_eedd_b_pos_1 : evalRuleItaDivCond rule_DIV_89_1_EEDD_B {} = true := by decide
+theorem cond_div_89_1_eedd_b_neg_1 : evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.isCcpcOrDepositInsuranceCorp] } = false := by decide
+theorem cond_div_89_1_eedd_b_neg_2 : evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.paraCAntiAvoidanceApplies] } = false := by decide
+theorem cond_div_89_1_grip_pos_1 : evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp, .isTaxableCanadianCorp] } = true := by decide
+theorem cond_div_89_1_grip_neg_1 : evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp] } = false := by decide
+theorem cond_div_89_1_grip_neg_2 : evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isTaxableCanadianCorp] } = false := by decide
+theorem cond_div_89_1_lrip_pos_1 : evalRuleItaDivCond rule_DIV_89_1_LRIP { facts := [.isResidentInCanada] } = true := by decide
+theorem cond_div_89_1_lrip_neg_1 : evalRuleItaDivCond rule_DIV_89_1_LRIP {} = false := by decide
+theorem cond_div_89_1_lrip_neg_2 : evalRuleItaDivCond rule_DIV_89_1_LRIP { facts := [.isCcpcOrDepositInsuranceCorp, .isResidentInCanada] } = false := by decide
+theorem cond_div_89_4_pos_1 : evalRuleItaDivCond rule_DIV_89_4 { facts := [.isCcpcOrDepositInsuranceCorp, .wasNonCcpcNonDicResidentInPrecedingYear] } = true := by decide
+theorem cond_div_89_4_neg_1 : evalRuleItaDivCond rule_DIV_89_4 { facts := [.isCcpcOrDepositInsuranceCorp] } = false := by decide
+theorem cond_div_89_4_neg_2 : evalRuleItaDivCond rule_DIV_89_4 { facts := [.wasNonCcpcNonDicResidentInPrecedingYear] } = false := by decide
+theorem cond_div_89_5a_pos_1 : evalRuleItaDivCond rule_DIV_89_5A { facts := [.formedByS87_1Amalgamation, .isCcpcOrDepositInsuranceCorp, .predecessorWasCcpcOrDicInLastYear] } = true := by decide
+theorem cond_div_89_5a_neg_1 : evalRuleItaDivCond rule_DIV_89_5A { facts := [.formedByS87_1Amalgamation, .isCcpcOrDepositInsuranceCorp] } = false := by decide
+theorem cond_div_89_5a_neg_2 : evalRuleItaDivCond rule_DIV_89_5A { facts := [.formedByS87_1Amalgamation, .predecessorWasCcpcOrDicInLastYear] } = false := by decide
+theorem cond_div_89_5a_neg_3 : evalRuleItaDivCond rule_DIV_89_5A { facts := [.isCcpcOrDepositInsuranceCorp, .predecessorWasCcpcOrDicInLastYear] } = false := by decide
+theorem cond_div_89_5b_pos_1 : evalRuleItaDivCond rule_DIV_89_5B { facts := [.formedByS87_1Amalgamation, .isCcpcOrDepositInsuranceCorp] } = true := by decide
+theorem cond_div_89_5b_neg_1 : evalRuleItaDivCond rule_DIV_89_5B { facts := [.formedByS87_1Amalgamation] } = false := by decide
+theorem cond_div_89_5b_neg_2 : evalRuleItaDivCond rule_DIV_89_5B { facts := [.isCcpcOrDepositInsuranceCorp] } = false := by decide
+theorem cond_div_89_5b_neg_3 : evalRuleItaDivCond rule_DIV_89_5B { facts := [.formedByS87_1Amalgamation, .isCcpcOrDepositInsuranceCorp, .predecessorWasCcpcOrDicInLastYear] } = false := by decide
+theorem cond_div_89_6a_pos_1 : evalRuleItaDivCond rule_DIV_89_6A { facts := [.s88_1WindingUpIntoCcpcOrDicParent, .subsidiaryWasCcpcOrDicInLastYear] } = true := by decide
+theorem cond_div_89_6a_neg_1 : evalRuleItaDivCond rule_DIV_89_6A { facts := [.s88_1WindingUpIntoCcpcOrDicParent] } = false := by decide
+theorem cond_div_89_6a_neg_2 : evalRuleItaDivCond rule_DIV_89_6A { facts := [.subsidiaryWasCcpcOrDicInLastYear] } = false := by decide
+theorem cond_div_89_6b_pos_1 : evalRuleItaDivCond rule_DIV_89_6B { facts := [.s88_1WindingUpIntoCcpcOrDicParent] } = true := by decide
+theorem cond_div_89_6b_neg_1 : evalRuleItaDivCond rule_DIV_89_6B {} = false := by decide
+theorem cond_div_89_6b_neg_2 : evalRuleItaDivCond rule_DIV_89_6B { facts := [.s88_1WindingUpIntoCcpcOrDicParent, .subsidiaryWasCcpcOrDicInLastYear] } = false := by decide
+theorem cond_div_89_8_pos_1 : evalRuleItaDivCond rule_DIV_89_8 { facts := [.wasCcpcOrDicInPrecedingYear] } = true := by decide
+theorem cond_div_89_8_neg_1 : evalRuleItaDivCond rule_DIV_89_8 {} = false := by decide
+theorem cond_div_89_8_neg_2 : evalRuleItaDivCond rule_DIV_89_8 { facts := [.isCcpcOrDepositInsuranceCorp, .wasCcpcOrDicInPrecedingYear] } = false := by decide
+theorem cond_div_89_9b_pos_1 : evalRuleItaDivCond rule_DIV_89_9B { facts := [.formedByAmalgamationWithTaxableCanadianCorp, .isResidentInCanada, .predecessorWasCcpcOrDicThroughoutLastYear] } = true := by decide
+theorem cond_div_89_9b_neg_1 : evalRuleItaDivCond rule_DIV_89_9B { facts := [.formedByAmalgamationWithTaxableCanadianCorp, .isResidentInCanada] } = false := by decide
+theorem cond_div_89_9b_neg_2 : evalRuleItaDivCond rule_DIV_89_9B { facts := [.formedByAmalgamationWithTaxableCanadianCorp, .predecessorWasCcpcOrDicThroughoutLastYear] } = false := by decide
+theorem cond_div_89_9b_neg_3 : evalRuleItaDivCond rule_DIV_89_9B { facts := [.isResidentInCanada, .predecessorWasCcpcOrDicThroughoutLastYear] } = false := by decide
+theorem cond_div_89_9b_neg_4 : evalRuleItaDivCond rule_DIV_89_9B { facts := [.formedByAmalgamationWithTaxableCanadianCorp, .isCcpcOrDepositInsuranceCorp, .isResidentInCanada, .predecessorWasCcpcOrDicThroughoutLastYear] } = false := by decide
+theorem cond_div_89_10b_pos_1 : evalRuleItaDivCond rule_DIV_89_10B { facts := [.subsidiaryWasCcpcOrDicInLastYear, .substantiallyAllSubsidiaryAssetsDistributedOnWindingUp] } = true := by decide
+theorem cond_div_89_10b_neg_1 : evalRuleItaDivCond rule_DIV_89_10B { facts := [.subsidiaryWasCcpcOrDicInLastYear] } = false := by decide
+theorem cond_div_89_10b_neg_2 : evalRuleItaDivCond rule_DIV_89_10B { facts := [.substantiallyAllSubsidiaryAssetsDistributedOnWindingUp] } = false := by decide
+theorem cond_div_89_10b_neg_3 : evalRuleItaDivCond rule_DIV_89_10B { facts := [.isCcpcOrDepositInsuranceCorp, .subsidiaryWasCcpcOrDicInLastYear, .substantiallyAllSubsidiaryAssetsDistributedOnWindingUp] } = false := by decide
+theorem cond_div_82_1a_pos_1 : evalRuleItaDivCond rule_DIV_82_1A { facts := [.receivedNonEligibleTaxableDividendFromCanadianCorp] } = true := by decide
+theorem cond_div_82_1a_neg_1 : evalRuleItaDivCond rule_DIV_82_1A {} = false := by decide
+theorem cond_div_82_1a_neg_2 : evalRuleItaDivCond rule_DIV_82_1A { facts := [.excludedUnderS82_1cDOrE, .receivedNonEligibleTaxableDividendFromCanadianCorp] } = false := by decide
+theorem cond_div_82_1a1_pos_1 : evalRuleItaDivCond rule_DIV_82_1A1 { facts := [.receivedEligibleDividendFromCanadianCorp] } = true := by decide
+theorem cond_div_82_1a1_neg_1 : evalRuleItaDivCond rule_DIV_82_1A1 {} = false := by decide
+theorem cond_div_82_1a1_neg_2 : evalRuleItaDivCond rule_DIV_82_1A1 { facts := [.excludedUnderS82_1cDOrE, .receivedEligibleDividendFromCanadianCorp] } = false := by decide
+theorem cond_div_82_1b_i_pos_1 : evalRuleItaDivCond rule_DIV_82_1B_I { facts := [.taxpayerIsIndividual], year := 2018 } = true := by decide
+theorem cond_div_82_1b_i_neg_1 : evalRuleItaDivCond rule_DIV_82_1B_I { year := 2018 } = false := by decide
+theorem cond_div_82_1b_i_neg_2 : evalRuleItaDivCond rule_DIV_82_1B_I { facts := [.taxpayerIsIndividual], year := 2017 } = false := by decide
+theorem cond_div_82_1b_i_neg_3 : evalRuleItaDivCond rule_DIV_82_1B_I { facts := [.isRegisteredCharityTrust, .taxpayerIsIndividual], year := 2018 } = false := by decide
+theorem cond_div_82_1b_ii_pos_1 : evalRuleItaDivCond rule_DIV_82_1B_II { facts := [.taxpayerIsIndividual], year := 2006 } = true := by decide
+theorem cond_div_82_1b_ii_neg_1 : evalRuleItaDivCond rule_DIV_82_1B_II { year := 2006 } = false := by decide
+theorem cond_div_82_1b_ii_neg_2 : evalRuleItaDivCond rule_DIV_82_1B_II { facts := [.taxpayerIsIndividual], year := 2005 } = false := by decide
+theorem cond_div_82_1b_ii_neg_3 : evalRuleItaDivCond rule_DIV_82_1B_II { facts := [.isRegisteredCharityTrust, .taxpayerIsIndividual], year := 2006 } = false := by decide
+theorem cond_div_82_3_pos_1 : evalRuleItaDivCond rule_DIV_82_3 { facts := [.spousalCreditReducedBySpouseDividends, .taxpayerElectsS82_3InReturn] } = true := by decide
+theorem cond_div_82_3_neg_1 : evalRuleItaDivCond rule_DIV_82_3 { facts := [.spousalCreditReducedBySpouseDividends] } = false := by decide
+theorem cond_div_82_3_neg_2 : evalRuleItaDivCond rule_DIV_82_3 { facts := [.taxpayerElectsS82_3InReturn] } = false := by decide
+theorem cond_div_121_a_pos_1 : evalRuleItaDivCond rule_DIV_121_A { facts := [.hasS82_1bINonEligibleGrossUp, .taxpayerIsIndividual], year := 2018 } = true := by decide
+theorem cond_div_121_a_neg_1 : evalRuleItaDivCond rule_DIV_121_A { facts := [.hasS82_1bINonEligibleGrossUp], year := 2018 } = false := by decide
+theorem cond_div_121_a_neg_2 : evalRuleItaDivCond rule_DIV_121_A { facts := [.taxpayerIsIndividual], year := 2018 } = false := by decide
+theorem cond_div_121_a_neg_3 : evalRuleItaDivCond rule_DIV_121_A { facts := [.hasS82_1bINonEligibleGrossUp, .taxpayerIsIndividual], year := 2017 } = false := by decide
+theorem cond_div_121_b_pos_1 : evalRuleItaDivCond rule_DIV_121_B { facts := [.hasS82_1bIiEligibleGrossUp, .taxpayerIsIndividual], year := 2009 } = true := by decide
+theorem cond_div_121_b_neg_1 : evalRuleItaDivCond rule_DIV_121_B { facts := [.hasS82_1bIiEligibleGrossUp], year := 2009 } = false := by decide
+theorem cond_div_121_b_neg_2 : evalRuleItaDivCond rule_DIV_121_B { facts := [.taxpayerIsIndividual], year := 2009 } = false := by decide
+theorem cond_div_121_b_neg_3 : evalRuleItaDivCond rule_DIV_121_B { facts := [.hasS82_1bIiEligibleGrossUp, .taxpayerIsIndividual], year := 2008 } = false := by decide
+theorem cond_div_83_2_2_pos_1 : evalRuleItaDivCond rule_DIV_83_2_2 { facts := [.allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts, .s83_2DividendPaidToIndividual] } = true := by decide
+theorem cond_div_83_2_2_neg_1 : evalRuleItaDivCond rule_DIV_83_2_2 { facts := [.allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts] } = false := by decide
+theorem cond_div_83_2_2_neg_2 : evalRuleItaDivCond rule_DIV_83_2_2 { facts := [.s83_2DividendPaidToIndividual] } = false := by decide
+theorem cond_div_83_2_4_pos_1 : evalRuleItaDivCond rule_DIV_83_2_4 { facts := [.allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts, .s83_2DividendPaidToRelatedCorpNotViaS251_5b] } = true := by decide
+theorem cond_div_83_2_4_neg_1 : evalRuleItaDivCond rule_DIV_83_2_4 { facts := [.allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts] } = false := by decide
+theorem cond_div_83_2_4_neg_2 : evalRuleItaDivCond rule_DIV_83_2_4 { facts := [.s83_2DividendPaidToRelatedCorpNotViaS251_5b] } = false := by decide
+theorem cond_div_83_4_pos_1 : evalRuleItaDivCond rule_DIV_83_4 { facts := [.lateS83_3aCapitalDividendElection] } = true := by decide
+theorem cond_div_83_4_neg_1 : evalRuleItaDivCond rule_DIV_83_4 {} = false := by decide
+theorem cond_div_83_5a_pos_1 : evalRuleItaDivCond rule_DIV_83_5A { facts := [.lateS83_3aCapitalDividendElection] } = true := by decide
+theorem cond_div_83_5a_neg_1 : evalRuleItaDivCond rule_DIV_83_5A {} = false := by decide
+theorem cond_div_83_5b_pos_1 : evalRuleItaDivCond rule_DIV_83_5B { facts := [.penaltyAssessedUnderS83_5] } = true := by decide
+theorem cond_div_83_5b_neg_1 : evalRuleItaDivCond rule_DIV_83_5B {} = false := by decide
+theorem cond_div_184_2_pos_1 : evalRuleItaDivCond rule_DIV_184_2 { facts := [.electedOnFullDividendUnderS83_2Or130_1_4Or131_1, .originalDividendExceedsDeemedCapitalDividend] } = true := by decide
+theorem cond_div_184_2_neg_1 : evalRuleItaDivCond rule_DIV_184_2 { facts := [.electedOnFullDividendUnderS83_2Or130_1_4Or131_1] } = false := by decide
+theorem cond_div_184_2_neg_2 : evalRuleItaDivCond rule_DIV_184_2 { facts := [.originalDividendExceedsDeemedCapitalDividend] } = false := by decide
+theorem cond_div_184_4b_pos_1 : evalRuleItaDivCond rule_DIV_184_4B { facts := [.s184_3ElectionWithAllShareholderConcurrence] } = true := by decide
+theorem cond_div_184_4b_neg_1 : evalRuleItaDivCond rule_DIV_184_4B {} = false := by decide
+theorem cond_div_185_1_1_pos_1 : evalRuleItaDivCond rule_DIV_185_1_1 { facts := [.madeExcessiveEligibleDividendDesignation] } = true := by decide
+theorem cond_div_185_1_1_neg_1 : evalRuleItaDivCond rule_DIV_185_1_1 {} = false := by decide
+theorem cond_div_185_1_3b_pos_1 : evalRuleItaDivCond rule_DIV_185_1_3B { facts := [.s185_1_2ElectionWithAllShareholderConcurrence] } = true := by decide
+theorem cond_div_185_1_3b_neg_1 : evalRuleItaDivCond rule_DIV_185_1_3B {} = false := by decide
+theorem cond_div_112_2_pos_1 : evalRuleItaDivCond rule_DIV_112_2 { facts := [.corpReceivesDividendFromNonResidentNonFaS2_3, .payerCarriedOnCanadianPeBusinessSince19710618] } = true := by decide
+theorem cond_div_112_2_neg_1 : evalRuleItaDivCond rule_DIV_112_2 { facts := [.corpReceivesDividendFromNonResidentNonFaS2_3] } = false := by decide
+theorem cond_div_112_2_neg_2 : evalRuleItaDivCond rule_DIV_112_2 { facts := [.payerCarriedOnCanadianPeBusinessSince19710618] } = false := by decide
+theorem cond_div_112_2_2_pos_1 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .guarantorSfiObligatedUnderGuaranteeAgreement, .shareIssuedAfter8pmEdt19870618] } = true := by decide
+theorem cond_div_112_2_2_neg_1 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .guarantorSfiObligatedUnderGuaranteeAgreement] } = false := by decide
+theorem cond_div_112_2_2_neg_2 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .shareIssuedAfter8pmEdt19870618] } = false := by decide
+theorem cond_div_112_2_2_neg_3 : evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guarantorSfiObligatedUnderGuaranteeAgreement, .shareIssuedAfter8pmEdt19870618] } = false := by decide
+theorem cond_div_112_2_4_pos_1 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .issuerAcquiredInvestorObligationOrRevertibleRightInSeries] } = true := by decide
+theorem cond_div_112_2_4_pos_2 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .securedLossReductionUndertakingApplies] } = true := by decide
+theorem cond_div_112_2_4_neg_1 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare] } = false := by decide
+theorem cond_div_112_2_4_neg_2 : evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.issuerAcquiredInvestorObligationOrRevertibleRightInSeries] } = false := by decide
+theorem cond_div_112_3a_pos_1 : evalRuleItaDivCond rule_DIV_112_3A { facts := [.shareIsCapitalPropertyNotPartnershipProperty, .taxpayerIsNonTrustIndividual] } = true := by decide
+theorem cond_div_112_3a_neg_1 : evalRuleItaDivCond rule_DIV_112_3A { facts := [.shareIsCapitalPropertyNotPartnershipProperty] } = false := by decide
+theorem cond_div_112_3a_neg_2 : evalRuleItaDivCond rule_DIV_112_3A { facts := [.taxpayerIsNonTrustIndividual] } = false := by decide
+theorem cond_div_112_3b_pos_1 : evalRuleItaDivCond rule_DIV_112_3B { facts := [.shareIsCapitalPropertyNotPartnershipProperty, .taxpayerIsCorporation] } = true := by decide
+theorem cond_div_112_3b_neg_1 : evalRuleItaDivCond rule_DIV_112_3B { facts := [.shareIsCapitalPropertyNotPartnershipProperty] } = false := by decide
+theorem cond_div_112_3b_neg_2 : evalRuleItaDivCond rule_DIV_112_3B { facts := [.taxpayerIsCorporation] } = false := by decide
+theorem cond_div_112_3_2_pos_1 : evalRuleItaDivCond rule_DIV_112_3_2 { facts := [.shareIsCapitalPropertyOfTrust, .taxpayerIsTrust] } = true := by decide
+theorem cond_div_112_3_2_neg_1 : evalRuleItaDivCond rule_DIV_112_3_2 { facts := [.shareIsCapitalPropertyOfTrust] } = false := by decide
+theorem cond_div_112_3_2_neg_2 : evalRuleItaDivCond rule_DIV_112_3_2 { facts := [.taxpayerIsTrust] } = false := by decide
+theorem cond_div_112_3_2_neg_3 : evalRuleItaDivCond rule_DIV_112_3_2 { facts := [.shareIsCapitalPropertyOfTrust, .taxpayerIsMutualFundTrust, .taxpayerIsTrust] } = false := by decide
+theorem cond_div_112_3_3_pos_1 : evalRuleItaDivCond rule_DIV_112_3_3 { facts := [.taxpayerIsTrust, .trustAcquiredShareUnderS104_4] } = true := by decide
+theorem cond_div_112_3_3_neg_1 : evalRuleItaDivCond rule_DIV_112_3_3 { facts := [.taxpayerIsTrust] } = false := by decide
+theorem cond_div_112_3_3_neg_2 : evalRuleItaDivCond rule_DIV_112_3_3 { facts := [.trustAcquiredShareUnderS104_4] } = false := by decide
+theorem cond_div_112_4_pos_1 : evalRuleItaDivCond rule_DIV_112_4 { facts := [.shareIsNonCapitalProperty] } = true := by decide
+theorem cond_div_112_4_neg_1 : evalRuleItaDivCond rule_DIV_112_4 {} = false := by decide
+theorem cond_div_112_4_neg_2 : evalRuleItaDivCond rule_DIV_112_4 { facts := [.shareIsNonCapitalProperty, .taxpayerIsTrust] } = false := by decide
+theorem cond_div_112_5_2_pos_1 : evalRuleItaDivCond rule_DIV_112_5_2 { facts := [.s112_5Or5_1Applies] } = true := by decide
+theorem cond_div_112_5_2_neg_1 : evalRuleItaDivCond rule_DIV_112_5_2 {} = false := by decide
+theorem cond_div_129_1a_pos_1 : evalRuleItaDivCond rule_DIV_129_1A { facts := [.paidTaxableDividendsWhilePrivateOrS186_5], yearsAfterYearEnd := 3 } = true := by decide
+theorem cond_div_129_1a_neg_1 : evalRuleItaDivCond rule_DIV_129_1A { yearsAfterYearEnd := 3 } = false := by decide
+theorem cond_div_129_1a_neg_2 : evalRuleItaDivCond rule_DIV_129_1A { facts := [.paidTaxableDividendsWhilePrivateOrS186_5], yearsAfterYearEnd := 4 } = false := by decide
+theorem cond_div_129_2_2a_pos_1 : evalRuleItaDivCond rule_DIV_129_2_2A { facts := [.dividendRefundSubsequentlyDeterminedLower, .interestPaidOrAppliedUnderS129_2_1] } = true := by decide
+theorem cond_div_129_2_2a_neg_1 : evalRuleItaDivCond rule_DIV_129_2_2A { facts := [.dividendRefundSubsequentlyDeterminedLower] } = false := by decide
+theorem cond_div_129_2_2a_neg_2 : evalRuleItaDivCond rule_DIV_129_2_2A { facts := [.interestPaidOrAppliedUnderS129_2_1] } = false := by decide
+theorem cond_div_129_3_1_pos_1 : evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.includesQualifyingPre19811113PropertyIncome, .lastBecamePrivateOnOrBefore19811112, .privateNonCcpcThroughoutYear], dateYmd := 19811113 } = true := by decide
+theorem cond_div_129_3_1_neg_1 : evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.includesQualifyingPre19811113PropertyIncome, .lastBecamePrivateOnOrBefore19811112], dateYmd := 19811113 } = false := by decide
+theorem cond_div_129_3_1_neg_2 : evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.includesQualifyingPre19811113PropertyIncome, .privateNonCcpcThroughoutYear], dateYmd := 19811113 } = false := by decide
+theorem cond_div_129_3_1_neg_3 : evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.lastBecamePrivateOnOrBefore19811112, .privateNonCcpcThroughoutYear], dateYmd := 19811113 } = false := by decide
+theorem cond_div_129_3_1_neg_4 : evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.includesQualifyingPre19811113PropertyIncome, .lastBecamePrivateOnOrBefore19811112, .privateNonCcpcThroughoutYear], dateYmd := 19811112 } = false := by decide
+theorem cond_div_129_4_erdtoh_pos_1 : evalRuleItaDivCond rule_DIV_129_4_ERDTOH { facts := [.computingErdtohAtYearEnd] } = true := by decide
+theorem cond_div_129_4_erdtoh_neg_1 : evalRuleItaDivCond rule_DIV_129_4_ERDTOH {} = false := by decide
+theorem cond_div_129_4_fii_pos_1 : evalRuleItaDivCond rule_DIV_129_4_FII { facts := [.computingForeignInvestmentIncome] } = true := by decide
+theorem cond_div_129_4_fii_neg_1 : evalRuleItaDivCond rule_DIV_129_4_FII {} = false := by decide
+theorem cond_div_129_4_nerdtoh_pos_1 : evalRuleItaDivCond rule_DIV_129_4_NERDTOH { facts := [.computingNerdtohAtYearEnd] } = true := by decide
+theorem cond_div_129_4_nerdtoh_neg_1 : evalRuleItaDivCond rule_DIV_129_4_NERDTOH {} = false := by decide
+theorem cond_div_129_4_2_pos_1 : evalRuleItaDivCond rule_DIV_129_4_2 { facts := [.allThreeS129_4_1ConditionsMet] } = true := by decide
+theorem cond_div_129_4_2_neg_1 : evalRuleItaDivCond rule_DIV_129_4_2 {} = false := by decide
+theorem cond_div_186_1_pos_1 : evalRuleItaDivCond rule_DIV_186_1 { facts := [.isPrivateOrSubjectCorpInYear] } = true := by decide
+theorem cond_div_186_1_neg_1 : evalRuleItaDivCond rule_DIV_186_1 {} = false := by decide
+theorem cond_div_186_1_1_pos_1 : evalRuleItaDivCond rule_DIV_186_1_1 { facts := [.partIV1TaxPayableOnAssessableDividend] } = true := by decide
+theorem cond_div_186_1_1_neg_1 : evalRuleItaDivCond rule_DIV_186_1_1 {} = false := by decide
 
 end CaLaw.Rules.DividendsIntegration
 

@@ -2846,6 +2846,174 @@ def lean_name(rid):
     return "rule_" + re.sub(r"[^A-Za-z0-9]", "_", rid)
 
 
+
+# =====================================================================
+# Track B Lift: typed ItaDivCond predicates for all 48 conditional rules
+# =====================================================================
+
+ITA_DIV_COND = {'DIV-89-1-ATI': ('fact', 'computingAdjustedTaxableIncome'), 'DIV-89-1-CDA': ('fact', 'corporationIsPrivateCorpPost1971Period'), 'DIV-89-1-EEDD-A': ('and', ('not', ('fact', 'paraCAntiAvoidanceApplies')), ('fact', 'isCcpcOrDepositInsuranceCorp')), 'DIV-89-1-EEDD-B': ('and', ('not', ('fact', 'paraCAntiAvoidanceApplies')), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))), 'DIV-89-1-GRIP': ('and', ('fact', 'isTaxableCanadianCorp'), ('fact', 'isCcpcOrDepositInsuranceCorp')), 'DIV-89-1-LRIP': ('and', ('fact', 'isResidentInCanada'), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))), 'DIV-89-4': ('and', ('fact', 'isCcpcOrDepositInsuranceCorp'), ('fact', 'wasNonCcpcNonDicResidentInPrecedingYear')), 'DIV-89-5A': ('and', ('and', ('fact', 'isCcpcOrDepositInsuranceCorp'), ('fact', 'formedByS87_1Amalgamation')), ('fact', 'predecessorWasCcpcOrDicInLastYear')), 'DIV-89-5B': ('and', ('and', ('fact', 'isCcpcOrDepositInsuranceCorp'), ('fact', 'formedByS87_1Amalgamation')), ('not', ('fact', 'predecessorWasCcpcOrDicInLastYear'))), 'DIV-89-6A': ('and', ('fact', 's88_1WindingUpIntoCcpcOrDicParent'), ('fact', 'subsidiaryWasCcpcOrDicInLastYear')), 'DIV-89-6B': ('and', ('fact', 's88_1WindingUpIntoCcpcOrDicParent'), ('not', ('fact', 'subsidiaryWasCcpcOrDicInLastYear'))), 'DIV-89-8': ('and', ('not', ('fact', 'isCcpcOrDepositInsuranceCorp')), ('fact', 'wasCcpcOrDicInPrecedingYear')), 'DIV-89-9B': ('and', ('and', ('and', ('fact', 'isResidentInCanada'), ('not', ('fact', 'isCcpcOrDepositInsuranceCorp'))), ('fact', 'formedByAmalgamationWithTaxableCanadianCorp')), ('fact', 'predecessorWasCcpcOrDicThroughoutLastYear')), 'DIV-89-10B': ('and', ('and', ('not', ('fact', 'isCcpcOrDepositInsuranceCorp')), ('fact', 'substantiallyAllSubsidiaryAssetsDistributedOnWindingUp')), ('fact', 'subsidiaryWasCcpcOrDicInLastYear')), 'DIV-82-1A': ('and', ('fact', 'receivedNonEligibleTaxableDividendFromCanadianCorp'), ('not', ('fact', 'excludedUnderS82_1cDOrE'))), 'DIV-82-1A1': ('and', ('fact', 'receivedEligibleDividendFromCanadianCorp'), ('not', ('fact', 'excludedUnderS82_1cDOrE'))), 'DIV-82-1B-I': ('and', ('and', ('fact', 'taxpayerIsIndividual'), ('not', ('fact', 'isRegisteredCharityTrust'))), ('yearGe', 2018)), 'DIV-82-1B-II': ('and', ('and', ('fact', 'taxpayerIsIndividual'), ('not', ('fact', 'isRegisteredCharityTrust'))), ('yearGt', 2005)), 'DIV-82-3': ('and', ('fact', 'spousalCreditReducedBySpouseDividends'), ('fact', 'taxpayerElectsS82_3InReturn')), 'DIV-121-A': ('and', ('and', ('fact', 'taxpayerIsIndividual'), ('fact', 'hasS82_1bINonEligibleGrossUp')), ('yearGe', 2018)), 'DIV-121-B': ('and', ('and', ('fact', 'taxpayerIsIndividual'), ('fact', 'hasS82_1bIiEligibleGrossUp')), ('yearGe', 2009)), 'DIV-83-2.2': ('and', ('fact', 's83_2DividendPaidToIndividual'), ('fact', 'allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts')), 'DIV-83-2.4': ('and', ('fact', 's83_2DividendPaidToRelatedCorpNotViaS251_5b'), ('fact', 'allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts')), 'DIV-83-4': ('fact', 'lateS83_3aCapitalDividendElection'), 'DIV-83-5A': ('fact', 'lateS83_3aCapitalDividendElection'), 'DIV-83-5B': ('fact', 'penaltyAssessedUnderS83_5'), 'DIV-184-2': ('and', ('fact', 'electedOnFullDividendUnderS83_2Or130_1_4Or131_1'), ('fact', 'originalDividendExceedsDeemedCapitalDividend')), 'DIV-184-4B': ('fact', 's184_3ElectionWithAllShareholderConcurrence'), 'DIV-185.1-1': ('fact', 'madeExcessiveEligibleDividendDesignation'), 'DIV-185.1-3B': ('fact', 's185_1_2ElectionWithAllShareholderConcurrence'), 'DIV-112-2': ('and', ('fact', 'corpReceivesDividendFromNonResidentNonFaS2_3'), ('fact', 'payerCarriedOnCanadianPeBusinessSince19710618')), 'DIV-112-2.2': ('and', ('and', ('fact', 'shareIssuedAfter8pmEdt19870618'), ('fact', 'guarantorSfiObligatedUnderGuaranteeAgreement')), ('fact', 'guaranteeGivenInShareIssuanceSeries')), 'DIV-112-2.4': ('and', ('fact', 'isNonExemptSubjectShare'), ('or', ('fact', 'securedLossReductionUndertakingApplies'), ('fact', 'issuerAcquiredInvestorObligationOrRevertibleRightInSeries'))), 'DIV-112-3A': ('and', ('fact', 'taxpayerIsNonTrustIndividual'), ('fact', 'shareIsCapitalPropertyNotPartnershipProperty')), 'DIV-112-3B': ('and', ('fact', 'taxpayerIsCorporation'), ('fact', 'shareIsCapitalPropertyNotPartnershipProperty')), 'DIV-112-3.2': ('and', ('and', ('fact', 'taxpayerIsTrust'), ('not', ('fact', 'taxpayerIsMutualFundTrust'))), ('fact', 'shareIsCapitalPropertyOfTrust')), 'DIV-112-3.3': ('and', ('fact', 'taxpayerIsTrust'), ('fact', 'trustAcquiredShareUnderS104_4')), 'DIV-112-4': ('and', ('not', ('fact', 'taxpayerIsTrust')), ('fact', 'shareIsNonCapitalProperty')), 'DIV-112-5.2': ('fact', 's112_5Or5_1Applies'), 'DIV-129-1A': ('and', ('yearsAfterYearEndLe', 3), ('fact', 'paidTaxableDividendsWhilePrivateOrS186_5')), 'DIV-129-2.2A': ('and', ('fact', 'interestPaidOrAppliedUnderS129_2_1'), ('fact', 'dividendRefundSubsequentlyDeterminedLower')), 'DIV-129-3.1': ('and', ('and', ('and', ('dateGt', 19811112), ('fact', 'lastBecamePrivateOnOrBefore19811112')), ('fact', 'privateNonCcpcThroughoutYear')), ('fact', 'includesQualifyingPre19811113PropertyIncome')), 'DIV-129-4-ERDTOH': ('fact', 'computingErdtohAtYearEnd'), 'DIV-129-4-FII': ('fact', 'computingForeignInvestmentIncome'), 'DIV-129-4-NERDTOH': ('fact', 'computingNerdtohAtYearEnd'), 'DIV-129-4.2': ('fact', 'allThreeS129_4_1ConditionsMet'), 'DIV-186-1': ('fact', 'isPrivateOrSubjectCorpInYear'), 'DIV-186-1.1': ('fact', 'partIV1TaxPayableOnAssessableDividend')}
+
+
+def render_ita_div_cond(e):
+    k = e[0]
+    if k == "fact":
+        return f"ItaDivCond.fact .{e[1]}"
+    if k == "and":
+        return f"ItaDivCond.and ({render_ita_div_cond(e[1])}) ({render_ita_div_cond(e[2])})"
+    if k == "or":
+        return f"ItaDivCond.or ({render_ita_div_cond(e[1])}) ({render_ita_div_cond(e[2])})"
+    if k == "not":
+        return f"ItaDivCond.not ({render_ita_div_cond(e[1])})"
+    return f"ItaDivCond.{k} {e[1]}"
+
+
+ITA_DIV_COND_THEOREMS = [
+    ('cond_div_89_1_ati_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_ATI { facts := [.computingAdjustedTaxableIncome] } = true'),
+    ('cond_div_89_1_ati_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_ATI {} = false'),
+    ('cond_div_89_1_cda_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_CDA { facts := [.corporationIsPrivateCorpPost1971Period] } = true'),
+    ('cond_div_89_1_cda_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_CDA {} = false'),
+    ('cond_div_89_1_eedd_a_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_A { facts := [.isCcpcOrDepositInsuranceCorp] } = true'),
+    ('cond_div_89_1_eedd_a_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_A {} = false'),
+    ('cond_div_89_1_eedd_a_neg_2', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_A { facts := [.isCcpcOrDepositInsuranceCorp, .paraCAntiAvoidanceApplies] } = false'),
+    ('cond_div_89_1_eedd_b_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B {} = true'),
+    ('cond_div_89_1_eedd_b_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.isCcpcOrDepositInsuranceCorp] } = false'),
+    ('cond_div_89_1_eedd_b_neg_2', 'evalRuleItaDivCond rule_DIV_89_1_EEDD_B { facts := [.paraCAntiAvoidanceApplies] } = false'),
+    ('cond_div_89_1_grip_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp, .isTaxableCanadianCorp] } = true'),
+    ('cond_div_89_1_grip_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isCcpcOrDepositInsuranceCorp] } = false'),
+    ('cond_div_89_1_grip_neg_2', 'evalRuleItaDivCond rule_DIV_89_1_GRIP { facts := [.isTaxableCanadianCorp] } = false'),
+    ('cond_div_89_1_lrip_pos_1', 'evalRuleItaDivCond rule_DIV_89_1_LRIP { facts := [.isResidentInCanada] } = true'),
+    ('cond_div_89_1_lrip_neg_1', 'evalRuleItaDivCond rule_DIV_89_1_LRIP {} = false'),
+    ('cond_div_89_1_lrip_neg_2', 'evalRuleItaDivCond rule_DIV_89_1_LRIP { facts := [.isCcpcOrDepositInsuranceCorp, .isResidentInCanada] } = false'),
+    ('cond_div_89_4_pos_1', 'evalRuleItaDivCond rule_DIV_89_4 { facts := [.isCcpcOrDepositInsuranceCorp, .wasNonCcpcNonDicResidentInPrecedingYear] } = true'),
+    ('cond_div_89_4_neg_1', 'evalRuleItaDivCond rule_DIV_89_4 { facts := [.isCcpcOrDepositInsuranceCorp] } = false'),
+    ('cond_div_89_4_neg_2', 'evalRuleItaDivCond rule_DIV_89_4 { facts := [.wasNonCcpcNonDicResidentInPrecedingYear] } = false'),
+    ('cond_div_89_5a_pos_1', 'evalRuleItaDivCond rule_DIV_89_5A { facts := [.formedByS87_1Amalgamation, .isCcpcOrDepositInsuranceCorp, .predecessorWasCcpcOrDicInLastYear] } = true'),
+    ('cond_div_89_5a_neg_1', 'evalRuleItaDivCond rule_DIV_89_5A { facts := [.formedByS87_1Amalgamation, .isCcpcOrDepositInsuranceCorp] } = false'),
+    ('cond_div_89_5a_neg_2', 'evalRuleItaDivCond rule_DIV_89_5A { facts := [.formedByS87_1Amalgamation, .predecessorWasCcpcOrDicInLastYear] } = false'),
+    ('cond_div_89_5a_neg_3', 'evalRuleItaDivCond rule_DIV_89_5A { facts := [.isCcpcOrDepositInsuranceCorp, .predecessorWasCcpcOrDicInLastYear] } = false'),
+    ('cond_div_89_5b_pos_1', 'evalRuleItaDivCond rule_DIV_89_5B { facts := [.formedByS87_1Amalgamation, .isCcpcOrDepositInsuranceCorp] } = true'),
+    ('cond_div_89_5b_neg_1', 'evalRuleItaDivCond rule_DIV_89_5B { facts := [.formedByS87_1Amalgamation] } = false'),
+    ('cond_div_89_5b_neg_2', 'evalRuleItaDivCond rule_DIV_89_5B { facts := [.isCcpcOrDepositInsuranceCorp] } = false'),
+    ('cond_div_89_5b_neg_3', 'evalRuleItaDivCond rule_DIV_89_5B { facts := [.formedByS87_1Amalgamation, .isCcpcOrDepositInsuranceCorp, .predecessorWasCcpcOrDicInLastYear] } = false'),
+    ('cond_div_89_6a_pos_1', 'evalRuleItaDivCond rule_DIV_89_6A { facts := [.s88_1WindingUpIntoCcpcOrDicParent, .subsidiaryWasCcpcOrDicInLastYear] } = true'),
+    ('cond_div_89_6a_neg_1', 'evalRuleItaDivCond rule_DIV_89_6A { facts := [.s88_1WindingUpIntoCcpcOrDicParent] } = false'),
+    ('cond_div_89_6a_neg_2', 'evalRuleItaDivCond rule_DIV_89_6A { facts := [.subsidiaryWasCcpcOrDicInLastYear] } = false'),
+    ('cond_div_89_6b_pos_1', 'evalRuleItaDivCond rule_DIV_89_6B { facts := [.s88_1WindingUpIntoCcpcOrDicParent] } = true'),
+    ('cond_div_89_6b_neg_1', 'evalRuleItaDivCond rule_DIV_89_6B {} = false'),
+    ('cond_div_89_6b_neg_2', 'evalRuleItaDivCond rule_DIV_89_6B { facts := [.s88_1WindingUpIntoCcpcOrDicParent, .subsidiaryWasCcpcOrDicInLastYear] } = false'),
+    ('cond_div_89_8_pos_1', 'evalRuleItaDivCond rule_DIV_89_8 { facts := [.wasCcpcOrDicInPrecedingYear] } = true'),
+    ('cond_div_89_8_neg_1', 'evalRuleItaDivCond rule_DIV_89_8 {} = false'),
+    ('cond_div_89_8_neg_2', 'evalRuleItaDivCond rule_DIV_89_8 { facts := [.isCcpcOrDepositInsuranceCorp, .wasCcpcOrDicInPrecedingYear] } = false'),
+    ('cond_div_89_9b_pos_1', 'evalRuleItaDivCond rule_DIV_89_9B { facts := [.formedByAmalgamationWithTaxableCanadianCorp, .isResidentInCanada, .predecessorWasCcpcOrDicThroughoutLastYear] } = true'),
+    ('cond_div_89_9b_neg_1', 'evalRuleItaDivCond rule_DIV_89_9B { facts := [.formedByAmalgamationWithTaxableCanadianCorp, .isResidentInCanada] } = false'),
+    ('cond_div_89_9b_neg_2', 'evalRuleItaDivCond rule_DIV_89_9B { facts := [.formedByAmalgamationWithTaxableCanadianCorp, .predecessorWasCcpcOrDicThroughoutLastYear] } = false'),
+    ('cond_div_89_9b_neg_3', 'evalRuleItaDivCond rule_DIV_89_9B { facts := [.isResidentInCanada, .predecessorWasCcpcOrDicThroughoutLastYear] } = false'),
+    ('cond_div_89_9b_neg_4', 'evalRuleItaDivCond rule_DIV_89_9B { facts := [.formedByAmalgamationWithTaxableCanadianCorp, .isCcpcOrDepositInsuranceCorp, .isResidentInCanada, .predecessorWasCcpcOrDicThroughoutLastYear] } = false'),
+    ('cond_div_89_10b_pos_1', 'evalRuleItaDivCond rule_DIV_89_10B { facts := [.subsidiaryWasCcpcOrDicInLastYear, .substantiallyAllSubsidiaryAssetsDistributedOnWindingUp] } = true'),
+    ('cond_div_89_10b_neg_1', 'evalRuleItaDivCond rule_DIV_89_10B { facts := [.subsidiaryWasCcpcOrDicInLastYear] } = false'),
+    ('cond_div_89_10b_neg_2', 'evalRuleItaDivCond rule_DIV_89_10B { facts := [.substantiallyAllSubsidiaryAssetsDistributedOnWindingUp] } = false'),
+    ('cond_div_89_10b_neg_3', 'evalRuleItaDivCond rule_DIV_89_10B { facts := [.isCcpcOrDepositInsuranceCorp, .subsidiaryWasCcpcOrDicInLastYear, .substantiallyAllSubsidiaryAssetsDistributedOnWindingUp] } = false'),
+    ('cond_div_82_1a_pos_1', 'evalRuleItaDivCond rule_DIV_82_1A { facts := [.receivedNonEligibleTaxableDividendFromCanadianCorp] } = true'),
+    ('cond_div_82_1a_neg_1', 'evalRuleItaDivCond rule_DIV_82_1A {} = false'),
+    ('cond_div_82_1a_neg_2', 'evalRuleItaDivCond rule_DIV_82_1A { facts := [.excludedUnderS82_1cDOrE, .receivedNonEligibleTaxableDividendFromCanadianCorp] } = false'),
+    ('cond_div_82_1a1_pos_1', 'evalRuleItaDivCond rule_DIV_82_1A1 { facts := [.receivedEligibleDividendFromCanadianCorp] } = true'),
+    ('cond_div_82_1a1_neg_1', 'evalRuleItaDivCond rule_DIV_82_1A1 {} = false'),
+    ('cond_div_82_1a1_neg_2', 'evalRuleItaDivCond rule_DIV_82_1A1 { facts := [.excludedUnderS82_1cDOrE, .receivedEligibleDividendFromCanadianCorp] } = false'),
+    ('cond_div_82_1b_i_pos_1', 'evalRuleItaDivCond rule_DIV_82_1B_I { facts := [.taxpayerIsIndividual], year := 2018 } = true'),
+    ('cond_div_82_1b_i_neg_1', 'evalRuleItaDivCond rule_DIV_82_1B_I { year := 2018 } = false'),
+    ('cond_div_82_1b_i_neg_2', 'evalRuleItaDivCond rule_DIV_82_1B_I { facts := [.taxpayerIsIndividual], year := 2017 } = false'),
+    ('cond_div_82_1b_i_neg_3', 'evalRuleItaDivCond rule_DIV_82_1B_I { facts := [.isRegisteredCharityTrust, .taxpayerIsIndividual], year := 2018 } = false'),
+    ('cond_div_82_1b_ii_pos_1', 'evalRuleItaDivCond rule_DIV_82_1B_II { facts := [.taxpayerIsIndividual], year := 2006 } = true'),
+    ('cond_div_82_1b_ii_neg_1', 'evalRuleItaDivCond rule_DIV_82_1B_II { year := 2006 } = false'),
+    ('cond_div_82_1b_ii_neg_2', 'evalRuleItaDivCond rule_DIV_82_1B_II { facts := [.taxpayerIsIndividual], year := 2005 } = false'),
+    ('cond_div_82_1b_ii_neg_3', 'evalRuleItaDivCond rule_DIV_82_1B_II { facts := [.isRegisteredCharityTrust, .taxpayerIsIndividual], year := 2006 } = false'),
+    ('cond_div_82_3_pos_1', 'evalRuleItaDivCond rule_DIV_82_3 { facts := [.spousalCreditReducedBySpouseDividends, .taxpayerElectsS82_3InReturn] } = true'),
+    ('cond_div_82_3_neg_1', 'evalRuleItaDivCond rule_DIV_82_3 { facts := [.spousalCreditReducedBySpouseDividends] } = false'),
+    ('cond_div_82_3_neg_2', 'evalRuleItaDivCond rule_DIV_82_3 { facts := [.taxpayerElectsS82_3InReturn] } = false'),
+    ('cond_div_121_a_pos_1', 'evalRuleItaDivCond rule_DIV_121_A { facts := [.hasS82_1bINonEligibleGrossUp, .taxpayerIsIndividual], year := 2018 } = true'),
+    ('cond_div_121_a_neg_1', 'evalRuleItaDivCond rule_DIV_121_A { facts := [.hasS82_1bINonEligibleGrossUp], year := 2018 } = false'),
+    ('cond_div_121_a_neg_2', 'evalRuleItaDivCond rule_DIV_121_A { facts := [.taxpayerIsIndividual], year := 2018 } = false'),
+    ('cond_div_121_a_neg_3', 'evalRuleItaDivCond rule_DIV_121_A { facts := [.hasS82_1bINonEligibleGrossUp, .taxpayerIsIndividual], year := 2017 } = false'),
+    ('cond_div_121_b_pos_1', 'evalRuleItaDivCond rule_DIV_121_B { facts := [.hasS82_1bIiEligibleGrossUp, .taxpayerIsIndividual], year := 2009 } = true'),
+    ('cond_div_121_b_neg_1', 'evalRuleItaDivCond rule_DIV_121_B { facts := [.hasS82_1bIiEligibleGrossUp], year := 2009 } = false'),
+    ('cond_div_121_b_neg_2', 'evalRuleItaDivCond rule_DIV_121_B { facts := [.taxpayerIsIndividual], year := 2009 } = false'),
+    ('cond_div_121_b_neg_3', 'evalRuleItaDivCond rule_DIV_121_B { facts := [.hasS82_1bIiEligibleGrossUp, .taxpayerIsIndividual], year := 2008 } = false'),
+    ('cond_div_83_2_2_pos_1', 'evalRuleItaDivCond rule_DIV_83_2_2 { facts := [.allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts, .s83_2DividendPaidToIndividual] } = true'),
+    ('cond_div_83_2_2_neg_1', 'evalRuleItaDivCond rule_DIV_83_2_2 { facts := [.allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts] } = false'),
+    ('cond_div_83_2_2_neg_2', 'evalRuleItaDivCond rule_DIV_83_2_2 { facts := [.s83_2DividendPaidToIndividual] } = false'),
+    ('cond_div_83_2_4_pos_1', 'evalRuleItaDivCond rule_DIV_83_2_4 { facts := [.allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts, .s83_2DividendPaidToRelatedCorpNotViaS251_5b] } = true'),
+    ('cond_div_83_2_4_neg_1', 'evalRuleItaDivCond rule_DIV_83_2_4 { facts := [.allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts] } = false'),
+    ('cond_div_83_2_4_neg_2', 'evalRuleItaDivCond rule_DIV_83_2_4 { facts := [.s83_2DividendPaidToRelatedCorpNotViaS251_5b] } = false'),
+    ('cond_div_83_4_pos_1', 'evalRuleItaDivCond rule_DIV_83_4 { facts := [.lateS83_3aCapitalDividendElection] } = true'),
+    ('cond_div_83_4_neg_1', 'evalRuleItaDivCond rule_DIV_83_4 {} = false'),
+    ('cond_div_83_5a_pos_1', 'evalRuleItaDivCond rule_DIV_83_5A { facts := [.lateS83_3aCapitalDividendElection] } = true'),
+    ('cond_div_83_5a_neg_1', 'evalRuleItaDivCond rule_DIV_83_5A {} = false'),
+    ('cond_div_83_5b_pos_1', 'evalRuleItaDivCond rule_DIV_83_5B { facts := [.penaltyAssessedUnderS83_5] } = true'),
+    ('cond_div_83_5b_neg_1', 'evalRuleItaDivCond rule_DIV_83_5B {} = false'),
+    ('cond_div_184_2_pos_1', 'evalRuleItaDivCond rule_DIV_184_2 { facts := [.electedOnFullDividendUnderS83_2Or130_1_4Or131_1, .originalDividendExceedsDeemedCapitalDividend] } = true'),
+    ('cond_div_184_2_neg_1', 'evalRuleItaDivCond rule_DIV_184_2 { facts := [.electedOnFullDividendUnderS83_2Or130_1_4Or131_1] } = false'),
+    ('cond_div_184_2_neg_2', 'evalRuleItaDivCond rule_DIV_184_2 { facts := [.originalDividendExceedsDeemedCapitalDividend] } = false'),
+    ('cond_div_184_4b_pos_1', 'evalRuleItaDivCond rule_DIV_184_4B { facts := [.s184_3ElectionWithAllShareholderConcurrence] } = true'),
+    ('cond_div_184_4b_neg_1', 'evalRuleItaDivCond rule_DIV_184_4B {} = false'),
+    ('cond_div_185_1_1_pos_1', 'evalRuleItaDivCond rule_DIV_185_1_1 { facts := [.madeExcessiveEligibleDividendDesignation] } = true'),
+    ('cond_div_185_1_1_neg_1', 'evalRuleItaDivCond rule_DIV_185_1_1 {} = false'),
+    ('cond_div_185_1_3b_pos_1', 'evalRuleItaDivCond rule_DIV_185_1_3B { facts := [.s185_1_2ElectionWithAllShareholderConcurrence] } = true'),
+    ('cond_div_185_1_3b_neg_1', 'evalRuleItaDivCond rule_DIV_185_1_3B {} = false'),
+    ('cond_div_112_2_pos_1', 'evalRuleItaDivCond rule_DIV_112_2 { facts := [.corpReceivesDividendFromNonResidentNonFaS2_3, .payerCarriedOnCanadianPeBusinessSince19710618] } = true'),
+    ('cond_div_112_2_neg_1', 'evalRuleItaDivCond rule_DIV_112_2 { facts := [.corpReceivesDividendFromNonResidentNonFaS2_3] } = false'),
+    ('cond_div_112_2_neg_2', 'evalRuleItaDivCond rule_DIV_112_2 { facts := [.payerCarriedOnCanadianPeBusinessSince19710618] } = false'),
+    ('cond_div_112_2_2_pos_1', 'evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .guarantorSfiObligatedUnderGuaranteeAgreement, .shareIssuedAfter8pmEdt19870618] } = true'),
+    ('cond_div_112_2_2_neg_1', 'evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .guarantorSfiObligatedUnderGuaranteeAgreement] } = false'),
+    ('cond_div_112_2_2_neg_2', 'evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guaranteeGivenInShareIssuanceSeries, .shareIssuedAfter8pmEdt19870618] } = false'),
+    ('cond_div_112_2_2_neg_3', 'evalRuleItaDivCond rule_DIV_112_2_2 { facts := [.guarantorSfiObligatedUnderGuaranteeAgreement, .shareIssuedAfter8pmEdt19870618] } = false'),
+    ('cond_div_112_2_4_pos_1', 'evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .issuerAcquiredInvestorObligationOrRevertibleRightInSeries] } = true'),
+    ('cond_div_112_2_4_pos_2', 'evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare, .securedLossReductionUndertakingApplies] } = true'),
+    ('cond_div_112_2_4_neg_1', 'evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.isNonExemptSubjectShare] } = false'),
+    ('cond_div_112_2_4_neg_2', 'evalRuleItaDivCond rule_DIV_112_2_4 { facts := [.issuerAcquiredInvestorObligationOrRevertibleRightInSeries] } = false'),
+    ('cond_div_112_3a_pos_1', 'evalRuleItaDivCond rule_DIV_112_3A { facts := [.shareIsCapitalPropertyNotPartnershipProperty, .taxpayerIsNonTrustIndividual] } = true'),
+    ('cond_div_112_3a_neg_1', 'evalRuleItaDivCond rule_DIV_112_3A { facts := [.shareIsCapitalPropertyNotPartnershipProperty] } = false'),
+    ('cond_div_112_3a_neg_2', 'evalRuleItaDivCond rule_DIV_112_3A { facts := [.taxpayerIsNonTrustIndividual] } = false'),
+    ('cond_div_112_3b_pos_1', 'evalRuleItaDivCond rule_DIV_112_3B { facts := [.shareIsCapitalPropertyNotPartnershipProperty, .taxpayerIsCorporation] } = true'),
+    ('cond_div_112_3b_neg_1', 'evalRuleItaDivCond rule_DIV_112_3B { facts := [.shareIsCapitalPropertyNotPartnershipProperty] } = false'),
+    ('cond_div_112_3b_neg_2', 'evalRuleItaDivCond rule_DIV_112_3B { facts := [.taxpayerIsCorporation] } = false'),
+    ('cond_div_112_3_2_pos_1', 'evalRuleItaDivCond rule_DIV_112_3_2 { facts := [.shareIsCapitalPropertyOfTrust, .taxpayerIsTrust] } = true'),
+    ('cond_div_112_3_2_neg_1', 'evalRuleItaDivCond rule_DIV_112_3_2 { facts := [.shareIsCapitalPropertyOfTrust] } = false'),
+    ('cond_div_112_3_2_neg_2', 'evalRuleItaDivCond rule_DIV_112_3_2 { facts := [.taxpayerIsTrust] } = false'),
+    ('cond_div_112_3_2_neg_3', 'evalRuleItaDivCond rule_DIV_112_3_2 { facts := [.shareIsCapitalPropertyOfTrust, .taxpayerIsMutualFundTrust, .taxpayerIsTrust] } = false'),
+    ('cond_div_112_3_3_pos_1', 'evalRuleItaDivCond rule_DIV_112_3_3 { facts := [.taxpayerIsTrust, .trustAcquiredShareUnderS104_4] } = true'),
+    ('cond_div_112_3_3_neg_1', 'evalRuleItaDivCond rule_DIV_112_3_3 { facts := [.taxpayerIsTrust] } = false'),
+    ('cond_div_112_3_3_neg_2', 'evalRuleItaDivCond rule_DIV_112_3_3 { facts := [.trustAcquiredShareUnderS104_4] } = false'),
+    ('cond_div_112_4_pos_1', 'evalRuleItaDivCond rule_DIV_112_4 { facts := [.shareIsNonCapitalProperty] } = true'),
+    ('cond_div_112_4_neg_1', 'evalRuleItaDivCond rule_DIV_112_4 {} = false'),
+    ('cond_div_112_4_neg_2', 'evalRuleItaDivCond rule_DIV_112_4 { facts := [.shareIsNonCapitalProperty, .taxpayerIsTrust] } = false'),
+    ('cond_div_112_5_2_pos_1', 'evalRuleItaDivCond rule_DIV_112_5_2 { facts := [.s112_5Or5_1Applies] } = true'),
+    ('cond_div_112_5_2_neg_1', 'evalRuleItaDivCond rule_DIV_112_5_2 {} = false'),
+    ('cond_div_129_1a_pos_1', 'evalRuleItaDivCond rule_DIV_129_1A { facts := [.paidTaxableDividendsWhilePrivateOrS186_5], yearsAfterYearEnd := 3 } = true'),
+    ('cond_div_129_1a_neg_1', 'evalRuleItaDivCond rule_DIV_129_1A { yearsAfterYearEnd := 3 } = false'),
+    ('cond_div_129_1a_neg_2', 'evalRuleItaDivCond rule_DIV_129_1A { facts := [.paidTaxableDividendsWhilePrivateOrS186_5], yearsAfterYearEnd := 4 } = false'),
+    ('cond_div_129_2_2a_pos_1', 'evalRuleItaDivCond rule_DIV_129_2_2A { facts := [.dividendRefundSubsequentlyDeterminedLower, .interestPaidOrAppliedUnderS129_2_1] } = true'),
+    ('cond_div_129_2_2a_neg_1', 'evalRuleItaDivCond rule_DIV_129_2_2A { facts := [.dividendRefundSubsequentlyDeterminedLower] } = false'),
+    ('cond_div_129_2_2a_neg_2', 'evalRuleItaDivCond rule_DIV_129_2_2A { facts := [.interestPaidOrAppliedUnderS129_2_1] } = false'),
+    ('cond_div_129_3_1_pos_1', 'evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.includesQualifyingPre19811113PropertyIncome, .lastBecamePrivateOnOrBefore19811112, .privateNonCcpcThroughoutYear], dateYmd := 19811113 } = true'),
+    ('cond_div_129_3_1_neg_1', 'evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.includesQualifyingPre19811113PropertyIncome, .lastBecamePrivateOnOrBefore19811112], dateYmd := 19811113 } = false'),
+    ('cond_div_129_3_1_neg_2', 'evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.includesQualifyingPre19811113PropertyIncome, .privateNonCcpcThroughoutYear], dateYmd := 19811113 } = false'),
+    ('cond_div_129_3_1_neg_3', 'evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.lastBecamePrivateOnOrBefore19811112, .privateNonCcpcThroughoutYear], dateYmd := 19811113 } = false'),
+    ('cond_div_129_3_1_neg_4', 'evalRuleItaDivCond rule_DIV_129_3_1 { facts := [.includesQualifyingPre19811113PropertyIncome, .lastBecamePrivateOnOrBefore19811112, .privateNonCcpcThroughoutYear], dateYmd := 19811112 } = false'),
+    ('cond_div_129_4_erdtoh_pos_1', 'evalRuleItaDivCond rule_DIV_129_4_ERDTOH { facts := [.computingErdtohAtYearEnd] } = true'),
+    ('cond_div_129_4_erdtoh_neg_1', 'evalRuleItaDivCond rule_DIV_129_4_ERDTOH {} = false'),
+    ('cond_div_129_4_fii_pos_1', 'evalRuleItaDivCond rule_DIV_129_4_FII { facts := [.computingForeignInvestmentIncome] } = true'),
+    ('cond_div_129_4_fii_neg_1', 'evalRuleItaDivCond rule_DIV_129_4_FII {} = false'),
+    ('cond_div_129_4_nerdtoh_pos_1', 'evalRuleItaDivCond rule_DIV_129_4_NERDTOH { facts := [.computingNerdtohAtYearEnd] } = true'),
+    ('cond_div_129_4_nerdtoh_neg_1', 'evalRuleItaDivCond rule_DIV_129_4_NERDTOH {} = false'),
+    ('cond_div_129_4_2_pos_1', 'evalRuleItaDivCond rule_DIV_129_4_2 { facts := [.allThreeS129_4_1ConditionsMet] } = true'),
+    ('cond_div_129_4_2_neg_1', 'evalRuleItaDivCond rule_DIV_129_4_2 {} = false'),
+    ('cond_div_186_1_pos_1', 'evalRuleItaDivCond rule_DIV_186_1 { facts := [.isPrivateOrSubjectCorpInYear] } = true'),
+    ('cond_div_186_1_neg_1', 'evalRuleItaDivCond rule_DIV_186_1 {} = false'),
+    ('cond_div_186_1_1_pos_1', 'evalRuleItaDivCond rule_DIV_186_1_1 { facts := [.partIV1TaxPayableOnAssessableDividend] } = true'),
+    ('cond_div_186_1_1_neg_1', 'evalRuleItaDivCond rule_DIV_186_1_1 {} = false'),
+]
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         "import CaLaw.Rules",
@@ -2901,7 +3069,11 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r["id"] in ITA_DIV_COND:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    itaDivCond := some ({render_ita_div_cond(ITA_DIV_COND[r['id']])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -2923,6 +3095,10 @@ def render(rules, labels, definition_ids, combos, path):
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     for name, stmt in INTERACTIONS:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append("theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.itaDivCond.isSome) = true := by decide")
+    for name, stmt in ITA_DIV_COND_THEOREMS:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
@@ -2988,6 +3164,9 @@ def main():
         sys.exit(1)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, COMBOS, SLICE)
+    for r in rules:
+        if r["id"] in ITA_DIV_COND:
+            r["itaDivCond"] = ITA_DIV_COND[r["id"]]
     with open(EXPORT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
         f.write("\n")

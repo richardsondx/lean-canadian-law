@@ -40,6 +40,45 @@ OKINDS = {
     "exception", "deeming",
 }
 
+FACTS = {
+    "ineligibleIndividual",
+    "filesReturn",
+    "hasCohabitingSpouseOrPartner",
+    "isParentOfResidentChild",
+    "hasEligibleSpouse",
+    "hasEligibleDependant",
+    "mayDeductDisabilityAmount",
+    "spouseMayDeductDisabilityAmount",
+}
+
+
+def c_fact(f):
+    return {"fact": f}
+
+
+def c_resident_throughout():
+    return {"residentThroughout": True}
+
+
+def c_age_at_least(n):
+    return {"ageAtLeast": n}
+
+
+def c_age_below(n):
+    return {"ageBelow": n}
+
+
+def c_and(a, b):
+    return {"and": [a, b]}
+
+
+def c_or(a, b):
+    return {"or": [a, b]}
+
+
+def c_not(a):
+    return {"not": a}
+
 
 def lit(x):
     return {"lit": str(x)}
@@ -83,7 +122,7 @@ def edge(kind, target, words, note=""):
 
 def rule(rid, provision, section, kind, actor, statement, *,
          conditions=(), overrides=(), quote="",
-         formula=None, amounts=(), def_links=()):
+         formula=None, amounts=(), def_links=(), cond=None):
     return {
         "id": rid,
         "provision": provision,
@@ -97,6 +136,7 @@ def rule(rid, provision, section, kind, actor, statement, *,
         "formula": formula,
         "amounts": list(amounts),
         "defLinks": list(def_links),
+        "cond": cond,
     }
 
 
@@ -138,7 +178,7 @@ DATA += [
              "Inclusion (b.01): an amount included under paragraph 56(1)(n) for a resident period, in connection with a program that consists primarily of research and does not lead to a diploma or a bachelor, masters, doctoral or equivalent degree",
              "Inclusion (b.1): an amount received in the year, while resident in Canada, as a disability pension under the Canada Pension Plan or a provincial pension plan",
              "Inclusion (b.2): the taxpayer's qualifying performance income that is deemed by paragraph 143.1(1.2)(c) to be income of an amateur athlete trust for the year",
-             "Inclusion (c): income for a period in the year throughout which the taxpayer was not resident in Canada from the duties of an office or employment performed by the taxpayer in Canada (determined without reference to paragraphs 8(1)(c), 8(1)(m) and 8(1)(m.2)), or a business carried on by the taxpayer in Canada, either alone or as a partner actively engaged in the business, except to the extent exempt under a tax convention or agreement",
+             "Inclusion (c): the taxpayer's income (other than an amount described in paragraph 12(1)(z)) for a period in the year throughout which the taxpayer was not resident in Canada from the duties of an office or employment performed by the taxpayer in Canada (determined without reference to paragraphs 8(1)(c), 8(1)(m) and 8(1)(m.2)), or a business carried on by the taxpayer in Canada, either alone or as a partner actively engaged in the business, except to the extent exempt under a tax convention or agreement",
              "Inclusion (d): for a taxpayer described in subsection 115(2), the total that would be determined under paragraph 115(2)(e) if that paragraph were read without reference to subparagraph 115(2)(e)(iv) and subparagraph 115(2)(e)(ii) were read without reference to paragraph 56(1)(n), except any part already counted under (c) or exempt under a tax convention or agreement",
              "Reduction (e): the taxpayer's loss for a resident period from a business carried on alone or as an actively engaged partner, or from the rental of real or immovable property",
              "Reduction (f): an amount deductible under paragraph 60(b), or deducted under paragraph 60(c.2), in computing the taxpayer's income for the year",
@@ -252,7 +292,7 @@ DATA += [
          def_links=["ITA-146-1-RSP"]),
 
     rule("ITA-146-1-RI", "146(1)", "146", "definition", "the Act",
-         "In s. 146, retirement income means (a) an annuity commencing at maturity, with or without a guaranteed term commencing at maturity, not exceeding the term in paragraph (b) (or 20 years for a plan entered into before March 14, 1957), payable to the annuitant for life or to the annuitant and spouse jointly and then the survivor for life, or (b) an annuity commencing at maturity, payable to the annuitant (or to the annuitant for life and then the spouse) for a term of years equal to 90 minus the annuitant's age in whole years at maturity, or the spouse's age if the spouse is younger and the annuitant so elects, issued by a person described in the definition retirement savings plan, or any combination of these.",
+         "In s. 146, retirement income means (a) an annuity commencing at maturity, with or without a guaranteed term commencing at maturity, not exceeding the term in paragraph (b) (or 20 years for a plan entered into before March 14, 1957), payable to the annuitant for life or to the annuitant and spouse jointly and then the survivor for life, or (b) an annuity commencing at maturity, payable to the annuitant (or to the annuitant for life and then the spouse) for a term of years equal to 90 minus the annuitant's age in whole years at maturity, or the spouse's age if the spouse is younger and the annuitant so elects, issued by a person described in the definition retirement savings plan, or any combination of these. Bilingual divergence (R. v. Daoust escalation): EN names only \"spouse\", whereas official FR I-3.3.xml (\"revenu de retraite\") includes common-law partners (\"époux ou conjoint de fait\") in both paras. (a)(ii) and (b).",
          conditions=[
              "(a) an annuity commencing at maturity, with or without a guaranteed term commencing at maturity, not exceeding the term referred to in paragraph (b) or, for a plan entered into before March 14, 1957, not exceeding 20 years, payable to (i) the annuitant for the annuitant's life, or (ii) the annuitant for the lives, jointly, of the annuitant and the annuitant's spouse and to the survivor for the survivor's life",
              "(b) an annuity commencing at maturity, payable to the annuitant, or to the annuitant for the annuitant's life and to the spouse after the annuitant's death, for a term of years equal to 90 minus either (i) the age in whole years of the annuitant at maturity, or (ii) where the spouse is younger than the annuitant and the annuitant so elects, the age in whole years of the spouse at maturity",
@@ -468,7 +508,7 @@ DATA += [
          quote="For the purpose of subsection (5.2), a premium paid by a taxpayer before 2013 is deemed to have been paid in the taxation year in which the transfer referred to in that subsection was made and not in the year in which it was actually paid, if the taxpayer so elects in prescribed form"),
 
     rule("ITA-146-5.21", "146(5.21)", "146", "prohibition", "an individual",
-         "Notwithstanding any other provision of s. 146, where (a) a registered pension plan is amended or administered to terminate, suspend or delay the individual's membership for the 1990 year, contributions for the year, or accrual of retirement benefits for the year, or (b) a deferred profit sharing plan is amended or administered to terminate, suspend or delay contributions for the year, and one of the main reasons may reasonably be considered to be to reduce the individual's pension adjustment for the year in respect of an employer, the only amount deductible in computing the individual's income for the year in respect of premiums paid to registered retirement savings plans is the amount that would have been deductible had the termination, suspension or delay not occurred.",
+         "Notwithstanding any other provision of s. 146, where (a) a registered pension plan is amended or administered to terminate, suspend or delay the individual's membership for the 1990 year, contributions for the year, or accrual of retirement benefits for the year, or (b) a deferred profit sharing plan is amended or administered to terminate, suspend or delay contributions for the year, and one of the main reasons may reasonably be considered to be to reduce the individual's pension adjustment for the year in respect of an employer, the only amount deductible in computing the individual's income for the year in respect of premiums paid to registered retirement savings plans is the amount that would have been deductible had the termination, suspension or delay not occurred. Bilingual divergence (R. v. Daoust escalation) in para. (b): EN carries no date cutoff, whereas official FR I-3.3.xml restricts para. (b) to a DPSP \"modifié ou géré après le 8 octobre 1986\".",
          conditions=[
              "(a) a registered pension plan is amended or administered in such a manner as to terminate, suspend or delay (i) the membership of an individual in the plan for the individual's 1990 taxation year, (ii) contributions under the plan by or for the benefit of the individual in respect of the year, or (iii) the accrual of retirement benefits under the plan for the individual in respect of the year, or (b) a deferred profit sharing plan is amended or administered in such a manner as to terminate, suspend or delay contributions under the plan for the year in respect of an individual",
              "One of the main reasons for the termination, suspension or delay may reasonably be considered to be to reduce the pension adjustment of the individual for the year in respect of an employer",
@@ -522,7 +562,7 @@ DATA += [
          def_links=["ITA-146.01-1-DW", "ITA-146.02-1-EA", "ITA-146.01-1-EXW", "ITA-146.02-1-EXW"]),
 
     rule("ITA-146-8.1", "146(8.1)", "146", "permission", "an individual and the legal representative of a deceased annuitant of a registered retirement savings plan",
-         "An individual and the legal representative of a deceased annuitant may jointly designate, in prescribed form filed with the Minister, that all or part of a payment made out of or under the plan to the legal representative is deemed to have been received by the individual, at the time it was paid, as a benefit that is a refund of premiums, and not to have been paid to the legal representative, if (a) a payment not less than the designated amount is made from the estate to the individual entitled to it as a beneficiary or under a decree, order, judgment or written agreement about property rights of a spouse or common-law partner on marriage or common-law partnership breakdown, and (b) the designated amount would have been a refund of premiums had it been paid to the individual directly from the plan.",
+         "An individual and the legal representative of a deceased annuitant may jointly designate, in prescribed form filed with the Minister, that all or part of a payment made out of or under the plan to the legal representative is deemed to have been received by the individual, at the time it was paid, as a benefit that is a refund of premiums, and not to have been paid to the legal representative, if (a) a payment not less than the designated amount is made from the estate to the individual entitled to it as a beneficiary or under a decree, order, judgment or written agreement about property rights of a spouse or common-law partner in respect of property as a result of marriage or common-law partnership, and (b) the designated amount would have been a refund of premiums had it been paid to the individual directly from the plan.",
          conditions=[
              "The designation is made jointly, in prescribed form filed with the Minister",
              "(a) a payment not less than the designated amount is made from the estate of the deceased annuitant to the individual who is entitled to receive the payment (i) as a beneficiary (as defined in subsection 108(1)) under the estate, or (ii) under a decree, order or judgment of a competent tribunal or under a written agreement, relating to the rights or interests of a spouse or common-law partner in respect of property as a result of marriage or common-law partnership",
@@ -676,7 +716,7 @@ DATA += [
          def_links=["ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-BEN", "ITA-146-1-MAT"]),
 
     rule("ITA-146-8.92", "146(8.92)", "146", "permission", "an annuitant under a registered retirement savings plan",
-         "If the annuitant dies before maturity of the plan, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the plan have been paid. A is the total of (a) the amount deemed by subsection (8.8) to have been received as a benefit, (b) amounts, other than those in (c), received after the death by a taxpayer as a benefit and included in income because of subsection (8), and (c) a tax-paid amount in respect of the plan. B is the total of all amounts paid out of or under the plan after the death. The formula as written is not floored at zero.",
+         "If the annuitant dies before maturity of the plan, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the plan have been paid. A is the total of (a) the amount deemed by subsection (8.8) to have been received as a benefit, (b) amounts, other than those in (c), received after the death by a taxpayer as a benefit and included in income because of subsection (8), and (c) a tax-paid amount in respect of the plan. B is the total of all amounts paid out of or under the plan after the death. The formula result is floored at zero by section 257.",
          conditions=[
              "The annuitant under a registered retirement savings plan dies before the maturity of the plan",
              "The amount is determined after all amounts payable out of or under the plan have been paid",
@@ -684,7 +724,7 @@ DATA += [
              "B is the total of all amounts paid out of or under the plan after the death of the annuitant",
          ],
          quote="there may be deducted in computing the annuitant’s income for the taxation year in which the annuitant dies an amount not exceeding the amount determined, after all amounts payable out of or under the plan have been paid, by the formula",
-         formula=sub(var("totalDeemedAndTaxedBenefitsAfterDeath"), var("totalPaidOutAfterDeath")),
+         formula=excess(var("totalDeemedAndTaxedBenefitsAfterDeath"), var("totalPaidOutAfterDeath")),
          def_links=["ITA-146-1-RRSP", "ITA-146-1-ANN", "ITA-146-1-BEN", "ITA-146-1-TPA", "ITA-146-1-MAT"]),
 
     rule("ITA-146-8.93", "146(8.93)", "146", "applicationGate", "the Act",
@@ -1222,7 +1262,8 @@ DATA += [
                         excess(var("hbpEligibleAmountsReceivedByYearEnd"),
                                add(var("hbpDesignatedForPrecedingYears"),
                                    var("hbpIncludedForPrecedingYears")))),
-         def_links=["ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-EA", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"]),
+         def_links=["ITA-146.01-1-EP", "ITA-146.01-1-EXW", "ITA-146.01-1-EA", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"],
+         cond=c_fact("filesReturn")),
     rule("ITA-146.01-4", "146.01(4)", "146.01", "duty", "an individual with a taxation year included in a participation period",
          "Subject to subsection (4.1), an individual must include in computing income for a taxation year included in a participation period the amount given by the formula [(A - B - C) / (15 - D)] - E, where A, B, C, D and E are described in the subsection by reference to eligible amounts received, completion dates, amounts designated under subsection (3), earlier inclusions, and a count of taxation years capped at 14. The computation is carried in prose.",
          conditions=[
@@ -1296,7 +1337,8 @@ DATA += [
              "The spouse or common-law partner and the individual's legal representatives jointly elect in writing in the individual's return of income for the year",
          ],
          overrides=[edge("exception", "146.01(6)", "subsection (6) does not apply to the individual", "")],
-         quote="the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual"),
+         quote="the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual",
+         cond=c_fact("filesReturn")),
     rule("ITA-146.01-7-B", "146.01(7)(b)", "146.01", "definition", "a spouse or common-law partner who joins in the election",
          "Where the election under subsection (7) is made, the spouse or common-law partner is deemed to have received a particular eligible amount at the particular time (the time of death) equal to the amount that, but for this subsection, would be determined under subsection (6) in respect of the individual.",
          conditions=["The election described in the chapeau of subsection (7) is made"],
@@ -1456,7 +1498,8 @@ DATA += [
          ],
          quote="An individual may designate a single amount for a taxation year in prescribed form filed with the individual’s return of income for the year if the amount does not exceed the lesser of",
          formula=lesser(var("llpRepaymentsPaid"), var("llpBalanceAtYearEnd")),
-         def_links=["ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-LLPB", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"]),
+         def_links=["ITA-146.02-1-EP", "ITA-146.02-1-EXW", "ITA-146.02-1-LLPB", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146-1-RSP"],
+         cond=c_fact("filesReturn")),
     rule("ITA-146.02-4", "146.02(4)", "146.02", "duty", "an individual with a taxation year that begins after 2000",
          "An individual must include in computing income for a particular taxation year that begins after 2000 the amount given by the formula [(A - B - C) / (10 - D)] - E, where A, B, C, D and E are described in the subsection by reference to repayment periods, eligible amounts received, amounts designated under subsection (3), earlier inclusions, and a count of taxation years capped at nine. The computation is carried in prose.",
          conditions=[
@@ -1494,7 +1537,8 @@ DATA += [
              "The spouse or common-law partner and the individual's legal representatives jointly elect in writing in the individual's return of income for the year",
          ],
          overrides=[edge("exception", "146.02(6)", "subsection (6) does not apply to the individual", "")],
-         quote="the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual"),
+         quote="the spouse or common-law partner and the individual’s legal representatives jointly so elect in writing in the individual’s return of income for the year, (a) subsection (6) does not apply to the individual",
+         cond=c_fact("filesReturn")),
     rule("ITA-146.02-7-B", "146.02(7)(b)", "146.02", "definition", "a spouse or common-law partner who joins in the election",
          "Where the election under subsection (7) is made, the spouse or common-law partner is deemed to have received a particular eligible amount at the particular time (the time of death) equal to the amount that, but for this subsection, would be determined under subsection (6) in respect of the individual.",
          conditions=["The election described in the chapeau of subsection (7) is made"],
@@ -1910,7 +1954,7 @@ DATA += [
          quote="each amount received in the year by the taxpayer in full or partial satisfaction of a subscriber’s interest under a registered education savings plan (other than any excluded amount in respect of the plan)",
          def_links=["ITA-146.1-1-SUB", "ITA-146.1-1-RESP", "ITA-146.1-7.2-EA"]),
     rule("ITA-146.1-7.2-EA", "146.1(7.2)", _S, "definition", _D,
-         "An excluded amount in respect of a registered education savings plan is (a) for subsection (7) and paragraph (7.1)(a), an amount on which a subscriber pays tax under section 207.05 in respect of the plan, or another plan it replaced, that has not been waived, cancelled or refunded and has not reduced any other amount otherwise included under subsection (7) or (7.1) for the year or a preceding year; and (b) for paragraph (7.1)(b), any amount received under the plan, any amount received in satisfaction of a right to a refund of payments, or any amount received under a court order, judgment or written agreement on a division of property between the taxpayer and a spouse, common-law partner or former spouse or partner on the breakdown of the marriage or partnership.",
+         "An excluded amount in respect of a registered education savings plan is (a) for subsection (7) and paragraph (7.1)(a), an amount on which a subscriber pays tax under section 207.05 in respect of the plan, or another plan it replaced, that has not been waived, cancelled or refunded and has not reduced any other amount otherwise included under subsection (7) or (7.1) for the year or a preceding year; and (b) for paragraph (7.1)(b), any amount received under the plan, any amount received in satisfaction of a right to a refund of payments, or any amount received under a court order, judgment or written agreement on a division of property between the taxpayer and a spouse, common-law partner or former spouse or partner on the breakdown of the marriage or partnership. Bilingual divergence (R. v. Daoust escalation) in para. (a): EN refers to \"another plan for which the plan was substituted by the subscriber\" (predecessor plan), whereas official FR I-3.3.xml refers to \"un régime substitué à ce dernier par le souscripteur\" (successor plan).",
          conditions=["Paragraph (a), for subsection (7) and paragraph (7.1)(a): an amount in respect of which a subscriber pays a tax under section 207.05 in respect of the plan, or another plan for which the plan was substituted by the subscriber",
                      "Paragraph (a)(i): the tax has not been waived, cancelled or refunded",
                      "Paragraph (a)(ii): the amount has not reduced any other amount that would otherwise be included under subsections (7) or (7.1) in computing an individual’s income for the year or a preceding year",
@@ -2243,7 +2287,7 @@ DATA += [
          def_links=["ITA-146-1-PREM"]),
 
     rule("ITA-146.3-5.4-A", "146.3(5.4)(a)", "146.3", "definition", "the taxpayer and the taxpayer's spouse",
-         "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, that premium or part is, for the purposes of subsections (5.1) and 146(8.3) after that time, deemed not to have been a premium paid to a registered retirement savings plan under which the taxpayer's spouse was the annuitant.",
+         "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, that premium or part is, for the purposes of subsections (5.1) and 146(8.3) after that time, deemed not to have been a premium paid to a registered retirement savings plan under which the taxpayer's spouse was the annuitant. Bilingual divergence (R. v. Daoust escalation): EN names only \"spouse\", whereas official FR I-3.3.xml includes common-law partners (\"époux ou conjoint de fait\") throughout s. 146.3(5.4).",
          conditions=["In respect of an amount required at any time in a taxation year to be included in computing the income of the taxpayer's spouse, all or part of a premium has, by reason of subsection 146.3(5.1), been included in computing the taxpayer's income for the year"],
          overrides=[
              edge("deeming", "a premium included in income under subsection 146.3(5.1), for the purposes of subsections 146.3(5.1) and 146(8.3) after that time",
@@ -2254,7 +2298,7 @@ DATA += [
          def_links=["ITA-146-1-PREM", "ITA-146-1-RRSP", "ITA-146-1-ANN"]),
 
     rule("ITA-146.3-5.4-B", "146.3(5.4)(b)", "146.3", "permission", "the taxpayer's spouse",
-         "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, an amount equal to the premium or part may be deducted in computing the spouse's income for the year.",
+         "Where, in respect of an amount required at any time in a taxation year to be included in computing the income of a taxpayer's spouse, all or part of a premium has, by reason of subsection (5.1), been included in computing the taxpayer's income for the year, an amount equal to the premium or part may be deducted in computing the spouse's income for the year. Bilingual divergence (R. v. Daoust escalation): EN names only \"spouse\", whereas official FR I-3.3.xml includes common-law partners (\"époux ou conjoint de fait\") throughout s. 146.3(5.4).",
          conditions=["In respect of an amount required at any time in a taxation year to be included in computing the income of the taxpayer's spouse, all or part of a premium has, by reason of subsection 146.3(5.1), been included in computing the taxpayer's income for the year"],
          overrides=[],
          quote="an amount equal to the premium or part thereof, as the case may be, may be deducted in computing the income of the spouse for the year",
@@ -2327,14 +2371,14 @@ DATA += [
          def_links=["ITA-146.3-1-DB", "ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-TPA", "ITA-146-1-ROP"]),
 
     rule("ITA-146.3-6.3", "146.3(6.3)", "146.3", "permission", "the last annuitant under a registered retirement income fund",
-         "If the last annuitant under a registered retirement income fund dies, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the fund have been paid. A is the total of the amount deemed received under subsection (6), amounts (other than tax-paid amounts) received by a taxpayer after the death and included under subsection (5), and tax-paid amounts in respect of the fund; B is the total of all amounts paid out of or under the fund after the death.",
+         "If the last annuitant under a registered retirement income fund dies, there may be deducted in computing the annuitant's income for the year of death an amount not exceeding A - B, determined after all amounts payable out of or under the fund have been paid. A is the total of the amount deemed received under subsection (6), amounts (other than tax-paid amounts) received by a taxpayer after the death and included under subsection (5), and tax-paid amounts in respect of the fund; B is the total of all amounts paid out of or under the fund after the death. The formula result is floored at zero by section 257.",
          conditions=["The last annuitant under a registered retirement income fund dies",
                      "The amount is determined after all amounts payable out of or under the fund have been paid",
                      "A is the total of all amounts each of which is (a) the amount deemed by subsection (6) to have been received by the annuitant out of or under the fund, (b) an amount (other than one described in (c)) received, after the death, by a taxpayer out of or under the fund and included, because of subsection (5), in computing the taxpayer's income, or (c) an amount that would, if the fund were a registered retirement savings plan, be a tax-paid amount in respect of the fund",
                      "B is the total of all amounts paid out of or under the fund after the death of the annuitant"],
          overrides=[],
          quote="there may be deducted in computing the annuitant’s income for the taxation year in which the annuitant dies an amount not exceeding the amount determined, after all amounts payable out of or under the fund have been paid, by the formula A – B",
-         formula=sub(var("totalDeemedAndIncludedAndTaxPaidAmounts"), var("totalPaidOutOfFundAfterDeath")),
+         formula=excess(var("totalDeemedAndIncludedAndTaxPaidAmounts"), var("totalPaidOutOfFundAfterDeath")),
          def_links=["ITA-146.3-1-RRIF", "ITA-146.3-1-ANN", "ITA-146-1-TPA"]),
 
     rule("ITA-146.3-6.4", "146.3(6.4)", "146.3", "applicationGate", "the last annuitant under a registered retirement income fund",
@@ -2679,15 +2723,15 @@ DATA += [
          quote="there shall be included in computing a taxpayer’s income for a taxation year the total of all amounts each of which is an amount determined by the formula A − B − C",
          def_links=["ITA-146.2-9-EET", "ITA-207.01-1-EC", "ITA-146.2-1-HOLDER"]),
     rule("ITA-146.2-9-C", "146.2(9)(c)", "146.2", "duty", "a trust governed by an arrangement that ceased to be a TFSA because of the holder’s death",
-         "In computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time, there is included D − E − F. D is the fair market value of all the trust’s property at the exemption-end time (the text reads “the sum of” that value and the total of all payments out of the trust after the holder’s death and at or before that time). E is the sum of the total of the B amounts in paragraph (b) and the total of all amounts included in a taxpayer’s income under paragraph (b) in respect of the trust. F is the fair market value of all the trust’s property immediately before the holder’s death.",
+         "In computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time, there is included D − E − F. D is the fair market value of all the trust’s property at the exemption-end time (the text reads “the sum of” that value and the total of all payments out of the trust after the holder’s death and at or before that time). E is the sum of the total of the B amounts in paragraph (b) and the total of all amounts included in a taxpayer’s income under paragraph (b) in respect of the trust. F is the fair market value of all the trust’s property immediately before the holder’s death. The formula result is floored at zero by section 257.",
          conditions=[
              "An arrangement that governs a trust ceases to be a TFSA because of the death of the holder",
              "The trust has a first taxation year that begins after the exemption-end time",
          ],
          quote="there shall be included in computing the trust’s income for its first taxation year, if any, that begins after the exemption-end time the amount determined by the formula D − E − F",
-         formula=sub(sub(add(var("trustPropertyValueAtExemptionEnd"), var("paymentsAfterDeathToExemptionEnd")),
-                         add(var("totalExemptContributionsDesignatedUnderB"), var("totalIncludedUnderParagraphB"))),
-                     var("trustPropertyValueBeforeHolderDeath")),
+         formula=excess(add(var("trustPropertyValueAtExemptionEnd"), var("paymentsAfterDeathToExemptionEnd")),
+                        add(add(var("totalExemptContributionsDesignatedUnderB"), var("totalIncludedUnderParagraphB")),
+                            var("trustPropertyValueBeforeHolderDeath"))),
          def_links=["ITA-146.2-9-EET", "ITA-146.2-1-HOLDER"]),
 
     rule("ITA-146.2-10", "146.2(10)", "146.2", "definition", "the holder of a TFSA that is an annuity contract that ceases to be a TFSA",
@@ -2908,13 +2952,13 @@ DATA += [
          def_links=["ITA-146.6-1-ISSUER", "ITA-146.6-1-FHSA"]),
 
     rule("ITA-146.6-5", "146.6(5)", "146.6", "permission", "a taxpayer",
-         "In computing a taxpayer’s income for a taxation year there may be deducted an amount not exceeding the lesser of (a) A − B, where A is the total of the taxpayer’s annual FHSA limits for the year and each preceding taxation year and B is the total of the amounts deducted under this subsection for preceding years, and (b) the amount by which $40,000 exceeds the total of B and the taxpayer’s net RRSP-to-FHSA transfer amount at the end of the year. The formula states the ceiling on the deduction.",
+         "In computing a taxpayer’s income for a taxation year there may be deducted an amount not exceeding the lesser of (a) A − B, where A is the total of the taxpayer’s annual FHSA limits for the year and each preceding taxation year and B is the total of the amounts deducted under this subsection for preceding years, and (b) the amount by which $40,000 exceeds the total of B and the taxpayer’s net RRSP-to-FHSA transfer amount at the end of the year. The formula states the ceiling on the deduction. The formula in paragraph (a) is floored at zero by section 257.",
          conditions=[
              "The amount deducted does not exceed the lesser of (a) A − B and (b) the amount by which $40,000 exceeds the total of B and the net RRSP-to-FHSA transfer amount at the end of the year",
          ],
          quote="There may be deducted in computing a taxpayer’s income for a taxation year an amount not exceeding the lesser of",
          formula=lesser(
-             sub(var("totalAnnualFhsaLimits"), var("totalFhsaDeductionsForPrecedingYears")),
+             excess(var("totalAnnualFhsaLimits"), var("totalFhsaDeductionsForPrecedingYears")),
              excess(lit("40000"),
                     add(var("totalFhsaDeductionsForPrecedingYears"), var("netRrspToFhsaTransferAmount")))),
          def_links=["ITA-146.6-1-AFL", "ITA-146.6-1-NRFTA"]),
@@ -2997,10 +3041,10 @@ DATA += [
          def_links=["ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"]),
 
     rule("ITA-146.6-12", "146.6(12)", "146.6", "permission", "the holder of the relevant FHSA",
-         "If in a taxation year a property described in subsection (11) ceases to be used as security for a loan, there may be deducted, in computing the holder’s income for the year, A − B. A is the amount included under subsection (11) in computing the holder’s income because the property was used as security. B is the net loss (exclusive of interest payments by the trust) the trust sustained in consequence of using the property, or permitting it to be used, as security and not as a result of a change in its fair market value.",
+         "If in a taxation year a property described in subsection (11) ceases to be used as security for a loan, there may be deducted, in computing the holder’s income for the year, A − B. A is the amount included under subsection (11) in computing the holder’s income because the property was used as security. B is the net loss (exclusive of interest payments by the trust) the trust sustained in consequence of using the property, or permitting it to be used, as security and not as a result of a change in its fair market value. Bilingual divergence (R. v. Daoust escalation): EN triggers when property ceases to be used as security for a loan and grants the deduction to the FHSA holder, whereas official FR I-3.3.xml triggers when the loan ceases to exist (\"un prêt pour lequel une fiducie régie par un CELIAPP a utilisé ou a permis que soient utilisés des biens de la fiducie comme garantie cesse d’exister\") and grants the deduction to \"le rentier en vertu du régime\" (annuitant). The formula result is floored at zero by section 257.",
          conditions=["In the taxation year a property described in subsection (11) ceases to be used as security for a loan"],
          quote="there may be deducted, in computing the income of the holder of the relevant FHSA for the taxation year, an amount equal to the amount determined by the formula",
-         formula=sub(var("amountIncludedUnderSubsection11"), var("netLossSustainedByTrust")),
+         formula=excess(var("amountIncludedUnderSubsection11"), var("netLossSustainedByTrust")),
          def_links=["ITA-146.6-1-HOLDER", "ITA-146.6-1-FHSA"]),
 
     rule("ITA-146.6-13", "146.6(13)", "146.6", "definition", "a survivor designated as successor holder of a FHSA",
@@ -3513,13 +3557,13 @@ DATA += [
                             var("eAmountTransitionalBranch"))),
          def_links=["ITA-146-1-EI", "ITA-146-1-RDOL", "ITA-146-1-URDR", "ITA-204.2-1.2", "ITA-204.2-1.3", "ITA-204.2-1.5"]),
     rule("ITA-204.2-1.2", "204.2(1.2)", "204.2", "definition", "the Act",
-         "For the purposes of subsection 204.2(1.1) and the description of K in paragraph 204.2(1.3)(a), the \"undeducted RRSP premiums\" of an individual at any time in a taxation year is H + I - J. H is nil for taxation years ending before 1992, and for later years the excess of the prior year's undeducted RRSP premiums over the amounts deducted in or before that year or contributed by an employer to a pooled registered pension plan. I is the total of premiums paid, gifts made and employer PRPP contributions in the year before that time, less the listed exclusions. J is the excess of the total received from plans and included in income (and the amounts under subsections 146.01(4) to (6) and 146.02(4) to (6)) over the amount deducted under paragraph 60(l). H and I carry their branches and listed exclusions in their input variables; J is typed.",
+         "For the purposes of subsection 204.2(1.1) and the description of K in paragraph 204.2(1.3)(a), the \"undeducted RRSP premiums\" of an individual at any time in a taxation year is H + I - J. H is nil for taxation years ending before 1992, and for later years the excess of the prior year's undeducted RRSP premiums over the amounts deducted in or before that year or contributed by an employer to a pooled registered pension plan. I is the total of premiums paid, gifts made and employer PRPP contributions in the year before that time, less the listed exclusions. J is the excess of the total received from plans and included in income (and the amounts under subsections 146.01(4) to (6) and 146.02(4) to (6)) over the amount deducted under paragraph 60(l). H and I carry their branches and listed exclusions in their input variables; J is typed. The formula result is floored at zero by section 257.",
          conditions=["For the purposes of subsection 204.2(1.1) and the description of K in paragraph 204.2(1.3)(a)",
                      "H is nil for taxation years ending before 1992"],
          overrides=[],
          quote="the amount of undeducted RRSP premiums of an individual at any time in a taxation year is the amount determined by the formula H + I - J",
-         formula=sub(add(var("priorYearCarryH"), var("premiumsPaidAndGiftsI")),
-                     excess(var("receiptsIncludedInIncome"), var("amountDeductedUnder60l"))),
+         formula=excess(add(var("priorYearCarryH"), var("premiumsPaidAndGiftsI")),
+                        excess(var("receiptsIncludedInIncome"), var("amountDeductedUnder60l"))),
          def_links=["ITA-146-1-PREM", "ITA-146-1-ANN", "ITA-146-1-RRSP", "ITA-146.3-1-RRIF"]),
     rule("ITA-204.2-1.3", "204.2(1.3)", "204.2", "definition", "the Act",
          "For the purposes of section 204.2, the \"group plan amount\" of an individual at any time in a taxation year is the lesser of (a) the lesser of F and F - (G - K), and (b) the cumulative excess amount at that time if the value of D in paragraph 204.2(1.1)(b) were nil. F is the lesser of the qualifying group plan amounts included in I of subsection 204.2(1.2) and the RRSP dollar limit for the following year. G is the amount under paragraph 204.2(1.1)(b) if C, D and E were nil. K is, for the 1996 taxation year, the excess of the undeducted RRSP premiums at the beginning of the year over the cumulative excess amount at the end of 1995, and otherwise the group plan amount at the end of the preceding year. G, K and the paragraph (b) amount are input variables; K carries its branch there.",
@@ -3658,10 +3702,10 @@ DATA += [
          quote="The following definitions and the definitions in subsections 146(1) (other than the definition benefit ), 146.1(1), 146.2(1), 146.3(1), 146.4(1) and 146.6(1) apply in this Part and Part XLIX of the Income Tax Regulations"),
 
     rule("ITA-207.01-1-ADV", "207.01(1)", "207.01", "definition", "the Act",
-         "Advantage, in relation to a registered plan, means (a) any benefit, loan or indebtedness conditional in any way on the existence of the plan, other than six listed excluded items, subparagraphs (i) to (v) counting (iv.1) (administrative or investment services; an arm's-length loan or indebtedness, including a TFSA loan meeting the conditions in subsection 146.2(4) or (4.1); a payment out of the plan in satisfaction of an interest; a payment or allocation to the plan by the issuer, carrier or promoter; amounts under the Canada Disability Savings Act, the Canada Education Savings Act or a designated provincial program; and a broadly offered incentive-program benefit whose main purposes do not include tax-exempt benefit); (b) a benefit that is an increase in the total fair market value of plan property, if it is reasonable to consider, having regard to all the circumstances, that the increase is attributable, directly or indirectly, to a transaction or event or series of them that would not have occurred in a normal commercial or investment context in which parties deal with each other at arm's length and act prudently, knowledgeably and willingly, and had as one of its main purposes to enable a person or partnership to benefit from the Part I tax exemption (other than a payment, not exceeding a reasonable amount, by the controlling individual that would be described by paragraph 20(1)(bb) as read in), certain payments for services or investment returns involving the controlling individual or a non-arm's-length person, a swap transaction, or specified non-qualified investment income not paid out within 90 days of a notice under subsection 207.06(4); (c) a benefit that is income or a capital gain reasonably attributable to a prohibited investment in respect of the plan or any other registered plan of the controlling individual, to certain amounts received by the controlling individual or a non-arm's-length person (for plans other than a TFSA), or to a deliberate over-contribution; (d) a registered plan strip; and (e) a prescribed benefit. The sub-lists in paragraphs (a) to (c) are summarised here, not restated item by item.",
+         "Advantage, in relation to a registered plan, means (a) any benefit, loan or indebtedness conditional in any way on the existence of the plan, other than six listed excluded items, subparagraphs (i) to (v) counting (iv.1) (administrative or investment services; an arm's-length loan or indebtedness, including a TFSA loan meeting the conditions in subsection 146.2(4) or (4.1); a payment out of the plan in satisfaction of an interest; a payment or allocation to the plan by the issuer, carrier or promoter; amounts under the Canada Disability Savings Act, the Canada Education Savings Act or a designated provincial program; and a broadly offered incentive-program benefit whose main purposes do not include tax-exempt benefit); (b) a benefit that is an increase in the total fair market value of plan property, if it is reasonable to consider, having regard to all the circumstances, that the increase is attributable, directly or indirectly, to a transaction or event or series of them that would not have occurred in a normal commercial or investment context in which parties deal with each other at arm's length and act prudently, knowledgeably and willingly, and had as one of its main purposes to enable a person or partnership to benefit from the Part I tax exemption (other than a payment, not exceeding a reasonable amount, by the controlling individual that would be described by paragraph 20(1)(bb) as read in), certain payments for services or investment returns involving the controlling individual or a non-arm's-length person, a swap transaction, or specified non-qualified investment income not paid out within 90 days of a notice under subsection 207.06(4); (c) a benefit that is income (determined without reference to paragraph 82(1)(b)) or a capital gain reasonably attributable to a prohibited investment in respect of the plan or any other registered plan of the controlling individual, to certain amounts received by the controlling individual or a non-arm's-length person (for plans other than a TFSA), or to a deliberate over-contribution; (d) a registered plan strip; and (e) a prescribed benefit. The sub-lists in paragraphs (a) to (c) are summarised here, not restated item by item.",
          conditions=["(a) a benefit, loan or indebtedness conditional in any way on the existence of the registered plan, other than the six exclusions in subparagraphs (i) to (v), including (iv.1)",
                      "(b) a benefit that is an increase in the total fair market value of the property held in connection with the plan, if it is reasonable to consider, having regard to all the circumstances, that the increase is attributable, directly or indirectly, to the transactions, payments, swap transaction or unpaid specified non-qualified investment income in subparagraphs (i) to (iv); in subparagraph (i), other than a payment, not exceeding a reasonable amount, by the controlling individual where the payment would be described by paragraph 20(1)(bb) as read in",
-                     "(c) income or a capital gain reasonably attributable, directly or indirectly, to the sources in subparagraphs (i) to (iii), where (i) is a prohibited investment in respect of the plan or any other registered plan of the controlling individual",
+                     "(c) income (determined without reference to paragraph 82(1)(b)) or a capital gain reasonably attributable, directly or indirectly, to the sources in subparagraphs (i) to (iii), where (i) is a prohibited investment in respect of the plan or any other registered plan of the controlling individual",
                      "(d) a registered plan strip in respect of the plan",
                      "(e) a prescribed benefit"],
          overrides=[edge("deeming", "the references to the taxpayer in paragraph 20(1)(bb)",
@@ -3710,14 +3754,14 @@ DATA += [
          def_links=["ITA-207.01-1-DA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-NRFTA", "ITA-146.6-1-MPP", "ITA-146.6-1-FHSA", "ITA-146.6-1-HOLDER"]),
 
     rule("ITA-207.01-1-EFA-A", "207.01(1)", "207.01", "definition", "the Act",
-         "Paragraph (a) of the definition excess FHSA amount: the amount is A + B + C - D - E - F, where D is the lesser of $8,000 plus the adjusted FHSA carryforward amount and $40,000 less G. Each of A, B, C, E, F, G and the adjusted carryforward is a variable defined in the text of the definition: A is the prior-year excess FHSA amount (nil if the maximum participation period had not started in the preceding year); B is contributions in the year to the time; C is transfers in under paragraph 146(16)(a.2); the carryforward is the FHSA carryforward computed as if certain subsection 146.6(6) inclusions had been designated; G is the total FHSA deductions for preceding years on the stated suppositions; E is designated amounts and subsection 146.6(6) inclusions in the year before the time; F is earlier subsection 146.6(6) inclusions that did not reduce an earlier excess. The formula is not floored at zero in the text. Paragraph (b), the Minister's lower amount, is not part of this formula.",
+         "Paragraph (a) of the definition excess FHSA amount: the amount is A + B + C - D - E - F, where D is the lesser of $8,000 plus the adjusted FHSA carryforward amount and $40,000 less G. Each of A, B, C, E, F, G and the adjusted carryforward is a variable defined in the text of the definition: A is the prior-year excess FHSA amount (nil if the maximum participation period had not started in the preceding year); B is contributions in the year to the time; C is transfers in under paragraph 146(16)(a.2); the carryforward is the FHSA carryforward computed as if certain subsection 146.6(6) inclusions had been designated; G is the total FHSA deductions for preceding years on the stated suppositions; E is designated amounts and subsection 146.6(6) inclusions in the year before the time; F is earlier subsection 146.6(6) inclusions that did not reduce an earlier excess. Both the outer formula and the inner $40,000 - G formula in D(ii) are floored at zero by section 257. Paragraph (b), the Minister's lower amount, is not part of this formula.",
          conditions=["Paragraph (a) of the definition applies unless the Minister fixes a lower amount under paragraph (b)"],
          quote="A + B + C − D − E − F where",
-         formula=sub(sub(sub(add(add(var("efaPriorYearExcess"), var("efaContributions")), var("efaTransfersIn")),
-                             lesser(add(lit("8000"), var("efaCarryforwardAsAdjusted")),
-                                    sub(lit("40000"), var("efaPriorDeductionsG")))),
-                         var("efaDesignatedAndIncluded")),
-                     var("efaPriorInclusionsNotReducing")),
+         formula=excess(add(add(var("efaPriorYearExcess"), var("efaContributions")), var("efaTransfersIn")),
+                        add(add(lesser(add(lit("8000"), var("efaCarryforwardAsAdjusted")),
+                                       excess(lit("40000"), var("efaPriorDeductionsG"))),
+                                var("efaDesignatedAndIncluded")),
+                            var("efaPriorInclusionsNotReducing"))),
          amounts=[("FHSA annual amount in D(i)", 8000, 1), ("FHSA total amount in D(ii)", 40000, 1)],
          def_links=["ITA-207.01-1-EFA", "ITA-146.6-1-FHSACF", "ITA-146.6-1-NRFTA", "ITA-146.6-1-MPP"]),
 
@@ -3825,11 +3869,11 @@ DATA += [
          amounts=[("2009 to 2012", 5000, 1), ("2013 and 2014", 5500, 1), ("2015", 10000, 1), ("base for indexation after 2015", 5000, 1), ("rounding multiple", 500, 1)]),
 
     rule("ITA-207.01-1-TPIB", "207.01(1)", "207.01", "definition", "the Act",
-         "Transitional prohibited investment benefit, of a controlling individual for a taxation year, means the amount determined by the formula A - B. A is the total of income (determined without reference to paragraph 82(1)(b)) earned, or capital gains realized, in the year by a trust governed by a RRIF or RRSP of the controlling individual that is reasonably attributable to a prohibited investment that is a transitional prohibited property, income earned or gains accruing after March 22, 2011. B is the total of capital losses (determined without reference to subparagraph 40(2)(g)(i) and subsection 40(3.4)) realized in the year by such a trust, attributable to such property and accruing after March 22, 2011. The formula is not floored at zero in the text.",
+         "Transitional prohibited investment benefit, of a controlling individual for a taxation year, means the amount determined by the formula A - B. A is the total of income (determined without reference to paragraph 82(1)(b)) earned, or capital gains realized, in the year by a trust governed by a RRIF or RRSP of the controlling individual that is reasonably attributable to a prohibited investment that is a transitional prohibited property, income earned or gains accruing after March 22, 2011. B is the total of capital losses (determined without reference to subparagraph 40(2)(g)(i) and subsection 40(3.4)) realized in the year by such a trust, attributable to such property and accruing after March 22, 2011. The formula result is floored at zero by section 257.",
          conditions=["A and B are measured over trusts governed by a RRIF or RRSP of the controlling individual, for property that is a prohibited investment and a transitional prohibited property for the trust",
                      "Income earned and capital gains accruing in A count only if after March 22, 2011; capital losses in B count only if accruing after March 22, 2011"],
          quote="transitional prohibited investment benefit , of a controlling individual for a taxation year, means the amount determined by the formula",
-         formula=sub(var("tpibIncomeAndGains"), var("tpibCapitalLosses")),
+         formula=excess(var("tpibIncomeAndGains"), var("tpibCapitalLosses")),
          def_links=["ITA-207.01-1-TPP", "ITA-207.01-1-PI", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     rule("ITA-207.01-1-TPP", "207.01(1)", "207.01", "definition", "the Act",
@@ -3916,15 +3960,15 @@ DATA += [
          def_links=["ITA-207.01-1-TPP", "ITA-207.01-1-RP"]),
 
     rule("ITA-207.01-8", "207.01(8)", "207.01", "applicationGate", "a controlling individual of a registered plan (other than a TFSA)",
-         "Subsection (9) applies in respect of a property if (a) the property would, in the absence of subsection (9), have ceased at any time (the relevant time) to be a prohibited investment for a trust governed by a registered plan (other than a TFSA) of a controlling individual; (b) the property is a transitional prohibited property for the trust immediately before the relevant time; (c) for a property held under a RRIF or RRSP, the controlling individual elected under subsection 207.05(4); and (d) the controlling individual elects in prescribed form that subsection (9) apply and the election is filed with the Minister on or before the day that is 90 days after the end of the controlling individual's taxation year that includes the relevant time. The gate is carried as an applicationGate with a subjectTo edge to the gated rule.",
-         conditions=["(a) the property would, in the absence of subsection (9), have ceased at the relevant time to be a prohibited investment for a trust governed by a registered plan (other than a TFSA) of a controlling individual",
+         "Subsection (9) applies in respect of a property if (a) the property would, in the absence of subsection (9), have ceased at any time (the relevant time) to be a prohibited investment for a trust governed by a registered plan (other than a TFSA) of a controlling individual; (b) the property is a transitional prohibited property for the trust immediately before the relevant time; (c) for a property held under a RRIF or RRSP, the controlling individual elected under subsection 207.05(4); and (d) the controlling individual elects in prescribed form that subsection (9) apply in respect of the property and the election is filed with the Minister on or before the day that is 90 days after the end of the controlling individual's taxation year that includes the relevant time. Bilingual divergence (R. v. Daoust escalation) in para. (c): EN reads \"in the case of a property held under a RRIF or RRSP\" (registered retirement income fund or registered retirement savings plan), whereas official FR I-3.3.xml names disjoint plan types (RESP or RDSP): \"dans le cas d’un bien détenu par un REEE ou un REEI\". EN is provisionally encoded pending Daoust resolution because s. 207.05(4) applies in both EN (\"RRIF or RRSP\") and FR (\"FERR ou un REER\") solely to a RRIF or RRSP.",
+         conditions=["(a) the property would, in the absence of subsection (9), have ceased at any time (the relevant time) to be a prohibited investment for a trust governed by a registered plan (other than a TFSA) of a controlling individual",
                      "(b) the property is a transitional prohibited property for the trust immediately before the relevant time",
-                     "(c) in the case of a property held under a RRIF or RRSP, the controlling individual elected under subsection 207.05(4)",
-                     "(d) the controlling individual elects in prescribed form that subsection (9) apply, and the election is filed with the Minister on or before the day that is 90 days after the end of the taxation year of the controlling individual that includes the relevant time"],
+                     "(c) in the case of a property held under a RRIF or RRSP, the controlling individual elected under subsection 207.05(4) [EN text provisionally encoded; official FR reads \"dans le cas d’un bien détenu par un REEE ou un REEI\" (RESP or RDSP) — see statement R. v. Daoust note]",
+                     "(d) the controlling individual elects in prescribed form that subsection (9) apply in respect of the property, and the election is filed with the Minister on or before the day that is 90 days after the end of the taxation year of the controlling individual that includes the relevant time"],
          overrides=[edge("subjectTo", "207.01(9)", "Subsection (9) applies in respect of a property if",
                          "Gate: subsection (9) applies only when these conditions are met.")],
          quote="Subsection (9) applies in respect of a property if",
-         def_links=["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI"]),
+         def_links=["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
     rule("ITA-207.01-9", "207.01(9)", "207.01", "definition", "the Act",
          "If this subsection applies in respect of a property, the property is deemed to be a prohibited investment at and after the relevant time for every trust governed by a registered plan (other than a TFSA) of the controlling individual referred to in paragraph (8)(a).",
@@ -3973,17 +4017,17 @@ DATA += [
          def_links=["ITA-207.01-1-PI"]),
 
     rule("ITA-207.01-12", "207.01(12)", "207.01", "applicationGate", "a trust governed by a registered plan (other than a TFSA) of a controlling individual",
-         "Subsection (13) applies in respect of a property other than money if (a) the property is acquired at any time (the exchange time) by a trust governed by a registered plan (other than a TFSA) of a controlling individual in exchange for another property (the exchanged property) in a transaction to which any of section 51, subsection 85(1) and sections 85.1, 86 and 87 apply; (b) the exchanged property is a prohibited investment, and a transitional prohibited property, for the exchanging trust immediately before the exchange time; (c) the property is, or would be if subsection 4900(14) of the Income Tax Regulations were read without reference to its paragraph (b), a qualified investment for the exchanging trust immediately after the exchange time; and (d) for a property held under a RRIF or RRSP, the controlling individual elected under subsection 207.05(4).",
+         "Subsection (13) applies in respect of a property other than money if (a) the property is acquired at any time (the exchange time) by a trust (the exchanging trust) governed by a registered plan (other than a TFSA) of a controlling individual in exchange for another property (the exchanged property) in a transaction to which any of section 51, subsection 85(1) and sections 85.1, 86 and 87 apply; (b) the exchanged property is a prohibited investment, and a transitional prohibited property, for the exchanging trust immediately before the exchange time; (c) the property is, or would be if subsection 4900(14) of the Income Tax Regulations were read without reference to its paragraph (b), a qualified investment for the exchanging trust immediately after the exchange time; and (d) for a property held under a RRIF or RRSP, the controlling individual elected under subsection 207.05(4). Bilingual divergence (R. v. Daoust escalation) in para. (d): EN reads \"in the case of a property held under a RRIF or RRSP\" (registered retirement income fund or registered retirement savings plan), whereas official FR I-3.3.xml names disjoint plan types (RESP or RDSP): \"dans le cas d’un bien détenu par un REEE ou un REEI\". EN is provisionally encoded pending Daoust resolution because s. 207.05(4) applies in both EN (\"RRIF or RRSP\") and FR (\"FERR ou un REER\") solely to a RRIF or RRSP.",
          conditions=["The property is not money",
-                     "(a) the property is acquired by a trust governed by a registered plan (other than a TFSA) of a controlling individual in exchange for another property in a transaction to which any of section 51, subsection 85(1) and sections 85.1, 86 and 87 apply",
+                     "(a) the property is acquired at any time (the exchange time) by a trust (the exchanging trust) governed by a registered plan (other than a TFSA) of a controlling individual in exchange for another property (the exchanged property) in a transaction to which any of section 51, subsection 85(1) and sections 85.1, 86 and 87 apply",
                      "(b) the exchanged property is a prohibited investment, and a transitional prohibited property, for the exchanging trust immediately before the exchange time",
                      "(c) the property is, or would be if subsection 4900(14) of the Income Tax Regulations were read without reference to its paragraph (b), a qualified investment for the exchanging trust immediately after the exchange time",
-                     "(d) in the case of a property held under a RRIF or RRSP, the controlling individual elected under subsection 207.05(4)"],
+                     "(d) in the case of a property held under a RRIF or RRSP, the controlling individual elected under subsection 207.05(4) [EN text provisionally encoded; official FR reads \"dans le cas d’un bien détenu par un REEE ou un REEI\" (RESP or RDSP) — see statement R. v. Daoust note]"],
          overrides=[edge("subjectTo", "207.01(13)", "Subsection (13) applies in respect of a property other than money if",
                          "Gate: subsection (13) applies only when these conditions are met."),
                     edge("deeming", "subsection 4900(14) of the Income Tax Regulations",
                          "if subsection 4900(14) of the Income Tax Regulations were read without reference to its paragraph (b)",
-                         "Reading-in rule inside paragraph (c).")],
+                         "Counterfactual disregarding rule inside paragraph (c) (Reg. 4900(14) read without para. (b)).")],
          quote="Subsection (13) applies in respect of a property other than money if",
          def_links=["ITA-207.01-1-PI", "ITA-207.01-1-TPP", "ITA-207.01-1-CI", "ITA-146.3-1-RRIF", "ITA-146-1-RRSP"]),
 
@@ -4349,6 +4393,57 @@ INTERACTIONS = [
      "amountEq (rrspExcessTax (rrspCumulativeExcess (d 27001) (d 10000) (d 15000) (d 100000) (d 0) (d 0) (d 2000) (d 0) (d 0))) ⟨1, 100⟩ = true"),
     ("combo_fhsa_deduction_nil_at_lifetime_cap",
      "amountEq (fhsaDeductionCap (d 48000) (d 40000) (d 0)) (d 0) = true"),
+    ("combo_fhsa_deduction_floored_by_s257",
+     "amountEq (fhsaDeductionCap (d 8000) (d 16000) (d 0)) (d 0) = true"),
+    ("combo_efa_all_zero_floored_by_s257",
+     "amountEq (evalExpr [(\"efaPriorYearExcess\", d 0), (\"efaContributions\", d 0), (\"efaTransfersIn\", d 0), (\"efaCarryforwardAsAdjusted\", d 0), (\"efaPriorDeductionsG\", d 0), (\"efaDesignatedAndIncluded\", d 0), (\"efaPriorInclusionsNotReducing\", d 0)] (ruleFormula rule_ITA_207_01_1_EFA_A)) (d 0) = true"),
+]
+
+# Stage 4a typed condition evaluation cases (zero string atoms).
+# The 4 lifted rules carry Rule.cond over Taxpayer / TaxpayerFact;
+# the remaining 396 rules (including ITA-146.6-1-QIND, whose point-in-time
+# age-18 test cannot be reduced to ageAtYearEnd without false positives)
+# and all unlifted limbs (prescribed forms, repayment ceilings, death
+# chapeau, surviving-spouse residency immediately before death, and joint
+# written elections) remain marked prose debt for Stage 4b+.
+COND_TAXPAYERS = """
+def evalRuleCond (t : Taxpayer) (r : Rule) : Option Bool :=
+  r.cond.map (evalCond t)
+
+def tpFiler : Taxpayer :=
+  { taxYear := ⟨2025⟩
+    ageAtYearEnd := 35
+    residency := .residentThroughout
+    ineligibleIndividual := false
+    filesReturn := true
+    hasCohabitingSpouseOrPartner := false
+    isParentOfResidentChild := false
+    hasEligibleSpouse := false
+    hasEligibleDependant := false
+    mayDeductDisabilityAmount := false
+    spouseMayDeductDisabilityAmount := false }
+
+def tpNonFiler : Taxpayer :=
+  { tpFiler with filesReturn := false }
+"""
+
+COND_CASES = [
+    ("cond_hbp_repayment_filer",
+     "evalRuleCond tpFiler rule_ITA_146_01_3 = some true"),
+    ("cond_hbp_repayment_non_filer",
+     "evalRuleCond tpNonFiler rule_ITA_146_01_3 = some false"),
+    ("cond_hbp_death_election_filer",
+     "evalRuleCond tpFiler rule_ITA_146_01_7_A = some true"),
+    ("cond_hbp_death_election_non_filer",
+     "evalRuleCond tpNonFiler rule_ITA_146_01_7_A = some false"),
+    ("cond_llp_repayment_filer",
+     "evalRuleCond tpFiler rule_ITA_146_02_3 = some true"),
+    ("cond_llp_repayment_non_filer",
+     "evalRuleCond tpNonFiler rule_ITA_146_02_3 = some false"),
+    ("cond_llp_death_election_filer",
+     "evalRuleCond tpFiler rule_ITA_146_02_7_A = some true"),
+    ("cond_llp_death_election_non_filer",
+     "evalRuleCond tpNonFiler rule_ITA_146_02_7_A = some false"),
 ]
 
 
@@ -4440,6 +4535,48 @@ def check_expr(e, rid, failures):
         failures.append(f"{rid}: unknown formula node {k!r}")
 
 
+def render_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"Cond.fact .{v}"
+    if k == "residentThroughout":
+        return "Cond.residentThroughout"
+    if k == "ageAtLeast":
+        return f"Cond.ageAtLeast {v}"
+    if k == "ageBelow":
+        return f"Cond.ageBelow {v}"
+    if k == "not":
+        return f"Cond.not ({render_cond(v)})"
+    a, b = v
+    return f"Cond.{k} ({render_cond(a)}) ({render_cond(b)})"
+
+
+def check_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: unknown TaxpayerFact {v!r}")
+    elif k == "residentThroughout":
+        if v is not True:
+            failures.append(f"{rid}: residentThroughout must be True, got {v!r}")
+    elif k in ("ageAtLeast", "ageBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad age bound {v!r}")
+    elif k == "not":
+        check_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_cond(v[0], rid, failures)
+        check_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cond node {k!r}")
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -4493,7 +4630,11 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("cond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    cond := some ({render_cond(r['cond'])}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     # The id-uniqueness check is proved in three parts. idsUnique
     # compares ids pairwise, and by `decide` over all 400 rules the
@@ -4546,6 +4687,9 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append(COND_TAXPAYERS)
+    for name, stmt in COND_CASES:
+        lines.append(f"theorem {name} : {stmt} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -4597,6 +4741,8 @@ def main():
                 failures.append(f"{r['id']}: defLink {link} is not an encoded definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
+        if r.get("cond") is not None:
+            check_cond(r["cond"], r["id"], failures)
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
@@ -4615,12 +4761,14 @@ def main():
         f.write("\n")
     edges = [o for r in rules for o in r["overrides"]]
     resolved = sum(1 for o in edges if o["targetEncoded"])
+    lifted = sum(1 for r in rules if r.get("cond") is not None)
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
-        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems"
+        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems, "
+        f"{lifted} lifted conditions ({len(COND_CASES)} cond cases)"
     )
-    print("all quote, override-words and section checks pass")
+    print("all quote, override-words, section and cond checks pass")
 
 
 if __name__ == "__main__":

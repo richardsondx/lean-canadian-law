@@ -1,0 +1,2047 @@
+{
+  "header": {
+    "block": "cpp-retirement",
+    "title": "Retirement pension",
+    "act": "Canada Pension Plan (C-8)",
+    "statementHash": "stmt-1b40487f",
+    "layer": "second-reading",
+    "role": "independent lawyer agent (blind bilingual verification run)",
+    "modelFamilyAndVersion": "Google Gemini (Gemini 4 Hydrogen, High runner; Gemini Pro isolated advisor on full statutory/bilingual review)",
+    "sameFamilyAsDrafter": "unknown (docs/rules-blocks.json on main records holder djennings016 and second-reading as same family as drafter, without naming the drafter's model family; filed as second-reading per docs/judge-prompt.md; if the drafter was not Google Gemini, this is a cross-family-judge Layer 4 run)",
+    "date": "2026-12-10",
+    "sourceVersion": "Canada Pension Plan (C-8), lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, from src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French (note: prior second-reading registry entry lists lims:pit-date 2026-06-18, whereas C-8.xml carries 2024-12-17)",
+    "packetPath": "src-data/laws-lois-xml/eng/acts/C-8.xml, src-data/laws-lois-xml/fra/lois/C-8.xml, results/cpp-retirement-rules.json, docs/rule-shape.md, docs/error-patterns.md",
+    "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), full English and French bilingual pass (R. v. Daoust)"
+  },
+  "mechanicalLayers": {
+    "check_golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "check_counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "rules_cpp_retirement": "C-8 retirement pension regime: 32 rules, 38 override edges (23 encoded, 15 unencoded), 37 definition links, rendered CppRetirement.lean; all quote, override-words, section, defLink and formula checks pass",
+    "accounting": {
+      "exitCode": 1,
+      "varsFile": "none (no tools/accounting-vars-cpp-retirement.json exists)",
+      "unaccountedCount": 15,
+      "items": [
+        {
+          "rule": "CPP-44-1",
+          "field": "overrides",
+          "check": "T1",
+          "count": 6,
+          "note": "6 passive 'deemed to have become disabled' references in unencoded paras. (b), (e), (h) — false positives on unencoded paragraphs"
+        },
+        {
+          "rule": "CPP-48-2",
+          "field": "overrides",
+          "check": "T1",
+          "count": 2,
+          "note": "2 passive 'deemed to have become disabled' references in subparas. (a)(i) and (i.1) — false positives"
+        },
+        {
+          "rule": "CPP-51-1",
+          "field": "overrides",
+          "check": "T1",
+          "count": 7,
+          "note": "7 passive 'deemed by section 52/52.1/52.2' and 'deemed to have become disabled' references — false positives"
+        }
+      ]
+    },
+    "comparators": "comparator accounting: 6 formula rules, 0 unaccounted items (EN and FR)",
+    "boundary": "tests/boundary/BoundaryCppRetirement.lean exits 0 (12 theorems over 6 formula rules, results/boundary-cpp-retirement.json)",
+    "properties": "CaLaw/Rules/CppRetirementProperties.lean builds clean (10 kernel-proved theorems, zero sorry/native_decide)"
+  },
+  "summary": {
+    "rulesTotal": 32,
+    "rulesAllEightFieldsOk": 9,
+    "fieldsTotal": 256,
+    "totals": {
+      "ok": 209,
+      "wrong": 18,
+      "missing": 11,
+      "contestable": 18
+    },
+    "byField": {
+      "kind": {
+        "ok": 28,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 3
+      },
+      "actor": {
+        "ok": 28,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 2
+      },
+      "statement": {
+        "ok": 16,
+        "wrong": 10,
+        "missing": 0,
+        "contestable": 6
+      },
+      "conditions": {
+        "ok": 24,
+        "wrong": 4,
+        "missing": 4,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 29,
+        "wrong": 0,
+        "missing": 3,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "overrides": {
+        "ok": 25,
+        "wrong": 1,
+        "missing": 1,
+        "contestable": 5
+      },
+      "defLinks": {
+        "ok": 29,
+        "wrong": 0,
+        "missing": 3,
+        "contestable": 0
+      }
+    },
+    "bilingualCounts": {
+      "agree": 29,
+      "diverge-shared-meaning": 1,
+      "diverge-escalate": 2
+    },
+    "gapCallsTotal": 23,
+    "escalationsTotal": 5,
+    "guidanceNotesTotal": 3,
+    "anchorFailures": 0
+  },
+  "notChecked": [
+    "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+    "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+    "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+    "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+    "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+  ],
+  "verdicts": [
+    {
+      "rule": "CPP-44-1",
+      "provision": "44(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `duty` matches \"Subject to this Part, (a) a retirement pension shall be paid to a contributor wh...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Minister` matches the statutory bearer in \"Subject to this Part, (a) a retirement pension shall be paid to a contributor wh...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states para. (a) \"a retirement pension shall be paid to a contributor who has reached sixty years of age\" and marks partial coverage of paras. (b)-(h) to sibling blocks. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures \"Subject to this Part\" and \"reached sixty years of age\" (prose conditions marked debt; s. 60(1.2) waiver and s. 2(2) age deeming noted in gapCalls)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 60 (`sixty years of age`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "\"Subject to this Part\" (FR: \"Sous réserve des autres dispositions de la présente partie\") subjects s. 44(1)(a) to all of Part II, but `overrides` targets only 60(1), 46(1), and 67(3.1), omitting encoded Part II rules (60(2), 66.1(1), 67(1), 67(2), 68) and an unencoded \"this Part\" edge for external Part II provisions (ss. 60(1.2), 62, 67(3.2), 77). Note: tools/accounting.py T1 flagged 6 passive \"deemed\" references inside unencoded paras. (b), (e), and (h) (false positives on unencoded paragraphs).",
+          "anchorQuote": "Subject to this Part, (a) a retirement pension shall be paid to a contributor who has reached sixty years of age;",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Intra-block defLinks is empty; external definitions s. 2(1) ('contributor', 'benefit'), s. 2(2) (age deeming), and s. 42(1) ('Minister') are outside this slice (recorded as gap calls)."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 44(1)(b)-(h), (2)-(5) other CPP benefits and exclusions",
+          "whereItLives": "C-8 ss. 44(1)(b)-(h), (2)-(5)",
+          "limitsFields": [
+            "statement"
+          ]
+        },
+        {
+          "whatIsMissing": "s. 2(1) 'contributor'/'benefit', s. 2(2) age deemed reached at beginning of following month, s. 42(1) 'Minister', and s. 60(1.2) age-70 application waiver",
+          "whereItLives": "C-8 ss. 2(1), 2(2), 42(1), 60(1.2)",
+          "limitsFields": [
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-45-1",
+      "provision": "45(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"A reference in this Part to the basic amount of any benefit shall be construed a...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"A reference in this Part to the basic amount of any benefit shall be construed a...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"A reference in this Part to the basic amount of any benefit shall be construed as a reference to the amount thereof calculated as provided in this Part without regard to subsection (2).\". Bilingual pass (R. v. Daoust): EN and FR versions agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach to s. 45(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 45(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in \"A reference in this Part to the basic amount of any benefit shall be construed as a reference to the amount thereof calculated as provided in this Part without regard to subsection (2).\""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Defines Part II 'basic amount' without depending on further encoded definitions (external s. 2(1) 'benefit' noted)."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-45-2",
+      "provision": "45(2)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as `duty`, whereas \"the basic monthly amount of the benefit shall be adjusted annually, in prescribed manner, so that the amount payable for a month in any following year is an amount equal to the product obtained by multiplying\" (FR: \"est ajusté annuellement\") fixes a computed amount and fits `definition` under docs/rule-shape.md.",
+          "anchorQuote": "the basic monthly amount of the benefit shall be adjusted annually, in prescribed manner, so that the amount payable for a month in any following year is an amount equal to the product obtained by multiplying",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Encoded as `\"the Minister\"`, whereas passive \"the basic monthly amount of the benefit shall be adjusted annually\" names no actor (`\"the Act\"` if classed as `definition`).",
+          "anchorQuote": "the basic monthly amount of the benefit shall be adjusted annually",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Describes multiplicand (a) as \"the prior unadjusted monthly amount\", conflating (a) with s. 45(1)'s unadjusted basic amount; s. 45(2)(a) is \"the amount that would have been payable for that month if no adjustment had been made under this section with respect to that following year\", which includes all prior years' cumulative s. 45(2) adjustments.",
+          "anchorQuote": "the amount that would have been payable for that month if no adjustment had been made under this section with respect to that following year",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately reflects \"Where any benefit has become payable commencing with a month in any year\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No literal numeric constants appear in s. 45(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula `priorMonthlyAmount * indexRatio` matches `(a) * (b)` with variable division expressed via exact ratio input (debt noted in statement)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 45(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-45-1 ('basic amount'); s. 43 (Pension Index) and CPP Regulations ('in prescribed manner') are named gaps."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 43 Pension Index calculation/floor and CPP Regulations prescribed adjustment manner",
+          "whereItLives": "C-8 s. 43; C.R.C., c. 385",
+          "limitsFields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should s. 45(2) be classified as `duty` (`the Minister`) or `definition` (`the Act`) under docs/rule-shape.md?",
+          "readingA": "`duty` (`the Minister`) because \"shall be adjusted annually\" mandates an annual upward adjustment once payable.",
+          "readingB": "`definition` (`the Act`) because s. 45(2) uses passive calculation phrasing (\"is an amount equal to the product obtained by multiplying\") fixing the payable amount without naming an actor, matching ss. 46(1)-(4).",
+          "whatTurnsOnIt": "Rule taxonomy consistency and actor attribution for indexation."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-46-1",
+      "provision": "46(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"Subject to this section, a retirement pension payable to a contributor is a basi...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"Subject to this section, a retirement pension payable to a contributor is a basi...\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Parenthetically cites `(base CPP, s. 48)` for \"25% of their average monthly pensionable earnings\", omitting s. 47 (pre-1976 average monthly pensionable earnings) even though `defLinks` links CPP-47 and s. 2(1) defines the term via s. 47 or 48.",
+          "anchorQuote": "25% of their average monthly pensionable earnings",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions are empty; \"Subject to this section\" is carried in overrides."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 25%, 8.33%, and 33.33% matching paras. (a)-(c)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula `25/100 * avgMonthlyPE + 833/10000 * firstAddMonthlyPE + 3333/10000 * secondAddMonthlyPE` exactly matches paras. (a)-(c) (verified by comparators.py EN/FR and golden cases 1-2)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"Subject to this section\" correctly targets encoded 46(2), 46(3), 46(3.1), 46(4), 46(6) and unencoded 46(5)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-45-1, CPP-47, CPP-48-1, CPP-48p1, and CPP-48p2."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-46-2",
+      "provision": "46(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"Subject to this section, the portion referred to in paragraph (1)(a) of the basi...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"Subject to this section, the portion referred to in paragraph (1)(a) of the basi...\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "States that \"the para. 46(1)(a) base portion is blended over pre- and post-division contributory months\" and applies where a division \"reduces the base retirement pension\". In fact, paras. (a)-(b) blend using \"the number of months that have been excluded from the contributor's contributory period by reason of disability\" and \"the number of months in the contributor's contributory period calculated in accordance with section 49\", and the trigger is \"if the division reduces the retirement pension otherwise payable\".",
+          "anchorQuote": "multiplied by the number of months that have been excluded from the contributor's contributory period by reason of disability",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the statutory timing phrase \"approved either before or after the commencement of the retirement pension\" (FR: \"approuvé avant ou après le commencement de la pension de retraite\").",
+          "anchorQuote": "approved either before or after the commencement of the retirement pension",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No literal numeric constants appear in s. 46(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose formula debt (`Expr` lacks variable division) is properly documented in statement."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"Subject to this section\" correctly targets 46(3), 46(3.1), 46(4), 46(5) (unencoded), and 46(6)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-45-1, CPP-46-1, and CPP-49."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "ss. 55 and 55.1 division of unadjusted pensionable earnings",
+          "whereItLives": "C-8 ss. 55, 55.1 (cpp-adjustments-admin)",
+          "limitsFields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-46-3",
+      "provision": "46(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"Subject to subsections (4) to (6), a retirement pension that becomes payable aft...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"Subject to subsections (4) to (6), a retirement pension that becomes payable aft...\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "States \"a retirement pension commencing after Dec 31, 1986 and before Jan 1, 2011\", blurring \"becomes payable after December 31, 1986 and before January 1, 2011\" with \"commencing\", and omits naming \"the basic monthly amount calculated in accordance with subsection (1) or (2), as the case may be\" as the base being adjusted.",
+          "anchorQuote": "a retirement pension that becomes payable after December 31, 1986 and before January 1, 2011 commencing with a month other than the month in which the contributor reaches 65 years of age is a basic monthly amount equal to the basic monthly amount calculated in accordance with subsection (1) or (2), as the case may be, adjusted by a factor fixed by the Minister",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately reflects \"becomes payable after December 31, 1986 and before January 1, 2011\" and \"commencing with a month other than the month in which the contributor reaches 65 years of age\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 65 and 5 (`65 years of age`, `five years`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly captures \"Subject to subsections (4) to (6)\" (targeting 46(4), 46(5), 46(6)) and the deeming edge \"the time interval is deemed never to exceed five years\"."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-45-1, CPP-46-1, and CPP-46-2."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Ministerial pre-2011 actuarial adjustment factor fixed on Chief Actuary advice",
+          "whereItLives": "External Ministerial determination under C-8 s. 46(3)",
+          "limitsFields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-46-3-1",
+      "provision": "46(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"Subject to subsections (4) to (6), a retirement pension that becomes payable aft...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"Subject to subsections (4) to (6), a retirement pension that becomes payable aft...\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Imports \"(early reduction / late enhancement, interval deemed <=5 years)\" into s. 46(3.1)'s statement, whereas s. 46(3.1) says only \"adjusted by a factor fixed under subsection (7)\"; the 5-year deeming lives in s. 46(7) and early/late direction lives in the marginal note and CPP Regulations.",
+          "anchorQuote": "adjusted by a factor fixed under subsection (7).",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately reflects \"becomes payable after December 31, 2010\" and \"commencing with a month other than the month in which the contributor reaches 65 years of age\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 65 (`65 years of age`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula `basicMonthlyAmount * adjustmentFactor` matches \"adjusted by a factor fixed under subsection (7)\" (regulatory factor is a named gap)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"Subject to subsections (4) to (6)\" correctly targets 46(4), 46(5) (unencoded), and 46(6)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-45-1, CPP-46-1, and CPP-46-2 (46(7) is `power`, not `definition`)."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Post-2010 regulatory actuarial adjustment factors fixed under s. 46(7)",
+          "whereItLives": "CPP Regulations (C.R.C., c. 385) under C-8 s. 46(7)",
+          "limitsFields": [
+            "statement",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "field": "statement",
+          "note": "Statement imports '(early reduction / late enhancement, interval deemed <=5 years)' from s. 46(7) / marginal note / CPP Regulations rather than s. 46(3.1)'s operative text ('adjusted by a factor fixed under subsection (7)')."
+        }
+      ],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-46-4",
+      "provision": "46(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"Subject to subsection (5), if, as a result of a division of unadjusted pensionab...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"Subject to subsection (5), if, as a result of a division of unadjusted pensionab...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states [(F1 x P1) + (F2 x E)] / P2 and F2 cap at 1, noting variable-divisor debt and s. 46(5)/ss. 55-55.1 gaps. Bilingual pass (R. v. Daoust): EN \"immediately following the division\" (P2) and \"first became payable\" (F1) are narrower/more precise than FR \"après le partage\" and \"a commencé à être payable\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately reflects \"Subject to subsection (5)\" and \"if, as a result of a division of unadjusted pensionable earnings under section 55 or 55.1, a retirement pension that was payable increases\"."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Records `[]`, omitting the explicit numeric cap `1` in \"F2 is the lesser of (a) ... and (b) 1\" (FR: \"un montant égal à 1 ou, s'il est inférieur\").",
+          "anchorQuote": "F2 is the lesser of (a) an amount equal to what the adjustment factor referred to in subsection (3) or (3.1), as the case may be, would have been if the retirement pension had commenced in the month in which the increase commences to be payable, and (b) 1",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose formula debt (`Expr` lacks division by variable P2) is properly marked in statement."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly captures \"Subject to subsection (5)\" and \"instead of the adjustment factor referred to in subsection (3) or (3.1)\" targeting 46(3) and 46(3.1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links CPP-45-1, CPP-46-1, and CPP-46-2, omitting CPP-46-3 and CPP-46-3-1 despite relying on \"the adjustment factor referred to in subsection (3) or (3.1), as the case may be\" in the main clause, F1, and F2.",
+          "anchorQuote": "the adjustment factor referred to in subsection (3) or (3.1), as the case may be",
+          "anchorLang": "en"
+        }
+      },
+      "bilingual": "diverge-shared-meaning",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 46(5) survivor-reduction exception and ss. 55/55.1 credit splitting",
+          "whereItLives": "C-8 ss. 46(5), 55, 55.1",
+          "limitsFields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-46-6",
+      "provision": "46(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"If, after a person has reached 65 years of age but before the person commences t...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"If, after a person has reached 65 years of age but before the person commences t...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that the upward adjustment factor on the division-attributable increase uses only the division-to-commencement interval. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the operative condition that the division results in \"any increase in the retirement pension that is attributable to the division\" (FR: \"à l'augmentation de la pension de retraite attribuable au partage\").",
+          "anchorQuote": "any increase in the retirement pension that is attributable to the division",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 65 (`65 years of age`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly captures exception edges targeting 46(3) and 46(3.1) on \"shall not take into account the time interval between the month in which the person reaches 65 years of age and the month in which the division takes place\"."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Empty `defLinks`, omitting CPP-46-3 and CPP-46-3-1 despite referencing \"the upward adjustment factor referred to in subsection (3) or (3.1), as the case may be\".",
+          "anchorQuote": "the upward adjustment factor referred to in subsection (3) or (3.1), as the case may be",
+          "anchorLang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-46-7",
+      "provision": "46(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `power` matches \"For the purposes of subsection (3.1), the Governor in Council may make regulatio...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Governor in Council` matches the statutory bearer in \"For the purposes of subsection (3.1), the Governor in Council may make regulatio...\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Inserts external regulatory rates \"(-0.6%/mo early, +0.7%/mo late)\" and \"(60 months: ages 60 to 70)\" not present in \"fixing one or more adjustment factors or the methods of calculating them — including factors or methods that may apply on specified dates\", and omits \"or the methods of calculating them\".",
+          "anchorQuote": "fixing one or more adjustment factors or the methods of calculating them — including factors or methods that may apply on specified dates",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No preconditions attach to the regulation-making grant in s. 46(7) (the consent gate lives in s. 46(8))."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 65 and 5 (`65 years of age`, `five years`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly captures \"the time interval is deemed never to exceed five years\" as a deeming edge."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Empty `defLinks`, omitting CPP-46-3-1 despite expressly operating \"For the purposes of subsection (3.1)\" (FR: \"Pour l'application du paragraphe (3.1)\").",
+          "anchorQuote": "For the purposes of subsection (3.1)",
+          "anchorLang": "en"
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 46(9) amendment restriction under s. 113.1(14), and CPP Regulations adjustment-factor schedule (-0.6%/+0.7%)",
+          "whereItLives": "C-8 ss. 46(9), 113.1(14); C.R.C., c. 385",
+          "limitsFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "field": "statement",
+          "note": "Statement cites external CPP Regulations figures '(-0.6%/mo early, +0.7%/mo late)' and '(60 months: ages 60 to 70)' not found in C-8 XML."
+        }
+      ],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-46-8",
+      "provision": "46(8)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as `applicationGate` (which exists in CaLaw/Rules.lean Stage 1, though docs/rule-shape.md lists gates under future kinds), whereas \"The Governor in Council may only make regulations under subsection (7) or repeal them on the recommendation... and only if...\" restricts the exercise of s. 46(7)'s regulation-making `power` rather than gating a substantive rule.",
+          "anchorQuote": "The Governor in Council may only make regulations under subsection (7) or repeal them",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Governor in Council` matches the statutory bearer in \"The Governor in Council may only make regulations under subsection (7) or repeal...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the recommendation and 2/3 provincial/population consent gate (s. 114(1) named gap). Bilingual pass: EN and FR agree (FR relies on 46(7) context)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "`conditions[1]` says \"At least 2/3 of included provinces ... signify consent\", omitting \"the lieutenant governor in council of each of\" (FR: \"des lieutenants-gouverneurs en conseil\") and \"to the making or repeal of the regulations\".",
+          "anchorQuote": "the lieutenant governor in council of each of at least two thirds of the included provinces, as defined in subsection 114(1), having in total not less than two thirds of the population of all of the included provinces, has signified the consent of that province to the making or repeal of the regulations",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records both 2/3 thresholds (`two thirds`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"The Governor in Council may only make regulations under subsection (7) or repeal them\" correctly targets 46(7)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 114(1) ('included provinces') is outside the slice and properly named as a gap."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 114(1) definition of 'included provinces'",
+          "whereItLives": "C-8 s. 114(1)",
+          "limitsFields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-47",
+      "provision": "47",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"Where a retirement pension becomes payable to a contributor commencing with any ...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"Where a retirement pension becomes payable to a contributor commencing with any ...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"Where a retirement pension becomes payable to a contributor commencing with any month before January, 1976, his average monthly pensionable earnings are an amount calculated by dividing his total pensionable earnings by the basic number of contributory months.\". Bilingual pass (R. v. Daoust): EN and FR versions agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures \"commencing with any month before January, 1976\" (minor: omits \"becomes payable to a contributor\", tied via s. 62(2))."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 47."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose formula debt (`Expr` lacks variable division) is properly noted in statement."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 47."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-50 ('total pensionable earnings'); s. 42(1) 'basic number of contributory months' is a named gap."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 42(1) definition of 'basic number of contributory months'",
+          "whereItLives": "C-8 s. 42(1)",
+          "limitsFields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-48-1",
+      "provision": "48(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"Subject to subsections (2), (3) and (4), where a retirement pension becomes paya...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"Subject to subsections (2), (3) and (4), where a retirement pension becomes paya...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"Subject to subsections (2), (3) and (4), where a retirement pension becomes payable to a contributor commencing with any month after December, 1975, his average monthly pensionable earnings are an amount calculated by dividing his total pensionable earnings by the total number of months in his contributory period or by the basic number of contributory months, whichever is the greater.\". Bilingual pass (R. v. Daoust): EN and FR versions agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures \"commencing with any month after December, 1975\" (minor: omits \"becomes payable to a contributor\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 48(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose formula debt (`Expr` lacks variable division) is properly noted in statement."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "`overrides[0].note` falsely describes `ss. 48(3)-(4)` as \"general 17% drop-out (ss. 48(3)-(4), in cpp-adjustments-admin)\"; s. 48(3) is the over-age-65 drop-out and s. 48(4) is a tiered 15% (pre-2012), 16% (2012-2013), or 17% (post-2013) general drop-out, subject to s. 48(5). Also bundles \"48(3) and (4)\" into one edge.",
+          "anchorQuote": "Subject to subsections (2), (3) and (4)",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-49 and CPP-50; s. 42(1) 'basic number of contributory months' is a named gap."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "ss. 48(3)-(5) over-65 and tiered 15%/16%/17% general drop-outs, and s. 42(1) 'basic number of contributory months'",
+          "whereItLives": "C-8 ss. 42(1), 48(3)-(5)",
+          "limitsFields": [
+            "overrides",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-48-2",
+      "provision": "48(2)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as `permission` (mirroring ITA deduction chapeaux \"there may be deducted\"), whereas s. 48(2) governs the statutory calculation of `average monthly pensionable earnings` under s. 48(1) with mandatory caps (\"no such deduction shall reduce\") and interpretive substitutions (\"shall be read as\"), fitting `definition` under docs/rule-shape.md.",
+          "anchorQuote": "In calculating the average monthly pensionable earnings of a contributor in accordance with subsection (1) for the purpose of calculating or recalculating benefits payable for a month commencing on or after January 1, 1978, there may be deducted",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Encoded as `\"the Minister\"` from passive \"there may be deducted\", whereas the Minister is not named in s. 48(2) (`\"the Act\"` if classed as `definition`).",
+          "anchorQuote": "there may be deducted",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Cites \"subparas. (i)-(ii)\", omitting subparagraph (i.1) (24 months for 1997 disability); omits \"calculating or recalculating\"; and replaces \"during which his pensionable earnings were less than his average monthly pensionable earnings calculated without regard to subsections (3) and (4)\" with \"low-earning months ... for a child under 7\" (importing 'under 7' from s. 42(1)).",
+          "anchorQuote": "during which he was a family allowance recipient and during which his pensionable earnings were less than his average monthly pensionable earnings calculated without regard to subsections (3) and (4)",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "`conditions[1]` omits the non-circularity qualifier \"calculated without regard to subsections (3) and (4)\" (FR: \"établie indépendamment des paragraphes (3) et (4)\"), and `conditions[2]` omits subparagraph (i.1) (\"(i)-(ii)\").",
+          "anchorQuote": "his average monthly pensionable earnings calculated without regard to subsections (3) and (4)",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Empty `[]`, omitting the three statutory month floors in (2)(a)(i), (i.1), and (ii): 48 months, 24 months, and 36 months (\"thirty-six months\").",
+          "anchorQuote": "in which case the words \"the basic number of contributory months\" shall be read as \"48 months\", (i.1) for the purpose of calculating a disability benefit in respect of a contributor who is deemed to have become disabled for the purposes of this Act in 1997, in which case the words \"the basic number of contributory months\" shall be read as \"24 months\", and (ii) for the purpose of calculating a death benefit and a survivor's pension, in which case the words \"the basic number of contributory months\" shall be read as \"thirty-six months\"",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Empty `[]`, omitting the \"without regard to subsections (3) and (4)\" exclusion (exception targeting unencoded 48(3) and 48(4)) and the \"shall be read as\" substitutions in subparas. (i), (i.1), and (ii). Note: tools/accounting.py T1's 2 \"deemed to have become disabled\" hits are passive references, not deemings performed by s. 48(2).",
+          "anchorQuote": "calculated without regard to subsections (3) and (4)",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-48-1, CPP-49, CPP-50, and CPP-51-1; s. 42(1) 'family allowance recipient' and 'basic number of contributory months' are named gaps."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 42(1) 'family allowance recipient' and 'basic number of contributory months', and ss. 48(3)-(4)",
+          "whereItLives": "C-8 ss. 42(1), 48(3)-(4)",
+          "limitsFields": [
+            "statement",
+            "defLinks",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Is s. 48(2) a `permission` (`the Minister`) or a `definition` (`the Act`) modifying s. 48(1)?",
+          "readingA": "`permission` (`the Minister`) because \"there may be deducted\" uses permissive deduction syntax parallel to ITA ss. 8(1)/20(1).",
+          "readingB": "`definition` (`the Act`) because s. 48(1) is expressly \"Subject to subsections (2), (3) and (4)\", no Minister actor is named, and s. 48(2) defines drop-out deductions with mandatory floors and \"shall be read as\" deemings.",
+          "whatTurnsOnIt": "Deontic classification of child-rearing drop-out and whether an actor is attributed."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-48p1",
+      "provision": "48.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The first additional monthly pensionable earnings of a contributor are an amount...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The first additional monthly pensionable earnings of a contributor are an amount...\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurately summarizes paras. (a) and (b), but does not mark as debt that `formula` collapses the two-branch condition (<= 480 vs > 480 months) and feeds `best480FirstAddPE` for para. (a)'s \"total first additional pensionable earnings\".",
+          "anchorQuote": "(a) in the case where their first additional contributory period is less than or equal to 480 months, dividing their total first additional pensionable earnings by 480; or (b) in the case where their first additional contributory period exceeds 480 months, dividing the aggregate of their 480 highest first additional pensionable earnings for a month by 480.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty `[]`, omitting the two-branch condition distinguishing (a) \"first additional contributory period is less than or equal to 480 months\" from (b) \"exceeds 480 months\".",
+          "anchorQuote": "in the case where their first additional contributory period is less than or equal to 480 months",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records divisor 480 (`480`)."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "`(1/480) * best480FirstAddPE` accurately models the divisor 480 and coincides numerically with para. (a) when total earnings are supplied as `best480FirstAddPE`, but omits the <= 480 / > 480 branch split without recording that debt.",
+          "anchorQuote": "dividing their total first additional pensionable earnings by 480",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 48.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-49p1, CPP-50p1, and CPP-51-1."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-48p2",
+      "provision": "48.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The second additional monthly pensionable earnings of a contributor are an amoun...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The second additional monthly pensionable earnings of a contributor are an amoun...\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurately summarizes paras. (a) and (b), but does not mark as debt that `formula` collapses the two-branch condition (<= 480 vs > 480 months) and feeds `best480SecondAddPE` for para. (a)'s \"total second additional pensionable earnings\".",
+          "anchorQuote": "(a) in the case where their second additional contributory period is less than or equal to 480 months, dividing their total second additional pensionable earnings by 480; or (b) in the case where their second additional contributory period exceeds 480 months, dividing the aggregate of their 480 highest second additional pensionable earnings for a month by 480.",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty `[]`, omitting the two-branch condition distinguishing (a) \"second additional contributory period is less than or equal to 480 months\" from (b) \"exceeds 480 months\".",
+          "anchorQuote": "in the case where their second additional contributory period is less than or equal to 480 months",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records divisor 480 (`480`)."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "`(1/480) * best480SecondAddPE` accurately models the divisor 480 and coincides numerically with para. (a) when total earnings are supplied as `best480SecondAddPE`, but omits the <= 480 / > 480 branch split without recording that debt.",
+          "anchorQuote": "dividing their total second additional pensionable earnings by 480",
+          "anchorLang": "en"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 48.2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-49p2, CPP-50p2, and CPP-51-1."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-49",
+      "provision": "49",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The contributory period of a contributor is the period commencing January 1, 196...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The contributory period of a contributor is the period commencing January 1, 196...\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Misstates para. (d) as \"child-rearing drop-out months\"; para. (d) actually excludes (for post-1977 benefits) any month for which the contributor was a family allowance recipient in a year where \"base unadjusted pensionable earnings were equal to or less than the contributor's basic exemption for the year\" (distinct from s. 48(2)). Also omits para. (a) (pre-1987 end rule) despite encoding 65 in `amounts`.",
+          "anchorQuote": "any month for which the contributor was a family allowance recipient in a year for which the contributor's base unadjusted pensionable earnings were equal to or less than the contributor's basic exemption for the year",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions are empty; start/end and exclusion branches live in the definition structure."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 18, 65 (para. (a)), and 70 (para. (b)(i))."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override/deeming triggers appear (\"excluding\" defines period boundaries)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External definitions s. 2(1) ('contributory period' carve-outs ss. 44(2)(b), 44(5), 56(5)), s. 42(1) ('family allowance recipient'), s. 53 ('base unadjusted pensionable earnings'), and cpp-contributions ('basic exemption') are outside the slice (named/gap-called)."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 2(1) 'contributory period' subject-tos (ss. 44(2)(b), 44(5), 56(5)), s. 42(1) 'family allowance recipient', s. 53, and basic exemption (cpp-contributions)",
+          "whereItLives": "C-8 ss. 2(1), 42(1), 44(2)(b), 44(5), 53, 56(5), 19",
+          "limitsFields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-49p1",
+      "provision": "49.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The first additional contributory period of a contributor is the period commenci...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The first additional contributory period of a contributor is the period commenci...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"The first additional contributory period of a contributor is the period commencing January 1, 2019 or when they reach 18 years of age, whichever is the later, and ending with the earliest of\". Bilingual pass (R. v. Daoust): EN and FR versions agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions outside the definition period bounds."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 18 and 70 (`18 years of age`, `70 years of age`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 49.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External s. 2(2) age deeming noted as block-wide gap."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-49p2",
+      "provision": "49.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The second additional contributory period of a contributor is the period commenc...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The second additional contributory period of a contributor is the period commenc...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"The second additional contributory period of a contributor is the period commencing January 1, 2024 or when they reach 18 years of age, whichever is the later, and ending with the earliest of\". Bilingual pass (R. v. Daoust): EN and FR versions agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions outside the definition period bounds."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 18 and 70 (`18 years of age`, `70 years of age`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 49.2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External s. 2(2) age deeming noted as block-wide gap."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-50",
+      "provision": "50",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The total pensionable earnings of a contributor are the total for all months in ...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The total pensionable earnings of a contributor are the total for all months in ...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"The total pensionable earnings of a contributor are the total for all months in his contributory period of his pensionable earnings for each month calculated as provided in section 51.\". Bilingual pass (R. v. Daoust): EN and FR versions agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach to s. 50."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 50."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 50."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-49 and CPP-51-1."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-50p1",
+      "provision": "50.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The total first additional pensionable earnings of a contributor are the total f...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The total first additional pensionable earnings of a contributor are the total f...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"The total first additional pensionable earnings of a contributor are the total for all months in their first additional contributory period of their first additional pensionable earnings for each month calculated as provided in section 51.\". Bilingual pass (R. v. Daoust): EN and FR versions agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach to s. 50.1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 50.1."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 50.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-49p1 and CPP-51-1; s. 51(1.1) (2019-2022 phase-in multipliers 'Despite subsection (1)') is an unencoded gap affecting 'calculated as provided in section 51'."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 51(1.1) 2019-2022 phase-in multipliers (0.15, 0.3, 0.5, 0.75) 'Despite subsection (1)'",
+          "whereItLives": "C-8 s. 51(1.1)",
+          "limitsFields": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-50p2",
+      "provision": "50.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The total second additional pensionable earnings of a contributor are the total ...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The total second additional pensionable earnings of a contributor are the total ...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"The total second additional pensionable earnings of a contributor are the total for all months in their second additional contributory period of their second additional pensionable earnings for each month calculated as provided in section 51.\". Bilingual pass (R. v. Daoust): EN and FR versions agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach to s. 50.2."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 50.2."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 50.2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CPP-49p2 and CPP-51-1."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-51-1",
+      "provision": "51(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"The pensionable earnings, first additional pensionable earnings or second additi...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"The pensionable earnings, first additional pensionable earnings or second additi...\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Cites non-existent \"s. 43.1 MPEA\" (s. 43.1 does not exist in C-8.xml; `Maximum Pensionable Earnings Average` is defined in s. 42(1)), over-generalizes MPEA as \"5-year average YMPE\" (s. 42(1) uses a 3-year average before 1998 or for pre-1933 births, 4-year for 1998, and 5-year only after 1998), and collapses B(a)'s `(C/D) x (E/F)` into \"YMPE wage-indexing ratio\".",
+          "anchorQuote": "B is (a) where the contributor was born after December 31, 1932 and the contributor's retirement pension did not commence before January 1, 1998 and, after the contributor's 60th birthday, a month was excluded from the contributor's contributory period by reason of disability, the product determined by the formula (C/D) × (E/F)",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Top-level formula A x B carries no preconditions (branch conditions inside A(b)-(c) and B(a) are marked partial coverage)."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Empty `[]`, omitting explicit statutory constants in s. 51(1): 12 (divisor in A(b)(i)-(ii) and A(c)(i)-(ii)), 72 (\"72 months\" lookback in A(b)(ii) and A(c)(ii)), and 60 (\"60th birthday\" in B(a) and C).",
+          "anchorQuote": "the highest of any value determined in accordance with section 51.1 for any of the 72 months before the month in which the contributor was deemed to have become disabled, multiplied by the Year's Maximum Pensionable Earnings for the year that includes the particular month, divided by 12",
+          "anchorLang": "en"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula `deemedEarnings * ympeRatio` matches `A x B` (partial-coverage debt noted)."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Empty `[]`, omitting the \"except in the case where the contributor is considered to be disabled\" carve-out overrides inside A(b) and A(c). Note: tools/accounting.py T1 flagged 7 \"deemed\" occurrences referencing ss. 52, 52.1, 52.2, and disability deeming — all 7 are passive references to other provisions' deemings, not deemings performed by s. 51(1).",
+          "anchorQuote": "except in the case where the contributor is considered to be disabled for the purposes of this Act or a provincial pension plan during the particular month",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External terms MPEA (s. 42(1)), Pension Index (s. 43), YMPE (s. 18 / cpp-contributions), and ss. 51.1-52.2 are outside the slice (gap calls)."
+        }
+      },
+      "bilingual": "diverge-escalate",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 42(1) MPEA, s. 43 Pension Index, ss. 51(1.1), 51(2)-(3), 51.1-51.3, 52, 52.1, 52.2, 53.3-53.6, and s. 18 YMPE",
+          "whereItLives": "C-8 ss. 18, 42(1), 43, 51(1.1)-(3), 51.1-52.2, 53.3-53.6",
+          "limitsFields": [
+            "statement",
+            "defLinks",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In s. 51(1) B(a), does the post-1997 threshold require a retirement pension to become payable after 1997 (FR) or merely not have commenced before 1998 (EN)?",
+          "readingA": "EN: \"the contributor's retirement pension did not commence before January 1, 1998\" — satisfied even if no retirement pension ever commenced (e.g., contributor died before retiring).",
+          "readingB": "FR: \"que sa pension de retraite devient payable après le 31 décembre 1997\" — literally requires a retirement pension to become payable after December 31, 1997.",
+          "whatTurnsOnIt": "Whether the B(a) disability-protection indexing formula applies when computing survivor or death benefits for a contributor disabled after age 60 who died before receiving a retirement pension."
+        },
+        {
+          "question": "In s. 51(1) B(a) variable C, is the triggering benefit any benefit (EN) or specifically a disability pension (FR)?",
+          "readingA": "EN: \"for the year in which a benefit first became payable to the contributor ... that caused a month after the contributor's 60th birthday to be excluded\"",
+          "readingB": "FR: \"pour l'année au cours duquel une pension d'invalidité lui est, pour la première fois, devenue payable ... le versement de cette pension justifiant l'exclusion\"",
+          "whatTurnsOnIt": "Narrower FR reading (`disability pension`) is the shared meaning under R. v. Daoust and aligns with s. 49(c) disability exclusion."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-60-1",
+      "provision": "60(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `applicationGate` matches \"No benefit is payable to any person under this Act unless an application therefo...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Actor `\"any person claiming a CPP benefit\"` omits the Minister, who approves payment (\"and payment of the benefit has been approved under this Act\", s. 60(7)) and bears the prohibition \"No benefit is payable\".",
+          "anchorQuote": "No benefit is payable to any person under this Act unless an application therefor has been made by him or on his behalf and payment of the benefit has been approved under this Act.",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 60(1). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both application and approval conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 60(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "`overrides` targets only `44(1)`, whereas \"No benefit is payable to any person under this Act\" gates all benefits under the Act (`\"this Act\"`, `targetEncoded: false`) as well as ss. 67(1)-(3.1) and 68.",
+          "anchorQuote": "No benefit is payable to any person under this Act unless",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "External s. 2(1) ('benefit'), s. 42(1) ('Minister'), and s. 60(1.2) waiver noted in gap calls."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 60(1.1) PRB deemed application, ss. 60(1.2)-(1.3) Ministerial waiver of retirement application at age 70+, and ss. 60(6)-(12) procedure/incapacity backdating",
+          "whereItLives": "C-8 ss. 60(1.1)-(1.3), 60(6)-(12)",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-60-2",
+      "provision": "60(2)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as `permission`, whereas \"an application for a benefit ... may be approved in respect of that month only if it is made within 12 months after the death of that person\" (FR: \"ne peut être approuvée que lorsqu'elle est présentée, dans les douze mois\") is an approval gate (`applicationGate`) or conditioned `power` restricting when posthumous applications may be approved, using the same \"may ... only if\" syntax as CPP-46-8.",
+          "anchorQuote": "may be approved in respect of that month only if it is made within 12 months after the death of that person",
+          "anchorLang": "en"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Actor `\"the estate, representative, heir, or prescribed person of a deceased contributor\"` misidentifies the approving actor (the Minister approves under s. 60(7)) and narrows \"a deceased person\" (FR: \"une personne décédée\") to \"a deceased contributor\".",
+          "anchorQuote": "to a deceased person who, prior to the person's death, would have been entitled on approval of an application to payment of that benefit under this Act",
+          "anchorLang": "en"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Narrows \"a deceased person\" (FR: \"une personne décédée\") to \"a deceased contributor\", excluding deceased non-contributor beneficiaries (such as a survivor or dependent child), and omits \"in respect of that month\".",
+          "anchorQuote": "that would have been payable in respect of a month to a deceased person who, prior to the person's death, would have been entitled on approval of an application to payment of that benefit under this Act may be approved in respect of that month only if",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "`conditions[2]` replaces \"after the death of that person\" with \"after the contributor's death\", narrowing s. 60(2) from any deceased beneficiary/person to contributors only.",
+          "anchorQuote": "within 12 months after the death of that person",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 12 (`12 months`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Bundles \"60(2.1) and (2.2)\" into a single edge and omits an explicit `notwithstanding`/`exception` edge to encoded s. 60(1) (captured only generically by \"anything in this Act\").",
+          "anchorQuote": "Notwithstanding anything in this Act, but subject to subsections (2.1) and (2.2)",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP Regulations ('prescribed by regulation') and s. 2(1) ('benefit', 'death benefit') are named gaps."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "ss. 60(2.1)-(2.2) disallowance of disability/PRDB and post-70-only restriction for posthumous retirement pension approvals, and CPP Regulations prescribed persons",
+          "whereItLives": "C-8 ss. 60(2.1)-(2.2); C.R.C., c. 385",
+          "limitsFields": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-65-1",
+      "provision": "65(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `prohibition` matches \"A benefit shall not be assigned, charged, attached, anticipated or given as secu...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `any person` matches the statutory bearer in \"A benefit shall not be assigned, charged, attached, anticipated or given as secu...\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Falsely describes ss. 65(2)-(3) as \"tax/overpayment recovery under s. 65(2)-(3)\". Under C-8.xml, s. 65(2) authorizes deductions/payments to a \"provincial authority or municipal authority\" for advance, assistance, or welfare payments, and s. 65(3) authorizes deductions/payments to an approved \"administrator of a disability income program\" — neither concerns tax or CPP overpayment recovery.",
+          "anchorQuote": "where any provincial authority or municipal authority in a province pays a person any advance or assistance or welfare payment",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No conditions attach to s. 65(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 65(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 65(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 65.1 (pension sharing) and s. 65(2)-(3) are outside the slice (named gaps)."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 65(1.1) seizure/execution exemption, ss. 65(2)-(3) welfare/disability-program reimbursement exceptions, s. 65.1 pension sharing, and s. 66 overpayment recovery",
+          "whereItLives": "C-8 ss. 65(1.1), 65(2)-(3), 65.1, 66",
+          "limitsFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-66p1-1",
+      "provision": "66.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `permission` matches \"A beneficiary may, in prescribed manner and within the prescribed time interval ...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `a beneficiary` matches the statutory bearer in \"A beneficiary may, in prescribed manner and within the prescribed time interval ...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 66.1(1) and marks ss. 66.1(1.1)-(2) and CPP Regulations (6 months) as named gaps. Bilingual pass: EN ('cancellation') and FR ('cessation') agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures \"in prescribed manner and within the prescribed time interval after payment of a benefit has commenced\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 66.1(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 66.1(1) (the retirement-pension exception sits on s. 66.1(1.1))."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 2(1) ('beneficiary', 'benefit', 'prescribed') and CPP Regulations ('prescribed time interval') are outside the slice (named gaps)."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 66.1(1.1) bar on cancelling retirement pension for disability benefit, s. 66.1(2) repayment/deeming effect, and CPP Regulations 6-month cancellation window",
+          "whereItLives": "C-8 ss. 66.1(1.1)-(2); C.R.C., c. 385",
+          "limitsFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "field": "statement",
+          "note": "Statement supplies '(CPP Regulations: 6 months, named gap)' from external regulatory knowledge not in C-8 XML."
+        }
+      ],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-67-1",
+      "provision": "67(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"For a retirement pension that commences to be payable before January 1, 1987, su...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"For a retirement pension that commences to be payable before January 1, 1987, su...\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Says \"for non-estate applicants reaching age 65 before Jan 1, 1987\", whereas s. 67(1) applies \"For a retirement pension that commences to be payable before January 1, 1987\" (under s. 2(2), turning 65 in Dec 1986 deems age 65 reached in Jan 1987 under s. 67(2)), and omits the third prong of para. (b): \"and the month following the last month for which unadjusted pensionable earnings have been attributed under section 55\".",
+          "anchorQuote": "For a retirement pension that commences to be payable before January 1, 1987, subject to section 62, where an applicant, other than an estate, has reached sixty-five years of age and payment of the retirement pension is approved",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures pre-Jan 1, 1987 commencement, non-estate applicant, age 65, and approval."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 65 and 11 (`sixty-five years of age`, `eleventh month`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to section 62\" correctly targets unencoded s. 62."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 2(1) ('applicant'), s. 2(2) (age deeming), and s. 55 (credit splitting) are outside the slice."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 62 payment/deemed-payable rules and s. 55 attribution",
+          "whereItLives": "C-8 ss. 55, 62",
+          "limitsFields": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-67-2",
+      "provision": "67(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"For a retirement pension that commences to be payable on or after January 1, 198...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"For a retirement pension that commences to be payable on or after January 1, 198...\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Interpolates \"(and before Jan 1, 2012)\" into s. 67(2)'s text, which reads only \"For a retirement pension that commences to be payable on or after January 1, 1987\" (the post-2011 rule lives in s. 67(3.1) and the 1995+ age-65+ exception in s. 67(3)), and completely omits paras. (d) (age 65 if not ceased work), (f) (age 70 if applied after 70), and (g) (Jan 1987 transition).",
+          "anchorQuote": "For a retirement pension that commences to be payable on or after January 1, 1987 and where the applicant is not an estate",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "`conditions[0]` interpolates \"(and before Jan 1, 2012)\", which does not appear in s. 67(2)'s statutory text.",
+          "anchorQuote": "For a retirement pension that commences to be payable on or after January 1, 1987",
+          "anchorLang": "en"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 60, 65, 70, and 12 (`sixty`, `sixty-five`, `seventy`, `twelfth month`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to section 62\" correctly targets unencoded s. 62."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 42(1) ('wholly or substantially' -> CPP Regs) and s. 2(2) (age deeming) are outside the slice."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 67(3) 1995+ age-65+ exception, s. 42(1) 'wholly or substantially' (CPP Regs), and s. 62",
+          "whereItLives": "C-8 ss. 42(1), 62, 67(3); C.R.C., c. 385",
+          "limitsFields": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-67-3-1",
+      "provision": "67(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"For a retirement pension that commences to be payable on or after January 1, 201...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"For a retirement pension that commences to be payable on or after January 1, 201...\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurately captures paras. (a)-(d) and notes the bilingual gap, which creates an irreconcilable temporal conflict under R. v. Daoust: EN paras. (b)-(c) test age 65 \"when they applied\", whereas FR tests \"au moment de la réception\" (at receipt, para. (b)) and \"avant la réception\" (before receipt, para. (c)), yielding different retroactivity if an applicant reaches deemed age 65 between applying and receipt (plus an internal FR boundary seam between \"au moment de\" and \"avant\").",
+          "anchorQuote": "if they were under sixty-five years of age when they applied, (c) the eleventh month preceding the month in which the application was received if they have reached sixty-five years of age when they applied",
+          "anchorLang": "en"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures on/after Jan 1, 2012 commencement, non-estate applicant, and approval."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 60, 65, and 11 (`sixty`, `sixty-five`, `eleventh month`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to section 62\" correctly targets unencoded s. 62."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 2(1) ('applicant') and s. 2(2) (age deeming) are outside the slice."
+        }
+      },
+      "bilingual": "diverge-escalate",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 67(3.2) commencement when retirement application waived under s. 60(1.2), and s. 62",
+          "whereItLives": "C-8 ss. 62, 67(3.2)",
+          "limitsFields": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In s. 67(3.1)(b)-(c), is the applicant's age 65 tested when they applied (EN) or at/before receipt of the application (FR)?",
+          "readingA": "EN: \"if they were under sixty-five years of age when they applied\" / \"if they have reached sixty-five years of age when they applied\".",
+          "readingB": "FR: \"s'il n'avait pas atteint l'âge de soixante-cinq ans au moment de la réception\" / \"s'il a atteint l'âge de soixante-cinq ans avant la réception\" (with internal FR discrepancy between 'au moment de' and 'avant').",
+          "whatTurnsOnIt": "Applicants who apply before reaching deemed age 65 (s. 2(2)) whose application is received after reaching deemed age 65 get no retroactivity under EN (b) vs up to 11 months retroactivity (capped at age 65 month) under FR (c)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-67-4",
+      "provision": "67(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `definition` matches \"Where a disability pension is no longer payable because a decision that the pers...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Act` matches the statutory bearer in \"Where a disability pension is no longer payable because a decision that the pers...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 90-day / Ministerial-extension conditions and the three deemed-receipt months (a)-(c). Bilingual pass: EN and FR agree (FR adds 'par le ministre')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures disability cessation/reversal and 90-day / Minister-extended application window (minor abbreviation of 'on or before the day that is 90 days... either before or after the expiration of those 90 days')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 90 and 60 (`90 days`, `60 years`)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"that application is deemed to have been received in the latest of\" is properly encoded as a deeming edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 42(1) ('Minister') and s. 2(2) (age deeming) are outside the slice."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    },
+    {
+      "rule": "CPP-68",
+      "provision": "68",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind `duty` matches \"Subject to this Act, a retirement pension shall continue to be paid during the l...\" under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `the Minister` matches the statutory bearer in \"Subject to this Act, a retirement pension shall continue to be paid during the l...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 68 lifetime payment and death-month cessation. Bilingual pass: EN passive ('shall continue to be paid') and FR active ('un bénéficiaire touche') agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions are empty; \"Subject to this Act\" is carried in overrides."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants appear in s. 68."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in provision."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "\"Subject to this Act\" targets only generic `\"this Act\"` (`targetEncoded: false`), omitting an encoded edge to `66.1(1)` even though `overrides[0].note` explicitly states \"Yields to cancellation (s. 66.1)\".",
+          "anchorQuote": "Subject to this Act",
+          "anchorLang": "en"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "s. 2(1) ('beneficiary') is outside the slice."
+        }
+      },
+      "bilingual": "agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "s. 77-80 CPP/QPP pro-ration ('notwithstanding anything in this Part except as provided in section 80')",
+          "whereItLives": "C-8 ss. 77-80",
+          "limitsFields": [
+            "overrides",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked in full across all 32 rules (R. v. Daoust bilingual pass); unencoded Part II provisions and CPP Regulations were not checked in French beyond cross-reference.",
+        "case law: outside the packet by design; relevant to s. 67(3.1)(b)-(c) EN/FR divergence, s. 51(1)(B)(a) EN/FR divergence, and s. 2(2) age-deeming interactions.",
+        "guidance divergence: Service Canada / ESDC administrative guidance outside the packet; 3 guidance notes recorded where the encoding imports external regulatory or practice figures (ss. 46(3.1), 46(7), 66.1(1)).",
+        "provisions outside the closure: unencoded Part II sections (ss. 42, 43, 44(1)(b)-(h)/(2)-(5), 44.1-44.2, 46(5)/(9), 48(3)-(5), 51(1.1)-(3), 51.1-59.2, 60(1.1)-(1.3)/(2.1)-(12), 61-64, 65(1.1)-(3), 65.1, 66, 66.1(1.1)-(2), 67(3)/(3.2), 69-90.2), Part I / cpp-contributions (ss. 6-41), Part III (ss. 91-118 including ss. 113.1(14), 114(1)), s. 2(1)-(2), CPP Regulations (C.R.C., c. 385), and QPP/provincial agreements.",
+        "versions after the pinned date: not checked (pinned to C-8 lims:pit-date 2024-12-17, lims:lastAmendedDate 2024-12-17, lims:current-date 2026-10-19, consolidation 2026-10-20, snapshot 855cdfc)."
+      ]
+    }
+  ]
+}

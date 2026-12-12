@@ -31,8 +31,7 @@ item is recorded here with its landing.
   `clawback_family_any_aniS`, `clawback_family_spouse_dtc_any`, and
   `clawback_family_spouse_dtc_any_aniS` in
   `CaLaw/Rules/CanadaWorkersBenefitProperties.lean`.
-- **M2: candidate invariant generator.** Status: open for
-  claims. A tool that reads a block's typed formulas and emits
+- **M2: candidate invariant generator.** Status: claimed (issue #122). A tool that reads a block's typed formulas and emits
   the candidate property list for that block, in the property
   kinds stated in CaLaw/Rules/Properties.lean (Floor,
   Monotone, Antitone, Abuts, ClawbackBound, Exclusive, Band),

@@ -31,8 +31,8 @@ theorem boundary_ITA_218_3_2_0 : amountEq (evalExpr [("assessableDistribution", 
 theorem boundary_ITA_218_3_2_1 : amountEq (evalExpr [("assessableDistribution", ⟨100000, 1⟩)] (rule_ITA_218_3_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨15000, 1⟩ = true := by decide
 
 -- ITA-91-4 (91(4)): 2 cases
-theorem boundary_ITA_91_4_0 : amountEq (evalExpr [("unclaimedFat", ⟨0, 1⟩), ("rtf", ⟨0, 1⟩), ("incomeAmount", ⟨0, 1⟩), ("priorDeducted", ⟨0, 1⟩)] (rule_ITA_91_4.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_91_4_1 : amountEq (evalExpr [("unclaimedFat", ⟨100000, 1⟩), ("rtf", ⟨100000, 1⟩), ("incomeAmount", ⟨100000, 1⟩), ("priorDeducted", ⟨100000, 1⟩)] (rule_ITA_91_4.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_91_4_0 : amountEq (evalExpr [("fatNotPreviouslyDeductible", ⟨0, 1⟩), ("rtf", ⟨0, 1⟩), ("incomeAmount", ⟨0, 1⟩), ("priorDeductibleAmounts", ⟨0, 1⟩)] (rule_ITA_91_4.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_91_4_1 : amountEq (evalExpr [("fatNotPreviouslyDeductible", ⟨100000, 1⟩), ("rtf", ⟨100000, 1⟩), ("incomeAmount", ⟨100000, 1⟩), ("priorDeductibleAmounts", ⟨100000, 1⟩)] (rule_ITA_91_4.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-91-5 (91(5)): 2 cases
 theorem boundary_ITA_91_5_0 : amountEq (evalExpr [("taxableSurplusDividend", ⟨0, 1⟩), ("s113bDeduction", ⟨0, 1⟩), ("acbAdditions", ⟨0, 1⟩), ("acbDeductions", ⟨0, 1⟩)] (rule_ITA_91_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

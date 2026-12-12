@@ -164,7 +164,12 @@
   "defLinks": [
    "ITA-2-2",
    "ITA-248-CORP"
-  ]
+  ],
+  "corpCond": {
+   "not": {
+    "fact": "otherwiseProvided"
+   }
+  }
  },
  {
   "id": "ITA-123.1-SURTAX",
@@ -222,7 +227,35 @@
    "ITA-125-1A",
    "ITA-125-1B",
    "ITA-125-2"
-  ]
+  ],
+  "corpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "not": {
+          "fact": "investmentCorporationThroughoutYear"
+         }
+        },
+        {
+         "not": {
+          "fact": "nonResidentOwnedInvestmentCorporationThroughoutYear"
+         }
+        }
+       ]
+      },
+      {
+       "surtaxBranchMatches": true
+      }
+     ]
+    },
+    {
+     "surtaxWindowMatches": true
+    }
+   ]
+  }
  },
  {
   "id": "ITA-123.3",
@@ -916,7 +949,59 @@
    "ITA-125-7-SCI",
    "ITA-125-2",
    "ITA-125-1A"
-  ]
+  ],
+  "corpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "and": [
+              {
+               "and": [
+                {
+                 "fact": "firstCorporationIsCcpc"
+                },
+                {
+                 "fact": "secondCorporationIsCcpc"
+                }
+               ]
+              },
+              {
+               "fact": "secondHasSpecifiedCorporateIncomeDirectlyToFirst"
+              }
+             ]
+            },
+            {
+             "firstYearEndsInSecond": true
+            }
+           ]
+          },
+          {
+           "assignedWithinBusinessLimit": true
+          }
+         ]
+        },
+        {
+         "assignedDoesNotExceedAMinusB": true
+        }
+       ]
+      },
+      {
+       "fact": "prescribedFormFiledByFirstCorporation"
+      }
+     ]
+    },
+    {
+     "fact": "prescribedFormFiledBySecondCorporation"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-125-4",
@@ -1027,7 +1112,17 @@
   "defLinks": [
    "ITA-125-7-CCPC",
    "ITA-125-2"
-  ]
+  ],
+  "corpCond": {
+   "and": [
+    {
+     "fact": "isCcpc"
+    },
+    {
+     "daysInYearBelow": 357
+    }
+   ]
+  }
  },
  {
   "id": "ITA-125-5.1",
@@ -1584,7 +1679,45 @@
    "ITA-125-7-SPBL",
    "ITA-125-7-DM",
    "ITA-125-7-SPI"
-  ]
+  ],
+  "corpCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "and": [
+            {
+             "fact": "personIsMemberOfThePartnership"
+            },
+            {
+             "fact": "assigneeIsDesignatedMember"
+            }
+           ]
+          },
+          {
+           "fact": "personDescribedInDesignatedMemberParagraphB"
+          }
+         ]
+        },
+        {
+         "fiscalPeriodEndsInDesignatedMemberYear": true
+        }
+       ]
+      },
+      {
+       "fact": "prescribedFormFiledByDesignatedMember"
+      }
+     ]
+    },
+    {
+     "fact": "prescribedFormFiledByThePerson"
+    }
+   ]
+  }
  },
  {
   "id": "ITA-125-9",

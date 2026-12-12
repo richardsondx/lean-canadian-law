@@ -1,0 +1,3639 @@
+{
+  "block": "ita-ccb",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-4f99a600",
+  "statementHashNote": "docs/rules-blocks.json records stmt-4f99a600 (from claim issue 40); https://law.nshipyard.com/b/ita-ccb/agent.txt displays stmt-f59a2717.",
+  "layer": "second-reading",
+  "sameFamilyAsDrafter": true,
+  "drafterFamilyRecorded": "Google Gemini (Antigravity) — recorded in docs/rules-blocks.json notes for ita-ccb ('Writer and second reader: Google Gemini (Antigravity); no cross-family judge yet.')",
+  "layerNote": "Independent blind bilingual verification run by Google Gemini (Gemini 4 Hydrogen (High) runner + Gemini Pro escalation advisor) against EN and FR I-3.3.xml. Filed as layer 'second-reading' (same-family) because docs/rules-blocks.json records the drafter as Google Gemini (Antigravity); a non-Google-Gemini cross-family judge (Layer 4) is still required.",
+  "who": "independent blind bilingual lawyer agent (same-family second-reading; runner + isolated pro advisor on 7 borderline calls, EN and FR), Google Gemini",
+  "model": "google/gemini",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), lims:pit-date 2026-06-18, lims:lastAmendedDate 2026-06-18, lims:current-date 2026-10-29, src-data/laws-lois-xml, English and French",
+  "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+  "mechanical": [
+    "python3 tools/check_golden.py --committed-only: GOLDEN CHECK PASSED (committed-only)",
+    "python3 tools/check_counts.py: COUNTS CHECK PASSED",
+    "python3 tools/rules_ita-ccb.py: I-3.3 ita-ccb: 57 rules (45 definitions), 47 override edges (24 resolved inside the block, 23 marked unencoded), 24 combination theorems; all quote, override-words and section checks pass",
+    "lake env lean CaLaw/Rules/CanadaChildBenefit.lean: exits clean (20 golden theorems, 4 combo theorems, 24 edge theorems)",
+    "lake env lean CaLaw/Rules/CanadaChildBenefitProperties.lean: exits clean (26 full-range constructive property proofs)",
+    "lake env lean tests/boundary/BoundaryCanadaChildBenefit.lean: exits clean (81 boundary theorems over 27 formula rules)",
+    "grep for sorry and native_decide in CaLaw/ and Rules/: 0 matches"
+  ],
+  "accounting": {
+    "rules": 57,
+    "unaccounted": 63,
+    "varsFile": null,
+    "note": "No tools/accounting-vars-ita-ccb.json exists; tools/accounting.py ran directly against eng/acts/I-3.3.xml. All 63 items are mechanical false positives from shared-provision text (s. 122.61(1) chapeau/sub-descriptions and s. 122.62(5)-(7) para. (a)/(b) splits), internal carve-outs (s. 122.6 EI(g)), or external deeming cross-references (ss. 250(1), 122.61(1)).",
+    "flags": [
+      {
+        "rule": "ITA-122.6-EI",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'does not apply' in the provision text is not covered by any override edge's words: ...tion referred to in paragraph 122.6 eligible individual (f) does not apply in prescribed circumstances, (h) prescribed factors shall be cons...",
+        "adjudication": "false-positive (internal sub-clause carve-out (g) within same rule ITA-122.6-EI, carried in conditions)"
+      },
+      {
+        "rule": "ITA-122.6-EI",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ... the cohabiting spouse or commonlaw partner of a person who is deemed under subsection 250(1) to be resident in canada throughout the taxati...",
+        "adjudication": "false-positive (reference to third-party deeming under external s. 250(1), not enacted by s. 122.6)"
+      },
+      {
+        "rule": "ITA-122.6-SCP",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'does not apply' in the provision text is not covered by any override edge's words: ...d to in paragraph (f) of the definition eligible individual does not apply in respect of the qualified dependant, an individual who is one o...",
+        "adjudication": "false-positive (factual precondition referencing para. (g) of eligible individual, not enacted by SCP)"
+      },
+      {
+        "rule": "ITA-122.61-1",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'adjusted income' is used in the provision text but its definition (ITA-122.6-AI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'adjusted income', 'eligible individual', and 'qualified dependant' sit in sub-descriptions E/Q/N/O encoded by sibling rules linked via 1-A and 1-M)"
+      },
+      {
+        "rule": "ITA-122.61-1",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'eligible individual' is used in the provision text but its definition (ITA-122.6-EI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'adjusted income', 'eligible individual', and 'qualified dependant' sit in sub-descriptions E/Q/N/O encoded by sibling rules linked via 1-A and 1-M)"
+      },
+      {
+        "rule": "ITA-122.61-1",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'qualified dependant' is used in the provision text but its definition (ITA-122.6-QD) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'adjusted income', 'eligible individual', and 'qualified dependant' sit in sub-descriptions E/Q/N/O encoded by sibling rules linked via 1-A and 1-M)"
+      },
+      {
+        "rule": "ITA-122.61-1-A",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'adjusted income' is used in the provision text but its definition (ITA-122.6-AI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'eligible individual' is used in the provision text but its definition (ITA-122.6-EI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'qualified dependant' is used in the provision text but its definition (ITA-122.6-QD) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-E",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-E",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'adjusted income' is used in the provision text but its definition (ITA-122.6-AI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-E",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-LOW",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-LOW",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-LOW",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'eligible individual' is used in the provision text but its definition (ITA-122.6-EI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-LOW",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'qualified dependant' is used in the provision text but its definition (ITA-122.6-QD) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-MID-1",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-MID-1",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-MID-2",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-MID-2",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-MID-3",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-MID-3",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-MID-4",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-MID-4",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-HIGH-1",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-HIGH-1",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-HIGH-2",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-HIGH-2",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-HIGH-3",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-HIGH-3",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-HIGH-4",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-Q-HIGH-4",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-M",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-M",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'adjusted income' is used in the provision text but its definition (ITA-122.6-AI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-M",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-M",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'eligible individual' is used in the provision text but its definition (ITA-122.6-EI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-M",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'qualified dependant' is used in the provision text but its definition (ITA-122.6-QD) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-N",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-N",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'adjusted income' is used in the provision text but its definition (ITA-122.6-AI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-N",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-O-LOW",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-O-LOW",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-O-LOW",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'eligible individual' is used in the provision text but its definition (ITA-122.6-EI) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-O-LOW",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'qualified dependant' is used in the provision text but its definition (ITA-122.6-QD) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-O-1",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-O-1",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-O-2",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...ount of the person's liability under this part for the year is deemed to have arisen during a month in relation to which the year is the bas...",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.61-1-O-2",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.61(1) XML text: 'deemed' and 'base taxation year' sit in the chapeau ITA-122.61-1, and 'adjusted income'/'eligible individual'/'qualified dependant' sit in sibling sub-description rules)"
+      },
+      {
+        "rule": "ITA-122.62-5A",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ... first calendar month that begins after that event; and (b) subject to subsection (8), for the purpose of determining the amount deemed unde...",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-5A",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...nth, the eligible individual's adjusted income for the year is deemed to be equal to the eligible individual's income for the year....",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-5A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'adjusted income' is used in the provision text but its definition (ITA-122.6-AI) is not linked",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-5A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-6A",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ... first calendar month that begins after that event; and (b) subject to subsection (8), for the purpose of determining the amount deemed unde...",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-6A",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...nth, the eligible individual's adjusted income for the year is deemed to be equal to the eligible individual's income for the year....",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-6A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'adjusted income' is used in the provision text but its definition (ITA-122.6-AI) is not linked",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-6A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-7A",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ... first calendar month that begins after that event; and (b) subject to subsection (8), for the purpose of determining the amount deemed unde...",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-7A",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...taxation year in relation to that first month, the taxpayer is deemed to have been the eligible individual's cohabiting spouse or commonlaw ...",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.62-7A",
+        "field": "defLinks",
+        "check": "D1",
+        "evidence": "defined term 'base taxation year' is used in the provision text but its definition (ITA-122.6-BTY) is not linked",
+        "adjudication": "false-positive (shared s. 122.62(5)/(6)/(7) XML text: 'subject to subsection (8)', 'deemed', 'adjusted income', and 'base taxation year' sit in para. (b) rules 5B/6B/7B, not para. (a) notice duties)"
+      },
+      {
+        "rule": "ITA-122.63-3",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'subject to' in the provision text is not covered by any override edge's words: ...e liability under this part for a taxation year of a person subject to the agreement, that exceeds 101% of the total of such overpayments th...",
+        "adjudication": "false-positive ('person subject to the agreement' describes governed persons, not a statutory override)"
+      },
+      {
+        "rule": "ITA-122.63-3",
+        "field": "overrides",
+        "check": "T1",
+        "evidence": "trigger 'deemed' in the provision text is not covered by any override edge's words: ...e total of such overpayments that would have otherwise been deemed to have arisen under subsection 122.61(1), the excess shall be reimbursed...",
+        "adjudication": "false-positive (cross-reference to overpayments deemed under s. 122.61(1), not enacted by s. 122.63(3))"
+      }
+    ]
+  },
+  "comparators": {
+    "formulaRules": 27,
+    "unaccounted": 2,
+    "flags": [
+      {
+        "rule": "ITA-122.63-3",
+        "check": "en/C3",
+        "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the en provision text",
+        "adjudication": "false-positive: EN text ('where ... exceeds 101% of the total ..., the excess shall be reimbursed') legally requires a zero floor (`excess`), even without the fixed phrase 'the amount, if any, determined by the formula'."
+      },
+      {
+        "rule": "ITA-122.63-3",
+        "check": "fr/C3",
+        "evidence": "the formula's top operation is excess (floored at zero) but no floor words were found in the fr provision text",
+        "adjudication": "false-positive: FR text ('la fraction du total ... qui dépasse ... le montant représentant 101 % du total') legally requires a zero floor (`excess`), even without 'la somme positive obtenue par la formule'."
+      }
+    ]
+  },
+  "summary": {
+    "rulesTotal": 57,
+    "rulesAllOk": 50,
+    "fieldsTotal": 456,
+    "countsByVerdict": {
+      "ok": 449,
+      "wrong": 0,
+      "missing": 1,
+      "contestable": 6
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 56,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 54,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 3
+      },
+      "overrides": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 54,
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 2
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 53,
+      "diverge-shared-meaning": 3,
+      "diverge-escalate": 1
+    },
+    "gapCallsTotal": 20,
+    "escalationsTotal": 2
+  },
+  "escalations": [
+    {
+      "rule": "ITA-122.61-1-A / ITA-122.61-1-M",
+      "question": "Should ss. 122.61(1) sub-formulas A = E − Q and M = N − O be encoded as bare subtraction `sub` (relying on `defLinks` to `ITA-257`) or as `excess` (embedding the `s. 257` zero floor directly in the executable `Expr`)?",
+      "readingA": {
+        "label": "Single-provision literalism (encoded)",
+        "basis": "A is the amount determined by the formula E − Q",
+        "detail": "s. 122.61(1) prints bare `E − Q` and `N – O` without 'the amount, if any' / 'éventuel', and s. 257 is encoded as `ITA-257` and linked in `defLinks`."
+      },
+      "readingB": {
+        "label": "Whole-Act executable semantics (`excess`)",
+        "basis": "if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil.",
+        "detail": "Under docs/rule-shape.md, `formula` is an executable `Expr`; under s. 257, A and M can never be negative (`excess(valE, valQ)`, `excess(valN, valO)`), whereas evaluating `rule_ITA_122_61_1_A` or `rule_ITA_122_61_1_M` directly returns negative values when Q > E or O > N."
+      },
+      "whatTurnsOnIt": "Whether evaluating the rule's own `formula` in isolation gives the legally valid non-negative component value (and prevents negative M from reducing positive A in `(A + M)/12` without an external wrapper)."
+    },
+    {
+      "rule": "ITA-122.6-EI",
+      "question": "Under paragraph (e)(ii) of 'eligible individual' in s. 122.6, do holders of a temporary resident permit (TRP) who are not otherwise 'temporary residents' under IRPA qualify after 18 months of Canadian residence?",
+      "readingA": {
+        "label": "Narrower English literal text (temporary resident only)",
+        "basis": "is a temporary resident within the meaning of the Immigration and Refugee Protection Act, who was resident in Canada throughout the 18 month period preceding that time",
+        "detail": "EN names only 'a temporary resident' under IRPA."
+      },
+      "readingB": {
+        "label": "Broader French explicit text (temporary resident or TRP holder)",
+        "basis": "résident temporaire ou titulaire d’un permis de séjour temporaire visés par la Loi sur l’immigration et la protection des réfugiés ayant résidé au Canada durant la période de 18 mois précédant ce moment",
+        "detail": "FR expressly lists both 'résident temporaire' and 'titulaire d’un permis de séjour temporaire'; resolving the shared meaning under R. v. Daoust requires IRPA statutory definitions outside this block."
+      },
+      "whatTurnsOnIt": "Eligibility for CCB of individuals residing in Canada for 18 months on a temporary resident permit."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-122.6-AI",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.6 under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.6.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links ITA-122.6-COHAB, ITA-122.61-3, ITA-122.61-3.1, and ITA-122.62-7B (which deems cohabiting-spouse status for adjusted income under ss. 122.61(1)/(1.2)), yet omits ITA-122.62-5B and ITA-122.62-6B, which directly deem 'adjusted income for the year' to equal the eligible individual's income upon death or separation of a cohabiting spouse/partner (Error Pattern 17).",
+          "anchor": "the eligible individual’s adjusted income for the year is deemed to be equal to the eligible individual’s income for the year"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part I income computation and excluded inclusions/deductions (ITA ss. 3, 20(1)(ww), 40(3.21), 56(1)(q.1), 56(6), 60(y)/(z), 79); note ss. 3 and 56(6) exist in dependency block ita-income-basics",
+          "where": "Income Tax Act ss. 3, 20(1)(ww), 40(3.21), 56(1)(q.1), 56(6), 60(y), 60(z), 79",
+          "limits": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.6-BTY",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.6 under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.6.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.6-COHAB",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.6 under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.6.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Act-wide definitions of 'spouse' and 'common-law partner' (and 'living separate and apart' case law)",
+          "where": "Income Tax Act s. 248(1) and case law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.6-EI",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "In para. (e)(ii), EN requires a 'temporary resident within the meaning of the Immigration and Refugee Protection Act' (18-month residence), whereas FR explicitly adds temporary resident permit holders ('résident temporaire ou titulaire d’un permis de séjour temporaire visés par la Loi sur l’immigration et la protection des réfugiés'). Under R. v. Daoust, the narrower EN text yields one reading and the broader FR text yields another; resolving which governs requires IRPA definitions outside this block (escalated). Also in para. (f), EN uses 'female parent' while FR uses 'mère'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.6 under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.6.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (4) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Exempt entities (ss. 149(1)(a)-(b)), deemed resident (s. 250(1)), IRPA status definitions (ss. 2(1) PR, TR/TRP, protected person), Immigration Act Humanitarian Designated Classes Regulations, Indian Act status, CSA Act s. 2 Indigenous governing body, and Income Tax Regulations (prescribed circumstances under (g) and care-and-upbringing factors under (h))",
+          "where": "ITA ss. 149(1)(a)-(b), 250(1); IRPA; Indian Act; CSA Act; Income Tax Regulations",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.6-QD",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.6 under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.6.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (1) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Eligible dependant deduction under s. 118(1) para. (a) of B and special allowance payable under the Children's Special Allowances Act",
+          "where": "ITA s. 118(1) and Children's Special Allowances Act",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.6-ROI",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.6 under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.6.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Excluded return provisions (ss. 70(2), 104(23), 128(2)(e), 150(4)) and prescribed form/information",
+          "where": "ITA ss. 70(2), 104(23), 128(2)(e), 150(4) and CRA prescribed forms",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.6-SCP",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.6 under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.6.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (4) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed care-and-upbringing factors (para. (c)) and interpretation of 'approximately equal basis' (para. (b)(ii))",
+          "where": "Income Tax Regulations (Reg. 6302) and case law",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-252-1-CHILD",
+      "provision": "252(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN s. 252(1)(e) reads 'a spouse or common-law partner of a child of the taxpayer', whereas FR s. 252(1)e) still reads 'le conjoint d’un enfant du contribuable' (omitting 'ou conjoint de fait' even though s. 252(1)c) uses 'époux ou conjoint de fait'). Shared meaning under ITA s. 248(1) includes a spouse or common-law partner."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 252(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 252(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Act-wide definitions of 'spouse' and 'common-law partner' and meaning of 'legal parent' / 'custody and control'",
+          "where": "ITA s. 248(1) and family/tax case law",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-252-2A-PARENT",
+      "provision": "252(2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 252(2)(a) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 252(2)(a).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (1) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-257",
+      "provision": "257",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN opens with 'Except as specifically otherwise provided', whereas FR opens with 'Sauf disposition contraire' (omitting 'specifically'). Shared meaning is that an algebraic formula negative result is deemed nil unless another provision provides otherwise."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 257 under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 257.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-A",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Encodes bare subtraction sub(valE, valQ) matching the literal text of s. 122.61(1) ('E − Q', without 'the amount, if any') and links ITA-257 in defLinks, statement, and conditions. However, formula is an executable Expr, and read together with s. 257, A can never be negative (excess(valE, valQ)); evaluating rule_ITA_122_61_1_A directly returns a negative rational when valQ > valE unless composed externally with s. 257.",
+          "anchor": "if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (11) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-E",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (5) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-LOW",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (5) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-MID-1",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-MID-2",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-MID-3",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-MID-4",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-HIGH-1",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-HIGH-2",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-HIGH-3",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-HIGH-4",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-M",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Encodes bare subtraction sub(valN, valO) matching the literal text of s. 122.61(1) ('N – O', without 'the amount, if any') and links ITA-257. However, evaluated directly as an executable Expr, N − O returns a negative value when valO > valN (e.g., -$310 at $160,000 adjusted income with 1 disabled dependant), whereas under s. 257 M is deemed nil (excess(valN, valO)) before summing into (A + M)/12.",
+          "anchor": "if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (5) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-N",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (5) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Disability tax credit eligibility under s. 118.3",
+          "where": "ITA s. 118.3 (ita-non-refundable-credits)",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.61-1-O-LOW",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (5) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-O-1",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (8) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-O-2",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (8) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1.01",
+      "provision": "122.61(1.01)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1.01) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1.01).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (3) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1.1",
+      "provision": "122.61(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1.1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1.1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (4) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1.2-LOW",
+      "provision": "122.61(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1.2) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1.2).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (3) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Directly links ITA-122.62-5B and ITA-122.62-6B (which deem adjusted income for s. 122.61(1) or (1.2)) and reaches ITA-122.62-7B transitively through ITA-122.6-AI and ITA-122.61-1, yet omits a direct defLink to ITA-122.62-7B even though s. 122.62(7)(b) expressly applies to 'subsection 122.61(1) or (1.2)' and ITA-122.62-7B links this rule in return.",
+          "anchor": "for the purpose of determining the amount deemed under subsection 122.61(1) or (1.2) to be an overpayment"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1.2-HIGH",
+      "provision": "122.61(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(1.2) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(1.2).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (3) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Directly links ITA-122.62-5B and ITA-122.62-6B (which deem adjusted income for s. 122.61(1) or (1.2)) and reaches ITA-122.62-7B transitively through ITA-122.6-AI and ITA-122.61-1, yet omits a direct defLink to ITA-122.62-7B even though s. 122.62(7)(b) expressly applies to 'subsection 122.61(1) or (1.2)' and ITA-122.62-7B links this rule in return.",
+          "anchor": "for the purpose of determining the amount deemed under subsection 122.61(1) or (1.2) to be an overpayment"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-2",
+      "provision": "122.61(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(2) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(2).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed alternative small-payment threshold and summing over variable remaining months (prose formula)",
+          "where": "Income Tax Regulations and Expr language limits",
+          "limits": [
+            "formula",
+            "amounts",
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.61-3",
+      "provision": "122.61(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(3) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(3).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-3.1",
+      "provision": "122.61(3.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(3.1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(3.1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Child care expense deduction under s. 63 (in ita-income-basics) and bankruptcy taxation year rule under s. 128(2)",
+          "where": "ITA ss. 63, 128(2)",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.61-4",
+      "provision": "122.61(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' matches the normative character of s. 122.61(4) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'any creditor, person, or the Crown' accurately identifies the norm-bearer for s. 122.61(4).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (4) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (4) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Displaced external insolvency, discounting, Crown set-off, and family garnishment statutes",
+          "where": "Bankruptcy and Insolvency Act, Tax Rebate Discounting Act, Financial Administration Act, Family Orders and Agreements Enforcement Assistance Act",
+          "limits": [
+            "overrides"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.61-5",
+      "provision": "122.61(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(5) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(5).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (3) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "CPI definition (s. 117.1(4)), prescribed adjustment manner under (5)(b)(ii), and variable-denominator division / rounding (carried in cpiFactor)",
+          "where": "ITA s. 117.1(4) and Income Tax Regulations",
+          "limits": [
+            "formula",
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.61-6",
+      "provision": "122.61(6)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN refers to 'the description of F in subsection (1)', whereas FR specifies 'l’élément F de la troisième formule figurant au paragraphe (1)' (referring to the pre-2016 three-formula structure). Shared meaning is the historical NCB supplement description F (now repealed/absent in both versions)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(6) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(6).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Encodes 185 + priorAmt, reusing the variable name 'priorAmt' that ITA-122.61-5 defines as the prior year's unrounded amount before CPI indexation. By contrast, s. 122.61(6)(a) adds $185 to 'the amount otherwise determined under subsection (5) for those months' (the current-year indexed amount), and (6)(b) adds $185 to s. 122.61(5) applied to the para. (a) amount.",
+          "anchor": "is to be replaced with the amount that is the total of $185 and the amount otherwise determined under subsection (5) for those months"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-6.1",
+      "provision": "122.61(6.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(6.1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(6.1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-7",
+      "provision": "122.61(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.61(7) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.61(7).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Nearest-dollar rounding operator absent from Expr (prose formula)",
+          "where": "CaLaw.Rules.Expr",
+          "limits": [
+            "formula"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.62-1",
+      "provision": "122.62(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'applicationGate' matches the normative character of s. 122.62(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed notice form and prescribed information",
+          "where": "CRA prescribed form",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.62-2",
+      "provision": "122.62(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' matches the normative character of s. 122.62(2) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Minister' accurately identifies the norm-bearer for s. 122.62(2).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-3",
+      "provision": "122.62(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'exemption' matches the normative character of s. 122.62(3) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a person who is an eligible individual at the beginning of 1993' accurately identifies the norm-bearer for s. 122.62(3).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "1992 'eligible child' definition in s. 122.2(2) subpara. (a)(i)",
+          "where": "ITA s. 122.2(2) (historical)",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.62-4",
+      "provision": "122.62(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the normative character of s. 122.62(4) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'a person who ceases to be an eligible individual' accurately identifies the norm-bearer for s. 122.62(4).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-5A",
+      "provision": "122.62(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the normative character of s. 122.62(5) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'an eligible individual' accurately identifies the norm-bearer for s. 122.62(5).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (3) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed notification form",
+          "where": "CRA prescribed form",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.62-5B",
+      "provision": "122.62(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.62(5) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(5).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (8) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-6A",
+      "provision": "122.62(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the normative character of s. 122.62(6) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'an eligible individual' accurately identifies the norm-bearer for s. 122.62(6).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed notification form",
+          "where": "CRA prescribed form",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.62-6B",
+      "provision": "122.62(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.62(6) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(6).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (7) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-7A",
+      "provision": "122.62(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the normative character of s. 122.62(7) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'an eligible individual' accurately identifies the norm-bearer for s. 122.62(7).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed notification form",
+          "where": "CRA prescribed form",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.62-7B",
+      "provision": "122.62(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.62(7) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(7).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (6) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-8",
+      "provision": "122.62(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'applicationGate' matches the normative character of s. 122.62(8) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(8).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (3) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (0) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-9",
+      "provision": "122.62(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.62(9) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(9).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (1) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-10",
+      "provision": "122.62(10)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.62(10) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(10).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (2) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (3) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-11",
+      "provision": "122.62(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.62(11) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(11).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (3) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-12",
+      "provision": "122.62(12)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' matches the normative character of s. 122.62(12) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' accurately identifies the norm-bearer for s. 122.62(12).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (1) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Disability tax credit deductibility under s. 118.3",
+          "where": "ITA s. 118.3 (ita-non-refundable-credits)",
+          "limits": [
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.63-1",
+      "provision": "122.63(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' matches the normative character of s. 122.63(1) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Minister of Finance' accurately identifies the norm-bearer for s. 122.63(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantitative rule amounts missing or misstated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule (non-computational or uses operators outside Expr such as variable-month sum or rounding, noted in statement).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (1) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (2) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Federal-provincial CCB restructuring agreement schedules",
+          "where": "Bilateral federal-provincial agreements outside statute book",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ]
+    },
+    {
+      "rule": "ITA-122.63-2",
+      "provision": "122.63(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the normative character of s. 122.63(2) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Attributes the duty to 'the Minister of Finance', which is defensible because s. 122.63(1) authorizes the Minister of Finance to enter into the agreement. However, s. 122.63(2) itself never names the Minister; its grammatical subject is 'The amounts determined under the description of E in subsection 122.61(1) ... because of any agreement entered into with a province', an objective constraint on the bilateral agreement terms rather than a unilateral Ministerial act.",
+          "anchor": "The amounts determined under the description of E in subsection 122.61(1) for a base taxation year because of any agreement entered into with a province and referred to in subsection (1) shall be based on"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula matches the statutory arithmetic, rates, thresholds, and comparators in EN and FR (verified by comparators.py and boundary.py).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (4) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.63-3",
+      "provision": "122.63(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "English and French official XML texts agree in operative legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' matches the normative character of s. 122.63(3) under docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the government of the province' accurately identifies the norm-bearer for s. 122.63(3).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Operative statement accurately reflects both English and French text and marks external/scope gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions capture the statutory triggers, carve-outs, and temporal scope in EN and FR.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match every quantitative threshold, rate, age limit, day/month count, or rounding unit in EN and FR.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed Expr formula `excess(provTotal, 101/100 * fedTotal)` matches EN ('where ... exceeds 101% ..., the excess') and FR ('qui dépasse ... 101 %'); comparators.py C3 flags are mechanical false positives.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Override edges (0) match the provision's override/deeming words and direction in EN and FR.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Definition links (1) accurately trace the defined terms and deeming provisions used by this rule.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

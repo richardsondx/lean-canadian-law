@@ -40,12 +40,12 @@
     "section": "44",
     "kind": "duty",
     "actor": "the Minister",
-    "statement": "Part II disability benefit entitlements: subject to Part II, (b) a disability pension shall be paid to a contributor under age 65 to whom no retirement pension is payable, who is disabled and meets (i) the minimum qualifying period (MQP), (ii) the late-application pathway, or (iii) the s. 55/55.1 credit-split savings pathway; (e) a disabled contributor's child's benefit shall be paid to each child of a disabled contributor (s. 42(1), named gap) meeting (i) MQP, (ii) late-application, or (iii) s. 55/55.1 credit-split pathway; and (h) a post-retirement disability benefit shall be paid to a disabled retirement-pension beneficiary under age 65 meeting (i) the s. 44(4) MQP ending after 2018, (ii) late-application, or (iii) s. 55/55.1 credit-split pathway. Paras. (a), (c), (d), (f), (g) and ss. 55/55.1 belong to sibling blocks (partial coverage; prose conditions marked debt).",
+    "statement": "Part II disability benefit entitlements: subject to Part II, (b) a disability pension shall be paid to a contributor under age 65 to whom no retirement pension is payable, who is disabled and meets (i) the minimum qualifying period (MQP), (ii) the late-application test (disability pension would have been payable at the deemed disability date under CPP-42-2 had the application for a disability pension been received earlier), or (iii) the s. 55/55.1 credit-split savings test (disability pension would have been payable at that deemed disability date had the s. 55 or 55.1 division of unadjusted pensionable earnings not occurred); (e) a disabled contributor's child's benefit shall be paid to each child of a disabled contributor (s. 42(1), named gap) meeting (i) MQP, (ii) the late-application test (either disability benefit named in (e) — a disability pension or post-retirement disability benefit — would have been payable at the deemed disability date under CPP-42-2 had the applicable application been received earlier), or (iii) the s. 55/55.1 credit-split savings test (either such disability benefit would have been payable at that deemed disability date had the s. 55 or 55.1 earnings division not occurred); and (h) a post-retirement disability benefit shall be paid to a disabled retirement-pension beneficiary under age 65 meeting (i) the s. 44(4) MQP ending after 2018, (ii) the late-application test (post-retirement disability benefit would have been payable at the deemed disability date under CPP-42-2 had the application for a post-retirement disability benefit been received earlier), or (iii) the s. 55/55.1 credit-split savings test (post-retirement disability benefit would have been payable at that deemed disability date had the s. 55 or 55.1 earnings division not occurred). Paras. (a), (c), (d), (f), (g) and ss. 55/55.1 belong to sibling blocks (partial coverage; prose conditions marked debt).",
     "conditions": [
       "Subject to Part II (including application and approval under s. 60(1), cpp-retirement)",
-      "For (b): contributor is under age 65, no retirement pension is payable, disabled under s. 42(2), and satisfies (i) MQP, (ii) late-application, or (iii) s. 55/55.1 credit-split pathway",
-      "For (e): child of a disabled contributor satisfying (i) MQP, (ii) late-application, or (iii) s. 55/55.1 pathway",
-      "For (h): beneficiary of a retirement pension under age 65, disabled under s. 42(2), satisfying (i) s. 44(4) MQP ending after 2018, (ii) late-application, or (iii) s. 55/55.1 pathway"
+      "For (b): contributor is under age 65, no retirement pension is payable, disabled under s. 42(2), and satisfies (i) MQP, (ii) late-application hypothetical test (disability pension would have been payable at the CPP-42-2 deemed disability date had the application been received earlier), or (iii) s. 55/55.1 credit-split hypothetical test (disability pension would have been payable at that deemed disability date had the s. 55 or 55.1 division of unadjusted pensionable earnings not occurred)",
+      "For (e): child of a disabled contributor satisfying (i) MQP, (ii) late-application hypothetical test (either disability benefit named in (e) would have been payable at the CPP-42-2 deemed disability date had the applicable application been received earlier), or (iii) s. 55/55.1 credit-split hypothetical test (either such disability benefit would have been payable at that deemed disability date had the s. 55 or 55.1 earnings division not occurred)",
+      "For (h): beneficiary of a retirement pension under age 65, disabled under s. 42(2), satisfying (i) s. 44(4) MQP ending after 2018, (ii) late-application hypothetical test (post-retirement disability benefit would have been payable at the CPP-42-2 deemed disability date had the application been received earlier), or (iii) s. 55/55.1 credit-split hypothetical test (post-retirement disability benefit would have been payable at that deemed disability date had the s. 55 or 55.1 earnings division not occurred)"
     ],
     "overrides": [
       {
@@ -479,7 +479,10 @@
     "defLinks": [
       "CPP-42-2",
       "CPP-56-5"
-    ]
+    ],
+    "benefitCond": {
+      "deemedDisabledYearAtLeast": 1998
+    }
   },
   {
     "id": "CPP-56-5",
@@ -487,7 +490,7 @@
     "section": "56",
     "kind": "definition",
     "actor": "the Act",
-    "statement": "Disability contributory period (for s. 56(4)): starts the later of Jan 1, 1966 and age 18, ends with the month determined disabled under s. 44(1)(b), excluding prior disability months (para. (c)) and post-1977 child-rearing months (para. (d), partial coverage).",
+    "statement": "Disability contributory period (for s. 56(4)): starts the later of Jan 1, 1966 and age 18, ends with the month determined disabled under s. 44(1)(b), excluding prior disability months (para. (c)) and, for benefits payable for any month after December 1977, family-allowance child-rearing months in low-earnings years (para. (d), partial coverage).",
     "conditions": [],
     "overrides": [],
     "quote": "For the purposes of subsection (4), the contributory period of a contributor is the period (a) commencing January 1, 1966 or when he reaches eighteen years of age, whichever is the later, and (b) ending with the month in which he is determined to have become disabled for the purpose of paragraph 44(1)(b),",
@@ -574,7 +577,31 @@
     ],
     "defLinks": [
       "CPP-59-1"
-    ]
+    ],
+    "benefitCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "isChildOfContributor"
+            },
+            {
+              "and": [
+                {
+                  "ageAtLeast": 18
+                },
+                {
+                  "ageBelow": 25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "fact": "inPartTimeAttendanceAtSchoolOrUniversity"
+        }
+      ]
+    }
   },
   {
     "id": "CPP-59p2",
@@ -652,7 +679,10 @@
     ],
     "defLinks": [
       "CPP-42-2"
-    ]
+    ],
+    "benefitCond": {
+      "fact": "disabilityPensionPaymentApproved"
+    }
   },
   {
     "id": "CPP-70-1",
@@ -704,7 +734,17 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "and": [
+        {
+          "fact": "disabilityPensionCeasedByReachingAge65"
+        },
+        {
+          "ageAtLeast": 65
+        }
+      ]
+    }
   },
   {
     "id": "CPP-70-3",
@@ -729,7 +769,19 @@
     "quote": "A person who commences to receive a retirement pension under this Act or under a provincial pension plan is thereafter ineligible to apply or re-apply, at any time, for a disability pension under this Act, except as provided in section 66.1 or in a substantially similar provision of a provincial pension plan, as the case may be.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "and": [
+        {
+          "fact": "commencedReceivingRetirementPensionCppOrProvincial"
+        },
+        {
+          "not": {
+            "fact": "section66_1OrSimilarProvincialCancellationApplies"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "CPP-70p01",
@@ -778,7 +830,10 @@
     ],
     "defLinks": [
       "CPP-42-2"
-    ]
+    ],
+    "benefitCond": {
+      "fact": "postRetirementDisabilityBenefitPaymentApproved"
+    }
   },
   {
     "id": "CPP-70p02",
@@ -863,7 +918,10 @@
     "quote": "A request by a person for reinstatement of a disability pension or a post-retirement disability benefit shall be made to the Minister in accordance with the regulations.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "fact": "requestsReinstatementUnder70_1"
+    }
   },
   {
     "id": "CPP-74-1",
@@ -879,7 +937,24 @@
     "quote": "An application for a disabled contributor’s child’s benefit or orphan’s benefit may be made on behalf of a disabled contributor’s child or orphan by the child or orphan or by any other person or agency to whom the benefit would, if the application were approved, be payable under this Part.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "and": [
+        {
+          "fact": "applicationOnBehalfOfDisabledContributorsChild"
+        },
+        {
+          "or": [
+            {
+              "fact": "applicantIsDisabledContributorsChild"
+            },
+            {
+              "fact": "applicantIsPersonOrAgencyToWhomChildBenefitWouldBePayable"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "CPP-74-2",
@@ -909,7 +984,10 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "fact": "disabledContributorsChildBenefitPaymentApproved"
+    }
   },
   {
     "id": "CPP-75-1",
@@ -931,7 +1009,17 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "benefitCond": {
+      "and": [
+        {
+          "fact": "disabledContributorsChildBenefitPayable"
+        },
+        {
+          "ageBelow": 18
+        }
+      ]
+    }
   },
   {
     "id": "CPP-76-1",

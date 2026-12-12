@@ -40,7 +40,8 @@ def rule_RF_123_BUSINESS : Rule :=
     quote := "business includes a profession, calling, trade, manufacture or undertaking of any kind whatever, whether the activity or undertaking is engaged in for profit, and any activity engaged in on a regular or continuous basis that involves the supply of property by way of lease, licence or similar arrangement, but does not include an office or employment;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SUPPLY", "RF-123-PROPERTY"] }
+    defLinks := ["RF-123-SUPPLY", "RF-123-PROPERTY"],
+    etaRfCond := some (.and (.or (.fact .isProfessionCallingTradeManufactureOrUndertaking) (.fact .isRegularOrContinuousLeaseLicenceActivity)) (.not (.fact .isOfficeOrEmployment))) }
 
 def rule_RF_123_CAPITAL_PROPERTY : Rule :=
   { id := "RF-123-CAPITAL-PROPERTY",
@@ -54,7 +55,8 @@ def rule_RF_123_CAPITAL_PROPERTY : Rule :=
     quote := "capital property , in respect of a person, means property that is, or would be if the person were a taxpayer under the Income Tax Act , capital property of the person within the meaning of that Act, other than property described in Class 12, 14, 14.1 or 44 of Schedule II to the Income Tax Regulations ;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-PROPERTY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-PROPERTY"],
+    etaRfCond := some (.and (.fact .isOrWouldBeItaCapitalProperty) (.not (.fact .isItaRegSchIIClass12_14_14_1Or44))) }
 
 def rule_RF_123_COMMERCIAL_ACTIVITY : Rule :=
   { id := "RF-123-COMMERCIAL-ACTIVITY",
@@ -68,7 +70,8 @@ def rule_RF_123_COMMERCIAL_ACTIVITY : Rule :=
     quote := "commercial activity of a person means (a) a business carried on by the person (other than a business carried on without a reasonable expectation of profit by an individual, a personal trust or a partnership, all of the members of which are individuals), except to the extent to which the business involves the making of exempt supplies by the person,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-BUSINESS", "RF-123-INDIVIDUAL", "RF-123-EXEMPT-SUPPLY", "RF-123-SUPPLY", "RF-123-REAL-PROPERTY", "RF-123-PROPERTY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-BUSINESS", "RF-123-INDIVIDUAL", "RF-123-EXEMPT-SUPPLY", "RF-123-SUPPLY", "RF-123-REAL-PROPERTY", "RF-123-PROPERTY"],
+    etaRfCond := some (.or (.or (.and (.and (.fact .isBusinessCarriedOnByPerson) (.not (.fact .isNoReopByIndividualPersonalTrustOrAllIndivPartnership))) (.not (.fact .involvesMakingExemptSupplies))) (.and (.and (.fact .isAdventureOrConcernInNatureOfTrade) (.not (.fact .isNoReopByIndividualPersonalTrustOrAllIndivPartnership))) (.not (.fact .involvesMakingExemptSupplies)))) (.and (.fact .isSupplyOfPersonsRealProperty) (.not (.fact .isExemptSupply)))) }
 
 def rule_RF_123_CONSIDERATION : Rule :=
   { id := "RF-123-CONSIDERATION",
@@ -110,7 +113,8 @@ def rule_RF_123_EMISSION_ALLOWANCE : Rule :=
     quote := "emission allowance means (a) an allowance, credit or similar instrument (other than a prescribed allowance, credit or instrument) that (i) is issued or created by, or on behalf of,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PRESCRIBED", "RF-123-PROPERTY", "RF-123-GOVERNMENT"] }
+    defLinks := ["RF-123-PRESCRIBED", "RF-123-PROPERTY", "RF-123-GOVERNMENT"],
+    etaRfCond := some (.or (.and (.and (.and (.and (.fact .isAllowanceCreditOrSimilarInstrument) (.not (.fact .isPrescribedAllowanceCreditOrInstrument))) (.fact .issuedOrCreatedByRegulatorOrBodyOrAgency)) (.or (.fact .usableUnderRegulatorGhgScheme) (.fact .usableUnderPrescribedGhgScheme))) (.fact .representsSpecificCo2eQuantity)) (.fact .isPrescribedEmissionAllowanceProperty)) }
 
 def rule_RF_123_EXEMPT_SUPPLY : Rule :=
   { id := "RF-123-EXEMPT-SUPPLY",
@@ -138,7 +142,8 @@ def rule_RF_123_IMPROVEMENT : Rule :=
     quote := "improvement , in respect of property of a person, means any property or service supplied to, or goods imported by, the person for the purpose of improving the property,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PROPERTY", "RF-123-PERSON", "RF-123-SERVICE", "RF-123-SUPPLY", "RF-123-CONSIDERATION", "RF-123-CAPITAL-PROPERTY", "RF-123-IMPORT"] }
+    defLinks := ["RF-123-PROPERTY", "RF-123-PERSON", "RF-123-SERVICE", "RF-123-SUPPLY", "RF-123-CONSIDERATION", "RF-123-CAPITAL-PROPERTY", "RF-123-IMPORT"],
+    etaRfCond := some (.and (.fact .isPropertyOrServiceSuppliedOrGoodsImportedToImproveProperty) (.fact .considerationOrValueIncludedInItaCostOrAcb)) }
 
 def rule_RF_123_INDIVIDUAL : Rule :=
   { id := "RF-123-INDIVIDUAL",
@@ -180,7 +185,8 @@ def rule_RF_123_MONTH : Rule :=
     quote := "month means a period beginning on a particular day in a calendar month and ending on (a) the day immediately before the day in the next calendar month that has the same calendar number as the particular day, or (b) where the next calendar month does not have a day that has the same calendar number as the particular day, the last day of that next calendar month;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaRfCond := some (.and (.fact .periodBeginsOnDayInCalendarMonth) (.or (.and (.fact .nextCalendarMonthHasSameCalendarDay) (.fact .endsDayBeforeSameCalendarDayNextMonth)) (.and (.not (.fact .nextCalendarMonthHasSameCalendarDay)) (.fact .endsLastDayOfNextCalendarMonth)))) }
 
 def rule_RF_123_MUNICIPALITY : Rule :=
   { id := "RF-123-MUNICIPALITY",
@@ -222,7 +228,8 @@ def rule_RF_123_PARTICIPATING_PROV : Rule :=
     quote := "participating province means (a) a province or area referred to in Schedule VIII, but does not include the Nova Scotia offshore area or the Newfoundland offshore area except to the extent that offshore activities are carried on in that area, and (b) if there is a sales tax harmonization agreement with the government of a province relating to the new harmonized value-added tax system and the province is a prescribed province, that province;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PROVINCE", "RF-123-PRESCRIBED", "RF-123-GOVERNMENT"] }
+    defLinks := ["RF-123-PROVINCE", "RF-123-PRESCRIBED", "RF-123-GOVERNMENT"],
+    etaRfCond := some (.or (.and (.fact .isProvinceOrAreaInScheduleVIII) (.or (.not (.fact .isNsOrNlOffshoreArea)) (.fact .offshoreActivitiesCarriedOnInArea))) (.and (.fact .isPrescribedHarmonizedProvince) (.fact .hasSalesTaxHarmonizationAgreement))) }
 
 def rule_RF_123_PE : Rule :=
   { id := "RF-123-PE",
@@ -236,7 +243,8 @@ def rule_RF_123_PE : Rule :=
     quote := "permanent establishment , in respect of a particular person, means (a) a fixed place of business of the particular person, including (i) a place of management, a branch, an office, a factory or a workshop,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-BUSINESS", "RF-123-SUPPLY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-BUSINESS", "RF-123-SUPPLY"],
+    etaRfCond := some (.or (.and (.fact .isFixedPlaceOfBusinessOfPerson) (.fact .personMakesSuppliesThroughPlace)) (.and (.and (.and (.fact .isFixedPlaceOfBusinessOfAnotherPerson) (.not (.fact .otherPersonIsIndependentBrokerOrAgentInOrdinaryCourse))) (.fact .otherPersonActsInCanadaOnBehalfOfPerson)) (.fact .personMakesSuppliesThroughOtherInOrdinaryCourse))) }
 
 def rule_RF_123_PERSON : Rule :=
   { id := "RF-123-PERSON",
@@ -306,7 +314,8 @@ def rule_RF_123_PROPERTY : Rule :=
     quote := "property means any property, whether real or personal, movable or immovable, tangible or intangible, corporeal or incorporeal, and includes a right or interest of any kind, a share and a chose in action, but does not include money;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MONEY"] }
+    defLinks := ["RF-123-MONEY"],
+    etaRfCond := some (.and (.fact .isRealPersonalTangibleIntangibleRightShareOrChoseInAction) (.not (.fact .isMoney))) }
 
 def rule_RF_123_PROVINCE : Rule :=
   { id := "RF-123-PROVINCE",
@@ -350,7 +359,8 @@ def rule_RF_123_RECIPIENT : Rule :=
     quote := "recipient of a supply of property or a service means (a) where consideration for the supply is payable under an agreement for the supply, the person who is liable under the agreement to pay that consideration,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-SERVICE", "RF-123-CONSIDERATION", "RF-123-PERSON", "RF-123-SALE"] }
+    defLinks := ["RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-SERVICE", "RF-123-CONSIDERATION", "RF-123-PERSON", "RF-123-SALE"],
+    etaRfCond := some (.or (.or (.and (.fact .considerationPayableUnderAgreement) (.fact .personLiableUnderAgreementToPay)) (.and (.and (.not (.fact .considerationPayableUnderAgreement)) (.fact .considerationPayableOtherwise)) (.fact .personLiableOtherwiseToPay))) (.and (.and (.not (.fact .considerationPayableUnderAgreement)) (.not (.fact .considerationPayableOtherwise))) (.fact .personReceivingDeliveryPossessionOrService))) }
 
 def rule_RF_123_REGISTRANT : Rule :=
   { id := "RF-123-REGISTRANT",
@@ -392,7 +402,8 @@ def rule_RF_123_RES_COMPLEX : Rule :=
     quote := "residential complex means (a) that part of a building in which one or more residential units are located, together with",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-INDIVIDUAL", "RF-123-PROPERTY", "RF-123-REAL-PROPERTY", "RF-123-SALE", "RF-123-SUPPLY"] }
+    defLinks := ["RF-123-INDIVIDUAL", "RF-123-PROPERTY", "RF-123-REAL-PROPERTY", "RF-123-SALE", "RF-123-SUPPLY"],
+    etaRfCond := some (.and (.or (.or (.or (.or (.fact .isBuildingPartWithResidentialUnits) (.fact .isSeparateParcelResidentialUnit)) (.fact .isIndividualOwnedPrimaryResidenceBuilding)) (.fact .isMobileHome)) (.fact .isFloatingHome)) (.not (.and (.and (.and (.fact .isHotelMotelInnBoardingOrLodgingPremises) (.not (.fact .isIndividualOwnedPrimaryResidenceBuilding))) (.fact .substantiallyAllLeasesProvideShortTermPossession)) (.daysLt 60)))) }
 
 def rule_RF_123_SALE : Rule :=
   { id := "RF-123-SALE",
@@ -420,7 +431,8 @@ def rule_RF_123_SERVICE : Rule :=
     quote := "service means anything other than (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PROPERTY", "RF-123-SUPPLY", "RF-123-PERSON", "RF-123-MONEY", "RF-123-EMPLOYEE"] }
+    defLinks := ["RF-123-PROPERTY", "RF-123-SUPPLY", "RF-123-PERSON", "RF-123-MONEY", "RF-123-EMPLOYEE"],
+    etaRfCond := some (.and (.and (.not (.fact .isProperty)) (.not (.fact .isMoney))) (.not (.fact .isEmployeeSupplyToEmployerInOfficeOrEmployment))) }
 
 def rule_RF_123_SMALL_SUPPLIER : Rule :=
   { id := "RF-123-SMALL-SUPPLIER",
@@ -534,7 +546,8 @@ def rule_RF_123_CHARITY : Rule :=
     quote := "charity means a registered charity or registered Canadian amateur athletic association within the meaning assigned to those expressions by subsection 248(1) of the Income Tax Act , but does not include a public institution;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PUBLIC-INSTITUTION"] }
+    defLinks := ["RF-123-PUBLIC-INSTITUTION"],
+    etaRfCond := some (.and (.or (.fact .isItaRegisteredCharity) (.fact .isItaRegisteredCaaa)) (.not (.fact .isPublicInstitution))) }
 
 def rule_RF_123_CREDIT_NOTE : Rule :=
   { id := "RF-123-CREDIT-NOTE",
@@ -618,7 +631,8 @@ def rule_RF_123_FINANCIAL_SERVICE : Rule :=
     quote := "financial service means (a) the exchange, payment, issue, receipt or transfer of money, whether effected by the exchange of currency, by crediting or debiting accounts or otherwise,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MONEY", "RF-123-AMOUNT", "RF-123-SERVICE", "RF-123-SUPPLY", "RF-123-TAXABLE-SUPPLY", "RF-123-PRESCRIBED", "RF-123-CONSIDERATION", "RF-123-PERSON"] }
+    defLinks := ["RF-123-MONEY", "RF-123-AMOUNT", "RF-123-SERVICE", "RF-123-SUPPLY", "RF-123-TAXABLE-SUPPLY", "RF-123-PRESCRIBED", "RF-123-CONSIDERATION", "RF-123-PERSON"],
+    etaRfCond := some (.and (.fact .isListedFinancialActivityParasAToM) (.not (.fact .isExcludedFinancialActivityParasNToT))) }
 
 def rule_RF_123_FISCAL_MONTH : Rule :=
   { id := "RF-123-FISCAL-MONTH",
@@ -660,7 +674,8 @@ def rule_RF_123_FISCAL_YEAR : Rule :=
     quote := "fiscal year of a person means (a) if section 244.1 applies to the person, the period determined under that section,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-TAXATION-YEAR"] }
+    defLinks := ["RF-123-PERSON", "RF-123-TAXATION-YEAR"],
+    etaRfCond := some (.or (.or (.and (.fact .s244_1Applies) (.fact .periodDeterminedUnderS244_1)) (.and (.and (.not (.fact .s244_1Applies)) (.fact .s244ElectionInEffect)) (.fact .periodIsS244ElectedPeriod))) (.and (.and (.not (.fact .s244_1Applies)) (.not (.fact .s244ElectionInEffect))) (.fact .periodIsTaxationYear))) }
 
 def rule_RF_123_GAME_OF_CHANCE : Rule :=
   { id := "RF-123-GAME-OF-CHANCE",
@@ -730,7 +745,8 @@ def rule_RF_123_MONEY : Rule :=
     quote := "money includes any currency, cheque, promissory note, letter of credit, draft, traveller’s cheque, bill of exchange, postal note, money order, postal remittance and other similar instrument, whether Canadian or foreign,",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    etaRfCond := some (.and (.fact .isCurrencyOrNegotiablePaymentInstrument) (.not (.fact .isCurrencyFmvExceedsFaceValueOrNumismatic))) }
 
 def rule_RF_123_PUBLIC_INSTITUTION : Rule :=
   { id := "RF-123-PUBLIC-INSTITUTION",
@@ -786,7 +802,8 @@ def rule_RF_123_TAXATION_YEAR : Rule :=
     quote := "taxation year of a person means (a) where the person is a taxpayer, within the meaning of that term in the Income Tax Act",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-BUSINESS"] }
+    defLinks := ["RF-123-PERSON", "RF-123-BUSINESS"],
+    etaRfCond := some (.or (.or (.and (.and (.fact .isItaTaxpayer) (.not (.fact .isUnincPersonExemptUnderItaS149_1))) (.fact .periodIsItaTaxationYear)) (.and (.fact .isItaS249_1_1biiPartnership) (.fact .periodIsPartnershipFiscalPeriod))) (.and (.not (.fact .isItaTaxpayerOrS249PartnershipBranch)) (.fact .periodIsHypotheticalNonProfCorpTaxYear))) }
 
 def rule_RF_123_TAXI_BUSINESS : Rule :=
   { id := "RF-123-TAXI-BUSINESS",
@@ -800,7 +817,8 @@ def rule_RF_123_TAXI_BUSINESS : Rule :=
     quote := "taxi business means (a) a business carried on in Canada of transporting passengers by taxi or other similar vehicle for fares that are regulated under the laws of Canada or a province,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-BUSINESS", "RF-123-PROVINCE", "RF-123-PERSON", "RF-123-MUNICIPALITY", "RF-123-TAXABLE-SUPPLY", "RF-123-SERVICE", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-BUSINESS", "RF-123-PROVINCE", "RF-123-PERSON", "RF-123-MUNICIPALITY", "RF-123-TAXABLE-SUPPLY", "RF-123-SERVICE", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.or (.fact .isRegulatedTaxiPassengerTransportBusinessInCanada) (.and (.and (.and (.fact .isPlatformArrangedAutomobilePassengerTransportInCanada) (.not (.fact .isNonTaxableSupplyPartOfPlatformBusiness))) (.not (.fact .isSightseeingOrSchoolTransportOperation))) (.not (.fact .isPrescribedExcludedTaxiBusinessOrActivity)))) }
 
 def rule_RF_148_1 : Rule :=
   { id := "RF-148-1",
@@ -814,7 +832,8 @@ def rule_RF_148_1 : Rule :=
     quote := "For the purposes of this Part, a person is a small supplier throughout a particular calendar quarter and the first month immediately following the particular calendar quarter if",
     formula := some (Expr.add (Expr.lit ⟨30000, 1⟩) (Expr.var "prizes")),
     amounts := [("small_supplier_general_dollars", ⟨30000, 1⟩), ("small_supplier_lookback_quarters", ⟨4, 1⟩), ("small_supplier_grace_months", ⟨1, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-CALENDAR-QUARTER", "RF-123-MONTH", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-148-4", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-CAPITAL-PROPERTY", "RF-123-GAME-OF-CHANCE", "RF-123-MONEY", "RF-123-PROPERTY", "RF-123-SERVICE"] }
+    defLinks := ["RF-123-PERSON", "RF-123-CALENDAR-QUARTER", "RF-123-MONTH", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-148-4", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-CAPITAL-PROPERTY", "RF-123-GAME-OF-CHANCE", "RF-123-MONEY", "RF-123-PROPERTY", "RF-123-SERVICE"],
+    etaRfCond := some (.and (.and (.not (.fact .isPublicServiceBody)) (.fact .testingFourPrecedingCalendarQuarters)) (.consLePlusPrizes 30000)) }
 
 def rule_RF_148_1_PSB : Rule :=
   { id := "RF-148-1-PSB",
@@ -828,7 +847,8 @@ def rule_RF_148_1_PSB : Rule :=
     quote := "$30,000 or, where the person is a public service body, $50,000, and",
     formula := some (Expr.add (Expr.lit ⟨50000, 1⟩) (Expr.var "prizes")),
     amounts := [("small_supplier_psb_dollars", ⟨50000, 1⟩), ("small_supplier_lookback_quarters", ⟨4, 1⟩), ("small_supplier_grace_months", ⟨1, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-PSB", "RF-123-CALENDAR-QUARTER", "RF-123-MONTH", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-148-4", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-CAPITAL-PROPERTY", "RF-123-GAME-OF-CHANCE", "RF-123-MONEY", "RF-123-PROPERTY", "RF-123-SERVICE"] }
+    defLinks := ["RF-123-PERSON", "RF-123-PSB", "RF-123-CALENDAR-QUARTER", "RF-123-MONTH", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-148-4", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-CAPITAL-PROPERTY", "RF-123-GAME-OF-CHANCE", "RF-123-MONEY", "RF-123-PROPERTY", "RF-123-SERVICE"],
+    etaRfCond := some (.and (.and (.fact .isPublicServiceBody) (.fact .testingFourPrecedingCalendarQuarters)) (.consLePlusPrizes 50000)) }
 
 def rule_RF_148_2 : Rule :=
   { id := "RF-148-2",
@@ -844,7 +864,8 @@ def rule_RF_148_2 : Rule :=
     quote := "Notwithstanding subsection (1), where at any time in a calendar quarter",
     formula := some (Expr.add (Expr.lit ⟨30000, 1⟩) (Expr.var "prizes")),
     amounts := [("small_supplier_general_dollars", ⟨30000, 1⟩)],
-    defLinks := ["RF-123-CALENDAR-QUARTER", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-123-PERSON", "RF-148-4", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-CAPITAL-PROPERTY", "RF-123-GAME-OF-CHANCE", "RF-123-MONEY", "RF-123-PROPERTY", "RF-123-SERVICE"] }
+    defLinks := ["RF-123-CALENDAR-QUARTER", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-123-PERSON", "RF-148-4", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-CAPITAL-PROPERTY", "RF-123-GAME-OF-CHANCE", "RF-123-MONEY", "RF-123-PROPERTY", "RF-123-SERVICE"],
+    etaRfCond := some (.and (.and (.not (.fact .isPublicServiceBody)) (.fact .testingSingleCalendarQuarter)) (.consGtPlusPrizes 30000)) }
 
 def rule_RF_148_2_PSB : Rule :=
   { id := "RF-148-2-PSB",
@@ -860,7 +881,8 @@ def rule_RF_148_2_PSB : Rule :=
     quote := "the person is not a small supplier throughout the period beginning immediately before that time and ending on the last day of the calendar quarter.",
     formula := some (Expr.add (Expr.lit ⟨50000, 1⟩) (Expr.var "prizes")),
     amounts := [("small_supplier_psb_dollars", ⟨50000, 1⟩)],
-    defLinks := ["RF-123-CALENDAR-QUARTER", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-123-PERSON", "RF-123-PSB", "RF-148-4", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-CAPITAL-PROPERTY", "RF-123-GAME-OF-CHANCE", "RF-123-MONEY", "RF-123-PROPERTY", "RF-123-SERVICE"] }
+    defLinks := ["RF-123-CALENDAR-QUARTER", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-123-PERSON", "RF-123-PSB", "RF-148-4", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-CAPITAL-PROPERTY", "RF-123-GAME-OF-CHANCE", "RF-123-MONEY", "RF-123-PROPERTY", "RF-123-SERVICE"],
+    etaRfCond := some (.and (.and (.fact .isPublicServiceBody) (.fact .testingSingleCalendarQuarter)) (.consGtPlusPrizes 50000)) }
 
 def rule_RF_148_3 : Rule :=
   { id := "RF-148-3",
@@ -877,7 +899,8 @@ def rule_RF_148_3 : Rule :=
     quote := "This section does not apply to (a) a person registered under Subdivision E of Division II; or (b) a non-resident person that makes a supply in Canada of admissions in respect of a place of amusement, a seminar, an activity or an event and whose only business carried on in Canada is the making of such supplies.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-NON-RESIDENT", "RF-123-SUPPLY", "RF-123-PLACE-OF-AMUSEMENT", "RF-123-BUSINESS"] }
+    defLinks := ["RF-123-PERSON", "RF-123-NON-RESIDENT", "RF-123-SUPPLY", "RF-123-PLACE-OF-AMUSEMENT", "RF-123-BUSINESS"],
+    etaRfCond := some (.or (.fact .isRegisteredUnderSubdivEDivII) (.and (.and (.fact .isNonResident) (.fact .makesSupplyInCanadaOfAdmissions)) (.fact .onlyBusinessInCanadaIsAdmissionsSupplies))) }
 
 def rule_RF_148_4 : Rule :=
   { id := "RF-148-4",
@@ -905,7 +928,8 @@ def rule_RF_148_1_1 : Rule :=
     quote := "In this section, gross revenue of a person for a fiscal year of the person means the amount, if any, by which",
     formula := some (Expr.excess (Expr.add (Expr.add (Expr.add (Expr.add (Expr.var "gifts") (Expr.var "grants")) (Expr.var "itaRevenue")) (Expr.var "capitalGains")) (Expr.var "otherRevenue")) (Expr.var "capitalLosses")),
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-FISCAL-YEAR", "RF-123-AMOUNT", "RF-123-PROVINCE", "RF-123-MONEY", "RF-123-GOVERNMENT", "RF-123-MUNICIPALITY", "RF-123-PROPERTY", "RF-123-BUSINESS"] }
+    defLinks := ["RF-123-PERSON", "RF-123-FISCAL-YEAR", "RF-123-AMOUNT", "RF-123-PROVINCE", "RF-123-MONEY", "RF-123-GOVERNMENT", "RF-123-MUNICIPALITY", "RF-123-PROPERTY", "RF-123-BUSINESS"],
+    etaRfCond := some (.and (.and (.fact .revenueRecognizedUnderAccountingMethodOrItaForYear) (.not (.fact .amountPreviouslyIncludedInPrecedingFiscalYear))) (.not (.fact .isExcludedTaxDutyOrFeeRefundRebateOrCredit))) }
 
 def rule_RF_148_1_2 : Rule :=
   { id := "RF-148.1-2",
@@ -919,7 +943,8 @@ def rule_RF_148_1_2 : Rule :=
     quote := "For the purposes of this Part, a person that is a charity or a public institution at any time in a particular fiscal year of the person is a small supplier throughout the particular fiscal year if",
     formula := none,
     amounts := [("charity_gross_revenue_threshold_dollars", ⟨250000, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-CHARITY", "RF-123-PUBLIC-INSTITUTION", "RF-123-FISCAL-YEAR", "RF-148.1-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-CHARITY", "RF-123-PUBLIC-INSTITUTION", "RF-123-FISCAL-YEAR", "RF-148.1-1"],
+    etaRfCond := some (.and (.or (.fact .isCharityInFiscalYear) (.fact .isPublicInstitutionInFiscalYear)) (.or (.or (.fact .isFirstFiscalYear) (.prevYr1GrossRevLe 250000)) (.and (.not (.fact .isSecondFiscalYear)) (.prevYr2GrossRevLe 250000)))) }
 
 def rule_RF_225_1 : Rule :=
   { id := "RF-225-1",
@@ -935,7 +960,8 @@ def rule_RF_225_1 : Rule :=
     quote := "Subject to this Subdivision, the net tax for a particular reporting period of a person is the positive or negative amount determined by the formula A - B",
     formula := some (Expr.sub (Expr.add (Expr.var "taxCollectibleOrCollected") (Expr.var "netTaxAdditions")) (Expr.add (Expr.var "itcClaimed") (Expr.var "netTaxDeductions"))),
     amounts := [],
-    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-AMOUNT", "RF-123-TAX"] }
+    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-AMOUNT", "RF-123-TAX"],
+    etaRfCond := some (.and (.fact .computingNetTaxForReportingPeriod) (.not (.fact .overriddenBySpecializedSubdivBNetTaxRegime))) }
 
 def rule_RF_225_2 : Rule :=
   { id := "RF-225-2",
@@ -967,7 +993,8 @@ def rule_RF_225_3 : Rule :=
     quote := "An amount shall not be included in the total for B in the formula set out in subsection (1) for a particular reporting period of a person to the extent that the amount was claimed or included as an input tax credit or deduction in determining the net tax for a preceding reporting period of the person unless",
     formula := none,
     amounts := [("itc_error_report_before_expiry_months", ⟨3, 1⟩)],
-    defLinks := ["RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-MINISTER", "RF-123-MONTH", "RF-123-ASSESSMENT", "RF-225-1"] }
+    defLinks := ["RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-MINISTER", "RF-123-MONTH", "RF-123-ASSESSMENT", "RF-225-1"],
+    etaRfCond := some (.and (.fact .amountPreviouslyClaimedOrIncludedInPrecedingPeriod) (.not (.and (.fact .priorDisentitlementSolelyForS169_4BeforeFiling) (.or (.not (.fact .claimingInReturnWithoutMinisterialDisallowance)) (.and (.fact .reportedPriorErrorInWritingAtOrBeforeFiling) (.or (.fact .reportedAtLeast3MonthsBeforeS298_1Expiry) (.fact .paidAmountAndInterestAtOrBeforeFiling))))))) }
 
 def rule_RF_225_3_1 : Rule :=
   { id := "RF-225-3.1",
@@ -999,7 +1026,8 @@ def rule_RF_225_4A_i : Rule :=
     quote := "(i) if the input tax credit is in respect of property or a service supplied to the person by a supplier who did not, before the end of the particular reporting period, charge the tax in respect of the supply that became payable during the particular reporting period and the person pays that tax after the end of the particular reporting period and before the input tax credit is claimed,",
     formula := none,
     amounts := [("itc_limit_specified_person_years", ⟨2, 1⟩), ("itc_limit_general_years", ⟨4, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-225-4.1", "RF-123-PROPERTY", "RF-123-SERVICE", "RF-123-SUPPLIER", "RF-123-TAX", "RF-123-SUPPLY", "RF-123-FISCAL-YEAR"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-225-4.1", "RF-123-PROPERTY", "RF-123-SERVICE", "RF-123-SUPPLIER", "RF-123-TAX", "RF-123-SUPPLY", "RF-123-FISCAL-YEAR"],
+    etaRfCond := some (.and (.and (.and (.and (.fact .isSpecifiedPersonInPeriod) (.fact .supplierDidNotChargeTaxBeforeEndOfPeriod)) (.fact .personPaidTaxAfterPeriodEndAndBeforeClaim)) (.not (.fact .s225_4cApplies))) (.not (.fact .claimedOnOrBeforeEarlierOf2YrAfterChargeFyAnd4YrAfterPeriod))) }
 
 def rule_RF_225_4A_ii : Rule :=
   { id := "RF-225-4A-ii",
@@ -1015,7 +1043,8 @@ def rule_RF_225_4A_ii : Rule :=
     quote := "(ii) if the input tax credit was claimed in a return under this Division filed, on or before the day on or before which the return under this Division is required to be filed for the last reporting period of the person that ends within two years after the end of the person’s fiscal year that includes the particular reporting period, by another person who was not entitled to claim it and the person has paid the tax payable in respect of the acquisition or importation of the property or service,",
     formula := none,
     amounts := [("itc_limit_specified_person_years", ⟨2, 1⟩), ("itc_limit_general_years", ⟨4, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-225-4.1", "RF-123-FISCAL-YEAR", "RF-123-TAX", "RF-123-IMPORT", "RF-123-PROPERTY", "RF-123-SERVICE"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-225-4.1", "RF-123-FISCAL-YEAR", "RF-123-TAX", "RF-123-IMPORT", "RF-123-PROPERTY", "RF-123-SERVICE"],
+    etaRfCond := some (.and (.and (.and (.and (.fact .isSpecifiedPersonInPeriod) (.fact .itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson)) (.fact .personPaidTaxPayableOnAcquisitionOrImportation)) (.not (.fact .s225_4cApplies))) (.not (.fact .claimedOnOrBefore4YrReturnDueDate))) }
 
 def rule_RF_225_4A_iii : Rule :=
   { id := "RF-225-4A-iii",
@@ -1031,7 +1060,8 @@ def rule_RF_225_4A_iii : Rule :=
     quote := "(iii) in any other case, the day on or before which the return under this Division is required to be filed for the last reporting period of the person that ends within two years after the end of the person’s fiscal year that includes the particular reporting period;",
     formula := none,
     amounts := [("itc_limit_specified_person_years", ⟨2, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-225-4.1", "RF-123-FISCAL-YEAR"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-225-4.1", "RF-123-FISCAL-YEAR"],
+    etaRfCond := some (.and (.and (.and (.fact .isSpecifiedPersonInPeriod) (.not (.fact .s225_4aiOr4aiiApplies))) (.not (.fact .s225_4cApplies))) (.not (.fact .claimedOnOrBefore2YrAfterFyReturnDueDate))) }
 
 def rule_RF_225_4B : Rule :=
   { id := "RF-225-4B",
@@ -1047,7 +1077,8 @@ def rule_RF_225_4B : Rule :=
     quote := "(b) where the person is not a specified person during the particular reporting period, the day on or before which the return under this Division is required to be filed for the last reporting period of the person that ends within four years after the end of the particular reporting period; or",
     formula := none,
     amounts := [("itc_limit_general_years", ⟨4, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-225-4.1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-225-4.1"],
+    etaRfCond := some (.and (.and (.not (.fact .isSpecifiedPersonInPeriod)) (.not (.fact .s225_4cApplies))) (.not (.fact .claimedOnOrBefore4YrReturnDueDate))) }
 
 def rule_RF_225_4C : Rule :=
   { id := "RF-225-4C",
@@ -1063,7 +1094,8 @@ def rule_RF_225_4C : Rule :=
     quote := "(c) where (i) the input tax credit is in respect of property or a service supplied to the person by a supplier who did not, before the end of the last reporting period of the person that ends within four years after the end of the particular reporting period, charge the tax in respect of the supply that became payable during the particular reporting period and the supplier discloses in writing to the person that the Minister has assessed the supplier for that tax,",
     formula := none,
     amounts := [("itc_limit_general_years", ⟨4, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-123-PROPERTY", "RF-123-SERVICE", "RF-123-SUPPLIER", "RF-123-TAX", "RF-123-SUPPLY", "RF-123-MINISTER", "RF-123-ASSESSMENT"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-123-PROPERTY", "RF-123-SERVICE", "RF-123-SUPPLIER", "RF-123-TAX", "RF-123-SUPPLY", "RF-123-MINISTER", "RF-123-ASSESSMENT"],
+    etaRfCond := some (.and (.and (.and (.fact .supplierDidNotChargeTaxBeforeEndOf4YrWindow) (.fact .supplierDisclosedInWritingMinisterAssessedSupplier)) (.fact .personPaidTaxAfter4YrWindowAndBeforeClaim)) (.not (.fact .claimedOnOrBeforeDueDateOfPaymentPeriodReturn))) }
 
 def rule_RF_225_4_1 : Rule :=
   { id := "RF-225-4.1",
@@ -1077,7 +1109,8 @@ def rule_RF_225_4_1 : Rule :=
     quote := "For the purposes of subsection (4), a person is a specified person during a reporting period of the person if",
     formula := none,
     amounts := [("specified_person_threshold_dollars", ⟨6000000, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-123-LFI", "RF-249-1", "RF-123-FISCAL-YEAR", "RF-123-CHARITY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-TAXABLE-SUPPLY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-123-LFI", "RF-249-1", "RF-123-FISCAL-YEAR", "RF-123-CHARITY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-TAXABLE-SUPPLY"],
+    etaRfCond := some (.or (.fact .isLfiS149_1aItoX) (.and (.and (.and (.currThresholdGt 6000000) (.prevThresholdGt 6000000)) (.not (.fact .isCharityInPeriod))) (.not (.fact .substantiallyAllNonFinServSuppliesTaxableInEitherPrev2Fy)))) }
 
 def rule_RF_225_5 : Rule :=
   { id := "RF-225-5",
@@ -1109,7 +1142,8 @@ def rule_RF_225_6A : Rule :=
     quote := "(a) the total of all input tax credits claimed, and all amounts deducted, in a return filed after the appointment for a reporting period of the registrant ending before the appointment shall not exceed the total of",
     formula := some (Expr.add (Expr.var "preItcNetTax") (Expr.add (Expr.var "priorPeriodAmountsRequiredToBeRemitted") (Expr.var "priorPeriodPenaltyInterestInstalmentRepayment"))),
     amounts := [],
-    defLinks := ["RF-123-REGISTRANT", "RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-123-TAX", "RF-123-REAL-PROPERTY", "RF-225-1"] }
+    defLinks := ["RF-123-REGISTRANT", "RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-123-TAX", "RF-123-REAL-PROPERTY", "RF-225-1"],
+    etaRfCond := some (.and (.and (.fact .biaTrusteeAppointedForBankruptRegistrant) (.fact .returnFiledAfterAppointmentForPreAppointmentPeriod)) (.not (.fact .allPreAppointmentReturnsFiledAndAmountsRemittedOnOrBeforeFiling))) }
 
 def rule_RF_225_6B : Rule :=
   { id := "RF-225-6B",
@@ -1125,7 +1159,8 @@ def rule_RF_225_6B : Rule :=
     quote := "(b) an input tax credit, or an amount that may be deducted in determining net tax, for a reporting period of the registrant ending before the appointment shall not be claimed or deducted in a return for a reporting period of the registrant ending after the appointment,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-REGISTRANT", "RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-123-TAX", "RF-123-REAL-PROPERTY", "RF-225-1"] }
+    defLinks := ["RF-123-REGISTRANT", "RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-123-TAX", "RF-123-REAL-PROPERTY", "RF-225-1"],
+    etaRfCond := some (.and (.and (.fact .biaTrusteeAppointedForBankruptRegistrant) (.fact .preAppointmentItcOrDeductionClaimedInPostAppointmentPeriodReturn)) (.not (.fact .allPreAppointmentReturnsFiledAndAmountsRemittedOnOrBeforeFiling))) }
 
 def rule_RF_228_1 : Rule :=
   { id := "RF-228-1",
@@ -1159,7 +1194,8 @@ def rule_RF_228_2 : Rule :=
     quote := "Where the net tax for a reporting period of a person is a positive amount, the person shall, except where subsection (2.1) or (2.3) applies in respect of the reporting period, remit that amount to the Receiver General,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-AMOUNT", "RF-123-INDIVIDUAL", "RF-225-1"] }
+    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-AMOUNT", "RF-123-INDIVIDUAL", "RF-225-1"],
+    etaRfCond := some (.and (.and (.and (.fact .netTaxIsPositive) (.not (.fact .s228_2_1Applies))) (.not (.fact .s228_2_3Applies))) (.or (.and (.fact .isS238_1aiiJune15Individual) (.fact .remitDeadlineIsApril30FollowingYear)) (.and (.not (.fact .isS238_1aiiJune15Individual)) (.fact .remitDeadlineIsReturnDueDate)))) }
 
 def rule_RF_228_2_1A_INT : Rule :=
   { id := "RF-228-2.1A-INT",
@@ -1176,7 +1212,8 @@ def rule_RF_228_2_1A_INT : Rule :=
     quote := "the amount (in this Part referred to as the “interim net tax”) that would be the net tax of the person for the reporting period if the description of C in the formula in subsection 225.2(2) were read as",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PARTICIPATING-PROV", "RF-123-TAXATION-YEAR", "RF-123-PRESCRIBED", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PARTICIPATING-PROV", "RF-123-TAXATION-YEAR", "RF-123-PRESCRIBED", "RF-225-1"],
+    etaRfCond := some (.and (.fact .isSlfiRequiredToFileS238_2_1InterimReturn) (.not (.fact .s228_2_2FirstFyModificationApplies))) }
 
 def rule_RF_228_2_1A : Rule :=
   { id := "RF-228-2.1A",
@@ -1192,7 +1229,8 @@ def rule_RF_228_2_1A : Rule :=
     quote := "(a) subject to subsection (2.2), the person shall calculate in the interim return the amount (in this Part referred to as the “interim net tax”) that would be the net tax of the person for the reporting period",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-228-2.1A-INT", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-228-2.1A-INT", "RF-225-1"],
+    etaRfCond := some (.fact .isSlfiRequiredToFileS238_2_1InterimReturn) }
 
 def rule_RF_228_2_1B : Rule :=
   { id := "RF-228-2.1B",
@@ -1206,7 +1244,8 @@ def rule_RF_228_2_1B : Rule :=
     quote := "(b) where the interim net tax for the reporting period is a positive amount, the person shall pay that amount, on account of the person’s net tax for the reporting period that the person is required to remit under paragraph (2.3)(b), to the Receiver General on or before the day on or before which that interim return is required to be filed.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-228-2.1A-INT", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-228-2.1A-INT", "RF-225-1"],
+    etaRfCond := some (.and (.fact .isSlfiRequiredToFileS238_2_1InterimReturn) (.fact .interimNetTaxIsPositive)) }
 
 def rule_RF_228_2_2 : Rule :=
   { id := "RF-228-2.2",
@@ -1223,7 +1262,8 @@ def rule_RF_228_2_2 : Rule :=
     quote := "For the purposes of paragraph (2.1)(a), where a person becomes a selected listed financial institution during a reporting period of the person that ends in a fiscal year of the person that begins on or after April 1, 1997, the interim net tax for each reporting period in the fiscal year is",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-AMOUNT", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PARTICIPATING-PROV", "RF-123-PRESCRIBED", "RF-228-2.1A-INT", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-AMOUNT", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PARTICIPATING-PROV", "RF-123-PRESCRIBED", "RF-228-2.1A-INT", "RF-225-1"],
+    etaRfCond := some (.and (.fact .becomesSlfiDuringPeriodEndingInFiscalYear) (.yyyymmGe 199704)) }
 
 def rule_RF_228_2_3A : Rule :=
   { id := "RF-228-2.3A",
@@ -1237,7 +1277,8 @@ def rule_RF_228_2_3A : Rule :=
     quote := "(a) the person shall calculate in the final return the net tax of the person for the reporting period;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-225-1"],
+    etaRfCond := some (.fact .isSlfiRequiredToFileS238_2_1FinalReturn) }
 
 def rule_RF_228_2_3B : Rule :=
   { id := "RF-228-2.3B",
@@ -1251,7 +1292,8 @@ def rule_RF_228_2_3B : Rule :=
     quote := "(b) where the net tax of the person for the reporting period is a positive amount, the person shall remit that amount to the Receiver General on or before the day on or before which the final return for the reporting period is required to be filed;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-225-1"],
+    etaRfCond := some (.and (.fact .isSlfiRequiredToFileS238_2_1FinalReturn) (.fact .netTaxIsPositive)) }
 
 def rule_RF_228_2_3C : Rule :=
   { id := "RF-228-2.3C",
@@ -1265,7 +1307,8 @@ def rule_RF_228_2_3C : Rule :=
     quote := "(c) the person shall report in the final return the positive amount, if any, that the person paid on account of the person’s net tax for the period under subsection (2.1) or the negative amount, if any, that the person claimed in the interim return for the period as an interim net tax refund for the period under subsection (2.4); and",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-AMOUNT", "RF-228-2.1A-INT", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-AMOUNT", "RF-228-2.1A-INT", "RF-225-1"],
+    etaRfCond := some (.fact .isSlfiRequiredToFileS238_2_1FinalReturn) }
 
 def rule_RF_228_2_3D_i : Rule :=
   { id := "RF-228-2.3D-i",
@@ -1281,7 +1324,8 @@ def rule_RF_228_2_3D_i : Rule :=
     quote := "(i) if the interim net tax refund exceeds the amount that would be the net tax refund for the period payable to the person under subsection (3) if the person had not claimed that interim net tax refund, the person shall pay an amount equal to the excess to the Receiver General on or before the day on or before which the final return for the reporting period is required to be filed, and",
     formula := some (Expr.excess (Expr.var "absInterimNetTaxRefund") (Expr.var "absNegativeNetTax")),
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-225-1"],
+    etaRfCond := some (.and (.and (.fact .isSlfiRequiredToFileS238_2_1FinalReturn) (.fact .claimedS228_2_4InterimNetTaxRefund)) (.fact .interimRefundExceedsCounterfactualS228_3Refund)) }
 
 def rule_RF_228_2_3D_ii : Rule :=
   { id := "RF-228-2.3D-ii",
@@ -1295,7 +1339,8 @@ def rule_RF_228_2_3D_ii : Rule :=
     quote := "(ii) if the person’s net tax for the period is a positive amount, the person shall pay an amount equal to the interim net tax refund to the Receiver General on or before the day on or before which the final return for the reporting period is required to be filed.",
     formula := some (Expr.var "absInterimNetTaxRefund"),
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-225-1"],
+    etaRfCond := some (.and (.and (.fact .isSlfiRequiredToFileS238_2_1FinalReturn) (.fact .claimedS228_2_4InterimNetTaxRefund)) (.fact .netTaxIsPositive)) }
 
 def rule_RF_228_2_4 : Rule :=
   { id := "RF-228-2.4",
@@ -1309,7 +1354,8 @@ def rule_RF_228_2_4 : Rule :=
     quote := "Where the amount determined in accordance with paragraph (2.1)(a) for a reporting period of a person who is a selected listed financial institution is a negative amount, the person may claim that amount, in the interim return for that reporting period filed before the day on or before which the final return for the period is required to be filed, as an interim net tax refund for the period payable to the person by the Minister.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-SLFI", "RF-123-MINISTER", "RF-228-2.1A-INT"] }
+    defLinks := ["RF-123-AMOUNT", "RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-SLFI", "RF-123-MINISTER", "RF-228-2.1A-INT"],
+    etaRfCond := some (.and (.and (.fact .isSlfiRequiredToFileS238_2_1InterimReturn) (.fact .interimNetTaxIsNegative)) (.fact .interimReturnFiledBeforeFinalReturnDueDate)) }
 
 def rule_RF_228_3A : Rule :=
   { id := "RF-228-3A",
@@ -1323,7 +1369,8 @@ def rule_RF_228_3A : Rule :=
     quote := "(a) where the person is a selected listed financial institution that is required to file a final return for the reporting period under subsection 238(2.1), the person may claim, in the final return for that reporting period as a net tax refund for the period payable to the person by the Minister, the amount, if any, determined by the formula A - B",
     formula := some (Expr.excess (Expr.var "absNegativeNetTax") (Expr.var "absInterimNetTaxRefund")),
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-MINISTER", "RF-123-AMOUNT", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-MINISTER", "RF-123-AMOUNT", "RF-225-1"],
+    etaRfCond := some (.and (.fact .netTaxIsNegative) (.fact .isSlfiRequiredToFileS238_2_1FinalReturn)) }
 
 def rule_RF_228_3B : Rule :=
   { id := "RF-228-3B",
@@ -1337,7 +1384,8 @@ def rule_RF_228_3B : Rule :=
     quote := "(b) in any other case, the person may claim in the return for that reporting period the amount of that net tax as a net tax refund for the period, payable to the person by the Minister.",
     formula := some (Expr.var "absNegativeNetTax"),
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-123-MINISTER", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-AMOUNT", "RF-123-MINISTER", "RF-225-1"],
+    etaRfCond := some (.and (.fact .netTaxIsNegative) (.not (.fact .isSlfiRequiredToFileS238_2_1FinalReturn))) }
 
 def rule_RF_228_4A : Rule :=
   { id := "RF-228-4A",
@@ -1351,7 +1399,8 @@ def rule_RF_228_4A : Rule :=
     quote := "(a) where the person is a registrant and acquired the property for use or supply primarily in the course of commercial activities of the person, the person shall, on or before the day on or before which the person’s return for the reporting period in which the tax became payable is required to be filed, pay the tax to the Receiver General and report the tax in that return; and",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-TAX", "RF-123-PERSON", "RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-REAL-PROPERTY", "RF-123-EMISSION-ALLOWANCE", "RF-123-SUPPLIER", "RF-123-REGISTRANT", "RF-123-COMMERCIAL-ACTIVITY", "RF-123-REPORTING-PERIOD"] }
+    defLinks := ["RF-123-TAX", "RF-123-PERSON", "RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-REAL-PROPERTY", "RF-123-EMISSION-ALLOWANCE", "RF-123-SUPPLIER", "RF-123-REGISTRANT", "RF-123-COMMERCIAL-ACTIVITY", "RF-123-REPORTING-PERIOD"],
+    etaRfCond := some (.and (.and (.and (.fact .divIITaxPayableOnRealPropertyOrEmissionAllowance) (.not (.fact .supplierRequiredOrDeemedToCollectTax))) (.fact .isRegistrant)) (.fact .acquiredForUseOrSupplyPrimarilyInCommercialActivities)) }
 
 def rule_RF_228_4B : Rule :=
   { id := "RF-228-4B",
@@ -1365,7 +1414,8 @@ def rule_RF_228_4B : Rule :=
     quote := "(b) in any other case, the person shall, on or before the last day of the month following the calendar month in which the tax became payable, pay the tax to the Receiver General and file with the Minister in prescribed manner a return in respect of the tax in prescribed form containing prescribed information.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-TAX", "RF-123-PERSON", "RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-REAL-PROPERTY", "RF-123-EMISSION-ALLOWANCE", "RF-123-SUPPLIER", "RF-123-MONTH", "RF-123-MINISTER", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-TAX", "RF-123-PERSON", "RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-REAL-PROPERTY", "RF-123-EMISSION-ALLOWANCE", "RF-123-SUPPLIER", "RF-123-MONTH", "RF-123-MINISTER", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.and (.fact .divIITaxPayableOnRealPropertyOrEmissionAllowance) (.not (.fact .supplierRequiredOrDeemedToCollectTax))) (.not (.and (.fact .isRegistrant) (.fact .acquiredForUseOrSupplyPrimarilyInCommercialActivities)))) }
 
 def rule_RF_228_6 : Rule :=
   { id := "RF-228-6",
@@ -1382,7 +1432,8 @@ def rule_RF_228_6 : Rule :=
     quote := "Where at any time a person files a particular return under this Part in which the person reports an amount (in this subsection referred to as the “remittance amount”) that is required to be remitted under subsection (2) or (2.3) or paid under subsection (2.1) or (4) or Division IV or IV.1 by the person",
     formula := some (Expr.lesser (Expr.var "remittanceAmount") (Expr.var "refundOrRebate")),
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-AMOUNT", "RF-123-MINISTER"] }
+    defLinks := ["RF-123-PERSON", "RF-123-AMOUNT", "RF-123-MINISTER"],
+    etaRfCond := some (.and (.fact .filesReturnReportingRequiredRemittanceOrPayment) (.fact .claimsPartIXNonDivIIIRefundOrRebatePayableAtThatTime)) }
 
 def rule_RF_228_7 : Rule :=
   { id := "RF-228-7",
@@ -1398,7 +1449,8 @@ def rule_RF_228_7 : Rule :=
     quote := "A person may, in prescribed circumstances and subject to prescribed conditions and rules, reduce or offset the tax that is required to be remitted under subsection (2) or (2.3) or paid under subsection (2.1) or (4) or Division IV or IV.1 by that person at any time by the amount of any refund or rebate to which another person may at that time be entitled under this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-PRESCRIBED", "RF-123-TAX", "RF-123-AMOUNT"] }
+    defLinks := ["RF-123-PERSON", "RF-123-PRESCRIBED", "RF-123-TAX", "RF-123-AMOUNT"],
+    etaRfCond := some (.and (.fact .prescribedCircumstancesAndConditionsForThirdPartyOffsetMet) (.fact .otherPersonEntitledToPartIXRefundOrRebateAtThatTime)) }
 
 def rule_RF_229_1 : Rule :=
   { id := "RF-229-1",
@@ -1412,7 +1464,8 @@ def rule_RF_229_1 : Rule :=
     quote := "Where a net tax refund payable to a person is claimed in a return filed under this Division by the person, the Minister shall pay the refund to the person with all due dispatch after the return is filed.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-MINISTER", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-MINISTER", "RF-225-1"],
+    etaRfCond := some (.fact .netTaxRefundPayableClaimedInDivVReturn) }
 
 def rule_RF_229_2 : Rule :=
   { id := "RF-229-2",
@@ -1428,7 +1481,8 @@ def rule_RF_229_2 : Rule :=
     quote := "A net tax refund for a reporting period of a person shall not be paid to the person under subsection (1) at any time unless all returns of which the Minister has knowledge and that are required to be filed at or before that time by the person under this Act, the Income Tax Act , the Air Travellers Security Charge Act , the Excise Act, 2001 , the Underused Housing Tax Act , the Select Luxury Items Tax Act and the Global Minimum Tax Act have been filed with the Minister.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-MINISTER", "RF-225-1"] }
+    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-MINISTER", "RF-225-1"],
+    etaRfCond := some (.and (.fact .netTaxRefundPayableClaimedInDivVReturn) (.not (.fact .allKnownRequiredReturnsUnderSevenListedActsFiled))) }
 
 def rule_RF_229_2_1 : Rule :=
   { id := "RF-229-2.1",
@@ -1444,7 +1498,8 @@ def rule_RF_229_2_1 : Rule :=
     quote := "The Minister is not required to pay a net tax refund under subsection (1) to a person that is a registrant unless the Minister is satisfied that all information, that is contact information or that is information relating to the identification and business activities of the person, to be given by the person on the application for registration made by the person under section 240 has been provided and is accurate.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-BUSINESS", "RF-225-1"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-BUSINESS", "RF-225-1"],
+    etaRfCond := some (.and (.fact .isRegistrant) (.not (.fact .ministerSatisfiedS240RegistrationInfoProvidedAndAccurate))) }
 
 def rule_RF_229_3 : Rule :=
   { id := "RF-229-3",
@@ -1458,7 +1513,8 @@ def rule_RF_229_3 : Rule :=
     quote := "If a net tax refund for a reporting period of a person is paid to the person under subsection (1), interest at the prescribed rate shall be paid to the person on the net tax refund for the period beginning on the day that is 30 days after the later of the day the return in which the refund is claimed is filed with the Minister and the day following the last day of the reporting period and ending on the day the refund is paid.",
     formula := none,
     amounts := [("refund_interest_delay_days", ⟨30, 1⟩)],
-    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-PRESCRIBED", "RF-123-MINISTER", "RF-225-1"] }
+    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-PERSON", "RF-123-PRESCRIBED", "RF-123-MINISTER", "RF-225-1"],
+    etaRfCond := some (.fact .netTaxRefundPaidUnderS229_1) }
 
 def rule_RF_238_1A_i : Rule :=
   { id := "RF-238-1A-i",
@@ -1474,7 +1530,8 @@ def rule_RF_238_1A_i : Rule :=
     quote := "(i) if the registrant is a listed financial institution described in any of subparagraphs 149(1)(a)(i) to (x), within six months after the end of the year,",
     formula := none,
     amounts := [("annual_return_lfi_months", ⟨6, 1⟩)],
-    defLinks := ["RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-LFI", "RF-123-MONTH"] }
+    defLinks := ["RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-LFI", "RF-123-MONTH"],
+    etaRfCond := some (.and (.and (.fact .isRegistrant) (.fact .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1)) (.fact .isLfiS149_1aItoX)) }
 
 def rule_RF_238_1A_ii : Rule :=
   { id := "RF-238-1A-ii",
@@ -1490,7 +1547,8 @@ def rule_RF_238_1A_ii : Rule :=
     quote := "(ii) if subparagraph (i) does not apply, the registrant is an individual, the fiscal year is a calendar year and, for the purposes of the Income Tax Act , the individual carried on a business in the year and the filing-due date of the individual for the year is June 15 of the following year, on or before that day, and",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-INDIVIDUAL", "RF-123-BUSINESS"] }
+    defLinks := ["RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-INDIVIDUAL", "RF-123-BUSINESS"],
+    etaRfCond := some (.and (.and (.and (.and (.and (.fact .isRegistrant) (.fact .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1)) (.not (.fact .isLfiS149_1aItoX))) (.fact .isIndividualWithCalendarFiscalYear)) (.fact .carriedOnBusinessInYearForItaPurposes)) (.fact .itaFilingDueDateIsJune15FollowingYear)) }
 
 def rule_RF_238_1A_iii : Rule :=
   { id := "RF-238-1A-iii",
@@ -1506,7 +1564,8 @@ def rule_RF_238_1A_iii : Rule :=
     quote := "(iii) in any other case, within three months after the end of the year; and",
     formula := none,
     amounts := [("annual_return_general_months", ⟨3, 1⟩)],
-    defLinks := ["RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-MONTH"] }
+    defLinks := ["RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-MONTH"],
+    etaRfCond := some (.and (.and (.and (.fact .isRegistrant) (.fact .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1)) (.not (.fact .isLfiS149_1aItoX))) (.not (.fact .isS238_1aiiJune15Individual))) }
 
 def rule_RF_238_1B : Rule :=
   { id := "RF-238-1B",
@@ -1520,7 +1579,8 @@ def rule_RF_238_1B : Rule :=
     quote := "(b) in every other case, within one month after the end of the reporting period of the registrant.",
     formula := none,
     amounts := [("periodic_return_months", ⟨1, 1⟩)],
-    defLinks := ["RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-MONTH"] }
+    defLinks := ["RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-MONTH"],
+    etaRfCond := some (.and (.fact .isRegistrant) (.not (.fact .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1))) }
 
 def rule_RF_238_2 : Rule :=
   { id := "RF-238-2",
@@ -1534,7 +1594,8 @@ def rule_RF_238_2 : Rule :=
     quote := "Every person who is not a registrant shall file a return with the Minister for each reporting period of the person for which net tax is remittable by the person within one month after the end of the reporting period.",
     formula := none,
     amounts := [("non_registrant_return_months", ⟨1, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-MONTH", "RF-225-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-MINISTER", "RF-123-REPORTING-PERIOD", "RF-123-MONTH", "RF-225-1"],
+    etaRfCond := some (.and (.not (.fact .isRegistrant)) (.fact .netTaxIsRemittableForPeriod)) }
 
 def rule_RF_238_2_1 : Rule :=
   { id := "RF-238-2.1",
@@ -1551,7 +1612,8 @@ def rule_RF_238_2_1 : Rule :=
     quote := "Despite paragraph (1)(b) and subsection (2), if a selected listed financial institution’s reporting period is a fiscal month or fiscal quarter, the financial institution shall",
     formula := none,
     amounts := [("slfi_interim_return_months", ⟨1, 1⟩), ("slfi_final_return_months", ⟨6, 1⟩)],
-    defLinks := ["RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-MONTH", "RF-123-FISCAL-QUARTER", "RF-123-FINANCIAL-INSTITUTION", "RF-123-MINISTER", "RF-123-MONTH", "RF-123-FISCAL-YEAR"] }
+    defLinks := ["RF-123-SLFI", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-MONTH", "RF-123-FISCAL-QUARTER", "RF-123-FINANCIAL-INSTITUTION", "RF-123-MINISTER", "RF-123-MONTH", "RF-123-FISCAL-YEAR"],
+    etaRfCond := some (.and (.fact .isSlfi) (.or (.fact .reportingPeriodIsFiscalMonth) (.fact .reportingPeriodIsFiscalQuarter))) }
 
 def rule_RF_238_3A : Rule :=
   { id := "RF-238-3A",
@@ -1570,7 +1632,8 @@ def rule_RF_238_3A : Rule :=
     quote := "(a) file with the Minister a return for that period on or before the earlier of (i) the day on or before which a return for that period is required to be filed under subsection (1), and (ii) the day the person, or one or more employees of the person who are involved in the commercial activity in which the supply was made, leaves Canada; and",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-NON-RESIDENT", "RF-123-PERSON", "RF-123-TAXABLE-SUPPLY", "RF-123-PLACE-OF-AMUSEMENT", "RF-123-MINISTER", "RF-123-EMPLOYEE", "RF-123-COMMERCIAL-ACTIVITY", "RF-123-SUPPLY"] }
+    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-NON-RESIDENT", "RF-123-PERSON", "RF-123-TAXABLE-SUPPLY", "RF-123-PLACE-OF-AMUSEMENT", "RF-123-MINISTER", "RF-123-EMPLOYEE", "RF-123-COMMERCIAL-ACTIVITY", "RF-123-SUPPLY"],
+    etaRfCond := some (.and (.fact .isNonResident) (.fact .makesTaxableSupplyInCanadaOfAdmissionInPeriod)) }
 
 def rule_RF_238_3B : Rule :=
   { id := "RF-238-3B",
@@ -1584,7 +1647,8 @@ def rule_RF_238_3B : Rule :=
     quote := "(b) on or before that earlier day, remit all amounts that became collectible, and all other amounts collected by the person, in the period as or on an account of tax under Division II.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-NON-RESIDENT", "RF-123-PERSON", "RF-123-AMOUNT", "RF-123-TAX"] }
+    defLinks := ["RF-123-NON-RESIDENT", "RF-123-PERSON", "RF-123-AMOUNT", "RF-123-TAX"],
+    etaRfCond := some (.and (.fact .isNonResident) (.fact .makesTaxableSupplyInCanadaOfAdmissionInPeriod)) }
 
 def rule_RF_238_4 : Rule :=
   { id := "RF-238-4",
@@ -1612,7 +1676,8 @@ def rule_RF_240_1 : Rule :=
     quote := "Every person who makes a taxable supply in Canada in the course of a commercial activity engaged in by the person in Canada is required to be registered for the purposes of this Part, except where",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-TAXABLE-SUPPLY", "RF-123-COMMERCIAL-ACTIVITY", "RF-123-SMALL-SUPPLIER", "RF-123-SUPPLY", "RF-123-REAL-PROPERTY", "RF-123-SALE", "RF-123-BUSINESS", "RF-123-NON-RESIDENT"] }
+    defLinks := ["RF-123-PERSON", "RF-123-TAXABLE-SUPPLY", "RF-123-COMMERCIAL-ACTIVITY", "RF-123-SMALL-SUPPLIER", "RF-123-SUPPLY", "RF-123-REAL-PROPERTY", "RF-123-SALE", "RF-123-BUSINESS", "RF-123-NON-RESIDENT"],
+    etaRfCond := some (.and (.and (.and (.fact .makesTaxableSupplyInCanadaInCanadianCommercialActivity) (.not (.fact .isSmallSupplier))) (.not (.fact .onlyCommercialActivityIsNonBusinessRealPropertySale))) (.not (.and (.fact .isNonResident) (.not (.fact .carriesOnBusinessInCanada))))) }
 
 def rule_RF_240_1_1 : Rule :=
   { id := "RF-240-1.1",
@@ -1628,7 +1693,8 @@ def rule_RF_240_1_1 : Rule :=
     quote := "Notwithstanding subsection (1), every small supplier who carries on a taxi business is required to be registered for the purposes of this Part in respect of that business.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SMALL-SUPPLIER", "RF-123-TAXI-BUSINESS", "RF-123-BUSINESS"] }
+    defLinks := ["RF-123-SMALL-SUPPLIER", "RF-123-TAXI-BUSINESS", "RF-123-BUSINESS"],
+    etaRfCond := some (.and (.fact .isSmallSupplier) (.fact .carriesOnTaxiBusiness)) }
 
 def rule_RF_240_1_2 : Rule :=
   { id := "RF-240-1.2",
@@ -1642,7 +1708,8 @@ def rule_RF_240_1_2 : Rule :=
     quote := "Every selected listed financial institution that is prescribed is required to be registered for the purposes of this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SLFI", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-SLFI", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.fact .isSlfi) (.fact .isPrescribedSlfiForS240_1_2)) }
 
 def rule_RF_240_1_3A : Rule :=
   { id := "RF-240-1.3A",
@@ -1656,7 +1723,8 @@ def rule_RF_240_1_3A : Rule :=
     quote := "The following rules apply in respect of a prescribed group of selected listed financial institutions: (a) the group is required to be registered for the purposes of this Part;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PRESCRIBED", "RF-123-SLFI"] }
+    defLinks := ["RF-123-PRESCRIBED", "RF-123-SLFI"],
+    etaRfCond := some (.fact .isPrescribedSlfiGroup) }
 
 def rule_RF_240_1_3B : Rule :=
   { id := "RF-240-1.3B",
@@ -1670,7 +1738,8 @@ def rule_RF_240_1_3B : Rule :=
     quote := "(b) a person that is prescribed in respect of the group must apply to the Minister for registration of the group before the day that is prescribed;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-PRESCRIBED", "RF-123-MINISTER", "RF-123-SLFI"] }
+    defLinks := ["RF-123-PERSON", "RF-123-PRESCRIBED", "RF-123-MINISTER", "RF-123-SLFI"],
+    etaRfCond := some (.fact .isPersonPrescribedForPrescribedSlfiGroup) }
 
 def rule_RF_240_1_3C : Rule :=
   { id := "RF-240-1.3C",
@@ -1718,7 +1787,8 @@ def rule_RF_240_1_4A : Rule :=
     quote := "If a selected listed financial institution becomes, on a particular day, a member of an existing group that is required to be registered for the purposes of this Part or that is registered under this Subdivision, the following rules apply: (a) if the group is required to be registered, the application for the registration of the group under paragraph (1.3)(b) must list the financial institution as a member of the group;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SLFI", "RF-123-FINANCIAL-INSTITUTION"] }
+    defLinks := ["RF-123-SLFI", "RF-123-FINANCIAL-INSTITUTION"],
+    etaRfCond := some (.and (.fact .isSlfi) (.fact .becomesMemberOfExistingGroupRequiredToBeRegistered)) }
 
 def rule_RF_240_1_4B : Rule :=
   { id := "RF-240-1.4B",
@@ -1732,7 +1802,8 @@ def rule_RF_240_1_4B : Rule :=
     quote := "(b) if the group is registered, the financial institution or the person that is prescribed in respect of the group for the purpose of paragraph (1.3)(b) must, before the day that is 30 days after the particular day, apply to the Minister to add the financial institution to the registration of the group;",
     formula := none,
     amounts := [("slfi_group_addition_deadline_days", ⟨30, 1⟩)],
-    defLinks := ["RF-123-SLFI", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PERSON", "RF-123-PRESCRIBED", "RF-123-MINISTER"] }
+    defLinks := ["RF-123-SLFI", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PERSON", "RF-123-PRESCRIBED", "RF-123-MINISTER"],
+    etaRfCond := some (.and (.fact .isSlfi) (.fact .becomesMemberOfExistingGroupRegisteredUnderSubdivD)) }
 
 def rule_RF_240_1_4C : Rule :=
   { id := "RF-240-1.4C",
@@ -1748,7 +1819,8 @@ def rule_RF_240_1_4C : Rule :=
     quote := "(c) the financial institution is deemed to be a registrant for the purposes of this Part as of the particular day; and",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SLFI", "RF-123-FINANCIAL-INSTITUTION", "RF-123-REGISTRANT"] }
+    defLinks := ["RF-123-SLFI", "RF-123-FINANCIAL-INSTITUTION", "RF-123-REGISTRANT"],
+    etaRfCond := some (.and (.fact .isSlfi) (.or (.fact .becomesMemberOfExistingGroupRequiredToBeRegistered) (.fact .becomesMemberOfExistingGroupRegisteredUnderSubdivD))) }
 
 def rule_RF_240_1_4D : Rule :=
   { id := "RF-240-1.4D",
@@ -1766,7 +1838,8 @@ def rule_RF_240_1_4D : Rule :=
     quote := "(d) despite subsections (1) to (1.2), the financial institution is not required to be separately registered as of the particular day.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SLFI", "RF-123-FINANCIAL-INSTITUTION"] }
+    defLinks := ["RF-123-SLFI", "RF-123-FINANCIAL-INSTITUTION"],
+    etaRfCond := some (.and (.fact .isSlfi) (.or (.fact .becomesMemberOfExistingGroupRequiredToBeRegistered) (.fact .becomesMemberOfExistingGroupRegisteredUnderSubdivD))) }
 
 def rule_RF_240_1_5 : Rule :=
   { id := "RF-240-1.5",
@@ -1782,7 +1855,8 @@ def rule_RF_240_1_5 : Rule :=
     quote := "Despite subsection (1), every person that is required under section 211.22 to be registered under this Subdivision is required to be registered for the purposes of this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON"] }
+    defLinks := ["RF-123-PERSON"],
+    etaRfCond := some (.fact .requiredUnderS211_22ToBeRegisteredUnderSubdivD) }
 
 def rule_RF_240_2 : Rule :=
   { id := "RF-240-2",
@@ -1796,7 +1870,8 @@ def rule_RF_240_2 : Rule :=
     quote := "Every person (other than a person registered under Subdivision E of Division II) that enters Canada for the purpose of making taxable supplies of admissions in respect of a place of amusement, a seminar, an activity or an event is required to be registered for the purposes of this Part and shall, before making any such supply, apply to the Minister for registration.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-TAXABLE-SUPPLY", "RF-123-PLACE-OF-AMUSEMENT", "RF-123-SUPPLY", "RF-123-MINISTER"] }
+    defLinks := ["RF-123-PERSON", "RF-123-TAXABLE-SUPPLY", "RF-123-PLACE-OF-AMUSEMENT", "RF-123-SUPPLY", "RF-123-MINISTER"],
+    etaRfCond := some (.and (.fact .entersCanadaToMakeTaxableSuppliesOfAdmissions) (.not (.fact .isRegisteredUnderSubdivEDivII))) }
 
 def rule_RF_240_2_1 : Rule :=
   { id := "RF-240-2.1",
@@ -1810,7 +1885,8 @@ def rule_RF_240_2_1 : Rule :=
     quote := "A person required under any of subsections (1) to (1.2) and (1.5) to be registered must apply to the Minister for registration before the day that is 30 days after",
     formula := none,
     amounts := [("registration_application_deadline_days", ⟨30, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-MINISTER", "RF-123-TAXI-BUSINESS", "RF-123-TAXABLE-SUPPLY", "RF-123-BUSINESS", "RF-123-SLFI", "RF-123-PRESCRIBED", "RF-123-SMALL-SUPPLIER", "RF-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-MINISTER", "RF-123-TAXI-BUSINESS", "RF-123-TAXABLE-SUPPLY", "RF-123-BUSINESS", "RF-123-SLFI", "RF-123-PRESCRIBED", "RF-123-SMALL-SUPPLIER", "RF-123-COMMERCIAL-ACTIVITY"],
+    etaRfCond := some (.fact .requiredToBeRegisteredUnderS240_1To1_2Or1_5) }
 
 def rule_RF_240_3 : Rule :=
   { id := "RF-240-3",
@@ -1826,7 +1902,8 @@ def rule_RF_240_3 : Rule :=
     quote := "An application for registration for the purposes of this Part may be made to the Minister by any person that is not required under subsection (1), (1.1), (1.2), (1.5), (2) or (4) to be registered, that is not required to be included in, or added to, the registration of a group under subsection (1.3) or (1.4) and that",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-COMMERCIAL-ACTIVITY", "RF-123-NON-RESIDENT", "RF-123-BUSINESS", "RF-123-SUPPLY", "RF-123-PERSONAL-PROPERTY", "RF-123-EXPORT", "RF-123-SERVICE", "RF-123-REAL-PROPERTY", "RF-123-LFI", "RF-123-PROPERTY", "RF-123-IMPORT", "RF-123-RECIPIENT", "RF-123-REGISTRANT"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-COMMERCIAL-ACTIVITY", "RF-123-NON-RESIDENT", "RF-123-BUSINESS", "RF-123-SUPPLY", "RF-123-PERSONAL-PROPERTY", "RF-123-EXPORT", "RF-123-SERVICE", "RF-123-REAL-PROPERTY", "RF-123-LFI", "RF-123-PROPERTY", "RF-123-IMPORT", "RF-123-RECIPIENT", "RF-123-REGISTRANT"],
+    etaRfCond := some (.and (.not (.fact .requiredToBeRegisteredOrIncludedInGroupUnderS240)) (.or (.or (.or (.or (.or (.fact .engagedInCommercialActivityInCanada) (.and (.and (.fact .isNonResident) (.fact .carriesOnBusinessOutsideCanadaOrdinaryCourse)) (.or (.or (.fact .regularlySolicitsOrdersForTppExportOrDeliveryToCanada) (.fact .agreedToSupplyCanadianPerformedServices)) (.fact .agreedToSupplyIppForCanadianUseOrCanadianPropertyOrService)))) (.and (.fact .isListedFinancialInstitution) (.fact .isResidentInCanada))) (.and (.fact .isResidentInCanada) (.or (.fact .isCorpPartnershipOrTrustHoldingS186OperatingCorpUnitsOrDebt) (.fact .isCorpAcquiringSubstantiallyAllVotingSharesOfCommercialPropCorp)))) (.and (.fact .isRecipientOfS167_11QualifyingOrHypotheticalSupply) (.fact .filesS167_11_2ElectionBeforeS167_11_7aDay))) (.fact .isCorpThatWouldBeS156_1TempMemberAbsentParaA))) }
 
 def rule_RF_240_3_1 : Rule :=
   { id := "RF-240-3.1",
@@ -1840,7 +1917,8 @@ def rule_RF_240_3_1 : Rule :=
     quote := "Where a person who is a small supplier carrying on a taxi business files with the Minister in prescribed manner a request, in prescribed form containing prescribed information, to have the registration of the person apply in respect of all commercial activities engaged in by the person in Canada, the Minister may approve the request and shall thereupon notify the person in writing of the date from which the registration so applies.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SMALL-SUPPLIER", "RF-123-TAXI-BUSINESS", "RF-123-MINISTER", "RF-123-PRESCRIBED", "RF-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SMALL-SUPPLIER", "RF-123-TAXI-BUSINESS", "RF-123-MINISTER", "RF-123-PRESCRIBED", "RF-123-COMMERCIAL-ACTIVITY"],
+    etaRfCond := some (.and (.and (.fact .isSmallSupplier) (.fact .carriesOnTaxiBusiness)) (.fact .filesPrescribedRequestToExtendRegistrationToAllCanadianActivities)) }
 
 def rule_RF_240_4A : Rule :=
   { id := "RF-240-4A",
@@ -1856,7 +1934,8 @@ def rule_RF_240_4A : Rule :=
     quote := "Every person (other than a small supplier), whether or not resident in Canada, who, in Canada, whether through an employee or agent or by means of advertising directed at the Canadian market, solicits orders for the supply by the person of, or offers to supply, property that is prescribed property for the purposes of section 143.1 and that is to be sent by mail or courier to the recipient at an address in Canada (a) shall be deemed, for the purposes of this Part, to be carrying on business in Canada; and",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SMALL-SUPPLIER", "RF-123-EMPLOYEE", "RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-PRESCRIBED", "RF-123-COURIER", "RF-123-RECIPIENT", "RF-123-BUSINESS"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SMALL-SUPPLIER", "RF-123-EMPLOYEE", "RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-PRESCRIBED", "RF-123-COURIER", "RF-123-RECIPIENT", "RF-123-BUSINESS"],
+    etaRfCond := some (.and (.not (.fact .isSmallSupplier)) (.fact .solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty)) }
 
 def rule_RF_240_4B : Rule :=
   { id := "RF-240-4B",
@@ -1870,7 +1949,8 @@ def rule_RF_240_4B : Rule :=
     quote := "(b) is required to be registered for the purposes of this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SMALL-SUPPLIER", "RF-123-EMPLOYEE", "RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-PRESCRIBED", "RF-123-COURIER", "RF-123-RECIPIENT"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SMALL-SUPPLIER", "RF-123-EMPLOYEE", "RF-123-SUPPLY", "RF-123-PROPERTY", "RF-123-PRESCRIBED", "RF-123-COURIER", "RF-123-RECIPIENT"],
+    etaRfCond := some (.and (.not (.fact .isSmallSupplier)) (.fact .solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty)) }
 
 def rule_RF_240_5 : Rule :=
   { id := "RF-240-5",
@@ -1901,7 +1981,8 @@ def rule_RF_240_6 : Rule :=
     quote := "Every person who (a) is not resident in Canada or would not, but for subsection 132(2), be resident in Canada, (b) does not have a permanent establishment in Canada or would not, but for paragraph (b) of the definition permanent establishment in subsection 123(1), have such an establishment, and (c) applies or is required to be registered for the purposes of this Part shall give and thereafter maintain security, in an amount and a form satisfactory to the Minister, that the person will pay or remit all amounts payable or remittable by the person under this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-NON-RESIDENT", "RF-123-PE", "RF-123-AMOUNT", "RF-123-MINISTER"] }
+    defLinks := ["RF-123-PERSON", "RF-123-NON-RESIDENT", "RF-123-PE", "RF-123-AMOUNT", "RF-123-MINISTER"],
+    etaRfCond := some (.and (.and (.or (.not (.fact .isResidentInCanada)) (.fact .residentOnlyBecauseOfS132_2)) (.or (.not (.fact .hasPermanentEstablishmentInCanada)) (.fact .peInCanadaOnlyBecauseOfParaB))) (.or (.fact .appliesForPartIXRegistration) (.fact .requiredToBeRegisteredForPartIX))) }
 
 def rule_RF_240_7 : Rule :=
   { id := "RF-240-7",
@@ -1918,7 +1999,8 @@ def rule_RF_240_7 : Rule :=
     quote := "Where, at any time, a person referred to in subsection (6) fails to give or maintain, as required under that subsection, security in an amount satisfactory to the Minister, the Minister may retain as security, out of any amount that may be or may become payable under this Part to the person, an amount not exceeding the amount by which",
     formula := some (Expr.excess (Expr.var "satisfactorySecurity") (Expr.var "securityMaintained")),
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-AMOUNT", "RF-123-MINISTER"] }
+    defLinks := ["RF-123-PERSON", "RF-123-AMOUNT", "RF-123-MINISTER"],
+    etaRfCond := some (.and (.fact .isS240_6SecurityRequiredPerson) (.fact .failsToGiveOrMaintainSatisfactorySecurity)) }
 
 def rule_RF_241_1 : Rule :=
   { id := "RF-241-1",
@@ -1946,7 +2028,8 @@ def rule_RF_241_1_1 : Rule :=
     quote := "If a person applies to register a group of selected listed financial institutions that is prescribed for the purposes of subsection 240(1.3), the Minister may register the group and, upon doing so, the following rules apply: (a) the Minister must assign a registration number to the group and notify in writing the person that is prescribed in respect of the group for the purpose of paragraph 240(1.3)(b) and each financial institution listed on the application of the registration number and the effective date of the registration of the group;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-PRESCRIBED", "RF-123-MINISTER", "RF-123-FINANCIAL-INSTITUTION"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SLFI", "RF-123-PRESCRIBED", "RF-123-MINISTER", "RF-123-FINANCIAL-INSTITUTION"],
+    etaRfCond := some (.fact .appliesToRegisterPrescribedS240_1_3SlfiGroup) }
 
 def rule_RF_241_1_1B : Rule :=
   { id := "RF-241-1.1B",
@@ -1960,7 +2043,8 @@ def rule_RF_241_1_1B : Rule :=
     quote := "(b) for each member of the group that is registered under this Subdivision on the day preceding the effective date, that registration is cancelled as of the effective date of the registration of the group; and",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SLFI", "RF-123-REGISTRANT"] }
+    defLinks := ["RF-123-SLFI", "RF-123-REGISTRANT"],
+    etaRfCond := some (.and (.fact .ministerRegistersSlfiGroupUnderS241_1_1) (.fact .memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate)) }
 
 def rule_RF_241_1_1C : Rule :=
   { id := "RF-241-1.1C",
@@ -1977,7 +2061,8 @@ def rule_RF_241_1_1C : Rule :=
     quote := "(c) each member of the group is deemed, for the purposes of this Part other than section 242, to be registered under this Subdivision as of the effective date of the registration of the group and to have a registration number that is the same as the registration number of the group.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SLFI", "RF-123-REGISTRANT"] }
+    defLinks := ["RF-123-SLFI", "RF-123-REGISTRANT"],
+    etaRfCond := some (.fact .ministerRegistersSlfiGroupUnderS241_1_1) }
 
 def rule_RF_241_1_2 : Rule :=
   { id := "RF-241-1.2",
@@ -1991,7 +2076,8 @@ def rule_RF_241_1_2 : Rule :=
     quote := "If an application is made to add a selected listed financial institution to the registration of a group under paragraph 240(1.4)(b), the Minister may add the financial institution to the registration and, upon doing so, the following rules apply: (a) the Minister must notify in writing the person that is prescribed in respect of the group for the purpose of paragraph 240(1.3)(b) and the financial institution of the effective date of the addition to the registration;",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SLFI", "RF-123-MINISTER", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PERSON", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-SLFI", "RF-123-MINISTER", "RF-123-FINANCIAL-INSTITUTION", "RF-123-PERSON", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.fact .applicationMadeUnderS240_1_4bToAddSlfiToGroup) }
 
 def rule_RF_241_1_2B : Rule :=
   { id := "RF-241-1.2B",
@@ -2005,7 +2091,8 @@ def rule_RF_241_1_2B : Rule :=
     quote := "(b) if the financial institution is registered under this Subdivision on the day preceding the effective date, that registration of the financial institution is cancelled as of the effective date; and",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-FINANCIAL-INSTITUTION", "RF-123-REGISTRANT"] }
+    defLinks := ["RF-123-FINANCIAL-INSTITUTION", "RF-123-REGISTRANT"],
+    etaRfCond := some (.and (.fact .ministerAddsSlfiToGroupUnderS241_1_2) (.fact .memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate)) }
 
 def rule_RF_241_1_2C : Rule :=
   { id := "RF-241-1.2C",
@@ -2022,7 +2109,8 @@ def rule_RF_241_1_2C : Rule :=
     quote := "(c) the financial institution is deemed, for the purposes of this Part other than section 242, to be registered under this Subdivision as of the effective date and to have a registration number that is the same as the registration number of the group.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-FINANCIAL-INSTITUTION", "RF-123-SLFI", "RF-123-REGISTRANT"] }
+    defLinks := ["RF-123-FINANCIAL-INSTITUTION", "RF-123-SLFI", "RF-123-REGISTRANT"],
+    etaRfCond := some (.fact .ministerAddsSlfiToGroupUnderS241_1_2) }
 
 def rule_RF_241_1_3 : Rule :=
   { id := "RF-241-1.3",
@@ -2036,7 +2124,8 @@ def rule_RF_241_1_3 : Rule :=
     quote := "If the Minister has reason to believe that a person that is not registered under this Subdivision is required to be registered for the purposes of this Part and has failed to apply for registration under this Subdivision as and when required, the Minister may send a notice in writing (in this section referred to as a “notice of intent”) to the person that the Minister proposes to register the person under subsection (1.5).",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"],
+    etaRfCond := some (.and (.not (.fact .isRegisteredUnderSubdivD)) (.fact .ministerHasReasonToBelieveRegistrationRequiredAndApplicationMissed)) }
 
 def rule_RF_241_1_4 : Rule :=
   { id := "RF-241-1.4",
@@ -2050,7 +2139,8 @@ def rule_RF_241_1_4 : Rule :=
     quote := "Upon receipt of a notice of intent, a person shall apply for registration under this Subdivision or establish to the satisfaction of the Minister that the person is not required to be registered for the purposes of this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-MINISTER"] }
+    defLinks := ["RF-123-PERSON", "RF-123-MINISTER"],
+    etaRfCond := some (.fact .receivedS241_1_3NoticeOfIntent) }
 
 def rule_RF_241_1_5 : Rule :=
   { id := "RF-241-1.5",
@@ -2064,7 +2154,8 @@ def rule_RF_241_1_5 : Rule :=
     quote := "If, after 60 days after the particular day on which a notice of intent was sent by the Minister to a person, the person has not applied for registration under this Subdivision and the Minister is not satisfied that the person is not required to be registered for the purposes of this Part, the Minister may register the person and, upon doing so, shall assign a registration number to the person and notify the person in writing of the registration number and the effective date of the registration, which effective date is not to be earlier than 60 days after the particular day.",
     formula := none,
     amounts := [("ministerial_registration_wait_days", ⟨60, 1⟩)],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"],
+    etaRfCond := some (.and (.and (.and (.fact .receivedS241_1_3NoticeOfIntent) (.daysGt 60)) (.not (.fact .appliedForRegistrationUnderSubdivD))) (.not (.fact .ministerSatisfiedRegistrationNotRequired))) }
 
 def rule_RF_241_2 : Rule :=
   { id := "RF-241-2",
@@ -2081,7 +2172,8 @@ def rule_RF_241_2 : Rule :=
     quote := "Where, on the day on which the registration under subsection (1) of a person becomes effective or is varied under subsection 242(2.1), the person is a small supplier carrying on a taxi business and an approval under subsection 240(3.1) in respect of the registration does not become effective on that day, the registration does not apply to any other commercial activity engaged in by the person in Canada",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-SMALL-SUPPLIER", "RF-123-TAXI-BUSINESS", "RF-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-SMALL-SUPPLIER", "RF-123-TAXI-BUSINESS", "RF-123-COMMERCIAL-ACTIVITY"],
+    etaRfCond := some (.and (.and (.and (.fact .onEffectiveDateOfS241_1RegOrS242_2_1Variation) (.fact .isSmallSupplier)) (.fact .carriesOnTaxiBusiness)) (.not (.fact .s240_3_1ApprovalEffectiveOnThatDay))) }
 
 def rule_RF_242_1 : Rule :=
   { id := "RF-242-1",
@@ -2095,7 +2187,8 @@ def rule_RF_242_1 : Rule :=
     quote := "The Minister may, after giving a person who is registered under this Subdivision reasonable written notice, cancel the registration of the person if the Minister is satisfied that the registration is not required for the purposes of this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON"],
+    etaRfCond := some (.and (.and (.fact .isRegisteredUnderSubdivD) (.fact .ministerGaveReasonableWrittenNotice)) (.fact .ministerSatisfiedRegistrationNotRequired)) }
 
 def rule_RF_242_1_1 : Rule :=
   { id := "RF-242-1.1",
@@ -2109,7 +2202,8 @@ def rule_RF_242_1_1 : Rule :=
     quote := "The Minister may, after giving reasonable written notice to each member of a group that is registered under this Subdivision and to the person that is prescribed in respect of the group for the purposes of paragraph 240(1.3)(b), cancel the registration of the group if the Minister is satisfied that the registration is not required for the purposes of this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.and (.fact .groupRegisteredUnderSubdivD) (.fact .ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson)) (.fact .ministerSatisfiedGroupRegistrationNotRequired)) }
 
 def rule_RF_242_1_2 : Rule :=
   { id := "RF-242-1.2",
@@ -2123,7 +2217,8 @@ def rule_RF_242_1_2 : Rule :=
     quote := "The Minister must cancel the registration of a group in prescribed circumstances.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.fact .groupRegisteredUnderSubdivD) (.fact .prescribedMandatoryGroupCancellationCircumstancesApply)) }
 
 def rule_RF_242_1_3 : Rule :=
   { id := "RF-242-1.3",
@@ -2137,7 +2232,8 @@ def rule_RF_242_1_3 : Rule :=
     quote := "The Minister may, after giving reasonable written notice to a particular person that is a member of a group that is registered under this Subdivision and to the person that is prescribed in respect of the group for the purposes of paragraph 240(1.3)(b), remove the particular person from the registration of the group if the Minister is satisfied that the particular person is not required to be included in the registration for the purposes of this Part.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.and (.fact .groupRegisteredUnderSubdivD) (.fact .ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson)) (.fact .ministerSatisfiedMemberInclusionNotRequired)) }
 
 def rule_RF_242_1_4 : Rule :=
   { id := "RF-242-1.4",
@@ -2151,7 +2247,8 @@ def rule_RF_242_1_4 : Rule :=
     quote := "The Minister must remove a person from the registration of a group in prescribed circumstances.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.fact .groupRegisteredUnderSubdivD) (.fact .prescribedMandatoryGroupRemovalCircumstancesApply)) }
 
 def rule_RF_242_2 : Rule :=
   { id := "RF-242-2",
@@ -2165,7 +2262,8 @@ def rule_RF_242_2 : Rule :=
     quote := "The Minister shall cancel the registration of a person who is not carrying on a taxi business, effective after the last day of a fiscal year of the person, where",
     formula := none,
     amounts := [("cancellation_min_registration_years", ⟨1, 1⟩)],
-    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-TAXI-BUSINESS", "RF-123-FISCAL-YEAR", "RF-123-SMALL-SUPPLIER", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-MINISTER", "RF-123-PERSON", "RF-123-TAXI-BUSINESS", "RF-123-FISCAL-YEAR", "RF-123-SMALL-SUPPLIER", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.and (.and (.not (.fact .carriesOnTaxiBusiness)) (.fact .isSmallSupplier)) (.fact .filesPrescribedCancellationRequest)) (.completedYearsGe 1)) }
 
 def rule_RF_242_2_1 : Rule :=
   { id := "RF-242-2.1",
@@ -2179,7 +2277,8 @@ def rule_RF_242_2_1 : Rule :=
     quote := "Where a small supplier carrying on a taxi business files with the Minister in prescribed manner a request, in prescribed form containing prescribed information, to have the registration of the person varied to apply only to that business, the Minister shall so vary the registration, effective on a day that is the first day of a fiscal year of the person and that is at least one year after the registration of the person last became applicable to all commercial activities engaged in by the person in Canada.",
     formula := none,
     amounts := [("taxi_variation_min_years", ⟨1, 1⟩)],
-    defLinks := ["RF-123-SMALL-SUPPLIER", "RF-123-TAXI-BUSINESS", "RF-123-MINISTER", "RF-123-PRESCRIBED", "RF-123-PERSON", "RF-123-BUSINESS", "RF-123-FISCAL-YEAR", "RF-123-COMMERCIAL-ACTIVITY"] }
+    defLinks := ["RF-123-SMALL-SUPPLIER", "RF-123-TAXI-BUSINESS", "RF-123-MINISTER", "RF-123-PRESCRIBED", "RF-123-PERSON", "RF-123-BUSINESS", "RF-123-FISCAL-YEAR", "RF-123-COMMERCIAL-ACTIVITY"],
+    etaRfCond := some (.and (.and (.and (.fact .isSmallSupplier) (.fact .carriesOnTaxiBusiness)) (.fact .filesPrescribedVariationRequestToTaxiOnly)) (.completedYearsGe 1)) }
 
 def rule_RF_242_2_2 : Rule :=
   { id := "RF-242-2.2",
@@ -2193,7 +2292,8 @@ def rule_RF_242_2_2 : Rule :=
     quote := "Where at any time that an approval granted under subsection 178.2(3) in respect of a direct seller is in effect, an independent sales contractor (within the meaning assigned by section 178.1) of the direct seller would be a small supplier if the approval had been in effect at all times before that time and the contractor files with the Minister in prescribed manner a request, in prescribed form containing prescribed information, to have the registration of the contractor cancelled, the Minister shall cancel the registration of the contractor.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SMALL-SUPPLIER", "RF-123-MINISTER", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-SMALL-SUPPLIER", "RF-123-MINISTER", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.and (.and (.fact .s178_2_3DirectSellerApprovalInEffect) (.fact .isS178_1IndependentSalesContractor)) (.fact .wouldBeSmallSupplierIfApprovalAlwaysInEffect)) (.fact .filesPrescribedCancellationRequest)) }
 
 def rule_RF_242_2_3 : Rule :=
   { id := "RF-242-2.3",
@@ -2207,7 +2307,8 @@ def rule_RF_242_2_3 : Rule :=
     quote := "If, at any time when an approval granted under subsection 178(5) in respect of a network seller (as defined in subsection 178(1)) and each of its sales representatives (as defined in that subsection) is in effect, a sales representative of the network seller would be a small supplier if the approval had been in effect at all times before that time and the sales representative files with the Minister in prescribed manner a request, in prescribed form containing prescribed information, to have the registration of the sales representative cancelled, the Minister shall cancel the registration of the sales representative.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-SMALL-SUPPLIER", "RF-123-MINISTER", "RF-123-PRESCRIBED"] }
+    defLinks := ["RF-123-SMALL-SUPPLIER", "RF-123-MINISTER", "RF-123-PRESCRIBED"],
+    etaRfCond := some (.and (.and (.and (.fact .s178_5NetworkSellerApprovalInEffect) (.fact .isS178_1SalesRepresentative)) (.fact .wouldBeSmallSupplierIfApprovalAlwaysInEffect)) (.fact .filesPrescribedCancellationRequest)) }
 
 def rule_RF_242_3 : Rule :=
   { id := "RF-242-3",
@@ -2317,7 +2418,8 @@ def rule_RF_245_2 : Rule :=
     quote := "Subject to subsection 248(3) and sections 251, 265 to 267 and 322.1, the reporting period of a registrant at a particular time in a fiscal year of the registrant is",
     formula := none,
     amounts := [("monthly_mandatory_threshold_dollars", ⟨6000000, 1⟩)],
-    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-REGISTRANT", "RF-123-FISCAL-YEAR", "RF-123-CHARITY", "RF-123-LFI", "RF-123-FISCAL-QUARTER", "RF-123-FISCAL-MONTH", "RF-249-1", "RF-249-2"] }
+    defLinks := ["RF-123-REPORTING-PERIOD", "RF-123-REGISTRANT", "RF-123-FISCAL-YEAR", "RF-123-CHARITY", "RF-123-LFI", "RF-123-FISCAL-QUARTER", "RF-123-FISCAL-MONTH", "RF-249-1", "RF-249-2"],
+    etaRfCond := some (.and (.and (.fact .isRegistrant) (.not (.fact .s248_3OrS251OrS265To267OrS322_1Applies))) (.or (.or (.and (.fact .periodIsFiscalYear) (.or (.fact .s248ElectionEffective) (.and (.and (.not (.fact .s246ElectionEffective)) (.not (.fact .s247ElectionEffective))) (.or (.or (.and (.fact .hypotheticalS248ElectionAtYearStartWouldBeEffective) (.or (.fact .lastReportingPeriodWasFiscalYear) (.fact .periodDeemedSeparateUnderS251_1OrS265To267))) (.fact .isCharityInPeriod)) (.fact .isLfiS149_1aItoX))))) (.and (.fact .periodIsFiscalMonth) (.or (.or (.and (.and (.or (.currThresholdGt 6000000) (.qtrThresholdGt 6000000)) (.not (.fact .isLfiS149_1aItoX))) (.not (.fact .isCharityInPeriod))) (.and (.and (.fact .lastReportingPeriodWasFiscalMonth) (.not (.fact .s247ElectionEffective))) (.not (.fact .s248ElectionEffective)))) (.fact .s246ElectionEffective)))) (.and (.fact .periodIsFiscalQuarter) (.fact .neitherAnnualNorMonthlyPeriodApplies)))) }
 
 def rule_RF_246_1 : Rule :=
   { id := "RF-246-1",
@@ -2345,7 +2447,8 @@ def rule_RF_246_2 : Rule :=
     quote := "Where a person has made an election under section 248 and the election ceases to have effect on the beginning of a fiscal quarter of the person specified in paragraph 248(2)(b), the person may make an election, to take effect on the first day of that fiscal quarter, to have reporting periods that are fiscal months of the person.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-FISCAL-QUARTER", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-MONTH"] }
+    defLinks := ["RF-123-PERSON", "RF-123-FISCAL-QUARTER", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-MONTH"],
+    etaRfCond := some (.and (.fact .madeS248Election) (.fact .s248ElectionCeasesAtStartOfQuarterUnderS248_2b)) }
 
 def rule_RF_246_3 : Rule :=
   { id := "RF-246-3",
@@ -2387,7 +2490,8 @@ def rule_RF_247_1 : Rule :=
     quote := "A person that is a charity on the first day of a fiscal year of the person or whose threshold amount for a fiscal year does not exceed $6,000,000 may make an election to have reporting periods that are fiscal quarters of the person, to take effect",
     formula := none,
     amounts := [("quarterly_election_threshold_dollars", ⟨6000000, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-CHARITY", "RF-123-FISCAL-YEAR", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-QUARTER", "RF-123-REGISTRANT", "RF-249-1"] }
+    defLinks := ["RF-123-PERSON", "RF-123-CHARITY", "RF-123-FISCAL-YEAR", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-QUARTER", "RF-123-REGISTRANT", "RF-249-1"],
+    etaRfCond := some (.or (.fact .isCharityOnFirstDayOfFiscalYear) (.currThresholdLe 6000000)) }
 
 def rule_RF_247_2 : Rule :=
   { id := "RF-247-2",
@@ -2429,7 +2533,8 @@ def rule_RF_248_1 : Rule :=
     quote := "A registrant that is a charity on the first day of a fiscal year of the registrant or whose threshold amount for a fiscal year does not exceed $1,500,000 may make an election to have reporting periods that are fiscal years of the registrant, to take effect on the first day of that fiscal year.",
     formula := none,
     amounts := [("annual_election_threshold_dollars", ⟨1500000, 1⟩)],
-    defLinks := ["RF-123-REGISTRANT", "RF-123-CHARITY", "RF-123-FISCAL-YEAR", "RF-123-REPORTING-PERIOD", "RF-249-1"] }
+    defLinks := ["RF-123-REGISTRANT", "RF-123-CHARITY", "RF-123-FISCAL-YEAR", "RF-123-REPORTING-PERIOD", "RF-249-1"],
+    etaRfCond := some (.and (.fact .isRegistrant) (.or (.fact .isCharityOnFirstDayOfFiscalYear) (.currThresholdLe 1500000))) }
 
 def rule_RF_248_2 : Rule :=
   { id := "RF-248-2",
@@ -2459,7 +2564,8 @@ def rule_RF_248_3 : Rule :=
     quote := "For the purposes of this Part, if a person ceases to have reporting periods that are fiscal years with effect from the beginning of a fiscal month in a fiscal year of the person and that fiscal month is not the first fiscal month in that fiscal year, the period beginning on the first day of that fiscal year and ending immediately before the beginning of that fiscal month is deemed to be a reporting period of the person.",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-FISCAL-MONTH"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REPORTING-PERIOD", "RF-123-FISCAL-YEAR", "RF-123-FISCAL-MONTH"],
+    etaRfCond := some (.and (.fact .ceasesAnnualReportingAtStartOfFiscalMonth) (.not (.fact .fiscalMonthIsFirstInFiscalYear))) }
 
 def rule_RF_249_1 : Rule :=
   { id := "RF-249-1",
@@ -2473,7 +2579,8 @@ def rule_RF_249_1 : Rule :=
     quote := "For the purposes of sections 245, 247 and 248, the threshold amount of a particular person for a fiscal year of the person is an amount equal to the total of",
     formula := some (Expr.add (Expr.rate ⟨365, 1⟩ (Expr.mul (Expr.var "personBaseConsideration") (Expr.var "personBaseYearDayReciprocal"))) (Expr.var "associatesAnnualizedTotal")),
     amounts := [("annualization_days", ⟨365, 1⟩)],
-    defLinks := ["RF-123-PERSON", "RF-123-FISCAL-YEAR", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-REAL-PROPERTY", "RF-123-CAPITAL-PROPERTY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-FISCAL-YEAR", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-REAL-PROPERTY", "RF-123-CAPITAL-PROPERTY"],
+    etaRfCond := some (.and (.and (.fact .computingAnnualThresholdForS245S247S248OrS225_4_1) (.fact .baseYearDaysPositive)) (.fact .thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV)) }
 
 def rule_RF_249_2 : Rule :=
   { id := "RF-249-2",
@@ -2487,7 +2594,8 @@ def rule_RF_249_2 : Rule :=
     quote := "For the purposes of sections 245, 247 and 248, the threshold amount of a particular person for a particular fiscal quarter of the person at any time in a fiscal year of the person is an amount equal to the total of",
     formula := some (Expr.add (Expr.var "personPrecedingQuarters") (Expr.var "associatePrecedingQuarters")),
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-FISCAL-QUARTER", "RF-123-FISCAL-YEAR", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-REAL-PROPERTY", "RF-123-CAPITAL-PROPERTY"] }
+    defLinks := ["RF-123-PERSON", "RF-123-FISCAL-QUARTER", "RF-123-FISCAL-YEAR", "RF-123-AMOUNT", "RF-123-CONSIDERATION", "RF-123-BUSINESS", "RF-123-TAXABLE-SUPPLY", "RF-123-SUPPLY", "RF-123-FINANCIAL-SERVICE", "RF-123-SALE", "RF-123-REAL-PROPERTY", "RF-123-CAPITAL-PROPERTY"],
+    etaRfCond := some (.and (.fact .computingQuarterlyThresholdForS245S247OrS248) (.fact .thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV)) }
 
 def rule_RF_250 : Rule :=
   { id := "RF-250",
@@ -2518,7 +2626,8 @@ def rule_RF_251_1 : Rule :=
     quote := "For the purposes of this Part, where a person becomes a registrant on a particular day,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-MONTH", "RF-123-REPORTING-PERIOD"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-MONTH", "RF-123-REPORTING-PERIOD"],
+    etaRfCond := some (.fact .becomesRegistrantOnParticularDay) }
 
 def rule_RF_251_2 : Rule :=
   { id := "RF-251-2",
@@ -2535,7 +2644,8 @@ def rule_RF_251_2 : Rule :=
     quote := "For the purposes of this Part, where a person ceases to be a registrant on a particular day,",
     formula := none,
     amounts := [],
-    defLinks := ["RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-REPORTING-PERIOD", "RF-123-MONTH"] }
+    defLinks := ["RF-123-PERSON", "RF-123-REGISTRANT", "RF-123-REPORTING-PERIOD", "RF-123-MONTH"],
+    etaRfCond := some (.fact .ceasesToBeRegistrantOnParticularDay) }
 
 def rules : List Rule := [rule_RF_123_AMOUNT, rule_RF_123_BUSINESS, rule_RF_123_CAPITAL_PROPERTY, rule_RF_123_COMMERCIAL_ACTIVITY, rule_RF_123_CONSIDERATION, rule_RF_123_COURIER, rule_RF_123_EMISSION_ALLOWANCE, rule_RF_123_EXEMPT_SUPPLY, rule_RF_123_IMPROVEMENT, rule_RF_123_INDIVIDUAL, rule_RF_123_MINISTER, rule_RF_123_MONTH, rule_RF_123_MUNICIPALITY, rule_RF_123_NON_RESIDENT, rule_RF_123_PARTICIPATING_PROV, rule_RF_123_PE, rule_RF_123_PERSON, rule_RF_123_PERSONAL_PROPERTY, rule_RF_123_PLACE_OF_AMUSEMENT, rule_RF_123_PRESCRIBED, rule_RF_123_PROPERTY, rule_RF_123_PROVINCE, rule_RF_123_REAL_PROPERTY, rule_RF_123_RECIPIENT, rule_RF_123_REGISTRANT, rule_RF_123_REPORTING_PERIOD, rule_RF_123_RES_COMPLEX, rule_RF_123_SALE, rule_RF_123_SERVICE, rule_RF_123_SMALL_SUPPLIER, rule_RF_123_SUPPLIER, rule_RF_123_SUPPLY, rule_RF_123_TAX, rule_RF_123_TAXABLE_SUPPLY, rule_RF_123_ASSESSMENT, rule_RF_123_CALENDAR_QUARTER, rule_RF_123_CHARITY, rule_RF_123_CREDIT_NOTE, rule_RF_123_DEBIT_NOTE, rule_RF_123_EMPLOYEE, rule_RF_123_EXPORT, rule_RF_123_FINANCIAL_INSTITUTION, rule_RF_123_FINANCIAL_SERVICE, rule_RF_123_FISCAL_MONTH, rule_RF_123_FISCAL_QUARTER, rule_RF_123_FISCAL_YEAR, rule_RF_123_GAME_OF_CHANCE, rule_RF_123_GOVERNMENT, rule_RF_123_IMPORT, rule_RF_123_LFI, rule_RF_123_MONEY, rule_RF_123_PUBLIC_INSTITUTION, rule_RF_123_PSB, rule_RF_123_SLFI, rule_RF_123_TAXATION_YEAR, rule_RF_123_TAXI_BUSINESS, rule_RF_148_1, rule_RF_148_1_PSB, rule_RF_148_2, rule_RF_148_2_PSB, rule_RF_148_3, rule_RF_148_4, rule_RF_148_1_1, rule_RF_148_1_2, rule_RF_225_1, rule_RF_225_2, rule_RF_225_3, rule_RF_225_3_1, rule_RF_225_4A_i, rule_RF_225_4A_ii, rule_RF_225_4A_iii, rule_RF_225_4B, rule_RF_225_4C, rule_RF_225_4_1, rule_RF_225_5, rule_RF_225_6A, rule_RF_225_6B, rule_RF_228_1, rule_RF_228_2, rule_RF_228_2_1A_INT, rule_RF_228_2_1A, rule_RF_228_2_1B, rule_RF_228_2_2, rule_RF_228_2_3A, rule_RF_228_2_3B, rule_RF_228_2_3C, rule_RF_228_2_3D_i, rule_RF_228_2_3D_ii, rule_RF_228_2_4, rule_RF_228_3A, rule_RF_228_3B, rule_RF_228_4A, rule_RF_228_4B, rule_RF_228_6, rule_RF_228_7, rule_RF_229_1, rule_RF_229_2, rule_RF_229_2_1, rule_RF_229_3, rule_RF_238_1A_i, rule_RF_238_1A_ii, rule_RF_238_1A_iii, rule_RF_238_1B, rule_RF_238_2, rule_RF_238_2_1, rule_RF_238_3A, rule_RF_238_3B, rule_RF_238_4, rule_RF_240_1, rule_RF_240_1_1, rule_RF_240_1_2, rule_RF_240_1_3A, rule_RF_240_1_3B, rule_RF_240_1_3C, rule_RF_240_1_3D, rule_RF_240_1_4A, rule_RF_240_1_4B, rule_RF_240_1_4C, rule_RF_240_1_4D, rule_RF_240_1_5, rule_RF_240_2, rule_RF_240_2_1, rule_RF_240_3, rule_RF_240_3_1, rule_RF_240_4A, rule_RF_240_4B, rule_RF_240_5, rule_RF_240_6, rule_RF_240_7, rule_RF_241_1, rule_RF_241_1_1, rule_RF_241_1_1B, rule_RF_241_1_1C, rule_RF_241_1_2, rule_RF_241_1_2B, rule_RF_241_1_2C, rule_RF_241_1_3, rule_RF_241_1_4, rule_RF_241_1_5, rule_RF_241_2, rule_RF_242_1, rule_RF_242_1_1, rule_RF_242_1_2, rule_RF_242_1_3, rule_RF_242_1_4, rule_RF_242_2, rule_RF_242_2_1, rule_RF_242_2_2, rule_RF_242_2_3, rule_RF_242_3, rule_RF_242_4A, rule_RF_242_4B, rule_RF_242_5A, rule_RF_242_5B, rule_RF_245_1, rule_RF_245_2, rule_RF_246_1, rule_RF_246_2, rule_RF_246_3, rule_RF_246_4, rule_RF_247_1, rule_RF_247_2, rule_RF_247_3, rule_RF_248_1, rule_RF_248_2, rule_RF_248_3, rule_RF_249_1, rule_RF_249_2, rule_RF_250, rule_RF_251_1, rule_RF_251_2]
 
@@ -2706,6 +2816,473 @@ theorem golden_fp14_security_shortfall_cap : amountEq (securityShortfallCap (d 5
 theorem golden_fp15_annual_threshold_full_year_plus_associates : amountEq (annualThresholdAmount (d 4000000) ⟨1, 365⟩ (d 2500000)) (d 6500000) = true := by decide
 theorem golden_fp16_annual_threshold_short_base_year_annualized : amountEq (annualThresholdAmount (d 1000000) ⟨1, 182⟩ (d 0)) ⟨365000000, 182⟩ = true := by decide
 theorem golden_fp17_quarterly_threshold_combined : amountEq (quarterlyThresholdAmount (d 900000) (d 700000)) (d 1600000) = true := by decide
+
+theorem cond_etarf_123_business_pos_1 : (rule_RF_123_BUSINESS.etaRfCond.map (evalEtaRfCond { facts := [.isProfessionCallingTradeManufactureOrUndertaking] })) = some true := by decide
+theorem cond_etarf_123_business_pos_2 : (rule_RF_123_BUSINESS.etaRfCond.map (evalEtaRfCond { facts := [.isRegularOrContinuousLeaseLicenceActivity] })) = some true := by decide
+theorem cond_etarf_123_business_neg_1 : (rule_RF_123_BUSINESS.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_123_business_neg_2 : (rule_RF_123_BUSINESS.etaRfCond.map (evalEtaRfCond { facts := [.isOfficeOrEmployment, .isProfessionCallingTradeManufactureOrUndertaking] })) = some false := by decide
+theorem cond_etarf_123_capital_property_pos_1 : (rule_RF_123_CAPITAL_PROPERTY.etaRfCond.map (evalEtaRfCond { facts := [.isOrWouldBeItaCapitalProperty] })) = some true := by decide
+theorem cond_etarf_123_capital_property_neg_1 : (rule_RF_123_CAPITAL_PROPERTY.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_123_capital_property_neg_2 : (rule_RF_123_CAPITAL_PROPERTY.etaRfCond.map (evalEtaRfCond { facts := [.isItaRegSchIIClass12_14_14_1Or44, .isOrWouldBeItaCapitalProperty] })) = some false := by decide
+theorem cond_etarf_123_commercial_activity_pos_1 : (rule_RF_123_COMMERCIAL_ACTIVITY.etaRfCond.map (evalEtaRfCond { facts := [.isAdventureOrConcernInNatureOfTrade] })) = some true := by decide
+theorem cond_etarf_123_commercial_activity_pos_2 : (rule_RF_123_COMMERCIAL_ACTIVITY.etaRfCond.map (evalEtaRfCond { facts := [.isBusinessCarriedOnByPerson] })) = some true := by decide
+theorem cond_etarf_123_commercial_activity_pos_3 : (rule_RF_123_COMMERCIAL_ACTIVITY.etaRfCond.map (evalEtaRfCond { facts := [.involvesMakingExemptSupplies, .isAdventureOrConcernInNatureOfTrade, .isBusinessCarriedOnByPerson, .isSupplyOfPersonsRealProperty] })) = some true := by decide
+theorem cond_etarf_123_commercial_activity_neg_1 : (rule_RF_123_COMMERCIAL_ACTIVITY.etaRfCond.map (evalEtaRfCond { facts := [.isExemptSupply, .isSupplyOfPersonsRealProperty] })) = some false := by decide
+theorem cond_etarf_123_commercial_activity_neg_2 : (rule_RF_123_COMMERCIAL_ACTIVITY.etaRfCond.map (evalEtaRfCond { facts := [.involvesMakingExemptSupplies, .isAdventureOrConcernInNatureOfTrade] })) = some false := by decide
+theorem cond_etarf_123_commercial_activity_neg_3 : (rule_RF_123_COMMERCIAL_ACTIVITY.etaRfCond.map (evalEtaRfCond { facts := [.involvesMakingExemptSupplies, .isBusinessCarriedOnByPerson] })) = some false := by decide
+theorem cond_etarf_123_commercial_activity_neg_4 : (rule_RF_123_COMMERCIAL_ACTIVITY.etaRfCond.map (evalEtaRfCond { facts := [.isAdventureOrConcernInNatureOfTrade, .isNoReopByIndividualPersonalTrustOrAllIndivPartnership] })) = some false := by decide
+theorem cond_etarf_123_commercial_activity_neg_5 : (rule_RF_123_COMMERCIAL_ACTIVITY.etaRfCond.map (evalEtaRfCond { facts := [.isBusinessCarriedOnByPerson, .isNoReopByIndividualPersonalTrustOrAllIndivPartnership] })) = some false := by decide
+theorem cond_etarf_123_emission_allowance_pos_1 : (rule_RF_123_EMISSION_ALLOWANCE.etaRfCond.map (evalEtaRfCond { facts := [.isPrescribedEmissionAllowanceProperty] })) = some true := by decide
+theorem cond_etarf_123_emission_allowance_pos_2 : (rule_RF_123_EMISSION_ALLOWANCE.etaRfCond.map (evalEtaRfCond { facts := [.isAllowanceCreditOrSimilarInstrument, .issuedOrCreatedByRegulatorOrBodyOrAgency, .representsSpecificCo2eQuantity, .usableUnderPrescribedGhgScheme] })) = some true := by decide
+theorem cond_etarf_123_emission_allowance_pos_3 : (rule_RF_123_EMISSION_ALLOWANCE.etaRfCond.map (evalEtaRfCond { facts := [.isAllowanceCreditOrSimilarInstrument, .issuedOrCreatedByRegulatorOrBodyOrAgency, .representsSpecificCo2eQuantity, .usableUnderRegulatorGhgScheme] })) = some true := by decide
+theorem cond_etarf_123_emission_allowance_neg_1 : (rule_RF_123_EMISSION_ALLOWANCE.etaRfCond.map (evalEtaRfCond { facts := [.isAllowanceCreditOrSimilarInstrument, .issuedOrCreatedByRegulatorOrBodyOrAgency, .representsSpecificCo2eQuantity] })) = some false := by decide
+theorem cond_etarf_123_emission_allowance_neg_2 : (rule_RF_123_EMISSION_ALLOWANCE.etaRfCond.map (evalEtaRfCond { facts := [.isAllowanceCreditOrSimilarInstrument, .issuedOrCreatedByRegulatorOrBodyOrAgency, .usableUnderPrescribedGhgScheme] })) = some false := by decide
+theorem cond_etarf_123_emission_allowance_neg_3 : (rule_RF_123_EMISSION_ALLOWANCE.etaRfCond.map (evalEtaRfCond { facts := [.isAllowanceCreditOrSimilarInstrument, .representsSpecificCo2eQuantity, .usableUnderPrescribedGhgScheme] })) = some false := by decide
+theorem cond_etarf_123_emission_allowance_neg_4 : (rule_RF_123_EMISSION_ALLOWANCE.etaRfCond.map (evalEtaRfCond { facts := [.issuedOrCreatedByRegulatorOrBodyOrAgency, .representsSpecificCo2eQuantity, .usableUnderPrescribedGhgScheme] })) = some false := by decide
+theorem cond_etarf_123_emission_allowance_neg_5 : (rule_RF_123_EMISSION_ALLOWANCE.etaRfCond.map (evalEtaRfCond { facts := [.isAllowanceCreditOrSimilarInstrument, .isPrescribedAllowanceCreditOrInstrument, .issuedOrCreatedByRegulatorOrBodyOrAgency, .representsSpecificCo2eQuantity, .usableUnderPrescribedGhgScheme] })) = some false := by decide
+theorem cond_etarf_123_improvement_pos_1 : (rule_RF_123_IMPROVEMENT.etaRfCond.map (evalEtaRfCond { facts := [.considerationOrValueIncludedInItaCostOrAcb, .isPropertyOrServiceSuppliedOrGoodsImportedToImproveProperty] })) = some true := by decide
+theorem cond_etarf_123_improvement_neg_1 : (rule_RF_123_IMPROVEMENT.etaRfCond.map (evalEtaRfCond { facts := [.considerationOrValueIncludedInItaCostOrAcb] })) = some false := by decide
+theorem cond_etarf_123_improvement_neg_2 : (rule_RF_123_IMPROVEMENT.etaRfCond.map (evalEtaRfCond { facts := [.isPropertyOrServiceSuppliedOrGoodsImportedToImproveProperty] })) = some false := by decide
+theorem cond_etarf_123_month_pos_1 : (rule_RF_123_MONTH.etaRfCond.map (evalEtaRfCond { facts := [.endsLastDayOfNextCalendarMonth, .periodBeginsOnDayInCalendarMonth] })) = some true := by decide
+theorem cond_etarf_123_month_pos_2 : (rule_RF_123_MONTH.etaRfCond.map (evalEtaRfCond { facts := [.endsDayBeforeSameCalendarDayNextMonth, .nextCalendarMonthHasSameCalendarDay, .periodBeginsOnDayInCalendarMonth] })) = some true := by decide
+theorem cond_etarf_123_month_neg_1 : (rule_RF_123_MONTH.etaRfCond.map (evalEtaRfCond { facts := [.endsLastDayOfNextCalendarMonth] })) = some false := by decide
+theorem cond_etarf_123_month_neg_2 : (rule_RF_123_MONTH.etaRfCond.map (evalEtaRfCond { facts := [.endsDayBeforeSameCalendarDayNextMonth, .periodBeginsOnDayInCalendarMonth] })) = some false := by decide
+theorem cond_etarf_123_month_neg_3 : (rule_RF_123_MONTH.etaRfCond.map (evalEtaRfCond { facts := [.endsLastDayOfNextCalendarMonth, .nextCalendarMonthHasSameCalendarDay, .periodBeginsOnDayInCalendarMonth] })) = some false := by decide
+theorem cond_etarf_123_participating_prov_pos_1 : (rule_RF_123_PARTICIPATING_PROV.etaRfCond.map (evalEtaRfCond { facts := [.hasSalesTaxHarmonizationAgreement, .isPrescribedHarmonizedProvince] })) = some true := by decide
+theorem cond_etarf_123_participating_prov_pos_2 : (rule_RF_123_PARTICIPATING_PROV.etaRfCond.map (evalEtaRfCond { facts := [.hasSalesTaxHarmonizationAgreement, .isProvinceOrAreaInScheduleVIII] })) = some true := by decide
+theorem cond_etarf_123_participating_prov_pos_3 : (rule_RF_123_PARTICIPATING_PROV.etaRfCond.map (evalEtaRfCond { facts := [.isNsOrNlOffshoreArea, .isProvinceOrAreaInScheduleVIII, .offshoreActivitiesCarriedOnInArea] })) = some true := by decide
+theorem cond_etarf_123_participating_prov_neg_1 : (rule_RF_123_PARTICIPATING_PROV.etaRfCond.map (evalEtaRfCond { facts := [.hasSalesTaxHarmonizationAgreement, .isNsOrNlOffshoreArea, .isProvinceOrAreaInScheduleVIII] })) = some false := by decide
+theorem cond_etarf_123_participating_prov_neg_2 : (rule_RF_123_PARTICIPATING_PROV.etaRfCond.map (evalEtaRfCond { facts := [.isNsOrNlOffshoreArea, .isPrescribedHarmonizedProvince, .offshoreActivitiesCarriedOnInArea] })) = some false := by decide
+theorem cond_etarf_123_pe_pos_1 : (rule_RF_123_PE.etaRfCond.map (evalEtaRfCond { facts := [.isFixedPlaceOfBusinessOfPerson, .personMakesSuppliesThroughPlace] })) = some true := by decide
+theorem cond_etarf_123_pe_pos_2 : (rule_RF_123_PE.etaRfCond.map (evalEtaRfCond { facts := [.isFixedPlaceOfBusinessOfAnotherPerson, .otherPersonActsInCanadaOnBehalfOfPerson, .personMakesSuppliesThroughOtherInOrdinaryCourse] })) = some true := by decide
+theorem cond_etarf_123_pe_pos_3 : (rule_RF_123_PE.etaRfCond.map (evalEtaRfCond { facts := [.isFixedPlaceOfBusinessOfAnotherPerson, .isFixedPlaceOfBusinessOfPerson, .otherPersonActsInCanadaOnBehalfOfPerson, .personMakesSuppliesThroughOtherInOrdinaryCourse] })) = some true := by decide
+theorem cond_etarf_123_pe_neg_1 : (rule_RF_123_PE.etaRfCond.map (evalEtaRfCond { facts := [.isFixedPlaceOfBusinessOfAnotherPerson, .personMakesSuppliesThroughOtherInOrdinaryCourse] })) = some false := by decide
+theorem cond_etarf_123_pe_neg_2 : (rule_RF_123_PE.etaRfCond.map (evalEtaRfCond { facts := [.otherPersonActsInCanadaOnBehalfOfPerson, .personMakesSuppliesThroughOtherInOrdinaryCourse] })) = some false := by decide
+theorem cond_etarf_123_pe_neg_3 : (rule_RF_123_PE.etaRfCond.map (evalEtaRfCond { facts := [.isFixedPlaceOfBusinessOfAnotherPerson, .otherPersonActsInCanadaOnBehalfOfPerson, .personMakesSuppliesThroughPlace] })) = some false := by decide
+theorem cond_etarf_123_pe_neg_4 : (rule_RF_123_PE.etaRfCond.map (evalEtaRfCond { facts := [.isFixedPlaceOfBusinessOfAnotherPerson, .isFixedPlaceOfBusinessOfPerson, .otherPersonActsInCanadaOnBehalfOfPerson, .otherPersonIsIndependentBrokerOrAgentInOrdinaryCourse, .personMakesSuppliesThroughOtherInOrdinaryCourse] })) = some false := by decide
+theorem cond_etarf_123_property_pos_1 : (rule_RF_123_PROPERTY.etaRfCond.map (evalEtaRfCond { facts := [.isRealPersonalTangibleIntangibleRightShareOrChoseInAction] })) = some true := by decide
+theorem cond_etarf_123_property_neg_1 : (rule_RF_123_PROPERTY.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_123_property_neg_2 : (rule_RF_123_PROPERTY.etaRfCond.map (evalEtaRfCond { facts := [.isMoney, .isRealPersonalTangibleIntangibleRightShareOrChoseInAction] })) = some false := by decide
+theorem cond_etarf_123_recipient_pos_1 : (rule_RF_123_RECIPIENT.etaRfCond.map (evalEtaRfCond { facts := [.considerationPayableOtherwise, .personLiableOtherwiseToPay] })) = some true := by decide
+theorem cond_etarf_123_recipient_pos_2 : (rule_RF_123_RECIPIENT.etaRfCond.map (evalEtaRfCond { facts := [.considerationPayableUnderAgreement, .personLiableUnderAgreementToPay] })) = some true := by decide
+theorem cond_etarf_123_recipient_pos_3 : (rule_RF_123_RECIPIENT.etaRfCond.map (evalEtaRfCond { facts := [.personLiableUnderAgreementToPay, .personReceivingDeliveryPossessionOrService] })) = some true := by decide
+theorem cond_etarf_123_recipient_neg_1 : (rule_RF_123_RECIPIENT.etaRfCond.map (evalEtaRfCond { facts := [.considerationPayableUnderAgreement, .personReceivingDeliveryPossessionOrService] })) = some false := by decide
+theorem cond_etarf_123_recipient_neg_2 : (rule_RF_123_RECIPIENT.etaRfCond.map (evalEtaRfCond { facts := [.personLiableOtherwiseToPay, .personLiableUnderAgreementToPay] })) = some false := by decide
+theorem cond_etarf_123_recipient_neg_3 : (rule_RF_123_RECIPIENT.etaRfCond.map (evalEtaRfCond { facts := [.considerationPayableOtherwise, .personLiableUnderAgreementToPay, .personReceivingDeliveryPossessionOrService] })) = some false := by decide
+theorem cond_etarf_123_recipient_neg_4 : (rule_RF_123_RECIPIENT.etaRfCond.map (evalEtaRfCond { facts := [.considerationPayableOtherwise, .considerationPayableUnderAgreement, .personLiableOtherwiseToPay] })) = some false := by decide
+theorem cond_etarf_123_res_complex_pos_1 : (rule_RF_123_RES_COMPLEX.etaRfCond.map (evalEtaRfCond { facts := [.isSeparateParcelResidentialUnit], days := 59 })) = some true := by decide
+theorem cond_etarf_123_res_complex_pos_2 : (rule_RF_123_RES_COMPLEX.etaRfCond.map (evalEtaRfCond { facts := [.isBuildingPartWithResidentialUnits, .isHotelMotelInnBoardingOrLodgingPremises], days := 59 })) = some true := by decide
+theorem cond_etarf_123_res_complex_pos_3 : (rule_RF_123_RES_COMPLEX.etaRfCond.map (evalEtaRfCond { facts := [.isFloatingHome, .substantiallyAllLeasesProvideShortTermPossession], days := 59 })) = some true := by decide
+theorem cond_etarf_123_res_complex_pos_4 : (rule_RF_123_RES_COMPLEX.etaRfCond.map (evalEtaRfCond { facts := [.isBuildingPartWithResidentialUnits, .substantiallyAllLeasesProvideShortTermPossession], days := 59 })) = some true := by decide
+theorem cond_etarf_123_res_complex_pos_5 : (rule_RF_123_RES_COMPLEX.etaRfCond.map (evalEtaRfCond { facts := [.isHotelMotelInnBoardingOrLodgingPremises, .isIndividualOwnedPrimaryResidenceBuilding, .substantiallyAllLeasesProvideShortTermPossession], days := 59 })) = some true := by decide
+theorem cond_etarf_123_res_complex_pos_6 : (rule_RF_123_RES_COMPLEX.etaRfCond.map (evalEtaRfCond { facts := [.isHotelMotelInnBoardingOrLodgingPremises, .isMobileHome, .substantiallyAllLeasesProvideShortTermPossession], days := 60 })) = some true := by decide
+theorem cond_etarf_123_res_complex_neg_1 : (rule_RF_123_RES_COMPLEX.etaRfCond.map (evalEtaRfCond { facts := [.isHotelMotelInnBoardingOrLodgingPremises, .substantiallyAllLeasesProvideShortTermPossession], days := 60 })) = some false := by decide
+theorem cond_etarf_123_res_complex_neg_2 : (rule_RF_123_RES_COMPLEX.etaRfCond.map (evalEtaRfCond { facts := [.isBuildingPartWithResidentialUnits, .isHotelMotelInnBoardingOrLodgingPremises, .substantiallyAllLeasesProvideShortTermPossession], days := 59 })) = some false := by decide
+theorem cond_etarf_123_service_pos_1 : (rule_RF_123_SERVICE.etaRfCond.map (evalEtaRfCond {})) = some true := by decide
+theorem cond_etarf_123_service_neg_1 : (rule_RF_123_SERVICE.etaRfCond.map (evalEtaRfCond { facts := [.isMoney] })) = some false := by decide
+theorem cond_etarf_123_service_neg_2 : (rule_RF_123_SERVICE.etaRfCond.map (evalEtaRfCond { facts := [.isEmployeeSupplyToEmployerInOfficeOrEmployment] })) = some false := by decide
+theorem cond_etarf_123_service_neg_3 : (rule_RF_123_SERVICE.etaRfCond.map (evalEtaRfCond { facts := [.isProperty] })) = some false := by decide
+theorem cond_etarf_123_charity_pos_1 : (rule_RF_123_CHARITY.etaRfCond.map (evalEtaRfCond { facts := [.isItaRegisteredCaaa] })) = some true := by decide
+theorem cond_etarf_123_charity_pos_2 : (rule_RF_123_CHARITY.etaRfCond.map (evalEtaRfCond { facts := [.isItaRegisteredCharity] })) = some true := by decide
+theorem cond_etarf_123_charity_neg_1 : (rule_RF_123_CHARITY.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_123_charity_neg_2 : (rule_RF_123_CHARITY.etaRfCond.map (evalEtaRfCond { facts := [.isItaRegisteredCaaa, .isPublicInstitution] })) = some false := by decide
+theorem cond_etarf_123_financial_service_pos_1 : (rule_RF_123_FINANCIAL_SERVICE.etaRfCond.map (evalEtaRfCond { facts := [.isListedFinancialActivityParasAToM] })) = some true := by decide
+theorem cond_etarf_123_financial_service_neg_1 : (rule_RF_123_FINANCIAL_SERVICE.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_123_financial_service_neg_2 : (rule_RF_123_FINANCIAL_SERVICE.etaRfCond.map (evalEtaRfCond { facts := [.isExcludedFinancialActivityParasNToT, .isListedFinancialActivityParasAToM] })) = some false := by decide
+theorem cond_etarf_123_fiscal_year_pos_1 : (rule_RF_123_FISCAL_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.periodIsS244ElectedPeriod, .s244ElectionInEffect] })) = some true := by decide
+theorem cond_etarf_123_fiscal_year_pos_2 : (rule_RF_123_FISCAL_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.periodDeterminedUnderS244_1, .s244_1Applies] })) = some true := by decide
+theorem cond_etarf_123_fiscal_year_pos_3 : (rule_RF_123_FISCAL_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.periodDeterminedUnderS244_1, .periodIsS244ElectedPeriod, .periodIsTaxationYear] })) = some true := by decide
+theorem cond_etarf_123_fiscal_year_neg_1 : (rule_RF_123_FISCAL_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.periodIsTaxationYear, .s244_1Applies] })) = some false := by decide
+theorem cond_etarf_123_fiscal_year_neg_2 : (rule_RF_123_FISCAL_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.periodDeterminedUnderS244_1, .periodIsS244ElectedPeriod] })) = some false := by decide
+theorem cond_etarf_123_fiscal_year_neg_3 : (rule_RF_123_FISCAL_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.periodDeterminedUnderS244_1, .periodIsTaxationYear, .s244ElectionInEffect] })) = some false := by decide
+theorem cond_etarf_123_fiscal_year_neg_4 : (rule_RF_123_FISCAL_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.periodIsS244ElectedPeriod, .s244ElectionInEffect, .s244_1Applies] })) = some false := by decide
+theorem cond_etarf_123_money_pos_1 : (rule_RF_123_MONEY.etaRfCond.map (evalEtaRfCond { facts := [.isCurrencyOrNegotiablePaymentInstrument] })) = some true := by decide
+theorem cond_etarf_123_money_neg_1 : (rule_RF_123_MONEY.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_123_money_neg_2 : (rule_RF_123_MONEY.etaRfCond.map (evalEtaRfCond { facts := [.isCurrencyFmvExceedsFaceValueOrNumismatic, .isCurrencyOrNegotiablePaymentInstrument] })) = some false := by decide
+theorem cond_etarf_123_taxation_year_pos_1 : (rule_RF_123_TAXATION_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.isItaTaxpayer, .periodIsItaTaxationYear] })) = some true := by decide
+theorem cond_etarf_123_taxation_year_pos_2 : (rule_RF_123_TAXATION_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.isItaS249_1_1biiPartnership, .periodIsPartnershipFiscalPeriod] })) = some true := by decide
+theorem cond_etarf_123_taxation_year_pos_3 : (rule_RF_123_TAXATION_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.isItaTaxpayer, .periodIsHypotheticalNonProfCorpTaxYear] })) = some true := by decide
+theorem cond_etarf_123_taxation_year_neg_1 : (rule_RF_123_TAXATION_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.periodIsItaTaxationYear] })) = some false := by decide
+theorem cond_etarf_123_taxation_year_neg_2 : (rule_RF_123_TAXATION_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.isItaTaxpayer, .isUnincPersonExemptUnderItaS149_1, .periodIsItaTaxationYear] })) = some false := by decide
+theorem cond_etarf_123_taxation_year_neg_3 : (rule_RF_123_TAXATION_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.isItaTaxpayer, .isItaTaxpayerOrS249PartnershipBranch, .periodIsHypotheticalNonProfCorpTaxYear, .periodIsPartnershipFiscalPeriod] })) = some false := by decide
+theorem cond_etarf_123_taxation_year_neg_4 : (rule_RF_123_TAXATION_YEAR.etaRfCond.map (evalEtaRfCond { facts := [.isItaS249_1_1biiPartnership, .isItaTaxpayer, .isItaTaxpayerOrS249PartnershipBranch, .isUnincPersonExemptUnderItaS149_1, .periodIsHypotheticalNonProfCorpTaxYear, .periodIsItaTaxationYear] })) = some false := by decide
+theorem cond_etarf_123_taxi_business_pos_1 : (rule_RF_123_TAXI_BUSINESS.etaRfCond.map (evalEtaRfCond { facts := [.isPlatformArrangedAutomobilePassengerTransportInCanada] })) = some true := by decide
+theorem cond_etarf_123_taxi_business_pos_2 : (rule_RF_123_TAXI_BUSINESS.etaRfCond.map (evalEtaRfCond { facts := [.isRegulatedTaxiPassengerTransportBusinessInCanada] })) = some true := by decide
+theorem cond_etarf_123_taxi_business_neg_1 : (rule_RF_123_TAXI_BUSINESS.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_123_taxi_business_neg_2 : (rule_RF_123_TAXI_BUSINESS.etaRfCond.map (evalEtaRfCond { facts := [.isNonTaxableSupplyPartOfPlatformBusiness, .isPlatformArrangedAutomobilePassengerTransportInCanada] })) = some false := by decide
+theorem cond_etarf_123_taxi_business_neg_3 : (rule_RF_123_TAXI_BUSINESS.etaRfCond.map (evalEtaRfCond { facts := [.isPlatformArrangedAutomobilePassengerTransportInCanada, .isPrescribedExcludedTaxiBusinessOrActivity] })) = some false := by decide
+theorem cond_etarf_123_taxi_business_neg_4 : (rule_RF_123_TAXI_BUSINESS.etaRfCond.map (evalEtaRfCond { facts := [.isPlatformArrangedAutomobilePassengerTransportInCanada, .isSightseeingOrSchoolTransportOperation] })) = some false := by decide
+theorem cond_etarf_148_1_pos_1 : (rule_RF_148_1.etaRfCond.map (evalEtaRfCond { facts := [.testingFourPrecedingCalendarQuarters], consideration := 30000 })) = some true := by decide
+theorem cond_etarf_148_1_neg_1 : (rule_RF_148_1.etaRfCond.map (evalEtaRfCond { consideration := 29999 })) = some false := by decide
+theorem cond_etarf_148_1_neg_2 : (rule_RF_148_1.etaRfCond.map (evalEtaRfCond { facts := [.testingFourPrecedingCalendarQuarters], consideration := 30001 })) = some false := by decide
+theorem cond_etarf_148_1_neg_3 : (rule_RF_148_1.etaRfCond.map (evalEtaRfCond { facts := [.isPublicServiceBody, .testingFourPrecedingCalendarQuarters], consideration := 29999 })) = some false := by decide
+theorem cond_etarf_148_1_psb_pos_1 : (rule_RF_148_1_PSB.etaRfCond.map (evalEtaRfCond { facts := [.isPublicServiceBody, .testingFourPrecedingCalendarQuarters], consideration := 50000 })) = some true := by decide
+theorem cond_etarf_148_1_psb_neg_1 : (rule_RF_148_1_PSB.etaRfCond.map (evalEtaRfCond { facts := [.isPublicServiceBody], consideration := 49999 })) = some false := by decide
+theorem cond_etarf_148_1_psb_neg_2 : (rule_RF_148_1_PSB.etaRfCond.map (evalEtaRfCond { facts := [.testingFourPrecedingCalendarQuarters], consideration := 49999 })) = some false := by decide
+theorem cond_etarf_148_1_psb_neg_3 : (rule_RF_148_1_PSB.etaRfCond.map (evalEtaRfCond { facts := [.isPublicServiceBody, .testingFourPrecedingCalendarQuarters], consideration := 50001 })) = some false := by decide
+theorem cond_etarf_148_2_pos_1 : (rule_RF_148_2.etaRfCond.map (evalEtaRfCond { facts := [.testingSingleCalendarQuarter], consideration := 30001 })) = some true := by decide
+theorem cond_etarf_148_2_neg_1 : (rule_RF_148_2.etaRfCond.map (evalEtaRfCond { consideration := 30001 })) = some false := by decide
+theorem cond_etarf_148_2_neg_2 : (rule_RF_148_2.etaRfCond.map (evalEtaRfCond { facts := [.testingSingleCalendarQuarter], consideration := 30000 })) = some false := by decide
+theorem cond_etarf_148_2_neg_3 : (rule_RF_148_2.etaRfCond.map (evalEtaRfCond { facts := [.isPublicServiceBody, .testingSingleCalendarQuarter], consideration := 30001 })) = some false := by decide
+theorem cond_etarf_148_2_psb_pos_1 : (rule_RF_148_2_PSB.etaRfCond.map (evalEtaRfCond { facts := [.isPublicServiceBody, .testingSingleCalendarQuarter], consideration := 50001 })) = some true := by decide
+theorem cond_etarf_148_2_psb_neg_1 : (rule_RF_148_2_PSB.etaRfCond.map (evalEtaRfCond { facts := [.isPublicServiceBody], consideration := 50001 })) = some false := by decide
+theorem cond_etarf_148_2_psb_neg_2 : (rule_RF_148_2_PSB.etaRfCond.map (evalEtaRfCond { facts := [.testingSingleCalendarQuarter], consideration := 50001 })) = some false := by decide
+theorem cond_etarf_148_2_psb_neg_3 : (rule_RF_148_2_PSB.etaRfCond.map (evalEtaRfCond { facts := [.isPublicServiceBody, .testingSingleCalendarQuarter], consideration := 50000 })) = some false := by decide
+theorem cond_etarf_148_3_pos_1 : (rule_RF_148_3.etaRfCond.map (evalEtaRfCond { facts := [.isRegisteredUnderSubdivEDivII] })) = some true := by decide
+theorem cond_etarf_148_3_pos_2 : (rule_RF_148_3.etaRfCond.map (evalEtaRfCond { facts := [.isNonResident, .makesSupplyInCanadaOfAdmissions, .onlyBusinessInCanadaIsAdmissionsSupplies] })) = some true := by decide
+theorem cond_etarf_148_3_neg_1 : (rule_RF_148_3.etaRfCond.map (evalEtaRfCond { facts := [.isNonResident, .onlyBusinessInCanadaIsAdmissionsSupplies] })) = some false := by decide
+theorem cond_etarf_148_3_neg_2 : (rule_RF_148_3.etaRfCond.map (evalEtaRfCond { facts := [.isNonResident, .makesSupplyInCanadaOfAdmissions] })) = some false := by decide
+theorem cond_etarf_148_3_neg_3 : (rule_RF_148_3.etaRfCond.map (evalEtaRfCond { facts := [.makesSupplyInCanadaOfAdmissions, .onlyBusinessInCanadaIsAdmissionsSupplies] })) = some false := by decide
+theorem cond_etarf_148_1_1_pos_1 : (rule_RF_148_1_1.etaRfCond.map (evalEtaRfCond { facts := [.revenueRecognizedUnderAccountingMethodOrItaForYear] })) = some true := by decide
+theorem cond_etarf_148_1_1_neg_1 : (rule_RF_148_1_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_148_1_1_neg_2 : (rule_RF_148_1_1.etaRfCond.map (evalEtaRfCond { facts := [.amountPreviouslyIncludedInPrecedingFiscalYear, .revenueRecognizedUnderAccountingMethodOrItaForYear] })) = some false := by decide
+theorem cond_etarf_148_1_1_neg_3 : (rule_RF_148_1_1.etaRfCond.map (evalEtaRfCond { facts := [.isExcludedTaxDutyOrFeeRefundRebateOrCredit, .revenueRecognizedUnderAccountingMethodOrItaForYear] })) = some false := by decide
+theorem cond_etarf_148_1_2_pos_1 : (rule_RF_148_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isPublicInstitutionInFiscalYear], prevYr1GrossRev := 250001, prevYr2GrossRev := 250000 })) = some true := by decide
+theorem cond_etarf_148_1_2_pos_2 : (rule_RF_148_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInFiscalYear], prevYr1GrossRev := 250000, prevYr2GrossRev := 250001 })) = some true := by decide
+theorem cond_etarf_148_1_2_pos_3 : (rule_RF_148_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInFiscalYear], prevYr1GrossRev := 250001, prevYr2GrossRev := 250000 })) = some true := by decide
+theorem cond_etarf_148_1_2_pos_4 : (rule_RF_148_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInFiscalYear, .isFirstFiscalYear], prevYr1GrossRev := 250001, prevYr2GrossRev := 250001 })) = some true := by decide
+theorem cond_etarf_148_1_2_neg_1 : (rule_RF_148_1_2.etaRfCond.map (evalEtaRfCond { prevYr1GrossRev := 250000, prevYr2GrossRev := 250000 })) = some false := by decide
+theorem cond_etarf_148_1_2_neg_2 : (rule_RF_148_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInFiscalYear], prevYr1GrossRev := 250001, prevYr2GrossRev := 250001 })) = some false := by decide
+theorem cond_etarf_148_1_2_neg_3 : (rule_RF_148_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInFiscalYear, .isSecondFiscalYear], prevYr1GrossRev := 250001, prevYr2GrossRev := 250000 })) = some false := by decide
+theorem cond_etarf_225_1_pos_1 : (rule_RF_225_1.etaRfCond.map (evalEtaRfCond { facts := [.computingNetTaxForReportingPeriod] })) = some true := by decide
+theorem cond_etarf_225_1_neg_1 : (rule_RF_225_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_225_1_neg_2 : (rule_RF_225_1.etaRfCond.map (evalEtaRfCond { facts := [.computingNetTaxForReportingPeriod, .overriddenBySpecializedSubdivBNetTaxRegime] })) = some false := by decide
+theorem cond_etarf_225_3_pos_1 : (rule_RF_225_3.etaRfCond.map (evalEtaRfCond { facts := [.amountPreviouslyClaimedOrIncludedInPrecedingPeriod] })) = some true := by decide
+theorem cond_etarf_225_3_pos_2 : (rule_RF_225_3.etaRfCond.map (evalEtaRfCond { facts := [.amountPreviouslyClaimedOrIncludedInPrecedingPeriod, .claimingInReturnWithoutMinisterialDisallowance, .priorDisentitlementSolelyForS169_4BeforeFiling, .reportedPriorErrorInWritingAtOrBeforeFiling] })) = some true := by decide
+theorem cond_etarf_225_3_pos_3 : (rule_RF_225_3.etaRfCond.map (evalEtaRfCond { facts := [.amountPreviouslyClaimedOrIncludedInPrecedingPeriod, .claimingInReturnWithoutMinisterialDisallowance, .paidAmountAndInterestAtOrBeforeFiling, .priorDisentitlementSolelyForS169_4BeforeFiling] })) = some true := by decide
+theorem cond_etarf_225_3_neg_1 : (rule_RF_225_3.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_225_3_neg_2 : (rule_RF_225_3.etaRfCond.map (evalEtaRfCond { facts := [.amountPreviouslyClaimedOrIncludedInPrecedingPeriod, .priorDisentitlementSolelyForS169_4BeforeFiling] })) = some false := by decide
+theorem cond_etarf_225_3_neg_3 : (rule_RF_225_3.etaRfCond.map (evalEtaRfCond { facts := [.amountPreviouslyClaimedOrIncludedInPrecedingPeriod, .claimingInReturnWithoutMinisterialDisallowance, .paidAmountAndInterestAtOrBeforeFiling, .priorDisentitlementSolelyForS169_4BeforeFiling, .reportedPriorErrorInWritingAtOrBeforeFiling] })) = some false := by decide
+theorem cond_etarf_225_3_neg_4 : (rule_RF_225_3.etaRfCond.map (evalEtaRfCond { facts := [.amountPreviouslyClaimedOrIncludedInPrecedingPeriod, .claimingInReturnWithoutMinisterialDisallowance, .priorDisentitlementSolelyForS169_4BeforeFiling, .reportedAtLeast3MonthsBeforeS298_1Expiry, .reportedPriorErrorInWritingAtOrBeforeFiling] })) = some false := by decide
+theorem cond_etarf_225_4a_i_pos_1 : (rule_RF_225_4A_i.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .personPaidTaxAfterPeriodEndAndBeforeClaim, .supplierDidNotChargeTaxBeforeEndOfPeriod] })) = some true := by decide
+theorem cond_etarf_225_4a_i_neg_1 : (rule_RF_225_4A_i.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .personPaidTaxAfterPeriodEndAndBeforeClaim] })) = some false := by decide
+theorem cond_etarf_225_4a_i_neg_2 : (rule_RF_225_4A_i.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .supplierDidNotChargeTaxBeforeEndOfPeriod] })) = some false := by decide
+theorem cond_etarf_225_4a_i_neg_3 : (rule_RF_225_4A_i.etaRfCond.map (evalEtaRfCond { facts := [.personPaidTaxAfterPeriodEndAndBeforeClaim, .supplierDidNotChargeTaxBeforeEndOfPeriod] })) = some false := by decide
+theorem cond_etarf_225_4a_i_neg_4 : (rule_RF_225_4A_i.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .personPaidTaxAfterPeriodEndAndBeforeClaim, .s225_4cApplies, .supplierDidNotChargeTaxBeforeEndOfPeriod] })) = some false := by decide
+theorem cond_etarf_225_4a_i_neg_5 : (rule_RF_225_4A_i.etaRfCond.map (evalEtaRfCond { facts := [.claimedOnOrBeforeEarlierOf2YrAfterChargeFyAnd4YrAfterPeriod, .isSpecifiedPersonInPeriod, .personPaidTaxAfterPeriodEndAndBeforeClaim, .supplierDidNotChargeTaxBeforeEndOfPeriod] })) = some false := by decide
+theorem cond_etarf_225_4a_ii_pos_1 : (rule_RF_225_4A_ii.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson, .personPaidTaxPayableOnAcquisitionOrImportation] })) = some true := by decide
+theorem cond_etarf_225_4a_ii_neg_1 : (rule_RF_225_4A_ii.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .personPaidTaxPayableOnAcquisitionOrImportation] })) = some false := by decide
+theorem cond_etarf_225_4a_ii_neg_2 : (rule_RF_225_4A_ii.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson] })) = some false := by decide
+theorem cond_etarf_225_4a_ii_neg_3 : (rule_RF_225_4A_ii.etaRfCond.map (evalEtaRfCond { facts := [.itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson, .personPaidTaxPayableOnAcquisitionOrImportation] })) = some false := by decide
+theorem cond_etarf_225_4a_ii_neg_4 : (rule_RF_225_4A_ii.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson, .personPaidTaxPayableOnAcquisitionOrImportation, .s225_4cApplies] })) = some false := by decide
+theorem cond_etarf_225_4a_ii_neg_5 : (rule_RF_225_4A_ii.etaRfCond.map (evalEtaRfCond { facts := [.claimedOnOrBefore4YrReturnDueDate, .isSpecifiedPersonInPeriod, .itcPreviouslyClaimedWithin2YrByUnentitledOtherPerson, .personPaidTaxPayableOnAcquisitionOrImportation] })) = some false := by decide
+theorem cond_etarf_225_4a_iii_pos_1 : (rule_RF_225_4A_iii.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod] })) = some true := by decide
+theorem cond_etarf_225_4a_iii_neg_1 : (rule_RF_225_4A_iii.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_225_4a_iii_neg_2 : (rule_RF_225_4A_iii.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .s225_4aiOr4aiiApplies] })) = some false := by decide
+theorem cond_etarf_225_4a_iii_neg_3 : (rule_RF_225_4A_iii.etaRfCond.map (evalEtaRfCond { facts := [.claimedOnOrBefore2YrAfterFyReturnDueDate, .isSpecifiedPersonInPeriod] })) = some false := by decide
+theorem cond_etarf_225_4a_iii_neg_4 : (rule_RF_225_4A_iii.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod, .s225_4cApplies] })) = some false := by decide
+theorem cond_etarf_225_4b_pos_1 : (rule_RF_225_4B.etaRfCond.map (evalEtaRfCond {})) = some true := by decide
+theorem cond_etarf_225_4b_neg_1 : (rule_RF_225_4B.etaRfCond.map (evalEtaRfCond { facts := [.isSpecifiedPersonInPeriod] })) = some false := by decide
+theorem cond_etarf_225_4b_neg_2 : (rule_RF_225_4B.etaRfCond.map (evalEtaRfCond { facts := [.claimedOnOrBefore4YrReturnDueDate] })) = some false := by decide
+theorem cond_etarf_225_4b_neg_3 : (rule_RF_225_4B.etaRfCond.map (evalEtaRfCond { facts := [.s225_4cApplies] })) = some false := by decide
+theorem cond_etarf_225_4c_pos_1 : (rule_RF_225_4C.etaRfCond.map (evalEtaRfCond { facts := [.personPaidTaxAfter4YrWindowAndBeforeClaim, .supplierDidNotChargeTaxBeforeEndOf4YrWindow, .supplierDisclosedInWritingMinisterAssessedSupplier] })) = some true := by decide
+theorem cond_etarf_225_4c_neg_1 : (rule_RF_225_4C.etaRfCond.map (evalEtaRfCond { facts := [.personPaidTaxAfter4YrWindowAndBeforeClaim, .supplierDidNotChargeTaxBeforeEndOf4YrWindow] })) = some false := by decide
+theorem cond_etarf_225_4c_neg_2 : (rule_RF_225_4C.etaRfCond.map (evalEtaRfCond { facts := [.personPaidTaxAfter4YrWindowAndBeforeClaim, .supplierDisclosedInWritingMinisterAssessedSupplier] })) = some false := by decide
+theorem cond_etarf_225_4c_neg_3 : (rule_RF_225_4C.etaRfCond.map (evalEtaRfCond { facts := [.supplierDidNotChargeTaxBeforeEndOf4YrWindow, .supplierDisclosedInWritingMinisterAssessedSupplier] })) = some false := by decide
+theorem cond_etarf_225_4c_neg_4 : (rule_RF_225_4C.etaRfCond.map (evalEtaRfCond { facts := [.claimedOnOrBeforeDueDateOfPaymentPeriodReturn, .personPaidTaxAfter4YrWindowAndBeforeClaim, .supplierDidNotChargeTaxBeforeEndOf4YrWindow, .supplierDisclosedInWritingMinisterAssessedSupplier] })) = some false := by decide
+theorem cond_etarf_225_4_1_pos_1 : (rule_RF_225_4_1.etaRfCond.map (evalEtaRfCond { currThreshold := 6000001, prevThreshold := 6000001 })) = some true := by decide
+theorem cond_etarf_225_4_1_pos_2 : (rule_RF_225_4_1.etaRfCond.map (evalEtaRfCond { facts := [.isLfiS149_1aItoX], currThreshold := 6000000, prevThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_225_4_1_neg_1 : (rule_RF_225_4_1.etaRfCond.map (evalEtaRfCond { currThreshold := 6000000, prevThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_225_4_1_neg_2 : (rule_RF_225_4_1.etaRfCond.map (evalEtaRfCond { currThreshold := 6000001, prevThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_225_4_1_neg_3 : (rule_RF_225_4_1.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInPeriod], currThreshold := 6000001, prevThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_225_4_1_neg_4 : (rule_RF_225_4_1.etaRfCond.map (evalEtaRfCond { facts := [.substantiallyAllNonFinServSuppliesTaxableInEitherPrev2Fy], currThreshold := 6000001, prevThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_225_6a_pos_1 : (rule_RF_225_6A.etaRfCond.map (evalEtaRfCond { facts := [.biaTrusteeAppointedForBankruptRegistrant, .returnFiledAfterAppointmentForPreAppointmentPeriod] })) = some true := by decide
+theorem cond_etarf_225_6a_neg_1 : (rule_RF_225_6A.etaRfCond.map (evalEtaRfCond { facts := [.biaTrusteeAppointedForBankruptRegistrant] })) = some false := by decide
+theorem cond_etarf_225_6a_neg_2 : (rule_RF_225_6A.etaRfCond.map (evalEtaRfCond { facts := [.returnFiledAfterAppointmentForPreAppointmentPeriod] })) = some false := by decide
+theorem cond_etarf_225_6a_neg_3 : (rule_RF_225_6A.etaRfCond.map (evalEtaRfCond { facts := [.allPreAppointmentReturnsFiledAndAmountsRemittedOnOrBeforeFiling, .biaTrusteeAppointedForBankruptRegistrant, .returnFiledAfterAppointmentForPreAppointmentPeriod] })) = some false := by decide
+theorem cond_etarf_225_6b_pos_1 : (rule_RF_225_6B.etaRfCond.map (evalEtaRfCond { facts := [.biaTrusteeAppointedForBankruptRegistrant, .preAppointmentItcOrDeductionClaimedInPostAppointmentPeriodReturn] })) = some true := by decide
+theorem cond_etarf_225_6b_neg_1 : (rule_RF_225_6B.etaRfCond.map (evalEtaRfCond { facts := [.biaTrusteeAppointedForBankruptRegistrant] })) = some false := by decide
+theorem cond_etarf_225_6b_neg_2 : (rule_RF_225_6B.etaRfCond.map (evalEtaRfCond { facts := [.preAppointmentItcOrDeductionClaimedInPostAppointmentPeriodReturn] })) = some false := by decide
+theorem cond_etarf_225_6b_neg_3 : (rule_RF_225_6B.etaRfCond.map (evalEtaRfCond { facts := [.allPreAppointmentReturnsFiledAndAmountsRemittedOnOrBeforeFiling, .biaTrusteeAppointedForBankruptRegistrant, .preAppointmentItcOrDeductionClaimedInPostAppointmentPeriodReturn] })) = some false := by decide
+theorem cond_etarf_228_2_pos_1 : (rule_RF_228_2.etaRfCond.map (evalEtaRfCond { facts := [.netTaxIsPositive, .remitDeadlineIsReturnDueDate] })) = some true := by decide
+theorem cond_etarf_228_2_pos_2 : (rule_RF_228_2.etaRfCond.map (evalEtaRfCond { facts := [.isS238_1aiiJune15Individual, .netTaxIsPositive, .remitDeadlineIsApril30FollowingYear] })) = some true := by decide
+theorem cond_etarf_228_2_neg_1 : (rule_RF_228_2.etaRfCond.map (evalEtaRfCond { facts := [.remitDeadlineIsReturnDueDate] })) = some false := by decide
+theorem cond_etarf_228_2_neg_2 : (rule_RF_228_2.etaRfCond.map (evalEtaRfCond { facts := [.netTaxIsPositive, .remitDeadlineIsApril30FollowingYear] })) = some false := by decide
+theorem cond_etarf_228_2_neg_3 : (rule_RF_228_2.etaRfCond.map (evalEtaRfCond { facts := [.isS238_1aiiJune15Individual, .netTaxIsPositive, .remitDeadlineIsReturnDueDate] })) = some false := by decide
+theorem cond_etarf_228_2_neg_4 : (rule_RF_228_2.etaRfCond.map (evalEtaRfCond { facts := [.netTaxIsPositive, .remitDeadlineIsReturnDueDate, .s228_2_1Applies] })) = some false := by decide
+theorem cond_etarf_228_2_neg_5 : (rule_RF_228_2.etaRfCond.map (evalEtaRfCond { facts := [.netTaxIsPositive, .remitDeadlineIsReturnDueDate, .s228_2_3Applies] })) = some false := by decide
+theorem cond_etarf_228_2_1a_int_pos_1 : (rule_RF_228_2_1A_INT.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1InterimReturn] })) = some true := by decide
+theorem cond_etarf_228_2_1a_int_neg_1 : (rule_RF_228_2_1A_INT.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_228_2_1a_int_neg_2 : (rule_RF_228_2_1A_INT.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1InterimReturn, .s228_2_2FirstFyModificationApplies] })) = some false := by decide
+theorem cond_etarf_228_2_1a_pos_1 : (rule_RF_228_2_1A.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1InterimReturn] })) = some true := by decide
+theorem cond_etarf_228_2_1a_neg_1 : (rule_RF_228_2_1A.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_228_2_1b_pos_1 : (rule_RF_228_2_1B.etaRfCond.map (evalEtaRfCond { facts := [.interimNetTaxIsPositive, .isSlfiRequiredToFileS238_2_1InterimReturn] })) = some true := by decide
+theorem cond_etarf_228_2_1b_neg_1 : (rule_RF_228_2_1B.etaRfCond.map (evalEtaRfCond { facts := [.interimNetTaxIsPositive] })) = some false := by decide
+theorem cond_etarf_228_2_1b_neg_2 : (rule_RF_228_2_1B.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1InterimReturn] })) = some false := by decide
+theorem cond_etarf_228_2_2_pos_1 : (rule_RF_228_2_2.etaRfCond.map (evalEtaRfCond { facts := [.becomesSlfiDuringPeriodEndingInFiscalYear], yyyymm := 199704 })) = some true := by decide
+theorem cond_etarf_228_2_2_neg_1 : (rule_RF_228_2_2.etaRfCond.map (evalEtaRfCond { yyyymm := 199704 })) = some false := by decide
+theorem cond_etarf_228_2_2_neg_2 : (rule_RF_228_2_2.etaRfCond.map (evalEtaRfCond { facts := [.becomesSlfiDuringPeriodEndingInFiscalYear], yyyymm := 199703 })) = some false := by decide
+theorem cond_etarf_228_2_3a_pos_1 : (rule_RF_228_2_3A.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1FinalReturn] })) = some true := by decide
+theorem cond_etarf_228_2_3a_neg_1 : (rule_RF_228_2_3A.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_228_2_3b_pos_1 : (rule_RF_228_2_3B.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1FinalReturn, .netTaxIsPositive] })) = some true := by decide
+theorem cond_etarf_228_2_3b_neg_1 : (rule_RF_228_2_3B.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1FinalReturn] })) = some false := by decide
+theorem cond_etarf_228_2_3b_neg_2 : (rule_RF_228_2_3B.etaRfCond.map (evalEtaRfCond { facts := [.netTaxIsPositive] })) = some false := by decide
+theorem cond_etarf_228_2_3c_pos_1 : (rule_RF_228_2_3C.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1FinalReturn] })) = some true := by decide
+theorem cond_etarf_228_2_3c_neg_1 : (rule_RF_228_2_3C.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_228_2_3d_i_pos_1 : (rule_RF_228_2_3D_i.etaRfCond.map (evalEtaRfCond { facts := [.claimedS228_2_4InterimNetTaxRefund, .interimRefundExceedsCounterfactualS228_3Refund, .isSlfiRequiredToFileS238_2_1FinalReturn] })) = some true := by decide
+theorem cond_etarf_228_2_3d_i_neg_1 : (rule_RF_228_2_3D_i.etaRfCond.map (evalEtaRfCond { facts := [.claimedS228_2_4InterimNetTaxRefund, .interimRefundExceedsCounterfactualS228_3Refund] })) = some false := by decide
+theorem cond_etarf_228_2_3d_i_neg_2 : (rule_RF_228_2_3D_i.etaRfCond.map (evalEtaRfCond { facts := [.claimedS228_2_4InterimNetTaxRefund, .isSlfiRequiredToFileS238_2_1FinalReturn] })) = some false := by decide
+theorem cond_etarf_228_2_3d_i_neg_3 : (rule_RF_228_2_3D_i.etaRfCond.map (evalEtaRfCond { facts := [.interimRefundExceedsCounterfactualS228_3Refund, .isSlfiRequiredToFileS238_2_1FinalReturn] })) = some false := by decide
+theorem cond_etarf_228_2_3d_ii_pos_1 : (rule_RF_228_2_3D_ii.etaRfCond.map (evalEtaRfCond { facts := [.claimedS228_2_4InterimNetTaxRefund, .isSlfiRequiredToFileS238_2_1FinalReturn, .netTaxIsPositive] })) = some true := by decide
+theorem cond_etarf_228_2_3d_ii_neg_1 : (rule_RF_228_2_3D_ii.etaRfCond.map (evalEtaRfCond { facts := [.claimedS228_2_4InterimNetTaxRefund, .netTaxIsPositive] })) = some false := by decide
+theorem cond_etarf_228_2_3d_ii_neg_2 : (rule_RF_228_2_3D_ii.etaRfCond.map (evalEtaRfCond { facts := [.claimedS228_2_4InterimNetTaxRefund, .isSlfiRequiredToFileS238_2_1FinalReturn] })) = some false := by decide
+theorem cond_etarf_228_2_3d_ii_neg_3 : (rule_RF_228_2_3D_ii.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1FinalReturn, .netTaxIsPositive] })) = some false := by decide
+theorem cond_etarf_228_2_4_pos_1 : (rule_RF_228_2_4.etaRfCond.map (evalEtaRfCond { facts := [.interimNetTaxIsNegative, .interimReturnFiledBeforeFinalReturnDueDate, .isSlfiRequiredToFileS238_2_1InterimReturn] })) = some true := by decide
+theorem cond_etarf_228_2_4_neg_1 : (rule_RF_228_2_4.etaRfCond.map (evalEtaRfCond { facts := [.interimNetTaxIsNegative, .interimReturnFiledBeforeFinalReturnDueDate] })) = some false := by decide
+theorem cond_etarf_228_2_4_neg_2 : (rule_RF_228_2_4.etaRfCond.map (evalEtaRfCond { facts := [.interimNetTaxIsNegative, .isSlfiRequiredToFileS238_2_1InterimReturn] })) = some false := by decide
+theorem cond_etarf_228_2_4_neg_3 : (rule_RF_228_2_4.etaRfCond.map (evalEtaRfCond { facts := [.interimReturnFiledBeforeFinalReturnDueDate, .isSlfiRequiredToFileS238_2_1InterimReturn] })) = some false := by decide
+theorem cond_etarf_228_3a_pos_1 : (rule_RF_228_3A.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1FinalReturn, .netTaxIsNegative] })) = some true := by decide
+theorem cond_etarf_228_3a_neg_1 : (rule_RF_228_3A.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1FinalReturn] })) = some false := by decide
+theorem cond_etarf_228_3a_neg_2 : (rule_RF_228_3A.etaRfCond.map (evalEtaRfCond { facts := [.netTaxIsNegative] })) = some false := by decide
+theorem cond_etarf_228_3b_pos_1 : (rule_RF_228_3B.etaRfCond.map (evalEtaRfCond { facts := [.netTaxIsNegative] })) = some true := by decide
+theorem cond_etarf_228_3b_neg_1 : (rule_RF_228_3B.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_228_3b_neg_2 : (rule_RF_228_3B.etaRfCond.map (evalEtaRfCond { facts := [.isSlfiRequiredToFileS238_2_1FinalReturn, .netTaxIsNegative] })) = some false := by decide
+theorem cond_etarf_228_4a_pos_1 : (rule_RF_228_4A.etaRfCond.map (evalEtaRfCond { facts := [.acquiredForUseOrSupplyPrimarilyInCommercialActivities, .divIITaxPayableOnRealPropertyOrEmissionAllowance, .isRegistrant] })) = some true := by decide
+theorem cond_etarf_228_4a_neg_1 : (rule_RF_228_4A.etaRfCond.map (evalEtaRfCond { facts := [.acquiredForUseOrSupplyPrimarilyInCommercialActivities, .divIITaxPayableOnRealPropertyOrEmissionAllowance] })) = some false := by decide
+theorem cond_etarf_228_4a_neg_2 : (rule_RF_228_4A.etaRfCond.map (evalEtaRfCond { facts := [.acquiredForUseOrSupplyPrimarilyInCommercialActivities, .isRegistrant] })) = some false := by decide
+theorem cond_etarf_228_4a_neg_3 : (rule_RF_228_4A.etaRfCond.map (evalEtaRfCond { facts := [.divIITaxPayableOnRealPropertyOrEmissionAllowance, .isRegistrant] })) = some false := by decide
+theorem cond_etarf_228_4a_neg_4 : (rule_RF_228_4A.etaRfCond.map (evalEtaRfCond { facts := [.acquiredForUseOrSupplyPrimarilyInCommercialActivities, .divIITaxPayableOnRealPropertyOrEmissionAllowance, .isRegistrant, .supplierRequiredOrDeemedToCollectTax] })) = some false := by decide
+theorem cond_etarf_228_4b_pos_1 : (rule_RF_228_4B.etaRfCond.map (evalEtaRfCond { facts := [.acquiredForUseOrSupplyPrimarilyInCommercialActivities, .divIITaxPayableOnRealPropertyOrEmissionAllowance] })) = some true := by decide
+theorem cond_etarf_228_4b_pos_2 : (rule_RF_228_4B.etaRfCond.map (evalEtaRfCond { facts := [.divIITaxPayableOnRealPropertyOrEmissionAllowance, .isRegistrant] })) = some true := by decide
+theorem cond_etarf_228_4b_neg_1 : (rule_RF_228_4B.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_228_4b_neg_2 : (rule_RF_228_4B.etaRfCond.map (evalEtaRfCond { facts := [.divIITaxPayableOnRealPropertyOrEmissionAllowance, .supplierRequiredOrDeemedToCollectTax] })) = some false := by decide
+theorem cond_etarf_228_4b_neg_3 : (rule_RF_228_4B.etaRfCond.map (evalEtaRfCond { facts := [.acquiredForUseOrSupplyPrimarilyInCommercialActivities, .divIITaxPayableOnRealPropertyOrEmissionAllowance, .isRegistrant] })) = some false := by decide
+theorem cond_etarf_228_6_pos_1 : (rule_RF_228_6.etaRfCond.map (evalEtaRfCond { facts := [.claimsPartIXNonDivIIIRefundOrRebatePayableAtThatTime, .filesReturnReportingRequiredRemittanceOrPayment] })) = some true := by decide
+theorem cond_etarf_228_6_neg_1 : (rule_RF_228_6.etaRfCond.map (evalEtaRfCond { facts := [.claimsPartIXNonDivIIIRefundOrRebatePayableAtThatTime] })) = some false := by decide
+theorem cond_etarf_228_6_neg_2 : (rule_RF_228_6.etaRfCond.map (evalEtaRfCond { facts := [.filesReturnReportingRequiredRemittanceOrPayment] })) = some false := by decide
+theorem cond_etarf_228_7_pos_1 : (rule_RF_228_7.etaRfCond.map (evalEtaRfCond { facts := [.otherPersonEntitledToPartIXRefundOrRebateAtThatTime, .prescribedCircumstancesAndConditionsForThirdPartyOffsetMet] })) = some true := by decide
+theorem cond_etarf_228_7_neg_1 : (rule_RF_228_7.etaRfCond.map (evalEtaRfCond { facts := [.otherPersonEntitledToPartIXRefundOrRebateAtThatTime] })) = some false := by decide
+theorem cond_etarf_228_7_neg_2 : (rule_RF_228_7.etaRfCond.map (evalEtaRfCond { facts := [.prescribedCircumstancesAndConditionsForThirdPartyOffsetMet] })) = some false := by decide
+theorem cond_etarf_229_1_pos_1 : (rule_RF_229_1.etaRfCond.map (evalEtaRfCond { facts := [.netTaxRefundPayableClaimedInDivVReturn] })) = some true := by decide
+theorem cond_etarf_229_1_neg_1 : (rule_RF_229_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_229_2_pos_1 : (rule_RF_229_2.etaRfCond.map (evalEtaRfCond { facts := [.netTaxRefundPayableClaimedInDivVReturn] })) = some true := by decide
+theorem cond_etarf_229_2_neg_1 : (rule_RF_229_2.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_229_2_neg_2 : (rule_RF_229_2.etaRfCond.map (evalEtaRfCond { facts := [.allKnownRequiredReturnsUnderSevenListedActsFiled, .netTaxRefundPayableClaimedInDivVReturn] })) = some false := by decide
+theorem cond_etarf_229_2_1_pos_1 : (rule_RF_229_2_1.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant] })) = some true := by decide
+theorem cond_etarf_229_2_1_neg_1 : (rule_RF_229_2_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_229_2_1_neg_2 : (rule_RF_229_2_1.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .ministerSatisfiedS240RegistrationInfoProvidedAndAccurate] })) = some false := by decide
+theorem cond_etarf_229_3_pos_1 : (rule_RF_229_3.etaRfCond.map (evalEtaRfCond { facts := [.netTaxRefundPaidUnderS229_1] })) = some true := by decide
+theorem cond_etarf_229_3_neg_1 : (rule_RF_229_3.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_238_1a_i_pos_1 : (rule_RF_238_1A_i.etaRfCond.map (evalEtaRfCond { facts := [.isLfiS149_1aItoX, .isRegistrant, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some true := by decide
+theorem cond_etarf_238_1a_i_neg_1 : (rule_RF_238_1A_i.etaRfCond.map (evalEtaRfCond { facts := [.isLfiS149_1aItoX, .isRegistrant] })) = some false := by decide
+theorem cond_etarf_238_1a_i_neg_2 : (rule_RF_238_1A_i.etaRfCond.map (evalEtaRfCond { facts := [.isLfiS149_1aItoX, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_i_neg_3 : (rule_RF_238_1A_i.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_ii_pos_1 : (rule_RF_238_1A_ii.etaRfCond.map (evalEtaRfCond { facts := [.carriedOnBusinessInYearForItaPurposes, .isIndividualWithCalendarFiscalYear, .isRegistrant, .itaFilingDueDateIsJune15FollowingYear, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some true := by decide
+theorem cond_etarf_238_1a_ii_neg_1 : (rule_RF_238_1A_ii.etaRfCond.map (evalEtaRfCond { facts := [.carriedOnBusinessInYearForItaPurposes, .isIndividualWithCalendarFiscalYear, .isRegistrant, .itaFilingDueDateIsJune15FollowingYear] })) = some false := by decide
+theorem cond_etarf_238_1a_ii_neg_2 : (rule_RF_238_1A_ii.etaRfCond.map (evalEtaRfCond { facts := [.carriedOnBusinessInYearForItaPurposes, .isIndividualWithCalendarFiscalYear, .isRegistrant, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_ii_neg_3 : (rule_RF_238_1A_ii.etaRfCond.map (evalEtaRfCond { facts := [.carriedOnBusinessInYearForItaPurposes, .isIndividualWithCalendarFiscalYear, .itaFilingDueDateIsJune15FollowingYear, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_ii_neg_4 : (rule_RF_238_1A_ii.etaRfCond.map (evalEtaRfCond { facts := [.carriedOnBusinessInYearForItaPurposes, .isRegistrant, .itaFilingDueDateIsJune15FollowingYear, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_ii_neg_5 : (rule_RF_238_1A_ii.etaRfCond.map (evalEtaRfCond { facts := [.isIndividualWithCalendarFiscalYear, .isRegistrant, .itaFilingDueDateIsJune15FollowingYear, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_ii_neg_6 : (rule_RF_238_1A_ii.etaRfCond.map (evalEtaRfCond { facts := [.carriedOnBusinessInYearForItaPurposes, .isIndividualWithCalendarFiscalYear, .isLfiS149_1aItoX, .isRegistrant, .itaFilingDueDateIsJune15FollowingYear, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_iii_pos_1 : (rule_RF_238_1A_iii.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some true := by decide
+theorem cond_etarf_238_1a_iii_neg_1 : (rule_RF_238_1A_iii.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant] })) = some false := by decide
+theorem cond_etarf_238_1a_iii_neg_2 : (rule_RF_238_1A_iii.etaRfCond.map (evalEtaRfCond { facts := [.reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_iii_neg_3 : (rule_RF_238_1A_iii.etaRfCond.map (evalEtaRfCond { facts := [.isLfiS149_1aItoX, .isRegistrant, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1a_iii_neg_4 : (rule_RF_238_1A_iii.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .isS238_1aiiJune15Individual, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_1b_pos_1 : (rule_RF_238_1B.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant] })) = some true := by decide
+theorem cond_etarf_238_1b_neg_1 : (rule_RF_238_1B.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_238_1b_neg_2 : (rule_RF_238_1B.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .reportingPeriodIsOrWouldBeFiscalYearAbsentS251_1] })) = some false := by decide
+theorem cond_etarf_238_2_pos_1 : (rule_RF_238_2.etaRfCond.map (evalEtaRfCond { facts := [.netTaxIsRemittableForPeriod] })) = some true := by decide
+theorem cond_etarf_238_2_neg_1 : (rule_RF_238_2.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_238_2_neg_2 : (rule_RF_238_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .netTaxIsRemittableForPeriod] })) = some false := by decide
+theorem cond_etarf_238_2_1_pos_1 : (rule_RF_238_2_1.etaRfCond.map (evalEtaRfCond { facts := [.isSlfi, .reportingPeriodIsFiscalMonth] })) = some true := by decide
+theorem cond_etarf_238_2_1_pos_2 : (rule_RF_238_2_1.etaRfCond.map (evalEtaRfCond { facts := [.isSlfi, .reportingPeriodIsFiscalQuarter] })) = some true := by decide
+theorem cond_etarf_238_2_1_neg_1 : (rule_RF_238_2_1.etaRfCond.map (evalEtaRfCond { facts := [.isSlfi] })) = some false := by decide
+theorem cond_etarf_238_2_1_neg_2 : (rule_RF_238_2_1.etaRfCond.map (evalEtaRfCond { facts := [.reportingPeriodIsFiscalMonth] })) = some false := by decide
+theorem cond_etarf_238_3a_pos_1 : (rule_RF_238_3A.etaRfCond.map (evalEtaRfCond { facts := [.isNonResident, .makesTaxableSupplyInCanadaOfAdmissionInPeriod] })) = some true := by decide
+theorem cond_etarf_238_3a_neg_1 : (rule_RF_238_3A.etaRfCond.map (evalEtaRfCond { facts := [.isNonResident] })) = some false := by decide
+theorem cond_etarf_238_3a_neg_2 : (rule_RF_238_3A.etaRfCond.map (evalEtaRfCond { facts := [.makesTaxableSupplyInCanadaOfAdmissionInPeriod] })) = some false := by decide
+theorem cond_etarf_238_3b_pos_1 : (rule_RF_238_3B.etaRfCond.map (evalEtaRfCond { facts := [.isNonResident, .makesTaxableSupplyInCanadaOfAdmissionInPeriod] })) = some true := by decide
+theorem cond_etarf_238_3b_neg_1 : (rule_RF_238_3B.etaRfCond.map (evalEtaRfCond { facts := [.isNonResident] })) = some false := by decide
+theorem cond_etarf_238_3b_neg_2 : (rule_RF_238_3B.etaRfCond.map (evalEtaRfCond { facts := [.makesTaxableSupplyInCanadaOfAdmissionInPeriod] })) = some false := by decide
+theorem cond_etarf_240_1_pos_1 : (rule_RF_240_1.etaRfCond.map (evalEtaRfCond { facts := [.makesTaxableSupplyInCanadaInCanadianCommercialActivity] })) = some true := by decide
+theorem cond_etarf_240_1_pos_2 : (rule_RF_240_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnBusinessInCanada, .isNonResident, .makesTaxableSupplyInCanadaInCanadianCommercialActivity] })) = some true := by decide
+theorem cond_etarf_240_1_neg_1 : (rule_RF_240_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_240_1_neg_2 : (rule_RF_240_1.etaRfCond.map (evalEtaRfCond { facts := [.isNonResident, .makesTaxableSupplyInCanadaInCanadianCommercialActivity] })) = some false := by decide
+theorem cond_etarf_240_1_neg_3 : (rule_RF_240_1.etaRfCond.map (evalEtaRfCond { facts := [.isSmallSupplier, .makesTaxableSupplyInCanadaInCanadianCommercialActivity] })) = some false := by decide
+theorem cond_etarf_240_1_neg_4 : (rule_RF_240_1.etaRfCond.map (evalEtaRfCond { facts := [.makesTaxableSupplyInCanadaInCanadianCommercialActivity, .onlyCommercialActivityIsNonBusinessRealPropertySale] })) = some false := by decide
+theorem cond_etarf_240_1_1_pos_1 : (rule_RF_240_1_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .isSmallSupplier] })) = some true := by decide
+theorem cond_etarf_240_1_1_neg_1 : (rule_RF_240_1_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness] })) = some false := by decide
+theorem cond_etarf_240_1_1_neg_2 : (rule_RF_240_1_1.etaRfCond.map (evalEtaRfCond { facts := [.isSmallSupplier] })) = some false := by decide
+theorem cond_etarf_240_1_2_pos_1 : (rule_RF_240_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isPrescribedSlfiForS240_1_2, .isSlfi] })) = some true := by decide
+theorem cond_etarf_240_1_2_neg_1 : (rule_RF_240_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isPrescribedSlfiForS240_1_2] })) = some false := by decide
+theorem cond_etarf_240_1_2_neg_2 : (rule_RF_240_1_2.etaRfCond.map (evalEtaRfCond { facts := [.isSlfi] })) = some false := by decide
+theorem cond_etarf_240_1_3a_pos_1 : (rule_RF_240_1_3A.etaRfCond.map (evalEtaRfCond { facts := [.isPrescribedSlfiGroup] })) = some true := by decide
+theorem cond_etarf_240_1_3a_neg_1 : (rule_RF_240_1_3A.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_240_1_3b_pos_1 : (rule_RF_240_1_3B.etaRfCond.map (evalEtaRfCond { facts := [.isPersonPrescribedForPrescribedSlfiGroup] })) = some true := by decide
+theorem cond_etarf_240_1_3b_neg_1 : (rule_RF_240_1_3B.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_240_1_4a_pos_1 : (rule_RF_240_1_4A.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRequiredToBeRegistered, .isSlfi] })) = some true := by decide
+theorem cond_etarf_240_1_4a_neg_1 : (rule_RF_240_1_4A.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRequiredToBeRegistered] })) = some false := by decide
+theorem cond_etarf_240_1_4a_neg_2 : (rule_RF_240_1_4A.etaRfCond.map (evalEtaRfCond { facts := [.isSlfi] })) = some false := by decide
+theorem cond_etarf_240_1_4b_pos_1 : (rule_RF_240_1_4B.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRegisteredUnderSubdivD, .isSlfi] })) = some true := by decide
+theorem cond_etarf_240_1_4b_neg_1 : (rule_RF_240_1_4B.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRegisteredUnderSubdivD] })) = some false := by decide
+theorem cond_etarf_240_1_4b_neg_2 : (rule_RF_240_1_4B.etaRfCond.map (evalEtaRfCond { facts := [.isSlfi] })) = some false := by decide
+theorem cond_etarf_240_1_4c_pos_1 : (rule_RF_240_1_4C.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRegisteredUnderSubdivD, .isSlfi] })) = some true := by decide
+theorem cond_etarf_240_1_4c_pos_2 : (rule_RF_240_1_4C.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRequiredToBeRegistered, .isSlfi] })) = some true := by decide
+theorem cond_etarf_240_1_4c_neg_1 : (rule_RF_240_1_4C.etaRfCond.map (evalEtaRfCond { facts := [.isSlfi] })) = some false := by decide
+theorem cond_etarf_240_1_4c_neg_2 : (rule_RF_240_1_4C.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRegisteredUnderSubdivD] })) = some false := by decide
+theorem cond_etarf_240_1_4d_pos_1 : (rule_RF_240_1_4D.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRegisteredUnderSubdivD, .isSlfi] })) = some true := by decide
+theorem cond_etarf_240_1_4d_pos_2 : (rule_RF_240_1_4D.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRequiredToBeRegistered, .isSlfi] })) = some true := by decide
+theorem cond_etarf_240_1_4d_neg_1 : (rule_RF_240_1_4D.etaRfCond.map (evalEtaRfCond { facts := [.isSlfi] })) = some false := by decide
+theorem cond_etarf_240_1_4d_neg_2 : (rule_RF_240_1_4D.etaRfCond.map (evalEtaRfCond { facts := [.becomesMemberOfExistingGroupRegisteredUnderSubdivD] })) = some false := by decide
+theorem cond_etarf_240_1_5_pos_1 : (rule_RF_240_1_5.etaRfCond.map (evalEtaRfCond { facts := [.requiredUnderS211_22ToBeRegisteredUnderSubdivD] })) = some true := by decide
+theorem cond_etarf_240_1_5_neg_1 : (rule_RF_240_1_5.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_240_2_pos_1 : (rule_RF_240_2.etaRfCond.map (evalEtaRfCond { facts := [.entersCanadaToMakeTaxableSuppliesOfAdmissions] })) = some true := by decide
+theorem cond_etarf_240_2_neg_1 : (rule_RF_240_2.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_240_2_neg_2 : (rule_RF_240_2.etaRfCond.map (evalEtaRfCond { facts := [.entersCanadaToMakeTaxableSuppliesOfAdmissions, .isRegisteredUnderSubdivEDivII] })) = some false := by decide
+theorem cond_etarf_240_2_1_pos_1 : (rule_RF_240_2_1.etaRfCond.map (evalEtaRfCond { facts := [.requiredToBeRegisteredUnderS240_1To1_2Or1_5] })) = some true := by decide
+theorem cond_etarf_240_2_1_neg_1 : (rule_RF_240_2_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_240_3_pos_1 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.engagedInCommercialActivityInCanada] })) = some true := by decide
+theorem cond_etarf_240_3_pos_2 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.isCorpThatWouldBeS156_1TempMemberAbsentParaA] })) = some true := by decide
+theorem cond_etarf_240_3_pos_3 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.isCorpPartnershipOrTrustHoldingS186OperatingCorpUnitsOrDebt, .isResidentInCanada] })) = some true := by decide
+theorem cond_etarf_240_3_pos_4 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.filesS167_11_2ElectionBeforeS167_11_7aDay, .isRecipientOfS167_11QualifyingOrHypotheticalSupply] })) = some true := by decide
+theorem cond_etarf_240_3_pos_5 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.isListedFinancialInstitution, .isResidentInCanada] })) = some true := by decide
+theorem cond_etarf_240_3_pos_6 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.isCorpAcquiringSubstantiallyAllVotingSharesOfCommercialPropCorp, .isResidentInCanada] })) = some true := by decide
+theorem cond_etarf_240_3_pos_7 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnBusinessOutsideCanadaOrdinaryCourse, .isNonResident, .regularlySolicitsOrdersForTppExportOrDeliveryToCanada] })) = some true := by decide
+theorem cond_etarf_240_3_pos_8 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.agreedToSupplyIppForCanadianUseOrCanadianPropertyOrService, .carriesOnBusinessOutsideCanadaOrdinaryCourse, .isNonResident] })) = some true := by decide
+theorem cond_etarf_240_3_pos_9 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.agreedToSupplyCanadianPerformedServices, .carriesOnBusinessOutsideCanadaOrdinaryCourse, .isNonResident] })) = some true := by decide
+theorem cond_etarf_240_3_neg_1 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.isResidentInCanada] })) = some false := by decide
+theorem cond_etarf_240_3_neg_2 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.filesS167_11_2ElectionBeforeS167_11_7aDay] })) = some false := by decide
+theorem cond_etarf_240_3_neg_3 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.isListedFinancialInstitution] })) = some false := by decide
+theorem cond_etarf_240_3_neg_4 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.isRecipientOfS167_11QualifyingOrHypotheticalSupply] })) = some false := by decide
+theorem cond_etarf_240_3_neg_5 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.isCorpPartnershipOrTrustHoldingS186OperatingCorpUnitsOrDebt] })) = some false := by decide
+theorem cond_etarf_240_3_neg_6 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.engagedInCommercialActivityInCanada, .requiredToBeRegisteredOrIncludedInGroupUnderS240] })) = some false := by decide
+theorem cond_etarf_240_3_neg_7 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnBusinessOutsideCanadaOrdinaryCourse, .isNonResident] })) = some false := by decide
+theorem cond_etarf_240_3_neg_8 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.agreedToSupplyIppForCanadianUseOrCanadianPropertyOrService, .carriesOnBusinessOutsideCanadaOrdinaryCourse] })) = some false := by decide
+theorem cond_etarf_240_3_neg_9 : (rule_RF_240_3.etaRfCond.map (evalEtaRfCond { facts := [.agreedToSupplyCanadianPerformedServices, .isNonResident] })) = some false := by decide
+theorem cond_etarf_240_3_1_pos_1 : (rule_RF_240_3_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .filesPrescribedRequestToExtendRegistrationToAllCanadianActivities, .isSmallSupplier] })) = some true := by decide
+theorem cond_etarf_240_3_1_neg_1 : (rule_RF_240_3_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .filesPrescribedRequestToExtendRegistrationToAllCanadianActivities] })) = some false := by decide
+theorem cond_etarf_240_3_1_neg_2 : (rule_RF_240_3_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .isSmallSupplier] })) = some false := by decide
+theorem cond_etarf_240_3_1_neg_3 : (rule_RF_240_3_1.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedRequestToExtendRegistrationToAllCanadianActivities, .isSmallSupplier] })) = some false := by decide
+theorem cond_etarf_240_4a_pos_1 : (rule_RF_240_4A.etaRfCond.map (evalEtaRfCond { facts := [.solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty] })) = some true := by decide
+theorem cond_etarf_240_4a_neg_1 : (rule_RF_240_4A.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_240_4a_neg_2 : (rule_RF_240_4A.etaRfCond.map (evalEtaRfCond { facts := [.isSmallSupplier, .solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty] })) = some false := by decide
+theorem cond_etarf_240_4b_pos_1 : (rule_RF_240_4B.etaRfCond.map (evalEtaRfCond { facts := [.solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty] })) = some true := by decide
+theorem cond_etarf_240_4b_neg_1 : (rule_RF_240_4B.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_240_4b_neg_2 : (rule_RF_240_4B.etaRfCond.map (evalEtaRfCond { facts := [.isSmallSupplier, .solicitsOrOffersInCanadaS143_1PrescribedMailOrCourierProperty] })) = some false := by decide
+theorem cond_etarf_240_6_pos_1 : (rule_RF_240_6.etaRfCond.map (evalEtaRfCond { facts := [.requiredToBeRegisteredForPartIX] })) = some true := by decide
+theorem cond_etarf_240_6_pos_2 : (rule_RF_240_6.etaRfCond.map (evalEtaRfCond { facts := [.appliesForPartIXRegistration, .hasPermanentEstablishmentInCanada, .peInCanadaOnlyBecauseOfParaB] })) = some true := by decide
+theorem cond_etarf_240_6_pos_3 : (rule_RF_240_6.etaRfCond.map (evalEtaRfCond { facts := [.appliesForPartIXRegistration, .isResidentInCanada, .residentOnlyBecauseOfS132_2] })) = some true := by decide
+theorem cond_etarf_240_6_neg_1 : (rule_RF_240_6.etaRfCond.map (evalEtaRfCond { facts := [.appliesForPartIXRegistration, .hasPermanentEstablishmentInCanada] })) = some false := by decide
+theorem cond_etarf_240_6_neg_2 : (rule_RF_240_6.etaRfCond.map (evalEtaRfCond { facts := [.appliesForPartIXRegistration, .isResidentInCanada] })) = some false := by decide
+theorem cond_etarf_240_6_neg_3 : (rule_RF_240_6.etaRfCond.map (evalEtaRfCond { facts := [.hasPermanentEstablishmentInCanada, .isResidentInCanada, .peInCanadaOnlyBecauseOfParaB, .residentOnlyBecauseOfS132_2] })) = some false := by decide
+theorem cond_etarf_240_7_pos_1 : (rule_RF_240_7.etaRfCond.map (evalEtaRfCond { facts := [.failsToGiveOrMaintainSatisfactorySecurity, .isS240_6SecurityRequiredPerson] })) = some true := by decide
+theorem cond_etarf_240_7_neg_1 : (rule_RF_240_7.etaRfCond.map (evalEtaRfCond { facts := [.failsToGiveOrMaintainSatisfactorySecurity] })) = some false := by decide
+theorem cond_etarf_240_7_neg_2 : (rule_RF_240_7.etaRfCond.map (evalEtaRfCond { facts := [.isS240_6SecurityRequiredPerson] })) = some false := by decide
+theorem cond_etarf_241_1_1_pos_1 : (rule_RF_241_1_1.etaRfCond.map (evalEtaRfCond { facts := [.appliesToRegisterPrescribedS240_1_3SlfiGroup] })) = some true := by decide
+theorem cond_etarf_241_1_1_neg_1 : (rule_RF_241_1_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_241_1_1b_pos_1 : (rule_RF_241_1_1B.etaRfCond.map (evalEtaRfCond { facts := [.memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate, .ministerRegistersSlfiGroupUnderS241_1_1] })) = some true := by decide
+theorem cond_etarf_241_1_1b_neg_1 : (rule_RF_241_1_1B.etaRfCond.map (evalEtaRfCond { facts := [.memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate] })) = some false := by decide
+theorem cond_etarf_241_1_1b_neg_2 : (rule_RF_241_1_1B.etaRfCond.map (evalEtaRfCond { facts := [.ministerRegistersSlfiGroupUnderS241_1_1] })) = some false := by decide
+theorem cond_etarf_241_1_1c_pos_1 : (rule_RF_241_1_1C.etaRfCond.map (evalEtaRfCond { facts := [.ministerRegistersSlfiGroupUnderS241_1_1] })) = some true := by decide
+theorem cond_etarf_241_1_1c_neg_1 : (rule_RF_241_1_1C.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_241_1_2_pos_1 : (rule_RF_241_1_2.etaRfCond.map (evalEtaRfCond { facts := [.applicationMadeUnderS240_1_4bToAddSlfiToGroup] })) = some true := by decide
+theorem cond_etarf_241_1_2_neg_1 : (rule_RF_241_1_2.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_241_1_2b_pos_1 : (rule_RF_241_1_2B.etaRfCond.map (evalEtaRfCond { facts := [.memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate, .ministerAddsSlfiToGroupUnderS241_1_2] })) = some true := by decide
+theorem cond_etarf_241_1_2b_neg_1 : (rule_RF_241_1_2B.etaRfCond.map (evalEtaRfCond { facts := [.memberRegisteredUnderSubdivDOnDayBeforeEffectiveDate] })) = some false := by decide
+theorem cond_etarf_241_1_2b_neg_2 : (rule_RF_241_1_2B.etaRfCond.map (evalEtaRfCond { facts := [.ministerAddsSlfiToGroupUnderS241_1_2] })) = some false := by decide
+theorem cond_etarf_241_1_2c_pos_1 : (rule_RF_241_1_2C.etaRfCond.map (evalEtaRfCond { facts := [.ministerAddsSlfiToGroupUnderS241_1_2] })) = some true := by decide
+theorem cond_etarf_241_1_2c_neg_1 : (rule_RF_241_1_2C.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_241_1_3_pos_1 : (rule_RF_241_1_3.etaRfCond.map (evalEtaRfCond { facts := [.ministerHasReasonToBelieveRegistrationRequiredAndApplicationMissed] })) = some true := by decide
+theorem cond_etarf_241_1_3_neg_1 : (rule_RF_241_1_3.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_241_1_3_neg_2 : (rule_RF_241_1_3.etaRfCond.map (evalEtaRfCond { facts := [.isRegisteredUnderSubdivD, .ministerHasReasonToBelieveRegistrationRequiredAndApplicationMissed] })) = some false := by decide
+theorem cond_etarf_241_1_4_pos_1 : (rule_RF_241_1_4.etaRfCond.map (evalEtaRfCond { facts := [.receivedS241_1_3NoticeOfIntent] })) = some true := by decide
+theorem cond_etarf_241_1_4_neg_1 : (rule_RF_241_1_4.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_241_1_5_pos_1 : (rule_RF_241_1_5.etaRfCond.map (evalEtaRfCond { facts := [.receivedS241_1_3NoticeOfIntent], days := 61 })) = some true := by decide
+theorem cond_etarf_241_1_5_neg_1 : (rule_RF_241_1_5.etaRfCond.map (evalEtaRfCond { days := 61 })) = some false := by decide
+theorem cond_etarf_241_1_5_neg_2 : (rule_RF_241_1_5.etaRfCond.map (evalEtaRfCond { facts := [.receivedS241_1_3NoticeOfIntent], days := 60 })) = some false := by decide
+theorem cond_etarf_241_1_5_neg_3 : (rule_RF_241_1_5.etaRfCond.map (evalEtaRfCond { facts := [.appliedForRegistrationUnderSubdivD, .receivedS241_1_3NoticeOfIntent], days := 61 })) = some false := by decide
+theorem cond_etarf_241_1_5_neg_4 : (rule_RF_241_1_5.etaRfCond.map (evalEtaRfCond { facts := [.ministerSatisfiedRegistrationNotRequired, .receivedS241_1_3NoticeOfIntent], days := 61 })) = some false := by decide
+theorem cond_etarf_241_2_pos_1 : (rule_RF_241_2.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .isSmallSupplier, .onEffectiveDateOfS241_1RegOrS242_2_1Variation] })) = some true := by decide
+theorem cond_etarf_241_2_neg_1 : (rule_RF_241_2.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .isSmallSupplier] })) = some false := by decide
+theorem cond_etarf_241_2_neg_2 : (rule_RF_241_2.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .onEffectiveDateOfS241_1RegOrS242_2_1Variation] })) = some false := by decide
+theorem cond_etarf_241_2_neg_3 : (rule_RF_241_2.etaRfCond.map (evalEtaRfCond { facts := [.isSmallSupplier, .onEffectiveDateOfS241_1RegOrS242_2_1Variation] })) = some false := by decide
+theorem cond_etarf_241_2_neg_4 : (rule_RF_241_2.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .isSmallSupplier, .onEffectiveDateOfS241_1RegOrS242_2_1Variation, .s240_3_1ApprovalEffectiveOnThatDay] })) = some false := by decide
+theorem cond_etarf_242_1_pos_1 : (rule_RF_242_1.etaRfCond.map (evalEtaRfCond { facts := [.isRegisteredUnderSubdivD, .ministerGaveReasonableWrittenNotice, .ministerSatisfiedRegistrationNotRequired] })) = some true := by decide
+theorem cond_etarf_242_1_neg_1 : (rule_RF_242_1.etaRfCond.map (evalEtaRfCond { facts := [.isRegisteredUnderSubdivD, .ministerSatisfiedRegistrationNotRequired] })) = some false := by decide
+theorem cond_etarf_242_1_neg_2 : (rule_RF_242_1.etaRfCond.map (evalEtaRfCond { facts := [.isRegisteredUnderSubdivD, .ministerGaveReasonableWrittenNotice] })) = some false := by decide
+theorem cond_etarf_242_1_neg_3 : (rule_RF_242_1.etaRfCond.map (evalEtaRfCond { facts := [.ministerGaveReasonableWrittenNotice, .ministerSatisfiedRegistrationNotRequired] })) = some false := by decide
+theorem cond_etarf_242_1_1_pos_1 : (rule_RF_242_1_1.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD, .ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson, .ministerSatisfiedGroupRegistrationNotRequired] })) = some true := by decide
+theorem cond_etarf_242_1_1_neg_1 : (rule_RF_242_1_1.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD, .ministerSatisfiedGroupRegistrationNotRequired] })) = some false := by decide
+theorem cond_etarf_242_1_1_neg_2 : (rule_RF_242_1_1.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD, .ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson] })) = some false := by decide
+theorem cond_etarf_242_1_1_neg_3 : (rule_RF_242_1_1.etaRfCond.map (evalEtaRfCond { facts := [.ministerGaveReasonableWrittenNoticeToGroupAndPrescribedPerson, .ministerSatisfiedGroupRegistrationNotRequired] })) = some false := by decide
+theorem cond_etarf_242_1_2_pos_1 : (rule_RF_242_1_2.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD, .prescribedMandatoryGroupCancellationCircumstancesApply] })) = some true := by decide
+theorem cond_etarf_242_1_2_neg_1 : (rule_RF_242_1_2.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD] })) = some false := by decide
+theorem cond_etarf_242_1_2_neg_2 : (rule_RF_242_1_2.etaRfCond.map (evalEtaRfCond { facts := [.prescribedMandatoryGroupCancellationCircumstancesApply] })) = some false := by decide
+theorem cond_etarf_242_1_3_pos_1 : (rule_RF_242_1_3.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD, .ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson, .ministerSatisfiedMemberInclusionNotRequired] })) = some true := by decide
+theorem cond_etarf_242_1_3_neg_1 : (rule_RF_242_1_3.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD, .ministerSatisfiedMemberInclusionNotRequired] })) = some false := by decide
+theorem cond_etarf_242_1_3_neg_2 : (rule_RF_242_1_3.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD, .ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson] })) = some false := by decide
+theorem cond_etarf_242_1_3_neg_3 : (rule_RF_242_1_3.etaRfCond.map (evalEtaRfCond { facts := [.ministerGaveReasonableWrittenNoticeToMemberAndPrescribedPerson, .ministerSatisfiedMemberInclusionNotRequired] })) = some false := by decide
+theorem cond_etarf_242_1_4_pos_1 : (rule_RF_242_1_4.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD, .prescribedMandatoryGroupRemovalCircumstancesApply] })) = some true := by decide
+theorem cond_etarf_242_1_4_neg_1 : (rule_RF_242_1_4.etaRfCond.map (evalEtaRfCond { facts := [.groupRegisteredUnderSubdivD] })) = some false := by decide
+theorem cond_etarf_242_1_4_neg_2 : (rule_RF_242_1_4.etaRfCond.map (evalEtaRfCond { facts := [.prescribedMandatoryGroupRemovalCircumstancesApply] })) = some false := by decide
+theorem cond_etarf_242_2_pos_1 : (rule_RF_242_2.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .isSmallSupplier], completedYears := 1 })) = some true := by decide
+theorem cond_etarf_242_2_neg_1 : (rule_RF_242_2.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest], completedYears := 1 })) = some false := by decide
+theorem cond_etarf_242_2_neg_2 : (rule_RF_242_2.etaRfCond.map (evalEtaRfCond { facts := [.isSmallSupplier], completedYears := 1 })) = some false := by decide
+theorem cond_etarf_242_2_neg_3 : (rule_RF_242_2.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .isSmallSupplier] })) = some false := by decide
+theorem cond_etarf_242_2_neg_4 : (rule_RF_242_2.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .filesPrescribedCancellationRequest, .isSmallSupplier], completedYears := 1 })) = some false := by decide
+theorem cond_etarf_242_2_1_pos_1 : (rule_RF_242_2_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .filesPrescribedVariationRequestToTaxiOnly, .isSmallSupplier], completedYears := 1 })) = some true := by decide
+theorem cond_etarf_242_2_1_neg_1 : (rule_RF_242_2_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .filesPrescribedVariationRequestToTaxiOnly], completedYears := 1 })) = some false := by decide
+theorem cond_etarf_242_2_1_neg_2 : (rule_RF_242_2_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .isSmallSupplier], completedYears := 1 })) = some false := by decide
+theorem cond_etarf_242_2_1_neg_3 : (rule_RF_242_2_1.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedVariationRequestToTaxiOnly, .isSmallSupplier], completedYears := 1 })) = some false := by decide
+theorem cond_etarf_242_2_1_neg_4 : (rule_RF_242_2_1.etaRfCond.map (evalEtaRfCond { facts := [.carriesOnTaxiBusiness, .filesPrescribedVariationRequestToTaxiOnly, .isSmallSupplier] })) = some false := by decide
+theorem cond_etarf_242_2_2_pos_1 : (rule_RF_242_2_2.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .isS178_1IndependentSalesContractor, .s178_2_3DirectSellerApprovalInEffect, .wouldBeSmallSupplierIfApprovalAlwaysInEffect] })) = some true := by decide
+theorem cond_etarf_242_2_2_neg_1 : (rule_RF_242_2_2.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .isS178_1IndependentSalesContractor, .wouldBeSmallSupplierIfApprovalAlwaysInEffect] })) = some false := by decide
+theorem cond_etarf_242_2_2_neg_2 : (rule_RF_242_2_2.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .isS178_1IndependentSalesContractor, .s178_2_3DirectSellerApprovalInEffect] })) = some false := by decide
+theorem cond_etarf_242_2_2_neg_3 : (rule_RF_242_2_2.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .s178_2_3DirectSellerApprovalInEffect, .wouldBeSmallSupplierIfApprovalAlwaysInEffect] })) = some false := by decide
+theorem cond_etarf_242_2_2_neg_4 : (rule_RF_242_2_2.etaRfCond.map (evalEtaRfCond { facts := [.isS178_1IndependentSalesContractor, .s178_2_3DirectSellerApprovalInEffect, .wouldBeSmallSupplierIfApprovalAlwaysInEffect] })) = some false := by decide
+theorem cond_etarf_242_2_3_pos_1 : (rule_RF_242_2_3.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .isS178_1SalesRepresentative, .s178_5NetworkSellerApprovalInEffect, .wouldBeSmallSupplierIfApprovalAlwaysInEffect] })) = some true := by decide
+theorem cond_etarf_242_2_3_neg_1 : (rule_RF_242_2_3.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .isS178_1SalesRepresentative, .wouldBeSmallSupplierIfApprovalAlwaysInEffect] })) = some false := by decide
+theorem cond_etarf_242_2_3_neg_2 : (rule_RF_242_2_3.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .isS178_1SalesRepresentative, .s178_5NetworkSellerApprovalInEffect] })) = some false := by decide
+theorem cond_etarf_242_2_3_neg_3 : (rule_RF_242_2_3.etaRfCond.map (evalEtaRfCond { facts := [.filesPrescribedCancellationRequest, .s178_5NetworkSellerApprovalInEffect, .wouldBeSmallSupplierIfApprovalAlwaysInEffect] })) = some false := by decide
+theorem cond_etarf_242_2_3_neg_4 : (rule_RF_242_2_3.etaRfCond.map (evalEtaRfCond { facts := [.isS178_1SalesRepresentative, .s178_5NetworkSellerApprovalInEffect, .wouldBeSmallSupplierIfApprovalAlwaysInEffect] })) = some false := by decide
+theorem cond_etarf_245_2_pos_1 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .periodIsFiscalMonth], currThreshold := 6000000, qtrThreshold := 6000001 })) = some true := by decide
+theorem cond_etarf_245_2_pos_2 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .periodIsFiscalMonth], currThreshold := 6000001, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_pos_3 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .neitherAnnualNorMonthlyPeriodApplies, .periodIsFiscalQuarter], currThreshold := 6000000, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_pos_4 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInPeriod, .isRegistrant, .periodIsFiscalYear], currThreshold := 6000000, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_pos_5 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .periodIsFiscalYear, .s248ElectionEffective], currThreshold := 6000000, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_pos_6 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.hypotheticalS248ElectionAtYearStartWouldBeEffective, .isRegistrant, .lastReportingPeriodWasFiscalYear, .periodIsFiscalYear], currThreshold := 6000000, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_pos_7 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .lastReportingPeriodWasFiscalMonth, .neitherAnnualNorMonthlyPeriodApplies, .periodIsFiscalMonth], currThreshold := 6000000, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_pos_8 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isLfiS149_1aItoX, .isRegistrant, .periodDeemedSeparateUnderS251_1OrS265To267, .periodIsFiscalYear], currThreshold := 6000000, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_pos_9 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.hypotheticalS248ElectionAtYearStartWouldBeEffective, .isRegistrant, .periodDeemedSeparateUnderS251_1OrS265To267, .periodIsFiscalYear], currThreshold := 6000000, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_pos_10 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .periodIsFiscalMonth, .s246ElectionEffective, .s248ElectionEffective], currThreshold := 6000000, qtrThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_245_2_neg_1 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.periodIsFiscalMonth], currThreshold := 6000000, qtrThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_245_2_neg_2 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .periodIsFiscalQuarter], currThreshold := 6000000, qtrThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_245_2_neg_3 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.hypotheticalS248ElectionAtYearStartWouldBeEffective, .isRegistrant, .periodIsFiscalYear], currThreshold := 6000000, qtrThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_245_2_neg_4 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .neitherAnnualNorMonthlyPeriodApplies, .periodIsFiscalMonth], currThreshold := 6000000, qtrThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_245_2_neg_5 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .periodDeemedSeparateUnderS251_1OrS265To267, .periodIsFiscalYear], currThreshold := 6000000, qtrThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_245_2_neg_6 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInPeriod, .isRegistrant, .periodIsFiscalMonth], currThreshold := 6000000, qtrThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_245_2_neg_7 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isLfiS149_1aItoX, .isRegistrant, .periodIsFiscalMonth], currThreshold := 6000000, qtrThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_245_2_neg_8 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .periodIsFiscalMonth, .s248_3OrS251OrS265To267OrS322_1Applies], currThreshold := 6000000, qtrThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_245_2_neg_9 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .lastReportingPeriodWasFiscalMonth, .periodIsFiscalMonth, .s248ElectionEffective], currThreshold := 6000000, qtrThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_245_2_neg_10 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant, .lastReportingPeriodWasFiscalMonth, .periodIsFiscalMonth, .s247ElectionEffective], currThreshold := 6000000, qtrThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_245_2_neg_11 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.isCharityInPeriod, .isRegistrant, .periodIsFiscalYear, .s247ElectionEffective], currThreshold := 6000000, qtrThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_245_2_neg_12 : (rule_RF_245_2.etaRfCond.map (evalEtaRfCond { facts := [.hypotheticalS248ElectionAtYearStartWouldBeEffective, .isRegistrant, .lastReportingPeriodWasFiscalYear, .periodIsFiscalYear, .s246ElectionEffective], currThreshold := 6000000, qtrThreshold := 6000000 })) = some false := by decide
+theorem cond_etarf_246_2_pos_1 : (rule_RF_246_2.etaRfCond.map (evalEtaRfCond { facts := [.madeS248Election, .s248ElectionCeasesAtStartOfQuarterUnderS248_2b] })) = some true := by decide
+theorem cond_etarf_246_2_neg_1 : (rule_RF_246_2.etaRfCond.map (evalEtaRfCond { facts := [.madeS248Election] })) = some false := by decide
+theorem cond_etarf_246_2_neg_2 : (rule_RF_246_2.etaRfCond.map (evalEtaRfCond { facts := [.s248ElectionCeasesAtStartOfQuarterUnderS248_2b] })) = some false := by decide
+theorem cond_etarf_247_1_pos_1 : (rule_RF_247_1.etaRfCond.map (evalEtaRfCond { currThreshold := 6000000 })) = some true := by decide
+theorem cond_etarf_247_1_pos_2 : (rule_RF_247_1.etaRfCond.map (evalEtaRfCond { facts := [.isCharityOnFirstDayOfFiscalYear], currThreshold := 6000001 })) = some true := by decide
+theorem cond_etarf_247_1_neg_1 : (rule_RF_247_1.etaRfCond.map (evalEtaRfCond { currThreshold := 6000001 })) = some false := by decide
+theorem cond_etarf_248_1_pos_1 : (rule_RF_248_1.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant], currThreshold := 1500000 })) = some true := by decide
+theorem cond_etarf_248_1_pos_2 : (rule_RF_248_1.etaRfCond.map (evalEtaRfCond { facts := [.isCharityOnFirstDayOfFiscalYear, .isRegistrant], currThreshold := 1500001 })) = some true := by decide
+theorem cond_etarf_248_1_neg_1 : (rule_RF_248_1.etaRfCond.map (evalEtaRfCond { currThreshold := 1500000 })) = some false := by decide
+theorem cond_etarf_248_1_neg_2 : (rule_RF_248_1.etaRfCond.map (evalEtaRfCond { facts := [.isRegistrant], currThreshold := 1500001 })) = some false := by decide
+theorem cond_etarf_248_3_pos_1 : (rule_RF_248_3.etaRfCond.map (evalEtaRfCond { facts := [.ceasesAnnualReportingAtStartOfFiscalMonth] })) = some true := by decide
+theorem cond_etarf_248_3_neg_1 : (rule_RF_248_3.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_248_3_neg_2 : (rule_RF_248_3.etaRfCond.map (evalEtaRfCond { facts := [.ceasesAnnualReportingAtStartOfFiscalMonth, .fiscalMonthIsFirstInFiscalYear] })) = some false := by decide
+theorem cond_etarf_249_1_pos_1 : (rule_RF_249_1.etaRfCond.map (evalEtaRfCond { facts := [.baseYearDaysPositive, .computingAnnualThresholdForS245S247S248OrS225_4_1, .thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV] })) = some true := by decide
+theorem cond_etarf_249_1_neg_1 : (rule_RF_249_1.etaRfCond.map (evalEtaRfCond { facts := [.baseYearDaysPositive, .thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV] })) = some false := by decide
+theorem cond_etarf_249_1_neg_2 : (rule_RF_249_1.etaRfCond.map (evalEtaRfCond { facts := [.baseYearDaysPositive, .computingAnnualThresholdForS245S247S248OrS225_4_1] })) = some false := by decide
+theorem cond_etarf_249_1_neg_3 : (rule_RF_249_1.etaRfCond.map (evalEtaRfCond { facts := [.computingAnnualThresholdForS245S247S248OrS225_4_1, .thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV] })) = some false := by decide
+theorem cond_etarf_249_2_pos_1 : (rule_RF_249_2.etaRfCond.map (evalEtaRfCond { facts := [.computingQuarterlyThresholdForS245S247OrS248, .thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV] })) = some true := by decide
+theorem cond_etarf_249_2_neg_1 : (rule_RF_249_2.etaRfCond.map (evalEtaRfCond { facts := [.computingQuarterlyThresholdForS245S247OrS248] })) = some false := by decide
+theorem cond_etarf_249_2_neg_2 : (rule_RF_249_2.etaRfCond.map (evalEtaRfCond { facts := [.thresholdConsiderationExcludesGoodwillFinServCapRealPropSchVIPartV] })) = some false := by decide
+theorem cond_etarf_251_1_pos_1 : (rule_RF_251_1.etaRfCond.map (evalEtaRfCond { facts := [.becomesRegistrantOnParticularDay] })) = some true := by decide
+theorem cond_etarf_251_1_neg_1 : (rule_RF_251_1.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem cond_etarf_251_2_pos_1 : (rule_RF_251_2.etaRfCond.map (evalEtaRfCond { facts := [.ceasesToBeRegistrantOnParticularDay] })) = some true := by decide
+theorem cond_etarf_251_2_neg_1 : (rule_RF_251_2.etaRfCond.map (evalEtaRfCond {})) = some false := by decide
+theorem all_conditional_rules_lifted : (rules.all (fun r => r.conditions.isEmpty || r.etaRfCond.isSome)) = true := by decide
 
 theorem combo_net_tax_zero_when_a_equals_b : amountEq (netTax (d 25000) (d 5000) (d 28000) (d 2000)) (d 0) = true := by decide
 theorem combo_setoff_le_both_remittance_and_refund : amountLe (remittanceSetOff (d 8000) (d 5000)) (d 5000) = true := by decide

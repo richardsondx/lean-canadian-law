@@ -1,0 +1,2187 @@
+{
+  "block": "ita-cwb",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": null,
+  "layer": "second-reading",
+  "layerNote": "independent blind bilingual judge (Anthropic Claude Fable 5.2 via Claude Code CLI); labeled second-reading because docs/rules-blocks.json does not explicitly name the drafter's model family for ita-cwb",
+  "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+  "model": "claude-fable-5-2",
+  "date": "2026-12-11",
+  "sourceVersion": "Justice Canada laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (Income Tax Act, I-3.3, EN and FR; lims:pit-date 2026-06-18)",
+  "scope": "42 of 42 rules, 336 of 336 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 42,
+    "rulesAllOk": 32,
+    "fieldsTotal": 336,
+    "countsByVerdict": {
+      "ok": 324,
+      "wrong": 3,
+      "missing": 0,
+      "contestable": 9
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 34,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 7
+      },
+      "actor": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 40,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 41,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 41,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "overrides": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 32,
+      "diverge-shared-meaning": 9,
+      "diverge-escalate": 1
+    },
+    "escalationsTotal": 1
+  },
+  "notChecked": [
+    "External Income Tax Act sections outside the six-section packet (ss. 118.6, 122.6, 122.7, 122.71, 122.72, 252) and Income Tax Regulations.",
+    "Lean 4 property proofs in CaLaw/Rules/CanadaWorkersBenefitProperties.lean and boundary theorems in tests/boundary/BoundaryCWB.lean (already verified separately by the Lean kernel).",
+    "Rules were not modified by this verification run."
+  ],
+  "verdicts": [
+    {
+      "rule": "CWB-D-ANI",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR both list three separate exclusions (56(1)(q.1)/56(6) inclusions; s. 79 disposition gains; 40(3.21) gains) and the 20(1)(ww)/60(y),(z) deductions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "in respect of any gain from a disposition of property to which section 79 applies or in respect of a gain described in subsection 40(3.21)",
+          "reason": "The statement turns three separate exclusions into one. The text excludes (1) amounts included under 56(1)(q.1) or 56(6), (2) amounts in respect of any gain from a s. 79 disposition, and (3) amounts in respect of a 40(3.21) gain. The statement reads 'under paragraph 56(1)(q.1) or subsection 56(6) in respect of a gain ...', which limits the 56 inclusions to gains and drops the gains as exclusions of their own. FR lists the three with 'au titre d'un gain' twice, and s. 122.6 'adjusted income' sets the same three out as (i), (ii), (iii)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "in respect of any gain from a disposition of property to which section 79 applies or in respect of a gain described in subsection 40(3.21)",
+          "reason": "The second condition repeats the same misreading: '56(1)(q.1) or 56(6) in respect of a section 79 disposition gain or a 40(3.21) gain'. It should be three exclusions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-COHAB",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR 122.7(1) defines 'conjoint visé' by reference to s. 122.6, but s. 122.6 FR defines 'époux ou conjoint de fait visé', not 'conjoint visé'. EN uses the same term in both sections, so the shared meaning is the s. 122.6 definition."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-DEI",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions import the meaning from subsection 118.6(1)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-EDEP",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three year-end tests; EN past tense, FR present tense, no difference in meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-EIND",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same residence test and same three alternative year-end tests ('soit ... soit ... soit')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-ESPOUSE",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same tests in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-IIND",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Paragraph (b): EN 'for a total of more than 13 weeks in the taxation year' (cumulative weeks) against FR 'pendant une période de plus de treize semaines comprise dans l'année' (one period of more than 13 weeks). Two separate terms of 7 weeks each make the individual ineligible in EN but arguably not in FR. Paragraph (c) uses 'period'/'période' in both, so the EN 'total' in (b) looks deliberate. The rule encodes EN only."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "pendant une période de plus de treize semaines comprise dans l’année",
+          "reason": "The statement gives the EN 'total of more than 13 weeks' without recording that FR requires 'une période de plus de treize semaines', which can be read as one period. The divergence changes who is ineligible and should be marked in the statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-ROI",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN excludes returns 'filed under' 70(2), 104(23), 128(2)(e), 150(4); FR excludes those 'à produire aux termes de' the same provisions (to be filed under). Same class of returns in substance."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-WI",
+      "provision": "122.7(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three components in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-COHAB-1226",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same test and same 90-day separation rule."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-DEI-1186",
+      "provision": "118.6(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Paragraph (c): FR 'fasse régulièrement la navette' adds 'regularly' to EN 'commuted'; paragraph (a)(i): FR omits 'as a specified educational institution'. Shared meaning is clear; the statement follows EN."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-QSTUD-1186",
+      "provision": "118.6(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same four cumulative paragraphs in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-CHILD-252",
+      "provision": "252(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Paragraph (e): EN 'a spouse or common-law partner of a child'; FR 'le conjoint d'un enfant du contribuable', without 'époux ou conjoint de fait' as used in paragraph (c). 'Conjoint' read generically covers both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-D-PARENT-252",
+      "provision": "252(2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'parent' and FR 'père ou la mère'; same three subparagraphs."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-1.1",
+      "provision": "122.7(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same option and same consequential obligation; FR 'ces mêmes dispositions' refers back to 81(1)a) and 81(4)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-1.2",
+      "provision": "122.7(1.2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'shall not fail to qualify as a parent ... solely because of the receipt'; FR 'demeure le père ou la mère ... même si une prestation ... est versée', without 'solely'. Same result: receipt of the amount alone does not end parent status. Same carve-out for a special allowance."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-1.3a",
+      "provision": "122.7(1.3)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the amount, if any, by which ... exceeds the lesser of' and FR 'l'excédent éventuel ... sur le moins élevé' match; both $14,000 and 'less than'/'inférieur'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-1.3b",
+      "provision": "122.7(1.3)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than or equal to' and FR 'égal ou supérieur' match; same floored excess and $14,000."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-2-single",
+      "provision": "122.7(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the amount, if any, determined by the formula' and FR 'la somme positive obtenue par la formule' both floor A - B at nil. EN 'the lesser of $1,395 and' and FR 'jusqu'à concurrence de 1 395 $' both cap. FR 'l'excédent, sur 3 000 $' omits 'éventuel' but an excess is nil when there is none."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "is deemed to have paid, at the end of the taxation year, on account of tax payable under this Part for the taxation year",
+          "reason": "Contestable kind. The provision deems an amount to have been paid on account of tax; nobody is required to do anything, so it does not fit 'duty' (someone must do something). Under the rule-shape convention a deeming or computation provision is carried as 'definition' (deeming rules are 'usually kind definition')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-2-family",
+      "provision": "122.7(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same cap $2,403, 27%, $3,000, 15%, $26,177; same outer floor ('somme positive')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "is deemed to have paid, at the end of the taxation year, on account of tax payable under this Part for the taxation year",
+          "reason": "Contestable kind. The provision deems an amount to have been paid on account of tax; nobody is required to do anything, so it does not fit 'duty' (someone must do something). Under the rule-shape convention a deeming or computation provision is carried as 'definition' (deeming rules are 'usually kind definition')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-3a",
+      "provision": "122.7(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same $720, 27%, $1,150, 15%, $32,244; same outer floor."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "is deemed to have paid, at the end of the taxation year, on account of tax payable under this Part for the taxation year",
+          "reason": "Contestable kind. The provision deems an amount to have been paid on account of tax; nobody is required to do anything, so it does not fit 'duty' (someone must do something). Under the rule-shape convention a deeming or computation provision is carried as 'definition' (deeming rules are 'usually kind definition')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-3b",
+      "provision": "122.7(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same condition (spouse not entitled under 118.3(1), or an eligible dependant), 15%, $42,197."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "is deemed to have paid, at the end of the taxation year, on account of tax payable under this Part for the taxation year",
+          "reason": "Contestable kind. The provision deems an amount to have been paid on account of tax; nobody is required to do anything, so it does not fit 'duty' (someone must do something). Under the rule-shape convention a deeming or computation provision is carried as 'definition' (deeming rules are 'usually kind definition')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-3c",
+      "provision": "122.7(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "D(c): EN 'of the individual and of the eligible spouse'; FR 'du particulier et, le cas échéant, de son conjoint admissible'. FR 'le cas échéant' is surplus because paragraph (c) only applies where there is an eligible spouse. Same 7.5% ('7,5 %') and $42,197."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "is deemed to have paid, at the end of the taxation year, on account of tax payable under this Part for the taxation year",
+          "reason": "Contestable kind. The provision deems an amount to have been paid on account of tax; nobody is required to do anything, so it does not fit 'duty' (someone must do something). Under the rule-shape convention a deeming or computation provision is carried as 'definition' (deeming rules are 'usually kind definition')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "7.5% of the amount, if any, by which the total of the adjusted net incomes of the individual and of the eligible spouse",
+          "reason": "The value is right (7.5%), and both floors are present. The rate literal is written '7.5/100', a decimal over an integer, while every other rate is an integer ratio ('27/100', '15/100', '1/6') and this rule's own amounts list carries [75, 1000]. An exact-rational reader may reject it (Python's Fraction('7.5/100') raises ValueError). Write it as '75/1000' or '3/40'."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-5a",
+      "provision": "122.7(5)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same agreement rule, limited to subsection (2)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-5b",
+      "provision": "122.7(5)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'in any other case' and FR 'sinon'; the Minister designates."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-10a",
+      "provision": "122.7(10)(a)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR says the child is deemed to be 'une personne admissible' of one individual, dropping 'à charge' from the defined term 'personne à charge admissible'; EN uses the defined term 'eligible dependant'. A drafting slip; the EN meaning governs."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-10b",
+      "provision": "122.7(10)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Same FR slip as paragraph (a) ('personne admissible' for 'personne à charge admissible'); otherwise the same Minister-designation rule."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-11a",
+      "provision": "122.7(11)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'notwithstanding subsection 128(2) ... is deemed to be a reference' and FR 'malgré le paragraphe 128(2) ... vaut mention' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-11b",
+      "provision": "122.7(11)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same deemed inclusion in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-12a",
+      "provision": "122.7(12)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same deemed residence and place of residence."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-12b",
+      "provision": "122.7(12)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same deemed age."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-12c",
+      "provision": "122.7(12)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same two conditions; FR uses 'conjoint visé'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.7-12d",
+      "provision": "122.7(12)(d)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same deemed filing."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.71",
+      "provision": "122.71",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same power and same replacement; FR 'd'une année d'imposition' for EN 'the taxation year' makes no difference."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.72-1",
+      "provision": "122.72(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same 1/6, same November 1 deadline; FR omits 'if any' after 'montants', with no effect because the 122.7(2) and (3) amounts are already floored."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "is deemed to have paid during the specified month on account of their tax payable under this Part for the taxation year",
+          "reason": "Contestable kind. The provision deems an amount to have been paid on account of tax; nobody is required to do anything, so it does not fit 'duty' (someone must do something). Under the rule-shape convention a deeming or computation provision is carried as 'definition' (deeming rules are 'usually kind definition')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.72-2",
+      "provision": "122.72(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same $33 'less than'/'inférieur à' tests, both required ('à la fois')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.72-3a",
+      "provision": "122.72(3)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same consolidation into the particular specified month."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "is deemed to have been paid by the individual on account of their tax payable under this Part for the taxation year",
+          "reason": "Contestable kind. The provision deems an amount to have been paid on account of tax; nobody is required to do anything, so it does not fit 'duty' (someone must do something). Under the rule-shape convention a deeming or computation provision is carried as 'definition' (deeming rules are 'usually kind definition')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.72-3b",
+      "provision": "122.72(3)(b)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'paid by the eligible individual during those subsequent months'; FR 'par le particulier'. Same person in context."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "anchor": "is deemed, except for the purpose of this subsection, not to have been paid",
+          "reason": "Not a saving. A saving preserves a right, power or liability from another rule's effect. Paragraph (3)(b) does the reverse: it deems the subsection (1) amounts for the later months not to have been paid, to the extent they are in the consolidated payment. The 'except for the purpose of this subsection' clause is a carve-out inside that deeming and is already carried as an exception edge. The rule is a deeming rule (definition by convention)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.72-4",
+      "provision": "122.72(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "July, October, and January of the following taxation year in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.72-5",
+      "provision": "122.72(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three cases. In (a) FR places 'de l'année d'imposition' after July rather than after 'dies'; same meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.72-6",
+      "provision": "122.72(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same duty, events and deadline; EN conditional 'would be deemed' against FR indicative 'est réputé', both under the hypothesis 'in the absence of subsection (5)'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    },
+    {
+      "rule": "CWB-122.72-7",
+      "provision": "122.72(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same two conditions and same no-eligible-spouse basis."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "anchor": "",
+          "reason": ""
+        }
+      }
+    }
+  ]
+}

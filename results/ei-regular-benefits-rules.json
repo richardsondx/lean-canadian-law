@@ -85,7 +85,17 @@
     "quote": "Unemployment benefits are payable as provided in this Part to an insured person who qualifies to receive them.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "isInsuredPerson"
+        },
+        {
+          "fact": "qualifiesUnderSection7Or7_1"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-7-2",
@@ -115,7 +125,24 @@
     ],
     "defLinks": [
       "EIA-6-1-QP"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "isInsuredPerson"
+            },
+            {
+              "fact": "hadInterruptionOfEarnings"
+            }
+          ]
+        },
+        {
+          "meetsRegionalHoursTable": true
+        }
+      ]
+    }
   },
   {
     "id": "EIA-7-6",
@@ -139,7 +166,10 @@
     "quote": "An insured person is not qualified to receive benefits if it is jointly determined that the insured person must first exhaust or end benefit rights under the laws of another jurisdiction,",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "fact": "canadaUsArticleVIDeterminationRequiresOtherRights"
+    }
   },
   {
     "id": "EIA-7.1-1",
@@ -181,7 +211,17 @@
     ],
     "defLinks": [
       "EIA-6-1-INIT"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "isInsuredPerson"
+        },
+        {
+          "violationWithinWeeks": 260
+        }
+      ]
+    }
   },
   {
     "id": "EIA-8-1",
@@ -242,7 +282,17 @@
     "amounts": [],
     "defLinks": [
       "EIA-6-1-QP"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "qualifyingPeriodUnder8_1_a"
+        },
+        {
+          "fact": "provedNonEmploymentWeekUnder8_2_a_to_d"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-8-7",
@@ -299,7 +349,24 @@
     "defLinks": [
       "EIA-6-1-INIT",
       "EIA-11-1"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "and": [
+            {
+              "fact": "isInsuredPerson"
+            },
+            {
+              "fact": "qualifiesUnderSection7Or7_1"
+            }
+          ]
+        },
+        {
+          "fact": "madeInitialClaim"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-10-1",
@@ -366,7 +433,10 @@
     "quote": "A claimant’s benefit period is extended by the aggregate of any weeks during the benefit period for which the claimant proves, in such manner as the Commission may direct, that the claimant was not entitled to benefits because the claimant was",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "fact": "provedNonEntitlementUnder10_10_a_to_d"
+    }
   },
   {
     "id": "EIA-11-1",
@@ -413,7 +483,10 @@
     "amounts": [],
     "defLinks": [
       "EIA-11-1"
-    ]
+    ],
+    "eiCond": {
+      "fact": "benefitPeriodEstablished"
+    }
   },
   {
     "id": "EIA-12-2",
@@ -439,7 +512,12 @@
     "amounts": [],
     "defLinks": [
       "EIA-6-1-QP"
-    ]
+    ],
+    "eiCond": {
+      "not": {
+        "fact": "isSpecialBenefitReasonUnder12_3"
+      }
+    }
   },
   {
     "id": "EIA-13",
@@ -471,7 +549,17 @@
     ],
     "defLinks": [
       "EIA-11-1"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "benefitPeriodEstablished"
+        },
+        {
+          "waitingPeriodWeeksAtLeast": 1
+        }
+      ]
+    }
   },
   {
     "id": "EIA-14-1",
@@ -597,7 +685,17 @@
     "quote": "The rate of weekly benefits of a claimant who has one or more dependent children shall be increased by the amount of a family supplement determined in accordance with the regulations if the claimant establishes, in such manner as the Commission may direct, that the claimant meets the prescribed low-income family eligibility criteria.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "and": [
+        {
+          "dependentChildrenAtLeast": 1
+        },
+        {
+          "fact": "lowIncomeFamilyCriteriaEstablished"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-16-4",
@@ -694,7 +792,26 @@
     "quote": "A claimant is not entitled to be paid benefits for a working day in a benefit period for which the claimant fails to prove that on that day the claimant was",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "not": {
+        "or": [
+          {
+            "or": [
+              {
+                "fact": "provedCapableAvailableUnableToObtain"
+              },
+              {
+                "fact": "provedIllnessInjuryQuarantineOtherwiseAvailable"
+              }
+            ]
+          },
+          {
+            "fact": "provedJuryService"
+          }
+        ]
+      }
+    }
   },
   {
     "id": "EIA-19-1",
@@ -716,7 +833,10 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "fact": "hasEarningsInWaitingPeriod"
+    }
   },
   {
     "id": "EIA-19-2",
@@ -798,7 +918,10 @@
     "defLinks": [
       "EIA-11-1",
       "EIA-14-2"
-    ]
+    ],
+    "eiCond": {
+      "fact": "hasEarningsInNonWaitingUnemploymentWeek"
+    }
   },
   {
     "id": "EIA-20-1",
@@ -839,7 +962,10 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "fact": "notEntitledForWorkingDaysInWaitingPeriod"
+    }
   },
   {
     "id": "EIA-25-1",
@@ -863,7 +989,10 @@
     "quote": "For the purposes of this Part, a claimant is unemployed and capable of and available for work during a period when the claimant is",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "fact": "attendingReferredCourseOrActivity"
+    }
   },
   {
     "id": "EIA-26",
@@ -902,7 +1031,17 @@
     "quote": "A claimant is disqualified from receiving benefits under this Part if, without good cause since the interruption of earnings giving rise to the claim, the claimant",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "actedWithoutGoodCauseSinceInterruption"
+        },
+        {
+          "fact": "conductWithin27_1_a_to_d"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-28-1",
@@ -934,7 +1073,10 @@
         1
       ]
     ],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "fact": "disqualifiedUnderSection27"
+    }
   },
   {
     "id": "EIA-29",
@@ -1006,7 +1148,33 @@
     "amounts": [],
     "defLinks": [
       "EIA-29"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "or": [
+            {
+              "fact": "lostEmploymentForMisconduct"
+            },
+            {
+              "fact": "voluntarilyLeftWithoutJustCause"
+            }
+          ]
+        },
+        {
+          "not": {
+            "or": [
+              {
+                "fact": "requalifiedHoursSinceLoss"
+              },
+              {
+                "fact": "disentitledUnderSections31To33"
+              }
+            ]
+          }
+        }
+      ]
+    }
   },
   {
     "id": "EIA-30-2",
@@ -1046,7 +1214,19 @@
     "amounts": [],
     "defLinks": [
       "EIA-29"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "suspendedForMisconduct"
+        },
+        {
+          "not": {
+            "fact": "requalifiedHoursWithAnotherEmployerSinceSuspension"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "EIA-32-1",
@@ -1065,7 +1245,17 @@
     "amounts": [],
     "defLinks": [
       "EIA-29"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "voluntarilyTookLeaveWithoutJustCause"
+        },
+        {
+          "fact": "employerAuthorizedLeaveAndAgreedResumptionDay"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-33-1",
@@ -1089,7 +1279,24 @@
     ],
     "defLinks": [
       "EIA-29"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "or": [
+            {
+              "fact": "lostEmploymentForMisconduct"
+            },
+            {
+              "fact": "voluntarilyLeftWithoutJustCause"
+            }
+          ]
+        },
+        {
+          "weeksBeforeExpiryAtMost": 3
+        }
+      ]
+    }
   },
   {
     "id": "EIA-36-1",
@@ -1114,7 +1321,26 @@
     "quote": "Subject to the regulations, if a claimant loses an employment, or is unable to resume an employment, because of a work stoppage attributable to a labour dispute at the factory, workshop or other premises at which the claimant was employed, the claimant is not entitled to receive benefits until the earlier of",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "lostOrCannotResumeDueToLabourDispute"
+        },
+        {
+          "not": {
+            "or": [
+              {
+                "fact": "workStoppageEnded"
+              },
+              {
+                "fact": "regularlyEngagedElsewhereInInsurableEmployment"
+              }
+            ]
+          }
+        }
+      ]
+    }
   },
   {
     "id": "EIA-37",
@@ -1139,7 +1365,26 @@
     "quote": "Except as may otherwise be prescribed, a claimant is not entitled to receive benefits for any period during which the claimant (a) is an inmate of a prison or similar institution; or (b) is not in Canada.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "and": [
+        {
+          "not": {
+            "fact": "prescribedExceptionApplies"
+          }
+        },
+        {
+          "or": [
+            {
+              "fact": "isPrisonInmate"
+            },
+            {
+              "fact": "isOutsideCanada"
+            }
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "EIA-42-1",
@@ -1188,7 +1433,17 @@
     "amounts": [],
     "defLinks": [
       "EIA-6-1-INIT"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "initialClaimMadePerSection50AndRegs"
+        },
+        {
+          "fact": "provedQualificationToReceiveBenefits"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-49-1",
@@ -1215,7 +1470,17 @@
     "amounts": [],
     "defLinks": [
       "EIA-11-1"
-    ]
+    ],
+    "eiCond": {
+      "and": [
+        {
+          "fact": "weeklyClaimMadePerSection50AndRegs"
+        },
+        {
+          "fact": "provedWeeklyEligibilityAndNoDisentitlement"
+        }
+      ]
+    }
   },
   {
     "id": "EIA-50-1",
@@ -1231,6 +1496,9 @@
     "quote": "A claimant who fails to fulfil or comply with a condition or requirement under this section is not entitled to receive benefits for as long as the condition or requirement is not fulfilled or complied with.",
     "formula": null,
     "amounts": [],
-    "defLinks": []
+    "defLinks": [],
+    "eiCond": {
+      "fact": "failedSection50ConditionOrRequirement"
+    }
   }
 ]

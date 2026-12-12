@@ -184,8 +184,8 @@ theorem surplusStrip_deemedDividend_nonneg (fmv puc : Amount) :
 
 theorem fatDeduction_le_grossedUpFat (fat rtf inc prior : Amount) :
     ale (ruleFormula rule_ITA_91_4 [
-          ("unclaimedFat", fat), ("rtf", rtf),
-          ("incomeAmount", inc), ("priorDeducted", prior)
+          ("fatNotPreviouslyDeductible", fat), ("rtf", rtf),
+          ("incomeAmount", inc), ("priorDeductibleAmounts", prior)
         ])
         (amountMul fat rtf) := by
   unfold ruleFormula rule_ITA_91_4
@@ -194,8 +194,8 @@ theorem fatDeduction_le_grossedUpFat (fat rtf inc prior : Amount) :
 
 theorem fatDeduction_le_remainingFapi (fat rtf inc prior : Amount) :
     ale (ruleFormula rule_ITA_91_4 [
-          ("unclaimedFat", fat), ("rtf", rtf),
-          ("incomeAmount", inc), ("priorDeducted", prior)
+          ("fatNotPreviouslyDeductible", fat), ("rtf", rtf),
+          ("incomeAmount", inc), ("priorDeductibleAmounts", prior)
         ])
         (amountMax ⟨0, 1⟩ (amountSub inc prior)) := by
   unfold ruleFormula rule_ITA_91_4

@@ -1,0 +1,1501 @@
+{
+  "block": "ita-administration",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-0da2d4c1",
+  "layer": "second-reading",
+  "layerNote": "Filed as second-reading because ita-administration's drafter model family is not recorded in docs/rules-blocks.json on main (verifications[0].who states 'same model family as drafter' without naming the family); per docs/judge-prompt.md and .github/PULL_REQUEST_TEMPLATE/verification.md, a run whose block registry entry on main omits the drafter's family is filed as second-reading rather than cross-family-judge.",
+  "who": "lawyer agent, Google Gemini (Gemini 4 Hydrogen High runner with isolated Gemini Pro subagent escalation review)",
+  "model": "google/gemini-4-hydrogen",
+  "date": "2026-12-10",
+  "sourceVersion": "Income Tax Act (I-3.3), lims:pit-date 2026-06-18, lims:current-date 2026-10-29, src-data/laws-lois-xml snapshot 855cdfc, English and French",
+  "scope": "23 of 23 rules, 184 of 184 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), judged field by field in fixed order against full EN+FR official XML packets; bilingual R. v. Daoust pass run on all 23 rules; every non-ok verdict mechanically anchored to a verbatim substring of the official XML packet (0 anchor failures)",
+  "mechanicalLayers": {
+    "check_golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class)",
+    "check_counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "rules_checker": "I-3.3 administration regime: 23 rules, 20 override edges (9 encoded, 11 unencoded), 1 definition links, rendered Administration.lean; all quote, override-words, section, defLink and formula checks pass",
+    "accounting": "No accounting-vars file exists for ita-administration. Unparameterized python3 tools/accounting.py run raised 2 [overrides/T1] items on ITA-164-1 ('deemed' in s. 164(1)(a)(ii)), adjudicated as false positives because s. 164(1)(a)(ii) refers to amounts deemed paid by external ss. 125.4(3), 125.5(3), 125.6(2)/(2.1) rather than enacting a deeming itself.",
+    "comparators": "python3 tools/comparators.py over 4 formula rules (EN+FR) raised 7 C1 flags: ITA-162-1 (en/C1, fr/C1 on 12), ITA-162-2 (en/C1, fr/C1 on 20), ITA-162-7 (en/C1 on 100 cap, fr/C1 on 100 floor-value and 100 cap). All 7 are adjudicated as false positives caused by duration-count caps (12 months, 20 months, 100 days) lacking '$' and French 'sans être inférieure à' not matching the tool's regex.",
+    "boundary": "tests/boundary/BoundaryAdministration.lean (23 theorems over 4 formula rules) exited clean via lake env lean; note BoundaryAdministration.lean does not test withheldTax > understatedTax on ITA-163-1-1.",
+    "properties": "CaLaw/Rules/AdministrationProperties.lean (11 theorems) exited clean via lake env lean; zero sorry or native_decide in CaLaw/ or Rules/."
+  },
+  "summary": {
+    "rulesTotal": 23,
+    "rulesAllOk": 16,
+    "fieldsTotal": 184,
+    "countsByVerdict": {
+      "ok": 176,
+      "wrong": 5,
+      "missing": 0,
+      "contestable": 3
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 22,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 22,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 22,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "overrides": {
+        "ok": 20,
+        "wrong": 3,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 23,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 21,
+      "diverge-shared-meaning": 2,
+      "diverge-escalate": 0
+    },
+    "gapCallsTotal": 18,
+    "escalationsTotal": 2
+  },
+  "notChecked": [
+    "case law (e.g., 'with all due dispatch', 'misrepresentation attributable to neglect, carelessness or wilful default', 'just and equitable', 'bona fide intention', judicial review reasonableness under s. 220(3.1))",
+    "guidance divergence (e.g., CRA Information Circular IC07-1R1 Taxpayer Relief Provisions, CRA objection/audit policies)",
+    "provisions outside the closure (e.g., pilot-ita ss. 152(1), 153(1), 163(1)-(2), 230(1), 231.1(1)/(1)(c), 241(1)-(3); ita-anti-avoidance s. 245(6); ita-sred s. 127.1; external ITA ss. 122.6, 125.4-125.6, 143.2(1), 146.01-146.02, 150(1.2)/(3), 152(4.01)-(6.1), 156-157, 161(2)-(11), 162(10)/(10.1), 163(2.22), 166.1(5), 166.2, 171, 191.5(9), 212(5.1), 231.2(1.1)/(2), 233.3, 237.1-237.5, 248(1), 257; Income Tax Regulations Regs. 229, 4301, 5800; Tax Court of Canada Act)",
+    "versions after the pinned date (lims:pit-date 2026-06-18, lims:current-date 2026-10-29, snapshot 855cdfc)",
+    "French version: checked across all 23 rules (R. v. Daoust bilingual pass); not skipped (unencoded external provisions' French texts fall under provisions outside the closure)"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-150-1",
+      "provision": "150(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match in all paragraphs (a)-(e); in (b) EN 'after October of the year and on or before the day...' matches FR 'après le 31 octobre de l'année et avant le lendemain du jour...'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory filing obligation ('shall be filed' / 'doit être présentée') is properly classified as duty.",
+          "anchor": "shall be filed with the Minister"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Covers all filers across (a)-(e): corporation/behalf, legal representatives, estate/trust (via taxpayer), person/guardian, and person required by Ministerial written notice.",
+          "anchor": "for each taxation year of a taxpayer"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures chapeau, (a) corporation triggers and s. 212(5.1)/excluded-disposition/treaty-protected TCP carve-outs, (b) deceased individual, (c) estate/trust 90-day rule, (d)(i)-(iii) April 30 / June 15 / cohabiting spouse deadlines, (e) Ministerial written notice, and names gaps.",
+          "anchor": "Subject to subsection (1.1), a return of income that is in prescribed form and that contains prescribed information shall be filed with the Minister"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures subject-to s. 150(1.1), prescribed form/information, and internal carve-outs across (a), (d)(ii)(A), and (e).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the two quantitative duration limits (6 months under (a)/(b)/(d)(iii), 90 days under (c)); April 30 and June 15 are calendar dates rather than scalar amounts.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision specifies filing deadlines and triggers, not an arithmetic formula (null).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures 'Subject to subsection (1.1)' pointing to encoded 150(1.1); counterfactual 'but for a tax treaty' in (a)(ii)(B) is a condition scope rule rather than an override.",
+          "anchor": "Subject to subsection (1.1)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not use 'normal reassessment period' (the only term definition encoded in this slice); 'taxpayer' and 'taxable capital gain' reside in pilot-ita and cannot be linked intra-slice.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Definitions of 'prescribed' (form/information), 'taxpayer', 'taxable capital gain', 'taxable Canadian property', 'excluded disposition', 'treaty-protected property', 'tax treaty', 'filing-due date', and cross-referenced ss. 212(5.1), 143.2(1), 122.6",
+          "where it lives": "ITA s. 248(1) (partly in pilot-ita), ss. 122.6, 143.2(1), 212(5.1), and Income Tax Regulations outside this slice",
+          "which rule fields it limits": [
+            "actor",
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-150-1-1",
+      "provision": "150(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('registered charity', 'capital property', 'taxable Canadian property', 'HBP balance or LLP balance') and FR ('organisme de bienfaisance enregistré', 'immobilisation', 'bien canadien imposable', 'solde RAP ou solde REP') match in scope and exceptions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Takes a defined class (registered charity corporations and qualifying individuals) out of the s. 150(1) filing duty ('subsection (1) does not apply'), matching exemption under docs/rule-shape.md.",
+          "anchor": "subsection (1) does not apply to a taxation year of a taxpayer if"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Contestable between pilot precedent (ITA-241-3 uses 'the Act' for 'does not apply' exemptions and docs/rule-shape.md is silent on exemption actors) and docs/rule-shape.md's general rule ('who bears the norm, in plain words'; 'Definition rules carry \"the Act\"'), under which the exempted class is a qualifying corporation or individual taxpayer.",
+          "anchor": "subsection (1) does not apply to a taxation year of a taxpayer if"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures subject-to s. 150(1.2) (named gap), registered charity corporation in (a), and individual exception branches (b)(i)-(iv) (with slight temporal compression of 'resident in Canada at any time in the year' and 'non-resident throughout the year').",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states subject to s. 150(1.2) and the registered charity / individual non-trigger conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amounts, rates, or duration counts appear in s. 150(1.1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation formula appears in s. 150(1.1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both 'Subject to subsection (1.2)' (subjectTo, unencoded) and 'subsection (1) does not apply to a taxation year of a taxpayer if' (exception -> 150(1), encoded) are accurately captured.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from this slice is used; external s. 248(1) and s. 146.01/146.02 definitions are outside the slice.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Definitions of 'registered charity', 'capital property', 'taxable capital gain', 'taxable Canadian property', 'excluded disposition', 'HBP balance'/'LLP balance' (ss. 146.01(1), 146.02(1)), and overriding rule s. 150(1.2)",
+          "where it lives": "ITA ss. 146.01(1), 146.02(1), 150(1.2), 248(1) outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "conditions",
+            "overrides",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should an exemption rule of the form 'subsection (1) does not apply to a taxation year of a taxpayer if...' carry actor='the Act' (pilot precedent ITA-241-3) or name the exempted taxpayer class?",
+          "reading A with basis": "actor='the Act' is ok: docs/rule-shape.md specifies 'Definition rules carry \"the Act\"' while remaining silent on exemption actors ('Where the pilot is silent, this document says so instead of inventing a convention'), and pilot-ita's ITA-241-3 exemption carries 'the Act' for 'Subsections 241(1) and 241(2) do not apply'.",
+          "reading B with basis": "actor='the Act' is wrong: docs/rule-shape.md defines actor as 'who bears the norm, in plain words' and explicitly assigns 'the Act' only to definition rules; here s. 150(1.1) relieves registered charity corporations and qualifying individuals from the s. 150(1) duty ('a taxpayer if (a) the taxpayer is a corporation that was a registered charity throughout the year; or (b) the taxpayer is an individual').",
+          "what turns on it": "Consistent actor convention for all exemption rules across the rules layer."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-150-2",
+      "provision": "150(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('on demand sent by the Minister... within such reasonable time stipulated in the demand') and FR ('sur mise en demeure du ministre... dans le délai raisonnable fixé par la mise en demeure') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory filing obligation ('shall, on demand sent by the Minister, file') is properly duty.",
+          "anchor": "shall, on demand sent by the Minister, file"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names every person to whom the Minister sends a demand for a return.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures applicability regardless of tax liability or prior s. 150(1)/(3) filing, Ministerial demand trigger, reasonable time, prescribed form/information, and designated year, naming gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the triggering condition that the Minister has sent a demand for a return.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds, rates, or durations appear in s. 150(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation formula appears in s. 150(2).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'whether or not a return has been filed under subsection (1) or (3)' clarifies non-exhaustion rather than overriding s. 150(1) or (3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Meaning of 'reasonable time', 'prescribed' form/information, and s. 150(3) return by trustee/receiver",
+          "where it lives": "ITA ss. 150(3), 248(1), Regulations, and case law outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-152-2",
+      "provision": "152(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('After examination of a return, the Minister shall send a notice of assessment to the person by whom the return was filed.') and FR ('Après examen d’une déclaration, le ministre envoie un avis de cotisation à la personne qui a produit la déclaration.') agree verbatim in scope."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory Ministerial obligation ('shall send') is properly duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names 'the Minister'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures examination of a return (cross-referencing pilot-ita s. 152(1)) and duty to send a notice of assessment to the filer.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the prerequisite that the Minister has examined the return.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric values appear in s. 152(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation formula appears in s. 152(2).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 152(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-152-3-1",
+      "provision": "152(3.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across both branches (4 years for mutual fund trusts and non-CCPC corporations; 3 years in any other case) and all seven target subsections."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'the normal reassessment period' for listed subsections of s. 152; properly definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act' per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately lists all seven target subsections (4), (4.01), (4.2), (4.3), (4.31), (5), and (9) and both the 4-year (MFT / non-CCPC) and 3-year (other) periods from the earlier of original assessment or nil-tax notice.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Branching conditions (year-end MFT or non-CCPC status) are carried cleanly inside statement for this definition rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records 4 years (4/1) and 3 years (3/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Defines a calendar duration rather than a rational dollar Expr.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 152(3.1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This rule itself defines 'normal reassessment period'; 'mutual fund trust' and 'Canadian-controlled private corporation' are external gaps.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Definitions of 'mutual fund trust', 'Canadian-controlled private corporation', and target provisions ss. 152(4.01), (4.2), (4.3), (4.31), (5), (9)",
+          "where it lives": "ITA ss. 125(7), 132(6), 152(4.01)-(9), 248(1) outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-152-4",
+      "provision": "152(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree across the general power, the normal-reassessment-period bar, and the extended windows in paras (a)-(d) (including EN 'or' vs FR 'l'un des ... et' in (b.95), which carries the same disjunctive 'any of' sense)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorizes the Minister ('The Minister may at any time make an assessment...'); properly power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names 'the Minister'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures general power, the 'except that' limitation after the normal reassessment period, (a)(i)-(ii) misrepresentation/fraud/waiver, summary of (b)-(b.95)/(c)-(c.1)/(d) extended windows, and marks partial coverage of paras (b)-(b.95)/(d) as named gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes within-normal-reassessment-period or enumerated paras (a)-(d) exception requirement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures all 7 distinct quantitative durations across s. 152(4): 3 years, 4 years, 6 years, 10 years, 36 months, 1 year, and 90 days.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic dollar formula in s. 152(4).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Records the self-limiting 'except that ... after the taxpayer's normal reassessment period ... only if' clause as an unencoded exception edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links ITA-152-3-1 for 'normal reassessment period'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Full branch-by-branch encoding of paras (b)-(b.95) and (d), case-law standards ('misrepresentation that is attributable to neglect, carelessness or wilful default'), and external cross-references (ss. 66, 84.1, 94-94.2, 110.61-110.62, 118.1, 122.1, 127, 127.45-127.491, 152(6)/(6.1), 233.3, 237.1-237.5, 245, 247, Reg. 229)",
+          "where it lives": "ITA s. 152(4)(b)-(d), referenced ITA sections, Reg. 229, and case law outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-152-7",
+      "provision": "152(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('notwithstanding a return or information so supplied') and FR ('indépendamment de la déclaration ou des renseignements ainsi fournis') carry the same legal meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorizes the Minister ('may ... assess the tax payable under this Part'); properly power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names 'the Minister'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures non-bindingness of returns/information supplied, notwithstanding clause, no-return case, and Part I assessment power.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No additional conditions beyond the Ministerial assessment act and optional no-return prong captured in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric values appear in s. 152(7).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 152(7).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly captures 'notwithstanding a return or information so supplied' as an unencoded notwithstanding edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-152-8",
+      "provision": "152(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('valid and binding notwithstanding any error, defect or omission') and FR ('valide et exécutoire malgré toute erreur, tout vice de forme ou toute omission') reflect standard bijural drafting equivalence."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule ('be deemed to be valid and binding'); properly carried as definition per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Deeming/definition rule carries 'the Act'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures subject-to objection/appeal/reassessment qualifiers, deemed validity/bindingness, and notwithstanding any error, defect, or omission.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Qualifier edges are carried in statement and overrides rather than separate conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric values appear in s. 152(8).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 152(8).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Captures all four subjectTo edges (165(1), 165(3), 169(1), 152(4)), the deeming edge ('be deemed to be valid and binding'), and the notwithstanding edge ('notwithstanding any error, defect or omission...').",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Tax Court appeal disposal powers (s. 171) and non-152(4) reassessment powers (ss. 152(4.2)-(4.31)) referenced via 'objection or appeal under this Part and subject to a reassessment'",
+          "where it lives": "ITA ss. 152(4.2)-(4.31), 171 outside this slice",
+          "which rule fields it limits": [
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-158",
+      "provision": "158",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('payable forthwith by the taxpayer to the Receiver General') and FR ('doit immédiatement verser au receveur général') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory payment duty ('is payable forthwith'); properly duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a taxpayer to whom the Minister mails a notice of assessment.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures mailing of notice of assessment, unpaid balance, forthwith payment, and Receiver General payee.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records mailing of a notice of assessment of an amount payable.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric values appear in s. 158.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 158.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 158.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-161-1",
+      "provision": "161(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('paid at or before that time ... and applied as at that time by the Minister') and FR ('payé au plus tard à ce moment ... et imputé par le ministre, à compter de ce moment') share the same effective-date application meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory interest obligation ('shall pay to the Receiver General interest'); properly duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a taxpayer with unpaid taxes after the balance-due day.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement names Reg. 4301 as a gap but silently omits the operative parenthetical '(determined in accordance with subsection 191.5(9))' in para (a) and compresses para (b)'s Ministerial application timing ('applied as at that time by the Minister against the taxpayer's liability for an amount payable under this Part or Part I.3, VI, VI.1 or VI.2 for the year').",
+          "anchor": "(determined in accordance with subsection 191.5(9))"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures post-balance-due-day timing and excess condition, though compressed relative to Ministerial application timing and Part/year specificity.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prescribed interest rate lives in Income Tax Regulations (Reg. 4301), not in the statutory text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prescribed rate is external to the Act, so no typed rational formula is encoded.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 161(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used; 'balance-due day' and 'prescribed' live in external s. 248(1).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Subsection 191.5(9) determination rule for Parts I.3, VI, VI.1, VI.2 taxes, prescribed interest rate (Reg. 4301), and s. 248(1) 'balance-due day'",
+          "where it lives": "ITA ss. 191.5(9), 248(1) and Income Tax Regulations s. 4301 outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-162-1",
+      "provision": "162(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('5% ... 1% ... complete months, not exceeding 12') and FR ('5 % ... 1 % ... mois entiers, jusqu'à concurrence de 12') match completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty liability and measure ('is liable to a penalty equal to...'); properly penalty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a person who fails to file a return of income as required by s. 150(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 150(1) trigger, 5% base + 1% per complete month up to 12 months on unpaid Part I tax when due, and the typed formula.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures failure to file under s. 150(1) and complete-month cap of 12.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 5% (5/100), 1% (1/100), and 12 months (12/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula 5/100 * unpaidTax + (1/100 * unpaidTax) * lesser(months, 12) matches EN/FR text and all 3 golden + 1 worked fact-pattern tests; the 2 comparators.py C1 flags (EN/FR on 12) are false positives because comparators.py does not parse duration-count caps without '$'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 162(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-162-2",
+      "provision": "162(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN (paras (a)-(e)) and FR (merged relative clause + paras a)-b)) convey identical prerequisites, 3-year lookback, 10% base, and 2% per complete month up to 20 months."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Repeated late-filing penalty liability and measure; properly penalty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a repeat late filer to whom a s. 150(2) demand was sent.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures paras (a)-(e), 3-year prior penalty lookback, 10% + 2% * min(months, 20) on unpaid tax when due, and typed formula.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures all three prerequisites (a), (b), and (c).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 3 preceding years (3/1), 10% (10/100), 2% (2/100), and 20 months (20/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula 10/100 * unpaidTax + (2/100 * unpaidTax) * lesser(months, 20) matches EN/FR text and all 3 golden + 1 worked fact-pattern tests; the 2 comparators.py C1 flags (EN/FR on 20) are false positives on duration counts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No express override words appear in s. 162(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-162-7",
+      "provision": "162(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('the greater of $100 and the product obtained when $25 is multiplied by the number of days, not exceeding 100') and FR ('sans être inférieure à 100 $, au produit de la multiplication de 25 $ par le nombre de jours, jusqu'à concurrence de 100') agree; FR XML contains a '00' typographical artifact for the em-dash before 'sauf si'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Residual penalty liability and measure; properly penalty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a person (other than a registered charity) or partnership failing to file an information return or comply with a duty.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures (a)/(b), registered-charity exclusion, per-failure application, residual exception carve-out, $100 floor, $25/day rate, 100-day cap, and typed formula.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures charity exclusion, per-failure scope, and residual exception.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records $100 (100/1), $25 (25/1), and 100 days (100/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula greater(100, 25 * lesser(days, 100)) matches EN/FR text and all 4 golden + 1 worked fact-pattern tests; all 3 comparators.py C1 flags (1 EN, 2 FR on 100) are false positives from duration-count cap 100 vs $100 floor collision and missing FR 'sans être inférieure à' phrase pattern.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Properly captures 'except where another provision of this Act (other than subsection 162(10) or 162(10.1) or 163(2.22)) sets out a penalty for the failure' as an unencoded exception edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Carved-out penalty provisions ss. 162(10), 162(10.1), 163(2.22) and 'registered charity' definition",
+          "where it lives": "ITA ss. 162(10), 162(10.1), 163(2.22), 248(1) outside this slice",
+          "which rule fields it limits": [
+            "actor",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-163-1-1",
+      "provision": "163(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree verbatim in formula structure ('0.5 x (A - B)' / '0,5 x (A - B)'), 'paragraphs (2)(a) to (g)' / 'alinéas (2)a) à g)', and 'may reasonably be considered' / 'qu'il est raisonnable de considérer'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty measure for s. 163(1) liability ('The amount of the penalty... is equal to...'); properly penalty per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a person liable to a repeated failure-to-report penalty under s. 163(1).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures lesser of 10% unreported amount and 0.5 x (A - B), definitions of A (paras 163(2)(a)-(g)) and B (s. 153(1)), and explicitly names s. 257 nil floor, 'may reasonably be considered', and computation of A as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures prerequisite liability under s. 163(1) (pilot-ita).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 10% (10/100) and 0.5 (5/10).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "Contestable between literal single-provision encoding (s. 163(1.1)(b) writes '0.5 × (A – B)' without inline floor words and statement names s. 257 as a gap) and ITA s. 257 Act-wide law ('if the amount ... would, but for this section, be a negative amount ... it shall be deemed to be nil'), under which bare sub returns impossible negative penalties whenever withheldTax > understatedTax (untested in BoundaryAdministration.lean).",
+          "anchor": "the amount determined by the formula 0.5 × (A – B)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-references to ss. 163(1), 163(2)(a)-(g), and 153(1) are computation inputs rather than overrides.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Act-wide negative-formula deeming rule s. 257, paras 163(2)(a)-(g) computation of A (note 163(2) itself runs to (i), while 163(1.1) specifically cites (a) to (g)), s. 153(1) withholding amounts, and 'may reasonably be considered' standard",
+          "where it lives": "ITA ss. 153(1), 163(1)-(2) (pilot-ita), s. 257, and case law outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "conditions",
+            "formula"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should ITA-163-1-1's typed formula use bare sub(understatedTax, withheldTax) (with s. 257 named as a gap) or wrap the subtraction/formula with excess (zero floor) under ITA s. 257?",
+          "reading A with basis": "Bare sub is ok as a single-provision literal encoding: s. 163(1.1)(b) states 'the amount determined by the formula 0.5 × (A – B)' without inline floor words ('if any'), comparators.py ties formula floors to inline floor words, and statement explicitly marks 'the s. 257 nil floor' as a named gap.",
+          "reading B with basis": "Bare sub is wrong/unsafe: ITA s. 257 ('where an amount or a number is required under this Act to be determined or calculated by or in accordance with an algebraic formula, if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil') governs every ITA algebraic formula; when withheldTax > understatedTax, the standalone formula evaluates to a negative penalty (e.g., -250), and AdministrationProperties.lean proves repeatedOmissionPenalty <= 50% * (understatedTax - withheldTax) without a non-negativity floor.",
+          "what turns on it": "Whether typed formulas in ITA blocks should incorporate Act-wide s. 257 nil floors using Expr.excess or treat s. 257 as an external composition rule (as ita-ccb did by encoding ITA-257)."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-164-1",
+      "provision": "164(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "In s. 164(1)(a)(i), EN cites paragraphs '(f)' and '(g)' of the s. 127.1(2) definition 'refundable investment tax credit', whereas FR cites 'alinéa c)' and 'alinéa d)' of 'crédit d’impôt à l’investissement remboursable'. Checking s. 127.1(2) in XML confirms FR omits paragraph letters (a)-(c) for the introductory taxpayer classes, so EN (f)/(g) and FR c)/d) refer to the exact same components (shared meaning agrees)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Bundles two distinct norms of different RuleKinds into one rule labelled 'duty': s. 164(1)(a) confers discretionary refund powers ('may'), whereas s. 164(1)(b) imposes a mandatory duty ('shall, with all due dispatch, make the refund'). Under docs/rule-shape.md ('one operative statement' per rule), (a) and (b) must be split into a power rule and a duty rule.",
+          "anchor": "the Minister (a) may, (i) before sending the notice of assessment for the year,"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names 'the Minister' for both paras (a) and (b).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the 3-year filing precondition, discretionary pre-assessment refundable-credit refunds under (a)(i)-(ii) and post-assessment overpayment refund under (a)(iii), mandatory due-dispatch refund under (b), and names overpayment/credit gaps (though caps in (a)(i)-(ii) are summarized rather than detailed).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the 3-year filing condition and written application condition for (b).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Accurately records the 3-year filing limit (3/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation formula is encoded (null).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Records an 'exception' override edge targeting '152(4)' for 'if that subsection were read without reference to paragraph 152(4)(a)', claiming to modify s. 152(4). In law, s. 164(1)(b) does not override or modify Ministerial assessment powers under s. 152(4); it borrows a modified s. 152(4) time period hypothetically by cross-reference to fix the taxpayer's refund-application deadline ('nothing is overridden' per docs/rule-shape.md). Note also: Layer 1 accounting.py flagged two 'deemed' T1 triggers in (a)(ii) ('amount is deemed under subsection 125.4(3), 125.5(3) or 125.6(2) or (2.1)'); these are adjudicated false positives because s. 164(1) merely cross-references deemings enacted by those external subsections.",
+          "anchor": "if that subsection were read without reference to paragraph 152(4)(a)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used; 164(1)(b) references s. 152(4) as a provision rather than the defined term 'normal reassessment period'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Definitions and credit rules in ss. 125.4, 125.5, 125.6, 127.1, 164(7) ('overpayment'), and case-law standard 'with all due dispatch'",
+          "where it lives": "ITA ss. 125.4-125.6, 127.1 (ita-sred), 164(7), and case law outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-165-1",
+      "provision": "165(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('individual (other than a trust) or a graduated rate estate') and FR ('particulier (sauf une fiducie) ou une succession assujettie à l’imposition à taux progressifs') agree across both deadline branches."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Confers a taxpayer right/permission to object ('may serve on the Minister a notice of objection'); properly permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a taxpayer who objects to an assessment under Part I.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures written notice, reasons and all relevant facts, (a) individual (other than trust) / GRE 1-year-after-filing-due-date vs 90-day later-of deadline, and (b) 90-day deadline in any other case.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures written notice with reasons/facts and both deadline branches (though omitting '(other than a trust)' inside condition #2 while statement includes it).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 1 year (1/1) and 90 days (90/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation formula appears in s. 165(1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 165(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used; 'filing-due date' and 'graduated rate estate' are external s. 248(1) definitions.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Definitions of 'filing-due date' and 'graduated rate estate'",
+          "where it lives": "ITA s. 248(1) outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-165-3",
+      "provision": "165(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('with all due dispatch... shall thereupon notify') and FR ('avec diligence... Dès lors, il avise') match completely."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory Ministerial reconsideration and notification obligation ('shall ... reconsider ... and shall thereupon notify'); properly duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names 'the Minister'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures receipt of s. 165 objection, with all due dispatch, reconsider, vacate/confirm/vary/reassess, written notice, and names 'with all due dispatch' as a gap.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records receipt of a notice of objection under s. 165.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric values appear in s. 165(3).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 165(3).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 165(3).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Case-law timing standard for 'with all due dispatch'",
+          "where it lives": "Case law outside the packet",
+          "which rule fields it limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-166.1-1",
+      "provision": "166.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('may apply to the Minister to extend the time') and FR ('peut demander au ministre de proroger le délai') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Confers taxpayer permission to apply for a time extension ('may apply'); properly permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a taxpayer who missed the deadline to object or make a s. 245(6) request.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures missed s. 165 objection or s. 245(6) GAAR request deadline and application to extend time.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures expiry of the s. 165 or s. 245(6) time limit without service/request.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric values appear in s. 166.1(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 166.1(1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 166.1(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Application mechanics (ss. 166.1(2)-(4)), Ministerial duty/power to grant or refuse (s. 166.1(5)), deemed service date (s. 166.1(6)), and s. 245(6) (ita-anti-avoidance)",
+          "where it lives": "ITA ss. 166.1(2)-(6) and 245(6) outside this slice",
+          "which rule fields it limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-166.1-7",
+      "provision": "166.1(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('No application shall be granted under this section unless... bona fide intention') and FR ('Il n’est fait droit à la demande que si... avait véritablement l’intention') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when an extension application may be granted ('No application shall be granted under this section unless'); properly applicationGate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names 'the Minister' (who grants or refuses applications under s. 166.1(5)).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures 1-year post-expiration window in (a) and all three cumulative prongs of (b)(i)-(iii), naming case-law gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the 1-year window and all three prongs of para (b).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 1-year window (1/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 166.1(7).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The sole subjectTo edge targets encoded '166.1(1)' (the taxpayer's permission to apply), whereas s. 166.1(7) expressly bars granting ('No application shall be granted under this section unless'), which gates the Minister's granting duty/power in unencoded s. 166.1(5) / 'this section'. Per docs/rule-shape.md, an out-of-slice target must be recorded with targetEncoded=false using the words naming the target ('this section' or '166.1(5)').",
+          "anchor": "No application shall be granted under this section unless"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Minister's granting/refusal provision (s. 166.1(5)) and case-law standards ('bona fide intention', 'just and equitable', 'as soon as circumstances permitted')",
+          "where it lives": "ITA s. 166.1(5) and case law outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-169-1",
+      "provision": "169(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('after either (a) ... or (b) 90 days have elapsed... but no appeal under this section may be instituted after the expiration of 90 days...') and FR ('après que... après l’expiration des 90 jours... toutefois, nul appel prévu au présent article ne peut être interjeté après l’expiration des 90 jours...') agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Confers taxpayer right to appeal to Tax Court ('may appeal'); properly permission.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names a taxpayer who has served a notice of objection under s. 165.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures s. 165 prerequisite, (a) confirmation/reassessment, (b) 90-day Ministerial inaction, and the outer 90-day post-notice bar.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Condition #3 ('Must be instituted within 90 days after confirmation or reassessment notice is sent') turns an outer negative bar ('no appeal ... may be instituted after the expiration of 90 days from the day notice has been sent') into an unconditional prerequisite requiring a confirmation/reassessment notice to have been sent, contradicting branch (b) where an appeal may be instituted after 90 days of Ministerial inaction without any notice.",
+          "anchor": "or (b) 90 days have elapsed after service of the notice of objection and the Minister has not notified the taxpayer that the Minister has vacated or confirmed the assessment or reassessed, but no appeal under this section may be instituted after the expiration of 90 days from the day notice has been sent to the taxpayer under section 165 that the Minister has confirmed the assessment or reassessed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records both 90-day periods (90/1 each).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 169(1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The internal limitation proviso ('but no appeal under this section may be instituted...') limits s. 169(1) itself rather than overriding another provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Tax Court appeal extension (s. 166.2), disposal powers (s. 171), and Tax Court of Canada Act procedures",
+          "where it lives": "ITA ss. 166.2, 171 and Tax Court of Canada Act outside this slice",
+          "which rule fields it limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-220-3-1",
+      "provision": "220(3.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN passive ('any assessment ... shall be made') aligns with FR active ('le ministre établit les cotisations voulues') because 'The Minister' is the actor of the subsection's main clause."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Primary norm is discretionary taxpayer relief ('The Minister may ... waive or cancel'); ancillary consequential assessment duty is carried in statement.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names 'the Minister'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures 10-calendar-year limit, taxpayer or partnership fiscal period, waiver/cancellation of penalty/interest, mandatory consequential assessment notwithstanding ss. 152(4)-(5), and names IC07-1R1/judicial review gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures the 10-calendar-year window or application made within that window.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 10 calendar years (10/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 220(3.1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The statutory range 'notwithstanding subsections 152(4) to (5)' includes s. 152(4.4) (which sits between s. 152(4.31) and s. 152(5) in I-3.3.xml), but the second override edge sets target='152(4.01) to (4.31)', silently omitting s. 152(4.4) from the spanned range.",
+          "anchor": "notwithstanding subsections 152(4) to (5)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "CRA administrative relief guidelines (IC07-1R1), judicial review reasonableness case law, and unencoded s. 152(4.01)-(5) provisions",
+          "where it lives": "CRA IC07-1R1, Federal Court jurisprudence, and ITA ss. 152(4.01)-(5) outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-230-4",
+      "provision": "230(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('for such period as is prescribed') and FR ('dont les règlements prévoient la conservation pour une période déterminée') convey the same retention duty for prescribed and 6-year records."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory record-retention duty ('shall retain'); properly duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names every person required by s. 230 to keep records and books of account.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures (a) prescribed-period records and (b) 6-year general retention with supporting accounts/vouchers, naming Reg. 5800 and 'necessary to verify' as gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the s. 230 record-keeping precondition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 6 years (6/1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 230(4).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 230(4).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Prescribed retention periods under Reg. 5800 and baseline s. 230(1) record-keeping duty (pilot-ita)",
+          "where it lives": "Income Tax Regulations s. 5800 and ITA s. 230(1) (pilot-ita) outside this slice",
+          "which rule fields it limits": [
+            "actor",
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "ITA-231.2-1",
+      "provision": "231.2(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN explicitly writes 'or, for greater certainty, of a tax treaty with another country', whereas FR writes 'd’un accord international désigné ou d’un traité fiscal conclu avec un autre pays' without 'pour plus de certitude'. Both versions substantively cover tax treaties (shared meaning agrees), while the 'for greater certainty' clarification marker exists only in EN."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Authorizes the Minister to require information or documents ('the Minister may ... require'); properly power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Properly names 'the Minister'.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures notwithstanding, subject-to s. 231.2(2), purpose scope (Act including collection, listed international agreement, tax treaty), s. 231.2(1.1) notice, reasonable time, (a)/(b) deliverables, and named gaps.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records subject-to s. 231.2(2) and statutory purpose conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric values appear in s. 231.2(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula appears in s. 231.2(1).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Accurately captures all three edges: 'Notwithstanding any other provision of this Act', 'subject to subsection (2)', and 'for greater certainty, of a tax treaty with another country' (present in EN).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded slice definitions used; 'listed international agreement' and 'tax treaty' live in s. 248(1).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what is missing": "Service rules (s. 231.2(1.1)), judicial authorization for unnamed persons (s. 231.2(2)), 'listed international agreement' and 'tax treaty' (s. 248(1)), and 'reasonable time'",
+          "where it lives": "ITA ss. 231.2(1.1), 231.2(2), 248(1) and case law outside this slice",
+          "which rule fields it limits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ]
+}

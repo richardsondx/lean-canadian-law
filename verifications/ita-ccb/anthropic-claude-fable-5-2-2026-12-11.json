@@ -1,0 +1,2938 @@
+{
+  "block": "ita-ccb",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-4f99a600",
+  "layer": "cross-family-judge",
+  "layerNote": "Anthropic Claude Fable 5.2 judging Google Gemini drafter and same-family second reader (recorded in docs/rules-blocks.json)",
+  "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+  "model": "claude-fable-5-2",
+  "date": "2026-12-11",
+  "sourceVersion": "laws-lois-xml 855cdfc (I-3.3 EN/FR pit-date 2026-06-18)",
+  "scope": "57 of 57 rules, 456 of 456 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 57,
+    "rulesAllOk": 39,
+    "fieldsTotal": 456,
+    "countsByVerdict": {
+      "ok": 437,
+      "wrong": 2,
+      "missing": 0,
+      "contestable": 17
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 55,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "statement": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 57,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 54,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 1
+      },
+      "overrides": {
+        "ok": 55,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 45,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 12
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 51,
+      "diverge-shared-meaning": 6,
+      "diverge-escalate": 0
+    },
+    "escalationsTotal": 0
+  },
+  "notChecked": [
+    "Income Tax Regulations and federal-provincial child benefit agreements referenced by s. 122.63",
+    "External ITA provisions outside ss. 122.6-122.63, 252(1)/(2)(a), 257 and external Acts (IRPA, Indian Act, CSA Act, FAA, FOAEAA)",
+    "Case law and CRA administrative guidance on shared custody and eligible-individual status",
+    "No Lean files or rule encodings were modified by this verification run"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-122.6-AI",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'total of all amounts each of which would be the income ... of the individual or of the person who was the individual's cohabiting spouse or common-law partner at the end of the year' matches FR 'le total des sommes qui représenteraient chacune le revenu ... du particulier ou de la personne qui était son époux ou conjoint de fait visé à la fin de l'année'. Exclusions (a)(i)-(iii) and (b) are identical in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Restates the definition faithfully, including both exclusion paragraphs, and marks the external income provisions as outside the block.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three exclusion heads of (a) and the two deduction heads of (b) are present; year-end test for the spouse is kept.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount or rate in the definition; empty list is right.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "inc + incSpouse matches 'the total of all amounts each of which would be the income' of the two persons; the statement says both inputs are the adjusted figures and incSpouse is 0 with no spouse. No subtraction, so no floor question.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the cohabiting-spouse definition and the three in-block rules that feed the two income inputs (ss. 122.61(3), (3.1), 122.62(7)(b)). Sections 122.62(5)(b) and (6)(b) override the result rather than feed it and are linked from the consuming Q, O and (1.2) rules.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.6-BTY",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN first 6 months / second preceding calendar year and last 6 months / preceding calendar year match FR 'six premiers mois ... deuxième année civile précédente' and 'six derniers mois ... année civile précédente'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs stated correctly; the January-to-June and July-to-December glosses are accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limbs carried with the right preceding-year offset.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "6 and 6 are the only numbers in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no in-block defined term.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.6-COHAB",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions require spouse or common-law partner status, not living separate and apart, and a breakdown-based separation of at least 90 days ('au moins 90 jours') that includes the time. FR uses the present 'vit séparée' where EN has 'were living'; no difference in effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful, including the 90-day rule and the breakdown cause; external spouse and common-law partner definitions are named as outside the block.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three elements present; 'at least 90 days that includes that time' kept.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "90 days, with 'at least' kept in the condition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Spouse and common-law partner are defined outside the block; no in-block term is used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.6-EI",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Three wording differences. (e)(ii): FR adds 'ou titulaire d’un permis de séjour temporaire' where EN has only 'temporary resident within the meaning of' IRPA, and FR 'durant la période de 18 mois' is looser than EN 'throughout the 18 month period'; the rule flags the permit-holder point. (e)(iv): EN requires that the person 'was determined before that time to be a member of a class', FR says only 'fait partie d’une catégorie précisée'; the rule follows EN and does not flag this. (i): EN 'shall not fail to qualify as a parent ... solely because of the receipt of a social assistance amount', FR 'demeure le père ou la mère ... même si une prestation d’assistance sociale est versée'. Each pair has a common meaning (a permit holder is a temporary resident under IRPA; the EN determination requirement is the narrower shared reading), so no escalation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers (a) to (e) and the interpretive rules (f) to (i) accurately and marks the external statutes. It surfaces the FR (e)(ii) wording; it would be more complete if it also noted that FR (e)(iv) lacks the EN 'determined before that time' element, but what it states is correct.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Every paragraph (a) to (i) is present, including the 'is not a shared-custody parent' limb of (b)(i), the s. 250(1) alternative in (c) and the prescribed-circumstances carve-out to the (f) presumption.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18 months is the only number in the definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Paragraph (i) preserves parent status under s. 252 from an effect that would otherwise follow (support by social assistance defeating the 'wholly dependent' limb of s. 252(1)(b), which this block encodes). rule-shape.md says a saving is an exception edge on the preserving provision and that carrying it as a condition is an error (pattern 14). The rule carries (i) only as a condition and has no edge to s. 252. Arguable because (i) can also be read as an interpretive gloss inside the definition.",
+          "anchor": "an individual shall not fail to qualify as a parent (within the meaning assigned by section 252) of another individual solely because of the receipt of a social assistance amount"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links qualified dependant, shared-custody parent, cohabiting spouse and the s. 252(2)(a) parent extension, which are the in-block terms the definition uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.6-QD",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same three tests. FR cites 'l’alinéa 118(1)a)' where EN cites 'paragraph (a) of the description of B in subsection 118(1)'; this is the same provision under each version's citation form. FR 'âgée de moins de 18 ans' equals EN 'has not attained the age of 18 years'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three limbs stated, with the base-taxation-year link in (b) and the month test in (c).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "(a), (b) and (c) carried with the correct negations.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18 years; comparator 'has not attained' kept in the condition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Base taxation year is the only in-block term used; the 'spouse or common-law partner' in (b) is the external Act-level term, not the cohabiting-spouse definition.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.6-ROI",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both limbs and the four excluded returns (ss. 70(2), 104(23), 128(2)(e), 150(4)) match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs and the exclusion list are accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Resident-throughout limb with exclusions, and the residual prescribed-form limb, both present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no in-block defined term.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.6-SCP",
+      "provision": "122.6",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'au moins 40 % du temps au cours du mois qui comprend le moment donné' and 'sur une base d’égalité approximative' match EN; the opening condition that the (f) presumption does not apply is in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful: presumption condition, two-parent requirement, and (a) to (c).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All five elements present; 'at least 40%' and the alternative 'approximately equal basis' are kept as alternatives.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "40% with 'at least' in the condition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links eligible individual (for the (f) presumption), qualified dependant, cohabiting spouse and parent.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-252-1-CHILD",
+      "provision": "252(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "(e): EN 'a spouse or common-law partner of a child of the taxpayer', FR 'le conjoint d’un enfant du contribuable' (bare 'conjoint', while (c) in FR says 'époux ou conjoint de fait'). Chapeau: EN 'include' is expressly non-exhaustive, FR 'est considéré comme un enfant' is not. The clear EN text resolves the ambiguous FR in both places, and the FR heading 'Extension du sens' supports the inclusive reading. The rule follows that shared meaning."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All four live paragraphs stated; (d) noted as repealed.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraphs are abbreviated ('(a) legal parent' stands for a person of whom the taxpayer is the legal parent) but each is identifiable and correct, with the age-19 alternative in (b).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "19 years is the only number.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Spouse and common-law partner are external; no in-block term used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-252-2A-PARENT",
+      "provision": "252(2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Three limbs match; FR (ii) cites 'l’alinéa (1)b)', the same provision as EN 'paragraph 252(1)(b)'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three limbs stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three limbs present, with the s. 252(1)(b) cross-reference.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the child extension that limbs (i) and (ii) depend on.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-257",
+      "provision": "257",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'Except as specifically otherwise provided' against FR 'Sauf disposition contraire' (no 'specifically'); EN 'would, but for this section, be a negative amount ... shall be deemed to be nil' against FR 'une fois calculé, est négatif doit être considéré comme égal à zéro'. Same rule in both; the EN qualifier is the narrower common reading."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deeming and computation rule, carried as definition under the pilot convention.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the rule and its exception correctly. The gloss that it floors E − Q, N − O and (A/B) − 1 separately is a correct reading, since each is an amount determined by an algebraic formula.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Three conditions match the text: algebraic formula, no specific contrary provision, negative result.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the floor is stated in prose. See ITA-122.61-1-A and ITA-122.61-1-M for the consequence.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An exception edge on the opening words and a deeming edge on the deemed-nil words; both are in the text and neither is marked encoded.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no in-block defined term.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Filing condition, the Minister's demand for the spouse's return, the base-year month and (A + M)/12 are the same in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming and computation provision, carried as definition under the pilot convention; the statement records this.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, and it explains how s. 257 bears on the two sub-formulas.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Own return, spouse's return on demand, and base-taxation-year month are all present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "1/12 is the only number in the top formula.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "(valA + valM) × 1/12 matches (A + M)/12. It is correct only if valA and valM are supplied already floored at nil; see the findings on ITA-122.61-1-A and ITA-122.61-1-M.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming edge on the deemed-overpayment words. The subsection has no subject-to or notwithstanding words of its own; the provisions that displace it carry their own edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cohabiting spouse, return of income, base taxation year, components A and M, the s. 122.62(7)(b) year-end spouse deeming and s. 257.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-A",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "E − Q in both ('E – Q' in FR)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correct, and it states that s. 257 deems a negative result nil.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Identifies both operands and records the s. 257 floor in words.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this node.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "The typed formula is a bare subtraction, so the kernel evaluates a negative amount whenever the reduction exceeds the maximum (for example one child over six, adjusted income $200,000: 5,400 − 6,770). In law the amount is nil, because s. 257 applies to this algebraic formula, and the rule's own statement says so. The Expr type has an excess operation for exactly this. Leaving the floor in prose means the formula and the statement disagree, and any composition of (A + M)/12 from these formulas lets a negative component reduce the other, which is the result the statement says s. 257 prevents. This is pattern 16 in substance, though the floor words sit in s. 257 and not in s. 122.61(1), so the T4 check would not fire.",
+          "anchor": "it shall be deemed to be nil"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links E, all nine Q branches and s. 257.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-E",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "$6,400 per dependant under six and $5,400 per other dependant at the beginning of the month, in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; '(ages 6 to 17)' is a correct gloss on 'other than those ... referred to in paragraph (a)'.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both counts are defined at the beginning of the month, with the under-six test on the first.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "6,400, 5,400 and the age of six all present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "6400 × nUnder6 + 5400 × nAge6To17 matches the two products and their total.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the description of E; ss. 122.61(1.01), (5) and 122.63(1) carry their own edges to s. 122.61(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links qualified dependant, eligible individual and the three death-of-child deeming rules that bear on E.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-LOW",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'less than or equal to $30,000' equals FR 'n’excède pas 30 000 $'; nil / zéro."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Comparator is <=, as in the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30,000.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Literal 0 for 'nil'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links adjusted income and the in-block rules that deem or adjust it. No dependant count is used in this branch.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-MID-1",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than $30,000 but less than or equal to $65,000' equals FR 'excède 30 000 $ sans excéder 65 000 $'; only one dependant(s) and 7% match FR 'une seule personne à charge admissible, 7 %'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: band, dependant count and rate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Band is > 30,000 and <= 65,000, and the count is tested at the beginning of the month, both as in the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30,000, 65,000 and 7% present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "7/100 × excess(adj, 30000) matches '7% of the person's adjusted income for the year in excess of $30,000'. The band's upper bound is a condition, not a cap, which is right. At 65,000 the result equals the constant in the matching (c) branch.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule's tier turns on the number of qualified dependants for whom the person is an eligible individual, a count that s. 122.62(9) and (10) deem to continue after a child's death. ITA-122.61-1-E and ITA-122.61-1-N link ITA-122.62-9 and ITA-122.62-10 for the same count; this rule does not, and its links to ITA-122.6-QD and ITA-122.6-EI do not reach them (neither definition links the deeming rules). Pattern 17 (a deemed quantity consumed without its link). Arguable either way because the count sits in conditions, not in the typed formula.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-MID-2",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than $30,000 but less than or equal to $65,000' equals FR 'excède 30 000 $ sans excéder 65 000 $'; only two dependant(s) and 13.5% match FR 'seulement deux ..., 13,5 %'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: band, dependant count and rate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Band is > 30,000 and <= 65,000, and the count is tested at the beginning of the month, both as in the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30,000, 65,000 and 13.5% present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "135/1000 × excess(adj, 30000) matches '13.5% of the person's adjusted income for the year in excess of $30,000'. The band's upper bound is a condition, not a cap, which is right. At 65,000 the result equals the constant in the matching (c) branch.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule's tier turns on the number of qualified dependants for whom the person is an eligible individual, a count that s. 122.62(9) and (10) deem to continue after a child's death. ITA-122.61-1-E and ITA-122.61-1-N link ITA-122.62-9 and ITA-122.62-10 for the same count; this rule does not, and its links to ITA-122.6-QD and ITA-122.6-EI do not reach them (neither definition links the deeming rules). Pattern 17 (a deemed quantity consumed without its link). Arguable either way because the count sits in conditions, not in the typed formula.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-MID-3",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than $30,000 but less than or equal to $65,000' equals FR 'excède 30 000 $ sans excéder 65 000 $'; only three dependant(s) and 19% match FR 'seulement trois ..., 19 %'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: band, dependant count and rate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Band is > 30,000 and <= 65,000, and the count is tested at the beginning of the month, both as in the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30,000, 65,000 and 19% present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "19/100 × excess(adj, 30000) matches '19% of the person's adjusted income for the year in excess of $30,000'. The band's upper bound is a condition, not a cap, which is right. At 65,000 the result equals the constant in the matching (c) branch.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule's tier turns on the number of qualified dependants for whom the person is an eligible individual, a count that s. 122.62(9) and (10) deem to continue after a child's death. ITA-122.61-1-E and ITA-122.61-1-N link ITA-122.62-9 and ITA-122.62-10 for the same count; this rule does not, and its links to ITA-122.6-QD and ITA-122.6-EI do not reach them (neither definition links the deeming rules). Pattern 17 (a deemed quantity consumed without its link). Arguable either way because the count sits in conditions, not in the typed formula.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-MID-4",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than $30,000 but less than or equal to $65,000' equals FR 'excède 30 000 $ sans excéder 65 000 $'; more than three dependant(s) and 23% match FR 'plus de trois ..., 23 %'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: band, dependant count and rate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Band is > 30,000 and <= 65,000, and the count is tested at the beginning of the month, both as in the text.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "30,000, 65,000 and 23% present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "23/100 × excess(adj, 30000) matches '23% of the person's adjusted income for the year in excess of $30,000'. The band's upper bound is a condition, not a cap, which is right. At 65,000 the result equals the constant in the matching (c) branch.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule's tier turns on the number of qualified dependants for whom the person is an eligible individual, a count that s. 122.62(9) and (10) deem to continue after a child's death. ITA-122.61-1-E and ITA-122.61-1-N link ITA-122.62-9 and ITA-122.62-10 for the same count; this rule does not, and its links to ITA-122.6-QD and ITA-122.6-EI do not reach them (neither definition links the deeming rules). Pattern 17 (a deemed quantity consumed without its link). Arguable either way because the count sits in conditions, not in the typed formula.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-HIGH-1",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than $65,000' equals FR 'excède 65 000 $'; only one dependant(s), $2,450 and 3.2% match in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: threshold, dependant count, constant and rate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Strictly greater than 65,000, count tested at the beginning of the month.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "2,450, 65,000 and 3.2% present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "2450 + 32/1000 × excess(adj, 65000) matches 'the total of $2,450 and 3.2% of the person's adjusted income for the year in excess of $65,000'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule's tier turns on the number of qualified dependants for whom the person is an eligible individual, a count that s. 122.62(9) and (10) deem to continue after a child's death. ITA-122.61-1-E and ITA-122.61-1-N link ITA-122.62-9 and ITA-122.62-10 for the same count; this rule does not, and its links to ITA-122.6-QD and ITA-122.6-EI do not reach them (neither definition links the deeming rules). Pattern 17 (a deemed quantity consumed without its link). Arguable either way because the count sits in conditions, not in the typed formula.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-HIGH-2",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than $65,000' equals FR 'excède 65 000 $'; only two dependant(s), $4,725 and 5.7% match in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: threshold, dependant count, constant and rate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Strictly greater than 65,000, count tested at the beginning of the month.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "4,725, 65,000 and 5.7% present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "4725 + 57/1000 × excess(adj, 65000) matches 'the total of $4,725 and 5.7% of the person's adjusted income for the year in excess of $65,000'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule's tier turns on the number of qualified dependants for whom the person is an eligible individual, a count that s. 122.62(9) and (10) deem to continue after a child's death. ITA-122.61-1-E and ITA-122.61-1-N link ITA-122.62-9 and ITA-122.62-10 for the same count; this rule does not, and its links to ITA-122.6-QD and ITA-122.6-EI do not reach them (neither definition links the deeming rules). Pattern 17 (a deemed quantity consumed without its link). Arguable either way because the count sits in conditions, not in the typed formula.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-HIGH-3",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than $65,000' equals FR 'excède 65 000 $'; only three dependant(s), $6,650 and 8% match in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: threshold, dependant count, constant and rate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Strictly greater than 65,000, count tested at the beginning of the month.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "6,650, 65,000 and 8% present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "6650 + 8/100 × excess(adj, 65000) matches 'the total of $6,650 and 8% of the person's adjusted income for the year in excess of $65,000'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule's tier turns on the number of qualified dependants for whom the person is an eligible individual, a count that s. 122.62(9) and (10) deem to continue after a child's death. ITA-122.61-1-E and ITA-122.61-1-N link ITA-122.62-9 and ITA-122.62-10 for the same count; this rule does not, and its links to ITA-122.6-QD and ITA-122.6-EI do not reach them (neither definition links the deeming rules). Pattern 17 (a deemed quantity consumed without its link). Arguable either way because the count sits in conditions, not in the typed formula.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-Q-HIGH-4",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater than $65,000' equals FR 'excède 65 000 $'; more than three dependant(s), $8,050 and 9.5% match in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: threshold, dependant count, constant and rate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Strictly greater than 65,000, count tested at the beginning of the month.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "8,050, 65,000 and 9.5% present.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "8050 + 95/1000 × excess(adj, 65000) matches 'the total of $8,050 and 9.5% of the person's adjusted income for the year in excess of $65,000'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule's tier turns on the number of qualified dependants for whom the person is an eligible individual, a count that s. 122.62(9) and (10) deem to continue after a child's death. ITA-122.61-1-E and ITA-122.61-1-N link ITA-122.62-9 and ITA-122.62-10 for the same count; this rule does not, and its links to ITA-122.6-QD and ITA-122.6-EI do not reach them (neither definition links the deeming rules). Pattern 17 (a deemed quantity consumed without its link). Arguable either way because the count sits in conditions, not in the typed formula.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-M",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "N − O in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correct, and it states that s. 257 deems a negative result nil.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Identifies both operands and records the s. 257 floor in words.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this node.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "wrong",
+          "reason": "The typed formula is a bare subtraction, so the kernel evaluates a negative amount whenever the reduction exceeds the maximum (for example one disabled dependant, adjusted income $200,000: 2,730 − 4,320). In law the amount is nil, because s. 257 applies to this algebraic formula, and the rule's own statement says so. The Expr type has an excess operation for exactly this. Leaving the floor in prose means the formula and the statement disagree, and any composition of (A + M)/12 from these formulas lets a negative component reduce the other, which is the result the statement says s. 257 prevents. This is pattern 16 in substance, though the floor words sit in s. 257 and not in s. 122.61(1), so the T4 check would not fire.",
+          "anchor": "it shall be deemed to be nil"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links N, the three O branches and s. 257.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-N",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "$2,730 per dependant meeting both tests; EN 'may be deducted under section 118.3' equals FR 'est déductible en application de l’article 118.3'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; both tests and the external s. 118.3 are stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both (a) and (b) are in the count's definition, with the year that includes the month and the beginning-of-month test.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "2,730.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "2730 × nDisabled.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links qualified dependant, eligible individual, and the death-of-child rules in ss. 122.62(9), (10) and (12).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-O-LOW",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'less than or equal to $65,000' equals FR 'n’excède pas 65 000 $'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Comparator is <=.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65,000.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Literal 0 for 'nil'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links adjusted income and the rules that deem or adjust it.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-O-1",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Only one dependant described in N, 3.2% of the excess over $65,000, in both. Neither version repeats 'at the beginning of the month' here, and the rule rightly does not add it."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Strictly greater than 65,000; one dependant described in N.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65,000 and 3.2%.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "32/1000 × excess(adj, 65000).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links N, which carries the death-of-child deeming links for the count, plus adjusted income and its deeming rules.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1-O-2",
+      "provision": "122.61(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'two or more' and FR 'plusieurs' both mean more than one; 5.7% of the excess over $65,000."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Strictly greater than 65,000; two or more dependants described in N.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "65,000 and 5.7%.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "57/1000 × excess(adj, 65000).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links N, which carries the death-of-child deeming links for the count, plus adjusted income and its deeming rules.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1.01",
+      "provision": "122.61(1.01)",
+      "bilingual": {
+        "status": "agree",
+        "note": "May 2020, each E dollar amount as adjusted under (5) plus $3,600, in both. Second sentence: EN 'shall not take into account this additional amount', FR 'ne s’applique pas à l’égard de cette somme additionnelle'; same effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming of an amount, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; the $300 a month figure is 3,600/12 per dependant.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Month test and the meaning of adjE are stated.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "3,600.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "adjE + 3600 matches 'that amount (as adjusted under subsection (5)) plus an additional amount of $3,600'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries the deeming, the displacement of the s. 122.61(1) amounts and the for-greater-certainty edge to s. 122.61(5). The deeming and exception edges quote overlapping words, which is redundant but not wrong.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links E and the indexation rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1.1",
+      "provision": "122.61(1.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'Notwithstanding' / 'Malgré', one or more dependants at the beginning of the month, 1/2 × (A + B) with the same two 'without reference to' exclusions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate statement of the trigger and of A and B.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger and both operand definitions are present, including the removal of subparagraph (b)(ii) for B.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "1/2.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "1/2 × (fA + fB).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge to s. 122.61(1) and an exception edge to the s. 122.6 definition for B. The first note's '100% plus 50% of the increment' is a simplification of a non-linear result, but the edge itself is right.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links eligible individual, shared-custody parent, qualified dependant and s. 122.61(1). The death-of-child rules matter less here because the trigger is shared custody, not a count.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1.2-LOW",
+      "provision": "122.61(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Before 2024, greater than nil / 'supérieur à zéro', read without subsection (2), dependants under six, 0.5 or 1, $300 where adjusted income is 'less than or equal to' / 'égal ou inférieur à' $120,000, same months and years."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming and computation provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: Minister's determination, the reading without subsection (2), the months, the income years and the residual nil.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All four conditions present with <= 120,000 and the right income year for each pair of months.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "0.5, 1, 120,000, 300 and the age of six.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "custodyFactor × 300 is A × B for one dependant in this branch. The provision's total over all such dependants is not in the formula; the statement says 'per qualified dependant', which records that, though it could say more plainly that the sum is left in prose.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming, for-greater-certainty and the exception edge to s. 122.61(2) are all present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The amount is per qualified dependant under six for whom the person was an eligible individual at the beginning of the month, the same deemed-status population as E(a). ITA-122.61-1-E links ITA-122.62-9 and ITA-122.62-10; this rule does not, and its links to the QD and EI definitions do not reach them. Pattern 17. Arguable, and of little practical weight because the provision applies only to four months of 2021.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-1.2-HIGH",
+      "provision": "122.61(1.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "$150 'in any other case' / 'dans les autres cas', and nil for other months, in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming and computation provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; 'any other case' is correctly read as adjusted income over $120,000.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Strictly greater than 120,000 with the right income year for each pair of months.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "0.5, 1, 120,000, 150 and the age of six.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "custodyFactor × 150 for one dependant; same note on the unencoded total as the LOW branch.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Same three edges as the LOW branch.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The amount is per qualified dependant under six for whom the person was an eligible individual at the beginning of the month, the same deemed-status population as E(a). ITA-122.61-1-E links ITA-122.62-9 and ITA-122.62-10; this rule does not, and its links to the QD and EI definitions do not reach them. Pattern 17. Arguable, and of little practical weight because the provision applies only to four months of 2021.",
+          "anchor": "a person is deemed to be a qualified dependant at the beginning of a month if"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-2",
+      "provision": "122.61(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'less than $20' / 'inférieur à 20 $', first month, reasonably expected at the end of the month, deemed to arise in the particular month and not the other, in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision on timing, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, and it says why the rule stays in prose and that the prescribed amount is outside the block.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "First-month test with < 20 and the reasonable-expectation test.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "20, strict 'less than'.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Left in prose with the reason stated, as the contract requires.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge to s. 122.61(1) and a deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links base taxation year and s. 122.61(1).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-3",
+      "provision": "122.61(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'was non-resident at any time in a taxation year'; FR 'une année d’imposition au cours de laquelle elle ne réside pas au Canada', which could be read as non-resident for the year. The FR heading 'résidents pendant une partie de l’année' and the clear EN text give the shared meaning: any period of non-residence in the year."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; '(world income)' is a fair gloss on income as if resident throughout the year.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Single trigger, 'at any time', kept.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both the for-greater-certainty and the deeming edges are present.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Income is an external term; no in-block term used.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-3.1",
+      "provision": "122.61(3.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both paragraphs match; year beginning January 1 of the calendar year of bankruptcy."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both paragraphs stated; (c) noted as repealed.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger and both inclusions present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'shall include' is an inclusion rule, not a deeming or exception, so no edge is needed.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no in-block defined term.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-4",
+      "provision": "122.61(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Five protections match; FR (b) 'incessibles, insaisissables et ne peuvent être grevés ni donnés pour sûreté' covers assigned, attached, charged and given as security."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition fits a list of things that cannot be done to the refund. Exemption would also be arguable, but prohibition is within the contract's description.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor; 'any creditor, person, or the Crown' is a fair plain-words description of who is restrained.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All five paragraphs stated.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Scope is refunds of amounts deemed by s. 122.61.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Four exception edges to the outside laws named in (a), (c), (d) and (e), none marked encoded; (b) names no law to target.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the four rules that deem overpayments under s. 122.61.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-5",
+      "provision": "122.61(5)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Rounding is worded differently: EN 'rounded to the nearest one-thousandth or, where ... equidistant ..., to the higher', FR 'arrêté à la troisième décimale, les résultats ayant au moins cinq en quatrième décimale étant arrondis à la troisième décimale supérieure'. Both give round-half-up to three decimals. The rest (after 2016, but for subsection (7), CPI periods ending September 30) matches."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, and it says that cpiFactor is supplied precomputed because Expr cannot divide by a variable or round.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "After-2016 test, the unrounded prior amount, and the rounded factor are present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "12 months and one-thousandth. 2016 and September 30 are dates and sit in conditions and statement.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "priorAmt + priorAmt × cpiFactor matches the total of (a) and (b)(i) × (b)(ii).",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge to s. 122.61(1) for the replaced amounts and edge to s. 122.61(7) on 'but for subsection (7)'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links base taxation year, s. 122.61(1) and s. 257.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-6",
+      "provision": "122.61(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same two periods and $185; FR 'l’élément F de la troisième formule' is the same reference. Neither version of subsection (1) now has an F."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits: the text fixes the meaning of a term or of a computed/deemed amount, which rule-shape.md carries as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate on the text, and it records that F no longer exists in subsection (1).",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both periods with strict after/before bounds, and (b)'s application of (5) to the (a) amount.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "185.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The addend is the amount otherwise determined under subsection (5) for those months, but the variable is named priorAmt, which in ITA-122.61-5 means a different quantity (the previous year's unrounded amount). The arithmetic is right; the shared name invites feeding the wrong input, and it does not distinguish paragraph (b), where (5) is applied to the paragraph (a) amount.",
+          "anchor": "the total of $185 and the amount otherwise determined under subsection (5) for those months"
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The provision replaces amounts in the description of F in subsection (1). The only edge targets s. 122.61(5); there is no edge to s. 122.61(1), the provision whose amounts are replaced (pattern 18). Arguable because F is gone from subsection (1), so the edge would point at nothing live.",
+          "anchor": "Each amount referred to in the description of F in subsection (1)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 122.61(1) and the indexation rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-6.1",
+      "provision": "122.61(6.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "0,012 / 0.012, after June 2001 and before July 2002, s. 122.63 agreements, paragraph (6)(b) months, in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming of a factor, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, and it records the mismatch between the 2001 to 2002 window and the months paragraph (6)(b) now names.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three scope conditions present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "0.012.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Literal 12/1000.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge to s. 122.61(5) and a deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ss. 122.61(5) and (6).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.61-7",
+      "provision": "122.61(7)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN rounds 'to the nearest multiple of one dollar or, where it is equidistant ..., to the higher', only where the adjusted amount 'is not a multiple of one dollar'. FR: 'arrêtés à l’unité, ceux qui ont au moins cinq en première décimale étant arrondis à l’unité supérieure'. Same round-half-up result."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Computation rule, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, with the reason it stays in prose.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger stated.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "One dollar.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Left in prose with the reason stated.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One edge to s. 122.61(5). 'exception' is a loose fit for a rounding rule, but the five edge kinds offer nothing closer and the words are quoted from this provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 122.61(1) and the indexation rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-1",
+      "provision": "122.62(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'only if' / 'ne peut être considérée ... que si'; 'no later than 11 months after the end of the month' / 'au plus tard onze mois après la fin du mois'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes when eligible-individual status can apply at all, which is a gate. error-patterns.md pattern 13 requires applicationGate; rule-shape.md still describes that kind as a pending proposal to be carried as definition. The two documents disagree; the rule follows the pattern file and carries the subjectTo edge on the gate, as rule-shape.md asks.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is acceptable for a gate that conditions a definition.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Notice in prescribed form, filed no later than 11 months after the end of the month.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "11 months.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to s. 122.6 on the gate provision, quoting the gating words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links eligible individual and qualified dependant.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-2",
+      "provision": "122.62(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'on or before the day that is 10 years after the beginning of the month', FR 'au plus tard au dixième anniversaire du début du mois'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister may ... extend' is a power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Ten-year outer limit, inclusive.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "10 years.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One edge to s. 122.62(1) on the extension words.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no in-block defined term directly.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-3",
+      "provision": "122.62(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'does not apply' / 'ne s’applique pas'; beginning of 1993; eligible child under s. 122.2(2)(a)(i) for 1992. FR uses the present 'est aussi son enfant admissible' where EN has 'was'; no difference in effect."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Takes a class out of the notice requirement of s. 122.62(1); exemption fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The exempted person.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount; 1992 and 1993 are dates.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to s. 122.62(1) on 'does not apply'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links eligible individual and qualified dependant.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-4",
+      "provision": "122.62(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'shall notify' / 'est tenue d’en aviser', before the end of the first month following, with the age-18 carve-out, in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person who ceases to be an eligible individual.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger and the age-18 carve-out.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "18 years.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words here; ss. 122.62(9) and (10) carry the '(other than subsection (4))' edges.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links eligible individual and qualified dependant.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-5A",
+      "provision": "122.62(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Duty on the eligible individual to notify in prescribed form before the end of the first calendar month that begins after the event; FR 'est tenu d’aviser ... avant la fin du premier mois civil commençant après l’événement'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The eligible individual.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger is the death of the cohabiting spouse or common-law partner.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'subject to subsection (8)' sits in paragraph (b) only; s. 122.62(8)'s own edges reach this subsection.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cohabiting spouse, eligible individual and qualified dependant.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-5B",
+      "provision": "122.62(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'subject to subsection (8)' / 'sous réserve du paragraphe (8)'; adjusted income deemed equal to the individual's income for the year, for that first month and later months of the same base taxation year."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger and the months covered.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to s. 122.62(8) and a deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule deems adjusted income equal to 'the eligible individual's income for the year'. Section 122.61(3.1) says, for the whole Subdivision, what an individual's income for the year includes after a bankruptcy, and it is encoded as ITA-122.61-3.1, but this rule does not link it. Pattern 17 (a quantity another provision adjusts). Arguable because the link is reachable through ITA-122.6-AI, though that route is the definition this rule displaces.",
+          "anchor": "the individual’s income for the year shall include the individual’s income for the taxation year that begins on January 1"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-6A",
+      "provision": "122.62(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Duty on the eligible individual to notify in prescribed form before the end of the first calendar month that begins after the event; FR 'est tenu d’aviser ... avant la fin du premier mois civil commençant après l’événement'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The eligible individual.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger is a person ceasing to be the cohabiting spouse or common-law partner.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "As for ITA-122.62-5A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cohabiting spouse and eligible individual; the text does not mention a qualified dependant.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-6B",
+      "provision": "122.62(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Same wording as subsection (5)(b) in both versions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger and the months covered.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to s. 122.62(8) and a deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The rule deems adjusted income equal to 'the eligible individual's income for the year'. Section 122.61(3.1) says, for the whole Subdivision, what an individual's income for the year includes after a bankruptcy, and it is encoded as ITA-122.61-3.1, but this rule does not link it. Pattern 17 (a quantity another provision adjusts). Arguable because the link is reachable through ITA-122.6-AI, though that route is the definition this rule displaces.",
+          "anchor": "the individual’s income for the year shall include the individual’s income for the taxation year that begins on January 1"
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-7A",
+      "provision": "122.62(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Duty on the eligible individual to notify in prescribed form before the end of the first calendar month that begins after the event; FR 'est tenu d’aviser ... avant la fin du premier mois civil commençant après l’événement'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The eligible individual.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger is a taxpayer becoming the cohabiting spouse or common-law partner.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "As for ITA-122.62-5A.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cohabiting spouse and eligible individual.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-7B",
+      "provision": "122.62(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "The taxpayer is deemed to have been the cohabiting spouse at the end of the base taxation year in relation to that month, in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger and the months covered.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to s. 122.62(8) and a deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links cohabiting spouse, eligible individual, base taxation year and the overpayment rules; it does not use the term adjusted income.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-8",
+      "provision": "122.62(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'only the subsection relating to the last of those events ... applies' / 'seul le paragraphe qui porte sur le dernier en date de ces événements s’applique'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes which of subsections (5) to (7) applies; a gate under pattern 13, with the same note on the two documents as ITA-122.62-1.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is acceptable for an ordering rule.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "More than one event in one calendar month.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three edges, one per subsection, with the note on the first only, as the contract directs. They are typed exception where rule-shape.md describes a gate's edge as subjectTo; the three (b) paragraphs carry the subjectTo side, so the pair is complete.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no in-block defined term.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-9",
+      "provision": "122.62(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Six preceding months, date of birth 'not 18 years or more prior' / 'pas dix-huit ans ou plus avant', qualified dependant immediately before death, and the subsection (4) carve-out, in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three paragraphs present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "6 months and 18 years.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge and an exception edge on '(other than subsection (4))'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links qualified dependant.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-10",
+      "provision": "122.62(10)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Three conditions and the subsection (4) carve-out match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three paragraphs present, including paragraphs (c) to (e) of the eligible-individual definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge and an exception edge on '(other than subsection (4))'.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links eligible individual, qualified dependant and s. 122.62(9).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-11",
+      "provision": "122.62(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Deemed age as if the person had not died, for paragraphs (a) and (b) of E; FR 'l’élément E de la deuxième formule' is the same reference."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, limited to E as the text is.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger is deemed status under subsection (9).",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links qualified dependant, E and s. 122.62(9).",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.62-12",
+      "provision": "122.62(12)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'on or after July 1' / 'le 1 er juillet ... ou après cette date'; 'could have been deducted' / 'aurait pu avoir été déduit'; deemed deductible for the immediately following year."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming provision, carried as definition.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition-kind rule carries actor 'the Act', as the contract requires.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, limited to paragraph (a) of N.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions present.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount; July 1 is a date.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming edge.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links N.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.63-1",
+      "provision": "122.63(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "'may enter into an agreement' / 'peut conclure ... un accord'; E amounts for residents of the province replaced by agreement amounts."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate; notes that agreement schedules are outside the statute book.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Parties and scope stated.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount, rate or threshold in the text beyond what conditions state in words.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; nothing in the text is a computation that Expr must carry.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to s. 122.61(1) for the replaced E amounts (pattern 18 satisfied).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 122.61(1) and E.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.63-2",
+      "provision": "122.63(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'not less ... than 85%' equals FR 'au moins égal ... à 85 %'; based on age, number, or both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The text constrains what agreement amounts must be ('shall be based', 'shall result'); duty is a defensible reading, though it could also be carried as a limit on the s. 122.63(1) power.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text names no one. It says what the amounts under an agreement must be, which binds both parties to the agreement, the Minister of Finance and the province. Naming only the Minister of Finance is one reading.",
+          "anchor": "shall be based on the age of qualified dependants of eligible individuals"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate, and it says the formula computes the floor, not the agreement amount.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Basis (age, number or both) and the per-dependant minimum are present with 'not less than'.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "85%.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "85/100 × fedE is the minimum the text sets; the comparator 'not less than' is in the conditions.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links base taxation year, qualified dependant, eligible individual and E.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-122.63-3",
+      "provision": "122.63(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'exceeds 101% ... the excess shall be reimbursed'; FR is more explicit: 'la fraction du total ... qui dépasse ... le montant représentant 101 %'. Both make the reimbursement the amount above 101%."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall provide' and 'shall be reimbursed' state obligations; duty fits.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The statutory command is that the agreement 'shall provide' for reimbursement. The province's obligation to pay arises under the agreement, not directly under the Act, so the bearer of the statutory norm is whoever makes the agreement. Naming the province is defensible for the reimbursement itself.",
+          "anchor": "Any agreement entered into with a province and referred to in subsection (1) shall provide that"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: it says the agreement must provide for the reimbursement.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger is the agreement total exceeding 101% of the otherwise-deemed total.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "101%.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(provTotal, 101/100 × fedTotal) is the amount above 101%, which the FR text confirms.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text states no subject-to, notwithstanding, exception or deeming words that need an edge here.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links s. 122.61(1).",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

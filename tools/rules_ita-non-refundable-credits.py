@@ -11,6 +11,25 @@ formulas carry the printed (unindexed) dollar amounts, and a separate
 rule (ITA-117.1-1) states the indexation step with `cpiFactor` as an
 input, because Expr has no division by a variable and no rounding.
 
+Stage 4a Lift (design plan v2, Claim #793): the non-circular,
+mutually-consistent, single-entity age/spouse/dependant conditions
+of 5 core rules (ITA-118-1-A, ITA-118-1-B, ITA-118-2, ITA-118.3-1,
+and ITA-118.3-1-U18) are lifted into typed `Cond` values over the
+core `CaLaw.Rules.Taxpayer` structure in `CONDS` below and rendered
+into `CaLaw/Rules/NonRefundableCredits.lean` beside their prose,
+with 11 kernel-checked `decide` cases over sample taxpayers.
+
+After blind bilingual second reading: (1) circular `mayDeductDisabilityAmount`
+predicates were removed from ITA-118.3-1 and ITA-118.3-1-U18 and replaced
+with mutually exclusive `ageAtLeast 18` / `ageBelow 18` branch guards
+(leaving s. 118.3(1)(a)-(c) impairment/certification as marked prose debt);
+(2) ITA-118.91, ITA-118.91-B1, and ITA-118.94 were kept as marked prose
+debt because binary `ResidencyStatus` cannot distinguish part-year
+residents (s. 118.91) from full-year non-residents (s. 118.94). Every
+other rule's conditions (189 rules) and all unlifted limbs remain prose
+in `conditions` and are explicitly recorded as marked debt under
+docs/rule-shape.md and docs/design-plan.md.
+
 Run: python3 tools/rules_ita-non-refundable-credits.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
 """
@@ -52,6 +71,142 @@ OKINDS = {
     "subjectTo", "notwithstanding", "forGreaterCertainty",
     "exception", "deeming",
 }
+
+FACTS = {
+    "ineligibleIndividual", "filesReturn",
+    "hasCohabitingSpouseOrPartner", "isParentOfResidentChild",
+    "hasEligibleSpouse", "hasEligibleDependant",
+    "mayDeductDisabilityAmount", "spouseMayDeductDisabilityAmount",
+}
+
+# Stage 4a Lift (Claim #793): typed conditions for 5 core single-entity
+# rules of ita-non-refundable-credits over CaLaw.Rules.Taxpayer
+# (no string atoms, zero circularity, mutually exclusive branch guards).
+NRC_SPOUSAL_CREDIT = {"fact": "hasCohabitingSpouseOrPartner"}
+
+NRC_ELIGIBLE_DEPENDANT_CREDIT = {"and": [
+    {"not": {"fact": "hasCohabitingSpouseOrPartner"}},
+    {"fact": "hasEligibleDependant"},
+]}
+
+NRC_AGE_CREDIT = {"ageAtLeast": 65}
+
+NRC_DTC_ADULT = {"ageAtLeast": 18}
+
+NRC_DTC_UNDER_18 = {"ageBelow": 18}
+
+CONDS = {
+    "ITA-118-1-A": NRC_SPOUSAL_CREDIT,
+    "ITA-118-1-B": NRC_ELIGIBLE_DEPENDANT_CREDIT,
+    "ITA-118-2": NRC_AGE_CREDIT,
+    "ITA-118.3-1": NRC_DTC_ADULT,
+    "ITA-118.3-1-U18": NRC_DTC_UNDER_18,
+}
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted condition holds of a taxpayer;
+    false where the rule carries no lifted condition. -/
+def condHolds (r : Rule) (t : Taxpayer) : Bool :=
+  match r.cond with
+  | some c => evalCond t c
+  | none => false
+'''
+
+COND_TAXPAYERS = [
+    ("tp_adult_single", 40, "residentThroughout", set()),
+    ("tp_married", 40, "residentThroughout",
+     {"hasCohabitingSpouseOrPartner"}),
+    ("tp_single_with_dependant", 40, "residentThroughout",
+     {"hasEligibleDependant"}),
+    ("tp_married_with_dependant", 40, "residentThroughout",
+     {"hasCohabitingSpouseOrPartner", "hasEligibleDependant"}),
+    ("tp_senior_65", 65, "residentThroughout", set()),
+    ("tp_age_64", 64, "residentThroughout", set()),
+    ("tp_child_17", 17, "residentThroughout", set()),
+    ("tp_adult_18", 18, "residentThroughout", set()),
+]
+
+COND_CASES = [
+    # ITA-118-1-A (spousal / common-law partner credit)
+    ("cond_118_1a_married", "tp_married", "ITA-118-1-A", True),
+    ("cond_118_1a_single", "tp_adult_single", "ITA-118-1-A", False),
+    # ITA-118-1-B (eligible dependant credit: mutually exclusive with 118(1)(a))
+    ("cond_118_1b_single_dep", "tp_single_with_dependant", "ITA-118-1-B", True),
+    ("cond_118_1b_married_dep", "tp_married_with_dependant", "ITA-118-1-B", False),
+    ("cond_118_1b_single_no_dep", "tp_adult_single", "ITA-118-1-B", False),
+    # ITA-118-2 (age credit: exact boundary age >= 65)
+    ("cond_118_2_age_65", "tp_senior_65", "ITA-118-2", True),
+    ("cond_118_2_age_64", "tp_age_64", "ITA-118-2", False),
+    # ITA-118.3-1 (DTC adult branch C = 0: age >= 18, mutually exclusive with U18)
+    ("cond_118_3_1_adult_18", "tp_adult_18", "ITA-118.3-1", True),
+    ("cond_118_3_1_child_17", "tp_child_17", "ITA-118.3-1", False),
+    # ITA-118.3-1-U18 (DTC under-18 supplement branch: age < 18, mutually exclusive with adult)
+    ("cond_118_3_1_u18_child_17", "tp_child_17", "ITA-118.3-1-U18", True),
+    ("cond_118_3_1_u18_adult_18", "tp_adult_18", "ITA-118.3-1-U18", False),
+]
+
+
+def check_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared taxpayer fact {v!r}")
+    elif k == "residentThroughout":
+        if v is not True:
+            failures.append(f"{rid}: bad residentThroughout node {c!r}")
+    elif k in ("ageAtLeast", "ageBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad age bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_cond(v[0], rid, failures)
+        check_cond(v[1], rid, failures)
+    elif k == "not":
+        check_cond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cond node {k!r}")
+
+
+def render_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"Cond.fact .{v}"
+    if k == "residentThroughout":
+        return "Cond.residentThroughout"
+    if k in ("ageAtLeast", "ageBelow"):
+        return f"Cond.{k} {v}"
+    if k in ("and", "or"):
+        return f"Cond.{k} ({render_cond(v[0])}) ({render_cond(v[1])})"
+    if k == "not":
+        return f"Cond.not ({render_cond(v)})"
+    raise ValueError(f"unknown cond node {k!r}")
+
+
+def render_taxpayer(tp):
+    name, age, residency, facts = tp
+
+    def b(f):
+        return "true" if f in facts else "false"
+
+    return (f"def {name} : Taxpayer :=\n"
+            f"  {{ taxYear := {{ year := 2026 }}, ageAtYearEnd := {age}, "
+            f"residency := .{residency},\n"
+            f"    ineligibleIndividual := {b('ineligibleIndividual')}, "
+            f"filesReturn := {b('filesReturn')},\n"
+            f"    hasCohabitingSpouseOrPartner := "
+            f"{b('hasCohabitingSpouseOrPartner')}, "
+            f"isParentOfResidentChild := {b('isParentOfResidentChild')},\n"
+            f"    hasEligibleSpouse := {b('hasEligibleSpouse')}, "
+            f"hasEligibleDependant := {b('hasEligibleDependant')},\n"
+            f"    mayDeductDisabilityAmount := "
+            f"{b('mayDeductDisabilityAmount')}, "
+            f"spouseMayDeductDisabilityAmount := "
+            f"{b('spouseMayDeductDisabilityAmount')} }}")
 
 def lit(x):
     return {"lit": str(x)}
@@ -231,17 +386,17 @@ def drule(rid, prov, section, statement, quote, conditions=(), def_links=(), amo
                 conditions=conditions, quote=quote, def_links=def_links, amounts=amounts, overrides=list(edges))
 
 
-B_SPOUSE = add(var("bpa"), sub(var("bpa"), var("spouseInc")))
-B_DEP = add(var("bpa"), sub(var("bpa"), var("depInc")))
+B_SPOUSE = add(var("bpa"), excess(var("bpa"), var("spouseInc")))
+B_DEP = add(var("bpa"), excess(var("bpa"), var("depInc")))
 AGE_B = rate("15/100", excess(var("ageInc"), lit(25921)))
 TOPUP_A = add(var("credTotal"), lesser(var("donCredit"), rate(AP14, lit(200))))
-TOPUP_INNER = sub(TOPUP_A, rate(AP14, lit(57375)))
+TOPUP_INNER = excess(TOPUP_A, rate(AP14, lit(57375)))
 
 DATA += [
     rule(
         "ITA-118-1-A", "118(1)(a)", "118", "permission",
         "an individual computing the tax payable under Part I for a taxation year",
-        "Spouse or common-law partner amount: in computing tax payable under Part I, an individual who at any time in the year is married or in a common-law partnership, supports the spouse or common-law partner and is not living separate and apart by reason of a breakdown, may deduct A x B of s. 118(1) where B includes the total of (i) the basic personal amount and (ii) C + C.01 - C.1, with C.01 the basic personal amount and C.1 the spouse or common-law partner's income for the year (or, if separated at year end by a breakdown, that income while married or in the partnership and not so separated). The typed formula is the credit on that B: the appropriate percentage (14%) times bpa + (bpa - spouseInc), where bpa carries the value of ITA-118-1.1 and spouseInc carries the amount determined by the description of C.1. The term C ($2,150 when the spouse or partner is dependent by reason of infirmity) is the infirm-dependant supplement held by claim #60 (ita-seniors-families) and is taken as nil here. The statute states no floor, and the typed formula applies none, so it goes below zero when spouseInc exceeds twice bpa. Income for the year under s. 118(4)(a.2) (no s. 20(1)(ww) deduction) and the limits of s. 118(4)(a), (a.1) and (c) and s. 118(5) are held by claim #60 and not encoded. Married person, common-law partnership and support are not encoded (s. 248(1) and s. 252 outside this slice).",
+        "Spouse or common-law partner amount: in computing tax payable under Part I, an individual who at any time in the year is married or in a common-law partnership, supports the spouse or common-law partner and is not living separate and apart by reason of a breakdown, may deduct A x B of s. 118(1) where B includes the total of (i) the basic personal amount and (ii) C + C.01 - C.1, with C.01 the basic personal amount and C.1 the spouse or common-law partner's income for the year (or, if separated at year end by a breakdown, that income while married or in the partnership and not so separated). The typed formula is the credit on that B: the appropriate percentage (14%) times bpa + (bpa - spouseInc), where bpa carries the value of ITA-118-1.1 and spouseInc carries the amount determined by the description of C.1. The term C ($2,150 when the spouse or partner is dependent by reason of infirmity) is the infirm-dependant supplement held by claim #60 (ita-seniors-families) and is taken as nil here. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula C + C.01 - C.1 in subparagraph (ii) is floored at zero before adding the individual's own basic personal amount. Income for the year under s. 118(4)(a.2) (no s. 20(1)(ww) deduction) and the limits of s. 118(4)(a), (a.1) and (c) and s. 118(5) are held by claim #60 and not encoded. Married person, common-law partnership and support are not encoded (s. 248(1) and s. 252 outside this slice).",
         conditions=[
             "the individual, at any time in the year, is a married person or a person in a common-law partnership who supports the individual's spouse or common-law partner",
             "the individual is not living separate and apart from the spouse or common-law partner by reason of a breakdown of their marriage or common-law partnership",
@@ -258,7 +413,7 @@ DATA += [
     rule(
         "ITA-118-1-B", "118(1)(b)", "118", "permission",
         "an individual computing the tax payable under Part I for a taxation year",
-        "Wholly dependent person: an individual who does not claim a deduction because of paragraph 118(1)(a) and who, at any time in the year, (i) is unmarried and not in a common-law partnership, or is married or in a common-law partnership but neither supported nor lived with the spouse or partner and is not supported by them, and (ii) alone or jointly maintains a self-contained domestic establishment in which the individual lives and actually supports a person who is (A) resident in Canada (unless a child of the individual), (B) wholly dependent for support on the individual, (C) related to the individual, and (D) under 18 or so dependent by reason of infirmity (unless a parent or grandparent), may deduct A x B of s. 118(1) where B includes the total of (iii) the basic personal amount and (iv) D + D.01 - D.1, with D.01 the basic personal amount and D.1 the dependent person's income for the year. The typed formula is the credit on that B: 14% times bpa + (bpa - depInc), where depInc carries D.1. The term D ($2,150 in the two infirmity cases) is the infirm-dependant supplement held by claim #60 and is taken as nil. As in ITA-118-1-A the statute states no floor and none is applied. s. 118(4)(a), (a.1), (b) and (c) and s. 118(5) limit who may claim and are held by claim #60; residence (s. 250), relation (s. 251), self-contained domestic establishment and support are not encoded.",
+        "Wholly dependent person: an individual who does not claim a deduction because of paragraph 118(1)(a) and who, at any time in the year, (i) is unmarried and not in a common-law partnership, or is married or in a common-law partnership but neither supported nor lived with the spouse or partner and is not supported by them, and (ii) alone or jointly maintains a self-contained domestic establishment in which the individual lives and actually supports a person who is (A) resident in Canada (unless a child of the individual), (B) wholly dependent for support on the individual, (C) related to the individual, and (D) under 18 or so dependent by reason of infirmity (unless a parent or grandparent), may deduct A x B of s. 118(1) where B includes the total of (iii) the basic personal amount and (iv) D + D.01 - D.1, with D.01 the basic personal amount and D.1 the dependent person's income for the year. The typed formula is the credit on that B: 14% times bpa + (bpa - depInc), where depInc carries D.1. The term D ($2,150 in the two infirmity cases) is the infirm-dependant supplement held by claim #60 and is taken as nil. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula D + D.01 - D.1 in subparagraph (iv) is floored at zero before adding the individual's own basic personal amount. s. 118(4)(a), (a.1), (b) and (c) and s. 118(5) limit who may claim and are held by claim #60; residence (s. 250), relation (s. 251), self-contained domestic establishment and support are not encoded.",
         conditions=[
             "the individual does not claim a deduction for the year because of paragraph 118(1)(a)",
             "at any time in the year the individual is (A) unmarried and not in a common-law partnership, or (B) married or in a common-law partnership, neither supported nor lived with the spouse or common-law partner, and is not supported by that spouse or common-law partner",
@@ -280,7 +435,7 @@ DATA += [
     rule(
         "ITA-118-2", "118(2)", "118", "permission",
         "an individual who, before the end of the year, has attained the age of 65 years",
-        "Age credit: in computing tax payable under Part I for a year, an individual who has attained 65 before the end of the year may deduct A x ($6,408 - B), where A is the appropriate percentage (14%) and B is 15% of the amount, if any, by which the individual's income for the year would exceed $25,921 if no amount were included in respect of a gain from a disposition of property to which s. 79 applies and no amount were deductible under paragraph 20(1)(ww). The typed formula takes that adjusted income as the input ageInc (income for the year, not taxable income) and the printed amounts without indexation (s. 117.1(2)(h), see ITA-117.1-1). The statute states no floor, and the typed formula applies none, so it goes below zero where 15% of the excess passes $6,408 (income above $68,641); the credit is reduced to nil there in practice, which the text does not say.",
+        "Age credit: in computing tax payable under Part I for a year, an individual who has attained 65 before the end of the year may deduct A x ($6,408 - B), where A is the appropriate percentage (14%) and B is 15% of the amount, if any, by which the individual's income for the year would exceed $25,921 if no amount were included in respect of a gain from a disposition of property to which s. 79 applies and no amount were deductible under paragraph 20(1)(ww). The typed formula takes that adjusted income as the input ageInc (income for the year, not taxable income) and the printed amounts without indexation (s. 117.1(2)(h), see ITA-117.1-1). Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula A x ($6,408 - B) is floored at zero where B reaches or exceeds $6,408 (income at or above $68,641).",
         conditions=[
             "the individual has attained the age of 65 years before the end of the year",
             "A is the appropriate percentage for the year, taken at 14%",
@@ -289,7 +444,7 @@ DATA += [
             "the dollar amounts are specified amounts indexed by s. 117.1(2)(h) (ITA-117.1-1), not applied in the typed formula",
         ],
         quote="there may be deducted the amount determined by the formula A × ($6,408 – B)",
-        formula=rate(AP14, sub(lit(6408), AGE_B)),
+        formula=rate(AP14, excess(lit(6408), AGE_B)),
         amounts=[("age_base_dollars", 6408, 1), ("age_threshold_dollars", 25921, 1), ("age_reduction_rate", 15, 100), ("appropriate_percentage", 14, 100)],
         def_links=["ITA-117.1-2"],
     ),
@@ -310,7 +465,7 @@ DATA += [
     rule(
         "ITA-118-11", "118(11)", "118", "permission",
         "an individual computing the tax payable under Part I for a taxation year after 2025 and before 2031",
-        "Top-up tax credit: in computing tax payable under Part I for a taxation year that is after 2024 and before 2031, an individual may deduct (A - B x C) x D, where A = E + F, E is the total of the amounts deducted for the year under s. 118(1), (2), (3) and (10) and under ss. 118.01, 118.041, 118.05, 118.06, 118.07, 118.2, 118.3, 118.5, 118.61, 118.62, 118.7, 118.8 and 118.9, F is the lesser of the amount deducted under s. 118.1 and $200 x the appropriate percentage, B is the appropriate percentage (14%), C is the first dollar amount referred to in paragraph 117(2)(b) ($57,375, the lower limit of that band) and D is 3.45% if the year is 2025 and 7.14% in any other case. This rule is the case of any year other than 2025 (D = 7.14%, that is 2026 to 2030); ITA-118-11-2025 is the 2025 case. The typed formula takes E as the input credTotal and the s. 118.1 deduction as donCredit; the credits that make up E and the s. 118.1 credit are computed by other rules, several held by claim #60 (118(3), 118.01, 118.041, 118.7, 118.8, 118.9) or outside this slice (118.1 to 118.62). The statute states no floor, and the typed formula applies none, so it is negative when A is below B x C ($8,032.50); the text does not say the credit is then nil. C is a specified amount under s. 117.1(2)(d) (ITA-117.1-2), indexed with s. 117(2). The $200 and the percentages are not specified amounts of s. 117.1(2). The credits making up E are computed by ITA-118-1-A, ITA-118-1-B, ITA-118-1-C, ITA-118-2, ITA-118-10, ITA-118.05-3, ITA-118.06-2, ITA-118.07-2, ITA-118.2-1, ITA-118.3-1, ITA-118.3-1-U18, ITA-118.5-1-A to D, ITA-118.61-2 and ITA-118.62, and the s. 118.1 credit by ITA-118.1-3; these are permission rules, and defLinks resolve to definition rules only, so they are named here and not linked.",
+        "Top-up tax credit: in computing tax payable under Part I for a taxation year that is after 2024 and before 2031, an individual may deduct (A - B x C) x D, where A = E + F, E is the total of the amounts deducted for the year under s. 118(1), (2), (3) and (10) and under ss. 118.01, 118.041, 118.05, 118.06, 118.07, 118.2, 118.3, 118.5, 118.61, 118.62, 118.7, 118.8 and 118.9, F is the lesser of the amount deducted under s. 118.1 and $200 x the appropriate percentage, B is the appropriate percentage (14%), C is the first dollar amount referred to in paragraph 117(2)(b) ($57,375, the lower limit of that band) and D is 3.45% if the year is 2025 and 7.14% in any other case. This rule is the case of any year other than 2025 (D = 7.14%, that is 2026 to 2030); ITA-118-11-2025 is the 2025 case. The typed formula takes E as the input credTotal and the s. 118.1 deduction as donCredit; the credits that make up E and the s. 118.1 credit are computed by other rules, several held by claim #60 (118(3), 118.01, 118.041, 118.7, 118.8, 118.9) or outside this slice (118.1 to 118.62). Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula (A - B x C) x D is floored at zero when A is at or below B x C ($8,032.50). C is a specified amount under s. 117.1(2)(d) (ITA-117.1-2), indexed with s. 117(2). The $200 and the percentages are not specified amounts of s. 117.1(2). The credits making up E are computed by ITA-118-1-A, ITA-118-1-B, ITA-118-1-C, ITA-118-2, ITA-118-10, ITA-118.05-3, ITA-118.06-2, ITA-118.07-2, ITA-118.2-1, ITA-118.3-1, ITA-118.3-1-U18, ITA-118.5-1-A to D, ITA-118.61-2 and ITA-118.62, and the s. 118.1 credit by ITA-118.1-3; these are permission rules, and defLinks resolve to definition rules only, so they are named here and not linked.",
         conditions=[
             "the taxation year is after 2024 and before 2031, and is not 2025 (2025 is ITA-118-11-2025)",
             "credTotal is E: the total of the amounts deducted for the year under subsections 118(1), (2), (3) and (10) and sections 118.01, 118.041, 118.05, 118.06, 118.07, 118.2, 118.3, 118.5, 118.61, 118.62, 118.7, 118.8 and 118.9",
@@ -326,7 +481,7 @@ DATA += [
     rule(
         "ITA-118-11-2025", "118(11)", "118", "permission",
         "an individual computing the tax payable under Part I for the 2025 taxation year",
-        "Top-up tax credit for the 2025 taxation year: the same formula as ITA-118-11 with D equal to 3.45%, the rate paragraph (a) of the description of D sets for 2025. All the limits stated in ITA-118-11 apply here too, including that no floor is stated and none is applied, and that C is a specified amount indexed under s. 117.1(2)(d) (ITA-117.1-2).",
+        "Top-up tax credit for the 2025 taxation year: the same formula as ITA-118-11 with D equal to 3.45%, the rate paragraph (a) of the description of D sets for 2025. All the limits stated in ITA-118-11 apply here too, including the ITA s. 257 nil floor on negative formula results, and that C is a specified amount indexed under s. 117.1(2)(d) (ITA-117.1-2).",
         conditions=[
             "the taxation year is 2025",
             "credTotal, donCredit, B and C are as in ITA-118-11",
@@ -408,10 +563,10 @@ DATA += [
           def_links=["ITA-118.04-1-QEXP", "ITA-118.04-1-INDIV", "ITA-118.04-1-DWELL"]),
     rule("ITA-118.04-3", "118.04(3)", "118.04", "permission",
          "an individual computing the tax payable under Part I for the 2009 taxation year",
-         "Home renovation tax credit: for the individual's 2009 taxation year, A x (B - $1,000), where A is the appropriate percentage for the year and B is the lesser of $10,000 and the total of the individual's qualifying expenditures. The appropriate percentage for 2009 is not in the consolidated s. 117(2), so it is the input ap; the total is renoExp. The statute states no floor, and the typed formula applies none, so it goes below zero where renoExp is under $1,000. Spent: the eligible period ended January 31, 2010.",
+         "Home renovation tax credit: for the individual's 2009 taxation year, A x (B - $1,000), where A is the appropriate percentage for the year and B is the lesser of $10,000 and the total of the individual's qualifying expenditures. The appropriate percentage for 2009 is not in the consolidated s. 117(2), so it is the input ap; the total is renoExp. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula A x (B - $1,000) is floored at zero where renoExp is at or below $1,000. Spent: the eligible period ended January 31, 2010.",
          conditions=["the taxation year is the individual's 2009 taxation year", "A is the appropriate percentage for the year (input ap)", "renoExp is the total of all amounts each of which is a qualifying expenditure of the individual", "the individual is not a trust"],
          quote="there may be deducted the amount determined by the formula A × (B – $1,000)",
-         formula=mul(var("ap"), sub(lesser(lit(10000), var("renoExp")), lit(1000))),
+         formula=mul(var("ap"), excess(lesser(lit(10000), var("renoExp")), lit(1000))),
          amounts=[("expenditure_cap_dollars", 10000, 1), ("expenditure_floor_dollars", 1000, 1)],
          def_links=["ITA-118.04-1-QEXP", "ITA-118.04-1-INDIV"]),
     rule("ITA-118.04-4", "118.04(4)", "118.04", "permission",
@@ -675,7 +830,7 @@ CAT_IDS = [c["id"] for c in CATS]
 DATA += [
     rule("ITA-118.2-1", "118.2(1)", "118.2", "permission",
          "an individual computing the tax payable under Part I for a taxation year",
-         "Medical expense credit: in computing tax payable under Part I, an individual may deduct A x [(B - C) + D], where A is the appropriate percentage (14%), B is the total of the individual's medical expenses (ITA-118.2-1-B), C is the lesser of $1,813 and 3% of the individual's income for the year, and D is the total, over the individual's dependants other than a child under 18 at year end, of E - F (ITA-118.2-1-D). The typed formula takes B as the input medExp, the individual's income for the year as inc (income for the year, not taxable income) and D as medDep. The printed $1,813 is carried unindexed, as for the other dollar amounts of this block: s. 117.1(2)(k) indexes it (ITA-117.1-1, with priorAmt and cpiFactor as inputs), and the typed credit evaluates at the printed amount. The statute states no floor, and the typed formula applies none, so it is negative where B is below C and D is nil; the text does not say the credit is then nil. No rounding is stated. B and D are sums over a variable set of expenses and dependants, which Expr cannot aggregate, so they are inputs. Named cross-block gaps: dependant within the meaning of s. 118(6), held by claim #60 (ita-seniors-families); s. 64 and s. 122.51(2), referred to in B(b) and (c), are outside this block.",
+         "Medical expense credit: in computing tax payable under Part I, an individual may deduct A x [(B - C) + D], where A is the appropriate percentage (14%), B is the total of the individual's medical expenses (ITA-118.2-1-B), C is the lesser of $1,813 and 3% of the individual's income for the year, and D is the total, over the individual's dependants other than a child under 18 at year end, of E - F (ITA-118.2-1-D). The typed formula takes B as the input medExp, the individual's income for the year as inc (income for the year, not taxable income) and D as medDep. The printed $1,813 is carried unindexed, as for the other dollar amounts of this block: s. 117.1(2)(k) indexes it (ITA-117.1-1, with priorAmt and cpiFactor as inputs), and the typed credit evaluates at the printed amount. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula A x [(B - C) + D] is floored at zero when (B - C) + D is negative. No rounding is stated. B and D are sums over a variable set of expenses and dependants, which Expr cannot aggregate, so they are inputs. Named cross-block gaps: dependant within the meaning of s. 118(6), held by claim #60 (ita-seniors-families); s. 64 and s. 122.51(2), referred to in B(b) and (c), are outside this block.",
          conditions=[
              "A is the appropriate percentage for the year, taken at 14% (s. 248(1) with s. 117(2)(a))",
              "B (input medExp) is the total of the individual's medical expenses (ITA-118.2-1-B)",
@@ -685,7 +840,7 @@ DATA += [
              "the $1,813 is a specified amount indexed by s. 117.1(2)(k) (ITA-117.1-1), not applied in the typed formula",
          ],
          quote="there may be deducted the amount determined by the formula A x [(B - C) + D]",
-         formula=rate(AP14, add(sub(var("medExp"), MED_C), var("medDep"))),
+         formula=rate(AP14, excess(add(sub(var("medExp"), MED_C), var("medDep")), lit(0))),
          amounts=[("threshold_dollars", THRESH, 1), ("income_share", 3, 100), ("appropriate_percentage", 14, 100)],
          def_links=["ITA-118.2-1-B", "ITA-118.2-1-D", "ITA-118.2-1-F", "ITA-118.2-2", "ITA-117.1-2"]),
     drule("ITA-118.2-1-B", "118.2(1)", "118.2",
@@ -694,7 +849,7 @@ DATA += [
           conditions=["the expenses are in respect of the individual, the spouse or common-law partner or a child of the individual not 18 before the end of the year", "(a) they are evidenced by receipts filed with the Minister", "(b) they were not included in determining an amount under subsection 118.2(1), section 64 or subsection 122.51(2) for a preceding taxation year", "(c) they are not included in determining such an amount by any other taxpayer for any taxation year", "(d) they were paid by the individual or the individual's legal representative within any period of 12 months that ends in the year or, for a person who died in the year, any period of 24 months that includes the day of death"],
           def_links=["ITA-118.2-2"]),
     drule("ITA-118.2-1-D", "118.2(1)", "118.2",
-          "D, the dependants' excess: the total of all amounts each of which is, for a dependant of the individual (within s. 118(6), a named cross-block gap held by claim #60), other than a child of the individual not 18 before the end of the year, the amount E - F (ITA-118.2-1-F). The total is a sum over a variable set of dependants, which Expr cannot aggregate, so it is the input medDep in the credit; the per-dependant amount E - F is typed in ITA-118.2-1-F. The statute states no 'if any', so a dependant's amount may be negative on the text, and nothing says it is then nil.",
+          "D, the dependants' excess: the total of all amounts each of which is, for a dependant of the individual (within s. 118(6), a named cross-block gap held by claim #60), other than a child of the individual not 18 before the end of the year, the amount E - F (ITA-118.2-1-F). The total is a sum over a variable set of dependants, which Expr cannot aggregate, so it is the input medDep in the credit; the per-dependant amount E - F is typed in ITA-118.2-1-F. Under ITA s. 257 (negative formula amounts deemed nil), each dependant's algebraic formula E - F (ITA-118.2-1-F) is floored at zero.",
           "D is the total of all amounts each of which is, in respect of a dependant of the individual",
           conditions=["each amount is in respect of a dependant of the individual within the meaning assigned by subsection 118(6) (not encoded, claim #60)", "a child of the individual who has not attained 18 before the end of the year is excluded", "the amount for each dependant is E - F (ITA-118.2-1-F)"],
           def_links=["ITA-118.2-1-F"]),
@@ -702,7 +857,7 @@ DATA += [
           "E - F for one dependant: E is the individual's medical expenses in respect of the dependant that (a) are evidenced by receipts filed with the Minister, (b) were not included in determining an amount under s. 118.2(1) or s. 122.51(2) in respect of the individual for a preceding year, (c) are not included by any other taxpayer for any year, and (d) were paid by the individual or the individual's legal representative within the period of paragraph (d) of B; F is the lesser of $1,813 and 3% of the dependant's income for the year. The typed formula takes E as depMedExp and the dependant's income as depMedInc (a different input from depInc of s. 118(1)(b)), and carries the printed $1,813 unindexed (s. 117.1(2)(k)).",
           "F is the lesser of $1,813 and 3% of the dependant",
           conditions=["E (input depMedExp) is the individual's medical expenses in respect of the dependant that are evidenced by receipts filed with the Minister, were not included in an earlier year, are not included by any other taxpayer, and were paid within the period referred to in paragraph (d) of the description of B", "F is the lesser of $1,813 and 3% of the dependant's income for the year (input depMedInc)", "the $1,813 is a specified amount indexed by s. 117.1(2)(k) (ITA-117.1-1), not applied in the typed formula"],
-          def_links=["ITA-117.1-2", "ITA-118.2-2", "ITA-118.2-1-B"], formula=sub(var("depMedExp"), MED_F),
+          def_links=["ITA-117.1-2", "ITA-118.2-2", "ITA-118.2-1-B"], formula=excess(var("depMedExp"), MED_F),
           amounts=[("threshold_dollars", 1813, 1), ("income_share", 3, 100)]),
     drule("ITA-118.2-2", "118.2(2)", "118.2",
           "Medical expenses: for s. 118.2(1), a medical expense of an individual is an amount paid in a case listed in paragraphs (a) to (v) of s. 118.2(2), each encoded as its own definition rule (the ITA-118.2-2- rules). The lead-in itself is not typed; the amounts fixed in some paragraphs (the $10,000 and $20,000 of (b.1), the $2,000 of (l.5), the $5,000 and 20% of (l.7)) are typed in those paragraphs, are not dollar amounts of s. 118.2(1) and so are not indexed under s. 117.1(2)(k). Named cross-block gap: dependant within the meaning of s. 118(6), held by claim #60.",
@@ -866,8 +1021,8 @@ GIFT_E = "29/100"
 TOP_BAND = 253414
 GIFT_FIRST = 200
 
-G_INC_LIMIT = add(rate("75/100", var("inc")),
-                  rate("25/100", sub(add(add(var("giftGainB"), var("giftGainC")), var("giftRecapD")), var("giftExclE"))))
+G_INC_LIMIT = excess(add(rate("75/100", var("inc")),
+                  rate("25/100", sub(add(add(var("giftGainB"), var("giftGainC")), var("giftRecapD")), var("giftExclE")))), lit(0))
 G_TOTAL_GENERAL = add(add(lesser(var("charGifts"), lesser(var("inc"), G_INC_LIMIT)), var("culGifts")), var("ecoGifts"))
 G_TOTAL_DEATH = add(add(lesser(var("charGifts"), var("inc")), var("culGifts")), var("ecoGifts"))
 
@@ -904,7 +1059,7 @@ DATA += [
       ["the gift is of land (including a covenant or easement to which land is subject and, in Quebec, a personal servitude with a term of not less than 100 years or a real servitude, which has no minimum term) whose fair market value is certified by the Minister of the Environment, and that is certified by that Minister, or by a person designated by that Minister, to be ecologically sensitive land, the conservation and protection of which is, in the opinion of that Minister or the designated person, important to the preservation of Canada's environmental heritage", "the gift is made to a qualified donee that is the Crown in right of Canada or a province, a municipality in Canada or a municipal or public body performing a function of government in Canada that is approved by that Minister or the designated person in respect of the gift, or a registered charity (other than a private foundation) one of whose main purposes is, in the opinion of that Minister, the conservation and protection of Canada's environmental heritage, and that is approved by that Minister or the designated person in respect of the gift", "the gift is made by the individual or the spouse or common-law partner in the particular year or any of the 10 preceding taxation years (trust and death sub-cases as in the definition of total charitable gifts)", "the eligible amount counts only to the extent it is not otherwise included in determining an amount that is deducted under this section in computing any individual's tax payable under this Part for any taxation year, and a gift any part of whose eligible amount is included in the total cultural gifts of any individual for any taxation year is excluded", "aggregation over the gifts and over the eleven years is not typed (input ecoGifts)"],
       amounts=[("carry_forward_years", 10, 1)], links=["ITA-118.1-1-TCUL"]),
     g("ITA-118.1-1-TG", "118.1(1)", "definition",
-      "Total gifts of an individual for a year, where the individual does not die in the year or the following year: (a) the least of (i) total charitable gifts and (iii) the lesser of income for the year and 0.75A + 0.25(B + C + D - E), plus (c) total cultural gifts and (d) total ecological gifts. A is income for the year; B, C, D and E are totals over the gifts and dispositions of the individual (taxable capital gains on gifts, gains under s. 40(1.01), s. 13(1) recapture on gifts of depreciable property, and the s. 110.6 deduction on those gains), each an aggregation over a variable set of dispositions that is not typed, so they are the inputs giftGainB, giftGainC, giftRecapD and giftExclE. The 75% net-income limit is the typed 0.75A; the 25% add-back is the typed 0.25(B + C + D - E). Paragraph (b) is repealed. The statute states no floor on B + C + D - E and none is applied. The cultural and ecological totals carry no income limit in this text. The case of the year of death is ITA-118.1-1-TG-DEATH." + SPEC_NOTE,
+      "Total gifts of an individual for a year, where the individual does not die in the year or the following year: (a) the least of (i) total charitable gifts and (iii) the lesser of income for the year and 0.75A + 0.25(B + C + D - E), plus (c) total cultural gifts and (d) total ecological gifts. A is income for the year; B, C, D and E are totals over the gifts and dispositions of the individual (taxable capital gains on gifts, gains under s. 40(1.01), s. 13(1) recapture on gifts of depreciable property, and the s. 110.6 deduction on those gains), each an aggregation over a variable set of dispositions that is not typed, so they are the inputs giftGainB, giftGainC, giftRecapD and giftExclE. The 75% net-income limit is the typed 0.75A; the 25% add-back is the typed 0.25(B + C + D - E). Paragraph (b) is repealed. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula 0.75A + 0.25(B + C + D - E) is floored at zero. The cultural and ecological totals carry no income limit in this text. The case of the year of death is ITA-118.1-1-TG-DEATH." + SPEC_NOTE,
       "total gifts of an individual for a taxation year means the total of",
       ["charGifts, culGifts and ecoGifts are the totals of ITA-118.1-1-TCG, ITA-118.1-1-TCUL and ITA-118.1-1-TECO (inputs)", "the individual does not die in the year or in the following taxation year: otherwise ITA-118.1-1-TG-DEATH applies", "inc is the individual's income for the year", "0.75A + 0.25(B + C + D - E), A being income for the year and B, C, D, E the totals over the individual's gifts described in the definition (inputs giftGainB, giftGainC, giftRecapD, giftExclE)", "the individual's total charitable gifts are limited to the least of themselves, income for the year, and that formula"],
       formula=G_TOTAL_GENERAL, amounts=[("net_income_limit", 75, 100), ("gain_add_back", 25, 100)],
@@ -1292,7 +1447,7 @@ DATA += [
          "Unused tuition, textbook and education tax credits at the end of a year: A + (B - C) - (D + E), where A is the amount at the end of the preceding year (the carry-forward, input unusedPrev), B is the total of the amounts deductible under s. 118.5 for the year (input tuitCredB), C is the lesser of B and the tax payable under Part I for the year if no amount were deductible under the Division other than under s. 118.61 and 118(1) to (10), 118.01 to 118.07, 118.3 and 118.7 (input taxLimit), D is the amount deductible under subsection (2) for the year (input carryUsed, see ITA-118.61-2) and E is the tuition tax credit transferred by the individual to a spouse, partner, parent or grandparent (input tuitXfer; the transfer is s. 118.9, held by claim #60, a named cross-block gap). The chain across years (A at the end of one year is the amount at the end of the previous year, back to 1998) is a recursion over a variable number of years: it is not typed, only one step is. The tax payable if no credits were deductible is s. 117 on taxable income plus other Part I items and is an input. Textbook and education amounts: ss. 118.6(2) and (2.1) are repealed (2016), so only the tuition credit feeds B here.",
          conditions=["A (input unusedPrev) is the amount determined under this subsection at the end of the preceding taxation year", "B (input tuitCredB) is the total of all amounts each of which may be deducted under section 118.5 for the year", "C is the lesser of B and the amount that would be the individual's tax payable under Part I for the year if no amount were deductible under this Division, other than an amount deductible under section 118.61 and subsections 118(1) to (10) and sections 118.01 to 118.07, 118.3 and 118.7 (input taxLimit)", "D (input carryUsed) is the amount that the individual may deduct under subsection (2) for the year", "E (input tuitXfer) is the tuition tax credit transferred for the year by the individual to the individual's spouse, common-law partner, parent or grandparent (section 118.9, a named cross-block gap held by claim #60, not encoded)", "the carry-forward across years is a recursion over the preceding year's result and is not typed"],
          quote="is the amount determined by the formula A + (B - C) - (D + E)",
-         formula=sub(add(var("unusedPrev"), sub(var("tuitCredB"), lesser(var("tuitCredB"), var("taxLimit")))), add(var("carryUsed"), var("tuitXfer"))),
+         formula=excess(add(var("unusedPrev"), sub(var("tuitCredB"), lesser(var("tuitCredB"), var("taxLimit")))), add(var("carryUsed"), var("tuitXfer"))),
          def_links=[]),
     rule("ITA-118.61-2", "118.61(2)", "118.61", "permission", "an individual computing the tax payable under Part I for a taxation year",
          "Deduction of carry-forward: in computing tax payable under Part I for a year, the individual may deduct the lesser of (a) the amount determined under subsection (1) at the end of the preceding year (unusedPrev) and (b) the tax payable for the year if no amount were deductible under the Division, other than under s. 118.61 and 118(1) to (10), 118.01 to 118.07, 118.3 and 118.7 (taxLimit). The input taxLimit is the tax before the credits named and is not computed here; there is no limit on how many years the amount may be carried.",
@@ -1859,8 +2014,8 @@ INTERACTIONS = [
      "amountEq (unusedTuition (d 800) (d 0) (d 500) (tuitionCarryDeduction (d 800) (d 500)) (d 0)) (d 300) = true"),
     ("combo_med_three_percent_applies_below_threshold",
      "amountEq (medCredit (d 3000) (d 30000) (d 0)) ⟨294, 1⟩ = true"),
-    ("combo_med_no_floor_stated_so_negative",
-     "amountLe (medCredit (d 500) (d 40000) (d 0)) (d 0) = true"),
+    ("combo_med_floored_at_zero_by_s257",
+     "amountEq (medCredit (d 500) (d 40000) (d 0)) (d 0) = true"),
     ("combo_med_index_step_on_threshold",
      "amountEq (indexStep (d 1813) ⟨1, 50⟩) ⟨184926, 100⟩ = true"),
     ("combo_disability_u18_exceeds_adult",
@@ -1983,6 +2138,12 @@ def render(rules, labels, definition_ids, combos, path):
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
         "-- Income Tax Act (I-3.3): rules block ita-non-refundable-credits, PoC slice:",
         "-- s. 118(1)(a)-(c), (1.1), (2), (10), (11), ss. 118.02 to 118.07 (not 118.041), 118.1 to 118.62, 118.91 to 118.95, s. 117.1 indexation as an input.",
+        "-- Stage 4a Lift (design plan v2, Claim #793): the non-circular, mutually-consistent",
+        "-- age, spouse, and dependant conditions of ITA-118-1-A, ITA-118-1-B, ITA-118-2,",
+        "-- ITA-118.3-1, and ITA-118.3-1-U18 are carried as typed Cond values beside their",
+        "-- prose, with 11 kernel-checked decide cases. Every other rule's conditions (189",
+        "-- rules) and all unlifted limbs remain prose, recorded as marked debt under",
+        "-- docs/rule-shape.md and docs/design-plan.md.",
         "import CaLaw.Rules",
         "",
         "set_option maxRecDepth 8192",
@@ -2031,7 +2192,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    cond := some ({render_cond(cond)}) }}")
+        else:
+            lines.append("    cond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -2054,6 +2220,15 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for tp in COND_TAXPAYERS:
+        lines.append(render_taxpayer(tp))
+        lines.append("")
+    for name, tp, rid, expected in COND_CASES:
+        rname = lean_name(rid)
+        lines.append(f"theorem {name} : condHolds {rname} {tp} = "
+                     f"{'true' if expected else 'false'} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -2105,9 +2280,14 @@ def main():
                 failures.append(f"{r['id']}: defLink {link} is not an encoded definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
+        if r["id"] in CONDS:
+            check_cond(CONDS[r["id"]], r["id"], failures)
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    for rid in CONDS:
+        if rid not in ids:
+            failures.append(f"{rid}: cond for an unencoded rule")
     for rid, target, kind in COMBOS:
         if not any(r["id"] == rid and any(o["target"] == target and o["kind"] == kind for o in r["overrides"]) for r in rules):
             failures.append(f"combo {rid} -> {target} ({kind}): no such edge")
@@ -2126,9 +2306,10 @@ def main():
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
-        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems"
+        f"{len(edges) - resolved} marked unencoded), {len(COMBOS)} combination theorems, "
+        f"{len(CONDS)} lifted conditions ({len(COND_CASES)} cond cases)"
     )
-    print("all quote, override-words and section checks pass")
+    print("all quote, override-words, section, defLink, formula and cond checks pass")
 
 
 if __name__ == "__main__":

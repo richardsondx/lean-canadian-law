@@ -223,7 +223,10 @@ DATA = [
         "split: subject to section 46, where a division under s. 55 or 55.1 "
         "(cpp-adjustments-admin, named gap) reduces the base retirement "
         "pension of a former disability recipient, the para. 46(1)(a) base "
-        "portion is blended over pre- and post-division contributory months "
+        "portion is a weighted average of the pre-division amount (weighted by "
+        "months excluded from the contributory period by reason of disability) "
+        "and the post-division amount (weighted by months in the s. 49 "
+        "contributory period), divided by the sum of those two month counts "
         "(prose formula debt; partial coverage; prose conditions marked debt).",
         [
             "Contributor is a former disability pension recipient with an "
@@ -849,7 +852,8 @@ DATA = [
         "Non-assignability of CPP benefits: a benefit shall not be assigned, "
         "charged, attached, anticipated, or given as security, and any "
         "purported transaction is void (exceptions for pension sharing under "
-        "s. 65.1 and tax/overpayment recovery under s. 65(2)-(3) belong to "
+        "s. 65.1 and provincial/municipal assistance or approved disability "
+        "income program repayments under s. 65(2)-(3) belong to "
         "cpp-adjustments-admin, named gaps).",
         [],
         "A benefit shall not be assigned, charged, attached, anticipated or "
@@ -1176,6 +1180,302 @@ def render_expr(e):
     raise ValueError(f"unknown expr {e}")
 
 
+
+# ----------------------------------------------------------------
+# Lift: cpp-retirement (Claim #798, Design Plan v2 Stage 4a / Stage 7)
+# Typed BenefitCond AST for all 18 conditional rules in cpp-retirement
+# (0 conditional rules remaining as prose debt; the remaining 14 rules
+# carry conditions: [] and benefitCond: none).
+# ----------------------------------------------------------------
+
+def bfact(name):
+    return {"fact": name}
+
+def bage_ge(n):
+    return {"ageAtLeast": n}
+
+def byear_ge(n):
+    return {"commencementYearAtLeast": n}
+
+def byear_lt(n):
+    return {"commencementYearBelow": n}
+
+def bpay_year_ge(n):
+    return {"benefitPayableYearAtLeast": n}
+
+def bprior_year():
+    return {"commencedInPriorYear": True}
+
+def bmonths_death_le(n):
+    return {"monthsAfterDeathAtMost": n}
+
+def bdays_notice_le(n):
+    return {"daysAfterNoticeAtMost": n}
+
+def btwo_thirds():
+    return {"twoThirdsProvincesAndPopulationConsent": True}
+
+def band(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"and": [acc, x]}
+    return acc
+
+def bor(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"or": [acc, x]}
+    return acc
+
+def bnot(x):
+    return {"not": x}
+
+CPP_BENEFIT_CONDS = {
+    # s. 44(1)(a): contributor who has reached 60 years of age
+    "CPP-44-1": band(bfact("isContributor"), bage_ge(60)),
+    # s. 45(2): benefit became payable commencing with a month in a prior year
+    "CPP-45-2": band(bfact("benefitPayable"), bprior_year()),
+    # s. 46(2): former disability pension recipient + approved s. 55/55.1 division + reduces retirement pension
+    "CPP-46-2": band(
+        bfact("isFormerDisabilityRecipient"),
+        bfact("divisionApprovedUnder55Or55_1"),
+        bfact("divisionReducesRetirementPension"),
+    ),
+    # s. 46(3): becomes payable after Dec 31, 1986 and before Jan 1, 2011, month other than age 65 month
+    "CPP-46-3": band(
+        byear_ge(1987),
+        byear_lt(2011),
+        bnot(bfact("commencesInMonthOfAge65")),
+    ),
+    # s. 46(3.1): becomes payable after Dec 31, 2010, month other than age 65 month
+    "CPP-46-3-1": band(
+        byear_ge(2011),
+        bnot(bfact("commencesInMonthOfAge65")),
+    ),
+    # s. 46(4): s. 55/55.1 division increases a retirement pension that was already payable
+    "CPP-46-4": band(
+        bfact("divisionApprovedUnder55Or55_1"),
+        bfact("divisionIncreasesAlreadyPayablePension"),
+    ),
+    # s. 46(6): s. 55/55.1 division takes place after age 65 and before commencement
+    "CPP-46-6": band(
+        bfact("divisionApprovedUnder55Or55_1"),
+        bfact("divisionAfterAge65BeforeCommencement"),
+    ),
+    # s. 46(8): Minister of Finance recommendation AND consent of >= 2/3 of included provinces having >= 2/3 population
+    "CPP-46-8": band(
+        bfact("ministerOfFinanceRecommends"),
+        btwo_thirds(),
+    ),
+    # s. 47: retirement pension commences before January 1976
+    "CPP-47": byear_lt(1976),
+    # s. 48(1): retirement pension commences after December 1975
+    "CPP-48-1": byear_ge(1976),
+    # s. 48(2): benefit payable for a month commencing on/after Jan 1, 1978 (including recalculating an earlier pension)
+    # + family allowance recipient + earnings below average monthly + preserves basic contributory months
+    "CPP-48-2": band(
+        bpay_year_ge(1978),
+        bfact("wasFamilyAllowanceRecipient"),
+        bfact("earningsBelowAverageMonthly"),
+        bfact("preservesBasicContributoryMonths"),
+    ),
+    # s. 60(1): application made AND payment approved under the Act
+    "CPP-60-1": band(bfact("applicationMade"), bfact("paymentApproved")),
+    # s. 60(2): not a death benefit + deceased entitled prior to death + applied within 12 months of death by estate/representative/heir
+    "CPP-60-2": band(
+        bnot(bfact("isDeathBenefit")),
+        bfact("deceasedEntitledPriorToDeath"),
+        bmonths_death_le(12),
+        bfact("appliedByEstateOrEligibleRepresentative"),
+    ),
+    # s. 66.1(1): request to cancel made in prescribed manner and within prescribed time interval
+    "CPP-66p1-1": bfact("cancellationRequestedInPrescribedMannerAndTime"),
+    # s. 67(1): commences before Jan 1, 1987 + applicant not an estate + reached age 65 + payment approved
+    "CPP-67-1": band(
+        byear_lt(1987),
+        bnot(bfact("isEstateApplicant")),
+        bage_ge(65),
+        bfact("paymentApproved"),
+    ),
+    # s. 67(2): commences on/after Jan 1, 1987 + applicant not an estate + payment approved (enacted text carries no upper year bound; s. 67(3.1) governs from 2012)
+    "CPP-67-2": band(
+        byear_ge(1987),
+        bnot(bfact("isEstateApplicant")),
+        bfact("paymentApproved"),
+    ),
+    # s. 67(3.1): commences on/after Jan 1, 2012 + applicant not an estate + payment approved
+    "CPP-67-3-1": band(
+        byear_ge(2012),
+        bnot(bfact("isEstateApplicant")),
+        bfact("paymentApproved"),
+    ),
+    # s. 67(4): disability pension ceased (reversal OR recovery) + applies for retirement pension + (within 90 days of notice OR Minister allowed longer period)
+    "CPP-67-4": band(
+        bor(bfact("disabilityPensionCeasedByReversal"), bfact("disabilityPensionCeasedByRecovery")),
+        bfact("appliedForRetirementPension"),
+        bor(bdays_notice_le(90), bfact("ministerAllowedLongerPeriod")),
+    ),
+}
+
+def render_benefit_cond(c):
+    if "fact" in c:
+        return f"BenefitCond.fact .{c['fact']}"
+    if "ageAtLeast" in c:
+        return f"BenefitCond.ageAtLeast {c['ageAtLeast']}"
+    if "ageBelow" in c:
+        return f"BenefitCond.ageBelow {c['ageBelow']}"
+    if "commencementYearAtLeast" in c:
+        return f"BenefitCond.commencementYearAtLeast {c['commencementYearAtLeast']}"
+    if "commencementYearBelow" in c:
+        return f"BenefitCond.commencementYearBelow {c['commencementYearBelow']}"
+    if "benefitPayableYearAtLeast" in c:
+        return f"BenefitCond.benefitPayableYearAtLeast {c['benefitPayableYearAtLeast']}"
+    if "commencedInPriorYear" in c:
+        return "BenefitCond.commencedInPriorYear"
+    if "monthsAfterDeathAtMost" in c:
+        return f"BenefitCond.monthsAfterDeathAtMost {c['monthsAfterDeathAtMost']}"
+    if "daysAfterNoticeAtMost" in c:
+        return f"BenefitCond.daysAfterNoticeAtMost {c['daysAfterNoticeAtMost']}"
+    if "twoThirdsProvincesAndPopulationConsent" in c:
+        return "BenefitCond.twoThirdsProvincesAndPopulationConsent"
+    if "not" in c:
+        return f"BenefitCond.not ({render_benefit_cond(c['not'])})"
+    if "and" in c:
+        a, b = c["and"]
+        return f"BenefitCond.and ({render_benefit_cond(a)}) ({render_benefit_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f"BenefitCond.or ({render_benefit_cond(a)}) ({render_benefit_cond(b)})"
+    raise ValueError(f"Unknown BenefitCond node: {c}")
+
+CPP_LIFT_THEOREMS = """
+/-! ## Lifted condition checks (Lift: cpp-retirement #798, kernel-checked by decide) -/
+
+def benefitCondHolds (r : Rule) (c : BenefitClaimant) : Bool :=
+  match r.benefitCond with
+  | some cond => evalBenefitCond c cond
+  | none => false
+
+-- CPP-44-1 (age 60 threshold + contributor status)
+def cpp_contrib_60 : BenefitClaimant := { isContributor := true, ageYears := 60 }
+def cpp_contrib_59 : BenefitClaimant := { isContributor := true, ageYears := 59 }
+def cpp_noncontrib_65 : BenefitClaimant := { isContributor := false, ageYears := 65 }
+theorem cond_cpp_44_1_age60 : benefitCondHolds rule_CPP_44_1 cpp_contrib_60 = true := by decide
+theorem cond_cpp_44_1_age59 : benefitCondHolds rule_CPP_44_1 cpp_contrib_59 = false := by decide
+theorem cond_cpp_44_1_noncontrib : benefitCondHolds rule_CPP_44_1 cpp_noncontrib_65 = false := by decide
+
+-- CPP-45-2 (annual indexation in following year)
+def cpp_idx_following : BenefitClaimant := { benefitPayable := true, commencementYear := 2025, currentYear := 2026 }
+def cpp_idx_same_year : BenefitClaimant := { benefitPayable := true, commencementYear := 2026, currentYear := 2026 }
+theorem cond_cpp_45_2_following : benefitCondHolds rule_CPP_45_2 cpp_idx_following = true := by decide
+theorem cond_cpp_45_2_same_year : benefitCondHolds rule_CPP_45_2 cpp_idx_same_year = false := by decide
+
+-- CPP-46-2 (former disability recipient + credit split reduction)
+def cpp_split_red : BenefitClaimant := { isFormerDisabilityRecipient := true, divisionApprovedUnder55Or55_1 := true, divisionReducesRetirementPension := true }
+def cpp_split_no_red : BenefitClaimant := { isFormerDisabilityRecipient := true, divisionApprovedUnder55Or55_1 := true, divisionReducesRetirementPension := false }
+theorem cond_cpp_46_2_reduces : benefitCondHolds rule_CPP_46_2 cpp_split_red = true := by decide
+theorem cond_cpp_46_2_no_reduction : benefitCondHolds rule_CPP_46_2 cpp_split_no_red = false := by decide
+
+-- CPP-46-3 & CPP-46-3-1 (1987-2010 vs post-2010 actuarial adjustment boundaries)
+def cpp_adj_1986 : BenefitClaimant := { commencementYear := 1986, commencesInMonthOfAge65 := false }
+def cpp_adj_1987 : BenefitClaimant := { commencementYear := 1987, commencesInMonthOfAge65 := false }
+def cpp_adj_2010 : BenefitClaimant := { commencementYear := 2010, commencesInMonthOfAge65 := false }
+def cpp_adj_2011 : BenefitClaimant := { commencementYear := 2011, commencesInMonthOfAge65 := false }
+def cpp_adj_2011_age65 : BenefitClaimant := { commencementYear := 2011, commencesInMonthOfAge65 := true }
+theorem cond_cpp_46_3_1986_too_early : benefitCondHolds rule_CPP_46_3 cpp_adj_1986 = false := by decide
+theorem cond_cpp_46_3_1987_in : benefitCondHolds rule_CPP_46_3 cpp_adj_1987 = true := by decide
+theorem cond_cpp_46_3_2010_in : benefitCondHolds rule_CPP_46_3 cpp_adj_2010 = true := by decide
+def cpp_adj_2010_age65 : BenefitClaimant := { commencementYear := 2010, commencesInMonthOfAge65 := true }
+theorem cond_cpp_46_3_2011_out : benefitCondHolds rule_CPP_46_3 cpp_adj_2011 = false := by decide
+theorem cond_cpp_46_3_age65_excluded : benefitCondHolds rule_CPP_46_3 cpp_adj_2010_age65 = false := by decide
+theorem cond_cpp_46_3_1_2010_out : benefitCondHolds rule_CPP_46_3_1 cpp_adj_2010 = false := by decide
+theorem cond_cpp_46_3_1_2011_in : benefitCondHolds rule_CPP_46_3_1 cpp_adj_2011 = true := by decide
+theorem cond_cpp_46_3_1_age65_excluded : benefitCondHolds rule_CPP_46_3_1 cpp_adj_2011_age65 = false := by decide
+
+-- CPP-46-4 & CPP-46-6 (credit split increases & post-65 pre-commencement split)
+def cpp_split_inc : BenefitClaimant := { divisionApprovedUnder55Or55_1 := true, divisionIncreasesAlreadyPayablePension := true }
+def cpp_split_unapproved : BenefitClaimant := { divisionApprovedUnder55Or55_1 := false, divisionIncreasesAlreadyPayablePension := true }
+def cpp_split_post65 : BenefitClaimant := { divisionApprovedUnder55Or55_1 := true, divisionAfterAge65BeforeCommencement := true }
+def cpp_split_pre65 : BenefitClaimant := { divisionApprovedUnder55Or55_1 := true, divisionAfterAge65BeforeCommencement := false }
+theorem cond_cpp_46_4_inc : benefitCondHolds rule_CPP_46_4 cpp_split_inc = true := by decide
+theorem cond_cpp_46_4_unapproved : benefitCondHolds rule_CPP_46_4 cpp_split_unapproved = false := by decide
+theorem cond_cpp_46_6_post65 : benefitCondHolds rule_CPP_46_6 cpp_split_post65 = true := by decide
+theorem cond_cpp_46_6_pre65 : benefitCondHolds rule_CPP_46_6 cpp_split_pre65 = false := by decide
+
+-- CPP-46-8 (federal-provincial 2/3 provinces & 2/3 population amending gate)
+def cpp_amend_pass : BenefitClaimant := { ministerOfFinanceRecommends := true, includedProvinces := 10, consentingProvinces := 7, includedPopulation := 100, consentingPopulation := 67 }
+def cpp_amend_exact_two_thirds : BenefitClaimant := { ministerOfFinanceRecommends := true, includedProvinces := 9, consentingProvinces := 6, includedPopulation := 90, consentingPopulation := 60 }
+def cpp_amend_too_few_provinces : BenefitClaimant := { ministerOfFinanceRecommends := true, includedProvinces := 10, consentingProvinces := 6, includedPopulation := 100, consentingPopulation := 80 }
+def cpp_amend_too_low_pop : BenefitClaimant := { ministerOfFinanceRecommends := true, includedProvinces := 10, consentingProvinces := 7, includedPopulation := 100, consentingPopulation := 66 }
+def cpp_amend_no_minister : BenefitClaimant := { ministerOfFinanceRecommends := false, includedProvinces := 10, consentingProvinces := 7, includedPopulation := 100, consentingPopulation := 67 }
+theorem cond_cpp_46_8_pass : benefitCondHolds rule_CPP_46_8 cpp_amend_pass = true := by decide
+theorem cond_cpp_46_8_exact : benefitCondHolds rule_CPP_46_8 cpp_amend_exact_two_thirds = true := by decide
+theorem cond_cpp_46_8_few_prov : benefitCondHolds rule_CPP_46_8 cpp_amend_too_few_provinces = false := by decide
+theorem cond_cpp_46_8_low_pop : benefitCondHolds rule_CPP_46_8 cpp_amend_too_low_pop = false := by decide
+theorem cond_cpp_46_8_no_minister : benefitCondHolds rule_CPP_46_8 cpp_amend_no_minister = false := by decide
+
+-- CPP-47, CPP-48-1, CPP-48-2 (pre-1976, post-1975, and post-1977 child-rearing drop-out)
+def cpp_1975 : BenefitClaimant := { commencementYear := 1975 }
+def cpp_1976 : BenefitClaimant := { commencementYear := 1976 }
+def cpp_default_unset : BenefitClaimant := {}
+def cpp_crdo_1977_recalc_1978 : BenefitClaimant := { commencementYear := 1977, benefitPayableYear := 1978, wasFamilyAllowanceRecipient := true, earningsBelowAverageMonthly := true, preservesBasicContributoryMonths := true }
+def cpp_crdo_1977_payable : BenefitClaimant := { commencementYear := 1977, benefitPayableYear := 1977, wasFamilyAllowanceRecipient := true, earningsBelowAverageMonthly := true, preservesBasicContributoryMonths := true }
+def cpp_crdo_below_basic : BenefitClaimant := { commencementYear := 1978, benefitPayableYear := 1978, wasFamilyAllowanceRecipient := true, earningsBelowAverageMonthly := true, preservesBasicContributoryMonths := false }
+theorem cond_cpp_47_1975 : benefitCondHolds rule_CPP_47 cpp_1975 = true := by decide
+theorem cond_cpp_47_1976 : benefitCondHolds rule_CPP_47 cpp_1976 = false := by decide
+theorem cond_cpp_47_unset_zero_false : benefitCondHolds rule_CPP_47 cpp_default_unset = false := by decide
+theorem cond_cpp_48_1_1975 : benefitCondHolds rule_CPP_48_1 cpp_1975 = false := by decide
+theorem cond_cpp_48_1_1976 : benefitCondHolds rule_CPP_48_1 cpp_1976 = true := by decide
+theorem cond_cpp_48_2_1977_recalc_1978 : benefitCondHolds rule_CPP_48_2 cpp_crdo_1977_recalc_1978 = true := by decide
+theorem cond_cpp_48_2_1977_payable_false : benefitCondHolds rule_CPP_48_2 cpp_crdo_1977_payable = false := by decide
+theorem cond_cpp_48_2_floor : benefitCondHolds rule_CPP_48_2 cpp_crdo_below_basic = false := by decide
+
+-- CPP-60-1, CPP-60-2, CPP-66p1-1 (application gate, 12-month estate window, cancellation)
+def cpp_app_ok : BenefitClaimant := { applicationMade := true, paymentApproved := true }
+def cpp_app_unapproved : BenefitClaimant := { applicationMade := true, paymentApproved := false }
+def cpp_estate_12m : BenefitClaimant := { isDeathBenefit := false, deceasedEntitledPriorToDeath := true, monthsAfterDeath := 12, appliedByEstateOrEligibleRepresentative := true }
+def cpp_estate_13m : BenefitClaimant := { isDeathBenefit := false, deceasedEntitledPriorToDeath := true, monthsAfterDeath := 13, appliedByEstateOrEligibleRepresentative := true }
+def cpp_estate_death_ben : BenefitClaimant := { isDeathBenefit := true, deceasedEntitledPriorToDeath := true, monthsAfterDeath := 6, appliedByEstateOrEligibleRepresentative := true }
+def cpp_cancel_ok : BenefitClaimant := { cancellationRequestedInPrescribedMannerAndTime := true }
+def cpp_cancel_late : BenefitClaimant := { cancellationRequestedInPrescribedMannerAndTime := false }
+theorem cond_cpp_60_1_ok : benefitCondHolds rule_CPP_60_1 cpp_app_ok = true := by decide
+def cpp_app_missing : BenefitClaimant := { applicationMade := false, paymentApproved := true }
+theorem cond_cpp_60_1_unapproved : benefitCondHolds rule_CPP_60_1 cpp_app_unapproved = false := by decide
+theorem cond_cpp_60_1_no_app : benefitCondHolds rule_CPP_60_1 cpp_app_missing = false := by decide
+theorem cond_cpp_60_2_12m : benefitCondHolds rule_CPP_60_2 cpp_estate_12m = true := by decide
+theorem cond_cpp_60_2_13m : benefitCondHolds rule_CPP_60_2 cpp_estate_13m = false := by decide
+theorem cond_cpp_60_2_death_excl : benefitCondHolds rule_CPP_60_2 cpp_estate_death_ben = false := by decide
+theorem cond_cpp_66p1_1_ok : benefitCondHolds rule_CPP_66p1_1 cpp_cancel_ok = true := by decide
+theorem cond_cpp_66p1_1_late : benefitCondHolds rule_CPP_66p1_1 cpp_cancel_late = false := by decide
+
+-- CPP-67-1, CPP-67-2, CPP-67-3-1, CPP-67-4 (commencement eras & 90-day disability-cessation deemed application)
+def cpp_67_1986_ok : BenefitClaimant := { commencementYear := 1986, isEstateApplicant := false, ageYears := 65, paymentApproved := true }
+def cpp_67_1986_age64 : BenefitClaimant := { commencementYear := 1986, isEstateApplicant := false, ageYears := 64, paymentApproved := true }
+def cpp_67_1987_ok : BenefitClaimant := { commencementYear := 1987, isEstateApplicant := false, paymentApproved := true }
+def cpp_67_2011_ok : BenefitClaimant := { commencementYear := 2011, isEstateApplicant := false, paymentApproved := true }
+def cpp_67_2012_ok : BenefitClaimant := { commencementYear := 2012, isEstateApplicant := false, paymentApproved := true }
+def cpp_67_2012_estate : BenefitClaimant := { commencementYear := 2012, isEstateApplicant := true, paymentApproved := true }
+def cpp_67_4_90d : BenefitClaimant := { disabilityPensionCeasedByRecovery := true, appliedForRetirementPension := true, daysAfterNotice := 90 }
+def cpp_67_4_91d : BenefitClaimant := { disabilityPensionCeasedByRecovery := true, appliedForRetirementPension := true, daysAfterNotice := 91 }
+def cpp_67_4_91d_ext : BenefitClaimant := { disabilityPensionCeasedByReversal := true, appliedForRetirementPension := true, daysAfterNotice := 91, ministerAllowedLongerPeriod := true }
+theorem cond_cpp_67_1_1986 : benefitCondHolds rule_CPP_67_1 cpp_67_1986_ok = true := by decide
+theorem cond_cpp_67_1_age64 : benefitCondHolds rule_CPP_67_1 cpp_67_1986_age64 = false := by decide
+theorem cond_cpp_67_1_1987_out : benefitCondHolds rule_CPP_67_1 cpp_67_1987_ok = false := by decide
+theorem cond_cpp_67_2_1987 : benefitCondHolds rule_CPP_67_2 cpp_67_1987_ok = true := by decide
+theorem cond_cpp_67_2_2011 : benefitCondHolds rule_CPP_67_2 cpp_67_2011_ok = true := by decide
+theorem cond_cpp_67_2_1986_out : benefitCondHolds rule_CPP_67_2 cpp_67_1986_ok = false := by decide
+theorem cond_cpp_67_2_estate_out : benefitCondHolds rule_CPP_67_2 cpp_67_2012_estate = false := by decide
+theorem cond_cpp_67_3_1_2011_out : benefitCondHolds rule_CPP_67_3_1 cpp_67_2011_ok = false := by decide
+theorem cond_cpp_67_3_1_2012 : benefitCondHolds rule_CPP_67_3_1 cpp_67_2012_ok = true := by decide
+theorem cond_cpp_67_3_1_estate_out : benefitCondHolds rule_CPP_67_3_1 cpp_67_2012_estate = false := by decide
+theorem cond_cpp_67_4_90d : benefitCondHolds rule_CPP_67_4 cpp_67_4_90d = true := by decide
+theorem cond_cpp_67_4_91d : benefitCondHolds rule_CPP_67_4 cpp_67_4_91d = false := by decide
+def cpp_67_4_no_cessation : BenefitClaimant := { appliedForRetirementPension := true, daysAfterNotice := 30 }
+theorem cond_cpp_67_4_ext : benefitCondHolds rule_CPP_67_4 cpp_67_4_91d_ext = true := by decide
+theorem cond_cpp_67_4_no_cessation : benefitCondHolds rule_CPP_67_4 cpp_67_4_no_cessation = false := by decide
+"""
+
+
 def render_rule(r):
     lines = [f"def {lean_id(r['id'])} : Rule := {{"]
     lines.append(f"  id := {lean_str(r['id'])}")
@@ -1214,6 +1514,8 @@ def render_rule(r):
     if r["defLinks"]:
         dls = ", ".join(lean_str(d) for d in r["defLinks"])
         lines.append(f"  defLinks := [{dls}]")
+    if r.get("benefitCond") is not None:
+        lines.append(f"  benefitCond := some ({render_benefit_cond(r['benefitCond'])})")
     lines.append("}")
     return "\n".join(lines)
 
@@ -1356,7 +1658,7 @@ def definitionIds : List String := [{def_list}]
         )
     closing_str = "\n".join(closing) + "\n"
     footer = "\nend CaLaw.Rules.CppRetirement\n"
-    out = header + "\n\n".join(blocks) + "\n\n" + all_list + "\n" + closing_str + GOLDEN_LEAN + footer
+    out = header + "\n\n".join(blocks) + "\n\n" + all_list + "\n" + closing_str + GOLDEN_LEAN + CPP_LIFT_THEOREMS + footer
     with open(SLICE, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
 
@@ -1368,6 +1670,9 @@ def write_json():
 
 
 if __name__ == "__main__":
+    for r in DATA:
+        if r["id"] in CPP_BENEFIT_CONDS:
+            r["benefitCond"] = CPP_BENEFIT_CONDS[r["id"]]
     check()
     render_lean()
     write_json()

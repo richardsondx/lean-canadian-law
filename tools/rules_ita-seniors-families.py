@@ -17,6 +17,26 @@ s. 118(4)(a.2), s. 118(8.1), s. 118(9.1), s. 118.041(6), s. 118.041(7)) are
 encoded as `kind = definition` with explicit `.deeming` / `.forGreaterCertainty`
 override edges.
 
+Stage 4a Lift (design plan v2, Claim #797): the non-circular,
+single-entity age/disability/spouse conditions of 3 core rules
+(SF-118.041-1-QI, SF-118-1-A-CARE, and SF-118.8) are lifted into
+typed `Cond` values over the core `CaLaw.Rules.Taxpayer` structure
+in `CONDS` below and rendered into `CaLaw/Rules/SeniorsFamilies.lean`
+beside their prose, with 8 kernel-checked `decide` cases over sample
+taxpayers.
+
+After blind bilingual second reading, two initially drafted lifts
+were returned to marked prose debt: (1) SF-118.01-1-EC tests child
+age at adoption-order issuance rather than year-end (`ageAtYearEnd`);
+(2) SF-118-1-B-CARE's s. 118(1)(b)(ii) wholly-dependent-person test
+includes parents, grandparents, and infirm adult relatives beyond
+CWB's `hasEligibleDependant`. Every other rule's conditions (79
+rules) and all unlifted limbs of the 3 lifted rules (s. 118.041(1)(b)
+third-party/without-(1)(c) breadth; s. 118(1)(a) & s. 118.8
+at-any-time-in-year, mid-year death, support, and infirmity limbs)
+remain prose in `conditions` and are explicitly recorded as marked
+debt under docs/rule-shape.md and docs/design-plan.md.
+
 Run: python3 tools/rules_ita-seniors-families.py
 Then: lake build CaLaw (the slice is imported by CaLaw.lean)
 """
@@ -92,6 +112,127 @@ OKINDS = {
     "subjectTo", "notwithstanding", "forGreaterCertainty",
     "exception", "deeming",
 }
+
+FACTS = {
+    "ineligibleIndividual", "filesReturn",
+    "hasCohabitingSpouseOrPartner", "isParentOfResidentChild",
+    "hasEligibleSpouse", "hasEligibleDependant",
+    "mayDeductDisabilityAmount", "spouseMayDeductDisabilityAmount",
+}
+
+# Stage 4a Lift (Claim #797): typed conditions for 3 core single-entity
+# rules of ita-seniors-families over CaLaw.Rules.Taxpayer (no string atoms).
+SF_HATC_QUALIFYING_INDIVIDUAL = {"or": [
+    {"ageAtLeast": 65},
+    {"fact": "mayDeductDisabilityAmount"},
+]}
+
+SF_CAREGIVER_SPOUSE = {"fact": "hasCohabitingSpouseOrPartner"}
+
+SF_SPOUSAL_TRANSFER = {"fact": "hasCohabitingSpouseOrPartner"}
+
+CONDS = {
+    "SF-118.041-1-QI": SF_HATC_QUALIFYING_INDIVIDUAL,
+    "SF-118-1-A-CARE": SF_CAREGIVER_SPOUSE,
+    "SF-118.8": SF_SPOUSAL_TRANSFER,
+}
+
+COND_EVALUATOR = r'''
+/-- Whether a rule's lifted condition holds of a taxpayer;
+    false where the rule carries no lifted condition. -/
+def condHolds (r : Rule) (t : Taxpayer) : Bool :=
+  match r.cond with
+  | some c => evalCond t c
+  | none => false
+'''
+
+COND_TAXPAYERS = [
+    ("tp_senior_65", 65, "residentThroughout", set()),
+    ("tp_adult_64_no_dtc", 64, "residentThroughout", set()),
+    ("tp_adult_40_dtc", 40, "residentThroughout",
+     {"mayDeductDisabilityAmount"}),
+    ("tp_senior_65_dtc", 65, "residentThroughout",
+     {"mayDeductDisabilityAmount"}),
+    ("tp_married", 45, "residentThroughout",
+     {"hasCohabitingSpouseOrPartner"}),
+]
+
+COND_CASES = [
+    # SF-118.041-1-QI (Home Accessibility qualifying individual: age >= 65 OR DTC eligible)
+    ("cond_hatc_qi_senior_65", "tp_senior_65", "SF-118.041-1-QI", True),
+    ("cond_hatc_qi_adult_dtc", "tp_adult_40_dtc", "SF-118.041-1-QI", True),
+    ("cond_hatc_qi_senior_dtc", "tp_senior_65_dtc", "SF-118.041-1-QI", True),
+    ("cond_hatc_qi_age_64_no_dtc", "tp_adult_64_no_dtc", "SF-118.041-1-QI", False),
+    # SF-118-1-A-CARE (Caregiver supplement for infirm spouse/partner)
+    ("cond_care_spouse_married", "tp_married", "SF-118-1-A-CARE", True),
+    ("cond_care_spouse_single", "tp_adult_64_no_dtc", "SF-118-1-A-CARE", False),
+    # SF-118.8 (Transfer of unused credits to spouse/common-law partner)
+    ("cond_118_8_married", "tp_married", "SF-118.8", True),
+    ("cond_118_8_single", "tp_adult_64_no_dtc", "SF-118.8", False),
+]
+
+
+def check_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed cond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "fact":
+        if v not in FACTS:
+            failures.append(f"{rid}: undeclared taxpayer fact {v!r}")
+    elif k == "residentThroughout":
+        if v is not True:
+            failures.append(f"{rid}: bad residentThroughout node {c!r}")
+    elif k in ("ageAtLeast", "ageBelow"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad age bound {v!r}")
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: {k} node needs two parts {c!r}")
+            return
+        check_cond(v[0], rid, failures)
+        check_cond(v[1], rid, failures)
+    elif k == "not":
+        check_cond(v, rid, failures)
+    else:
+        failures.append(f"{rid}: unknown cond node {k!r}")
+
+
+def render_cond(c):
+    (k, v), = c.items()
+    if k == "fact":
+        return f"Cond.fact .{v}"
+    if k == "residentThroughout":
+        return "Cond.residentThroughout"
+    if k in ("ageAtLeast", "ageBelow"):
+        return f"Cond.{k} {v}"
+    if k in ("and", "or"):
+        return f"Cond.{k} ({render_cond(v[0])}) ({render_cond(v[1])})"
+    if k == "not":
+        return f"Cond.not ({render_cond(v)})"
+    raise ValueError(f"unknown cond node {k!r}")
+
+
+def render_taxpayer(tp):
+    name, age, residency, facts = tp
+
+    def b(f):
+        return "true" if f in facts else "false"
+
+    return (f"def {name} : Taxpayer :=\n"
+            f"  {{ taxYear := {{ year := 2026 }}, ageAtYearEnd := {age}, "
+            f"residency := .{residency},\n"
+            f"    ineligibleIndividual := {b('ineligibleIndividual')}, "
+            f"filesReturn := {b('filesReturn')},\n"
+            f"    hasCohabitingSpouseOrPartner := "
+            f"{b('hasCohabitingSpouseOrPartner')}, "
+            f"isParentOfResidentChild := {b('isParentOfResidentChild')},\n"
+            f"    hasEligibleSpouse := {b('hasEligibleSpouse')}, "
+            f"hasEligibleDependant := {b('hasEligibleDependant')},\n"
+            f"    mayDeductDisabilityAmount := "
+            f"{b('mayDeductDisabilityAmount')}, "
+            f"spouseMayDeductDisabilityAmount := "
+            f"{b('spouseMayDeductDisabilityAmount')} }}")
 
 
 def lit(x):
@@ -1511,6 +1652,12 @@ def render(rules, labels, definition_ids, combos, path):
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
         "-- Income Tax Act (I-3.3): rules block ita-seniors-families,",
         "-- pension income splitting, pension credit, caregiver amounts, EI/QPIP/CPP credit, adoption, HATC, and transfers.",
+        "-- Stage 4a Lift (design plan v2, Claim #797): the non-circular, single-entity",
+        "-- age, disability, and spouse conditions of SF-118.041-1-QI, SF-118-1-A-CARE,",
+        "-- and SF-118.8 are carried as typed Cond values beside their prose, with 8",
+        "-- kernel-checked decide cases. Every other rule's conditions (79 rules) and",
+        "-- all unlifted limbs remain prose, recorded as marked debt under",
+        "-- docs/rule-shape.md and docs/design-plan.md.",
         "import CaLaw.Rules",
         "",
         "set_option maxRecDepth 16384",
@@ -1559,7 +1706,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        cond = CONDS.get(r["id"])
+        if cond is not None:
+            lines.append(f"    cond := some ({render_cond(cond)}) }}")
+        else:
+            lines.append("    cond := none }")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1582,6 +1734,15 @@ def render(rules, labels, definition_ids, combos, path):
     lines.append("")
     for name, stmt in INTERACTIONS:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(COND_EVALUATOR)
+    for tp in COND_TAXPAYERS:
+        lines.append(render_taxpayer(tp))
+        lines.append("")
+    for name, tp, rid, expected in COND_CASES:
+        rname = lean_name(rid)
+        lines.append(f"theorem {name} : condHolds {rname} {tp} = "
+                     f"{'true' if expected else 'false'} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     formula_names = [lean_name(r["id"]) for r in rules if r["formula"] is not None]
     if formula_names:
@@ -1633,9 +1794,14 @@ def main():
                 failures.append(f"{r['id']}: defLink {link} is not an encoded definition rule")
         if r["formula"] is not None:
             check_expr(r["formula"], r["id"], failures)
+        if r["id"] in CONDS:
+            check_cond(CONDS[r["id"]], r["id"], failures)
         for a in r["amounts"]:
             if len(a) != 3 or not isinstance(a[1], int) or not isinstance(a[2], int) or a[2] <= 0:
                 failures.append(f"{r['id']}: bad amounts entry {a!r}")
+    for rid in CONDS:
+        if rid not in ids:
+            failures.append(f"{rid}: cond for an unencoded rule")
     for rid, target, kind in COMBOS:
         if not any(r["id"] == rid and any(o["target"] == target and o["kind"] == kind for o in r["overrides"]) for r in rules):
             failures.append(f"combo {rid} -> {target} ({kind}): no such edge")
@@ -1655,9 +1821,10 @@ def main():
     print(
         f"{CHAPTER} {BLOCK}: {len(rules)} rules ({len(definition_ids)} definitions), "
         f"{len(edges)} override edges ({resolved} resolved inside the block, "
-        f"{len(edges) - resolved} marked unencoded), {total_links} defLinks, {len(COMBOS)} combination theorems"
+        f"{len(edges) - resolved} marked unencoded), {total_links} defLinks, "
+        f"{len(COMBOS)} combination theorems, {len(CONDS)} lifted conditions ({len(COND_CASES)} cond cases)"
     )
-    print("all quote, override-words and section checks pass")
+    print("all quote, override-words, section, defLink, formula and cond checks pass")
 
 
 if __name__ == "__main__":

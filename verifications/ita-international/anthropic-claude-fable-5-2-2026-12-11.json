@@ -1,0 +1,1688 @@
+{
+  "block": "ita-international",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-db3056e9",
+  "layer": "second-reading",
+  "layerNote": "Anthropic Claude Fable 5.2 independent blind bilingual verification (labelled second-reading because docs/rules-blocks.json does not record the drafter's model family)",
+  "who": "@muzammilrahimi (Anthropic Claude Fable 5.2)",
+  "model": "claude-fable-5-2",
+  "date": "2026-12-11",
+  "sourceVersion": "laws-lois-xml 855cdfc (I-3.3 EN/FR pit-date 2026-06-18)",
+  "scope": "32 of 32 rules, 256 of 256 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), each non-ok verdict mechanically anchored to a verbatim substring of the official EN or FR XML packet",
+  "summary": {
+    "rulesTotal": 32,
+    "rulesAllOk": 19,
+    "fieldsTotal": 256,
+    "countsByVerdict": {
+      "ok": 240,
+      "wrong": 1,
+      "missing": 3,
+      "contestable": 12
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 31,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 28,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 3
+      },
+      "conditions": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "amounts": {
+        "ok": 31,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "formula": {
+        "ok": 32,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 28,
+        "wrong": 0,
+        "missing": 3,
+        "contestable": 1
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 22,
+      "diverge-shared-meaning": 10,
+      "diverge-escalate": 0
+    },
+    "escalationsTotal": 0
+  },
+  "notChecked": [
+    "Unencoded ITA cross-references and Income Tax Regulations Part LIX / para. 214(13)(c) regulations",
+    "Bilateral income tax treaties and the Multilateral Instrument (MLI)",
+    "Case law on de jure control, residency, and beneficial ownership",
+    "No Lean files or rule encodings were modified by this verification run"
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-212-1",
+      "provision": "212(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'as, on account or in lieu of payment of, or in satisfaction of' is rendered in FR as 'au titre ou en paiement intégral ou partiel'; the wording differs but both catch full, partial and substitute payment, and the rate, payer and payee tests match. FR 'doit payer un impôt sur le revenu de 25 %' matches the 25% charge."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "25% charge, payer, payee and the Part I deeming are stated; paragraphs beyond (a) to (d) and the carve-outs are named as partial coverage, which is a marked gap of the second kind.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the figures in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "rate 25/100 on the amount matches 'an income tax of 25% on every amount' / 'un impôt sur le revenu de 25 % sur toute somme'. The 5% rate of 212(6) sits in an unencoded provision.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The (d)(xii) carve-out is carried as an exception edge pointing at encoded 212(5), words verbatim. The edge names the provision the rule yields to, the same direction the block uses for 90(6) and 15(2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule's own second condition relies on a payer 'deemed resident under Part XIII, e.g. ss. 212(13.1)/(13.2)', and both deeming rules are encoded in this block as valid link targets (ITA-212-13-1, ITA-212-13-2), yet defLinks is empty. Error pattern 17: a quantity another provision deems is used without the link. ITA-214-3 (deemed payments feeding paragraphs such as 212(1)(l) and (m)) is a further candidate.",
+          "anchor": "be deemed to be a person resident in Canada"
+        }
+      }
+    },
+    {
+      "rule": "ITA-212-2",
+      "provision": "212(2)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'as, on account or in lieu of payment of, or in satisfaction of' is rendered in FR as 'au titre ou en paiement intégral ou partiel'; the wording differs but both catch full, partial and substitute payment, and the rate, payer and payee tests match. 'deemed by Part I or Part XIV' matches 'réputée, selon les parties I ou XIV'; both list a taxable dividend other than a capital gains dividend, and a capital dividend."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the figures in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula matches the rate and operand in the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in 212(2) itself; the 212(2.1) exclusion sits on 212(2.1), which is not encoded.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Two in-block deeming rules produce the dividends this rule taxes and neither is linked: ITA-214-3 deems section 15 and 56(2) amounts paid 'as a dividend from a corporation resident in Canada' for Part XIII, and ITA-212.1-1-1 deems a dividend paid by the purchaser or subject corporation (its own statement says it triggers 212(2)). Error pattern 17.",
+          "anchor": "that amount shall be deemed to have been paid to the taxpayer as a dividend from a corporation resident in Canada"
+        }
+      }
+    },
+    {
+      "rule": "ITA-212-5",
+      "provision": "212(5)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'as, on account or in lieu of payment of, or in satisfaction of' is rendered in FR as 'au titre ou en paiement intégral ou partiel'; the wording differs but both catch full, partial and substitute payment, and the rate, payer and payee tests match. FR restructures the sentence (the extent limit 'dans la mesure où la somme se rapporte à cette utilisation ou reproduction' comes before the list) and says 'sauf ceux utilisés uniquement pour une émission d’information produite au Canada' for the news-program exclusion; same rule."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition 2 reads '(or deemed resident by Part I or Part XIII)'. The text's Part I deeming is of the payment ('deemed by Part I to pay or credit'), not of residence, and that deemed-payment limb is absent from the conditions list (it appears only in the statement).",
+          "anchor": "or is deemed by Part I to pay or credit"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the figures in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula matches the rate and operand in the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "212(5) contains no override words; the (d)(xii) carve-out sits on 212(1).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Condition 2 relies on a payer deemed resident under Part XIII; the deeming rules ITA-212-13-1 and ITA-212-13-2 are encoded in the block and apply 'for the purposes of this Part', but defLinks is empty. Error pattern 17.",
+          "anchor": "the particular non-resident person is deemed to be a person resident in Canada"
+        }
+      }
+    },
+    {
+      "rule": "ITA-212-5-1",
+      "provision": "212(5.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN taxes amounts 'for the provision in Canada of the acting services of the actor'; FR says 'des services d’acteur qu’il a fournis', where 'il' grammatically reaches the related corporation as well. Read together the services are the actor's. 'Notwithstanding any regulation made under paragraph 214(13)(c)' matches 'Malgré les dispositions réglementaires prises en application de l’alinéa 214(13)c)'; 23% in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the figures in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Typed formula matches the rate and operand in the text.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One notwithstanding edge, words verbatim, target outside the slice and marked unencoded.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block defined term is consumed; 212(13.1)(a.1) concerns the payer for withholding, not this charge.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-212-13-1",
+      "provision": "212(13.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'à l’exclusion de l’article 216', 'est réputée ... être une personne qui réside au Canada', 'est réputée, pour ce qui est de la somme, être une personne' and 'être une personne non-résidente' track the three English deemings and the section 216 exclusion."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The conditions list carries only the Part XIII scope. The triggers and extent limits of each paragraph (a partnership paying a non-resident; only 'the portion of that amount that is deductible' or deductible but for section 21; a resident paying a non-Canadian partnership) are in the statement but not in conditions, where the contract places extent limits. ITA-212-13-2 lists the equivalent items.",
+          "anchor": "in respect of the portion of that amount that is deductible"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The three deeming edges are right. The exception edge names target '216(1)' and is marked encoded, but the words exclude all of section 216 from the scope of the deeming; nothing in 216(1) is overridden and 216 has other subsections. A scope limit recorded as an override of one subsection.",
+          "anchor": "For the purposes of this Part, other than section 216"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-212-13-2",
+      "provision": "212(13.2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'est réputée résider au Canada pour ce qui est de la partie de la somme qui est déductible' and 'sauf celle à laquelle s’applique le paragraphe (13)' match the English deeming, extent limit and carve-out."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to unencoded 212(13) and one deeming edge; the provision deems once.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-212.1-1",
+      "provision": "212.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'Le paragraphe (1.1) s’applique si' with 'a un lien de dépendance — autrement qu’en vertu d’un droit visé à l’alinéa 251(5)b)' and the modified 186(4) 'rattachée' test match the English gate."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The two governing documents conflict. docs/rule-shape.md lists seven kinds, says an application gate 'does not exist yet' and must be carried as definition with the strain recorded in the statement; docs/error-patterns.md pattern 13 says such a provision 'must be kind applicationGate'. The text is plainly a gate and the subjectTo edge is placed as the contract requires, so the reading is right; whether the kind value is admissible depends on which document governs.",
+          "anchor": "Subsection (1.1) applies if a non-resident person disposes of shares"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge on the gate provision, pointing at encoded 212.1(1.1), words verbatim: the form rule-shape prescribes for a gate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-212.1-1-1",
+      "provision": "212.1(1.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN deems the excess a dividend 'for the purposes of this Act'; FR paragraph a) says only 'est réputé être un dividende', with no scope words. An unqualified deeming in the Act operates for the Act, so the shared meaning is the English one. 'the amount, if any, by which' matches 'l’excédent éventuel'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Payer attribution (subject corporation where the purchaser controlled the non-resident, otherwise the purchaser) matches both texts.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(nonShareFmv, subjectPuc) carries the floor required by 'the amount, if any, by which ... exceeds' (pattern 16 satisfied). Paragraph (b) stays in prose and the statement says so.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming sentence in paragraph (a), one edge; the (i)/(ii) limbs only identify the payer.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-214-1",
+      "provision": "214(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'sans qu’il en soit fait une déduction quelconque' matches 'without any deduction from those whatever'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A bar on deductions from the taxed amounts; prohibition fits (compare the pilot's s. 18(1)(b)).",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-214-3",
+      "provision": "214(3)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Paragraph (a) agrees ('est réputé avoir été versé au contribuable à titre de dividende provenant d’une société résidant au Canada'). Paragraph (f) is subdivided differently: EN (f)(i)(A) to (C) and (f)(ii); FR lists (i) to (iii) after 'au premier en date des jours ou du moment ci-après et non à un moment ultérieur'. The statement's cite 'subpara. (f)(i)(B)' is the English numbering; the 90-day rule is the same."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "contestable",
+          "reason": "The statement names the 90-day timing rule, but amounts is empty, while sibling prose rules in this block (216(1), 217(2)) list their periods in amounts.",
+          "anchor": "the day that is 90 days after the end of the taxation year"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The provision deems in every paragraph from (a) to (l), and only the paragraph (a) deeming has an edge. The contract says every deeming in a provision needs its own edge (pattern 15). The statement does mark paragraphs (b) to (l) as summary-only partial coverage, which is why this is contestable and not missing; the rule's provision is still the whole of 214(3).",
+          "anchor": "that amount shall be deemed to have been paid to the individual under an income-averaging annuity contract"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-215-1",
+      "provision": "215(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'doit, malgré toute disposition contraire d’une convention ou d’une loi, en déduire ou en retenir l’impôt applicable et le remettre sans délai au receveur général' matches deduct or withhold, 'forthwith remit' and the notwithstanding clause; the 94(3)(a)(viii) and 216.1(1) hypotheticals appear in both."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One notwithstanding edge, verbatim, target outside the slice. The 215(1.1) and (1.2) exclusions sit on those unencoded subsections.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The duty falls on 'a person' who pays, credits or provides; encoded ITA-212-13-1 deems a partnership to be a person (and a resident) for Part XIII, which is what makes a partnership payer a withholding agent. No link is carried. The dependency is real but indirect, so contestable.",
+          "anchor": "the partnership is deemed in respect of the amount to be a person"
+        }
+      }
+    },
+    {
+      "rule": "ITA-215-6",
+      "provision": "215(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'est tenue de verser à titre d’impôt ... la totalité de la somme qui aurait dû être déduite ou retenue, et elle a le droit de déduire ou de retenir ... ou par ailleurs de recouvrer' matches liability and the recovery right."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Liability to pay the tax is a duty; see the statement verdict for the bundled recovery right.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The contract asks for one operative statement per rule. This rule joins the payer's liability for the unwithheld tax (kind duty) with a separate entitlement to recover from the non-resident, which the statement itself labels '(permission)'. Nothing is misstated, but two norms of two kinds sit in one record where a suffix-lettered second rule is the contract's form.",
+          "anchor": "and is entitled to deduct or withhold from any amount paid or credited by that person to the non-resident person or otherwise recover"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-216-1",
+      "provision": "216(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'dans les deux ans suivant la fin de l’année ou, si elle a fait parvenir au ministre l’engagement visé au paragraphe (4) pour l’année, dans les six mois' and 'Indépendamment de son obligation de payer l’impôt payable par ailleurs en vertu de la partie I ... au lieu de payer l’impôt en vertu de la présente partie' match the periods, the saving and the in-lieu charge."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Two years and six months both appear in the text ('within two years', 'within six months').",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The saving is carried as an exception edge on the preserving provision with a saving note, as rule-shape requires; the in-lieu words displace Part XIII tax and point at encoded 212(1), where rent and timber royalties are charged.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-217-2",
+      "provision": "217(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'Aucun impôt n’est payable en vertu de la présente partie ... si la personne, à la fois : a) produit au ministre, dans les six mois suivant la fin de l’année ... b) fait, dans cette déclaration, un choix' matches."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Takes electing persons' Canadian benefits out of the Part XIII charge: an exemption, not a gate.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the figures in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edges quote override words that are in the provision; kinds and targets fit.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-218.3-2",
+      "provision": "218.3(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'est réputé pour l’application des dispositions de la présente loi, à l’exception de l’article 150', 'redevable d’un impôt sur le revenu de 15 %, calculé sur le montant de tout gain (étant entendu qu’il est déterminé selon l’article 40)' and 'malgré toute convention ou règle de droit contraire ... aussitôt verser' match the English deeming, charge and withholding duty."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The actor names two bearers, 'a non-resident investor ... (and its payer)'. Paragraph (b) puts the tax on the investor and paragraph (c) puts a separate withholding and remittance duty on the payer. The contract's actor is who bears the norm, and one provision yielding several rules takes suffix letters; merging the two bearers blurs who owes what.",
+          "anchor": "the payer shall, notwithstanding any agreement or law to the contrary"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the figures in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "15% of the assessable distribution equals the paragraph (c) withholding exactly and the paragraph (b) tax where the section 40 gain equals the deemed proceeds (nil adjusted cost base); the statement says the tax is on the resulting gain.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming, for-greater-certainty and notwithstanding edges each quote words in subsection (2).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-90-1",
+      "provision": "90(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'as, on account or in lieu of payment of, or in satisfaction of' is rendered in FR as 'au titre ou en paiement intégral ou partiel'; the wording differs but both catch full, partial and substitute payment, 'there is to be included' matches 'Est à inclure'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An income inclusion ('there is to be included') carried as a duty on the taxpayer; the pilot is silent on inclusions and duty is a tenable reading.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-90-6",
+      "provision": "90(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'Sauf en cas d’application du paragraphe 15(2)', 'débiteur déterminé', 'le montant déterminé ... est à inclure dans le calcul du revenu du contribuable pour son année d’imposition qui comprend ce moment' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to 15(2), outside the slice, words verbatim.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "foreign affiliate linked; specified debtor and specified amount are named as unencoded gaps.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-91-1",
+      "provision": "91(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'il doit être inclus ... à titre de revenu tiré de l’action, le pourcentage du revenu étranger accumulé, tiré de biens ... égal au pourcentage de participation de cette action' matches."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "controlled foreign affiliate and FAPI linked; participating percentage is named as an unencoded gap.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-91-4",
+      "provision": "91(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'qui n’était pas déductible en vertu du présent paragraphe au cours d’une année antérieure' and 'qui sont déductibles en vertu du présent paragraphe au cours de l’une quelconque des 5 années d’imposition précédentes' match the English 'deductible' in both limbs; 'l’excédent éventuel' matches 'the amount, if any'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Both limbs turn on amounts 'deductible' under the subsection, in both languages. The statement recasts limb (a) as 'unclaimed foreign accrual tax' and limb (b) as the excess over 'prior s. 91(4) deductions'. Tax that was deductible in a previous year but not claimed is unclaimed yet falls outside limb (a), and an amount deductible but not deducted still reduces limb (b). The rule's own second condition states the test correctly ('was not deductible'), so the statement contradicts it.",
+          "anchor": "deductible under this subsection in any of the 5 immediately preceding taxation years"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "5 preceding taxation years appears in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(product, excess(...)) has the right comparator and the limb (b) floor. The variable names unclaimedFat and priorDeducted carry the statement's misreading; the inputs must be the not-deductible and deductible amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-91-5",
+      "provision": "91(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR a) 'l’excédent de la partie du dividende sur le montant déductible à cet égard en vertu de l’alinéa 113(1)b)' has no 'éventuel', matching EN 'the amount by which' without 'if any'; b) has 'l’excédent éventuel' matching 'the amount, if any'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Limb (a) subtracts the amount 'deductible' under 113(1)(b) in both languages; the statement says 'minus any para. 113(1)(b) deduction' and the formula input is named s113bDeduction. A deduction available but not taken still counts under the text. The wording is loose enough to be read either way.",
+          "anchor": "the amount, if any, deductible in respect thereof under paragraph 113(1)(b)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Limb (a) is a plain subtraction where the text has 'the amount by which' without 'if any'; it cannot go negative because 113(1)(b) is capped at that portion of the dividend, and the statement records the choice. Limb (b) carries its floor.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-92-1",
+      "provision": "92(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR renders the clause (D) limit as 'si la somme ainsi incluse est supérieure à celle qui l’aurait été par l’effet de l’application de la division 95(2)f.11)(ii)(D)', which omits the English 'otherwise'; the closing words 'celle qui aurait été ainsi incluse en l’absence de cette division' fix the same meaning. FR repeats the year and attribution-rule tail in both b)(i) and b)(ii), where EN prints it once after (ii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The provision directs what is added and deducted in computing the adjusted cost base of a share. By the pilot's stated convention computation provisions are carried as definition; here it is a duty borne by the taxpayer. A duty reading is possible ('there shall be added'), but it is a computation of an amount, not conduct.",
+          "anchor": "there shall be added in respect of that share"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge for the clause 95(2)(f.11)(ii)(D) limit, outside the slice, words verbatim.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-93-1",
+      "provision": "93(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN paragraph (b) deems the 40(3) gain equal to 'the amount, if any, by which' (i) exceeds (ii); FR says 'être égal à l’excédent du montant visé au sous-alinéa (i) sur celui visé au sous-alinéa (ii)' with no 'éventuel'. An 'excédent' cannot be negative, so the shared meaning is the floored English reading. 'sauf pour l’application de l’alinéa 53(1)a)' matches."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An election the corporation may make; the consequences are carried as deeming edges.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The single 'is deemed' in paragraph (a) governs both (i) and (ii) and has one edge naming both effects; paragraph (b) has its own deeming edge and the 53(1)(a) exception.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-95-1-FA",
+      "provision": "95(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'd’au moins 1 %', 'd’au moins 10 %', and 'Toutefois nulle société ne peut être une société étrangère affiliée d’une société de placement appartenant à des non-résidents' match 'not less than 1%', 'not less than 10%' and the exception."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "1% and 10%, both 'not less than' / 'au moins', as stated.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "equity percentage linked.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-95-1-CFA",
+      "provision": "95(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'faisant partie d’un groupe d’au plus quatre personnes' matches 'in any set of persons not exceeding four'; the four share classes of paragraph b) correspond."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Four, as an upper bound ('not exceeding four').",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-95-1-RTF",
+      "provision": "95(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR '1/(A – B)', 'le pourcentage fixé à l’alinéa 123(1)a)', 'pourcentage de réduction du taux général, au sens de l’article 123.4' and 'dans les autres cas, 1,9' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement gives A as 38%, B as 13% and the result as 4. None of those figures is in the provision in either language; the text points to 123(1)(a) and 123.4, which the same statement lists as named gaps. The contract says to state what the text states and name what it does not. The figures may be correct law today, but they are imported, and B varies with the corporation's general rate reduction percentage for the year.",
+          "anchor": "A is the percentage set out in paragraph 123(1)(a)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "1.9 is the only figure in the text and is carried as 19/10.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Left in prose with the reason recorded (the expression type has no division by a variable), as the contract allows.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-95-1-FAPI",
+      "provision": "95(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "Identical formula '(A + A.1 + A.2 + B + C) – (D + E + F + F.1 + G + H)' in both texts; FR term is 'revenu étranger accumulé, tiré de biens'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Only the top-level formula is encoded and the statement says so.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "foreign affiliate is in the opening words and controlled foreign affiliate is used in the description of C ('where the affiliate is a controlled foreign affiliate of the taxpayer'), so neither link is surplus.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-95-4-DEP",
+      "provision": "95(4)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN paragraph (a) asks for 'the proportion of 100' that the person's shares are of the class; FR asks for 'le pourcentage que représente le nombre d’actions' with no mention of 100. A proportion of 100 is a percentage, so the meaning is shared; the amounts entry 100 rests on the English text alone."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "100 appears in the English text only; see the bilingual note.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-block definition is used by this rule.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-95-4-EP",
+      "provision": "95(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'le total des montants suivants : a) le pourcentage d’intérêt direct ... b) tous les pourcentages dont chacun est le produit de la multiplication' and the 'toute société autre qu’une société résidant au Canada' reading for pourcentage de participation match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "direct equity percentage linked; the definition's use of itself is recorded in the statement as recursive.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-113-1-AD",
+      "provision": "113(1)(a),(d)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR a) 'la fraction du dividende qui est, par règlement, considérée comme ayant été prélevée sur le surplus exonéré' and d) '... sur le surplus antérieur à l’acquisition' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'100%' is the statement's gloss on 'an amount equal to such portion'; accurate. The 113(5) restriction sits on an unencoded subsection.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts listed and none needed beyond what the statement carries.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; any computation is carried in prose and marked.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-113-1-A1",
+      "provision": "113(1)(a.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR '(i) la moitié de la partie du dividende', '(ii) la moins élevée des sommes suivantes', 'l’excédent ... 1 le facteur fiscal approprié ... 2 une demie' and '(B) la somme déterminée selon le sous-alinéa (i)' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "One-half appears twice in the text and both uses are listed.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "1/2 of the portion plus lesser(tax x (rtf - 1/2) + nbit x rtf, 1/2 of the portion) follows the text; comparator is 'the lesser of' / 'la moins élevée'. The bare subtraction is safe because the relevant tax factor is never below 1.9 and the text has no 'if any'.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-113-1-B",
+      "provision": "113(1)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR 'le moindre des montants suivants', 'par l’excédent de l’élément visé à la division (A) sur l’élément visé à la division (B) ... (B) l’unité' and '(ii) cette fraction du dividende' match."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts match the figures in the text.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(uft x (rtf - 1), portion) matches; the factor is always above one, so the bare subtraction is safe.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    },
+    {
+      "rule": "ITA-113-1-C",
+      "provision": "113(1)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR '(ii) l’excédent de la fraction du dividende ... sur la déduction à l’égard de ce dividende visée à l’alinéa b)' matches 'exceeds the deduction in respect thereof referred to in paragraph 113(1)(b)'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind matches the operative words in both languages.",
+          "anchor": ""
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor matches who bears the norm in the text (definition and deeming rules carry 'the Act').",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement tracks the English and French text; gaps are named.",
+          "anchor": ""
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions match those the provision attaches; prose debt is marked.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount in paragraph (c).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "lesser(nbit x rtf, portion - paragraph (b) deduction) matches; the subtraction cannot go negative because the paragraph (b) deduction is capped at the portion. The text has no 'if any' here.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No unrecorded override words in the provision.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links match the in-block defined terms the rule uses.",
+          "anchor": ""
+        }
+      }
+    }
+  ]
+}

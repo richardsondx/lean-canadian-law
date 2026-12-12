@@ -14,7 +14,17 @@
   "quote": "Minister means such member of the Queen’s Privy Council for Canada as may be designated by the Governor in Council as the Minister for the purposes of this Act;",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "memberOfPrivyCouncilForCanada"
+    },
+    {
+     "fact": "designatedByGovernorInCouncilAsMinister"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-LENDER",
@@ -33,7 +43,24 @@
   "amounts": [],
   "defLinks": [
    "CSFA-D-MINISTER"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "or": [
+      {
+       "fact": "bankActFinancialInstitution"
+      },
+      {
+       "fact": "otherCorporation"
+      }
+     ]
+    },
+    {
+     "fact": "partyToS5AgreementWithMinister"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-PRESCRIBED",
@@ -52,7 +79,33 @@
   "amounts": [],
   "defLinks": [
    "CSFA-D-MINISTER"
-  ]
+  ],
+  "csfaRepayCond": {
+   "or": [
+    {
+     "and": [
+      {
+       "fact": "isFormOrFormInformation"
+      },
+      {
+       "fact": "prescribedByMinister"
+      }
+     ]
+    },
+    {
+     "and": [
+      {
+       "not": {
+        "fact": "isFormOrFormInformation"
+       }
+      },
+      {
+       "fact": "prescribedByRegulations"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-BORROWER",
@@ -69,7 +122,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "borrower"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-STUDENT-LOAN",
@@ -86,7 +149,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "studentLoan"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-FT-STUDENT",
@@ -103,7 +176,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "fullTimeStudent"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-PT-STUDENT",
@@ -120,7 +203,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "partTimeStudent"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-LOAN-YEAR",
@@ -137,7 +230,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "loanYear"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-FAMILY-PHYSICIAN",
@@ -154,7 +257,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "familyPhysician"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-NURSE",
@@ -171,7 +284,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "nurse"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-NURSE-PRACTITIONER",
@@ -188,7 +311,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "nursePractitioner"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-ECE",
@@ -205,7 +338,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "earlyChildhoodEducator"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-DENTIST",
@@ -222,7 +365,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "dentist"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-DENTAL-HYGIENIST",
@@ -239,7 +392,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "dentalHygienist"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-PHARMACIST",
@@ -256,7 +419,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "pharmacist"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-MIDWIFE",
@@ -273,7 +446,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "midwife"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-TEACHER",
@@ -290,7 +473,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "teacher"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-SOCIAL-WORKER",
@@ -307,7 +500,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "socialWorker"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-PSYCHOLOGIST",
@@ -324,7 +527,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "psychologist"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-PSW",
@@ -341,7 +554,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "personalSupportWorker"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-PHYSIOTHERAPIST",
@@ -358,7 +581,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "physiotherapist"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-D-URRC",
@@ -375,7 +608,17 @@
   "quote": "In this Act, the words and expressions “borrower”, “consolidated student loan agreement”, “course”, “dental hygienist”, “dentist”, “early childhood educator”, “family income”, “family physician”, “financial assistance”, “full-time student”, “loan year”, “midwife”, “nurse”, “nurse practitioner”, “part-time student”, “period of studies”, “personal support worker”, “pharmacist”, “physiotherapist”, “post-secondary school level”, “program of studies”, “psychologist”, “severe permanent disability”, “social worker”, “student loan”, “student loan agreement”, “teacher” and “underserved rural or remote community” have the meanings assigned by the regulations.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "regTerm": "underservedRuralOrRemoteCommunity"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-2-3",
@@ -394,7 +637,17 @@
   "amounts": [],
   "defLinks": [
    "CSFA-D-LOAN-YEAR"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "usedInCsfaAct"
+    },
+    {
+     "fact": "loanYearBeforeS2InForce"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-7-1",
@@ -414,7 +667,17 @@
   "defLinks": [
    "CSFA-D-BORROWER",
    "CSFA-D-STUDENT-LOAN"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "isBorrowerOnStudentLoan"
+    },
+    {
+     "dateGe": 20230401
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-7-1.1",
@@ -450,7 +713,24 @@
   "defLinks": [
    "CSFA-D-BORROWER",
    "CSFA-D-STUDENT-LOAN"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isBorrowerOnStudentLoan"
+      },
+      {
+       "fact": "interestAccruedOnLoan"
+      }
+     ]
+    },
+    {
+     "dateLt": 20230401
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-7-2",
@@ -484,7 +764,52 @@
    "CSFA-D-STUDENT-LOAN",
    "CSFA-D-FT-STUDENT",
    "CSFA-D-PT-STUDENT"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "isBorrowerOnStudentLoan"
+    },
+    {
+     "or": [
+      {
+       "fact": "inPeriodOfStudiesAsFtOrPtStudent"
+      },
+      {
+       "and": [
+        {
+         "monthsLe": 6
+        },
+        {
+         "or": [
+          {
+           "and": [
+            {
+             "fact": "loanMadeToFullTimeStudent"
+            },
+            {
+             "fact": "ceasedFullTimeStudent"
+            }
+           ]
+          },
+          {
+           "and": [
+            {
+             "fact": "loanMadeToPartTimeStudent"
+            },
+            {
+             "fact": "ceasedAllStudiesFtAndPt"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-8-1",
@@ -522,7 +847,40 @@
    "CSFA-D-STUDENT-LOAN",
    "CSFA-D-FT-STUDENT",
    "CSFA-D-PRESCRIBED"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "isBorrowerOnStudentLoan"
+        },
+        {
+         "fact": "loanPrescribedUnderS15_1_j"
+        }
+       ]
+      },
+      {
+       "fact": "loanMadeToFullTimeStudent"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "fact": "ceasedFullTimeStudent"
+       }
+      },
+      {
+       "monthsLe": 7
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-8-2",
@@ -559,7 +917,33 @@
    "CSFA-D-STUDENT-LOAN",
    "CSFA-D-PT-STUDENT",
    "CSFA-D-FT-STUDENT"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isBorrowerOnStudentLoan"
+      },
+      {
+       "fact": "loanMadeToPartTimeStudent"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "not": {
+        "fact": "ceasedAllStudiesFtAndPt"
+       }
+      },
+      {
+       "monthsLe": 7
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9-1",
@@ -580,7 +964,24 @@
    "CSFA-D-MINISTER",
    "CSFA-D-LENDER",
    "CSFA-D-BORROWER"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "or": [
+      {
+       "fact": "agreementWithLenderForInterest"
+      },
+      {
+       "fact": "agreementWithProvinceForProvincialLoanInterest"
+      }
+     ]
+    },
+    {
+     "fact": "borrowerReferredToInS15_1_k2Reg"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9-2",
@@ -600,7 +1001,19 @@
   "defLinks": [
    "CSFA-D-MINISTER",
    "CSFA-D-BORROWER"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "not": {
+      "fact": "s9_1AgreementExists"
+     }
+    },
+    {
+     "fact": "borrowerReferredToInS15_1_k2Reg"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.1",
@@ -621,7 +1034,31 @@
   "amounts": [],
   "defLinks": [
    "CSFA-D-MINISTER"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "isPrivacyActS3PersonalInfo"
+        },
+        {
+         "fact": "underControlOfPrivacyActGovInstitution"
+        }
+       ]
+      },
+      {
+       "fact": "informationRequested"
+      }
+     ]
+    },
+    {
+     "fact": "forS15_1_k1_k2_k3RegPurpose"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.2-1",
@@ -659,7 +1096,115 @@
    "CSFA-D-PSYCHOLOGIST",
    "CSFA-D-PSW",
    "CSFA-D-PHYSIOTHERAPIST"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "fact": "isBorrowerOnStudentLoan"
+        },
+        {
+         "fact": "meetsS9_2PrescribedConditions"
+        }
+       ]
+      },
+      {
+       "fact": "beginsWorkInUnderservedRuralOrRemoteCommunity"
+      }
+     ]
+    },
+    {
+     "or": [
+      {
+       "or": [
+        {
+         "or": [
+          {
+           "or": [
+            {
+             "or": [
+              {
+               "or": [
+                {
+                 "or": [
+                  {
+                   "or": [
+                    {
+                     "or": [
+                      {
+                       "or": [
+                        {
+                         "or": [
+                          {
+                           "or": [
+                            {
+                             "prof": "familyPhysician"
+                            },
+                            {
+                             "prof": "nurse"
+                            }
+                           ]
+                          },
+                          {
+                           "prof": "nursePractitioner"
+                          }
+                         ]
+                        },
+                        {
+                         "prof": "earlyChildhoodEducator"
+                        }
+                       ]
+                      },
+                      {
+                       "prof": "dentist"
+                      }
+                     ]
+                    },
+                    {
+                     "prof": "dentalHygienist"
+                    }
+                   ]
+                  },
+                  {
+                   "prof": "pharmacist"
+                  }
+                 ]
+                },
+                {
+                 "prof": "midwife"
+                }
+               ]
+              },
+              {
+               "prof": "teacher"
+              }
+             ]
+            },
+            {
+             "prof": "socialWorker"
+            }
+           ]
+          },
+          {
+           "prof": "psychologist"
+          }
+         ]
+        },
+        {
+         "prof": "personalSupportWorker"
+        }
+       ]
+      },
+      {
+       "prof": "physiotherapist"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.2-2",
@@ -678,7 +1223,17 @@
   "amounts": [],
   "defLinks": [
    "CSFA-D-PRESCRIBED"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "forgivenessGrantedUnderS9_2_1"
+    },
+    {
+     "fact": "isPrescribedEffectiveDay"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.2-3",
@@ -700,7 +1255,24 @@
    "CSFA-D-MINISTER",
    "CSFA-D-LENDER",
    "CSFA-D-STUDENT-LOAN"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "forS9_2_1Purposes"
+      },
+      {
+       "fact": "counterpartyIsLender"
+      }
+     ]
+    },
+    {
+     "fact": "agreementForPurchaseOfLendersStudentLoan"
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.3-A",
@@ -721,7 +1293,27 @@
    "CSFA-D-BORROWER",
    "CSFA-D-STUDENT-LOAN",
    "CSFA-D-PRESCRIBED"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isBorrowerOnStudentLoan"
+      },
+      {
+       "fact": "loanPrescribedUnderS15_1_j"
+      }
+     ]
+    },
+    {
+     "dateBetween": [
+      20200330,
+      20200930
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.3-B",
@@ -742,7 +1334,27 @@
    "CSFA-D-BORROWER",
    "CSFA-D-STUDENT-LOAN",
    "CSFA-D-PRESCRIBED"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "fact": "isBorrowerOnStudentLoan"
+      },
+      {
+       "fact": "loanPrescribedUnderS15_1_j"
+      }
+     ]
+    },
+    {
+     "dateBetween": [
+      20200330,
+      20200930
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-9.4",
@@ -762,7 +1374,20 @@
   "defLinks": [
    "CSFA-D-BORROWER",
    "CSFA-D-STUDENT-LOAN"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "fact": "isBorrowerOnStudentLoan"
+    },
+    {
+     "dateBetween": [
+      20210401,
+      20230331
+     ]
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-20.1-1",
@@ -795,7 +1420,38 @@
    "CSFA-D-BORROWER",
    "CSFA-D-STUDENT-LOAN",
    "CSFA-D-FT-STUDENT"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "isBorrowerOnStudentLoan"
+          },
+          {
+           "fact": "loanReferredToInFormerS7_1_a"
+          }
+         ]
+        },
+        {
+         "fact": "ceasedFullTimeWithin6MonthsBeforeS325InForce"
+        }
+       ]
+      },
+      {
+       "fact": "onOrAfterS325InForce"
+      }
+     ]
+    },
+    {
+     "monthsLe": 6
+    }
+   ]
+  }
  },
  {
   "id": "CSFA-20.1-2",
@@ -829,6 +1485,37 @@
    "CSFA-D-STUDENT-LOAN",
    "CSFA-D-PT-STUDENT",
    "CSFA-D-FT-STUDENT"
-  ]
+  ],
+  "csfaRepayCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "and": [
+        {
+         "and": [
+          {
+           "fact": "isBorrowerOnStudentLoan"
+          },
+          {
+           "fact": "loanReferredToInFormerS7_1_b"
+          }
+         ]
+        },
+        {
+         "fact": "ceasedAllStudiesWithin6MonthsBeforeS325InForce"
+        }
+       ]
+      },
+      {
+       "fact": "onOrAfterS325InForce"
+      }
+     ]
+    },
+    {
+     "monthsLe": 6
+    }
+   ]
+  }
  }
 ]

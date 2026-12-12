@@ -1384,6 +1384,681 @@ def lean_name(rid):
     return "rule_" + rid.replace("-", "_").replace(".", "_")
 
 
+
+# =====================================================================
+# Track B Lift: typed OgrCond predicates for all 68 conditional rules
+# =====================================================================
+def _F(name): return ("hasFact", name)
+def _AND(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("and", res, x)
+    return res
+def _OR(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = ("or", res, x)
+    return res
+def _NOT(x): return ("not", x)
+
+OGR_COND = {
+    "OGR-2-COMMON-LAW-PARTNER": _AND(
+        _F("cohabitingInConjugalRelationship"),
+        ("cohabitationMonthsAtLeast", 12),
+    ),
+    "OGR-2-SURVIVOR": _AND(
+        _F("spouseOrCommonLawPartnerDied"),
+        _NOT(_F("becameSpouseOrPartnerOfAnotherAfterDeath")),
+    ),
+    "OGR-26.1A": _F("applicationRequirementWaivedByMinister"),
+    "OGR-26.1B": _AND(
+        _F("applicationRequirementWaivedByMinister"),
+        ("monthsBeforeDeemedAppAbove", 11),
+    ),
+    "OGR-27": _F("cpiAdjustedToNewTimeOrContentBasis"),
+    "OGR-27.1-1": _AND(
+        _F("dissatisfiedWithBenefitDecisionOrAmount"),
+        _F("requestInPrescribedFormAndManner"),
+        _OR(("daysAfterWrittenNoticeAtMost", 90), _F("withinMinisterAllowedLongerPeriod")),
+    ),
+    "OGR-27.1-1.1": _AND(
+        _F("penaltyAssessedUnderS44_1"),
+        _F("dissatisfiedWithPenaltyDecisionOrAmount"),
+        _F("requestInPrescribedFormAndManner"),
+        _OR(("daysAfterWrittenNoticeAtMost", 90), _F("withinMinisterAllowedLongerPeriod")),
+    ),
+    "OGR-27.1-2": _F("reconsiderationRequestReceivedUnderS27_1"),
+    "OGR-28-1": _F("dissatisfiedWithMinisterS27_1Decision"),
+    "OGR-28-2A": _AND(
+        _F("sstAppealGroundChallengesIncomeDecision"),
+        _F("referralProceedsPerRegulations"),
+    ),
+    "OGR-28-2B": _F("incomeGroundReferredAndDecidedByTaxCourt"),
+    "OGR-28-3": _AND(
+        _F("sstMadeDecisionRespectingBenefit"),
+        _OR(_F("withinFederalCourtsJrPeriod"), _F("crownJrProceedingsPending")),
+    ),
+    "OGR-28.1-1": _AND(
+        _F("applicationMadeOnBehalfOfPerson"),
+        _F("ministerSatisfiedIncapableOnActualAppDay"),
+    ),
+    "OGR-28.1-2": _AND(
+        _F("applicationMadeByOrOnBehalfOfPerson"),
+        _F("ministerSatisfiedOnEvidenceOfPriorIncapacity"),
+        _F("incapableBeforeActualAppDay"),
+        _F("ceasedToBeIncapableBeforeActualAppDay"),
+        _OR(
+            _F("appliedWithinCappedIncapacityPeriod"),
+            _AND(("incapacityPeriodDaysBelow", 30), _F("appliedWithinOneMonthAfterCessationMonth")),
+        ),
+    ),
+    "OGR-28.1-4": ("dateOnOrAfter", 19950101),
+    "OGR-29-1": _AND(
+        _F("deceasedWouldHaveBeenEntitledToPensionBeforeDeath"),
+        _F("appliedWithinOneYearAfterDeath"),
+    ),
+    "OGR-29-2": _F("applicationMadeUnderS29_1"),
+    "OGR-30-1": _AND(
+        _F("personDiedAndSurvivorEntitledToAllowanceOnJointApp"),
+        _F("appliedWithinOneYearAfterDeath"),
+    ),
+    "OGR-31-1": _F("disappearedRaisingPresumptionOfDeathBeyondReasonableDoubt"),
+    "OGR-31-2": _AND(
+        _F("presumptionOfDeathCertIssuedUnderS31_1"),
+        _F("ministerSatisfiedNewEvidenceShowsDifferentDeathDate"),
+    ),
+    "OGR-31-3": _AND(
+        _F("presumptionOfDeathCertIssuedUnderS31"),
+        _F("ministerSatisfiedNewEvidenceShowsPersonAlive"),
+    ),
+    "OGR-32": _F("ministerSatisfiedDeniedBenefitDueToErroneousAdviceOrAdminError"),
+    "OGR-33.1": _F("informationNecessaryForActAdministration"),
+    "OGR-36-2": _AND(
+        _F("provincialOrMunicipalAuthorityPaidAdvanceOrWelfare"),
+        _F("wouldNotHaveBeenPaidIfOasPaid"),
+        _F("oasBenefitSubsequentlyPayableForPeriod"),
+        _F("deductionPerPrescribedTerms"),
+        ("deductionWithinOffsetCap",),
+    ),
+    "OGR-36-3": _AND(
+        _F("dvaBenefitReceivedAfterS36_3InForce"),
+        _F("wouldNotHaveBeenPaidIfOasPaid"),
+        _F("oasBenefitSubsequentlyPayableForPeriod"),
+        _F("consentedInWritingOnOrBeforeDvaReceipt"),
+        ("deductionWithinOffsetCap",),
+    ),
+    "OGR-37-1": _OR(_F("receivedUnentitledBenefitPayment"), _F("receivedExcessBenefitPayment")),
+    "OGR-37-2": _OR(_F("receivedUnentitledBenefitPayment"), _F("receivedExcessBenefitPayment")),
+    "OGR-37-2.1": _AND(
+        _F("amountPayableToDebtorOrEstateUnderMinisterActOrProgram"),
+        _F("deductedAndRetainedInPrescribedManner"),
+    ),
+    "OGR-37-2.2": _AND(
+        _F("debtUnrecovered"),
+        _OR(_F("ministerOpinesDebtorAvoidingPayment"), ("daysAfterDefaultAtLeast", 30)),
+    ),
+    "OGR-37-2.3A": _F("debtCertificateProducedToFederalCourt"),
+    "OGR-37-2.3B": _F("debtCertificateRegisteredInFederalCourt"),
+    "OGR-37-2.4": _F("debtCertificateRegisteredInFederalCourt"),
+    "OGR-37-2.6": _AND(
+        _F("courtDocumentEvidencesRegisteredDebtCertificate"),
+        _F("recordedPerProvincialLawAsJudgment"),
+    ),
+    "OGR-37-2.7": _AND(
+        _F("ministerKnowsOrSuspectsThirdPartyIndebtedToDebtor"),
+        _F("noticeServedPersonallyOrByConfirmedDelivery"),
+    ),
+    "OGR-37-2.9": _AND(
+        _F("actOrRegsProvideForPersonalService"),
+        _F("serverAffidavitStatesChargeOfRecordsAndKnowledge"),
+        _F("serverAffidavitStatesPersonalServiceOnNamedDay"),
+        _F("serverAffidavitIdentifiesTrueCopyExhibit"),
+    ),
+    "OGR-37-4": _AND(
+        _OR(_F("receivedUnentitledBenefitPayment"), _F("receivedExcessBenefitPayment")),
+        _OR(
+            _F("remissionUncollectibleForeseeableFuture"),
+            _F("remissionCollectionCostsEqualOrExceed"),
+            _F("remissionUndueHardship"),
+            _F("remissionErroneousAdviceOrAdminError"),
+        ),
+        _NOT(_F("convictedOfOasOrCriminalCodeOffenceForBenefit")),
+    ),
+    "OGR-38-1": _AND(_F("officerAuthorizedByMinisterForOaths"), _F("actingInCourseOfEmployment")),
+    "OGR-39-1": _AND(_F("provinceProvidesSimilarOrSupplementalBenefits"), _F("approvedByGovernorInCouncil")),
+    "OGR-40-1": _AND(_F("foreignCountryLawProvidesOldAgeOrOtherBenefits"), _F("approvedByGovernorInCouncil")),
+    "OGR-42-2": _AND(
+        _F("orderLaidBeforeParliamentUnderS42_1"),
+        ("sittingDaysAfterTablingAtLeast", 30),
+        _NOT(_AND(
+            ("revocationMotionFiledBeforeSittingDay", 20),
+            _F("revocationMotionFiledWithSpeaker"),
+            _OR(
+                _AND(_F("motionForHouseOfCommons"), ("commonsSignatoriesAtLeast", 50)),
+                _AND(_F("motionForSenate"), ("senateSignatoriesAtLeast", 20)),
+            ),
+        )),
+    ),
+    "OGR-42-3": _AND(
+        _F("revocationMotionFiledUnderS42_2"),
+        _F("consideredPerHouseRules"),
+        _NOT(_F("likeMotionEarlierTakenUpInOtherHouse")),
+    ),
+    "OGR-42-4": _AND(
+        _F("motionTakenUpUnderS42_3"),
+        _OR(_F("debateConcluded"), _F("debateReachedFifthHour")),
+    ),
+    "OGR-42-5": _F("motionUnderS42_3Adopted"),
+    "OGR-42-6": _F("concurrenceRequestReceivedUnderS42_5"),
+    "OGR-42-7": _AND(
+        _F("motionTakenUpUnderS42_3"),
+        _F("revocationMotionAdoptedByIntroducingHouse"),
+        _F("revocationMotionConcurredInByOtherHouse"),
+    ),
+    "OGR-42-8": _AND(
+        _F("motionTakenUpUnderS42_3"),
+        _OR(
+            _F("revocationMotionRejectedByIntroducingHouse"),
+            _AND(_F("revocationMotionAdoptedByIntroducingHouse"), _F("concurrenceRefusedByOtherHouse")),
+        ),
+    ),
+    "OGR-43": _F("eachHouseEnactedNegativeResolutionRules"),
+    "OGR-44-1": _OR(
+        _F("knowinglyMadeFalseOrMisleadingStatement"),
+        _F("madeStatementFalseByNonDisclosure"),
+        _F("obtainedBenefitByFalsePretences"),
+        _AND(
+            _F("isChequePayee"),
+            _F("negotiatesOrAttemptsToNegotiateCheque"),
+            _NOT(_F("entitledToCheque")),
+        ),
+    ),
+    "OGR-44-3A": ("yearsSinceMinisterAwareAtMost", 5),
+    "OGR-44-3B": ("yearsSinceMinisterAwareAbove", 5),
+    "OGR-44-4": _F("penaltyImposedUnderS44_1ForActOrOmission"),
+    "OGR-44.1-1": _AND(
+        _F("ministerAwareOfFactsEstablishingViolation"),
+        _OR(
+            _F("penaltyAct_a_falseStatement"),
+            _F("penaltyAct_a1_failCorrectInaccuracy"),
+            _F("penaltyAct_b_nonDisclosure"),
+            _F("penaltyAct_c_failDeclareIncome"),
+            _F("penaltyAct_d_unreturnedUnentitledOrExcess"),
+            _F("penaltyAct_e_participatedOrAcquiesced"),
+        ),
+    ),
+    "OGR-44.1-2": ("penaltyCentsAtMost", 1000000),
+    "OGR-44.1-3": _OR(
+        _F("prosecutionInitiatedForActOrOmission"),
+        ("yearsSinceMinisterAwareAbove", 5),
+    ),
+    "OGR-44.1-4": _OR(
+        _F("penaltyRescindNewFacts"),
+        _F("penaltyRescindMaterialMistakeOrUnknownFact"),
+        _F("penaltyRescindUncollectibleForeseeableFuture"),
+        _F("penaltyRescindUndueHardship"),
+    ),
+    "OGR-44.2-2": _AND(_F("atReasonableTime"), _F("forActAdministrationOrEnforcementPurpose")),
+    "OGR-44.2-3": _AND(
+        _F("premisesIsDwellingHouse"),
+        _NOT(_F("occupantConsentedToEntry")),
+        _NOT(_F("hasDwellingHouseWarrantUnderS44_2_4")),
+    ),
+    "OGR-44.2-4": _AND(
+        _F("ministerExParteApplicationOnOath"),
+        _F("reasonableGroundsDwellingIsS44_2_2Place"),
+        _F("dwellingEntryNecessaryForAct"),
+        _F("entryRefusedOrReasonableGroundsWillBeRefused"),
+    ),
+    "OGR-44.2-5": _AND(
+        _NOT(_F("dwellingEntryNecessaryForAct")),
+        _F("documentAccessRefusedOrExpectedRefused"),
+    ),
+    "OGR-44.2-6": _AND(
+        _F("forActAdministrationOrEnforcementPurpose"),
+        _F("noticeServedPersonallyOrByConfirmedDelivery"),
+        _F("noticeStipulatesReasonableTime"),
+    ),
+    "OGR-44.2-7": _AND(
+        _F("s44_2_6RequirementOnThirdPartyForUnnamedPersons"),
+        _NOT(_F("hasJudicialAuthorizationUnderS44_2_8")),
+    ),
+    "OGR-44.2-8": _AND(
+        _F("ministerExParteApplicationOnOath"),
+        _F("unnamedPersonOrGroupAscertainable"),
+        _F("requirementToVerifyActCompliance"),
+    ),
+    "OGR-44.2-9": _F("hasJudicialAuthorizationUnderS44_2_8"),
+    "OGR-44.2-10": _AND(
+        _F("hasJudicialAuthorizationUnderS44_2_8"),
+        _F("noticeServedUnderS44_2_6"),
+        ("daysAfterNoticeServiceAtMost", 15),
+    ),
+    "OGR-44.2-11": _F("hearingReviewApplicationUnderS44_2_10"),
+    "OGR-44.2-12A": _F("documentInspectedExaminedOrProvidedUnderS44_2"),
+    "OGR-44.2-12B": _F("certifiedCopyMadeUnderS44_2_12"),
+    "OGR-47": _OR(
+        _AND(_F("parliamentInSession"), _F("afterFiscalYearTermination")),
+        _AND(_NOT(_F("parliamentInSession")), _F("afterNextSessionCommencement")),
+    ),
+}
+
+
+def render_ogr_cond(node):
+    op = node[0]
+    if op == "hasFact":
+        return f".hasFact .{node[1]}"
+    if op == "deductionWithinOffsetCap":
+        return ".deductionWithinOffsetCap"
+    if op in (
+        "cohabitationMonthsAtLeast", "monthsBeforeDeemedAppAbove",
+        "daysAfterWrittenNoticeAtMost", "incapacityPeriodDaysBelow",
+        "dateOnOrAfter", "daysAfterDefaultAtLeast",
+        "sittingDaysAfterTablingAtLeast", "revocationMotionFiledBeforeSittingDay",
+        "commonsSignatoriesAtLeast", "senateSignatoriesAtLeast",
+        "yearsSinceMinisterAwareAtMost", "yearsSinceMinisterAwareAbove",
+        "penaltyCentsAtMost", "daysAfterNoticeServiceAtMost",
+    ):
+        return f".{op} {node[1]}"
+    if op == "not":
+        return f".not ({render_ogr_cond(node[1])})"
+    if op in ("and", "or"):
+        return f".{op} ({render_ogr_cond(node[1])}) ({render_ogr_cond(node[2])})"
+    raise ValueError(f"unknown ogrCond op: {op}")
+
+
+def ogr_cond_to_json(node):
+    op = node[0]
+    if op == "hasFact":
+        return {"op": "hasFact", "fact": node[1]}
+    if op == "deductionWithinOffsetCap":
+        return {"op": "deductionWithinOffsetCap"}
+    if op == "not":
+        return {"op": "not", "arg": ogr_cond_to_json(node[1])}
+    if op in ("and", "or"):
+        return {"op": op, "left": ogr_cond_to_json(node[1]), "right": ogr_cond_to_json(node[2])}
+    return {"op": op, "value": node[1]}
+
+
+def _fmt_ogr_case(**kwargs):
+    parts = []
+    field_order = [
+        "cohabitationMonths", "monthsBeforeDeemedApp", "daysAfterWrittenNotice",
+        "incapacityPeriodDays", "yyyymmdd", "deductionCents", "offsetBaseCents",
+        "daysAfterDefault", "sittingDaysAfterTabling", "revocationMotionSittingDay",
+        "commonsMotionSignatories", "senateMotionSignatories",
+        "yearsSinceMinisterAware", "penaltyCents", "daysAfterNoticeService",
+    ]
+    for k in field_order:
+        if k in kwargs:
+            parts.append(f"{k} := {kwargs[k]}")
+    facts = kwargs.get("facts")
+    if facts is not None:
+        fs = ", ".join(f".{x}" for x in facts)
+        parts.append(f"facts := [{fs}]")
+    if not parts:
+        return "{}"
+    return "{ " + ", ".join(parts) + " }"
+
+
+def build_ogr_theorems():
+    thms = []
+    def add(suffix, rid, case_str, expected):
+        thms.append((f"cond_ogr_{suffix}", lean_name(rid), case_str, "true" if expected else "false"))
+
+    # OGR-2-COMMON-LAW-PARTNER
+    add("2_clp_12mo_applies", "OGR-2-COMMON-LAW-PARTNER", _fmt_ogr_case(cohabitationMonths=12, facts=["cohabitingInConjugalRelationship"]), True)
+    add("2_clp_11mo_fails", "OGR-2-COMMON-LAW-PARTNER", _fmt_ogr_case(cohabitationMonths=11, facts=["cohabitingInConjugalRelationship"]), False)
+    add("2_clp_not_cohabiting_fails", "OGR-2-COMMON-LAW-PARTNER", _fmt_ogr_case(cohabitationMonths=24, facts=[]), False)
+
+    # OGR-2-SURVIVOR
+    add("2_survivor_applies", "OGR-2-SURVIVOR", _fmt_ogr_case(facts=["spouseOrCommonLawPartnerDied"]), True)
+    add("2_survivor_no_death_fails", "OGR-2-SURVIVOR", _fmt_ogr_case(facts=[]), False)
+    add("2_survivor_remarried_fails", "OGR-2-SURVIVOR", _fmt_ogr_case(facts=["spouseOrCommonLawPartnerDied", "becameSpouseOrPartnerOfAnotherAfterDeath"]), False)
+
+    # OGR-26.1A & 26.1B
+    add("26_1a_waived_applies", "OGR-26.1A", _fmt_ogr_case(facts=["applicationRequirementWaivedByMinister"]), True)
+    add("26_1a_not_waived_fails", "OGR-26.1A", _fmt_ogr_case(facts=[]), False)
+
+    add("26_1b_12mo_prior_applies", "OGR-26.1B", _fmt_ogr_case(monthsBeforeDeemedApp=12, facts=["applicationRequirementWaivedByMinister"]), True)
+    add("26_1b_11mo_prior_fails", "OGR-26.1B", _fmt_ogr_case(monthsBeforeDeemedApp=11, facts=["applicationRequirementWaivedByMinister"]), False)
+    add("26_1b_not_waived_fails", "OGR-26.1B", _fmt_ogr_case(monthsBeforeDeemedApp=18, facts=[]), False)
+
+    # OGR-27
+    add("27_cpi_adjusted_applies", "OGR-27", _fmt_ogr_case(facts=["cpiAdjustedToNewTimeOrContentBasis"]), True)
+    add("27_cpi_unchanged_fails", "OGR-27", _fmt_ogr_case(facts=[]), False)
+
+    # OGR-27.1-1
+    add("27_1_1_within_90d_applies", "OGR-27.1-1", _fmt_ogr_case(daysAfterWrittenNotice=90, facts=["dissatisfiedWithBenefitDecisionOrAmount", "requestInPrescribedFormAndManner"]), True)
+    add("27_1_1_extended_period_applies", "OGR-27.1-1", _fmt_ogr_case(daysAfterWrittenNotice=120, facts=["dissatisfiedWithBenefitDecisionOrAmount", "requestInPrescribedFormAndManner", "withinMinisterAllowedLongerPeriod"]), True)
+    add("27_1_1_91d_no_extension_fails", "OGR-27.1-1", _fmt_ogr_case(daysAfterWrittenNotice=91, facts=["dissatisfiedWithBenefitDecisionOrAmount", "requestInPrescribedFormAndManner"]), False)
+    add("27_1_1_not_dissatisfied_fails", "OGR-27.1-1", _fmt_ogr_case(daysAfterWrittenNotice=10, facts=["requestInPrescribedFormAndManner"]), False)
+    add("27_1_1_bad_form_fails", "OGR-27.1-1", _fmt_ogr_case(daysAfterWrittenNotice=10, facts=["dissatisfiedWithBenefitDecisionOrAmount"]), False)
+
+    # OGR-27.1-1.1
+    add("27_1_1_1_within_90d_applies", "OGR-27.1-1.1", _fmt_ogr_case(daysAfterWrittenNotice=90, facts=["penaltyAssessedUnderS44_1", "dissatisfiedWithPenaltyDecisionOrAmount", "requestInPrescribedFormAndManner"]), True)
+    add("27_1_1_1_extended_applies", "OGR-27.1-1.1", _fmt_ogr_case(daysAfterWrittenNotice=150, facts=["penaltyAssessedUnderS44_1", "dissatisfiedWithPenaltyDecisionOrAmount", "requestInPrescribedFormAndManner", "withinMinisterAllowedLongerPeriod"]), True)
+    add("27_1_1_1_91d_no_extension_fails", "OGR-27.1-1.1", _fmt_ogr_case(daysAfterWrittenNotice=91, facts=["penaltyAssessedUnderS44_1", "dissatisfiedWithPenaltyDecisionOrAmount", "requestInPrescribedFormAndManner"]), False)
+    add("27_1_1_1_no_penalty_fails", "OGR-27.1-1.1", _fmt_ogr_case(daysAfterWrittenNotice=10, facts=["dissatisfiedWithPenaltyDecisionOrAmount", "requestInPrescribedFormAndManner"]), False)
+    add("27_1_1_1_not_dissatisfied_fails", "OGR-27.1-1.1", _fmt_ogr_case(daysAfterWrittenNotice=10, facts=["penaltyAssessedUnderS44_1", "requestInPrescribedFormAndManner"]), False)
+    add("27_1_1_1_bad_form_fails", "OGR-27.1-1.1", _fmt_ogr_case(daysAfterWrittenNotice=10, facts=["penaltyAssessedUnderS44_1", "dissatisfiedWithPenaltyDecisionOrAmount"]), False)
+
+    # OGR-27.1-2, 28-1
+    add("27_1_2_received_applies", "OGR-27.1-2", _fmt_ogr_case(facts=["reconsiderationRequestReceivedUnderS27_1"]), True)
+    add("27_1_2_not_received_fails", "OGR-27.1-2", _fmt_ogr_case(facts=[]), False)
+
+    add("28_1_dissatisfied_applies", "OGR-28-1", _fmt_ogr_case(facts=["dissatisfiedWithMinisterS27_1Decision"]), True)
+    add("28_1_satisfied_fails", "OGR-28-1", _fmt_ogr_case(facts=[]), False)
+
+    # OGR-28-2A, 28-2B, 28-3
+    add("28_2a_applies", "OGR-28-2A", _fmt_ogr_case(facts=["sstAppealGroundChallengesIncomeDecision", "referralProceedsPerRegulations"]), True)
+    add("28_2a_no_income_ground_fails", "OGR-28-2A", _fmt_ogr_case(facts=["referralProceedsPerRegulations"]), False)
+    add("28_2a_not_per_regs_fails", "OGR-28-2A", _fmt_ogr_case(facts=["sstAppealGroundChallengesIncomeDecision"]), False)
+
+    add("28_2b_decided_applies", "OGR-28-2B", _fmt_ogr_case(facts=["incomeGroundReferredAndDecidedByTaxCourt"]), True)
+    add("28_2b_not_decided_fails", "OGR-28-2B", _fmt_ogr_case(facts=[]), False)
+
+    add("28_3_jr_period_applies", "OGR-28-3", _fmt_ogr_case(facts=["sstMadeDecisionRespectingBenefit", "withinFederalCourtsJrPeriod"]), True)
+    add("28_3_crown_jr_pending_applies", "OGR-28-3", _fmt_ogr_case(facts=["sstMadeDecisionRespectingBenefit", "crownJrProceedingsPending"]), True)
+    add("28_3_no_sst_decision_fails", "OGR-28-3", _fmt_ogr_case(facts=["withinFederalCourtsJrPeriod", "crownJrProceedingsPending"]), False)
+    add("28_3_jr_complete_fails", "OGR-28-3", _fmt_ogr_case(facts=["sstMadeDecisionRespectingBenefit"]), False)
+
+    # OGR-28.1-1, 28.1-2, 28.1-4
+    add("28_1_1_applies", "OGR-28.1-1", _fmt_ogr_case(facts=["applicationMadeOnBehalfOfPerson", "ministerSatisfiedIncapableOnActualAppDay"]), True)
+    add("28_1_1_not_on_behalf_fails", "OGR-28.1-1", _fmt_ogr_case(facts=["ministerSatisfiedIncapableOnActualAppDay"]), False)
+    add("28_1_1_not_incapable_fails", "OGR-28.1-1", _fmt_ogr_case(facts=["applicationMadeOnBehalfOfPerson"]), False)
+
+    base_28_1_2 = [
+        "applicationMadeByOrOnBehalfOfPerson",
+        "ministerSatisfiedOnEvidenceOfPriorIncapacity",
+        "incapableBeforeActualAppDay",
+        "ceasedToBeIncapableBeforeActualAppDay",
+    ]
+    add("28_1_2_subpara_i_applies", "OGR-28.1-2", _fmt_ogr_case(facts=base_28_1_2 + ["appliedWithinCappedIncapacityPeriod"]), True)
+    add("28_1_2_subpara_ii_29d_applies", "OGR-28.1-2", _fmt_ogr_case(incapacityPeriodDays=29, facts=base_28_1_2 + ["appliedWithinOneMonthAfterCessationMonth"]), True)
+    add("28_1_2_subpara_ii_1d_applies", "OGR-28.1-2", _fmt_ogr_case(incapacityPeriodDays=1, facts=base_28_1_2 + ["appliedWithinOneMonthAfterCessationMonth"]), True)
+    add("28_1_2_subpara_ii_0d_fails", "OGR-28.1-2", _fmt_ogr_case(incapacityPeriodDays=0, facts=base_28_1_2 + ["appliedWithinOneMonthAfterCessationMonth"]), False)
+    add("28_1_2_subpara_ii_30d_fails", "OGR-28.1-2", _fmt_ogr_case(incapacityPeriodDays=30, facts=base_28_1_2 + ["appliedWithinOneMonthAfterCessationMonth"]), False)
+    add("28_1_2_subpara_ii_late_month_fails", "OGR-28.1-2", _fmt_ogr_case(incapacityPeriodDays=15, facts=base_28_1_2), False)
+    add("28_1_2_no_app_fails", "OGR-28.1-2", _fmt_ogr_case(facts=base_28_1_2[1:] + ["appliedWithinCappedIncapacityPeriod"]), False)
+    add("28_1_2_not_satisfied_fails", "OGR-28.1-2", _fmt_ogr_case(facts=[base_28_1_2[0], base_28_1_2[2], base_28_1_2[3], "appliedWithinCappedIncapacityPeriod"]), False)
+    add("28_1_2_not_incapable_before_fails", "OGR-28.1-2", _fmt_ogr_case(facts=[base_28_1_2[0], base_28_1_2[1], base_28_1_2[3], "appliedWithinCappedIncapacityPeriod"]), False)
+    add("28_1_2_not_ceased_fails", "OGR-28.1-2", _fmt_ogr_case(facts=[base_28_1_2[0], base_28_1_2[1], base_28_1_2[2], "appliedWithinCappedIncapacityPeriod"]), False)
+
+    add("28_1_4_on_19950101_applies", "OGR-28.1-4", _fmt_ogr_case(yyyymmdd=19950101), True)
+    add("28_1_4_before_19950101_fails", "OGR-28.1-4", _fmt_ogr_case(yyyymmdd=19941231), False)
+
+    # OGR-29-1, 29-2, 30-1
+    add("29_1_applies", "OGR-29-1", _fmt_ogr_case(facts=["deceasedWouldHaveBeenEntitledToPensionBeforeDeath", "appliedWithinOneYearAfterDeath"]), True)
+    add("29_1_not_entitled_fails", "OGR-29-1", _fmt_ogr_case(facts=["appliedWithinOneYearAfterDeath"]), False)
+    add("29_1_after_1y_fails", "OGR-29-1", _fmt_ogr_case(facts=["deceasedWouldHaveBeenEntitledToPensionBeforeDeath"]), False)
+
+    add("29_2_applies", "OGR-29-2", _fmt_ogr_case(facts=["applicationMadeUnderS29_1"]), True)
+    add("29_2_no_app_fails", "OGR-29-2", _fmt_ogr_case(facts=[]), False)
+
+    add("30_1_applies", "OGR-30-1", _fmt_ogr_case(facts=["personDiedAndSurvivorEntitledToAllowanceOnJointApp", "appliedWithinOneYearAfterDeath"]), True)
+    add("30_1_not_entitled_fails", "OGR-30-1", _fmt_ogr_case(facts=["appliedWithinOneYearAfterDeath"]), False)
+    add("30_1_after_1y_fails", "OGR-30-1", _fmt_ogr_case(facts=["personDiedAndSurvivorEntitledToAllowanceOnJointApp"]), False)
+
+    # OGR-31-1, 31-2, 31-3, 32, 33.1
+    add("31_1_applies", "OGR-31-1", _fmt_ogr_case(facts=["disappearedRaisingPresumptionOfDeathBeyondReasonableDoubt"]), True)
+    add("31_1_no_presumption_fails", "OGR-31-1", _fmt_ogr_case(facts=[]), False)
+
+    add("31_2_applies", "OGR-31-2", _fmt_ogr_case(facts=["presumptionOfDeathCertIssuedUnderS31_1", "ministerSatisfiedNewEvidenceShowsDifferentDeathDate"]), True)
+    add("31_2_no_cert_fails", "OGR-31-2", _fmt_ogr_case(facts=["ministerSatisfiedNewEvidenceShowsDifferentDeathDate"]), False)
+    add("31_2_no_new_date_fails", "OGR-31-2", _fmt_ogr_case(facts=["presumptionOfDeathCertIssuedUnderS31_1"]), False)
+
+    add("31_3_applies", "OGR-31-3", _fmt_ogr_case(facts=["presumptionOfDeathCertIssuedUnderS31", "ministerSatisfiedNewEvidenceShowsPersonAlive"]), True)
+    add("31_3_no_cert_fails", "OGR-31-3", _fmt_ogr_case(facts=["ministerSatisfiedNewEvidenceShowsPersonAlive"]), False)
+    add("31_3_not_alive_fails", "OGR-31-3", _fmt_ogr_case(facts=["presumptionOfDeathCertIssuedUnderS31"]), False)
+
+    add("32_applies", "OGR-32", _fmt_ogr_case(facts=["ministerSatisfiedDeniedBenefitDueToErroneousAdviceOrAdminError"]), True)
+    add("32_no_error_fails", "OGR-32", _fmt_ogr_case(facts=[]), False)
+
+    add("33_1_applies", "OGR-33.1", _fmt_ogr_case(facts=["informationNecessaryForActAdministration"]), True)
+    add("33_1_not_necessary_fails", "OGR-33.1", _fmt_ogr_case(facts=[]), False)
+
+    # OGR-36-2 & 36-3
+    f_36_2 = ["provincialOrMunicipalAuthorityPaidAdvanceOrWelfare", "wouldNotHaveBeenPaidIfOasPaid", "oasBenefitSubsequentlyPayableForPeriod", "deductionPerPrescribedTerms"]
+    add("36_2_at_cap_applies", "OGR-36-2", _fmt_ogr_case(deductionCents=50000, offsetBaseCents=50000, facts=f_36_2), True)
+    add("36_2_exceeds_cap_fails", "OGR-36-2", _fmt_ogr_case(deductionCents=50001, offsetBaseCents=50000, facts=f_36_2), False)
+    add("36_2_zero_base_fails", "OGR-36-2", _fmt_ogr_case(deductionCents=0, offsetBaseCents=0, facts=f_36_2), False)
+    for i, nm in enumerate(["no_authority_paid", "would_have_been_paid", "oas_not_payable", "not_prescribed_terms"]):
+        add(f"36_2_{nm}_fails", "OGR-36-2", _fmt_ogr_case(deductionCents=50000, offsetBaseCents=50000, facts=[x for j, x in enumerate(f_36_2) if j != i]), False)
+
+    f_36_3 = ["dvaBenefitReceivedAfterS36_3InForce", "wouldNotHaveBeenPaidIfOasPaid", "oasBenefitSubsequentlyPayableForPeriod", "consentedInWritingOnOrBeforeDvaReceipt"]
+    add("36_3_at_cap_applies", "OGR-36-3", _fmt_ogr_case(deductionCents=80000, offsetBaseCents=80000, facts=f_36_3), True)
+    add("36_3_exceeds_cap_fails", "OGR-36-3", _fmt_ogr_case(deductionCents=80001, offsetBaseCents=80000, facts=f_36_3), False)
+    add("36_3_zero_base_fails", "OGR-36-3", _fmt_ogr_case(deductionCents=0, offsetBaseCents=0, facts=f_36_3), False)
+    for i, nm in enumerate(["no_dva_benefit", "would_have_been_paid", "oas_not_payable", "no_written_consent"]):
+        add(f"36_3_{nm}_fails", "OGR-36-3", _fmt_ogr_case(deductionCents=80000, offsetBaseCents=80000, facts=[x for j, x in enumerate(f_36_3) if j != i]), False)
+
+    # OGR-37-1 & 37-2
+    for tag, rid in [("37_1", "OGR-37-1"), ("37_2", "OGR-37-2")]:
+        add(f"{tag}_unentitled_applies", rid, _fmt_ogr_case(facts=["receivedUnentitledBenefitPayment"]), True)
+        add(f"{tag}_excess_applies", rid, _fmt_ogr_case(facts=["receivedExcessBenefitPayment"]), True)
+        add(f"{tag}_entitled_fails", rid, _fmt_ogr_case(facts=[]), False)
+
+    # OGR-37-2.1, 37-2.2, 37-2.3A, 37-2.3B, 37-2.4, 37-2.6, 37-2.7, 37-2.9
+    add("37_2_1_applies", "OGR-37-2.1", _fmt_ogr_case(facts=["amountPayableToDebtorOrEstateUnderMinisterActOrProgram", "deductedAndRetainedInPrescribedManner"]), True)
+    add("37_2_1_no_payable_fails", "OGR-37-2.1", _fmt_ogr_case(facts=["deductedAndRetainedInPrescribedManner"]), False)
+    add("37_2_1_not_prescribed_fails", "OGR-37-2.1", _fmt_ogr_case(facts=["amountPayableToDebtorOrEstateUnderMinisterActOrProgram"]), False)
+
+    add("37_2_2_avoiding_applies", "OGR-37-2.2", _fmt_ogr_case(daysAfterDefault=0, facts=["debtUnrecovered", "ministerOpinesDebtorAvoidingPayment"]), True)
+    add("37_2_2_30d_default_applies", "OGR-37-2.2", _fmt_ogr_case(daysAfterDefault=30, facts=["debtUnrecovered"]), True)
+    add("37_2_2_29d_no_avoidance_fails", "OGR-37-2.2", _fmt_ogr_case(daysAfterDefault=29, facts=["debtUnrecovered"]), False)
+    add("37_2_2_recovered_fails", "OGR-37-2.2", _fmt_ogr_case(daysAfterDefault=60, facts=["ministerOpinesDebtorAvoidingPayment"]), False)
+
+    add("37_2_3a_produced_applies", "OGR-37-2.3A", _fmt_ogr_case(facts=["debtCertificateProducedToFederalCourt"]), True)
+    add("37_2_3a_not_produced_fails", "OGR-37-2.3A", _fmt_ogr_case(facts=[]), False)
+
+    add("37_2_3b_registered_applies", "OGR-37-2.3B", _fmt_ogr_case(facts=["debtCertificateRegisteredInFederalCourt"]), True)
+    add("37_2_3b_not_registered_fails", "OGR-37-2.3B", _fmt_ogr_case(facts=[]), False)
+
+    add("37_2_4_registered_applies", "OGR-37-2.4", _fmt_ogr_case(facts=["debtCertificateRegisteredInFederalCourt"]), True)
+    add("37_2_4_not_registered_fails", "OGR-37-2.4", _fmt_ogr_case(facts=[]), False)
+
+    add("37_2_6_applies", "OGR-37-2.6", _fmt_ogr_case(facts=["courtDocumentEvidencesRegisteredDebtCertificate", "recordedPerProvincialLawAsJudgment"]), True)
+    add("37_2_6_no_doc_fails", "OGR-37-2.6", _fmt_ogr_case(facts=["recordedPerProvincialLawAsJudgment"]), False)
+    add("37_2_6_not_recorded_fails", "OGR-37-2.6", _fmt_ogr_case(facts=["courtDocumentEvidencesRegisteredDebtCertificate"]), False)
+
+    add("37_2_7_applies", "OGR-37-2.7", _fmt_ogr_case(facts=["ministerKnowsOrSuspectsThirdPartyIndebtedToDebtor", "noticeServedPersonallyOrByConfirmedDelivery"]), True)
+    add("37_2_7_no_suspicion_fails", "OGR-37-2.7", _fmt_ogr_case(facts=["noticeServedPersonallyOrByConfirmedDelivery"]), False)
+    add("37_2_7_not_served_fails", "OGR-37-2.7", _fmt_ogr_case(facts=["ministerKnowsOrSuspectsThirdPartyIndebtedToDebtor"]), False)
+
+    f_37_2_9 = [
+        "actOrRegsProvideForPersonalService",
+        "serverAffidavitStatesChargeOfRecordsAndKnowledge",
+        "serverAffidavitStatesPersonalServiceOnNamedDay",
+        "serverAffidavitIdentifiesTrueCopyExhibit",
+    ]
+    add("37_2_9_applies", "OGR-37-2.9", _fmt_ogr_case(facts=f_37_2_9), True)
+    for i, nm in enumerate(["no_service_provision", "no_records_knowledge", "no_named_day", "no_exhibit"]):
+        add(f"37_2_9_{nm}_fails", "OGR-37-2.9", _fmt_ogr_case(facts=[x for j, x in enumerate(f_37_2_9) if j != i]), False)
+
+    # OGR-37-4
+    add("37_4_unentitled_uncollectible_applies", "OGR-37-4", _fmt_ogr_case(facts=["receivedUnentitledBenefitPayment", "remissionUncollectibleForeseeableFuture"]), True)
+    add("37_4_excess_costs_applies", "OGR-37-4", _fmt_ogr_case(facts=["receivedExcessBenefitPayment", "remissionCollectionCostsEqualOrExceed"]), True)
+    add("37_4_hardship_applies", "OGR-37-4", _fmt_ogr_case(facts=["receivedUnentitledBenefitPayment", "remissionUndueHardship"]), True)
+    add("37_4_admin_error_applies", "OGR-37-4", _fmt_ogr_case(facts=["receivedExcessBenefitPayment", "remissionErroneousAdviceOrAdminError"]), True)
+    add("37_4_no_overpayment_fails", "OGR-37-4", _fmt_ogr_case(facts=["remissionUndueHardship"]), False)
+    add("37_4_no_ground_fails", "OGR-37-4", _fmt_ogr_case(facts=["receivedUnentitledBenefitPayment"]), False)
+    add("37_4_excess_no_ground_fails", "OGR-37-4", _fmt_ogr_case(facts=["receivedExcessBenefitPayment"]), False)
+    add("37_4_convicted_fails", "OGR-37-4", _fmt_ogr_case(facts=["receivedUnentitledBenefitPayment", "remissionUndueHardship", "convictedOfOasOrCriminalCodeOffenceForBenefit"]), False)
+
+    # OGR-38-1, 39-1, 40-1
+    add("38_1_applies", "OGR-38-1", _fmt_ogr_case(facts=["officerAuthorizedByMinisterForOaths", "actingInCourseOfEmployment"]), True)
+    add("38_1_not_authorized_fails", "OGR-38-1", _fmt_ogr_case(facts=["actingInCourseOfEmployment"]), False)
+    add("38_1_outside_employment_fails", "OGR-38-1", _fmt_ogr_case(facts=["officerAuthorizedByMinisterForOaths"]), False)
+
+    add("39_1_applies", "OGR-39-1", _fmt_ogr_case(facts=["provinceProvidesSimilarOrSupplementalBenefits", "approvedByGovernorInCouncil"]), True)
+    add("39_1_no_prov_benefit_fails", "OGR-39-1", _fmt_ogr_case(facts=["approvedByGovernorInCouncil"]), False)
+    add("39_1_no_gic_approval_fails", "OGR-39-1", _fmt_ogr_case(facts=["provinceProvidesSimilarOrSupplementalBenefits"]), False)
+
+    add("40_1_applies", "OGR-40-1", _fmt_ogr_case(facts=["foreignCountryLawProvidesOldAgeOrOtherBenefits", "approvedByGovernorInCouncil"]), True)
+    add("40_1_no_foreign_law_fails", "OGR-40-1", _fmt_ogr_case(facts=["approvedByGovernorInCouncil"]), False)
+    add("40_1_no_gic_approval_fails", "OGR-40-1", _fmt_ogr_case(facts=["foreignCountryLawProvidesOldAgeOrOtherBenefits"]), False)
+
+    # OGR-42-2 (tabled, >=30 sitting days, NOT (1<=motionDay<20 ∧ filedWithSpeaker ∧ ((commons ∧ >=50) ∨ (senate ∧ >=20))))
+    add("42_2_30th_day_no_motion_applies", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, facts=["orderLaidBeforeParliamentUnderS42_1"]), True)
+    add("42_2_not_tabled_fails", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, facts=[]), False)
+    add("42_2_29th_day_fails", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=29, facts=["orderLaidBeforeParliamentUnderS42_1"]), False)
+    add("42_2_commons_50_day19_blocks", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=19, commonsMotionSignatories=50, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker", "motionForHouseOfCommons"]), False)
+    add("42_2_commons_50_day1_blocks", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=1, commonsMotionSignatories=50, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker", "motionForHouseOfCommons"]), False)
+    add("42_2_commons_50_day0_not_blocked", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=0, commonsMotionSignatories=50, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker", "motionForHouseOfCommons"]), True)
+    add("42_2_commons_50_day20_not_blocked", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=20, commonsMotionSignatories=50, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker", "motionForHouseOfCommons"]), True)
+    add("42_2_commons_49_not_blocked", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=10, commonsMotionSignatories=49, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker", "motionForHouseOfCommons"]), True)
+    add("42_2_commons_not_filed_with_speaker_applies", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=10, commonsMotionSignatories=50, facts=["orderLaidBeforeParliamentUnderS42_1", "motionForHouseOfCommons"]), True)
+    add("42_2_commons_wrong_house_applies", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=10, commonsMotionSignatories=50, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker"]), True)
+    add("42_2_senate_20_day19_blocks", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=19, senateMotionSignatories=20, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker", "motionForSenate"]), False)
+    add("42_2_senate_19_not_blocked", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=10, senateMotionSignatories=19, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker", "motionForSenate"]), True)
+    add("42_2_senate_wrong_house_applies", "OGR-42-2", _fmt_ogr_case(sittingDaysAfterTabling=30, revocationMotionSittingDay=10, senateMotionSignatories=20, facts=["orderLaidBeforeParliamentUnderS42_1", "revocationMotionFiledWithSpeaker"]), True)
+
+    # OGR-42-3, 42-4, 42-5, 42-6, 42-7, 42-8, 43
+    add("42_3_applies", "OGR-42-3", _fmt_ogr_case(facts=["revocationMotionFiledUnderS42_2", "consideredPerHouseRules"]), True)
+    add("42_3_not_filed_fails", "OGR-42-3", _fmt_ogr_case(facts=["consideredPerHouseRules"]), False)
+    add("42_3_not_per_rules_fails", "OGR-42-3", _fmt_ogr_case(facts=["revocationMotionFiledUnderS42_2"]), False)
+    add("42_3_earlier_in_other_house_fails", "OGR-42-3", _fmt_ogr_case(facts=["revocationMotionFiledUnderS42_2", "consideredPerHouseRules", "likeMotionEarlierTakenUpInOtherHouse"]), False)
+
+    add("42_4_concluded_applies", "OGR-42-4", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "debateConcluded"]), True)
+    add("42_4_fifth_hour_applies", "OGR-42-4", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "debateReachedFifthHour"]), True)
+    add("42_4_not_taken_up_fails", "OGR-42-4", _fmt_ogr_case(facts=["debateConcluded", "debateReachedFifthHour"]), False)
+    add("42_4_debate_ongoing_fails", "OGR-42-4", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3"]), False)
+
+    add("42_5_adopted_applies", "OGR-42-5", _fmt_ogr_case(facts=["motionUnderS42_3Adopted"]), True)
+    add("42_5_not_adopted_fails", "OGR-42-5", _fmt_ogr_case(facts=[]), False)
+
+    add("42_6_received_applies", "OGR-42-6", _fmt_ogr_case(facts=["concurrenceRequestReceivedUnderS42_5"]), True)
+    add("42_6_not_received_fails", "OGR-42-6", _fmt_ogr_case(facts=[]), False)
+
+    add("42_7_adopted_and_concurred_applies", "OGR-42-7", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "revocationMotionAdoptedByIntroducingHouse", "revocationMotionConcurredInByOtherHouse"]), True)
+    add("42_7_not_taken_up_fails", "OGR-42-7", _fmt_ogr_case(facts=["revocationMotionAdoptedByIntroducingHouse", "revocationMotionConcurredInByOtherHouse"]), False)
+    add("42_7_not_adopted_fails", "OGR-42-7", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "revocationMotionConcurredInByOtherHouse"]), False)
+    add("42_7_not_concurred_fails", "OGR-42-7", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "revocationMotionAdoptedByIntroducingHouse"]), False)
+
+    add("42_8_rejected_applies", "OGR-42-8", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "revocationMotionRejectedByIntroducingHouse"]), True)
+    add("42_8_adopted_concurrence_refused_applies", "OGR-42-8", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "revocationMotionAdoptedByIntroducingHouse", "concurrenceRefusedByOtherHouse"]), True)
+    add("42_8_not_taken_up_fails", "OGR-42-8", _fmt_ogr_case(facts=["revocationMotionRejectedByIntroducingHouse"]), False)
+    add("42_8_pending_in_introducing_house_fails", "OGR-42-8", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3"]), False)
+    add("42_8_pending_in_other_house_fails", "OGR-42-8", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "revocationMotionAdoptedByIntroducingHouse"]), False)
+    add("42_8_refused_without_adoption_fails", "OGR-42-8", _fmt_ogr_case(facts=["motionTakenUpUnderS42_3", "concurrenceRefusedByOtherHouse"]), False)
+
+    add("43_enacted_applies", "OGR-43", _fmt_ogr_case(facts=["eachHouseEnactedNegativeResolutionRules"]), True)
+    add("43_not_enacted_fails", "OGR-43", _fmt_ogr_case(facts=[]), False)
+
+    # OGR-44-1, 44-3A, 44-3B, 44-4
+    add("44_1_false_stmt_applies", "OGR-44-1", _fmt_ogr_case(facts=["knowinglyMadeFalseOrMisleadingStatement"]), True)
+    add("44_1_non_disclosure_applies", "OGR-44-1", _fmt_ogr_case(facts=["madeStatementFalseByNonDisclosure"]), True)
+    add("44_1_false_pretences_applies", "OGR-44-1", _fmt_ogr_case(facts=["obtainedBenefitByFalsePretences"]), True)
+    add("44_1_unentitled_cheque_applies", "OGR-44-1", _fmt_ogr_case(facts=["isChequePayee", "negotiatesOrAttemptsToNegotiateCheque"]), True)
+    add("44_1_entitled_cheque_fails", "OGR-44-1", _fmt_ogr_case(facts=["isChequePayee", "negotiatesOrAttemptsToNegotiateCheque", "entitledToCheque"]), False)
+    add("44_1_not_payee_fails", "OGR-44-1", _fmt_ogr_case(facts=["negotiatesOrAttemptsToNegotiateCheque"]), False)
+    add("44_1_did_not_negotiate_fails", "OGR-44-1", _fmt_ogr_case(facts=["isChequePayee"]), False)
+
+    add("44_3a_at_5y_applies", "OGR-44-3A", _fmt_ogr_case(yearsSinceMinisterAware=5), True)
+    add("44_3a_at_6y_fails", "OGR-44-3A", _fmt_ogr_case(yearsSinceMinisterAware=6), False)
+
+    add("44_3b_at_6y_applies", "OGR-44-3B", _fmt_ogr_case(yearsSinceMinisterAware=6), True)
+    add("44_3b_at_5y_fails", "OGR-44-3B", _fmt_ogr_case(yearsSinceMinisterAware=5), False)
+
+    add("44_4_penalty_imposed_applies", "OGR-44-4", _fmt_ogr_case(facts=["penaltyImposedUnderS44_1ForActOrOmission"]), True)
+    add("44_4_no_penalty_fails", "OGR-44-4", _fmt_ogr_case(facts=[]), False)
+
+    # OGR-44.1-1, 44.1-2, 44.1-3, 44.1-4
+    for tag, fact in [
+        ("a", "penaltyAct_a_falseStatement"),
+        ("a1", "penaltyAct_a1_failCorrectInaccuracy"),
+        ("b", "penaltyAct_b_nonDisclosure"),
+        ("c", "penaltyAct_c_failDeclareIncome"),
+        ("d", "penaltyAct_d_unreturnedUnentitledOrExcess"),
+        ("e", "penaltyAct_e_participatedOrAcquiesced"),
+    ]:
+        add(f"44_1_1_para_{tag}_applies", "OGR-44.1-1", _fmt_ogr_case(facts=["ministerAwareOfFactsEstablishingViolation", fact]), True)
+    add("44_1_1_not_aware_fails", "OGR-44.1-1", _fmt_ogr_case(facts=["penaltyAct_a_falseStatement"]), False)
+    add("44_1_1_no_act_fails", "OGR-44.1-1", _fmt_ogr_case(facts=["ministerAwareOfFactsEstablishingViolation"]), False)
+
+    add("44_1_2_at_10k_applies", "OGR-44.1-2", _fmt_ogr_case(penaltyCents=1000000), True)
+    add("44_1_2_over_10k_fails", "OGR-44.1-2", _fmt_ogr_case(penaltyCents=1000001), False)
+
+    add("44_1_3_prosecution_applies", "OGR-44.1-3", _fmt_ogr_case(yearsSinceMinisterAware=2, facts=["prosecutionInitiatedForActOrOmission"]), True)
+    add("44_1_3_over_5y_applies", "OGR-44.1-3", _fmt_ogr_case(yearsSinceMinisterAware=6, facts=[]), True)
+    add("44_1_3_at_5y_no_pros_fails", "OGR-44.1-3", _fmt_ogr_case(yearsSinceMinisterAware=5, facts=[]), False)
+
+    for tag, fact in [
+        ("a_new_facts", "penaltyRescindNewFacts"),
+        ("b_mistake", "penaltyRescindMaterialMistakeOrUnknownFact"),
+        ("c_uncollectible", "penaltyRescindUncollectibleForeseeableFuture"),
+        ("d_hardship", "penaltyRescindUndueHardship"),
+    ]:
+        add(f"44_1_4_{tag}_applies", "OGR-44.1-4", _fmt_ogr_case(facts=[fact]), True)
+    add("44_1_4_no_ground_fails", "OGR-44.1-4", _fmt_ogr_case(facts=[]), False)
+
+    # OGR-44.2-2 through 44.2-12B
+    add("44_2_2_applies", "OGR-44.2-2", _fmt_ogr_case(facts=["atReasonableTime", "forActAdministrationOrEnforcementPurpose"]), True)
+    add("44_2_2_unreasonable_time_fails", "OGR-44.2-2", _fmt_ogr_case(facts=["forActAdministrationOrEnforcementPurpose"]), False)
+    add("44_2_2_wrong_purpose_fails", "OGR-44.2-2", _fmt_ogr_case(facts=["atReasonableTime"]), False)
+
+    add("44_2_3_prohibited_applies", "OGR-44.2-3", _fmt_ogr_case(facts=["premisesIsDwellingHouse"]), True)
+    add("44_2_3_not_dwelling_fails", "OGR-44.2-3", _fmt_ogr_case(facts=[]), False)
+    add("44_2_3_with_consent_fails", "OGR-44.2-3", _fmt_ogr_case(facts=["premisesIsDwellingHouse", "occupantConsentedToEntry"]), False)
+    add("44_2_3_with_warrant_fails", "OGR-44.2-3", _fmt_ogr_case(facts=["premisesIsDwellingHouse", "hasDwellingHouseWarrantUnderS44_2_4"]), False)
+
+    f_44_2_4 = [
+        "ministerExParteApplicationOnOath",
+        "reasonableGroundsDwellingIsS44_2_2Place",
+        "dwellingEntryNecessaryForAct",
+        "entryRefusedOrReasonableGroundsWillBeRefused",
+    ]
+    add("44_2_4_applies", "OGR-44.2-4", _fmt_ogr_case(facts=f_44_2_4), True)
+    for i, nm in enumerate(["no_oath", "no_s44_2_2_grounds", "not_necessary", "not_refused"]):
+        add(f"44_2_4_{nm}_fails", "OGR-44.2-4", _fmt_ogr_case(facts=[x for j, x in enumerate(f_44_2_4) if j != i]), False)
+
+    add("44_2_5_applies", "OGR-44.2-5", _fmt_ogr_case(facts=["documentAccessRefusedOrExpectedRefused"]), True)
+    add("44_2_5_entry_necessary_fails", "OGR-44.2-5", _fmt_ogr_case(facts=["dwellingEntryNecessaryForAct", "documentAccessRefusedOrExpectedRefused"]), False)
+    add("44_2_5_access_not_refused_fails", "OGR-44.2-5", _fmt_ogr_case(facts=[]), False)
+
+    f_44_2_6 = ["forActAdministrationOrEnforcementPurpose", "noticeServedPersonallyOrByConfirmedDelivery", "noticeStipulatesReasonableTime"]
+    add("44_2_6_applies", "OGR-44.2-6", _fmt_ogr_case(facts=f_44_2_6), True)
+    for i, nm in enumerate(["wrong_purpose", "not_served", "no_reasonable_time"]):
+        add(f"44_2_6_{nm}_fails", "OGR-44.2-6", _fmt_ogr_case(facts=[x for j, x in enumerate(f_44_2_6) if j != i]), False)
+
+    add("44_2_7_prohibited_applies", "OGR-44.2-7", _fmt_ogr_case(facts=["s44_2_6RequirementOnThirdPartyForUnnamedPersons"]), True)
+    add("44_2_7_not_unnamed_third_party_fails", "OGR-44.2-7", _fmt_ogr_case(facts=[]), False)
+    add("44_2_7_with_auth_fails", "OGR-44.2-7", _fmt_ogr_case(facts=["s44_2_6RequirementOnThirdPartyForUnnamedPersons", "hasJudicialAuthorizationUnderS44_2_8"]), False)
+
+    f_44_2_8 = ["ministerExParteApplicationOnOath", "unnamedPersonOrGroupAscertainable", "requirementToVerifyActCompliance"]
+    add("44_2_8_applies", "OGR-44.2-8", _fmt_ogr_case(facts=f_44_2_8), True)
+    for i, nm in enumerate(["no_oath", "not_ascertainable", "not_compliance"]):
+        add(f"44_2_8_{nm}_fails", "OGR-44.2-8", _fmt_ogr_case(facts=[x for j, x in enumerate(f_44_2_8) if j != i]), False)
+
+    add("44_2_9_applies", "OGR-44.2-9", _fmt_ogr_case(facts=["hasJudicialAuthorizationUnderS44_2_8"]), True)
+    add("44_2_9_no_auth_fails", "OGR-44.2-9", _fmt_ogr_case(facts=[]), False)
+
+    add("44_2_10_at_15d_applies", "OGR-44.2-10", _fmt_ogr_case(daysAfterNoticeService=15, facts=["hasJudicialAuthorizationUnderS44_2_8", "noticeServedUnderS44_2_6"]), True)
+    add("44_2_10_at_16d_fails", "OGR-44.2-10", _fmt_ogr_case(daysAfterNoticeService=16, facts=["hasJudicialAuthorizationUnderS44_2_8", "noticeServedUnderS44_2_6"]), False)
+    add("44_2_10_no_auth_fails", "OGR-44.2-10", _fmt_ogr_case(daysAfterNoticeService=5, facts=["noticeServedUnderS44_2_6"]), False)
+    add("44_2_10_not_served_fails", "OGR-44.2-10", _fmt_ogr_case(daysAfterNoticeService=5, facts=["hasJudicialAuthorizationUnderS44_2_8"]), False)
+
+    add("44_2_11_applies", "OGR-44.2-11", _fmt_ogr_case(facts=["hearingReviewApplicationUnderS44_2_10"]), True)
+    add("44_2_11_no_hearing_fails", "OGR-44.2-11", _fmt_ogr_case(facts=[]), False)
+
+    add("44_2_12a_applies", "OGR-44.2-12A", _fmt_ogr_case(facts=["documentInspectedExaminedOrProvidedUnderS44_2"]), True)
+    add("44_2_12a_not_under_s44_2_fails", "OGR-44.2-12A", _fmt_ogr_case(facts=[]), False)
+
+    add("44_2_12b_applies", "OGR-44.2-12B", _fmt_ogr_case(facts=["certifiedCopyMadeUnderS44_2_12"]), True)
+    add("44_2_12b_not_certified_fails", "OGR-44.2-12B", _fmt_ogr_case(facts=[]), False)
+
+    # OGR-47
+    add("47_in_session_applies", "OGR-47", _fmt_ogr_case(facts=["parliamentInSession", "afterFiscalYearTermination"]), True)
+    add("47_not_in_session_next_applies", "OGR-47", _fmt_ogr_case(facts=["afterNextSessionCommencement"]), True)
+    add("47_in_session_before_fy_end_fails", "OGR-47", _fmt_ogr_case(facts=["parliamentInSession"]), False)
+    add("47_in_session_next_session_flag_fails", "OGR-47", _fmt_ogr_case(facts=["parliamentInSession", "afterNextSessionCommencement"]), False)
+    add("47_not_in_session_only_fy_end_fails", "OGR-47", _fmt_ogr_case(facts=["afterFiscalYearTermination"]), False)
+    add("47_neither_fails", "OGR-47", _fmt_ogr_case(facts=[]), False)
+
+    return thms
+
+
 def render(rules, labels, definition_ids, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -1434,7 +2109,12 @@ def render(rules, labels, definition_ids, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        oc = OGR_COND.get(r["id"])
+        if oc is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    ogrCond := some ({render_ogr_cond(oc)}) }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -1451,6 +2131,15 @@ def render(rules, labels, definition_ids, combos, path):
         lines.append(
             f"theorem combo_edge_{i + 1} : edgeExists rules {lean_str(rid)} "
             f"{lean_str(target)} .{kind} = true := by decide")
+    lines += [
+        "",
+        "theorem all_conditional_rules_lifted :",
+        "    rules.all (fun r => r.conditions.isEmpty || r.ogrCond.isSome) = true := by decide",
+        "",
+    ]
+    for tname, rname, cstr, exp in build_ogr_theorems():
+        lines.append(f"theorem {tname} :")
+        lines.append(f"    evalRuleOgrCond {rname} {cstr} = {exp} := by decide")
     lines += ["", f"end {NAMESPACE}", ""]
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -1509,6 +2198,13 @@ def main():
         sys.exit(1)
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, COMBOS, SLICE)
+    cond_ids = {r["id"] for r in rules if r["conditions"]}
+    if set(OGR_COND.keys()) != cond_ids:
+        print("OGR_COND MISMATCH:", set(OGR_COND.keys()) ^ cond_ids)
+        sys.exit(1)
+    for r in rules:
+        if r["id"] in OGR_COND:
+            r["ogrCond"] = ogr_cond_to_json(OGR_COND[r["id"]])
     with open(EXPORT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
         f.write("\n")

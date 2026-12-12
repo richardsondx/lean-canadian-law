@@ -1454,6 +1454,278 @@ def render_expr(e):
     raise ValueError(f"unknown expr {e}")
 
 
+
+# ----------------------------------------------------------------
+# Lift: ei-regular-benefits (Claim #802, Design Plan v2 Stage 4a / Stage 7)
+# Typed EiCond AST for all 27 conditional rules in ei-regular-benefits
+# (0 conditional rules remaining as prose debt; the remaining 19 rules
+# carry conditions: [] and eiCond: none).
+# ----------------------------------------------------------------
+
+def efact(name):
+    return {"fact": name}
+
+def ehours_table():
+    return {"meetsRegionalHoursTable": True}
+
+def eviol_within(w):
+    return {"violationWithinWeeks": w}
+
+def ewait_ge(w):
+    return {"waitingPeriodWeeksAtLeast": w}
+
+def echildren_ge(n):
+    return {"dependentChildrenAtLeast": n}
+
+def eexpiry_le(w):
+    return {"weeksBeforeExpiryAtMost": w}
+
+def eand(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"and": [acc, x]}
+    return acc
+
+def eor(*args):
+    acc = args[0]
+    for x in args[1:]:
+        acc = {"or": [acc, x]}
+    return acc
+
+def enot(x):
+    return {"not": x}
+
+EI_CONDS = {
+    "EIA-7-1": eand(efact("isInsuredPerson"), efact("qualifiesUnderSection7Or7_1")),
+    "EIA-7-2": eand(efact("isInsuredPerson"), efact("hadInterruptionOfEarnings"), ehours_table()),
+    "EIA-7-6": efact("canadaUsArticleVIDeterminationRequiresOtherRights"),
+    "EIA-7.1-1": eand(efact("isInsuredPerson"), eviol_within(260)),
+    "EIA-8-2": eand(efact("qualifyingPeriodUnder8_1_a"), efact("provedNonEmploymentWeekUnder8_2_a_to_d")),
+    "EIA-9": eand(efact("isInsuredPerson"), efact("qualifiesUnderSection7Or7_1"), efact("madeInitialClaim")),
+    "EIA-10-10": efact("provedNonEntitlementUnder10_10_a_to_d"),
+    "EIA-12-1": efact("benefitPeriodEstablished"),
+    "EIA-12-2": enot(efact("isSpecialBenefitReasonUnder12_3")),
+    "EIA-13": eand(efact("benefitPeriodEstablished"), ewait_ge(1)),
+    "EIA-16-1": eand(echildren_ge(1), efact("lowIncomeFamilyCriteriaEstablished")),
+    # s. 18(1) prohibition: claimant fails to prove (a) OR (b) OR (c)
+    "EIA-18-1": enot(eor(
+        efact("provedCapableAvailableUnableToObtain"),
+        efact("provedIllnessInjuryQuarantineOtherwiseAvailable"),
+        efact("provedJuryService"),
+    )),
+    "EIA-19-1": efact("hasEarningsInWaitingPeriod"),
+    "EIA-19-2": efact("hasEarningsInNonWaitingUnemploymentWeek"),
+    "EIA-20-1": efact("notEntitledForWorkingDaysInWaitingPeriod"),
+    "EIA-25-1": efact("attendingReferredCourseOrActivity"),
+    "EIA-27-1": eand(efact("actedWithoutGoodCauseSinceInterruption"), efact("conductWithin27_1_a_to_d")),
+    "EIA-28-1": efact("disqualifiedUnderSection27"),
+    # s. 30(1) penalty: (misconduct OR voluntary leave w/o just cause) AND NOT (requalified hours OR ss. 31-33 disentitlement)
+    "EIA-30-1": eand(
+        eor(efact("lostEmploymentForMisconduct"), efact("voluntarilyLeftWithoutJustCause")),
+        enot(eor(efact("requalifiedHoursSinceLoss"), efact("disentitledUnderSections31To33"))),
+    ),
+    # s. 31 prohibition: suspended for misconduct AND NOT accumulated s. 7/7.1 hours with another employer since suspension began (para. (c))
+    "EIA-31": eand(efact("suspendedForMisconduct"), enot(efact("requalifiedHoursWithAnotherEmployerSinceSuspension"))),
+    "EIA-32-1": eand(efact("voluntarilyTookLeaveWithoutJustCause"), efact("employerAuthorizedLeaveAndAgreedResumptionDay")),
+    # s. 33(1) prohibition: (misconduct OR voluntary leave w/o just cause) within 3 weeks of set-term expiry or noticed layoff
+    "EIA-33-1": eand(
+        eor(efact("lostEmploymentForMisconduct"), efact("voluntarilyLeftWithoutJustCause")),
+        eexpiry_le(3),
+    ),
+    # s. 36(1) prohibition: labour-dispute work stoppage AND NOT (work stoppage ended (a) OR regularly engaged elsewhere in insurable employment (b))
+    "EIA-36-1": eand(efact("lostOrCannotResumeDueToLabourDispute"), enot(eor(efact("workStoppageEnded"), efact("regularlyEngagedElsewhereInInsurableEmployment")))),
+    # s. 37 prohibition: no prescribed exception AND (prison inmate OR outside Canada)
+    "EIA-37": eand(
+        enot(efact("prescribedExceptionApplies")),
+        eor(efact("isPrisonInmate"), efact("isOutsideCanada")),
+    ),
+    "EIA-48-1": eand(efact("initialClaimMadePerSection50AndRegs"), efact("provedQualificationToReceiveBenefits")),
+    "EIA-49-1": eand(efact("weeklyClaimMadePerSection50AndRegs"), efact("provedWeeklyEligibilityAndNoDisentitlement")),
+    "EIA-50-1": efact("failedSection50ConditionOrRequirement"),
+}
+
+def render_ei_cond(c):
+    if "fact" in c:
+        return f"EiCond.fact .{c['fact']}"
+    if "meetsRegionalHoursTable" in c:
+        return "EiCond.meetsRegionalHoursTable"
+    if "violationWithinWeeks" in c:
+        return f"EiCond.violationWithinWeeks {c['violationWithinWeeks']}"
+    if "waitingPeriodWeeksAtLeast" in c:
+        return f"EiCond.waitingPeriodWeeksAtLeast {c['waitingPeriodWeeksAtLeast']}"
+    if "dependentChildrenAtLeast" in c:
+        return f"EiCond.dependentChildrenAtLeast {c['dependentChildrenAtLeast']}"
+    if "weeksBeforeExpiryAtMost" in c:
+        return f"EiCond.weeksBeforeExpiryAtMost {c['weeksBeforeExpiryAtMost']}"
+    if "not" in c:
+        return f"EiCond.not ({render_ei_cond(c['not'])})"
+    if "and" in c:
+        a, b = c["and"]
+        return f"EiCond.and ({render_ei_cond(a)}) ({render_ei_cond(b)})"
+    if "or" in c:
+        a, b = c["or"]
+        return f"EiCond.or ({render_ei_cond(a)}) ({render_ei_cond(b)})"
+    raise ValueError(f"Unknown EiCond node: {c}")
+
+EI_LIFT_THEOREMS = """
+/-! ## Lifted condition checks (Lift: ei-regular-benefits #802, kernel-checked by decide) -/
+
+def eiCondHolds (r : Rule) (c : EiClaimant) : Bool :=
+  match r.eiCond with
+  | some cond => evalEiCond c cond
+  | none => false
+
+-- EIA-7-1 & EIA-7-2 (exact s. 7(2) regional unemployment rate entrance table: 700h at <=6.0% down to 420h at >13.0%)
+def ei_7_1_ok : EiClaimant := { isInsuredPerson := true, qualifiesUnderSection7Or7_1 := true }
+def ei_7_1_no : EiClaimant := { isInsuredPerson := true, qualifiesUnderSection7Or7_1 := false }
+def ei_rate60_700h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 60, insurableHoursInQualifyingPeriod := 700 }
+def ei_rate60_699h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 60, insurableHoursInQualifyingPeriod := 699 }
+def ei_rate61_665h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 61, insurableHoursInQualifyingPeriod := 665 }
+def ei_rate130_455h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 130, insurableHoursInQualifyingPeriod := 455 }
+def ei_rate131_420h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 131, insurableHoursInQualifyingPeriod := 420 }
+def ei_rate131_419h : EiClaimant := { isInsuredPerson := true, hadInterruptionOfEarnings := true, regionalRateTenths := 131, insurableHoursInQualifyingPeriod := 419 }
+theorem cond_eia_7_1_ok : eiCondHolds rule_EIA_7_1 ei_7_1_ok = true := by decide
+theorem cond_eia_7_1_no : eiCondHolds rule_EIA_7_1 ei_7_1_no = false := by decide
+theorem cond_eia_7_2_rate60_700h : eiCondHolds rule_EIA_7_2 ei_rate60_700h = true := by decide
+theorem cond_eia_7_2_rate60_699h : eiCondHolds rule_EIA_7_2 ei_rate60_699h = false := by decide
+theorem cond_eia_7_2_rate61_665h : eiCondHolds rule_EIA_7_2 ei_rate61_665h = true := by decide
+theorem cond_eia_7_2_rate130_455h : eiCondHolds rule_EIA_7_2 ei_rate130_455h = true := by decide
+theorem cond_eia_7_2_rate131_420h : eiCondHolds rule_EIA_7_2 ei_rate131_420h = true := by decide
+def ei_uninsured_700h : EiClaimant := { isInsuredPerson := false, hadInterruptionOfEarnings := true, regionalRateTenths := 60, insurableHoursInQualifyingPeriod := 700 }
+theorem cond_eia_7_2_rate131_419h : eiCondHolds rule_EIA_7_2 ei_rate131_419h = false := by decide
+theorem cond_eia_7_2_uninsured : eiCondHolds rule_EIA_7_2 ei_uninsured_700h = false := by decide
+theorem cond_eia_7_2_all_nine_bands :
+    [60, 61, 70, 71, 80, 81, 90, 91, 100, 101, 110, 111, 120, 121, 130, 131].map eiRequiredHours =
+    [700, 665, 665, 630, 630, 595, 595, 560, 560, 525, 525, 490, 490, 455, 455, 420] := by decide
+
+-- EIA-7-6 & EIA-7.1-1 (Canada-US exhaust & 260-week violation lookback)
+def ei_7_6_yes : EiClaimant := { canadaUsArticleVIDeterminationRequiresOtherRights := true }
+def ei_7_6_no : EiClaimant := {}
+def ei_viol_260w : EiClaimant := { isInsuredPerson := true, violationCount := 1, violationWeeksBeforeClaim := 260 }
+def ei_viol_261w : EiClaimant := { isInsuredPerson := true, violationCount := 1, violationWeeksBeforeClaim := 261 }
+def ei_viol_zero : EiClaimant := { isInsuredPerson := true, violationCount := 0, violationWeeksBeforeClaim := 10 }
+theorem cond_eia_7_6_yes : eiCondHolds rule_EIA_7_6 ei_7_6_yes = true := by decide
+theorem cond_eia_7_6_no : eiCondHolds rule_EIA_7_6 ei_7_6_no = false := by decide
+theorem cond_eia_7_1_1_260w : eiCondHolds rule_EIA_7_1_1 ei_viol_260w = true := by decide
+theorem cond_eia_7_1_1_261w : eiCondHolds rule_EIA_7_1_1 ei_viol_261w = false := by decide
+def ei_viol_0w : EiClaimant := { isInsuredPerson := true, violationCount := 1, violationWeeksBeforeClaim := 0 }
+theorem cond_eia_7_1_1_0w : eiCondHolds rule_EIA_7_1_1 ei_viol_0w = true := by decide
+theorem cond_eia_7_1_1_zero : eiCondHolds rule_EIA_7_1_1 ei_viol_zero = false := by decide
+
+-- EIA-8-2, EIA-9, EIA-10-10, EIA-12-1, EIA-12-2, EIA-13, EIA-16-1
+def ei_8_2_yes : EiClaimant := { qualifyingPeriodUnder8_1_a := true, provedNonEmploymentWeekUnder8_2_a_to_d := true }
+def ei_8_2_no : EiClaimant := { qualifyingPeriodUnder8_1_a := true, provedNonEmploymentWeekUnder8_2_a_to_d := false }
+def ei_9_yes : EiClaimant := { isInsuredPerson := true, qualifiesUnderSection7Or7_1 := true, madeInitialClaim := true }
+def ei_9_no_claim : EiClaimant := { isInsuredPerson := true, qualifiesUnderSection7Or7_1 := true, madeInitialClaim := false }
+def ei_10_10_yes : EiClaimant := { provedNonEntitlementUnder10_10_a_to_d := true }
+def ei_12_1_yes : EiClaimant := { benefitPeriodEstablished := true }
+def ei_12_2_special : EiClaimant := { isSpecialBenefitReasonUnder12_3 := true }
+def ei_13_served : EiClaimant := { benefitPeriodEstablished := true, waitingPeriodWeeksServed := 1 }
+def ei_13_unserved : EiClaimant := { benefitPeriodEstablished := true, waitingPeriodWeeksServed := 0 }
+def ei_16_1_ok : EiClaimant := { dependentChildrenCount := 1, lowIncomeFamilyCriteriaEstablished := true }
+def ei_16_1_no_child : EiClaimant := { dependentChildrenCount := 0, lowIncomeFamilyCriteriaEstablished := true }
+theorem cond_eia_8_2_yes : eiCondHolds rule_EIA_8_2 ei_8_2_yes = true := by decide
+theorem cond_eia_8_2_no : eiCondHolds rule_EIA_8_2 ei_8_2_no = false := by decide
+theorem cond_eia_9_yes : eiCondHolds rule_EIA_9 ei_9_yes = true := by decide
+theorem cond_eia_9_no : eiCondHolds rule_EIA_9 ei_9_no_claim = false := by decide
+theorem cond_eia_10_10_yes : eiCondHolds rule_EIA_10_10 ei_10_10_yes = true := by decide
+theorem cond_eia_10_10_no : eiCondHolds rule_EIA_10_10 ei_7_6_no = false := by decide
+theorem cond_eia_12_1_yes : eiCondHolds rule_EIA_12_1 ei_12_1_yes = true := by decide
+theorem cond_eia_12_1_no : eiCondHolds rule_EIA_12_1 ei_7_6_no = false := by decide
+theorem cond_eia_12_2_regular : eiCondHolds rule_EIA_12_2 ei_7_6_no = true := by decide
+theorem cond_eia_12_2_special : eiCondHolds rule_EIA_12_2 ei_12_2_special = false := by decide
+theorem cond_eia_13_served : eiCondHolds rule_EIA_13 ei_13_served = true := by decide
+theorem cond_eia_13_unserved : eiCondHolds rule_EIA_13 ei_13_unserved = false := by decide
+theorem cond_eia_16_1_ok : eiCondHolds rule_EIA_16_1 ei_16_1_ok = true := by decide
+theorem cond_eia_16_1_no_child : eiCondHolds rule_EIA_16_1 ei_16_1_no_child = false := by decide
+
+-- EIA-18-1 (availability/illness/jury triple negation)
+def ei_18_available : EiClaimant := { provedCapableAvailableUnableToObtain := true }
+def ei_18_ill : EiClaimant := { provedIllnessInjuryQuarantineOtherwiseAvailable := true }
+def ei_18_jury : EiClaimant := { provedJuryService := true }
+theorem cond_eia_18_1_fails_all : eiCondHolds rule_EIA_18_1 ei_7_6_no = true := by decide
+theorem cond_eia_18_1_available : eiCondHolds rule_EIA_18_1 ei_18_available = false := by decide
+theorem cond_eia_18_1_ill : eiCondHolds rule_EIA_18_1 ei_18_ill = false := by decide
+theorem cond_eia_18_1_jury : eiCondHolds rule_EIA_18_1 ei_18_jury = false := by decide
+
+-- EIA-19-1, EIA-19-2, EIA-20-1, EIA-25-1, EIA-27-1, EIA-28-1
+def ei_19_1_yes : EiClaimant := { hasEarningsInWaitingPeriod := true }
+def ei_19_2_yes : EiClaimant := { hasEarningsInNonWaitingUnemploymentWeek := true }
+def ei_20_1_yes : EiClaimant := { notEntitledForWorkingDaysInWaitingPeriod := true }
+def ei_25_1_yes : EiClaimant := { attendingReferredCourseOrActivity := true }
+def ei_27_1_yes : EiClaimant := { actedWithoutGoodCauseSinceInterruption := true, conductWithin27_1_a_to_d := true }
+def ei_27_1_good_cause : EiClaimant := { actedWithoutGoodCauseSinceInterruption := false, conductWithin27_1_a_to_d := true }
+def ei_28_1_yes : EiClaimant := { disqualifiedUnderSection27 := true }
+theorem cond_eia_19_1_yes : eiCondHolds rule_EIA_19_1 ei_19_1_yes = true := by decide
+theorem cond_eia_19_1_no : eiCondHolds rule_EIA_19_1 ei_7_6_no = false := by decide
+theorem cond_eia_19_2_yes : eiCondHolds rule_EIA_19_2 ei_19_2_yes = true := by decide
+theorem cond_eia_19_2_no : eiCondHolds rule_EIA_19_2 ei_7_6_no = false := by decide
+theorem cond_eia_20_1_yes : eiCondHolds rule_EIA_20_1 ei_20_1_yes = true := by decide
+theorem cond_eia_20_1_no : eiCondHolds rule_EIA_20_1 ei_7_6_no = false := by decide
+theorem cond_eia_25_1_yes : eiCondHolds rule_EIA_25_1 ei_25_1_yes = true := by decide
+theorem cond_eia_25_1_no : eiCondHolds rule_EIA_25_1 ei_7_6_no = false := by decide
+theorem cond_eia_27_1_yes : eiCondHolds rule_EIA_27_1 ei_27_1_yes = true := by decide
+theorem cond_eia_27_1_good_cause : eiCondHolds rule_EIA_27_1 ei_27_1_good_cause = false := by decide
+theorem cond_eia_28_1_yes : eiCondHolds rule_EIA_28_1 ei_28_1_yes = true := by decide
+theorem cond_eia_28_1_no : eiCondHolds rule_EIA_28_1 ei_7_6_no = false := by decide
+
+-- EIA-30-1, EIA-31, EIA-32-1, EIA-33-1, EIA-36-1, EIA-37 (disqualifications & disentitlements)
+def ei_30_misconduct : EiClaimant := { lostEmploymentForMisconduct := true }
+def ei_30_quit : EiClaimant := { voluntarilyLeftWithoutJustCause := true }
+def ei_30_requalified : EiClaimant := { lostEmploymentForMisconduct := true, requalifiedHoursSinceLoss := true }
+def ei_30_disentitled : EiClaimant := { voluntarilyLeftWithoutJustCause := true, disentitledUnderSections31To33 := true }
+def ei_31_yes : EiClaimant := { suspendedForMisconduct := true }
+def ei_32_yes : EiClaimant := { voluntarilyTookLeaveWithoutJustCause := true, employerAuthorizedLeaveAndAgreedResumptionDay := true }
+def ei_32_unauth : EiClaimant := { voluntarilyTookLeaveWithoutJustCause := true, employerAuthorizedLeaveAndAgreedResumptionDay := false }
+def ei_33_3w : EiClaimant := { lostEmploymentForMisconduct := true, hasSetTermOrLayoffNotice := true, weeksBeforeExpiryOrLayoff := 3 }
+def ei_33_4w : EiClaimant := { lostEmploymentForMisconduct := true, hasSetTermOrLayoffNotice := true, weeksBeforeExpiryOrLayoff := 4 }
+def ei_36_yes : EiClaimant := { lostOrCannotResumeDueToLabourDispute := true }
+def ei_37_prison : EiClaimant := { isPrisonInmate := true }
+def ei_37_abroad : EiClaimant := { isOutsideCanada := true }
+def ei_37_abroad_excepted : EiClaimant := { isOutsideCanada := true, prescribedExceptionApplies := true }
+theorem cond_eia_30_1_misconduct : eiCondHolds rule_EIA_30_1 ei_30_misconduct = true := by decide
+theorem cond_eia_30_1_quit : eiCondHolds rule_EIA_30_1 ei_30_quit = true := by decide
+theorem cond_eia_30_1_requalified : eiCondHolds rule_EIA_30_1 ei_30_requalified = false := by decide
+theorem cond_eia_30_1_disentitled : eiCondHolds rule_EIA_30_1 ei_30_disentitled = false := by decide
+theorem cond_eia_30_1_no_trigger : eiCondHolds rule_EIA_30_1 ei_7_6_no = false := by decide
+theorem cond_eia_31_yes : eiCondHolds rule_EIA_31 ei_31_yes = true := by decide
+def ei_31_requal_elsewhere : EiClaimant := { suspendedForMisconduct := true, requalifiedHoursWithAnotherEmployerSinceSuspension := true }
+theorem cond_eia_31_no : eiCondHolds rule_EIA_31 ei_7_6_no = false := by decide
+theorem cond_eia_31_requalified_elsewhere : eiCondHolds rule_EIA_31 ei_31_requal_elsewhere = false := by decide
+theorem cond_eia_32_1_yes : eiCondHolds rule_EIA_32_1 ei_32_yes = true := by decide
+theorem cond_eia_32_1_no : eiCondHolds rule_EIA_32_1 ei_32_unauth = false := by decide
+theorem cond_eia_33_1_3w : eiCondHolds rule_EIA_33_1 ei_33_3w = true := by decide
+def ei_33_no_notice : EiClaimant := { lostEmploymentForMisconduct := true, hasSetTermOrLayoffNotice := false, weeksBeforeExpiryOrLayoff := 0 }
+def ei_33_quit_2w : EiClaimant := { voluntarilyLeftWithoutJustCause := true, hasSetTermOrLayoffNotice := true, weeksBeforeExpiryOrLayoff := 2 }
+theorem cond_eia_33_1_4w : eiCondHolds rule_EIA_33_1 ei_33_4w = false := by decide
+theorem cond_eia_33_1_no_notice : eiCondHolds rule_EIA_33_1 ei_33_no_notice = false := by decide
+theorem cond_eia_33_1_quit_2w : eiCondHolds rule_EIA_33_1 ei_33_quit_2w = true := by decide
+theorem cond_eia_36_1_yes : eiCondHolds rule_EIA_36_1 ei_36_yes = true := by decide
+def ei_36_ended : EiClaimant := { lostOrCannotResumeDueToLabourDispute := true, workStoppageEnded := true }
+def ei_36_elsewhere : EiClaimant := { lostOrCannotResumeDueToLabourDispute := true, regularlyEngagedElsewhereInInsurableEmployment := true }
+theorem cond_eia_36_1_no : eiCondHolds rule_EIA_36_1 ei_7_6_no = false := by decide
+theorem cond_eia_36_1_stoppage_ended : eiCondHolds rule_EIA_36_1 ei_36_ended = false := by decide
+theorem cond_eia_36_1_employed_elsewhere : eiCondHolds rule_EIA_36_1 ei_36_elsewhere = false := by decide
+theorem cond_eia_37_prison : eiCondHolds rule_EIA_37 ei_37_prison = true := by decide
+theorem cond_eia_37_abroad : eiCondHolds rule_EIA_37 ei_37_abroad = true := by decide
+theorem cond_eia_37_abroad_excepted : eiCondHolds rule_EIA_37 ei_37_abroad_excepted = false := by decide
+theorem cond_eia_37_in_canada_free : eiCondHolds rule_EIA_37 ei_7_6_no = false := by decide
+
+-- EIA-48-1, EIA-49-1, EIA-50-1 (claims & compliance gates)
+def ei_48_yes : EiClaimant := { initialClaimMadePerSection50AndRegs := true, provedQualificationToReceiveBenefits := true }
+def ei_48_no : EiClaimant := { initialClaimMadePerSection50AndRegs := true, provedQualificationToReceiveBenefits := false }
+def ei_49_yes : EiClaimant := { weeklyClaimMadePerSection50AndRegs := true, provedWeeklyEligibilityAndNoDisentitlement := true }
+def ei_49_no : EiClaimant := { weeklyClaimMadePerSection50AndRegs := true, provedWeeklyEligibilityAndNoDisentitlement := false }
+def ei_50_yes : EiClaimant := { failedSection50ConditionOrRequirement := true }
+theorem cond_eia_48_1_yes : eiCondHolds rule_EIA_48_1 ei_48_yes = true := by decide
+theorem cond_eia_48_1_no : eiCondHolds rule_EIA_48_1 ei_48_no = false := by decide
+theorem cond_eia_49_1_yes : eiCondHolds rule_EIA_49_1 ei_49_yes = true := by decide
+theorem cond_eia_49_1_no : eiCondHolds rule_EIA_49_1 ei_49_no = false := by decide
+theorem cond_eia_50_1_yes : eiCondHolds rule_EIA_50_1 ei_50_yes = true := by decide
+theorem cond_eia_50_1_no : eiCondHolds rule_EIA_50_1 ei_7_6_no = false := by decide
+"""
+
+
 def render_rule(r):
     lines = [f"def {lean_id(r['id'])} : Rule := {{"]
     lines.append(f"  id := {lean_str(r['id'])}")
@@ -1492,6 +1764,8 @@ def render_rule(r):
     if r["defLinks"]:
         dls = ", ".join(lean_str(d) for d in r["defLinks"])
         lines.append(f"  defLinks := [{dls}]")
+    if r.get("eiCond") is not None:
+        lines.append(f"  eiCond := some ({render_ei_cond(r['eiCond'])})")
     lines.append("}")
     return "\n".join(lines)
 
@@ -1636,7 +1910,7 @@ def definitionIds : List String := [{def_list}]
         )
     closing_str = "\n".join(closing) + "\n"
     footer = "\nend CaLaw.Rules.EiRegularBenefits\n"
-    out = header + "\n\n".join(blocks) + "\n\n" + all_list + "\n" + closing_str + GOLDEN_LEAN + footer
+    out = header + "\n\n".join(blocks) + "\n\n" + all_list + "\n" + closing_str + GOLDEN_LEAN + EI_LIFT_THEOREMS + footer
     with open(SLICE, "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
 
@@ -1648,6 +1922,9 @@ def write_json():
 
 
 if __name__ == "__main__":
+    for r in DATA:
+        if r["id"] in EI_CONDS:
+            r["eiCond"] = EI_CONDS[r["id"]]
     check()
     render_lean()
     write_json()

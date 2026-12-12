@@ -1,0 +1,7692 @@
+{
+  "run": {
+    "role": "cross-family-judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "google/gemini-4-hydrogen (with isolated Pro statutory second reader on escalated items)",
+    "date": "2026-12-10",
+    "block": "ita-non-refundable-credits",
+    "statementHash": "stmt-9d9d4f57",
+    "drafterFamilyOnMain": "Anthropic Claude Sonnet 5.5 (claude-sonnet-5-5), per docs/rules-blocks.json second-reading entry",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Income Tax Act (I-3.3) as consolidated 2026-10-30 (lims pit-date 2026-06-18, lastAmendedDate 2026-06-18, current-date 2026-10-29), EN and FR official XML in src-data/laws-lois-xml",
+    "scope": "194 of 194 rules, 1,552 of 1,552 fields (kind, actor, statement, conditions, overrides, formula, amounts, defLinks), English and French official XML, plus independent statutory second-reader review of escalated rules",
+    "blindnessProtocol": "Raw verdicts assembled and anchor-verified across 5 blind sittings and isolated escalation review prior to inspecting verifications/ita-non-refundable-credits/* earlier run reasoning."
+  },
+  "totals": {
+    "rulesJudged": 194,
+    "rulesTotal": 194,
+    "rulesAllFieldsOk": 115,
+    "fieldsJudged": 1552,
+    "ok": 1434,
+    "wrong": 36,
+    "missing": 6,
+    "contestable": 76,
+    "anchorFailures": 0,
+    "byField": {
+      "kind": {
+        "ok": 192,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 149,
+        "wrong": 8,
+        "missing": 0,
+        "contestable": 37
+      },
+      "statement": {
+        "ok": 165,
+        "wrong": 13,
+        "missing": 0,
+        "contestable": 16
+      },
+      "conditions": {
+        "ok": 178,
+        "wrong": 8,
+        "missing": 0,
+        "contestable": 8
+      },
+      "overrides": {
+        "ok": 187,
+        "wrong": 2,
+        "missing": 2,
+        "contestable": 3
+      },
+      "formula": {
+        "ok": 181,
+        "wrong": 3,
+        "missing": 0,
+        "contestable": 10
+      },
+      "amounts": {
+        "ok": 194,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 188,
+        "wrong": 1,
+        "missing": 4,
+        "contestable": 1
+      }
+    }
+  },
+  "bilingualSummary": {
+    "rulesChecked": 194,
+    "agree": 163,
+    "diverge-shared-meaning": 22,
+    "diverge-escalate": 9,
+    "divergeEscalateIds": [
+      "ITA-118.06-1",
+      "ITA-118.07-1-SERV",
+      "ITA-118.2-2-L",
+      "ITA-118.2-2-L1",
+      "ITA-118.2-2-L91",
+      "ITA-118.4-1-C1",
+      "ITA-118.1-1-TECO",
+      "ITA-118.1-11",
+      "ITA-118.61-2"
+    ]
+  },
+  "goldenCrossCheck": {
+    "status": "executed mechanically prior to judgment",
+    "detail": "python3 tools/check_golden.py --committed-only passed cleanly; python3 tools/check_counts.py passed cleanly; python3 tools/rules_ita-non-refundable-credits.py passed (194 rules, 134 override edges, 39 combination theorems)."
+  },
+  "gapCalls": [
+    {
+      "what": "ITA s. 257 general nil-floor deeming rule for algebraic formulas ('if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil')",
+      "where": "Income Tax Act, I-3.3 s. 257 (outside ss. 118-118.95 block)",
+      "limits": [
+        "ITA-118-1-A (formula/statement: inner C+C.01-C.1 standalone formula must floor at nil)",
+        "ITA-118-1-B (formula/statement: inner D+D.01-D.1 standalone formula must floor at nil)",
+        "ITA-118-2 (formula/statement)",
+        "ITA-118-11 (formula/statement)",
+        "ITA-118-11-2025 (formula/statement)",
+        "ITA-118.04-3 (formula/statement)",
+        "ITA-118.2-1 (formula/statement, including per-dependant E-F floor in D)",
+        "ITA-118.2-1-F (formula/statement)",
+        "ITA-118.1-1-TG (formula/statement: outer 0.75A+0.25(B+C+D-E))",
+        "ITA-118.61-1 (formula/statement: A+(B-C)-(D+E))"
+      ]
+    },
+    {
+      "what": "Definition of 'medical practitioner' / 'physician' / listed health practitioners for ss. 118.2 and 118.6",
+      "where": "ITA s. 118.4(2) (encoded as ITA-118.4-2, unlinked on target rules)",
+      "limits": [
+        "ITA-118.2-2-G (defLinks)",
+        "ITA-118.2-2-H (defLinks)",
+        "ITA-118.6-3 (defLinks)"
+      ]
+    },
+    {
+      "what": "Cross-block provisions held by claim #60 (ita-seniors-families) and s. 117.1(3) rounding / s. 117(2) indexation / 2025 vs 2026 appropriate percentage",
+      "where": "ITA ss. 117(2), 117.1(3), 118(3)-(9.1), 118.01, 118.041, 118.7, 118.8, 118.9, 60.03, and external definitions (ss. 248(1), 250-252)",
+      "limits": [
+        "ITA-117.1-1 (overrides)",
+        "ITA-118-11-2025 (formula)",
+        "ITA-118.91-B1/B2, ITA-118.94, ITA-118.95-A/B"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Bilingual volunteer services exclusion scope in ss. 118.06(1) & 118.07(1) (ITA-118.06-1, ITA-118.07-1-SERV)",
+      "readingA": "English: any paid firefighting/SAR work at a department/organization disqualifies all volunteer hours at that department/organization ('if the individual provides ... otherwise than as a volunteer').",
+      "readingB": "French: excludes only the non-volunteer services themselves ('En sont exclus les services ... fournis ... autrement qu'à titre de volontaire'), leaving unpaid volunteer hours eligible.",
+      "turnsOn": "Eligibility of split-role volunteers (part-time paid / part-time volunteer at the same fire department or SAR organization)."
+    },
+    {
+      "question": "Bilingual patient vs individual restriction in ss. 118.2(2)(l)(i)(A)(I) & 118.2(2)(l.1)(ii) (ITA-118.2-2-L, ITA-118.2-2-L1)",
+      "readingA": "English: covers 'the patient' (the individual, spouse/common-law partner, or dependant).",
+      "readingB": "French: narrows to 'le particulier' / 'du particulier' (taxpayer only).",
+      "turnsOn": "Deductibility of service-animal tasks for a mentally impaired spouse/dependant ((l)) and transplant travel/lodging for a spouse/dependant patient ((l.1))."
+    },
+    {
+      "question": "Bilingual tutoring scope in s. 118.2(2)(l.91) (ITA-118.2-2-L91)",
+      "readingA": "English: 'primary education' (elementary school level).",
+      "readingB": "French: 'enseignement général' (general elementary/secondary instruction).",
+      "turnsOn": "Whether tutoring for high-school students with learning disabilities qualifies."
+    },
+    {
+      "question": "Bilingual DTC daily-living function phrasing in s. 118.4(1)(c.1)(x) (ITA-118.4-1-C1)",
+      "readingA": "English: 'adaptive functioning' (exercising adaptive daily behaviours).",
+      "readingB": "French: 'l'apprentissage fonctionnel à l'indépendance' (learning toward functional independence).",
+      "turnsOn": "Mental-function eligibility threshold under the Disability Tax Credit."
+    },
+    {
+      "question": "Bilingual trust vs estate holder in ecological gift definition (ITA-118.1-1-TECO)",
+      "readingA": "English: 'property that is held by the trust at the time of the individual's death' (104(13.4)(a) trust).",
+      "readingB": "French: 'détenu par la succession au moment du décès du particulier' (estate).",
+      "turnsOn": "Eligibility of post-death ecological gifts made by a qualifying 104(13.4)(a) spousal/alter-ego trust."
+    },
+    {
+      "question": "Bilingual assessment duty vs power in s. 118.1(11) (ITA-118.1-11)",
+      "readingA": "English: mandatory 'shall be made' (duty) to give effect to cultural/ecological certificates and court decisions.",
+      "readingB": "French: permissive 'le ministre peut établir' (power).",
+      "turnsOn": "Whether reassessment to give effect to a Cultural Property Board certificate or appeal judgment is obligatory or discretionary."
+    },
+    {
+      "question": "Bilingual tuition carry-forward ordering list in s. 118.61(2)(b) (ITA-118.61-2)",
+      "readingA": "English: excludes 'subsections 118(1) to (10)', omitting the new s. 118(11) top-up tax credit.",
+      "readingB": "French: excludes 'l'un des articles 118 à 118.07', capturing s. 118(11) for 2025-2030.",
+      "turnsOn": "Ordering and preserved tuition carry-forward amount in 2025-2030."
+    },
+    {
+      "question": "Applicability of ITA s. 257 nil-floor to unfloored block formulas (ITA-118-2, ITA-118-11, ITA-118-11-2025, ITA-118.04-3, ITA-118.2-1, ITA-118.2-1-F, ITA-118.1-1-TG, ITA-118.61-1)",
+      "readingA": "In-slice literal transcription leaves outer sub(...) unfloored because s. 257 lies outside ss. 118-118.95 (while s. 118-1-A / 118-1-B are wrong even pre-boundary because (ii)/(iv) are standalone inner formulas).",
+      "readingB": "Statutory reading applies s. 257 so no algebraic formula deduction or inner algebraic term can evaluate below nil.",
+      "turnsOn": "Legally impossible negative credit/deduction outputs over unconstrained inputs and property proofs."
+    },
+    {
+      "question": "Actor convention on 36 general definition-kind rules carrying taxpayer/individual actors instead of 'the Act'",
+      "readingA": "docs/rule-shape.md specifies 'Definition rules carry \"the Act\"'.",
+      "readingB": "Existing slice names the affected taxpayer/Minister in actor across deeming/computation definitions (excluding the 7 rules with substantively false actors).",
+      "turnsOn": "Mechanical uniformity vs reader clarity across definition rules."
+    }
+  ],
+  "guidanceNotes": [
+    {
+      "note": "CRA practice and tax software never allow negative credits under ss. 118(1)(a), 118(1)(b), 118(2), 118(11), 118.04(3), 118.2(1), or 118.61(1); this follows statutory ITA s. 257, not extra-statutory 'practice'."
+    }
+  ],
+  "notChecked": [
+    "case law (no case extracts supplied in block packet)",
+    "guidance divergence (CRA Income Tax Folios / Interpretation Bulletins not checked beyond packet flags)",
+    "provisions outside the closure (claims #60 / other ITA parts, regulations, and s. 257/117/248-252 not encoded in this slice)",
+    "versions after the pinned date (amendments or consolidations after 2026-10-30 / pit-date 2026-06-18)"
+  ],
+  "perRule": {
+    "ITA-117.1-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "missing",
+        "reason": "Section 117.1(1) expressly applies 'but for subsection (3)', yet no exception override edge (targetEncoded: false) is emitted for the s. 117.1(3) rounding rule (or unencoded s. 117(2) targets).",
+        "anchor": "but for subsection (3)"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "wrong",
+        "reason": "Surplus defLink to ITA-118-1.1 ('basic personal amount'): s. 117.1(1) defines the general indexation rule for s. 117.1(2) specified amounts and never uses 'basic personal amount'.",
+        "anchor": "Each specified amount in relation to tax payable under this Part or Part I.2 for a taxation year shall be adjusted"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN/FR cross-reference and indexation ratio structure align once read with 117.1(2)."
+      }
+    },
+    "ITA-117.1-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "FR uses 'l'indice d'ensemble' / CPI wording aligning with EN Statistics Act index."
+      }
+    },
+    "ITA-118-1-C": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118-1.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN/FR phase-out formula and bracket references yield the same shared meaning."
+      }
+    },
+    "ITA-118-1-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Falsely asserts 'The statute states no floor, and the typed formula applies none, so it goes below zero when spouseInc exceeds twice bpa.' ITA s. 257 deems any negative algebraic formula result to be nil, and C + C.01 - C.1 in (a)(ii) is a standalone algebraic formula floored at nil before adding to (i) bpa.",
+        "anchor": "the amount determined by the formula C + C.01 - C.1"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "wrong",
+        "reason": "Unfloored sub(bpa, spouseInc) inside add(bpa, sub(bpa, spouseInc)) computes the wrong positive tax credit whenever bpa < spouseInc <= 2*bpa (eroding the taxpayer's own bpa) and negative credits above 2*bpa, instead of flooring (a)(ii) at nil under ITA s. 257.",
+        "anchor": "the amount determined by the formula C + C.01 - C.1"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN/FR structure aligns; minor word-order differences yield the same shared meaning."
+      }
+    },
+    "ITA-118-1-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Falsely repeats 'the statute states no floor and none is applied', overlooking ITA s. 257 which deems the standalone algebraic formula D + D.01 - D.1 in (b)(iv) nil when negative before it is added to (iii) bpa.",
+        "anchor": "the amount determined by the formula D + D.01 - D.1"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "wrong",
+        "reason": "Unfloored sub(bpa, depInc) inside add(bpa, sub(bpa, depInc)) wrongly reduces (iii) bpa whenever depInc > bpa and goes negative above 2*bpa, violating ITA s. 257.",
+        "anchor": "the amount determined by the formula D + D.01 - D.1"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Falsely claims 'The statute states no floor' and calls the nil limit non-textual 'in practice, which the text does not say', omitting ITA s. 257's statutory nil-floor deeming rule.",
+        "anchor": "A × ($6,408 - B)"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): verbatim transcription sub(6408, B) goes negative above income $68,641 because s. 257 lies outside ss. 118-118.95; under the Act as a whole the formula cannot go below zero.",
+        "anchor": "A × ($6,408 - B)"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118-10": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118-11": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Falsely states 'the text does not say' a nil floor and omits ITA s. 257, which deems negative algebraic formula results under (A - B × C) × D to be nil.",
+        "anchor": "the amount determined by the formula (A - B × C) × D"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): unfloored sub(credTotal + lesser(donCredit, 14% * 200), 14% * 57375) outputs negative tax credits below the threshold because s. 257 is unencoded.",
+        "anchor": "the amount determined by the formula (A - B × C) × D"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118-11-2025": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Falsely states no floor exists (omitting ITA s. 257), and applies the 2026 consolidation's 14% appropriate percentage to B without flagging the 2025 transition.",
+        "anchor": "the amount determined by the formula (A - B × C) × D"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): unfloored outer sub goes negative below threshold; additionally hardcodes 14/100 from 2026 consolidated s. 117(2)(a) for B in a 2025-only (D = 3.45%) formula.",
+        "anchor": "B is the appropriate percentage for the year"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.02-1-DNS": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.02-1-QSE": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.02-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.02-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.02-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'the Minister and an individual with a digital news subscription' instead of 'the Act'.",
+        "anchor": "(4) For the purposes of subsection (1), if amounts paid under an agreement cease to be qualifying subscription expenses at any particular ti"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.02-5": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-1-DWELL": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-1-PERIOD": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-1-INDIV": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-1-QEXP": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Misstates exclusion (a) as all 'used goods', dropping the essential statutory qualifier limiting the bar to goods previously used or acquired for use/lease by the individual or a qualifying relation.",
+        "anchor": "acquired for use or lease, by the individual or by a qualifying relation in respect of the individual"
+      },
+      "conditions": {
+        "verdict": "wrong",
+        "reason": "Condition for (a) drops 'by the individual or by a qualifying relation in respect of the individual', wrongly excluding arm's-length used goods.",
+        "anchor": "acquired for use or lease, by the individual or by a qualifying relation in respect of the individual"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-1-QREL": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-1-QREN": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Falsely asserts 'The statute states no floor' and 'the text does not say the credit is then nil', omitting ITA s. 257.",
+        "anchor": "the amount determined by the formula A × (B - $1,000)"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): unfloored sub(lesser(10000, renoExp), 1000) goes negative when renoExp < $1,000 because s. 257 is unencoded.",
+        "anchor": "the amount determined by the formula A × (B - $1,000)"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.04-5": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.05-1-HOME": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.05-1-SPEC": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.05-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.05-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.05-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.06-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Accurately notes the EN/FR divergence (EN excludes all volunteer services at a fire department if any paid firefighting service is provided there; FR excludes only non-volunteer services) and follows EN; shared meaning requires Layer 6 adjudication.",
+        "anchor": "does not include services provided to a particular fire department if the individual provides firefighting services to the department otherwise than as a volunteer"
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "Enforces EN's whole-department taint rule without reflecting FR's narrower 'autrement qu'à titre de volontaire' exclusion; pending bilingual adjudication.",
+        "anchor": "En sont exclus les services de lutte contre les incendies fournis à un service d'incendie autrement qu'à titre de volontaire"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN disqualifies all services to a fire department if the individual provides any non-volunteer firefighting services there; FR excludes only the non-volunteer services themselves ('En sont exclus les services de lutte contre les incendies fournis à un service d'incendie autrement qu'à titre de volontaire')."
+      }
+    },
+    "ITA-118.06-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.06-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.07-1-ORG": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.07-1-SERV": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Completely omits recording the clear EN/FR divergence (identical to sibling s. 118.06(1)): EN disqualifies all services at the organization if any paid SAR service is performed there, while FR excludes only non-volunteer services.",
+        "anchor": "does not include services provided to an organization if the individual provides search and rescue services to the organization otherwise than as a volunteer"
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "Silently adopts EN's whole-organization exclusion without recording FR's narrower 'autrement qu'à titre de volontaire' limitation.",
+        "anchor": "En sont exclus les services de recherche et sauvetage fournis à un organisme autrement qu'à titre de volontaire"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN disqualifies all services to a SAR organization if the individual provides any non-volunteer SAR services there; FR excludes only the non-volunteer services themselves ('En sont exclus les services de recherche et sauvetage fournis à un organisme autrement qu'à titre de volontaire')."
+      }
+    },
+    "ITA-118.07-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.07-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Falsely asserts 'the text states no floor for B - C or for the formula as a whole', omitting ITA s. 257; also fails to state that in D each dependant's 'amount determined by the formula E - F' is a standalone formula floored at nil by s. 257 before summing into medDep.",
+        "anchor": "the amount determined by the formula A x [(B - C) + D]"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): unfloored sub(medExp, lesser(1813, 3% * inc)) outputs negative values when medExp < C because s. 257 lies outside the block.",
+        "anchor": "the amount determined by the formula A x [(B - C) + D]"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-1-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-1-D": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-1-F": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Omits naming the ITA s. 257 nil floor on the standalone formula 'E - F' for each dependant before summing into D.",
+        "anchor": "the amount determined by the formula E - F"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): unfloored sub(depMedExp, F) goes negative if dependant medical expenses are below F.",
+        "anchor": "the amount determined by the formula E - F"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-B1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-B1-DEATH": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Delegates to 'the same as ITA-118.2-2-B1 with the cap $20,000' instead of isolating subparas. (i)-(iv) from B1's non-death condition.",
+        "anchor": "or $20,000 if the individual dies in the year"
+      },
+      "conditions": {
+        "verdict": "wrong",
+        "reason": "Condition 1 imports 'all the conditions of ITA-118.2-2-B1 hold', which includes B1's condition that 'the individual does not die in the year', creating a direct logical contradiction with condition 2 ('the individual dies in the year').",
+        "anchor": "or $20,000 if the individual dies in the year"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "contestable",
+        "reason": "Links ITA-118.2-2-B1 only (omitting direct link to ITA-118.2-2-A 'patient', unlike every other 118.2(2) rule mentioning 'patient').",
+        "anchor": "remuneration for attendant care provided in Canada to the patient"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-B2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-C": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-D": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-E": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-F": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-G": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Ambiguously groups attendant and written certification into the general claim requirements rather than scoping them strictly to (ii) the accompanying individual (contrast ITA-118.2-2-H).",
+        "anchor": "for the transportation of (i) the patient, and (ii) one individual who accompanied the patient"
+      },
+      "conditions": {
+        "verdict": "wrong",
+        "reason": "Conditions require 'one individual who accompanied the patient' and written medical certification of needing an attendant as unconditional prerequisites of s. 118.2(2)(g), even when claiming solely for (i) the patient's own transportation.",
+        "anchor": "where the patient was, and has been certified in writing by a medical practitioner to be, incapable of travelling without the assistance of an attendant"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "missing",
+        "reason": "Uses 'medical practitioner' (defined for s. 118.2 by s. 118.4(2)) without linking ITA-118.4-2.",
+        "anchor": "certified in writing by a medical practitioner"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-H": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "missing",
+        "reason": "Uses 'medical practitioner' (defined for s. 118.2 by s. 118.4(2)) without linking ITA-118.4-2.",
+        "anchor": "certified in writing by a medical practitioner"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-I": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-I1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-J": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-K": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Properly flags EN 'assist the patient' vs FR 'qui aident le particulier' in (i)(A)(I) (FR drops spouse/dependant); pending bilingual adjudication.",
+        "anchor": "assist the patient in coping with the impairment"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "In (i)(A)(I), EN reads 'assist the patient' (individual, spouse/partner, or dependant), whereas FR restricts to 'qui aident le particulier' only."
+      }
+    },
+    "ITA-118.2-2-L1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Omits noting the EN/FR divergence in (ii), where EN covers 'the patient' while FR restricts to 'du particulier' (omitting spouse/dependant).",
+        "anchor": "the patient (and one other person who accompanies the patient)"
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "States 'the patient' without flagging FR 'du particulier' divergence.",
+        "anchor": "et du particulier (et d'une autre personne qui l'accompagne)"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "In (ii), EN reads 'the patient (and one other person who accompanies the patient)', whereas FR narrows to 'du particulier (et d'une autre personne qui l'accompagne)'."
+      }
+    },
+    "ITA-118.2-2-L2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L21": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'in the case of a patient' vs FR 'pour le compte du particulier...' aligns cleanly with patient chapeau."
+      }
+    },
+    "ITA-118.2-2-L3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L41": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L42": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L43": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L44": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L5": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "Statute states an aggregate claim condition ('if the total of the expenses claimed under this paragraph by all persons in respect of the move does not exceed $2,000'), carried alongside a single-claimant cap in formula.",
+        "anchor": "if the total of the expenses claimed under this paragraph by all persons in respect of the move does not exceed $2,000"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Encodes lesser(2000, movingExp), which models one claimant's upper bound when no other person claims rather than the multi-person aggregate claim limit or $2,000 condition.",
+        "anchor": "pourvu que le total des dépenses déduites en application du présent alinéa par l'ensemble des personnes relativement au déménagement ne dépasse pas 2 000 $"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L6": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L7": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L8": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L9": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-L91": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Omits noting the EN/FR divergence: EN restricts tutoring to 'primary education', whereas FR uses 'enseignement général' (elementary and secondary education).",
+        "anchor": "supplementary to the primary education of, the patient"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN restricts tutoring to 'primary education', whereas FR reads 'enseignement général' (general elementary/secondary instruction)."
+      }
+    },
+    "ITA-118.2-2-L92": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-M": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-N": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-O": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-P": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-Q": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'an individual's income from a business' vs FR 'du particulier' yields the shared taxpayer meaning."
+      }
+    },
+    "ITA-118.2-2-R": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-S": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-T": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-U": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2-V": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual claiming medical expenses' instead of 'the Act'.",
+        "anchor": "(2.1) The medical expenses referred to in subsection (2) do not include amounts paid for medical or dental services, nor any related expense"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2.2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual claiming medical expenses' instead of 'the Act'.",
+        "anchor": "(2.2) An amount is deemed to be a medical expense of an individual for the purposes of this section if the amount (a) is paid for the purpos"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-2.21": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual claiming medical expenses' instead of 'the Act'.",
+        "anchor": "(2.21) An amount is deemed to be a medical expense of an individual for the purposes of this section if the amount (a) is paid by the indivi"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-3A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual claiming medical expenses' instead of 'the Act'.",
+        "anchor": "(a) any amount included in computing an individual's income for a taxation year from an office or employment in respect of a medical expense"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-3B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.2-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual who uses a vehicle for a medical trip' instead of 'the Act'.",
+        "anchor": "(4) Where, in circumstances in which a person engaged in the business of providing transportation services is not readily available, an indi"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.3-1-IMP": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Shared meaning with 118.3(1)(a.1) wording."
+      }
+    },
+    "ITA-118.3-1-CERT": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Shared meaning with 118.3(1)(a.2)-(a.3) practitioner certification."
+      }
+    },
+    "ITA-118.3-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'significantly restricted' in (a.1) vs FR 'limité' (omitting modifier) merges under Daoust Step 1 with the explicit 'significantly restricted' standard."
+      }
+    },
+    "ITA-118.3-1-U18": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Copy-paste error asserting 'The statute states no floor and this formula needs none' despite C(a) containing two explicit 'the amount, if any, by which ... exceeds' statutory floors (which its own formula encodes as nested excess ops).",
+        "anchor": "the amount, if any, by which (i) $3,500 exceeds (ii) the amount, if any, by which"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Shared meaning on under-18 supplement formula."
+      }
+    },
+    "ITA-118.3-1.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'the Minister and an individual claiming under s. 118.3(1)(a.1)' instead of 'the Act'.",
+        "anchor": "(1.1) For the purpose of paragraph 118.3(1)(a.1), in determining whether therapy is required to be administered at least two times each week"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.3-1.2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual diagnosed with type 1 diabetes mellitus' instead of 'the Act'.",
+        "anchor": "(1.2) Despite subsection (1.1), an individual who is diagnosed with type 1 diabetes mellitus is deemed to require therapy to be administered"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.3-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.3-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.3-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.4-1-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.4-1-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN/FR 'all or substantially all the time' ('la totalité ou presque du temps') aligns."
+      }
+    },
+    "ITA-118.4-1-B1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN/FR cumulative restrictions wording aligns."
+      }
+    },
+    "ITA-118.4-1-C": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN/FR daily living list wording aligns."
+      }
+    },
+    "ITA-118.4-1-C1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Accurately flags EN 'adaptive functioning' vs FR 'l'apprentissage fonctionnel à l'indépendance' and follows EN; pending bilingual adjudication.",
+        "anchor": "adaptive functioning"
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "Carries EN 'adaptive functioning' pending Layer 6 resolution against FR 'l'apprentissage fonctionnel à l'indépendance'.",
+        "anchor": "l'apprentissage fonctionnel à l'indépendance"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "In (c.1)(x), EN reads 'adaptive functioning' whereas FR reads 'l'apprentissage fonctionnel à l'indépendance'."
+      }
+    },
+    "ITA-118.4-1-D": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.4-1-E": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.4-1-F": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.4-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-1-TCG": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-1-TCUL": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN pins 'criterion set out in paragraph 29(3)(b)' whereas FR states broader 'paragraphe 29(3)'; Daoust Step 1 shared meaning is the narrower 29(3)(b)."
+      }
+    },
+    "ITA-118.1-1-TECO": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Omits all post-death carryback and trust/estate sub-cases under para. (c) (including s. 118.1(5.1) GRE gifts and s. 104(13.4)(a) trust gifts), and misses the EN/FR divergence in (c)(ii)(C)(III) ('held by the trust' vs 'détenu par la succession').",
+        "anchor": "held by the trust at the time of the individual's death"
+      },
+      "conditions": {
+        "verdict": "wrong",
+        "reason": "Delegates paragraph (c) as '(trust and death sub-cases as in the definition of total charitable gifts)' instead of recording (c)(i)-(ii)'s substantive conditions and the 'held by the trust' / 'détenu par la succession' divergence.",
+        "anchor": "détenu par la succession au moment du décès du particulier"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "missing",
+        "reason": "Paragraph (c) expressly relies on 'subsection (5.1) applies to the gift' (ITA-118.1-5.1) and the rule's own condition cites 'the definition of total charitable gifts' (ITA-118.1-1-TCG), yet neither is linked.",
+        "anchor": "subsection (5.1) applies to the gift"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "In (c)(ii)(C)(III) (trust year-end under 104(13.4)(a)), EN reads 'property that is held by the trust at the time of the individual's death' whereas FR reads 'détenu par la succession au moment du décès du particulier'."
+      }
+    },
+    "ITA-118.1-1-TG": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Asserts 'The statute states no floor on B + C + D - E and none is applied', omitting ITA s. 257 which floors the overall algebraic formula '0.75A + 0.25 (B + C + D - E)' at nil if negative.",
+        "anchor": "the amount determined by the formula 0.75A + 0.25 (B + C + D - E)"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): unfloored sub inside 0.75A + 0.25(B + C + D - E) is bounded by s. 257 at the formula level when E exceeds B + C + D + 3A.",
+        "anchor": "the amount determined by the formula 0.75A + 0.25 (B + C + D - E)"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-1-TG-DEATH": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-2.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(2.1) For the purpose of determining an individual's total charitable gifts, total cultural gifts and total ecological gifts for a taxation "
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-3-TRUST": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(4) If an individual dies before 2016 and any of this subsection and subsections (5), (5.2), (5.3), (7) and (7.1) (as they read for the taxa"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-4.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-5": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(5) If this subsection applies to a gift, then for the purposes of the Act (other than subsections (4.1) and (5.2)) the gift is deemed to be"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-5.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Names 'an individual making a gift', whereas the individual is deceased and the provision applies to 'a gift made by an individual's graduated rate estate'.",
+        "anchor": "a gift made by an individual's graduated rate estate"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-5.2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Names 'an individual making a gift', whereas the individual is dead and transfers are made by an insurer or RRSP/RRIF/TFSA arrangement (and definition rules carry 'the Act' per docs/rule-shape.md).",
+        "anchor": "transferred to a qualified donee is deemed to be property that is the subject of a gift, in respect of an individual's death"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "Omits the para. (a) carve-out for transfers excluded from income without reference to s. 70(3) from conditions (noted only in statement).",
+        "anchor": "if the transfer had been made to the individual's legal representative for the estate's benefit and this Act were read without reference to subsection 70(3)"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-5.4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-6": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(6) If this subsection applies in respect of a gift by an individual of property, and the individual or the individual's legal representativ"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-7": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-7.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(7.1) If this subsection applies to a gift made by an individual, the following rules apply: (a) in the case of a gift described in the defi"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-8": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Names 'an individual making a gift', reversing the provision's deeming premise: the gift was 'made by the partnership' (and definition rules carry 'the Act').",
+        "anchor": "a gift made by the partnership"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-9": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(9) Where throughout a taxation year an individual resided in Canada near the boundary between Canada and the United States, if (a) the indi"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Notes EN 'commuted' vs FR 'fait régulièrement la navette entre sa résidence et cet endroit' and states 'the English text is followed' instead of adopting the clearer shared regular-commute meaning under Daoust Step 1.",
+        "anchor": "the individual commuted to the individual's principal place of employment or business in the United States"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'commuted' vs FR 'fait régulièrement la navette entre sa résidence et cet endroit'; Daoust Step 1 shared narrower meaning is regular commuting from residence."
+      }
+    },
+    "ITA-118.1-10": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Names 'an individual making a gift', excluding corporate donors governed by 'paragraph 110.1(1)(c)' (and definition rules carry 'the Act' while the Board determines FMV).",
+        "anchor": "For the purposes of paragraph 110.1(1)(c) and the definition total cultural gifts in subsection 118.1(1)"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-10.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Names 'an individual making a gift', narrowing 'made by a taxpayer' across ss. 69(1)(b)(ii), 70(5), 110.1 (corporations), and 207.31 (and definition rules carry 'the Act').",
+        "anchor": "made by a taxpayer"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-10.2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-10.3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-10.4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-10.5": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-11": {
+      "kind": {
+        "verdict": "contestable",
+        "reason": "Uses EN 'shall be made' (duty) whereas FR states 'le ministre peut établir' (power); genuine deontic EN/FR conflict requiring Layer 6 adjudication.",
+        "anchor": "le ministre peut établir les cotisations ou les nouvelles cotisations voulues"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Accurately flags the EN duty vs FR power divergence and follows EN pending Layer 6 adjudication.",
+        "anchor": "such assessments or reassessments of a taxpayer's tax, interest or penalties payable under this Act for any taxation year shall be made"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "Deontic/actor divergence: EN imposes a mandatory duty ('such assessments or reassessments ... shall be made'), whereas FR grants discretionary power ('le ministre peut établir les cotisations ou les nouvelles cotisations voulues')."
+      }
+    },
+    "ITA-118.1-12": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(12) For the purposes of applying subparagraph 69(1)(b)(ii), subsection 70(5), this section and section 207.31 in respect of a gift describe"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-12-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(b) where the gift is a servitude, covenant or easement to which land is subject, the greater of (i) the fair market value otherwise determi"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-13": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(13) For the purposes of this section (other than this subsection), if at any particular time an individual makes a gift (including a gift t"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-13-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(b) if the security ceases to be a nonqualifying security of the individual at a subsequent time that is within 60 months after the particul"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-13-C": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(c) if the security is disposed of by the donee within 60 months after the particular time and paragraph (b) does not apply to the security,"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-13.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-13.2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(13.2) If this subsection applies, (a) for the purposes of this section, the fair market value of the particular property is deemed to be re"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-13.2-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(a) for the purposes of this section, the fair market value of the particular property is deemed to be reduced by an amount equal to the fai"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "States 'The paragraph states no floor at nil and none is applied'; while s. 118.1(13.2)(a) is prose reduction ('deemed to be reduced') rather than an algebraic formula under s. 257, leaving FMV unfloored causes s. 118.1(13.2)(b)(ii) to break when nqsFmv > fmvOther.",
+        "anchor": "the fair market value of the particular property is deemed to be reduced by an amount equal to the fair market value of the nonqualifying security"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Unfloored sub(fmvOther, nqsFmv) can produce negative fair market value when nqsFmv > fmvOther.",
+        "anchor": "the fair market value of the particular property is deemed to be reduced by an amount equal to the fair market value of the nonqualifying security"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-13.2-B2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Carries 'an individual making a gift' instead of 'the Act' on a definition/deeming rule involving a non-qualifying security acquired by the donee.",
+        "anchor": "of the nonqualifying security acquired by the qualified donee"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Defends the cancelled formula as 'excess of fmvOther over (fmvOther - nqsFmv), floored at nil by the excess node', misstating the statutory cap.",
+        "anchor": "the fair market value of the particular property determined under paragraph (a)"
+      },
+      "conditions": {
+        "verdict": "wrong",
+        "reason": "States (B) is unfloored fmvOther - nqsFmv without bounding the resulting cap by fmvOther.",
+        "anchor": "the fair market value of the particular property determined under paragraph (a)"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "wrong",
+        "reason": "Computes excess(fmvOther, sub(fmvOther, nqsFmv)), which algebraically cancels fmvOther to max(0, nqsFmv): whenever nqsFmv > fmvOther, the cap wrongly exceeds fmvOther instead of using the floored value determined under para. (a).",
+        "anchor": "the fair market value of the particular property determined under paragraph (a)"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-13.3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(13.3) For the purposes of subsections (13.1) and (13.2), if, as part of a series of transactions, an individual makes a gift to a qualified"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-14": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Carries 'an individual making a gift' on a definition/deeming rule where a donee acquires an exchanged share (and definition rules carry 'the Act').",
+        "anchor": "has been acquired by a donee referred to in subsection 118.1(13)"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "wrong",
+        "reason": "Replaces conjunctive statutory 'subparagraphs 85.1(1)(a)(i) and 85.1(1)(a)(ii)' (FR: 'les sous-alinéas 85.1(1)a)(i) et (ii)') with disjunctive 'subparagraph 85.1(1)(a)(i) or (ii)'.",
+        "anchor": "subparagraphs 85.1(1)(a)(i) and 85.1(1)(a)(ii)"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-14.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(14.1) Where a donee disposes of a beneficial interest in a trust that is a nonqualifying security of an individual in circumstances where p"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-15": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "wrong",
+        "reason": "Carries 'an individual making a gift' on a post-death rule ('after the individual's death') that is a definition rule ('the Act').",
+        "anchor": "deemed by subsection 118.1(13) to have made a gift after the individual's death"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "wrong",
+        "reason": "Error Pattern 14 / rule-shape.md: encodes the interest saving clause ('except that the amount of interest payable under any provision of this Act...') as a condition rather than an exception override edge (saving).",
+        "anchor": "except that the amount of interest payable under any provision of this Act is the amount that it would be if this subsection did not apply to the gift"
+      },
+      "overrides": {
+        "verdict": "missing",
+        "reason": "Missing exception override edge (saving note) targeting interest payable under the Act for the statutory saving clause.",
+        "anchor": "except that the amount of interest payable under any provision of this Act is the amount that it would be if this subsection did not apply to the gift"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-16": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(16) For the purpose of this section, where (a) at any particular time an individual makes a gift of property, (b) if the property is a nonq"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-17": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'a taxpayer making a gift' instead of 'the Act'.",
+        "anchor": "(17) For the purpose of applying subsection (16) to determine the fair market value of a gift made at any time by a taxpayer, the fair marke"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-18": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-19": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-20": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-21": {
+      "kind": {
+        "verdict": "wrong",
+        "reason": "Encoded as 'exemption', whereas 'no amount in respect of the option is to be included in computing the total charitable gifts...' is a 'prohibition' under docs/rule-shape.md.",
+        "anchor": "no amount in respect of the option is to be included in computing the total charitable gifts"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Names 'an individual making a gift', whereas the prohibition operates in respect of 'any taxpayer' computing gift totals upon option grant (not gift).",
+        "anchor": "in respect of any taxpayer for any taxation year"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-22": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-23": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(23) If this subsection applies, notwithstanding subsection 49(3), (a) the individual is deemed to have received proceeds of disposition of "
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-24-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(a) the individual is deemed to have disposed of a property at the particular time (i) the adjusted cost base of which to the individual imm"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-24-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(b) there shall be included in the total charitable gifts of the individual for the individual's taxation year that includes the particular "
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-25": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-26": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(26) If this subsection applies, then (a) irrespective of whether the transfer of the original property by the individual to the qualified d"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-26-C1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(i) the individual is deemed to have disposed of the original property at the time that the particular property is transferred to the indivi"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-26-C2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(ii) if the transfer of the original property by the individual would be a gift if this section were read without reference to paragraph (a)"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-27": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-28": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.1-29": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual making a gift' instead of 'the Act'.",
+        "anchor": "(29) For the purposes of applying this section, a gift made by an individual before March 2025 and after the end of a taxation year of the i"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.5-1-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "States (ii.2) is 'the same for a certified institution', wrongly importing (ii.1)'s 'courses that are not at the postsecondary school level' qualifier into (ii.2); statutory (ii.2) applies to all fees paid to a subpara. (ii) certified institution if (A) or (B) holds.",
+        "anchor": "are paid to an educational institution described in subparagraph (ii) if"
+      },
+      "conditions": {
+        "verdict": "wrong",
+        "reason": "Lumps '(ii.1) and (ii.2): fees for courses not at the post-secondary level are excluded', falsely adding (ii.1)'s course-level restriction to (ii.2).",
+        "anchor": "are paid to an educational institution described in subparagraph (ii) if"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.5-1-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.5-1-C": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Omits noting EN 'commuted' vs FR 'fait régulièrement la navette entre sa résidence et cet établissement', unlike siblings ITA-118.1-9 and ITA-118.6-1-DEI.",
+        "anchor": "fait régulièrement la navette entre sa résidence et cet établissement"
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "States EN 'commuted' without noting FR's explicit regular commute from residence phrasing.",
+        "anchor": "commuted to that educational institution in the United States"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'commuted' vs FR 'fait régulièrement la navette entre sa résidence et cet établissement'; shared narrower meaning is regular commuting from residence."
+      }
+    },
+    "ITA-118.5-1-D": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.5-1.1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'a particular institution' vs FR 'un établissement d'enseignement donné ou à une institution donnée' clarifies coverage of both (a) and (d)."
+      }
+    },
+    "ITA-118.5-1.2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.5-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual deemed resident in Canada' instead of 'the Act'.",
+        "anchor": "(2) Where an individual is deemed by section 250 to be resident in Canada throughout all or part of a taxation year, in applying subsection "
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.5-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.5-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.6-1-DEI": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Notes EN 'commuted' vs FR 'fasse régulièrement la navette entre sa résidence et cet établissement' and chooses EN instead of adopting FR's clearer shared regular-commute sense under Daoust Step 1.",
+        "anchor": "to which the individual commuted that is a university, college or other educational institution"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'commuted' vs FR 'fasse régulièrement la navette entre sa résidence et cet établissement'; shared narrower meaning is regular commuting from residence."
+      }
+    },
+    "ITA-118.6-1-QEP": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN 'bursary' / FR idiomatic phrasing aligns on shared scholarship/award scope."
+      }
+    },
+    "ITA-118.6-1-QS": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.6-1-SEP": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.6-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual who is eligible for the disability tax credit or certified as unable to be a full-time student' instead of 'the Act'.",
+        "anchor": "(3) For the purposes of subparagraph (a)(i) of the definition qualifying student in subsection (1), the reference to \"fulltime student\" is t"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "missing",
+        "reason": "Expressly references 'paragraph 118.4(1)(c.1)' (ITA-118.4-1-C1) and practitioner designations defined in s. 118.4(2) (ITA-118.4-2), omitting both from defLinks.",
+        "anchor": "mental functions necessary for everyday life (within the meaning assigned by paragraph 118.4(1)(c.1))"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.61-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): omits noting that s. 257 deems the algebraic formula A + (B - C) - (D + E) nil if negative.",
+        "anchor": "the amount determined by the formula A + (B - C) - (D + E)"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "contestable",
+        "reason": "Formal gapCall (ITA s. 257): unfloored outer sub goes negative over unconstrained inputs when D + E > A + (B - C) because s. 257 lies outside the slice.",
+        "anchor": "the amount determined by the formula A + (B - C) - (D + E)"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.61-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "contestable",
+        "reason": "Completely omits recording the EN/FR cross-reference divergence in (b): EN excludes 'subsections 118(1) to (10)' (omitting s. 118(11)), whereas FR excludes 'l'un des articles 118 à 118.07' (which includes s. 118(11)).",
+        "anchor": "any of subsections 118(1) to (10)"
+      },
+      "conditions": {
+        "verdict": "contestable",
+        "reason": "Carries only EN 'subsections 118(1) to (10)' without flagging FR's broader 'l'un des articles 118 à 118.07'.",
+        "anchor": "à l'un des articles 118 à 118.07"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "In (b), EN excludes 'subsections 118(1) to (10)' (omitting s. 118(11) top-up credit), whereas FR excludes 'l'un des articles 118 à 118.07' (which captures s. 118(11))."
+      }
+    },
+    "ITA-118.61-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.62": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.91": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.91-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual who is resident in Canada for part of a taxation year and non-resident for another part' instead of 'the Act'.",
+        "anchor": "(a) the amount deductible for the year under each such provision in respect of the part of the year that is not included in the period or pe"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.91-B1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "contestable",
+        "reason": "Resolves encoded targets 118(10), 118.62, and 118.5(1)(a)-(d) individually (targetEncoded: true), yet bundles other encoded sections in the same range (118.02, 118.04, 118.05, 118.06, 118.07, 118.1, 118.2) into an unencoded range placeholder.",
+        "anchor": "subsections 118(3) and (10) and sections 118.01 to 118.2, 118.5, 118.62 and 118.7"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.91-B2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "wrong",
+        "reason": "Emits a spurious resolved exception edge (targetEncoded: true) targeting '118(10)' despite the statute explicitly excluding it ('sections 118 (other than subsections 118(3) and (10))'), and omits resolved edges to encoded s. 118 rules (118(1)(a)-(c), 118(2), 118(11)).",
+        "anchor": "sections 118 (other than subsections 118(3) and (10))"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.92": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Rule-shape convention (docs/rule-shape.md): definition rule carries actor 'an individual computing tax payable under Part I' instead of 'the Act'.",
+        "anchor": "118.92 In computing an individual's tax payable under this Part, the following provisions shall be applied in the following order: subsectio"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.93": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.94": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "contestable",
+        "reason": "Resolves 118(10), 118(11), and 118.3(2)-(3) individually (targetEncoded: true), yet bundles encoded rules in ss. 118(1)-(2) and 118.02 to 118.07 and 118.2 into an unencoded range placeholder.",
+        "anchor": "Sections 118 to 118.07 and 118.2, subsections 118.3(2) and (3) and sections 118.8 and 118.9"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "-"
+      }
+    },
+    "ITA-118.95": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN chapeau 'sections 118 to 118.9' vs FR 'paragraphes 118 à 118.9' is an obvious FR cross-reference slip for the same s. 118-118.9 division range."
+      }
+    },
+    "ITA-118.95-A": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "contestable",
+        "reason": "Resolves 118(10), 118.62, and 118.5(1)(a)-(d) individually (targetEncoded: true), yet bundles other encoded rules in ss. 118.02-118.2 into an unencoded range placeholder.",
+        "anchor": "any of subsections 118(3) and (10) and sections 118.01 to 118.2, 118.5, 118.62 and 118.7"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Inherits 118.95 chapeau 'sections' vs 'paragraphes' cross-reference slip."
+      }
+    },
+    "ITA-118.95-B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "overrides": {
+        "verdict": "wrong",
+        "reason": "Emits a spurious resolved exception edge (targetEncoded: true) targeting '118(10)' despite the statute explicitly excluding it ('sections 118 (other than subsections 118(3) and (10))'), and omits resolved edges to encoded s. 118 rules (118(1)(a)-(c), 118(2), 118(11)).",
+        "anchor": "sections 118 (other than subsections 118(3) and (10))"
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "-"
+      },
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "Inherits 118.95 chapeau 'sections' vs 'paragraphes' cross-reference slip."
+      }
+    }
+  }
+}

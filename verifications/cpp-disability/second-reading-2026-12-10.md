@@ -4,7 +4,7 @@
 - **Date:** 2026-12-10
 - **Claim issue:** `#115` (`djennings016`)
 - **Statement hash:** `stmt-207a56b5`
-- **Source snapshot:** `laws-lois-xml` commit `855cdfc` (`lims:pit-date` `2026-06-18`), **English and French** (`eng/acts/C-8.xml` and `fra/lois/C-8.xml`)
+- **Source snapshot:** `laws-lois-xml` commit `855cdfc` (`lims:pit-date` `2024-12-17`, `lims:current-date` `2026-10-19`), **English and French** (`eng/acts/C-8.xml` and `fra/lois/C-8.xml`)
 - **Methodology:** Independent blind **bilingual (EN/FR)** second reading by a separate `research` subagent that read only `results/cpp-disability-rules.json`, the untruncated official English and French statutory text extracted from Justice Canada XML `C-8.xml`, `docs/rule-shape.md`, and `docs/error-patterns.md` (without reading `tools/rules_cpp-disability.py`, `CaLaw/Rules/CppDisability.lean`, or `CaLaw/Rules/CppDisabilityProperties.lean`).
 
 ## Summary Counts

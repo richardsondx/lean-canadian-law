@@ -822,12 +822,15 @@ DATA += [
       "For a security for a debt not due until more than six months after "
       "the bankruptcy, the court may not postpone the right for more than "
       "six months unless interest arrears and defaults of more than six "
-      "months are paid or cured, then only while none recurs, and never "
-      "beyond the date the secured debt becomes payable.",
+      "months are paid or cured, and then only so long as no interest "
+      "instalment remains in arrears or default remains uncured for more "
+      "than six months, and never beyond the date the secured debt becomes "
+      "payable.",
       ["The debt does not become due until more than six months after the "
        "date of bankruptcy",
        "Longer postponement only if arrears and defaults of more than six "
-       "months are paid or cured, and only while none recurs",
+       "months are paid or cured, and only so long as no interest instalment "
+       "remains in arrears or default remains uncured for more than six months",
        "Never beyond the date the secured debt becomes payable"],
       "in the case of a security for a debt that does not become due until "
       "more than six months after the date the bankrupt became bankrupt",
@@ -1291,7 +1294,8 @@ DATA += [
        "hypothecary creditor",
        "For adequate valuable consideration",
        "The bankruptcy order, assignment, notice or caution was not "
-       "registered against the property before the instrument"],
+       "registered against the property in the proper office prior to the "
+       "registration of the instrument"],
       "is valid and effectual according to the tenor of the deed, transfer, "
       "agreement for sale, mortgage, charge or hypothec and according to "
       "the laws of the province in which the property is situated",
@@ -2100,8 +2104,8 @@ DATA += [
       "participated or participates in a prescribed pension plan, the "
       "amounts listed in (a) to (c) unpaid immediately before the first day "
       "there was a receiver are secured on all the person's assets." + PBSR,
-      ["The person subject to a receivership is an employer in a prescribed "
-       "pension plan for its employees",
+      ["The person subject to a receivership is an employer who participated "
+       "or participates in a prescribed pension plan for its employees",
        "The amounts are unpaid immediately before the first day there was a "
        "receiver",
        "The amounts are of a kind listed in paragraph (a), (b) or (c)"],
@@ -2441,9 +2445,9 @@ DATA += [
       "on or after the date of the bankruptcy, (b) an eligible financial "
       "contract, or (c) a collective agreement. Eligible financial contract "
       "and collective agreement (s. 2) are not encoded.",
-      ["Not assignable by nature, or arising under a post-bankruptcy "
-       "agreement, an eligible financial contract or a collective agreement "
-       "(any)"],
+      ["Not assignable by nature, or arising under an agreement entered into "
+       "on or after the date of the bankruptcy, an eligible financial contract "
+       "or a collective agreement (any)"],
       "does not apply in respect of rights and obligations that are not "
       "assignable by reason of their nature or that arise under",
       [E("exception", "84.1(1)", "does not apply in respect of rights and "
@@ -2777,11 +2781,13 @@ DATA += [
       amounts=[("months before the initial bankruptcy event", 12, 1)],
       defLinks=["BIA-95-3-CREDITOR"]),
     R("BIA-95-2", "95(2)", "95", "definition", "the Act",
-      "If a 95(1)(a) transaction has the effect of giving the creditor a "
-      "preference, it is presumed, absent evidence to the contrary, to have "
-      "been made with a view to the preference, even if made under "
-      "pressure, and evidence of pressure is not admissible to support it.",
-      ["The transaction is one referred to in 95(1)(a)",
+      "If a transfer, charge, payment, obligation or judicial proceeding "
+      "referred to in paragraph 95(1)(a) (s. 95(2) omits provision of services) "
+      "has the effect of giving the creditor a preference, it is presumed, "
+      "absent evidence to the contrary, to have been made, incurred, taken or "
+      "suffered with a view to the preference, even if under pressure, and "
+      "evidence of pressure is not admissible to support it.",
+      ["The act is a transfer, charge, payment, obligation or judicial proceeding referred to in paragraph 95(1)(a)",
        "It has the effect of giving the creditor a preference",
        "No evidence to the contrary (pressure evidence is inadmissible)"],
       "it is, in the absence of evidence to the contrary, presumed to have "

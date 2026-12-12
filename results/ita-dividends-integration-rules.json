@@ -960,6 +960,10 @@
    "DIV-248-TAXABLE-INC",
    "DIV-248-CCPC",
    "DIV-129-4-AII"
+  ],
+  "itaDivCond": [
+   "fact",
+   "computingAdjustedTaxableIncome"
   ]
  },
  {
@@ -1102,6 +1106,10 @@
    "DIV-248-SCCPC",
    "DIV-248-FA",
    "DIV-248-CAP-DIV"
+  ],
+  "itaDivCond": [
+   "fact",
+   "corporationIsPrivateCorpPost1971Period"
   ]
  },
  {
@@ -1193,6 +1201,20 @@
    "DIV-89-1-ELIG-DIV",
    "DIV-89-1-GRIP",
    "DIV-89-15"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "paraCAntiAvoidanceApplies"
+    ]
+   ],
+   [
+    "fact",
+    "isCcpcOrDepositInsuranceCorp"
+   ]
   ]
  },
  {
@@ -1239,6 +1261,23 @@
    "DIV-248-CORPORATION",
    "DIV-89-1-ELIG-DIV",
    "DIV-89-1-LRIP"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "paraCAntiAvoidanceApplies"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isCcpcOrDepositInsuranceCorp"
+    ]
+   ]
   ]
  },
  {
@@ -1404,6 +1443,17 @@
    "DIV-248-FA",
    "DIV-248-SFTC",
    "DIV-89-1-EEDD-A"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "isTaxableCanadianCorp"
+   ],
+   [
+    "fact",
+    "isCcpcOrDepositInsuranceCorp"
+   ]
   ]
  },
  {
@@ -1524,6 +1574,20 @@
    "DIV-129-4-AII",
    "DIV-248-INV-CORP",
    "DIV-89-1-EEDD-B"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "isResidentInCanada"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "isCcpcOrDepositInsuranceCorp"
+    ]
+   ]
   ]
  },
  {
@@ -1898,6 +1962,17 @@
    "DIV-89-1-PUC",
    "DIV-89-1-CDA",
    "DIV-89-1-LRIP"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "isCcpcOrDepositInsuranceCorp"
+   ],
+   [
+    "fact",
+    "wasNonCcpcNonDicResidentInPrecedingYear"
+   ]
   ]
  },
  {
@@ -1936,6 +2011,24 @@
    "DIV-89-1-GRIP",
    "DIV-89-1-ELIG-DIV",
    "DIV-89-1-EEDD-A"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isCcpcOrDepositInsuranceCorp"
+    ],
+    [
+     "fact",
+     "formedByS87_1Amalgamation"
+    ]
+   ],
+   [
+    "fact",
+    "predecessorWasCcpcOrDicInLastYear"
+   ]
   ]
  },
  {
@@ -2018,6 +2111,27 @@
    "DIV-89-1-PUC",
    "DIV-89-1-CDA",
    "DIV-89-1-LRIP"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "isCcpcOrDepositInsuranceCorp"
+    ],
+    [
+     "fact",
+     "formedByS87_1Amalgamation"
+    ]
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "predecessorWasCcpcOrDicInLastYear"
+    ]
+   ]
   ]
  },
  {
@@ -2056,6 +2170,17 @@
    "DIV-89-1-GRIP",
    "DIV-89-1-ELIG-DIV",
    "DIV-89-1-EEDD-A"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "s88_1WindingUpIntoCcpcOrDicParent"
+   ],
+   [
+    "fact",
+    "subsidiaryWasCcpcOrDicInLastYear"
+   ]
   ]
  },
  {
@@ -2137,6 +2262,20 @@
    "DIV-89-1-PUC",
    "DIV-89-1-CDA",
    "DIV-89-1-LRIP"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "s88_1WindingUpIntoCcpcOrDicParent"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "subsidiaryWasCcpcOrDicInLastYear"
+    ]
+   ]
   ]
  },
  {
@@ -2293,6 +2432,20 @@
    "DIV-89-1-PRIV-CORP",
    "DIV-89-1-ELIG-DIV",
    "DIV-89-1-EEDD-A"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "isCcpcOrDepositInsuranceCorp"
+    ]
+   ],
+   [
+    "fact",
+    "wasCcpcOrDicInPrecedingYear"
+   ]
   ]
  },
  {
@@ -2413,6 +2566,34 @@
    "DIV-89-1-CDA",
    "DIV-89-1-PUC",
    "DIV-89-1-PRIV-CORP"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "fact",
+      "isResidentInCanada"
+     ],
+     [
+      "not",
+      [
+       "fact",
+       "isCcpcOrDepositInsuranceCorp"
+      ]
+     ]
+    ],
+    [
+     "fact",
+     "formedByAmalgamationWithTaxableCanadianCorp"
+    ]
+   ],
+   [
+    "fact",
+    "predecessorWasCcpcOrDicThroughoutLastYear"
+   ]
   ]
  },
  {
@@ -2530,6 +2711,27 @@
    "DIV-89-1-CDA",
    "DIV-89-1-PUC",
    "DIV-89-1-PRIV-CORP"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "not",
+     [
+      "fact",
+      "isCcpcOrDepositInsuranceCorp"
+     ]
+    ],
+    [
+     "fact",
+     "substantiallyAllSubsidiaryAssetsDistributedOnWindingUp"
+    ]
+   ],
+   [
+    "fact",
+    "subsidiaryWasCcpcOrDicInLastYear"
+   ]
   ]
  },
  {
@@ -2778,6 +2980,20 @@
    "DIV-89-1-TAXABLE-DIV",
    "DIV-248-INDIVIDUAL",
    "DIV-248-PERSON"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "receivedNonEligibleTaxableDividendFromCanadianCorp"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "excludedUnderS82_1cDOrE"
+    ]
+   ]
   ]
  },
  {
@@ -2810,6 +3026,20 @@
    "DIV-89-1-ELIG-DIV",
    "DIV-248-INDIVIDUAL",
    "DIV-248-PERSON"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "receivedEligibleDividendFromCanadianCorp"
+   ],
+   [
+    "not",
+    [
+     "fact",
+     "excludedUnderS82_1cDOrE"
+    ]
+   ]
   ]
  },
  {
@@ -2849,6 +3079,27 @@
    "DIV-248-TAXPAYER",
    "DIV-248-INDIVIDUAL",
    "DIV-248-TRUST"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "taxpayerIsIndividual"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isRegisteredCharityTrust"
+     ]
+    ]
+   ],
+   [
+    "yearGe",
+    2018
+   ]
   ]
  },
  {
@@ -2898,6 +3149,27 @@
    "DIV-248-TAXPAYER",
    "DIV-248-INDIVIDUAL",
    "DIV-248-TRUST"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "taxpayerIsIndividual"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "isRegisteredCharityTrust"
+     ]
+    ]
+   ],
+   [
+    "yearGt",
+    2005
+   ]
   ]
  },
  {
@@ -3079,6 +3351,17 @@
    "DIV-248-TAXPAYER",
    "DIV-89-1-TCC",
    "DIV-248-CLP"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "spousalCreditReducedBySpouseDividends"
+   ],
+   [
+    "fact",
+    "taxpayerElectsS82_3InReturn"
+   ]
   ]
  },
  {
@@ -3116,6 +3399,24 @@
   ],
   "defLinks": [
    "DIV-248-INDIVIDUAL"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "taxpayerIsIndividual"
+    ],
+    [
+     "fact",
+     "hasS82_1bINonEligibleGrossUp"
+    ]
+   ],
+   [
+    "yearGe",
+    2018
+   ]
   ]
  },
  {
@@ -3163,6 +3464,24 @@
   ],
   "defLinks": [
    "DIV-248-INDIVIDUAL"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "taxpayerIsIndividual"
+    ],
+    [
+     "fact",
+     "hasS82_1bIiEligibleGrossUp"
+    ]
+   ],
+   [
+    "yearGe",
+    2009
+   ]
   ]
  },
  {
@@ -3333,6 +3652,17 @@
    "DIV-89-1-CDA",
    "DIV-248-NONRES",
    "DIV-248-CAP-GAIN"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "s83_2DividendPaidToIndividual"
+   ],
+   [
+    "fact",
+    "allOrSubstAllCdaFreeOfS83_2_2TaintedAmounts"
+   ]
   ]
  },
  {
@@ -3394,6 +3724,17 @@
    "DIV-248-CAP-GAIN",
    "DIV-248-PERSON",
    "DIV-248-PROPERTY"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "s83_2DividendPaidToRelatedCorpNotViaS251_5b"
+   ],
+   [
+    "fact",
+    "allOrSubstAllCdaFreeOfS83_2_4TaintedAmounts"
+   ]
   ]
  },
  {
@@ -3551,6 +3892,10 @@
   ],
   "defLinks": [
    "DIV-248-DIVIDEND"
+  ],
+  "itaDivCond": [
+   "fact",
+   "lateS83_3aCapitalDividendElection"
   ]
  },
  {
@@ -3571,6 +3916,10 @@
    "DIV-248-MINISTER",
    "DIV-248-ASSESSMENT",
    "DIV-248-CORPORATION"
+  ],
+  "itaDivCond": [
+   "fact",
+   "lateS83_3aCapitalDividendElection"
   ]
  },
  {
@@ -3589,6 +3938,10 @@
   "amounts": [],
   "defLinks": [
    "DIV-248-CORPORATION"
+  ],
+  "itaDivCond": [
+   "fact",
+   "penaltyAssessedUnderS83_5"
   ]
  },
  {
@@ -3691,6 +4044,17 @@
    "DIV-248-DIVIDEND",
    "DIV-248-SHARE",
    "DIV-248-CAP-DIV"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "electedOnFullDividendUnderS83_2Or130_1_4Or131_1"
+   ],
+   [
+    "fact",
+    "originalDividendExceedsDeemedCapitalDividend"
+   ]
   ]
  },
  {
@@ -3823,6 +4187,10 @@
    "DIV-248-ASSESSMENT",
    "DIV-248-SHAREHOLDER",
    "DIV-248-CORPORATION"
+  ],
+  "itaDivCond": [
+   "fact",
+   "s184_3ElectionWithAllShareholderConcurrence"
   ]
  },
  {
@@ -3915,6 +4283,10 @@
    "DIV-89-1-EEDD-C",
    "DIV-89-1-ELIG-DIV",
    "DIV-248-BAL-DUE"
+  ],
+  "itaDivCond": [
+   "fact",
+   "madeExcessiveEligibleDividendDesignation"
   ]
  },
  {
@@ -4034,6 +4406,10 @@
    "DIV-248-ASSESSMENT",
    "DIV-248-SHAREHOLDER",
    "DIV-248-CORPORATION"
+  ],
+  "itaDivCond": [
+   "fact",
+   "s185_1_2ElectionWithAllShareholderConcurrence"
   ]
  },
  {
@@ -4129,6 +4505,17 @@
    "DIV-248-REGULATION",
    "DIV-248-TIEC",
    "DIV-248-TAXABLE-INC"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "corpReceivesDividendFromNonResidentNonFaS2_3"
+   ],
+   [
+    "fact",
+    "payerCarriedOnCanadianPeBusinessSince19710618"
+   ]
   ]
  },
  {
@@ -4314,6 +4701,24 @@
    "DIV-248-INDIVIDUAL",
    "DIV-248-TRUST",
    "DIV-248-PROPERTY"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "shareIssuedAfter8pmEdt19870618"
+    ],
+    [
+     "fact",
+     "guarantorSfiObligatedUnderGuaranteeAgreement"
+    ]
+   ],
+   [
+    "fact",
+    "guaranteeGivenInShareIssuanceSeries"
+   ]
   ]
  },
  {
@@ -4458,6 +4863,24 @@
    "DIV-112-2.6-ISSUER",
    "DIV-248-PROPERTY",
    "DIV-248-PERSON"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "isNonExemptSubjectShare"
+   ],
+   [
+    "or",
+    [
+     "fact",
+     "securedLossReductionUndertakingApplies"
+    ],
+    [
+     "fact",
+     "issuerAcquiredInvestorObligationOrRevertibleRightInSeries"
+    ]
+   ]
   ]
  },
  {
@@ -4687,6 +5110,17 @@
    "DIV-248-INDIVIDUAL",
    "DIV-248-DIVIDEND",
    "DIV-89-1-TAXABLE-DIV"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "taxpayerIsNonTrustIndividual"
+   ],
+   [
+    "fact",
+    "shareIsCapitalPropertyNotPartnershipProperty"
+   ]
   ]
  },
  {
@@ -4757,6 +5191,17 @@
    "DIV-248-TAXABLE-INC",
    "DIV-248-TIEC",
    "DIV-248-LICD"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "taxpayerIsCorporation"
+   ],
+   [
+    "fact",
+    "shareIsCapitalPropertyNotPartnershipProperty"
+   ]
   ]
  },
  {
@@ -4984,6 +5429,27 @@
    "DIV-248-INDIVIDUAL",
    "DIV-248-CAP-GAIN",
    "DIV-248-LICD"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "fact",
+     "taxpayerIsTrust"
+    ],
+    [
+     "not",
+     [
+      "fact",
+      "taxpayerIsMutualFundTrust"
+     ]
+    ]
+   ],
+   [
+    "fact",
+    "shareIsCapitalPropertyOfTrust"
+   ]
   ]
  },
  {
@@ -5039,6 +5505,17 @@
    "DIV-112-6.1",
    "DIV-248-INDIVIDUAL",
    "DIV-248-CAP-GAIN"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "taxpayerIsTrust"
+   ],
+   [
+    "fact",
+    "trustAcquiredShareUnderS104_4"
+   ]
   ]
  },
  {
@@ -5179,6 +5656,20 @@
    "DIV-248-INDIVIDUAL",
    "DIV-248-DIVIDEND",
    "DIV-89-1-TAXABLE-DIV"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "not",
+    [
+     "fact",
+     "taxpayerIsTrust"
+    ]
+   ],
+   [
+    "fact",
+    "shareIsNonCapitalProperty"
+   ]
   ]
  },
  {
@@ -5517,6 +6008,10 @@
    "DIV-248-CORPORATION",
    "DIV-89-1-TAXABLE-DIV",
    "DIV-248-TRUST"
+  ],
+  "itaDivCond": [
+   "fact",
+   "s112_5Or5_1Applies"
   ]
  },
  {
@@ -6348,6 +6843,17 @@
    "DIV-89-1-ELIG-DIV",
    "DIV-129-4-ERDTOH",
    "DIV-129-4-NERDTOH"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "yearsAfterYearEndLe",
+    3
+   ],
+   [
+    "fact",
+    "paidTaxableDividendsWhilePrivateOrS186_5"
+   ]
   ]
  },
  {
@@ -6517,6 +7023,17 @@
   "defLinks": [
    "DIV-248-CORPORATION",
    "DIV-248-PRESCRIBED"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "fact",
+    "interestPaidOrAppliedUnderS129_2_1"
+   ],
+   [
+    "fact",
+    "dividendRefundSubsequentlyDeterminedLower"
+   ]
   ]
  },
  {
@@ -6565,6 +7082,31 @@
    "DIV-89-1-PRIV-CORP",
    "DIV-248-CCPC",
    "DIV-248-PROPERTY"
+  ],
+  "itaDivCond": [
+   "and",
+   [
+    "and",
+    [
+     "and",
+     [
+      "dateGt",
+      19811112
+     ],
+     [
+      "fact",
+      "lastBecamePrivateOnOrBefore19811112"
+     ]
+    ],
+    [
+     "fact",
+     "privateNonCcpcThroughoutYear"
+    ]
+   ],
+   [
+    "fact",
+    "includesQualifyingPre19811113PropertyIncome"
+   ]
   ]
  },
  {
@@ -6690,6 +7232,10 @@
    "DIV-186-4",
    "DIV-89-1-TAXABLE-DIV",
    "DIV-89-1-PRIV-CORP"
+  ],
+  "itaDivCond": [
+   "fact",
+   "computingErdtohAtYearEnd"
   ]
  },
  {
@@ -6735,6 +7281,10 @@
    "DIV-248-CAP-LOSS",
    "DIV-248-TAXABLE-INC",
    "DIV-129-4-INCOME-LOSS"
+  ],
+  "itaDivCond": [
+   "fact",
+   "computingForeignInvestmentIncome"
   ]
  },
  {
@@ -6896,6 +7446,10 @@
    "DIV-248-TAXABLE-INC",
    "DIV-129-4-ERDTOH",
    "DIV-89-1-PRIV-CORP"
+  ],
+  "itaDivCond": [
+   "fact",
+   "computingNerdtohAtYearEnd"
   ]
  },
  {
@@ -7000,6 +7554,10 @@
    "DIV-129-4-ERDTOH",
    "DIV-89-1-ELIG-DIV",
    "DIV-129-4-NERDTOH"
+  ],
+  "itaDivCond": [
+   "fact",
+   "allThreeS129_4_1ConditionsMet"
   ]
  },
  {
@@ -7374,6 +7932,10 @@
    "DIV-89-1-TAXABLE-DIV",
    "DIV-248-NCL",
    "DIV-248-FARM-LOSS"
+  ],
+  "itaDivCond": [
+   "fact",
+   "isPrivateOrSubjectCorpInYear"
   ]
  },
  {
@@ -7431,6 +7993,10 @@
   "defLinks": [
    "DIV-186-3-ASSESSABLE",
    "DIV-248-CORPORATION"
+  ],
+  "itaDivCond": [
+   "fact",
+   "partIV1TaxPayableOnAssessableDividend"
   ]
  },
  {

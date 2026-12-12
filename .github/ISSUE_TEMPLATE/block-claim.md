@@ -18,6 +18,9 @@ labels: ["rules-claim"]
      releases the claim. Post progress as you work, so the record
      shows it.
 
+     One person may hold at most two live block claims at a
+     time. A third claim filed while two are live is declined.
+
      The statement hash must appear in three places, all
      identical: this claim, the pull request body, and the
      registry note in docs/rules-blocks.json. A claim with no

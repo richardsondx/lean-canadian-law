@@ -140,7 +140,8 @@ def rule_EI_67 : Rule :=
     quote := "a person employed in insurable employment shall pay, by deduction as provided in subsection 82(1), a premium equal to their insurable earnings multiplied by the premium rate set under section 66 or 66.32, as the case may be.",
     formula := some (Expr.mul (Expr.var "insurableEarnings") (Expr.var "applicablePremiumRate")),
     amounts := [],
-    defLinks := ["EI-2-EMPLOYMENT", "EI-2-IE", "EI-2-WP"] }
+    defLinks := ["EI-2-EMPLOYMENT", "EI-2-IE", "EI-2-WP"],
+    eiPremCond := some (.and (.hasFact .subjectToS70TimingRule) (.hasFact .applicableRateSetUnderS66Or66_32)) }
 
 def rule_EI_68 : Rule :=
   { id := "EI-68",
@@ -158,7 +159,8 @@ def rule_EI_68 : Rule :=
     quote := "an employer shall pay a premium equal to 1.4 times the employees’ premiums that the employer is required to deduct under subsection 82(1).",
     formula := some (Expr.mul (Expr.lit ⟨7, 5⟩) (Expr.var "requiredEmployeePremiums")),
     amounts := [("employer_multiplier", ⟨7, 5⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-WP", "EI-2-EP"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-WP", "EI-2-EP"],
+    eiPremCond := some (.hasFact .subjectToS69AndS70) }
 
 def rule_EI_70 : Rule :=
   { id := "EI-70",
@@ -174,7 +176,8 @@ def rule_EI_70 : Rule :=
     quote := "for the purposes of determining insurable earnings and premiums payable, deemed to have occurred in the year in which the insurable earnings are paid.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-IE", "EI-2-EMPLOYMENT", "EI-2-YEAR"] }
+    defLinks := ["EI-2-IE", "EI-2-EMPLOYMENT", "EI-2-YEAR"],
+    eiPremCond := some (.and (.hasFact .earningsPaidAfterEmploymentYear) (.hasFact .forDeterminingInsurableEarningsAndPremiumsOnly)) }
 
 def rule_EI_82_1A : Rule :=
   { id := "EI-82-1A",
@@ -188,7 +191,8 @@ def rule_EI_82_1A : Rule :=
     quote := "deduct the prescribed amount from the remuneration as or on account of the employee’s premium payable by that insured person under section 67 for any period for which the remuneration is paid; and",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-EMPLOYMENT", "EI-2-PRESCRIBED", "EI-2-WP", "EI-2-INSURED"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-EMPLOYMENT", "EI-2-PRESCRIBED", "EI-2-WP", "EI-2-INSURED"],
+    eiPremCond := some (.and (.hasFact .employerPaysRemunerationForInsurableEmployment) (.not (.hasFact .insurableEarningsReachedYearlyMaxForEmployer))) }
 
 def rule_EI_82_1B : Rule :=
   { id := "EI-82-1B",
@@ -202,7 +206,8 @@ def rule_EI_82_1B : Rule :=
     quote := "remit the amount, together with the employer’s premium payable by the employer under section 68 for that period, to the Receiver General at the prescribed time and in the prescribed manner.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-EMPLOYMENT", "EI-2-PRESCRIBED", "EI-2-EP"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-EMPLOYMENT", "EI-2-PRESCRIBED", "EI-2-EP"],
+    eiPremCond := some (.hasFact .employerPaysRemunerationForInsurableEmployment) }
 
 def rule_EI_82_2 : Rule :=
   { id := "EI-82-2",
@@ -216,7 +221,8 @@ def rule_EI_82_2 : Rule :=
     quote := "The employer shall not make any deduction as or on account of the person’s premium for a year if in that year the insurable earnings paid by the employer to the person have reached the maximum yearly insurable earnings.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-IE", "EI-2-YEAR"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-IE", "EI-2-YEAR"],
+    eiPremCond := some (.hasFact .insurableEarningsReachedYearlyMaxForEmployer) }
 
 def rule_EI_69_1 : Rule :=
   { id := "EI-69-1",
@@ -230,7 +236,8 @@ def rule_EI_69_1 : Rule :=
     quote := "the insured persons will benefit from the reduction of the employer’s premium in an amount at least equal to 5/12 of the reduction.",
     formula := some (Expr.mul (Expr.lit ⟨5, 12⟩) (Expr.var "employerPremiumReduction")),
     amounts := [("minimum_insured_share", ⟨5, 12⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED", "EI-2-EP", "EI-2-COMMISSION", "EI-2-PROVLAW", "EI-2-SPECIAL", "EI-69-6", "EI-69-7", "EI-69-8"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED", "EI-2-EP", "EI-2-COMMISSION", "EI-2-PROVLAW", "EI-2-SPECIAL", "EI-69-6", "EI-69-7", "EI-69-8"],
+    eiPremCond := some (.and (.and (.and (.and (.hasFact .planCoversEmployerInsuredPersons) (.not (.hasFact .planEstablishedUnderProvincialLaw))) (.hasFact .qualifyingWageLossBenefitPayments)) (.hasFact .paymentsReduceSpecialBenefits)) (.insuredShareTwelfthsAtLeast 5)) }
 
 def rule_EI_69_2 : Rule :=
   { id := "EI-69-2",
@@ -244,7 +251,8 @@ def rule_EI_69_2 : Rule :=
     quote := "The Commission shall, with the approval of the Governor in Council, make regulations to provide a system for reducing the employer’s and employee’s premiums, the premiums under Part VII.1 or all those premiums, when the payment of any allowances, money or other benefits because of illness, injury, quarantine, pregnancy, child care, compassionate care, a child’s critical illness or an adult’s critical illness under a provincial law to insured persons, or to self-employed persons, as the case may be, would have the effect of reducing or eliminating the special benefits payable to those insured persons or the benefits payable to those self-employed persons.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-INSURED", "EI-2-WP", "EI-2-EP", "EI-2-COMMISSION", "EI-2-EMPLOYER", "EI-2-PROVLAW", "EI-2-SPECIAL", "EI-69-6", "EI-69-7", "EI-69-8", "EI-2-BENEFITS"] }
+    defLinks := ["EI-2-INSURED", "EI-2-WP", "EI-2-EP", "EI-2-COMMISSION", "EI-2-EMPLOYER", "EI-2-PROVLAW", "EI-2-SPECIAL", "EI-69-6", "EI-69-7", "EI-69-8", "EI-2-BENEFITS"],
+    eiPremCond := some (.and (.hasFact .qualifyingWageLossBenefitPayments) (.hasFact .paymentsUnderProvincialLawReduceCorrespondingBenefits)) }
 
 def rule_EI_69_3_A : Rule :=
   { id := "EI-69-3-A",
@@ -258,7 +266,8 @@ def rule_EI_69_3_A : Rule :=
     quote := "prescribing the manner and time for making an application for a premium reduction;",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-PRESCRIBED", "EI-2-COMMISSION"] }
+    defLinks := ["EI-2-PRESCRIBED", "EI-2-COMMISSION"],
+    eiPremCond := some (.hasFact .partOfS69_1Or2SchemeWithGicApproval) }
 
 def rule_EI_69_3_B : Rule :=
   { id := "EI-69-3-B",
@@ -272,7 +281,8 @@ def rule_EI_69_3_B : Rule :=
     quote := "prescribing the standards that must be met by a plan to qualify for a premium reduction and the time during which the plan must be in effect;",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-PRESCRIBED", "EI-2-COMMISSION"] }
+    defLinks := ["EI-2-PRESCRIBED", "EI-2-COMMISSION"],
+    eiPremCond := some (.hasFact .partOfS69_1Or2SchemeWithGicApproval) }
 
 def rule_EI_69_3_C : Rule :=
   { id := "EI-69-3-C",
@@ -286,7 +296,8 @@ def rule_EI_69_3_C : Rule :=
     quote := "prescribing the method for determining the amount of reduction for plans that meet the prescribed standards and the use to be made of actuarial calculations and estimates;",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-PRESCRIBED", "EI-2-COMMISSION"] }
+    defLinks := ["EI-2-PRESCRIBED", "EI-2-COMMISSION"],
+    eiPremCond := some (.hasFact .partOfS69_1Or2SchemeWithGicApproval) }
 
 def rule_EI_69_3_D : Rule :=
   { id := "EI-69-3-D",
@@ -300,7 +311,8 @@ def rule_EI_69_3_D : Rule :=
     quote := "prescribing the manner in which insured persons are to benefit from the premium reduction;",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-PRESCRIBED", "EI-2-INSURED", "EI-2-COMMISSION"] }
+    defLinks := ["EI-2-PRESCRIBED", "EI-2-INSURED", "EI-2-COMMISSION"],
+    eiPremCond := some (.hasFact .partOfS69_1Or2SchemeWithGicApproval) }
 
 def rule_EI_69_3_E : Rule :=
   { id := "EI-69-3-E",
@@ -314,7 +326,8 @@ def rule_EI_69_3_E : Rule :=
     quote := "providing for the making of decisions relating to premium reduction and appeals in cases of dispute;",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-COMMISSION"] }
+    defLinks := ["EI-2-COMMISSION"],
+    eiPremCond := some (.hasFact .partOfS69_1Or2SchemeWithGicApproval) }
 
 def rule_EI_69_3_F : Rule :=
   { id := "EI-69-3-F",
@@ -328,7 +341,8 @@ def rule_EI_69_3_F : Rule :=
     quote := "prescribing how the insured earnings of insured persons will be reported by employers to the Canada Revenue Agency; and",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-PRESCRIBED", "EI-2-INSURED", "EI-2-EMPLOYER", "EI-2-COMMISSION"] }
+    defLinks := ["EI-2-PRESCRIBED", "EI-2-INSURED", "EI-2-EMPLOYER", "EI-2-COMMISSION"],
+    eiPremCond := some (.hasFact .partOfS69_1Or2SchemeWithGicApproval) }
 
 def rule_EI_69_3_G : Rule :=
   { id := "EI-69-3-G",
@@ -342,7 +356,8 @@ def rule_EI_69_3_G : Rule :=
     quote := "generally, providing for any other matters necessary for carrying out the purposes and provisions of subsections (1) and (2).",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-COMMISSION"] }
+    defLinks := ["EI-2-COMMISSION"],
+    eiPremCond := some (.hasFact .partOfS69_1Or2SchemeWithGicApproval) }
 
 def rule_EI_69_4 : Rule :=
   { id := "EI-69-4",
@@ -358,7 +373,8 @@ def rule_EI_69_4 : Rule :=
     quote := "If an application for an employer’s premium reduction is made within 36 months after the time prescribed for making it, the Commission may, subject to prescribed conditions, regard the application as having been made at the prescribed time if the applicant shows that there was good cause for the delay throughout the period beginning at the prescribed time and ending on the day when the application was made.",
     formula := none,
     amounts := [("late_filing_window_months", ⟨36, 1⟩)],
-    defLinks := ["EI-2-PRESCRIBED", "EI-2-EP", "EI-2-COMMISSION", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-2-PRESCRIBED", "EI-2-EP", "EI-2-COMMISSION", "EI-2-EMPLOYER"],
+    eiPremCond := some (.and (.and (.monthsElapsedAtMost 36) (.hasFact .goodCauseThroughoutDelay)) (.hasFact .subjectToPrescribedConditions)) }
 
 def rule_EI_69_5 : Rule :=
   { id := "EI-69-5",
@@ -372,7 +388,8 @@ def rule_EI_69_5 : Rule :=
     quote := "The Commission may reconsider any decision relating to an employer’s premium reduction within 36 months after the date of the decision and any new decision that it makes shall apply in place of the reconsidered decision.",
     formula := none,
     amounts := [("reconsideration_window_months", ⟨36, 1⟩)],
-    defLinks := ["EI-2-EP", "EI-2-COMMISSION", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-2-EP", "EI-2-COMMISSION", "EI-2-EMPLOYER"],
+    eiPremCond := some (.monthsElapsedAtMost 36) }
 
 def rule_EI_69_6 : Rule :=
   { id := "EI-69-6",
@@ -484,7 +501,8 @@ def rule_EI_82_3 : Rule :=
     quote := "If the employer is a prescribed person at the prescribed time, the remittance shall be made to the account of the Receiver General at a financial institution, within the meaning that would be assigned by the definition financial institution in subsection 190(1) of the Income Tax Act if it were read without reference to paragraphs (d) and (e) of that subsection.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-PRESCRIBED", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-2-PRESCRIBED", "EI-2-EMPLOYER"],
+    eiPremCond := some (.hasFact .employerIsPrescribedPersonAtPrescribedTime) }
 
 def rule_EI_82_31 : Rule :=
   { id := "EI-82-31",
@@ -500,7 +518,8 @@ def rule_EI_82_31 : Rule :=
     quote := "For the purpose of subsection (3), a prescribed person referred to in that subsection is deemed to have remitted an amount to the account of the Receiver General at a financial institution referred to in that subsection if the prescribed person has remitted the amount to the Receiver General at least one day before the day on which the amount is due.",
     formula := none,
     amounts := [("minimum_days_early", ⟨1, 1⟩)],
-    defLinks := ["EI-2-PRESCRIBED"] }
+    defLinks := ["EI-2-PRESCRIBED"],
+    eiPremCond := some (.and (.hasFact .appliesForS82_3Only) (.daysBeforeDueDateAtLeast 1)) }
 
 def rule_EI_82_4 : Rule :=
   { id := "EI-82-4",
@@ -532,7 +551,8 @@ def rule_EI_82_5A : Rule :=
     quote := "An employer is not liable for failing to make a deduction from the remuneration of an insured person or for any amount that should have been deducted if",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED", "EI-81-MIN"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED", "EI-81-MIN"],
+    eiPremCond := some (.and (.and (.hasFact .writtenS90RulingNoDeductionRequired) (.not (.hasFact .rulingBasedOnMateriallyIncorrectEmployerInfo))) (.hasFact .laterS91Or103DecisionDeductionRequired)) }
 
 def rule_EI_82_5B : Rule :=
   { id := "EI-82-5B",
@@ -546,7 +566,8 @@ def rule_EI_82_5B : Rule :=
     quote := "but once the decision under section 91 or 103 is communicated to the employer, the employer is liable without interest or penalties under this Act to pay the premium required to be paid by the employer with respect to the insured person.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-EP", "EI-2-INSURED", "EI-81-MIN"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-EP", "EI-2-INSURED", "EI-81-MIN"],
+    eiPremCond := some (.and (.and (.and (.hasFact .writtenS90RulingNoDeductionRequired) (.not (.hasFact .rulingBasedOnMateriallyIncorrectEmployerInfo))) (.hasFact .laterS91Or103DecisionDeductionRequired)) (.hasFact .reversalCommunicatedToEmployer)) }
 
 def rule_EI_82_6A : Rule :=
   { id := "EI-82-6A",
@@ -560,7 +581,8 @@ def rule_EI_82_6A : Rule :=
     quote := "An employer who fails to deduct the employee’s premium as required by subsection (1) from a payment of remuneration to an insured person may deduct an amount equal to it from any subsequent payment of remuneration made to the insured person within 12 months after making the payment from which the deduction was required, but the employer may not deduct, in addition to the premium required by subsection (1), more than one other such premium that the employer previously failed to deduct.",
     formula := none,
     amounts := [("catch_up_months", ⟨12, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-WP", "EI-2-INSURED"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-WP", "EI-2-INSURED"],
+    eiPremCond := some (.and (.hasFact .subsequentPaymentToSameInsuredPerson) (.monthsElapsedAtMost 12)) }
 
 def rule_EI_82_6B : Rule :=
   { id := "EI-82-6B",
@@ -604,7 +626,8 @@ def rule_EI_82_8 : Rule :=
     quote := "If an employer has failed to remit to the Receiver General an amount that the employer was required to remit at the time when it was required, the employer shall pay to the Receiver General interest on that amount at the prescribed rate computed from the day on which the employer was so required to remit the amount to the day of remittance of the amount to the Receiver General.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-PRESCRIBED"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-PRESCRIBED"],
+    eiPremCond := some (.hasFact .amountNotRemittedAtRequiredTime) }
 
 def rule_EI_82_9AI : Rule :=
   { id := "EI-82-9AI",
@@ -620,7 +643,8 @@ def rule_EI_82_9AI : Rule :=
     quote := "the Receiver General receives that amount on or before the day it was due, but that amount is not paid in the manner required, 3% of that amount,",
     formula := some (Expr.rate ⟨3, 100⟩ (Expr.var "requiredRemittance")),
     amounts := [("remittance_penalty_rate", ⟨3, 100⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.and (.hasFact .receivedByDueDay) (.not (.hasFact .paidInRequiredManner))) }
 
 def rule_EI_82_9AIIA : Rule :=
   { id := "EI-82-9AIIA",
@@ -636,7 +660,8 @@ def rule_EI_82_9AIIA : Rule :=
     quote := "no more than three days after it was due, 3% of that amount,",
     formula := some (Expr.rate ⟨3, 100⟩ (Expr.var "requiredRemittance")),
     amounts := [("remittance_penalty_rate", ⟨3, 100⟩), ("max_days", ⟨3, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.daysLateInRange 1 3) }
 
 def rule_EI_82_9AIIB : Rule :=
   { id := "EI-82-9AIIB",
@@ -652,7 +677,8 @@ def rule_EI_82_9AIIB : Rule :=
     quote := "more than three days and no more than five days after it was due, 5% of that amount, or",
     formula := some (Expr.rate ⟨5, 100⟩ (Expr.var "requiredRemittance")),
     amounts := [("remittance_penalty_rate", ⟨5, 100⟩), ("lower_days_exclusive", ⟨3, 1⟩), ("max_days", ⟨5, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.daysLateInRange 4 5) }
 
 def rule_EI_82_9AIIC : Rule :=
   { id := "EI-82-9AIIC",
@@ -668,7 +694,8 @@ def rule_EI_82_9AIIC : Rule :=
     quote := "more than five days and no more than seven days after it was due, 7% of that amount, or",
     formula := some (Expr.rate ⟨7, 100⟩ (Expr.var "requiredRemittance")),
     amounts := [("remittance_penalty_rate", ⟨7, 100⟩), ("lower_days_exclusive", ⟨5, 1⟩), ("max_days", ⟨7, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.daysLateInRange 6 7) }
 
 def rule_EI_82_9AIII : Rule :=
   { id := "EI-82-9AIII",
@@ -684,7 +711,8 @@ def rule_EI_82_9AIII : Rule :=
     quote := "that amount is not paid or remitted on or before the seventh day after it was due, 10% of that amount; or",
     formula := some (Expr.rate ⟨10, 100⟩ (Expr.var "requiredRemittance")),
     amounts := [("remittance_penalty_rate", ⟨10, 100⟩), ("deadline_days", ⟨7, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.daysLateAbove 7) }
 
 def rule_EI_82_9B : Rule :=
   { id := "EI-82-9B",
@@ -698,7 +726,8 @@ def rule_EI_82_9B : Rule :=
     quote := "20% of the amount if at the time of the failure a penalty under this subsection was payable by the employer for an amount that the employer was required to remit during the year and the failure was made knowingly or under circumstances amounting to gross negligence.",
     formula := some (Expr.rate ⟨20, 100⟩ (Expr.var "requiredRemittance")),
     amounts := [("remittance_penalty_rate", ⟨20, 100⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.and (.hasFact .priorS82_9PenaltyPayableInYear) (.hasFact .knowingOrGrosslyNegligentFailure)) }
 
 def rule_EI_82_01_1 : Rule :=
   { id := "EI-82-01-1",
@@ -715,7 +744,8 @@ def rule_EI_82_01_1 : Rule :=
     quote := "Subject to subsection (2), an amount deducted by an employer under subsection 82(1) for a year after 2015 in respect of an excess payment that was paid — as a result of a clerical, administrative or system error — as remuneration to an insured person is deemed not to have been deducted for the purposes of this Act if",
     formula := none,
     amounts := [("first_excluded_year", ⟨2015, 1⟩), ("election_window_years", ⟨3, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED", "EI-2-YEAR", "EI-81-MIN"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED", "EI-2-YEAR", "EI-81-MIN"],
+    eiPremCond := some (.and (.and (.and (.and (.calendarYearAbove 2015) (.hasFact .excessRemunerationFromClericalAdminOrSystemError)) (.hasFact .employerElectsAndEmployeeRepaysWithin3Years)) (.not (.hasFact .correctingInfoReturnFiledBeforeElection))) (.hasFact .additionalMinisterConditionsMet)) }
 
 def rule_EI_82_01_2 : Rule :=
   { id := "EI-82-01-2",
@@ -743,7 +773,8 @@ def rule_EI_82_1_SUCCESSOR : Rule :=
     quote := "the successor employer may, for the application of section 82, take into account the amounts deducted, remitted or paid under this Act by the former employer in respect of the year in relation to the employment of the employee as if they had been deducted, remitted or paid by the successor employer.",
     formula := none,
     amounts := [("first_excluded_year", ⟨2003, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR", "EI-2-WP", "EI-2-EP"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-YEAR", "EI-2-WP", "EI-2-EP"],
+    eiPremCond := some (.and (.calendarYearAbove 2003) (.hasFact .immediateEmployerSuccessionUnderS82_1)) }
 
 def rule_EI_82_1_MATCH : Rule :=
   { id := "EI-82-1-MATCH",
@@ -771,7 +802,8 @@ def rule_EI_83_1 : Rule :=
     quote := "If an employer who fails to deduct or remit an amount as and when required under subsection 82(1) is a corporation, the persons who were the directors of the corporation at the time when the failure occurred are jointly and severally, or solidarily, liable, together with the corporation, to pay Her Majesty that amount and any related interest or penalties.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER"] }
+    defLinks := ["EI-2-EMPLOYER"],
+    eiPremCond := some (.hasFact .corporateEmployerFailedS82_1) }
 
 def rule_EI_83_2 : Rule :=
   { id := "EI-83-2",
@@ -901,7 +933,8 @@ def rule_EI_85_3 : Rule :=
     quote := "No assessment, reassessment or additional assessment of an amount payable by an employer under this Act may be made by the Minister under this section after three years have elapsed after the end of the year in which any premium in relation to which that amount is payable should have been paid, unless the employer has made a misrepresentation or committed fraud in filing a return or in supplying information about the return under this Part.",
     formula := none,
     amounts := [("limitation_years", ⟨3, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.and (.yearsElapsedAbove 3) (.not (.hasFact .employerMisrepresentationOrFraudInPartIV))) }
 
 def rule_EI_85_4 : Rule :=
   { id := "EI-85-4",
@@ -959,7 +992,8 @@ def rule_EI_87_1 : Rule :=
     quote := "An employer paying remuneration to a person they employ in insurable employment shall keep records and books of account at the employer’s place of business or residence in Canada, or at such other place as may be designated by the Minister, in such form and containing such information, including the Social Insurance Number of each insured person, as will enable the determination of any premiums payable under this Act or any premiums or other amounts that should have been deducted or paid.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-81-MIN", "EI-2-INSURED", "EI-2-EMPLOYMENT"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-81-MIN", "EI-2-INSURED", "EI-2-EMPLOYMENT"],
+    eiPremCond := some (.hasFact .employerPaysRemunerationForInsurableEmployment) }
 
 def rule_EI_87_2A : Rule :=
   { id := "EI-87-2A",
@@ -1001,7 +1035,8 @@ def rule_EI_87_3 : Rule :=
     quote := "The employer shall retain the records and books of account and every account and voucher necessary to verify the information contained in them for six years after the year for which they are kept, or until written permission for their prior disposal is given by the Minister.",
     formula := none,
     amounts := [("retention_years", ⟨6, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-81-MIN", "EI-2-YEAR"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-81-MIN", "EI-2-YEAR"],
+    eiPremCond := some (.and (.and (.hasFact .includesAllRecordsBooksAccountsVouchers) (.yearsElapsedAtMost 6)) (.not (.hasFact .writtenMinisterEarlyDisposalPermission))) }
 
 def rule_EI_87_31 : Rule :=
   { id := "EI-87-31",
@@ -1015,7 +1050,8 @@ def rule_EI_87_31 : Rule :=
     quote := "Every employer required by this section to keep records who does so electronically shall retain them in an electronically readable format for the retention period referred to in subsection (3).",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER"] }
+    defLinks := ["EI-2-EMPLOYER"],
+    eiPremCond := some (.hasFact .keepsS87RecordsElectronically) }
 
 def rule_EI_87_32 : Rule :=
   { id := "EI-87-32",
@@ -1045,7 +1081,8 @@ def rule_EI_87_4 : Rule :=
     quote := "If the employer or one of their employees is subject to a ruling under section 90 or has made an appeal to the Minister under section 91, the employer shall retain every record, book of account, account and voucher necessary for dealing with the ruling or the appeal until the ruling is made or the appeal is disposed of and any further appeal is disposed of or the time for filing a further appeal has expired.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-81-MIN"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-81-MIN"],
+    eiPremCond := some (.hasFact .subjectToS90RulingOrS91Appeal) }
 
 def rule_EI_89_1 : Rule :=
   { id := "EI-89-1",
@@ -1227,7 +1264,8 @@ def rule_EI_90_2B : Rule :=
     quote := "a request by any other person must be made before the June 30 following the year to which the question relates.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-YEAR", "EI-2-COMMISSION"] }
+    defLinks := ["EI-2-YEAR", "EI-2-COMMISSION"],
+    eiPremCond := some (.and (.not (.hasFact .requesterIsCommission)) (.mmddBefore 630)) }
 
 def rule_EI_90_3 : Rule :=
   { id := "EI-90-3",
@@ -1257,7 +1295,8 @@ def rule_EI_90_4A : Rule :=
     quote := "an amount deducted from the remuneration of the person or paid by an employer as a premium for the person is deemed to have been deducted or paid in accordance with this Act; or",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED"],
+    eiPremCond := some (.not (.hasFact .rulingRequestMadeAboutInsuredPerson)) }
 
 def rule_EI_90_4B : Rule :=
   { id := "EI-90-4B",
@@ -1273,7 +1312,8 @@ def rule_EI_90_4B : Rule :=
     quote := "an amount that has not been so deducted or paid is deemed not to have been required to be deducted or paid in accordance with this Act.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-INSURED"] }
+    defLinks := ["EI-2-INSURED"],
+    eiPremCond := some (.not (.hasFact .rulingRequestMadeAboutInsuredPerson)) }
 
 def rule_EI_90_01 : Rule :=
   { id := "EI-90-01",
@@ -1315,7 +1355,8 @@ def rule_EI_91_B : Rule :=
     quote := "An appeal to the Minister from a ruling may be made by the Commission at any time and by any other person concerned within 90 days after the person is notified of the ruling.",
     formula := none,
     amounts := [("appeal_days", ⟨90, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-COMMISSION"] }
+    defLinks := ["EI-81-MIN", "EI-2-COMMISSION"],
+    eiPremCond := some (.daysAfterNoticeAtMost 90) }
 
 def rule_EI_92 : Rule :=
   { id := "EI-92",
@@ -1329,7 +1370,8 @@ def rule_EI_92 : Rule :=
     quote := "An employer who has been assessed under section 85 may appeal to the Minister for a reconsideration of the assessment, either as to whether an amount should be assessed as payable or as to the amount assessed, within 90 days after being notified of the assessment.",
     formula := none,
     amounts := [("appeal_days", ⟨90, 1⟩)],
-    defLinks := ["EI-2-EMPLOYER", "EI-81-MIN", "EI-85-1B"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-81-MIN", "EI-85-1B"],
+    eiPremCond := some (.daysAfterNoticeAtMost 90) }
 
 def rule_EI_93_1 : Rule :=
   { id := "EI-93-1",
@@ -1416,7 +1458,8 @@ def rule_EI_86_2 : Rule :=
     quote := "in trust for Her Majesty and for payment to Her Majesty in the manner and at the time provided under this Act.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED", "EI-2-WP", "EI-86-22"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-INSURED", "EI-2-WP", "EI-86-22"],
+    eiPremCond := some (.hasFact .deductedEmployeePremiumNotRemitted) }
 
 def rule_EI_86_21A : Rule :=
   { id := "EI-86-21A",
@@ -1433,7 +1476,8 @@ def rule_EI_86_21A : Rule :=
     quote := "to be held, from the time the amount was deducted by the employer, separate and apart from the property of the employer, in trust for Her Majesty whether or not the property is subject to such a security interest, and",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-86-22"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-86-22"],
+    eiPremCond := some (.and (.and (.and (.hasFact .s86_2Applies) (.hasFact .propertyEqualInValueToDeemedTrust)) (.hasFact .biaSs81_1And81_2ExceptedFromPriorityOverride)) (.hasFact .deemedTrustAmountNotRemittedWhenAndAsRequired)) }
 
 def rule_EI_86_21B : Rule :=
   { id := "EI-86-21B",
@@ -1449,7 +1493,8 @@ def rule_EI_86_21B : Rule :=
     quote := "to form no part of the estate or property of the employer from the time the amount was so deducted, whether or not the property has in fact been kept separate and apart from the estate or property of the employer and whether or not the property is subject to such a security interest",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-86-22"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-86-22"],
+    eiPremCond := some (.and (.and (.hasFact .s86_2_1DeemedTrustApplies) (.hasFact .biaSs81_1And81_2ExceptedFromPriorityOverride)) (.hasFact .deemedTrustAmountNotRemittedWhenAndAsRequired)) }
 
 def rule_EI_86_21C : Rule :=
   { id := "EI-86-21C",
@@ -1465,7 +1510,8 @@ def rule_EI_86_21C : Rule :=
     quote := "is property beneficially owned by Her Majesty notwithstanding any security interest in such property or in the proceeds thereof",
     formula := none,
     amounts := [],
-    defLinks := ["EI-86-22", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-86-22", "EI-2-EMPLOYER"],
+    eiPremCond := some (.hasFact .deemedTrustAmountNotRemittedWhenAndAsRequired) }
 
 def rule_EI_86_21D : Rule :=
   { id := "EI-86-21D",
@@ -1479,7 +1525,8 @@ def rule_EI_86_21D : Rule :=
     quote := "the proceeds of such property shall be paid to the Receiver General in priority to all such security interests.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-86-22", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-86-22", "EI-2-EMPLOYER"],
+    eiPremCond := some (.hasFact .deemedTrustAmountNotRemittedWhenAndAsRequired) }
 
 def rule_EI_86_22 : Rule :=
   { id := "EI-86-22",
@@ -1507,7 +1554,8 @@ def rule_EI_86_3 : Rule :=
     quote := "Before distributing any property over which a responsible representative has control in that capacity, the responsible representative shall obtain a certificate from the Minister certifying the payment, or acceptance by the Minister of security for payment, of all amounts",
     formula := none,
     amounts := [],
-    defLinks := ["EI-86-7", "EI-81-MIN", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-86-7", "EI-81-MIN", "EI-2-EMPLOYER"],
+    eiPremCond := some (.hasFact .coversS86_3ParasAAndBCertifiedAmounts) }
 
 def rule_EI_86_4A : Rule :=
   { id := "EI-86-4A",
@@ -1521,7 +1569,8 @@ def rule_EI_86_4A : Rule :=
     quote := "If the responsible representative distributes to one or more persons property over which the responsible representative has control in that capacity, without obtaining the certificate, the responsible representative is personally liable for the payment of the amounts to the extent of the value of the property distributed and the Minister may assess the responsible representative for the amounts in the same manner and with the same effect as an assessment made under section 85.",
     formula := some (Expr.lesser (Expr.var "amountsOwed") (Expr.var "distributedPropertyValue")),
     amounts := [],
-    defLinks := ["EI-86-7", "EI-81-MIN"] }
+    defLinks := ["EI-86-7", "EI-81-MIN"],
+    eiPremCond := some (.hasFact .representativeDistributesControlledPropertyWithoutCert) }
 
 def rule_EI_86_4B : Rule :=
   { id := "EI-86-4B",
@@ -1535,7 +1584,8 @@ def rule_EI_86_4B : Rule :=
     quote := "the Minister may assess the responsible representative for the amounts in the same manner and with the same effect as an assessment made under section 85.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-86-7", "EI-81-MIN", "EI-85-1B"] }
+    defLinks := ["EI-86-7", "EI-81-MIN", "EI-85-1B"],
+    eiPremCond := some (.and (.hasFact .representativeDistributesControlledPropertyWithoutCert) (.hasFact .assessedAmountWithinDistributedValueCap)) }
 
 def rule_EI_86_5 : Rule :=
   { id := "EI-86-5",
@@ -1653,7 +1703,8 @@ def rule_EI_88_3 : Rule :=
     quote := "the judge may issue a warrant authorizing an authorized person to enter the dwelling-house subject to such conditions as may be specified in the warrant.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-81-JUDGE", "EI-81-MIN", "EI-81-AP", "EI-2-DWELLING"] }
+    defLinks := ["EI-81-JUDGE", "EI-81-MIN", "EI-81-AP", "EI-2-DWELLING"],
+    eiPremCond := some (.and (.hasFact .ministerExParteApplicationOnOath) (.hasFact .dwellingWarrantThreeStatutoryConditionsMet)) }
 
 def rule_EI_88_4A : Rule :=
   { id := "EI-88-4A",
@@ -1745,7 +1796,8 @@ def rule_EI_88_7 : Rule :=
     quote := "On ex parte application by the Minister, a judge may, subject to such conditions as the judge considers appropriate, authorize the Minister to impose on a third party a requirement under subsection (5) relating to an unnamed person or more than one unnamed person, in this section referred to as the “group”, if the judge is satisfied by information on oath that",
     formula := none,
     amounts := [],
-    defLinks := ["EI-81-JUDGE", "EI-81-MIN", "EI-2-DOCUMENTS", "EI-88-6-THIRD-PARTY", "EI-88-7-GROUP"] }
+    defLinks := ["EI-81-JUDGE", "EI-81-MIN", "EI-2-DOCUMENTS", "EI-88-6-THIRD-PARTY", "EI-88-7-GROUP"],
+    eiPremCond := some (.and (.and (.and (.and (.and (.hasFact .ministerExParteApplicationOnOath) (.hasFact .unnamedTargetAscertainable)) (.hasFact .verifiesPartIVCompliance)) (.hasFact .reasonableGroundsTargetMayHaveFailedCompliance)) (.hasFact .infoNotOtherwiseMoreReadilyAvailable)) (.hasFact .subjectToAppropriateJudgeConditions)) }
 
 def rule_EI_88_8 : Rule :=
   { id := "EI-88-8",
@@ -1773,7 +1825,8 @@ def rule_EI_88_9 : Rule :=
     quote := "If the authorization is granted, a third party on whom it is served may, within 15 days after it is served, apply for a review of the authorization to the judge who granted it or, if the judge is unable to act, to another judge of the same court.",
     formula := none,
     amounts := [("review_days", ⟨15, 1⟩)],
-    defLinks := ["EI-81-JUDGE", "EI-88-6-THIRD-PARTY"] }
+    defLinks := ["EI-81-JUDGE", "EI-88-6-THIRD-PARTY"],
+    eiPremCond := some (.daysAfterNoticeAtMost 15) }
 
 def rule_EI_88_10A : Rule :=
   { id := "EI-88-10A",
@@ -1829,7 +1882,8 @@ def rule_EI_88_12A : Rule :=
     quote := "the person by whom it is inspected, audited, or examined or to whom it is provided, or any officer of the Canada Revenue Agency, may make one or more copies, or have them made; and",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-DOCUMENTS"] }
+    defLinks := ["EI-2-DOCUMENTS"],
+    eiPremCond := some (.hasFact .documentInspectedAuditedExaminedOrProvidedUnderS88) }
 
 def rule_EI_88_12B : Rule :=
   { id := "EI-88-12B",
@@ -2059,7 +2113,8 @@ def rule_EI_66_8 : Rule :=
     quote := "On the joint recommendation of the Minister and the Minister of Finance, the Governor in Council may change the maximum percentage referred to in subsection (7) by which the premium rate may be increased or decreased from one year to the next, if the Governor in Council considers it to be in the public interest.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-MIN", "EI-2-YEAR"] }
+    defLinks := ["EI-2-MIN", "EI-2-YEAR"],
+    eiPremCond := some (.and (.hasFact .jointRecommendationOfMinisters) (.hasFact .gicConsidersInPublicInterest)) }
 
 def rule_EI_66_9 : Rule :=
   { id := "EI-66-9",
@@ -2325,7 +2380,8 @@ def rule_EI_66_32_1A : Rule :=
     quote := "if the Governor in Council considers it to be in the public interest, substitute a premium rate for the following year that is different from the one set by the Commission under section 66; or",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-MIN", "EI-2-YEAR", "EI-2-COMMISSION"] }
+    defLinks := ["EI-2-MIN", "EI-2-YEAR", "EI-2-COMMISSION"],
+    eiPremCond := some (.and (.and (.and (.hasFact .jointRecommendationOfMinisters) (.mmddAtMost 930)) (.hasFact .gicConsidersInPublicInterest)) (.hasFact .commissionSetS66Rate)) }
 
 def rule_EI_66_32_1B : Rule :=
   { id := "EI-66-32-1B",
@@ -2339,7 +2395,8 @@ def rule_EI_66_32_1B : Rule :=
     quote := "if the Commission has not set a premium rate under that section by September 14 in the year, set one for the following year.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-MIN", "EI-2-COMMISSION", "EI-2-YEAR"] }
+    defLinks := ["EI-2-MIN", "EI-2-COMMISSION", "EI-2-YEAR"],
+    eiPremCond := some (.and (.and (.hasFact .jointRecommendationOfMinisters) (.mmddAtMost 930)) (.not (.hasFact .commissionSetS66RateBySept14))) }
 
 def rule_EI_66_32_2 : Rule :=
   { id := "EI-66-32-2",
@@ -2796,7 +2853,8 @@ def rule_EI_78 : Rule :=
     quote := "The total amount that may be paid out by the Commission under section 61 and paragraph 63(1)(a) and charged to the Employment Insurance Operating Account under this Part in a fiscal year must not exceed 0.8% of the insurable earnings of all insured persons from which the prescribed amount is deducted under subsection 82(1) in that year as or on account of employee’s premiums, as estimated by the Commission and set out in the Main Estimates tabled in Parliament.",
     formula := some (Expr.rate ⟨8, 1000⟩ (Expr.var "estimatedDeductedInsurableEarnings")),
     amounts := [("fiscal_year_ceiling_rate", ⟨8, 1000⟩)],
-    defLinks := ["EI-2-COMMISSION", "EI-2-IE", "EI-2-INSURED", "EI-2-PRESCRIBED", "EI-2-WP"] }
+    defLinks := ["EI-2-COMMISSION", "EI-2-IE", "EI-2-INSURED", "EI-2-PRESCRIBED", "EI-2-WP"],
+    eiPremCond := some (.and (.hasFact .combinesS61AndS63_1_aPaymentsChargedUnderPartIII) (.hasFact .baseIsEstimatedQualifyingInsurableEarningsInMainEstimates)) }
 
 def rule_EI_79_A : Rule :=
   { id := "EI-79-A",
@@ -2982,7 +3040,8 @@ def rule_EI_97_2 : Rule :=
     quote := "administer oaths and take and receive affidavits, declarations and solemn affirmations",
     formula := none,
     amounts := [],
-    defLinks := ["EI-81-MIN", "EI-2-AFFIDAVIT"] }
+    defLinks := ["EI-81-MIN", "EI-2-AFFIDAVIT"],
+    eiPremCond := some (.and (.and (.hasFact .designatedByMinisterForOaths) (.hasFact .employmentInSpecifiedEiStatutoryProvisions)) (.hasFact .actingInCourseOfSpecifiedEmployment)) }
 
 def rule_EI_98_1 : Rule :=
   { id := "EI-98-1",
@@ -3012,7 +3071,8 @@ def rule_EI_98_2A : Rule :=
     quote := "certificates made by the Minister of National Revenue under subsection (1)",
     formula := none,
     amounts := [],
-    defLinks := ["EI-81-MIN"] }
+    defLinks := ["EI-81-MIN"],
+    eiPremCond := some (.or (.hasFact .mnrCertificateUnderS98_1) (.hasFact .historicalS79Uia1971CertificateAfterJan1_1972)) }
 
 def rule_EI_98_2B : Rule :=
   { id := "EI-98-2B",
@@ -3044,7 +3104,8 @@ def rule_EI_98_3 : Rule :=
     quote := "as it read immediately before September 13, 1988, continues to apply with respect to that certificate or document.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-DOCUMENTS"] }
+    defLinks := ["EI-2-DOCUMENTS"],
+    eiPremCond := some (.or (.hasFact .courtActionPendingOnFeb10_1988) (.hasFact .courtDecisionGivenOnOrBeforeFeb10_1988)) }
 
 def rule_EI_99 : Rule :=
   { id := "EI-99",
@@ -3288,7 +3349,8 @@ def rule_EI_96_1 : Rule :=
     quote := "If a person has made an overpayment on account of their employee’s premiums, or has made a payment of employee’s premiums during a year when the person was not employed in insurable employment, the Minister shall refund to the person the amount of the overpayment or payment if the person applies in writing to the Minister within three years after the end of that year.",
     formula := none,
     amounts := [("application_years", ⟨3, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-WP", "EI-2-YEAR", "EI-2-EMPLOYMENT", "EI-95"] }
+    defLinks := ["EI-81-MIN", "EI-2-WP", "EI-2-YEAR", "EI-2-EMPLOYMENT", "EI-95"],
+    eiPremCond := some (.and (.and (.hasFact .employeePremiumOverpaymentOrNoInsurableEmployment) (.hasFact .writtenApplicationToMinister)) (.yearsElapsedAtMost 3)) }
 
 def rule_EI_96_2 : Rule :=
   { id := "EI-96-2",
@@ -3302,7 +3364,8 @@ def rule_EI_96_2 : Rule :=
     quote := "If an amount on account of a premium has been deducted from the remuneration of a person during a year, or has been paid by an employer with respect to a person employed by the employer during a year, and by a decision on an appeal under section 91, 92 or 103 it is decided that the amount so deducted or paid exceeds the amount required to be deducted or paid, or should not have been deducted or paid, the Minister shall refund the excess amount or the amount that should not have been deducted or paid if the person or the employer applies in writing to the Minister within 30 days after the decision is communicated to the person or employer, as the case may be.",
     formula := none,
     amounts := [("application_days_from_decision", ⟨30, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.and (.and (.hasFact .appealDecisionUnderS91_92Or103) (.hasFact .writtenApplicationToMinister)) (.daysAfterNoticeAtMost 30)) }
 
 def rule_EI_96_3 : Rule :=
   { id := "EI-96-3",
@@ -3318,7 +3381,8 @@ def rule_EI_96_3 : Rule :=
     quote := "Notwithstanding anything in this Part, if a person or employer applies to and satisfies the Minister that, for any year, the amount deducted from the remuneration of the person, or paid by the employer with respect to a person, as the case may be, is in excess of the amount required to be deducted or paid for the year, or should not have been deducted or paid, the Minister may refund the excess amount or the amount that should not have been deducted or paid if the application is made within three years after the end of that year.",
     formula := none,
     amounts := [("application_years", ⟨3, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.and (.yearsElapsedAtMost 3) (.hasFact .applicantSatisfiesMinisterOfExcessOrUnnecessaryAmount)) }
 
 def rule_EI_96_3_1 : Rule :=
   { id := "EI-96-3-1",
@@ -3332,7 +3396,8 @@ def rule_EI_96_3_1 : Rule :=
     quote := "If an amount remitted by an employer is deemed under section 82.01 not to have been deducted, the Minister may refund that amount to the employer if the employer applies to the Minister for the refund within three years after the end of the year for which the amount was remitted.",
     formula := none,
     amounts := [("application_years", ⟨3, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-YEAR"],
+    eiPremCond := some (.and (.hasFact .amountDeemedNotDeductedUnderS82_01) (.yearsElapsedAtMost 3)) }
 
 def rule_EI_96_4 : Rule :=
   { id := "EI-96-4",
@@ -3346,7 +3411,8 @@ def rule_EI_96_4 : Rule :=
     quote := "If a person has insurable earnings of not more than $2,000 in a year, the Minister shall refund to the person the aggregate of all amounts deducted as required from the insurable earnings, whether by one or more employers, on account of the person’s employee’s premiums for that year.",
     formula := some (Expr.var "deductedEmployeePremiums"),
     amounts := [("insurable_earnings_ceiling", ⟨2000, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-IE", "EI-2-WP", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-IE", "EI-2-WP", "EI-2-YEAR"],
+    eiPremCond := some (.earningsCentsAtMost 200000) }
 
 def rule_EI_96_4_1 : Rule :=
   { id := "EI-96-4-1",
@@ -3362,7 +3428,8 @@ def rule_EI_96_4_1 : Rule :=
     quote := "No refund shall be made to a person under subsection (4) if the person is also a self-employed person to whom Part VII.1 applies and the person’s total earnings from insurable employment and from self-employment calculated in accordance with that Part are more than $2,000 in a year.",
     formula := none,
     amounts := [("combined_earnings_threshold", ⟨2000, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-YEAR", "EI-2-EMPLOYMENT"] }
+    defLinks := ["EI-81-MIN", "EI-2-YEAR", "EI-2-EMPLOYMENT"],
+    eiPremCond := some (.and (.hasFact .selfEmployedUnderPartVII_1) (.earningsCentsAbove 200000)) }
 
 def rule_EI_96_5 : Rule :=
   { id := "EI-96-5",
@@ -3376,7 +3443,8 @@ def rule_EI_96_5 : Rule :=
     quote := "If a person who is not a self-employed person to whom Part VII.1 applies has insurable earnings of more than $2,000 in a year, but the insurable earnings minus the aggregate of all deducted amounts mentioned in subsection (4) are less than $2,000, the Minister shall refund to the person an amount calculated in accordance with the following formula if that amount is more than $1:",
     formula := some (Expr.sub (Expr.lit ⟨2000, 1⟩) (Expr.sub (Expr.var "insuredEarningsForRefund") (Expr.var "deductedEmployeePremiums"))),
     amounts := [("earnings_threshold", ⟨2000, 1⟩), ("strict_refund_floor", ⟨1, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-IE", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-IE", "EI-2-YEAR"],
+    eiPremCond := some (.and (.and (.and (.not (.hasFact .selfEmployedUnderPartVII_1)) (.earningsCentsAbove 200000)) (.netEarningsCentsBelow 200000)) (.computedRefundCentsAbove 100)) }
 
 def rule_EI_96_5_1 : Rule :=
   { id := "EI-96-5-1",
@@ -3390,7 +3458,8 @@ def rule_EI_96_5_1 : Rule :=
     quote := "If a person has insurable earnings and is also a self-employed person to whom Part VII.1 applies and the person’s total earnings from insurable employment and from self-employment calculated under that Part are more than $2,000 in a year, but the total earnings minus the aggregate of all deducted amounts mentioned in subsection (4) and the premiums payable under section 152.21 are less than $2,000, the Minister shall refund to the person the lesser of the following amounts if that amount is more than $1:",
     formula := some (Expr.lesser (Expr.var "deductedEmployeePremiums") (Expr.sub (Expr.lit ⟨2000, 1⟩) (Expr.sub (Expr.var "totalEmploymentAndSelfEmploymentEarnings") (Expr.var "combinedEmployeeAndSelfEmploymentPremiums")))),
     amounts := [("earnings_threshold", ⟨2000, 1⟩), ("strict_refund_floor", ⟨1, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-IE", "EI-2-YEAR", "EI-2-EMPLOYMENT"] }
+    defLinks := ["EI-81-MIN", "EI-2-IE", "EI-2-YEAR", "EI-2-EMPLOYMENT"],
+    eiPremCond := some (.and (.and (.and (.and (.hasFact .hasInsurableEarnings) (.hasFact .selfEmployedUnderPartVII_1)) (.earningsCentsAbove 200000)) (.netEarningsCentsBelow 200000)) (.computedRefundCentsAbove 100)) }
 
 def rule_EI_96_6 : Rule :=
   { id := "EI-96-6",
@@ -3404,7 +3473,8 @@ def rule_EI_96_6 : Rule :=
     quote := "If an employer’s premium is less than $60,000 during 1996, the Minister shall refund to the employer a portion of the premium for 1997 determined by the following formula if that amount is more than $1:",
     formula := some (Expr.sub (Expr.var "laterEmployerPremium") (Expr.add (Expr.var "priorEmployerPremium") (Expr.lit ⟨250, 1⟩))),
     amounts := [("base_year", ⟨1996, 1⟩), ("refund_year", ⟨1997, 1⟩), ("premium_threshold", ⟨60000, 1⟩), ("adjustment", ⟨250, 1⟩), ("strict_refund_floor", ⟨1, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"],
+    eiPremCond := some (.and (.and (.baseEmployerPremiumCentsBelow 6000000) (.computedRefundCentsAbove 100)) (.hasFact .subjectToS96_8Cap)) }
 
 def rule_EI_96_7 : Rule :=
   { id := "EI-96-7",
@@ -3418,7 +3488,8 @@ def rule_EI_96_7 : Rule :=
     quote := "If an employer’s premium is less than $60,000 during 1996, the Minister shall refund to the employer a portion of the premium for 1998 determined by the following formula if that amount is more than $1:",
     formula := some (Expr.rate ⟨1, 4⟩ (Expr.sub (Expr.var "laterEmployerPremium") (Expr.add (Expr.var "priorEmployerPremium") (Expr.lit ⟨250, 1⟩)))),
     amounts := [("base_year", ⟨1996, 1⟩), ("refund_year", ⟨1998, 1⟩), ("premium_threshold", ⟨60000, 1⟩), ("adjustment", ⟨250, 1⟩), ("strict_refund_floor", ⟨1, 1⟩), ("fraction_of_difference", ⟨1, 4⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"],
+    eiPremCond := some (.and (.and (.baseEmployerPremiumCentsBelow 6000000) (.computedRefundCentsAbove 100)) (.hasFact .subjectToS96_8Cap)) }
 
 def rule_EI_96_7_1 : Rule :=
   { id := "EI-96-7-1",
@@ -3446,7 +3517,8 @@ def rule_EI_96_8A : Rule :=
     quote := "$10,000, if the amount of the employer’s premium in 1996 is less than $50,000; and",
     formula := some (Expr.lit ⟨10000, 1⟩),
     amounts := [("band_threshold", ⟨50000, 1⟩), ("cap_formula_constant", ⟨10000, 1⟩), ("base_year", ⟨1996, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"],
+    eiPremCond := some (.baseEmployerPremiumCentsBelow 5000000) }
 
 def rule_EI_96_8B : Rule :=
   { id := "EI-96-8B",
@@ -3460,7 +3532,8 @@ def rule_EI_96_8B : Rule :=
     quote := "$60,000 minus the amount of the employer’s premium in 1996, if that amount is $50,000 or more, but less than $60,000.",
     formula := some (Expr.sub (Expr.lit ⟨60000, 1⟩) (Expr.var "priorEmployerPremium")),
     amounts := [("band_threshold", ⟨50000, 1⟩), ("cap_formula_constant", ⟨60000, 1⟩), ("base_year", ⟨1996, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"],
+    eiPremCond := some (.baseEmployerPremiumCentsInRange 5000000 6000000) }
 
 def rule_EI_96_8_1 : Rule :=
   { id := "EI-96-8-1",
@@ -3488,7 +3561,8 @@ def rule_EI_96_8_2 : Rule :=
     quote := "With respect to 1999, the Minister shall refund to the employer the amount determined by the following formula if that amount is more than $1:",
     formula := some (Expr.mul (Expr.sub (Expr.var "laterQualifyingEarnings") (Expr.var "baseQualifyingEarnings")) (Expr.rate ⟨7, 5⟩ (Expr.var "currentRefundYearRate"))),
     amounts := [("base_year", ⟨1998, 1⟩), ("refund_year", ⟨1999, 1⟩), ("min_age_inclusive", ⟨18, 1⟩), ("max_age_exclusive", ⟨25, 1⟩), ("strict_refund_floor", ⟨1, 1⟩), ("rate_multiplier", ⟨7, 5⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-IE", "EI-2-EP", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-IE", "EI-2-EP", "EI-2-YEAR"],
+    eiPremCond := some (.and (.and (.hasFact .deductiblePremiumEarningsPaidInYear) (.employeeAgeInRange 18 25)) (.computedRefundCentsAbove 100)) }
 
 def rule_EI_96_8_3 : Rule :=
   { id := "EI-96-8-3",
@@ -3502,7 +3576,8 @@ def rule_EI_96_8_3 : Rule :=
     quote := "With respect to 2000, the Minister shall refund to the employer the amount determined by the following formula if that amount is more than $1:",
     formula := some (Expr.mul (Expr.sub (Expr.var "laterQualifyingEarnings") (Expr.var "baseQualifyingEarnings")) (Expr.rate ⟨7, 5⟩ (Expr.var "currentRefundYearRate"))),
     amounts := [("base_year", ⟨1998, 1⟩), ("refund_year", ⟨2000, 1⟩), ("min_age_inclusive", ⟨18, 1⟩), ("max_age_exclusive", ⟨25, 1⟩), ("strict_refund_floor", ⟨1, 1⟩), ("rate_multiplier", ⟨7, 5⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-IE", "EI-2-EP", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-IE", "EI-2-EP", "EI-2-YEAR"],
+    eiPremCond := some (.and (.and (.hasFact .deductiblePremiumEarningsPaidInYear) (.employeeAgeInRange 18 25)) (.computedRefundCentsAbove 100)) }
 
 def rule_EI_96_8_4 : Rule :=
   { id := "EI-96-8-4",
@@ -3558,7 +3633,8 @@ def rule_EI_96_8_7 : Rule :=
     quote := "If an employer’s premium is $10,000 or less for 2010, the Minister shall refund to the employer a portion of the premium for 2011 determined by the following formula if that amount is more than $2:",
     formula := some (Expr.lesser (Expr.lit ⟨1000, 1⟩) (Expr.sub (Expr.var "laterEmployerPremium") (Expr.var "priorEmployerPremium"))),
     amounts := [("base_year", ⟨2010, 1⟩), ("refund_year", ⟨2011, 1⟩), ("premium_ceiling", ⟨10000, 1⟩), ("strict_refund_floor", ⟨2, 1⟩), ("payment_cap_dollars", ⟨1000, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"],
+    eiPremCond := some (.and (.baseEmployerPremiumCentsAtMost 1000000) (.computedRefundCentsAbove 200)) }
 
 def rule_EI_96_8_8 : Rule :=
   { id := "EI-96-8-8",
@@ -3600,7 +3676,8 @@ def rule_EI_96_8_91 : Rule :=
     quote := "If an employer’s premium is $10,000 or less for 2011, the Minister shall refund to the employer a portion of the premium for 2012 determined by the following formula if that amount is more than $2:",
     formula := some (Expr.lesser (Expr.lit ⟨1000, 1⟩) (Expr.sub (Expr.var "laterEmployerPremium") (Expr.var "priorEmployerPremium"))),
     amounts := [("base_year", ⟨2011, 1⟩), ("refund_year", ⟨2012, 1⟩), ("premium_ceiling", ⟨10000, 1⟩), ("strict_refund_floor", ⟨2, 1⟩), ("payment_cap_dollars", ⟨1000, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"],
+    eiPremCond := some (.and (.baseEmployerPremiumCentsAtMost 1000000) (.computedRefundCentsAbove 200)) }
 
 def rule_EI_96_8_92 : Rule :=
   { id := "EI-96-8-92",
@@ -3642,7 +3719,8 @@ def rule_EI_96_8_94 : Rule :=
     quote := "If an employer’s premium is $15,000 or less for 2012, the Minister shall refund to the employer a portion of the premium for 2013 determined by the following formula if that amount is more than $2:",
     formula := some (Expr.lesser (Expr.lit ⟨1000, 1⟩) (Expr.sub (Expr.var "laterEmployerPremium") (Expr.var "priorEmployerPremium"))),
     amounts := [("base_year", ⟨2012, 1⟩), ("refund_year", ⟨2013, 1⟩), ("premium_ceiling", ⟨15000, 1⟩), ("strict_refund_floor", ⟨2, 1⟩), ("payment_cap_dollars", ⟨1000, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-81-MIN", "EI-2-EP", "EI-2-EMPLOYER"],
+    eiPremCond := some (.and (.baseEmployerPremiumCentsAtMost 1500000) (.computedRefundCentsAbove 200)) }
 
 def rule_EI_96_8_95 : Rule :=
   { id := "EI-96-8-95",
@@ -3684,7 +3762,8 @@ def rule_EI_96_8_97 : Rule :=
     quote := "If an employer’s premium is $15,000 or less for 2015, the Minister shall refund to the employer a portion of the premium for 2015 determined by the following formula if that amount is more than $2:",
     formula := some (Expr.rate ⟨7, 5⟩ (Expr.rate ⟨28, 10000⟩ (Expr.var "insuredEarningsForRefund"))),
     amounts := [("refund_year", ⟨2015, 1⟩), ("premium_ceiling", ⟨15000, 1⟩), ("strict_refund_floor", ⟨2, 1⟩), ("refund_rate", ⟨28, 10000⟩), ("multiplier", ⟨7, 5⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-EP", "EI-2-IE"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-EP", "EI-2-IE"],
+    eiPremCond := some (.and (.and (.baseEmployerPremiumCentsAtMost 1500000) (.hasFact .deductiblePremiumEarningsPaidInYear)) (.computedRefundCentsAbove 200)) }
 
 def rule_EI_96_8_98 : Rule :=
   { id := "EI-96-8-98",
@@ -3698,7 +3777,8 @@ def rule_EI_96_8_98 : Rule :=
     quote := "If an employer’s premium is $15,000 or less for 2016, the Minister shall refund to the employer a portion of the premium for 2016 determined by the following formula if that amount is more than $2:",
     formula := some (Expr.rate ⟨7, 5⟩ (Expr.rate ⟨28, 10000⟩ (Expr.var "insuredEarningsForRefund"))),
     amounts := [("refund_year", ⟨2016, 1⟩), ("premium_ceiling", ⟨15000, 1⟩), ("strict_refund_floor", ⟨2, 1⟩), ("refund_rate", ⟨28, 10000⟩), ("multiplier", ⟨7, 5⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-EP", "EI-2-IE"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-EP", "EI-2-IE"],
+    eiPremCond := some (.and (.and (.baseEmployerPremiumCentsAtMost 1500000) (.hasFact .deductiblePremiumEarningsPaidInYear)) (.computedRefundCentsAbove 200)) }
 
 def rule_EI_96_9 : Rule :=
   { id := "EI-96-9",
@@ -3728,7 +3808,8 @@ def rule_EI_96_10 : Rule :=
     quote := "A refund under this section is payable only if an application is made in writing to the Minister within three years after the end of the year for which the premiums were deducted or required to be paid.",
     formula := none,
     amounts := [("application_years", ⟨3, 1⟩)],
-    defLinks := ["EI-81-MIN", "EI-2-YEAR"] }
+    defLinks := ["EI-81-MIN", "EI-2-YEAR"],
+    eiPremCond := some (.and (.hasFact .writtenApplicationToMinister) (.yearsElapsedAtMost 3)) }
 
 def rule_EI_96_11 : Rule :=
   { id := "EI-96-11",
@@ -3770,7 +3851,8 @@ def rule_EI_96_13 : Rule :=
     quote := "If an amount for an overpayment is refunded or applied under this Act to any other liability, interest shall be paid or applied on the amount at a prescribed annual rate under the circumstances and for the period or periods determined as prescribed, except that no interest shall be paid or applied if the amount of the interest is less than $1.",
     formula := none,
     amounts := [("minimum_interest", ⟨1, 1⟩)],
-    defLinks := ["EI-2-PRESCRIBED"] }
+    defLinks := ["EI-2-PRESCRIBED"],
+    eiPremCond := some (.and (.interestCentsAtLeast 100) (.not (.hasFact .s96_13_1Excluded))) }
 
 def rule_EI_96_13_1 : Rule :=
   { id := "EI-96-13-1",
@@ -3914,7 +3996,8 @@ def rule_EI_102_4 : Rule :=
     quote := "An information or complaint for an offence under this Part may be laid or made within five years after the subject-matter of the information or complaint arose.",
     formula := none,
     amounts := [("limitation_years", ⟨5, 1⟩)],
-    defLinks := ["EI-81-AP", "EI-2-YEAR"] }
+    defLinks := ["EI-81-AP", "EI-2-YEAR"],
+    eiPremCond := some (.yearsElapsedAtMost 5) }
 
 def rule_EI_102_5 : Rule :=
   { id := "EI-102-5",
@@ -3928,7 +4011,8 @@ def rule_EI_102_5 : Rule :=
     quote := "is evidence of the request, notice or demand and of its being sent.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-AFFIDAVIT"] }
+    defLinks := ["EI-2-AFFIDAVIT"],
+    eiPremCond := some (.and (.and (.and (.hasFact .craOfficerHasChargeOfRecords) (.hasFact .craOfficerKnowsFactsOfCase)) (.hasFact .affidavitStatesRegisteredMailingOnNamedDayWithAddress)) (.hasFact .affidavitExhibitsRegCertAndNoticeCopy)) }
 
 def rule_EI_102_6 : Rule :=
   { id := "EI-102-6",
@@ -3942,7 +4026,8 @@ def rule_EI_102_6 : Rule :=
     quote := "is evidence of the request, notice or demand and of its personal service.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-AFFIDAVIT"] }
+    defLinks := ["EI-2-AFFIDAVIT"],
+    eiPremCond := some (.and (.and (.and (.hasFact .craOfficerHasChargeOfRecords) (.hasFact .craOfficerKnowsFactsOfCase)) (.hasFact .affidavitStatesPersonalServiceOnNamedDay)) (.hasFact .affidavitExhibitsTrueCopyOfNotice)) }
 
 def rule_EI_102_7 : Rule :=
   { id := "EI-102-7",
@@ -3956,7 +4041,8 @@ def rule_EI_102_7 : Rule :=
     quote := "is evidence that the person did not do so in that case.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-AFFIDAVIT"] }
+    defLinks := ["EI-2-AFFIDAVIT"],
+    eiPremCond := some (.and (.and (.hasFact .partIVOrRegsRequireDocument) (.hasFact .craOfficerHasChargeOfRecords)) (.hasFact .carefulSearchFoundNoFiling)) }
 
 def rule_EI_102_8 : Rule :=
   { id := "EI-102-8",
@@ -3970,7 +4056,8 @@ def rule_EI_102_8 : Rule :=
     quote := "is evidence that it was filed or made on that day and not before.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-AFFIDAVIT"] }
+    defLinks := ["EI-2-AFFIDAVIT"],
+    eiPremCond := some (.and (.and (.hasFact .partIVOrRegsRequireDocument) (.hasFact .craOfficerHasChargeOfRecords)) (.hasFact .carefulExamShowsParticularFilingDay)) }
 
 def rule_EI_102_9 : Rule :=
   { id := "EI-102-9",
@@ -3984,7 +4071,8 @@ def rule_EI_102_9 : Rule :=
     quote := "is evidence of the nature and contents of the document and is admissible in evidence",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-AFFIDAVIT", "EI-81-MIN", "EI-2-EMPLOYER", "EI-2-DOCUMENTS"] }
+    defLinks := ["EI-2-AFFIDAVIT", "EI-81-MIN", "EI-2-EMPLOYER", "EI-2-DOCUMENTS"],
+    eiPremCond := some (.and (.hasFact .craOfficerHasChargeOfRecords) (.hasFact .annexedDocOrCopyMadeByEmployerOrMinister)) }
 
 def rule_EI_102_10 : Rule :=
   { id := "EI-102-10",
@@ -3998,7 +4086,8 @@ def rule_EI_102_10 : Rule :=
     quote := "is evidence of the statements contained in it.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-AFFIDAVIT", "EI-2-EMPLOYER", "EI-85-1B", "EI-2-YEAR"] }
+    defLinks := ["EI-2-AFFIDAVIT", "EI-2-EMPLOYER", "EI-85-1B", "EI-2-YEAR"],
+    eiPremCond := some (.and (.and (.and (.hasFact .craOfficerHasChargeOfRecords) (.hasFact .craOfficerKnowsAgencyPractice)) (.hasFact .examShowsAssessmentNoticeCommunicatedOnDay)) (.hasFact .carefulSearchFoundNoTimelyAppeal)) }
 
 def rule_EI_102_18 : Rule :=
   { id := "EI-102-18",
@@ -4012,7 +4101,8 @@ def rule_EI_102_18 : Rule :=
     quote := "is evidence of the statements contained in the affidavit.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-AFFIDAVIT"] }
+    defLinks := ["EI-2-AFFIDAVIT"],
+    eiPremCond := some (.and (.hasFact .craOfficerHasChargeOfRecords) (.hasFact .examShowsReceiverGeneralDidNotReceivePremium)) }
 
 def rule_EI_102_11A : Rule :=
   { id := "EI-102-11A",
@@ -4130,7 +4220,8 @@ def rule_EI_102_16 : Rule :=
     quote := "in the absence of evidence to the contrary, proof that the return, certificate, statement or answer was filed or delivered",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    eiPremCond := some (.not (.hasFact .contraryEvidenceProduced)) }
 
 def rule_EI_102_17 : Rule :=
   { id := "EI-102-17",
@@ -4144,7 +4235,8 @@ def rule_EI_102_17 : Rule :=
     quote := "in the absence of evidence to the contrary, proof that the return, certificate, statement or answer was filed or delivered",
     formula := none,
     amounts := [],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER"],
+    eiPremCond := some (.not (.hasFact .contraryEvidenceProduced)) }
 
 def rule_EI_102_19A : Rule :=
   { id := "EI-102-19A",
@@ -4230,7 +4322,8 @@ def rule_EI_106_3 : Rule :=
     quote := "Every person who contravenes regulations made under paragraph 108(1)(a) or (b) is guilty of an offence and, in addition to any penalty otherwise provided, is liable on summary conviction to a fine of not less than $25 a day for each day of default, but not more than $1,000 in all.",
     formula := some (Expr.lesser (Expr.lit ⟨1000, 1⟩) (Expr.mul (Expr.lit ⟨25, 1⟩) (Expr.var "daysOfDefaultForSummaryFine"))),
     amounts := [("minimum_daily_fine_dollars", ⟨25, 1⟩), ("aggregate_fine_cap_dollars", ⟨1000, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    eiPremCond := some (.and (.hasFact .contravenedS108_1_aOrBReg) (.hasFact .summaryConviction)) }
 
 def rule_EI_106_4A : Rule :=
   { id := "EI-106-4A",
@@ -4344,7 +4437,8 @@ def rule_EI_106_6 : Rule :=
     quote := "If a person has been convicted under this Part for contravening subsection 82(1) or regulations made under paragraph 108(1)(a) or (b), the person is not liable to pay a penalty imposed under section 82 or under any regulation made under section 108 for the same contravention unless the person was assessed for that penalty or it was demanded from them before the information or complaint giving rise to the conviction was laid or made.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-85-1B"] }
+    defLinks := ["EI-85-1B"],
+    eiPremCond := some (.and (.and (.hasFact .convictedForS82_1OrS108RegContravention) (.hasFact .sameContravention)) (.not (.hasFact .penaltyAssessedOrDemandedBeforeInformation))) }
 
 def rule_EI_107 : Rule :=
   { id := "EI-107",
@@ -4430,7 +4524,8 @@ def rule_EI_108_1F : Rule :=
     quote := "providing that, in any case or class of cases where insured persons work",
     formula := none,
     amounts := [],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-INSURED"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-INSURED"],
+    eiPremCond := some (.and (.or (.hasFact .underOtherPersonControlSupervisionOrPaidByThem) (.hasFact .worksOnOtherPersonLicensedPremisesWithConcurrence)) (.hasFact .deemingForPremiumPaymentInAdditionToActualEmployer)) }
 
 def rule_EI_108_1G : Rule :=
   { id := "EI-108-1G",
@@ -4612,7 +4707,8 @@ def rule_EI_108_2 : Rule :=
     quote := "If the Minister considers that it is not possible to apply any of the regulations, the Minister may, on his or her own initiative or on the request of an employer, approve another method or methods of defining and determining insurable earnings and determining the premiums payable for them.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-IE"] }
+    defLinks := ["EI-81-MIN", "EI-2-EMPLOYER", "EI-2-IE"],
+    eiPremCond := some (.and (.hasFact .ministerConsidersRegImpossibleToApply) (.hasFact .ministerOwnInitiativeOrEmployerRequest)) }
 
 def rule_EI_108_3 : Rule :=
   { id := "EI-108-3",
@@ -4656,7 +4752,8 @@ def rule_EI_96_9B : Rule :=
     quote := "any refund shall be allocated to them in the prescribed manner.",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-EMPLOYER", "EI-2-PRESCRIBED"] }
+    defLinks := ["EI-2-EMPLOYER", "EI-2-PRESCRIBED"],
+    eiPremCond := some (.hasFact .associatedEmployersUnderS96_9) }
 
 def rule_EI_2_SUPPORT : Rule :=
   { id := "EI-2-SUPPORT",
@@ -4712,7 +4809,8 @@ def rule_EI_80_1_1 : Rule :=
     quote := "may, with the approval of the Governor in Council, make regulations respecting the payment of interest on amounts owing to Her Majesty under this Act, other than Parts IV and VII, including regulations prescribing",
     formula := none,
     amounts := [],
-    defLinks := ["EI-2-COMMISSION"] }
+    defLinks := ["EI-2-COMMISSION"],
+    eiPremCond := some (.and (.hasFact .gicApproval) (.hasFact .amountOwingUnderActOutsidePartsIVAndVII)) }
 
 def rule_EI_88_6_THIRD_PARTY : Rule :=
   { id := "EI-88-6-THIRD-PARTY",
@@ -5846,6 +5944,646 @@ def summaryFineMinimum (daysOfDefaultForSummaryFine : Amount) : Amount :=
     (rule_EI_106_3.formula.getD (.lit (Amount.ofInt 0)))
 
 
+
+theorem all_conditional_rules_lifted :
+    rules.all (fun r => r.conditions.isEmpty || r.eiPremCond.isSome) = true := by decide
+
+theorem cond_eip_67_applies :
+    evalRuleEiPremCond rule_EI_67 { facts := [.subjectToS70TimingRule, .applicableRateSetUnderS66Or66_32] } = true := by decide
+theorem cond_eip_67_no_1_fails :
+    evalRuleEiPremCond rule_EI_67 { facts := [.applicableRateSetUnderS66Or66_32] } = false := by decide
+theorem cond_eip_67_no_2_fails :
+    evalRuleEiPremCond rule_EI_67 { facts := [.subjectToS70TimingRule] } = false := by decide
+theorem cond_eip_68_applies :
+    evalRuleEiPremCond rule_EI_68 { facts := [.subjectToS69AndS70] } = true := by decide
+theorem cond_eip_68_missing_fails :
+    evalRuleEiPremCond rule_EI_68 { facts := [] } = false := by decide
+theorem cond_eip_70_applies :
+    evalRuleEiPremCond rule_EI_70 { facts := [.earningsPaidAfterEmploymentYear, .forDeterminingInsurableEarningsAndPremiumsOnly] } = true := by decide
+theorem cond_eip_70_no_1_fails :
+    evalRuleEiPremCond rule_EI_70 { facts := [.forDeterminingInsurableEarningsAndPremiumsOnly] } = false := by decide
+theorem cond_eip_70_no_2_fails :
+    evalRuleEiPremCond rule_EI_70 { facts := [.earningsPaidAfterEmploymentYear] } = false := by decide
+theorem cond_eip_82_1a_applies :
+    evalRuleEiPremCond rule_EI_82_1A { facts := [.employerPaysRemunerationForInsurableEmployment] } = true := by decide
+theorem cond_eip_82_1a_no_remun_fails :
+    evalRuleEiPremCond rule_EI_82_1A { facts := [] } = false := by decide
+theorem cond_eip_82_1a_yearly_max_reached_fails :
+    evalRuleEiPremCond rule_EI_82_1A { facts := [.employerPaysRemunerationForInsurableEmployment, .insurableEarningsReachedYearlyMaxForEmployer] } = false := by decide
+theorem cond_eip_82_1b_applies :
+    evalRuleEiPremCond rule_EI_82_1B { facts := [.employerPaysRemunerationForInsurableEmployment] } = true := by decide
+theorem cond_eip_82_1b_missing_fails :
+    evalRuleEiPremCond rule_EI_82_1B { facts := [] } = false := by decide
+theorem cond_eip_82_2_applies :
+    evalRuleEiPremCond rule_EI_82_2 { facts := [.insurableEarningsReachedYearlyMaxForEmployer] } = true := by decide
+theorem cond_eip_82_2_missing_fails :
+    evalRuleEiPremCond rule_EI_82_2 { facts := [] } = false := by decide
+theorem cond_eip_69_1_at_5_12_applies :
+    evalRuleEiPremCond rule_EI_69_1 { insuredShareTwelfths := 5, facts := [.planCoversEmployerInsuredPersons, .qualifyingWageLossBenefitPayments, .paymentsReduceSpecialBenefits] } = true := by decide
+theorem cond_eip_69_1_at_4_12_fails :
+    evalRuleEiPremCond rule_EI_69_1 { insuredShareTwelfths := 4, facts := [.planCoversEmployerInsuredPersons, .qualifyingWageLossBenefitPayments, .paymentsReduceSpecialBenefits] } = false := by decide
+theorem cond_eip_69_1_provincial_plan_fails :
+    evalRuleEiPremCond rule_EI_69_1 { insuredShareTwelfths := 6, facts := [.planCoversEmployerInsuredPersons, .qualifyingWageLossBenefitPayments, .paymentsReduceSpecialBenefits, .planEstablishedUnderProvincialLaw] } = false := by decide
+theorem cond_eip_69_1_no_1_fails :
+    evalRuleEiPremCond rule_EI_69_1 { insuredShareTwelfths := 5, facts := [.qualifyingWageLossBenefitPayments, .paymentsReduceSpecialBenefits] } = false := by decide
+theorem cond_eip_69_1_no_2_fails :
+    evalRuleEiPremCond rule_EI_69_1 { insuredShareTwelfths := 5, facts := [.planCoversEmployerInsuredPersons, .paymentsReduceSpecialBenefits] } = false := by decide
+theorem cond_eip_69_1_no_3_fails :
+    evalRuleEiPremCond rule_EI_69_1 { insuredShareTwelfths := 5, facts := [.planCoversEmployerInsuredPersons, .qualifyingWageLossBenefitPayments] } = false := by decide
+theorem cond_eip_69_2_applies :
+    evalRuleEiPremCond rule_EI_69_2 { facts := [.qualifyingWageLossBenefitPayments, .paymentsUnderProvincialLawReduceCorrespondingBenefits] } = true := by decide
+theorem cond_eip_69_2_no_1_fails :
+    evalRuleEiPremCond rule_EI_69_2 { facts := [.paymentsUnderProvincialLawReduceCorrespondingBenefits] } = false := by decide
+theorem cond_eip_69_2_no_2_fails :
+    evalRuleEiPremCond rule_EI_69_2 { facts := [.qualifyingWageLossBenefitPayments] } = false := by decide
+theorem cond_eip_69_3_a_applies :
+    evalRuleEiPremCond rule_EI_69_3_A { facts := [.partOfS69_1Or2SchemeWithGicApproval] } = true := by decide
+theorem cond_eip_69_3_a_missing_fails :
+    evalRuleEiPremCond rule_EI_69_3_A { facts := [] } = false := by decide
+theorem cond_eip_69_3_b_applies :
+    evalRuleEiPremCond rule_EI_69_3_B { facts := [.partOfS69_1Or2SchemeWithGicApproval] } = true := by decide
+theorem cond_eip_69_3_b_missing_fails :
+    evalRuleEiPremCond rule_EI_69_3_B { facts := [] } = false := by decide
+theorem cond_eip_69_3_c_applies :
+    evalRuleEiPremCond rule_EI_69_3_C { facts := [.partOfS69_1Or2SchemeWithGicApproval] } = true := by decide
+theorem cond_eip_69_3_c_missing_fails :
+    evalRuleEiPremCond rule_EI_69_3_C { facts := [] } = false := by decide
+theorem cond_eip_69_3_d_applies :
+    evalRuleEiPremCond rule_EI_69_3_D { facts := [.partOfS69_1Or2SchemeWithGicApproval] } = true := by decide
+theorem cond_eip_69_3_d_missing_fails :
+    evalRuleEiPremCond rule_EI_69_3_D { facts := [] } = false := by decide
+theorem cond_eip_69_3_e_applies :
+    evalRuleEiPremCond rule_EI_69_3_E { facts := [.partOfS69_1Or2SchemeWithGicApproval] } = true := by decide
+theorem cond_eip_69_3_e_missing_fails :
+    evalRuleEiPremCond rule_EI_69_3_E { facts := [] } = false := by decide
+theorem cond_eip_69_3_f_applies :
+    evalRuleEiPremCond rule_EI_69_3_F { facts := [.partOfS69_1Or2SchemeWithGicApproval] } = true := by decide
+theorem cond_eip_69_3_f_missing_fails :
+    evalRuleEiPremCond rule_EI_69_3_F { facts := [] } = false := by decide
+theorem cond_eip_69_3_g_applies :
+    evalRuleEiPremCond rule_EI_69_3_G { facts := [.partOfS69_1Or2SchemeWithGicApproval] } = true := by decide
+theorem cond_eip_69_3_g_missing_fails :
+    evalRuleEiPremCond rule_EI_69_3_G { facts := [] } = false := by decide
+theorem cond_eip_69_4_at_36m_applies :
+    evalRuleEiPremCond rule_EI_69_4 { monthsElapsed := 36, facts := [.goodCauseThroughoutDelay, .subjectToPrescribedConditions] } = true := by decide
+theorem cond_eip_69_4_at_37m_fails :
+    evalRuleEiPremCond rule_EI_69_4 { monthsElapsed := 37, facts := [.goodCauseThroughoutDelay, .subjectToPrescribedConditions] } = false := by decide
+theorem cond_eip_69_4_no_good_cause_fails :
+    evalRuleEiPremCond rule_EI_69_4 { monthsElapsed := 12, facts := [.subjectToPrescribedConditions] } = false := by decide
+theorem cond_eip_69_4_no_prescribed_cond_fails :
+    evalRuleEiPremCond rule_EI_69_4 { monthsElapsed := 12, facts := [.goodCauseThroughoutDelay] } = false := by decide
+theorem cond_eip_69_5_at_36m_applies :
+    evalRuleEiPremCond rule_EI_69_5 { monthsElapsed := 36 } = true := by decide
+theorem cond_eip_69_5_at_37m_fails :
+    evalRuleEiPremCond rule_EI_69_5 { monthsElapsed := 37 } = false := by decide
+theorem cond_eip_82_3_applies :
+    evalRuleEiPremCond rule_EI_82_3 { facts := [.employerIsPrescribedPersonAtPrescribedTime] } = true := by decide
+theorem cond_eip_82_3_missing_fails :
+    evalRuleEiPremCond rule_EI_82_3 { facts := [] } = false := by decide
+theorem cond_eip_82_31_1d_early_applies :
+    evalRuleEiPremCond rule_EI_82_31 { daysBeforeDueDate := 1, facts := [.appliesForS82_3Only] } = true := by decide
+theorem cond_eip_82_31_0d_early_fails :
+    evalRuleEiPremCond rule_EI_82_31 { daysBeforeDueDate := 0, facts := [.appliesForS82_3Only] } = false := by decide
+theorem cond_eip_82_31_not_s82_3_fails :
+    evalRuleEiPremCond rule_EI_82_31 { daysBeforeDueDate := 2, facts := [] } = false := by decide
+theorem cond_eip_82_5a_applies :
+    evalRuleEiPremCond rule_EI_82_5A { facts := [.writtenS90RulingNoDeductionRequired, .laterS91Or103DecisionDeductionRequired] } = true := by decide
+theorem cond_eip_82_5a_no_ruling_fails :
+    evalRuleEiPremCond rule_EI_82_5A { facts := [.laterS91Or103DecisionDeductionRequired] } = false := by decide
+theorem cond_eip_82_5a_incorrect_info_fails :
+    evalRuleEiPremCond rule_EI_82_5A { facts := [.writtenS90RulingNoDeductionRequired, .rulingBasedOnMateriallyIncorrectEmployerInfo, .laterS91Or103DecisionDeductionRequired] } = false := by decide
+theorem cond_eip_82_5a_no_reversal_fails :
+    evalRuleEiPremCond rule_EI_82_5A { facts := [.writtenS90RulingNoDeductionRequired] } = false := by decide
+theorem cond_eip_82_5b_applies :
+    evalRuleEiPremCond rule_EI_82_5B { facts := [.writtenS90RulingNoDeductionRequired, .laterS91Or103DecisionDeductionRequired, .reversalCommunicatedToEmployer] } = true := by decide
+theorem cond_eip_82_5b_incorrect_info_fails :
+    evalRuleEiPremCond rule_EI_82_5B { facts := [.writtenS90RulingNoDeductionRequired, .laterS91Or103DecisionDeductionRequired, .reversalCommunicatedToEmployer, .rulingBasedOnMateriallyIncorrectEmployerInfo] } = false := by decide
+theorem cond_eip_82_5b_no_1_fails :
+    evalRuleEiPremCond rule_EI_82_5B { facts := [.laterS91Or103DecisionDeductionRequired, .reversalCommunicatedToEmployer] } = false := by decide
+theorem cond_eip_82_5b_no_2_fails :
+    evalRuleEiPremCond rule_EI_82_5B { facts := [.writtenS90RulingNoDeductionRequired, .reversalCommunicatedToEmployer] } = false := by decide
+theorem cond_eip_82_5b_no_3_fails :
+    evalRuleEiPremCond rule_EI_82_5B { facts := [.writtenS90RulingNoDeductionRequired, .laterS91Or103DecisionDeductionRequired] } = false := by decide
+theorem cond_eip_82_6a_12m_applies :
+    evalRuleEiPremCond rule_EI_82_6A { monthsElapsed := 12, facts := [.subsequentPaymentToSameInsuredPerson] } = true := by decide
+theorem cond_eip_82_6a_13m_fails :
+    evalRuleEiPremCond rule_EI_82_6A { monthsElapsed := 13, facts := [.subsequentPaymentToSameInsuredPerson] } = false := by decide
+theorem cond_eip_82_6a_diff_person_fails :
+    evalRuleEiPremCond rule_EI_82_6A { monthsElapsed := 6, facts := [] } = false := by decide
+theorem cond_eip_82_8_applies :
+    evalRuleEiPremCond rule_EI_82_8 { facts := [.amountNotRemittedAtRequiredTime] } = true := by decide
+theorem cond_eip_82_8_missing_fails :
+    evalRuleEiPremCond rule_EI_82_8 { facts := [] } = false := by decide
+theorem cond_eip_82_9ai_applies :
+    evalRuleEiPremCond rule_EI_82_9AI { facts := [.receivedByDueDay] } = true := by decide
+theorem cond_eip_82_9ai_not_by_due_day_fails :
+    evalRuleEiPremCond rule_EI_82_9AI { facts := [] } = false := by decide
+theorem cond_eip_82_9ai_proper_manner_fails :
+    evalRuleEiPremCond rule_EI_82_9AI { facts := [.receivedByDueDay, .paidInRequiredManner] } = false := by decide
+theorem cond_eip_82_9aiia_1d_applies :
+    evalRuleEiPremCond rule_EI_82_9AIIA { daysLate := 1 } = true := by decide
+theorem cond_eip_82_9aiia_3d_applies :
+    evalRuleEiPremCond rule_EI_82_9AIIA { daysLate := 3 } = true := by decide
+theorem cond_eip_82_9aiia_0d_fails :
+    evalRuleEiPremCond rule_EI_82_9AIIA { daysLate := 0 } = false := by decide
+theorem cond_eip_82_9aiia_4d_fails :
+    evalRuleEiPremCond rule_EI_82_9AIIA { daysLate := 4 } = false := by decide
+theorem cond_eip_82_9aiib_4d_applies :
+    evalRuleEiPremCond rule_EI_82_9AIIB { daysLate := 4 } = true := by decide
+theorem cond_eip_82_9aiib_5d_applies :
+    evalRuleEiPremCond rule_EI_82_9AIIB { daysLate := 5 } = true := by decide
+theorem cond_eip_82_9aiib_3d_fails :
+    evalRuleEiPremCond rule_EI_82_9AIIB { daysLate := 3 } = false := by decide
+theorem cond_eip_82_9aiib_6d_fails :
+    evalRuleEiPremCond rule_EI_82_9AIIB { daysLate := 6 } = false := by decide
+theorem cond_eip_82_9aiic_6d_applies :
+    evalRuleEiPremCond rule_EI_82_9AIIC { daysLate := 6 } = true := by decide
+theorem cond_eip_82_9aiic_7d_applies :
+    evalRuleEiPremCond rule_EI_82_9AIIC { daysLate := 7 } = true := by decide
+theorem cond_eip_82_9aiic_5d_fails :
+    evalRuleEiPremCond rule_EI_82_9AIIC { daysLate := 5 } = false := by decide
+theorem cond_eip_82_9aiic_8d_fails :
+    evalRuleEiPremCond rule_EI_82_9AIIC { daysLate := 8 } = false := by decide
+theorem cond_eip_82_9aiii_8d_applies :
+    evalRuleEiPremCond rule_EI_82_9AIII { daysLate := 8 } = true := by decide
+theorem cond_eip_82_9aiii_7d_fails :
+    evalRuleEiPremCond rule_EI_82_9AIII { daysLate := 7 } = false := by decide
+theorem cond_eip_82_9b_applies :
+    evalRuleEiPremCond rule_EI_82_9B { facts := [.priorS82_9PenaltyPayableInYear, .knowingOrGrosslyNegligentFailure] } = true := by decide
+theorem cond_eip_82_9b_no_1_fails :
+    evalRuleEiPremCond rule_EI_82_9B { facts := [.knowingOrGrosslyNegligentFailure] } = false := by decide
+theorem cond_eip_82_9b_no_2_fails :
+    evalRuleEiPremCond rule_EI_82_9B { facts := [.priorS82_9PenaltyPayableInYear] } = false := by decide
+theorem cond_eip_82_01_1_2016_applies :
+    evalRuleEiPremCond rule_EI_82_01_1 { calendarYear := 2016, facts := [.excessRemunerationFromClericalAdminOrSystemError, .employerElectsAndEmployeeRepaysWithin3Years, .additionalMinisterConditionsMet] } = true := by decide
+theorem cond_eip_82_01_1_2015_fails :
+    evalRuleEiPremCond rule_EI_82_01_1 { calendarYear := 2015, facts := [.excessRemunerationFromClericalAdminOrSystemError, .employerElectsAndEmployeeRepaysWithin3Years, .additionalMinisterConditionsMet] } = false := by decide
+theorem cond_eip_82_01_1_prior_return_fails :
+    evalRuleEiPremCond rule_EI_82_01_1 { calendarYear := 2016, facts := [.excessRemunerationFromClericalAdminOrSystemError, .employerElectsAndEmployeeRepaysWithin3Years, .additionalMinisterConditionsMet, .correctingInfoReturnFiledBeforeElection] } = false := by decide
+theorem cond_eip_82_01_1_no_1_fails :
+    evalRuleEiPremCond rule_EI_82_01_1 { calendarYear := 2016, facts := [.employerElectsAndEmployeeRepaysWithin3Years, .additionalMinisterConditionsMet] } = false := by decide
+theorem cond_eip_82_01_1_no_2_fails :
+    evalRuleEiPremCond rule_EI_82_01_1 { calendarYear := 2016, facts := [.excessRemunerationFromClericalAdminOrSystemError, .additionalMinisterConditionsMet] } = false := by decide
+theorem cond_eip_82_01_1_no_3_fails :
+    evalRuleEiPremCond rule_EI_82_01_1 { calendarYear := 2016, facts := [.excessRemunerationFromClericalAdminOrSystemError, .employerElectsAndEmployeeRepaysWithin3Years] } = false := by decide
+theorem cond_eip_82_1_succ_2004_applies :
+    evalRuleEiPremCond rule_EI_82_1_SUCCESSOR { calendarYear := 2004, facts := [.immediateEmployerSuccessionUnderS82_1] } = true := by decide
+theorem cond_eip_82_1_succ_2003_fails :
+    evalRuleEiPremCond rule_EI_82_1_SUCCESSOR { calendarYear := 2003, facts := [.immediateEmployerSuccessionUnderS82_1] } = false := by decide
+theorem cond_eip_82_1_succ_no_succession_fails :
+    evalRuleEiPremCond rule_EI_82_1_SUCCESSOR { calendarYear := 2020, facts := [] } = false := by decide
+theorem cond_eip_83_1_applies :
+    evalRuleEiPremCond rule_EI_83_1 { facts := [.corporateEmployerFailedS82_1] } = true := by decide
+theorem cond_eip_83_1_missing_fails :
+    evalRuleEiPremCond rule_EI_83_1 { facts := [] } = false := by decide
+theorem cond_eip_85_3_4y_no_fraud_applies :
+    evalRuleEiPremCond rule_EI_85_3 { yearsElapsed := 4, facts := [] } = true := by decide
+theorem cond_eip_85_3_3y_fails :
+    evalRuleEiPremCond rule_EI_85_3 { yearsElapsed := 3, facts := [] } = false := by decide
+theorem cond_eip_85_3_fraud_fails :
+    evalRuleEiPremCond rule_EI_85_3 { yearsElapsed := 5, facts := [.employerMisrepresentationOrFraudInPartIV] } = false := by decide
+theorem cond_eip_87_1_applies :
+    evalRuleEiPremCond rule_EI_87_1 { facts := [.employerPaysRemunerationForInsurableEmployment] } = true := by decide
+theorem cond_eip_87_1_missing_fails :
+    evalRuleEiPremCond rule_EI_87_1 { facts := [] } = false := by decide
+theorem cond_eip_87_3_6y_applies :
+    evalRuleEiPremCond rule_EI_87_3 { yearsElapsed := 6, facts := [.includesAllRecordsBooksAccountsVouchers] } = true := by decide
+theorem cond_eip_87_3_7y_fails :
+    evalRuleEiPremCond rule_EI_87_3 { yearsElapsed := 7, facts := [.includesAllRecordsBooksAccountsVouchers] } = false := by decide
+theorem cond_eip_87_3_no_records_fails :
+    evalRuleEiPremCond rule_EI_87_3 { yearsElapsed := 3, facts := [] } = false := by decide
+theorem cond_eip_87_3_early_disposal_perm_fails :
+    evalRuleEiPremCond rule_EI_87_3 { yearsElapsed := 3, facts := [.includesAllRecordsBooksAccountsVouchers, .writtenMinisterEarlyDisposalPermission] } = false := by decide
+theorem cond_eip_87_31_applies :
+    evalRuleEiPremCond rule_EI_87_31 { facts := [.keepsS87RecordsElectronically] } = true := by decide
+theorem cond_eip_87_31_missing_fails :
+    evalRuleEiPremCond rule_EI_87_31 { facts := [] } = false := by decide
+theorem cond_eip_87_4_applies :
+    evalRuleEiPremCond rule_EI_87_4 { facts := [.subjectToS90RulingOrS91Appeal] } = true := by decide
+theorem cond_eip_87_4_missing_fails :
+    evalRuleEiPremCond rule_EI_87_4 { facts := [] } = false := by decide
+theorem cond_eip_90_2b_jun29_applies :
+    evalRuleEiPremCond rule_EI_90_2B { mmdd := 629, facts := [] } = true := by decide
+theorem cond_eip_90_2b_jan1_applies :
+    evalRuleEiPremCond rule_EI_90_2B { mmdd := 101, facts := [] } = true := by decide
+theorem cond_eip_90_2b_zero_mmdd_fails :
+    evalRuleEiPremCond rule_EI_90_2B { mmdd := 0, facts := [] } = false := by decide
+theorem cond_eip_90_2b_jun30_fails :
+    evalRuleEiPremCond rule_EI_90_2B { mmdd := 630, facts := [] } = false := by decide
+theorem cond_eip_90_2b_commission_fails :
+    evalRuleEiPremCond rule_EI_90_2B { mmdd := 315, facts := [.requesterIsCommission] } = false := by decide
+theorem cond_eip_90_4a_no_request_applies :
+    evalRuleEiPremCond rule_EI_90_4A { facts := [] } = true := by decide
+theorem cond_eip_90_4a_request_made_fails :
+    evalRuleEiPremCond rule_EI_90_4A { facts := [.rulingRequestMadeAboutInsuredPerson] } = false := by decide
+theorem cond_eip_90_4b_no_request_applies :
+    evalRuleEiPremCond rule_EI_90_4B { facts := [] } = true := by decide
+theorem cond_eip_90_4b_request_made_fails :
+    evalRuleEiPremCond rule_EI_90_4B { facts := [.rulingRequestMadeAboutInsuredPerson] } = false := by decide
+theorem cond_eip_91_b_90d_applies :
+    evalRuleEiPremCond rule_EI_91_B { daysAfterNotice := 90 } = true := by decide
+theorem cond_eip_91_b_91d_fails :
+    evalRuleEiPremCond rule_EI_91_B { daysAfterNotice := 91 } = false := by decide
+theorem cond_eip_92_90d_applies :
+    evalRuleEiPremCond rule_EI_92 { daysAfterNotice := 90 } = true := by decide
+theorem cond_eip_92_91d_fails :
+    evalRuleEiPremCond rule_EI_92 { daysAfterNotice := 91 } = false := by decide
+theorem cond_eip_86_2_applies :
+    evalRuleEiPremCond rule_EI_86_2 { facts := [.deductedEmployeePremiumNotRemitted] } = true := by decide
+theorem cond_eip_86_2_missing_fails :
+    evalRuleEiPremCond rule_EI_86_2 { facts := [] } = false := by decide
+theorem cond_eip_86_21a_applies :
+    evalRuleEiPremCond rule_EI_86_21A { facts := [.s86_2Applies, .propertyEqualInValueToDeemedTrust, .biaSs81_1And81_2ExceptedFromPriorityOverride, .deemedTrustAmountNotRemittedWhenAndAsRequired] } = true := by decide
+theorem cond_eip_86_21a_no_1_fails :
+    evalRuleEiPremCond rule_EI_86_21A { facts := [.propertyEqualInValueToDeemedTrust, .biaSs81_1And81_2ExceptedFromPriorityOverride, .deemedTrustAmountNotRemittedWhenAndAsRequired] } = false := by decide
+theorem cond_eip_86_21a_no_2_fails :
+    evalRuleEiPremCond rule_EI_86_21A { facts := [.s86_2Applies, .biaSs81_1And81_2ExceptedFromPriorityOverride, .deemedTrustAmountNotRemittedWhenAndAsRequired] } = false := by decide
+theorem cond_eip_86_21a_no_3_fails :
+    evalRuleEiPremCond rule_EI_86_21A { facts := [.s86_2Applies, .propertyEqualInValueToDeemedTrust, .deemedTrustAmountNotRemittedWhenAndAsRequired] } = false := by decide
+theorem cond_eip_86_21a_no_4_fails :
+    evalRuleEiPremCond rule_EI_86_21A { facts := [.s86_2Applies, .propertyEqualInValueToDeemedTrust, .biaSs81_1And81_2ExceptedFromPriorityOverride] } = false := by decide
+theorem cond_eip_86_21b_applies :
+    evalRuleEiPremCond rule_EI_86_21B { facts := [.s86_2_1DeemedTrustApplies, .biaSs81_1And81_2ExceptedFromPriorityOverride, .deemedTrustAmountNotRemittedWhenAndAsRequired] } = true := by decide
+theorem cond_eip_86_21b_no_1_fails :
+    evalRuleEiPremCond rule_EI_86_21B { facts := [.biaSs81_1And81_2ExceptedFromPriorityOverride, .deemedTrustAmountNotRemittedWhenAndAsRequired] } = false := by decide
+theorem cond_eip_86_21b_no_2_fails :
+    evalRuleEiPremCond rule_EI_86_21B { facts := [.s86_2_1DeemedTrustApplies, .deemedTrustAmountNotRemittedWhenAndAsRequired] } = false := by decide
+theorem cond_eip_86_21b_no_3_fails :
+    evalRuleEiPremCond rule_EI_86_21B { facts := [.s86_2_1DeemedTrustApplies, .biaSs81_1And81_2ExceptedFromPriorityOverride] } = false := by decide
+theorem cond_eip_86_21c_applies :
+    evalRuleEiPremCond rule_EI_86_21C { facts := [.deemedTrustAmountNotRemittedWhenAndAsRequired] } = true := by decide
+theorem cond_eip_86_21c_missing_fails :
+    evalRuleEiPremCond rule_EI_86_21C { facts := [] } = false := by decide
+theorem cond_eip_86_21d_applies :
+    evalRuleEiPremCond rule_EI_86_21D { facts := [.deemedTrustAmountNotRemittedWhenAndAsRequired] } = true := by decide
+theorem cond_eip_86_21d_missing_fails :
+    evalRuleEiPremCond rule_EI_86_21D { facts := [] } = false := by decide
+theorem cond_eip_86_3_applies :
+    evalRuleEiPremCond rule_EI_86_3 { facts := [.coversS86_3ParasAAndBCertifiedAmounts] } = true := by decide
+theorem cond_eip_86_3_missing_fails :
+    evalRuleEiPremCond rule_EI_86_3 { facts := [] } = false := by decide
+theorem cond_eip_86_4a_applies :
+    evalRuleEiPremCond rule_EI_86_4A { facts := [.representativeDistributesControlledPropertyWithoutCert] } = true := by decide
+theorem cond_eip_86_4a_missing_fails :
+    evalRuleEiPremCond rule_EI_86_4A { facts := [] } = false := by decide
+theorem cond_eip_86_4b_applies :
+    evalRuleEiPremCond rule_EI_86_4B { facts := [.representativeDistributesControlledPropertyWithoutCert, .assessedAmountWithinDistributedValueCap] } = true := by decide
+theorem cond_eip_86_4b_no_1_fails :
+    evalRuleEiPremCond rule_EI_86_4B { facts := [.assessedAmountWithinDistributedValueCap] } = false := by decide
+theorem cond_eip_86_4b_no_2_fails :
+    evalRuleEiPremCond rule_EI_86_4B { facts := [.representativeDistributesControlledPropertyWithoutCert] } = false := by decide
+theorem cond_eip_88_3_applies :
+    evalRuleEiPremCond rule_EI_88_3 { facts := [.ministerExParteApplicationOnOath, .dwellingWarrantThreeStatutoryConditionsMet] } = true := by decide
+theorem cond_eip_88_3_no_1_fails :
+    evalRuleEiPremCond rule_EI_88_3 { facts := [.dwellingWarrantThreeStatutoryConditionsMet] } = false := by decide
+theorem cond_eip_88_3_no_2_fails :
+    evalRuleEiPremCond rule_EI_88_3 { facts := [.ministerExParteApplicationOnOath] } = false := by decide
+theorem cond_eip_88_7_applies :
+    evalRuleEiPremCond rule_EI_88_7 { facts := [.ministerExParteApplicationOnOath, .unnamedTargetAscertainable, .verifiesPartIVCompliance, .reasonableGroundsTargetMayHaveFailedCompliance, .infoNotOtherwiseMoreReadilyAvailable, .subjectToAppropriateJudgeConditions] } = true := by decide
+theorem cond_eip_88_7_no_1_fails :
+    evalRuleEiPremCond rule_EI_88_7 { facts := [.unnamedTargetAscertainable, .verifiesPartIVCompliance, .reasonableGroundsTargetMayHaveFailedCompliance, .infoNotOtherwiseMoreReadilyAvailable, .subjectToAppropriateJudgeConditions] } = false := by decide
+theorem cond_eip_88_7_no_2_fails :
+    evalRuleEiPremCond rule_EI_88_7 { facts := [.ministerExParteApplicationOnOath, .verifiesPartIVCompliance, .reasonableGroundsTargetMayHaveFailedCompliance, .infoNotOtherwiseMoreReadilyAvailable, .subjectToAppropriateJudgeConditions] } = false := by decide
+theorem cond_eip_88_7_no_3_fails :
+    evalRuleEiPremCond rule_EI_88_7 { facts := [.ministerExParteApplicationOnOath, .unnamedTargetAscertainable, .reasonableGroundsTargetMayHaveFailedCompliance, .infoNotOtherwiseMoreReadilyAvailable, .subjectToAppropriateJudgeConditions] } = false := by decide
+theorem cond_eip_88_7_no_4_fails :
+    evalRuleEiPremCond rule_EI_88_7 { facts := [.ministerExParteApplicationOnOath, .unnamedTargetAscertainable, .verifiesPartIVCompliance, .infoNotOtherwiseMoreReadilyAvailable, .subjectToAppropriateJudgeConditions] } = false := by decide
+theorem cond_eip_88_7_no_5_fails :
+    evalRuleEiPremCond rule_EI_88_7 { facts := [.ministerExParteApplicationOnOath, .unnamedTargetAscertainable, .verifiesPartIVCompliance, .reasonableGroundsTargetMayHaveFailedCompliance, .subjectToAppropriateJudgeConditions] } = false := by decide
+theorem cond_eip_88_7_no_6_fails :
+    evalRuleEiPremCond rule_EI_88_7 { facts := [.ministerExParteApplicationOnOath, .unnamedTargetAscertainable, .verifiesPartIVCompliance, .reasonableGroundsTargetMayHaveFailedCompliance, .infoNotOtherwiseMoreReadilyAvailable] } = false := by decide
+theorem cond_eip_88_9_15d_applies :
+    evalRuleEiPremCond rule_EI_88_9 { daysAfterNotice := 15 } = true := by decide
+theorem cond_eip_88_9_16d_fails :
+    evalRuleEiPremCond rule_EI_88_9 { daysAfterNotice := 16 } = false := by decide
+theorem cond_eip_88_12a_applies :
+    evalRuleEiPremCond rule_EI_88_12A { facts := [.documentInspectedAuditedExaminedOrProvidedUnderS88] } = true := by decide
+theorem cond_eip_88_12a_missing_fails :
+    evalRuleEiPremCond rule_EI_88_12A { facts := [] } = false := by decide
+theorem cond_eip_66_8_applies :
+    evalRuleEiPremCond rule_EI_66_8 { facts := [.jointRecommendationOfMinisters, .gicConsidersInPublicInterest] } = true := by decide
+theorem cond_eip_66_8_no_1_fails :
+    evalRuleEiPremCond rule_EI_66_8 { facts := [.gicConsidersInPublicInterest] } = false := by decide
+theorem cond_eip_66_8_no_2_fails :
+    evalRuleEiPremCond rule_EI_66_8 { facts := [.jointRecommendationOfMinisters] } = false := by decide
+theorem cond_eip_66_32_1a_sep30_applies :
+    evalRuleEiPremCond rule_EI_66_32_1A { mmdd := 930, facts := [.jointRecommendationOfMinisters, .gicConsidersInPublicInterest, .commissionSetS66Rate] } = true := by decide
+theorem cond_eip_66_32_1a_jan1_applies :
+    evalRuleEiPremCond rule_EI_66_32_1A { mmdd := 101, facts := [.jointRecommendationOfMinisters, .gicConsidersInPublicInterest, .commissionSetS66Rate] } = true := by decide
+theorem cond_eip_66_32_1a_zero_mmdd_fails :
+    evalRuleEiPremCond rule_EI_66_32_1A { mmdd := 0, facts := [.jointRecommendationOfMinisters, .gicConsidersInPublicInterest, .commissionSetS66Rate] } = false := by decide
+theorem cond_eip_66_32_1a_oct1_fails :
+    evalRuleEiPremCond rule_EI_66_32_1A { mmdd := 1001, facts := [.jointRecommendationOfMinisters, .gicConsidersInPublicInterest, .commissionSetS66Rate] } = false := by decide
+theorem cond_eip_66_32_1a_no_1_fails :
+    evalRuleEiPremCond rule_EI_66_32_1A { mmdd := 920, facts := [.gicConsidersInPublicInterest, .commissionSetS66Rate] } = false := by decide
+theorem cond_eip_66_32_1a_no_2_fails :
+    evalRuleEiPremCond rule_EI_66_32_1A { mmdd := 920, facts := [.jointRecommendationOfMinisters, .commissionSetS66Rate] } = false := by decide
+theorem cond_eip_66_32_1a_no_3_fails :
+    evalRuleEiPremCond rule_EI_66_32_1A { mmdd := 920, facts := [.jointRecommendationOfMinisters, .gicConsidersInPublicInterest] } = false := by decide
+theorem cond_eip_66_32_1b_sep30_applies :
+    evalRuleEiPremCond rule_EI_66_32_1B { mmdd := 930, facts := [.jointRecommendationOfMinisters] } = true := by decide
+theorem cond_eip_66_32_1b_jan1_applies :
+    evalRuleEiPremCond rule_EI_66_32_1B { mmdd := 101, facts := [.jointRecommendationOfMinisters] } = true := by decide
+theorem cond_eip_66_32_1b_zero_mmdd_fails :
+    evalRuleEiPremCond rule_EI_66_32_1B { mmdd := 0, facts := [.jointRecommendationOfMinisters] } = false := by decide
+theorem cond_eip_66_32_1b_after_sep30_fails :
+    evalRuleEiPremCond rule_EI_66_32_1B { mmdd := 1001, facts := [.jointRecommendationOfMinisters] } = false := by decide
+theorem cond_eip_66_32_1b_no_joint_rec_fails :
+    evalRuleEiPremCond rule_EI_66_32_1B { mmdd := 920, facts := [] } = false := by decide
+theorem cond_eip_66_32_1b_rate_set_by_sep14_fails :
+    evalRuleEiPremCond rule_EI_66_32_1B { mmdd := 920, facts := [.jointRecommendationOfMinisters, .commissionSetS66RateBySept14] } = false := by decide
+theorem cond_eip_78_applies :
+    evalRuleEiPremCond rule_EI_78 { facts := [.combinesS61AndS63_1_aPaymentsChargedUnderPartIII, .baseIsEstimatedQualifyingInsurableEarningsInMainEstimates] } = true := by decide
+theorem cond_eip_78_no_1_fails :
+    evalRuleEiPremCond rule_EI_78 { facts := [.baseIsEstimatedQualifyingInsurableEarningsInMainEstimates] } = false := by decide
+theorem cond_eip_78_no_2_fails :
+    evalRuleEiPremCond rule_EI_78 { facts := [.combinesS61AndS63_1_aPaymentsChargedUnderPartIII] } = false := by decide
+theorem cond_eip_97_2_applies :
+    evalRuleEiPremCond rule_EI_97_2 { facts := [.designatedByMinisterForOaths, .employmentInSpecifiedEiStatutoryProvisions, .actingInCourseOfSpecifiedEmployment] } = true := by decide
+theorem cond_eip_97_2_no_1_fails :
+    evalRuleEiPremCond rule_EI_97_2 { facts := [.employmentInSpecifiedEiStatutoryProvisions, .actingInCourseOfSpecifiedEmployment] } = false := by decide
+theorem cond_eip_97_2_no_2_fails :
+    evalRuleEiPremCond rule_EI_97_2 { facts := [.designatedByMinisterForOaths, .actingInCourseOfSpecifiedEmployment] } = false := by decide
+theorem cond_eip_97_2_no_3_fails :
+    evalRuleEiPremCond rule_EI_97_2 { facts := [.designatedByMinisterForOaths, .employmentInSpecifiedEiStatutoryProvisions] } = false := by decide
+theorem cond_eip_98_2a_mnr_applies :
+    evalRuleEiPremCond rule_EI_98_2A { facts := [.mnrCertificateUnderS98_1] } = true := by decide
+theorem cond_eip_98_2a_hist_applies :
+    evalRuleEiPremCond rule_EI_98_2A { facts := [.historicalS79Uia1971CertificateAfterJan1_1972] } = true := by decide
+theorem cond_eip_98_2a_neither_fails :
+    evalRuleEiPremCond rule_EI_98_2A { facts := [] } = false := by decide
+theorem cond_eip_98_3_pending_applies :
+    evalRuleEiPremCond rule_EI_98_3 { facts := [.courtActionPendingOnFeb10_1988] } = true := by decide
+theorem cond_eip_98_3_decided_applies :
+    evalRuleEiPremCond rule_EI_98_3 { facts := [.courtDecisionGivenOnOrBeforeFeb10_1988] } = true := by decide
+theorem cond_eip_98_3_neither_fails :
+    evalRuleEiPremCond rule_EI_98_3 { facts := [] } = false := by decide
+theorem cond_eip_96_1_3y_applies :
+    evalRuleEiPremCond rule_EI_96_1 { yearsElapsed := 3, facts := [.employeePremiumOverpaymentOrNoInsurableEmployment, .writtenApplicationToMinister] } = true := by decide
+theorem cond_eip_96_1_4y_fails :
+    evalRuleEiPremCond rule_EI_96_1 { yearsElapsed := 4, facts := [.employeePremiumOverpaymentOrNoInsurableEmployment, .writtenApplicationToMinister] } = false := by decide
+theorem cond_eip_96_1_no_overpay_fails :
+    evalRuleEiPremCond rule_EI_96_1 { yearsElapsed := 1, facts := [.writtenApplicationToMinister] } = false := by decide
+theorem cond_eip_96_1_no_written_app_fails :
+    evalRuleEiPremCond rule_EI_96_1 { yearsElapsed := 1, facts := [.employeePremiumOverpaymentOrNoInsurableEmployment] } = false := by decide
+theorem cond_eip_96_2_30d_applies :
+    evalRuleEiPremCond rule_EI_96_2 { daysAfterNotice := 30, facts := [.appealDecisionUnderS91_92Or103, .writtenApplicationToMinister] } = true := by decide
+theorem cond_eip_96_2_31d_fails :
+    evalRuleEiPremCond rule_EI_96_2 { daysAfterNotice := 31, facts := [.appealDecisionUnderS91_92Or103, .writtenApplicationToMinister] } = false := by decide
+theorem cond_eip_96_2_no_appeal_fails :
+    evalRuleEiPremCond rule_EI_96_2 { daysAfterNotice := 10, facts := [.writtenApplicationToMinister] } = false := by decide
+theorem cond_eip_96_2_no_app_fails :
+    evalRuleEiPremCond rule_EI_96_2 { daysAfterNotice := 10, facts := [.appealDecisionUnderS91_92Or103] } = false := by decide
+theorem cond_eip_96_3_3y_applies :
+    evalRuleEiPremCond rule_EI_96_3 { yearsElapsed := 3, facts := [.applicantSatisfiesMinisterOfExcessOrUnnecessaryAmount] } = true := by decide
+theorem cond_eip_96_3_4y_fails :
+    evalRuleEiPremCond rule_EI_96_3 { yearsElapsed := 4, facts := [.applicantSatisfiesMinisterOfExcessOrUnnecessaryAmount] } = false := by decide
+theorem cond_eip_96_3_not_satisfied_fails :
+    evalRuleEiPremCond rule_EI_96_3 { yearsElapsed := 1, facts := [] } = false := by decide
+theorem cond_eip_96_3_1_3y_applies :
+    evalRuleEiPremCond rule_EI_96_3_1 { yearsElapsed := 3, facts := [.amountDeemedNotDeductedUnderS82_01] } = true := by decide
+theorem cond_eip_96_3_1_4y_fails :
+    evalRuleEiPremCond rule_EI_96_3_1 { yearsElapsed := 4, facts := [.amountDeemedNotDeductedUnderS82_01] } = false := by decide
+theorem cond_eip_96_3_1_not_deemed_fails :
+    evalRuleEiPremCond rule_EI_96_3_1 { yearsElapsed := 1, facts := [] } = false := by decide
+theorem cond_eip_96_4_at_2000_applies :
+    evalRuleEiPremCond rule_EI_96_4 { earningsCents := 200000 } = true := by decide
+theorem cond_eip_96_4_over_2000_fails :
+    evalRuleEiPremCond rule_EI_96_4 { earningsCents := 200001 } = false := by decide
+theorem cond_eip_96_4_1_over_2000_applies :
+    evalRuleEiPremCond rule_EI_96_4_1 { earningsCents := 200001, facts := [.selfEmployedUnderPartVII_1] } = true := by decide
+theorem cond_eip_96_4_1_at_2000_fails :
+    evalRuleEiPremCond rule_EI_96_4_1 { earningsCents := 200000, facts := [.selfEmployedUnderPartVII_1] } = false := by decide
+theorem cond_eip_96_4_1_not_self_emp_fails :
+    evalRuleEiPremCond rule_EI_96_4_1 { earningsCents := 250000, facts := [] } = false := by decide
+theorem cond_eip_96_5_applies :
+    evalRuleEiPremCond rule_EI_96_5 { earningsCents := 200001, netEarningsCents := 199999, computedRefundCents := 101, facts := [] } = true := by decide
+theorem cond_eip_96_5_self_emp_fails :
+    evalRuleEiPremCond rule_EI_96_5 { earningsCents := 200001, netEarningsCents := 199999, computedRefundCents := 101, facts := [.selfEmployedUnderPartVII_1] } = false := by decide
+theorem cond_eip_96_5_earnings_at_2000_fails :
+    evalRuleEiPremCond rule_EI_96_5 { earningsCents := 200000, netEarningsCents := 199999, computedRefundCents := 101, facts := [] } = false := by decide
+theorem cond_eip_96_5_net_at_2000_fails :
+    evalRuleEiPremCond rule_EI_96_5 { earningsCents := 200001, netEarningsCents := 200000, computedRefundCents := 101, facts := [] } = false := by decide
+theorem cond_eip_96_5_refund_at_1_fails :
+    evalRuleEiPremCond rule_EI_96_5 { earningsCents := 200001, netEarningsCents := 199999, computedRefundCents := 100, facts := [] } = false := by decide
+theorem cond_eip_96_5_1_applies :
+    evalRuleEiPremCond rule_EI_96_5_1 { earningsCents := 200001, netEarningsCents := 199999, computedRefundCents := 101, facts := [.hasInsurableEarnings, .selfEmployedUnderPartVII_1] } = true := by decide
+theorem cond_eip_96_5_1_no_insurable_fails :
+    evalRuleEiPremCond rule_EI_96_5_1 { earningsCents := 200001, netEarningsCents := 199999, computedRefundCents := 101, facts := [.selfEmployedUnderPartVII_1] } = false := by decide
+theorem cond_eip_96_5_1_not_self_emp_fails :
+    evalRuleEiPremCond rule_EI_96_5_1 { earningsCents := 200001, netEarningsCents := 199999, computedRefundCents := 101, facts := [.hasInsurableEarnings] } = false := by decide
+theorem cond_eip_96_5_1_earnings_at_2000_fails :
+    evalRuleEiPremCond rule_EI_96_5_1 { earningsCents := 200000, netEarningsCents := 199999, computedRefundCents := 101, facts := [.hasInsurableEarnings, .selfEmployedUnderPartVII_1] } = false := by decide
+theorem cond_eip_96_5_1_net_at_2000_fails :
+    evalRuleEiPremCond rule_EI_96_5_1 { earningsCents := 200001, netEarningsCents := 200000, computedRefundCents := 101, facts := [.hasInsurableEarnings, .selfEmployedUnderPartVII_1] } = false := by decide
+theorem cond_eip_96_5_1_refund_at_1_fails :
+    evalRuleEiPremCond rule_EI_96_5_1 { earningsCents := 200001, netEarningsCents := 199999, computedRefundCents := 100, facts := [.hasInsurableEarnings, .selfEmployedUnderPartVII_1] } = false := by decide
+theorem cond_eip_96_6_applies :
+    evalRuleEiPremCond rule_EI_96_6 { computedRefundCents := 101, baseEmployerPremiumCents := 5999999, facts := [.subjectToS96_8Cap] } = true := by decide
+theorem cond_eip_96_6_prem_at_60k_fails :
+    evalRuleEiPremCond rule_EI_96_6 { computedRefundCents := 101, baseEmployerPremiumCents := 6000000, facts := [.subjectToS96_8Cap] } = false := by decide
+theorem cond_eip_96_6_refund_at_1_fails :
+    evalRuleEiPremCond rule_EI_96_6 { computedRefundCents := 100, baseEmployerPremiumCents := 5000000, facts := [.subjectToS96_8Cap] } = false := by decide
+theorem cond_eip_96_6_no_cap_fails :
+    evalRuleEiPremCond rule_EI_96_6 { computedRefundCents := 500, baseEmployerPremiumCents := 5000000, facts := [] } = false := by decide
+theorem cond_eip_96_7_applies :
+    evalRuleEiPremCond rule_EI_96_7 { computedRefundCents := 101, baseEmployerPremiumCents := 5999999, facts := [.subjectToS96_8Cap] } = true := by decide
+theorem cond_eip_96_7_prem_at_60k_fails :
+    evalRuleEiPremCond rule_EI_96_7 { computedRefundCents := 101, baseEmployerPremiumCents := 6000000, facts := [.subjectToS96_8Cap] } = false := by decide
+theorem cond_eip_96_7_refund_at_1_fails :
+    evalRuleEiPremCond rule_EI_96_7 { computedRefundCents := 100, baseEmployerPremiumCents := 5000000, facts := [.subjectToS96_8Cap] } = false := by decide
+theorem cond_eip_96_7_no_cap_fails :
+    evalRuleEiPremCond rule_EI_96_7 { computedRefundCents := 500, baseEmployerPremiumCents := 5000000, facts := [] } = false := by decide
+theorem cond_eip_96_8a_below_50k_applies :
+    evalRuleEiPremCond rule_EI_96_8A { baseEmployerPremiumCents := 4999999 } = true := by decide
+theorem cond_eip_96_8a_at_50k_fails :
+    evalRuleEiPremCond rule_EI_96_8A { baseEmployerPremiumCents := 5000000 } = false := by decide
+theorem cond_eip_96_8b_at_50k_applies :
+    evalRuleEiPremCond rule_EI_96_8B { baseEmployerPremiumCents := 5000000 } = true := by decide
+theorem cond_eip_96_8b_below_60k_applies :
+    evalRuleEiPremCond rule_EI_96_8B { baseEmployerPremiumCents := 5999999 } = true := by decide
+theorem cond_eip_96_8b_below_50k_fails :
+    evalRuleEiPremCond rule_EI_96_8B { baseEmployerPremiumCents := 4999999 } = false := by decide
+theorem cond_eip_96_8b_at_60k_fails :
+    evalRuleEiPremCond rule_EI_96_8B { baseEmployerPremiumCents := 6000000 } = false := by decide
+theorem cond_eip_96_8_2_age18_applies :
+    evalRuleEiPremCond rule_EI_96_8_2 { computedRefundCents := 101, employeeAge := 18, facts := [.deductiblePremiumEarningsPaidInYear] } = true := by decide
+theorem cond_eip_96_8_2_age24_applies :
+    evalRuleEiPremCond rule_EI_96_8_2 { computedRefundCents := 101, employeeAge := 24, facts := [.deductiblePremiumEarningsPaidInYear] } = true := by decide
+theorem cond_eip_96_8_2_age17_fails :
+    evalRuleEiPremCond rule_EI_96_8_2 { computedRefundCents := 101, employeeAge := 17, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_2_age25_fails :
+    evalRuleEiPremCond rule_EI_96_8_2 { computedRefundCents := 101, employeeAge := 25, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_2_refund_at_1_fails :
+    evalRuleEiPremCond rule_EI_96_8_2 { computedRefundCents := 100, employeeAge := 20, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_2_no_deductible_fails :
+    evalRuleEiPremCond rule_EI_96_8_2 { computedRefundCents := 200, employeeAge := 20, facts := [] } = false := by decide
+theorem cond_eip_96_8_3_age18_applies :
+    evalRuleEiPremCond rule_EI_96_8_3 { computedRefundCents := 101, employeeAge := 18, facts := [.deductiblePremiumEarningsPaidInYear] } = true := by decide
+theorem cond_eip_96_8_3_age24_applies :
+    evalRuleEiPremCond rule_EI_96_8_3 { computedRefundCents := 101, employeeAge := 24, facts := [.deductiblePremiumEarningsPaidInYear] } = true := by decide
+theorem cond_eip_96_8_3_age17_fails :
+    evalRuleEiPremCond rule_EI_96_8_3 { computedRefundCents := 101, employeeAge := 17, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_3_age25_fails :
+    evalRuleEiPremCond rule_EI_96_8_3 { computedRefundCents := 101, employeeAge := 25, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_3_refund_at_1_fails :
+    evalRuleEiPremCond rule_EI_96_8_3 { computedRefundCents := 100, employeeAge := 20, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_3_no_deductible_fails :
+    evalRuleEiPremCond rule_EI_96_8_3 { computedRefundCents := 200, employeeAge := 20, facts := [] } = false := by decide
+theorem cond_eip_96_8_7_applies :
+    evalRuleEiPremCond rule_EI_96_8_7 { computedRefundCents := 201, baseEmployerPremiumCents := 1000000 } = true := by decide
+theorem cond_eip_96_8_7_over_cap_fails :
+    evalRuleEiPremCond rule_EI_96_8_7 { computedRefundCents := 201, baseEmployerPremiumCents := 1000001 } = false := by decide
+theorem cond_eip_96_8_7_diff_at_2_fails :
+    evalRuleEiPremCond rule_EI_96_8_7 { computedRefundCents := 200, baseEmployerPremiumCents := 1000000 } = false := by decide
+theorem cond_eip_96_8_91_applies :
+    evalRuleEiPremCond rule_EI_96_8_91 { computedRefundCents := 201, baseEmployerPremiumCents := 1000000 } = true := by decide
+theorem cond_eip_96_8_91_over_cap_fails :
+    evalRuleEiPremCond rule_EI_96_8_91 { computedRefundCents := 201, baseEmployerPremiumCents := 1000001 } = false := by decide
+theorem cond_eip_96_8_91_diff_at_2_fails :
+    evalRuleEiPremCond rule_EI_96_8_91 { computedRefundCents := 200, baseEmployerPremiumCents := 1000000 } = false := by decide
+theorem cond_eip_96_8_94_applies :
+    evalRuleEiPremCond rule_EI_96_8_94 { computedRefundCents := 201, baseEmployerPremiumCents := 1500000 } = true := by decide
+theorem cond_eip_96_8_94_over_cap_fails :
+    evalRuleEiPremCond rule_EI_96_8_94 { computedRefundCents := 201, baseEmployerPremiumCents := 1500001 } = false := by decide
+theorem cond_eip_96_8_94_diff_at_2_fails :
+    evalRuleEiPremCond rule_EI_96_8_94 { computedRefundCents := 200, baseEmployerPremiumCents := 1500000 } = false := by decide
+theorem cond_eip_96_8_97_applies :
+    evalRuleEiPremCond rule_EI_96_8_97 { computedRefundCents := 201, baseEmployerPremiumCents := 1500000, facts := [.deductiblePremiumEarningsPaidInYear] } = true := by decide
+theorem cond_eip_96_8_97_over_15k_fails :
+    evalRuleEiPremCond rule_EI_96_8_97 { computedRefundCents := 201, baseEmployerPremiumCents := 1500001, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_97_no_deductible_fails :
+    evalRuleEiPremCond rule_EI_96_8_97 { computedRefundCents := 201, baseEmployerPremiumCents := 1500000, facts := [] } = false := by decide
+theorem cond_eip_96_8_97_refund_at_2_fails :
+    evalRuleEiPremCond rule_EI_96_8_97 { computedRefundCents := 200, baseEmployerPremiumCents := 1500000, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_98_applies :
+    evalRuleEiPremCond rule_EI_96_8_98 { computedRefundCents := 201, baseEmployerPremiumCents := 1500000, facts := [.deductiblePremiumEarningsPaidInYear] } = true := by decide
+theorem cond_eip_96_8_98_over_15k_fails :
+    evalRuleEiPremCond rule_EI_96_8_98 { computedRefundCents := 201, baseEmployerPremiumCents := 1500001, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_8_98_no_deductible_fails :
+    evalRuleEiPremCond rule_EI_96_8_98 { computedRefundCents := 201, baseEmployerPremiumCents := 1500000, facts := [] } = false := by decide
+theorem cond_eip_96_8_98_refund_at_2_fails :
+    evalRuleEiPremCond rule_EI_96_8_98 { computedRefundCents := 200, baseEmployerPremiumCents := 1500000, facts := [.deductiblePremiumEarningsPaidInYear] } = false := by decide
+theorem cond_eip_96_10_3y_applies :
+    evalRuleEiPremCond rule_EI_96_10 { yearsElapsed := 3, facts := [.writtenApplicationToMinister] } = true := by decide
+theorem cond_eip_96_10_4y_fails :
+    evalRuleEiPremCond rule_EI_96_10 { yearsElapsed := 4, facts := [.writtenApplicationToMinister] } = false := by decide
+theorem cond_eip_96_10_no_written_app_fails :
+    evalRuleEiPremCond rule_EI_96_10 { yearsElapsed := 1, facts := [] } = false := by decide
+theorem cond_eip_96_13_at_1_applies :
+    evalRuleEiPremCond rule_EI_96_13 { interestCents := 100, facts := [] } = true := by decide
+theorem cond_eip_96_13_below_1_fails :
+    evalRuleEiPremCond rule_EI_96_13 { interestCents := 99, facts := [] } = false := by decide
+theorem cond_eip_96_13_excluded_fails :
+    evalRuleEiPremCond rule_EI_96_13 { interestCents := 500, facts := [.s96_13_1Excluded] } = false := by decide
+theorem cond_eip_102_4_5y_applies :
+    evalRuleEiPremCond rule_EI_102_4 { yearsElapsed := 5 } = true := by decide
+theorem cond_eip_102_4_6y_fails :
+    evalRuleEiPremCond rule_EI_102_4 { yearsElapsed := 6 } = false := by decide
+theorem cond_eip_102_5_applies :
+    evalRuleEiPremCond rule_EI_102_5 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsFactsOfCase, .affidavitStatesRegisteredMailingOnNamedDayWithAddress, .affidavitExhibitsRegCertAndNoticeCopy] } = true := by decide
+theorem cond_eip_102_5_no_1_fails :
+    evalRuleEiPremCond rule_EI_102_5 { facts := [.craOfficerKnowsFactsOfCase, .affidavitStatesRegisteredMailingOnNamedDayWithAddress, .affidavitExhibitsRegCertAndNoticeCopy] } = false := by decide
+theorem cond_eip_102_5_no_2_fails :
+    evalRuleEiPremCond rule_EI_102_5 { facts := [.craOfficerHasChargeOfRecords, .affidavitStatesRegisteredMailingOnNamedDayWithAddress, .affidavitExhibitsRegCertAndNoticeCopy] } = false := by decide
+theorem cond_eip_102_5_no_3_fails :
+    evalRuleEiPremCond rule_EI_102_5 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsFactsOfCase, .affidavitExhibitsRegCertAndNoticeCopy] } = false := by decide
+theorem cond_eip_102_5_no_4_fails :
+    evalRuleEiPremCond rule_EI_102_5 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsFactsOfCase, .affidavitStatesRegisteredMailingOnNamedDayWithAddress] } = false := by decide
+theorem cond_eip_102_6_applies :
+    evalRuleEiPremCond rule_EI_102_6 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsFactsOfCase, .affidavitStatesPersonalServiceOnNamedDay, .affidavitExhibitsTrueCopyOfNotice] } = true := by decide
+theorem cond_eip_102_6_no_1_fails :
+    evalRuleEiPremCond rule_EI_102_6 { facts := [.craOfficerKnowsFactsOfCase, .affidavitStatesPersonalServiceOnNamedDay, .affidavitExhibitsTrueCopyOfNotice] } = false := by decide
+theorem cond_eip_102_6_no_2_fails :
+    evalRuleEiPremCond rule_EI_102_6 { facts := [.craOfficerHasChargeOfRecords, .affidavitStatesPersonalServiceOnNamedDay, .affidavitExhibitsTrueCopyOfNotice] } = false := by decide
+theorem cond_eip_102_6_no_3_fails :
+    evalRuleEiPremCond rule_EI_102_6 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsFactsOfCase, .affidavitExhibitsTrueCopyOfNotice] } = false := by decide
+theorem cond_eip_102_6_no_4_fails :
+    evalRuleEiPremCond rule_EI_102_6 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsFactsOfCase, .affidavitStatesPersonalServiceOnNamedDay] } = false := by decide
+theorem cond_eip_102_7_applies :
+    evalRuleEiPremCond rule_EI_102_7 { facts := [.partIVOrRegsRequireDocument, .craOfficerHasChargeOfRecords, .carefulSearchFoundNoFiling] } = true := by decide
+theorem cond_eip_102_7_no_1_fails :
+    evalRuleEiPremCond rule_EI_102_7 { facts := [.craOfficerHasChargeOfRecords, .carefulSearchFoundNoFiling] } = false := by decide
+theorem cond_eip_102_7_no_2_fails :
+    evalRuleEiPremCond rule_EI_102_7 { facts := [.partIVOrRegsRequireDocument, .carefulSearchFoundNoFiling] } = false := by decide
+theorem cond_eip_102_7_no_3_fails :
+    evalRuleEiPremCond rule_EI_102_7 { facts := [.partIVOrRegsRequireDocument, .craOfficerHasChargeOfRecords] } = false := by decide
+theorem cond_eip_102_8_applies :
+    evalRuleEiPremCond rule_EI_102_8 { facts := [.partIVOrRegsRequireDocument, .craOfficerHasChargeOfRecords, .carefulExamShowsParticularFilingDay] } = true := by decide
+theorem cond_eip_102_8_no_1_fails :
+    evalRuleEiPremCond rule_EI_102_8 { facts := [.craOfficerHasChargeOfRecords, .carefulExamShowsParticularFilingDay] } = false := by decide
+theorem cond_eip_102_8_no_2_fails :
+    evalRuleEiPremCond rule_EI_102_8 { facts := [.partIVOrRegsRequireDocument, .carefulExamShowsParticularFilingDay] } = false := by decide
+theorem cond_eip_102_8_no_3_fails :
+    evalRuleEiPremCond rule_EI_102_8 { facts := [.partIVOrRegsRequireDocument, .craOfficerHasChargeOfRecords] } = false := by decide
+theorem cond_eip_102_9_applies :
+    evalRuleEiPremCond rule_EI_102_9 { facts := [.craOfficerHasChargeOfRecords, .annexedDocOrCopyMadeByEmployerOrMinister] } = true := by decide
+theorem cond_eip_102_9_no_1_fails :
+    evalRuleEiPremCond rule_EI_102_9 { facts := [.annexedDocOrCopyMadeByEmployerOrMinister] } = false := by decide
+theorem cond_eip_102_9_no_2_fails :
+    evalRuleEiPremCond rule_EI_102_9 { facts := [.craOfficerHasChargeOfRecords] } = false := by decide
+theorem cond_eip_102_10_applies :
+    evalRuleEiPremCond rule_EI_102_10 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsAgencyPractice, .examShowsAssessmentNoticeCommunicatedOnDay, .carefulSearchFoundNoTimelyAppeal] } = true := by decide
+theorem cond_eip_102_10_no_1_fails :
+    evalRuleEiPremCond rule_EI_102_10 { facts := [.craOfficerKnowsAgencyPractice, .examShowsAssessmentNoticeCommunicatedOnDay, .carefulSearchFoundNoTimelyAppeal] } = false := by decide
+theorem cond_eip_102_10_no_2_fails :
+    evalRuleEiPremCond rule_EI_102_10 { facts := [.craOfficerHasChargeOfRecords, .examShowsAssessmentNoticeCommunicatedOnDay, .carefulSearchFoundNoTimelyAppeal] } = false := by decide
+theorem cond_eip_102_10_no_3_fails :
+    evalRuleEiPremCond rule_EI_102_10 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsAgencyPractice, .carefulSearchFoundNoTimelyAppeal] } = false := by decide
+theorem cond_eip_102_10_no_4_fails :
+    evalRuleEiPremCond rule_EI_102_10 { facts := [.craOfficerHasChargeOfRecords, .craOfficerKnowsAgencyPractice, .examShowsAssessmentNoticeCommunicatedOnDay] } = false := by decide
+theorem cond_eip_102_18_applies :
+    evalRuleEiPremCond rule_EI_102_18 { facts := [.craOfficerHasChargeOfRecords, .examShowsReceiverGeneralDidNotReceivePremium] } = true := by decide
+theorem cond_eip_102_18_no_1_fails :
+    evalRuleEiPremCond rule_EI_102_18 { facts := [.examShowsReceiverGeneralDidNotReceivePremium] } = false := by decide
+theorem cond_eip_102_18_no_2_fails :
+    evalRuleEiPremCond rule_EI_102_18 { facts := [.craOfficerHasChargeOfRecords] } = false := by decide
+theorem cond_eip_102_16_no_contrary_applies :
+    evalRuleEiPremCond rule_EI_102_16 { facts := [] } = true := by decide
+theorem cond_eip_102_16_contrary_fails :
+    evalRuleEiPremCond rule_EI_102_16 { facts := [.contraryEvidenceProduced] } = false := by decide
+theorem cond_eip_102_17_no_contrary_applies :
+    evalRuleEiPremCond rule_EI_102_17 { facts := [] } = true := by decide
+theorem cond_eip_102_17_contrary_fails :
+    evalRuleEiPremCond rule_EI_102_17 { facts := [.contraryEvidenceProduced] } = false := by decide
+theorem cond_eip_106_3_applies :
+    evalRuleEiPremCond rule_EI_106_3 { facts := [.contravenedS108_1_aOrBReg, .summaryConviction] } = true := by decide
+theorem cond_eip_106_3_no_1_fails :
+    evalRuleEiPremCond rule_EI_106_3 { facts := [.summaryConviction] } = false := by decide
+theorem cond_eip_106_3_no_2_fails :
+    evalRuleEiPremCond rule_EI_106_3 { facts := [.contravenedS108_1_aOrBReg] } = false := by decide
+theorem cond_eip_106_6_applies :
+    evalRuleEiPremCond rule_EI_106_6 { facts := [.convictedForS82_1OrS108RegContravention, .sameContravention] } = true := by decide
+theorem cond_eip_106_6_not_convicted_fails :
+    evalRuleEiPremCond rule_EI_106_6 { facts := [.sameContravention] } = false := by decide
+theorem cond_eip_106_6_diff_contravention_fails :
+    evalRuleEiPremCond rule_EI_106_6 { facts := [.convictedForS82_1OrS108RegContravention] } = false := by decide
+theorem cond_eip_106_6_prior_penalty_fails :
+    evalRuleEiPremCond rule_EI_106_6 { facts := [.convictedForS82_1OrS108RegContravention, .sameContravention, .penaltyAssessedOrDemandedBeforeInformation] } = false := by decide
+theorem cond_eip_108_1f_control_applies :
+    evalRuleEiPremCond rule_EI_108_1F { facts := [.underOtherPersonControlSupervisionOrPaidByThem, .deemingForPremiumPaymentInAdditionToActualEmployer] } = true := by decide
+theorem cond_eip_108_1f_premises_applies :
+    evalRuleEiPremCond rule_EI_108_1F { facts := [.worksOnOtherPersonLicensedPremisesWithConcurrence, .deemingForPremiumPaymentInAdditionToActualEmployer] } = true := by decide
+theorem cond_eip_108_1f_neither_sit_fails :
+    evalRuleEiPremCond rule_EI_108_1F { facts := [.deemingForPremiumPaymentInAdditionToActualEmployer] } = false := by decide
+theorem cond_eip_108_1f_no_deeming_fails :
+    evalRuleEiPremCond rule_EI_108_1F { facts := [.underOtherPersonControlSupervisionOrPaidByThem] } = false := by decide
+theorem cond_eip_108_2_applies :
+    evalRuleEiPremCond rule_EI_108_2 { facts := [.ministerConsidersRegImpossibleToApply, .ministerOwnInitiativeOrEmployerRequest] } = true := by decide
+theorem cond_eip_108_2_no_1_fails :
+    evalRuleEiPremCond rule_EI_108_2 { facts := [.ministerOwnInitiativeOrEmployerRequest] } = false := by decide
+theorem cond_eip_108_2_no_2_fails :
+    evalRuleEiPremCond rule_EI_108_2 { facts := [.ministerConsidersRegImpossibleToApply] } = false := by decide
+theorem cond_eip_96_9b_applies :
+    evalRuleEiPremCond rule_EI_96_9B { facts := [.associatedEmployersUnderS96_9] } = true := by decide
+theorem cond_eip_96_9b_missing_fails :
+    evalRuleEiPremCond rule_EI_96_9B { facts := [] } = false := by decide
+theorem cond_eip_80_1_1_applies :
+    evalRuleEiPremCond rule_EI_80_1_1 { facts := [.gicApproval, .amountOwingUnderActOutsidePartsIVAndVII] } = true := by decide
+theorem cond_eip_80_1_1_no_1_fails :
+    evalRuleEiPremCond rule_EI_80_1_1 { facts := [.amountOwingUnderActOutsidePartsIVAndVII] } = false := by decide
+theorem cond_eip_80_1_1_no_2_fails :
+    evalRuleEiPremCond rule_EI_80_1_1 { facts := [.gicApproval] } = false := by decide
 
 end CaLaw.Rules.EiPremiumsEarnings
 

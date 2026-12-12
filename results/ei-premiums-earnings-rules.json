@@ -157,7 +157,18 @@
    "EI-2-EMPLOYMENT",
    "EI-2-IE",
    "EI-2-WP"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "subjectToS70TimingRule"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "applicableRateSetUnderS66Or66_32"
+   }
+  }
  },
  {
   "id": "EI-68",
@@ -214,7 +225,11 @@
    "EI-2-EMPLOYER",
    "EI-2-WP",
    "EI-2-EP"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "subjectToS69AndS70"
+  }
  },
  {
   "id": "EI-70",
@@ -243,7 +258,18 @@
    "EI-2-IE",
    "EI-2-EMPLOYMENT",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "earningsPaidAfterEmploymentYear"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "forDeterminingInsurableEarningsAndPremiumsOnly"
+   }
+  }
  },
  {
   "id": "EI-82-1A",
@@ -266,7 +292,21 @@
    "EI-2-PRESCRIBED",
    "EI-2-WP",
    "EI-2-INSURED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "employerPaysRemunerationForInsurableEmployment"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "insurableEarningsReachedYearlyMaxForEmployer"
+    }
+   }
+  }
  },
  {
   "id": "EI-82-1B",
@@ -287,7 +327,11 @@
    "EI-2-EMPLOYMENT",
    "EI-2-PRESCRIBED",
    "EI-2-EP"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "employerPaysRemunerationForInsurableEmployment"
+  }
  },
  {
   "id": "EI-82-2",
@@ -307,7 +351,11 @@
    "EI-2-EMPLOYER",
    "EI-2-IE",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "insurableEarningsReachedYearlyMaxForEmployer"
+  }
  },
  {
   "id": "EI-69-1",
@@ -352,7 +400,42 @@
    "EI-69-6",
    "EI-69-7",
    "EI-69-8"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "hasFact",
+       "fact": "planCoversEmployerInsuredPersons"
+      },
+      "right": {
+       "op": "not",
+       "arg": {
+        "op": "hasFact",
+        "fact": "planEstablishedUnderProvincialLaw"
+       }
+      }
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "qualifyingWageLossBenefitPayments"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "paymentsReduceSpecialBenefits"
+    }
+   },
+   "right": {
+    "op": "insuredShareTwelfthsAtLeast",
+    "value": 5
+   }
+  }
  },
  {
   "id": "EI-69-2",
@@ -381,7 +464,18 @@
    "EI-69-7",
    "EI-69-8",
    "EI-2-BENEFITS"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "qualifyingWageLossBenefitPayments"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "paymentsUnderProvincialLawReduceCorrespondingBenefits"
+   }
+  }
  },
  {
   "id": "EI-69-3-A",
@@ -400,7 +494,11 @@
   "defLinks": [
    "EI-2-PRESCRIBED",
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "partOfS69_1Or2SchemeWithGicApproval"
+  }
  },
  {
   "id": "EI-69-3-B",
@@ -419,7 +517,11 @@
   "defLinks": [
    "EI-2-PRESCRIBED",
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "partOfS69_1Or2SchemeWithGicApproval"
+  }
  },
  {
   "id": "EI-69-3-C",
@@ -438,7 +540,11 @@
   "defLinks": [
    "EI-2-PRESCRIBED",
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "partOfS69_1Or2SchemeWithGicApproval"
+  }
  },
  {
   "id": "EI-69-3-D",
@@ -458,7 +564,11 @@
    "EI-2-PRESCRIBED",
    "EI-2-INSURED",
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "partOfS69_1Or2SchemeWithGicApproval"
+  }
  },
  {
   "id": "EI-69-3-E",
@@ -476,7 +586,11 @@
   "amounts": [],
   "defLinks": [
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "partOfS69_1Or2SchemeWithGicApproval"
+  }
  },
  {
   "id": "EI-69-3-F",
@@ -497,7 +611,11 @@
    "EI-2-INSURED",
    "EI-2-EMPLOYER",
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "partOfS69_1Or2SchemeWithGicApproval"
+  }
  },
  {
   "id": "EI-69-3-G",
@@ -515,7 +633,11 @@
   "amounts": [],
   "defLinks": [
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "partOfS69_1Or2SchemeWithGicApproval"
+  }
  },
  {
   "id": "EI-69-4",
@@ -552,7 +674,25 @@
    "EI-2-EP",
    "EI-2-COMMISSION",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "monthsElapsedAtMost",
+     "value": 36
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "goodCauseThroughoutDelay"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "subjectToPrescribedConditions"
+   }
+  }
  },
  {
   "id": "EI-69-5",
@@ -578,7 +718,11 @@
    "EI-2-EP",
    "EI-2-COMMISSION",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "monthsElapsedAtMost",
+   "value": 36
+  }
  },
  {
   "id": "EI-69-6",
@@ -703,7 +847,11 @@
   "defLinks": [
    "EI-2-PRESCRIBED",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "employerIsPrescribedPersonAtPrescribedTime"
+  }
  },
  {
   "id": "EI-82-31",
@@ -736,7 +884,18 @@
   ],
   "defLinks": [
    "EI-2-PRESCRIBED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "appliesForS82_3Only"
+   },
+   "right": {
+    "op": "daysBeforeDueDateAtLeast",
+    "value": 1
+   }
+  }
  },
  {
   "id": "EI-82-4",
@@ -791,7 +950,28 @@
    "EI-2-EMPLOYER",
    "EI-2-INSURED",
    "EI-81-MIN"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "writtenS90RulingNoDeductionRequired"
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "rulingBasedOnMateriallyIncorrectEmployerInfo"
+     }
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "laterS91Or103DecisionDeductionRequired"
+   }
+  }
  },
  {
   "id": "EI-82-5B",
@@ -815,7 +995,35 @@
    "EI-2-EP",
    "EI-2-INSURED",
    "EI-81-MIN"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "writtenS90RulingNoDeductionRequired"
+     },
+     "right": {
+      "op": "not",
+      "arg": {
+       "op": "hasFact",
+       "fact": "rulingBasedOnMateriallyIncorrectEmployerInfo"
+      }
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "laterS91Or103DecisionDeductionRequired"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "reversalCommunicatedToEmployer"
+   }
+  }
  },
  {
   "id": "EI-82-6A",
@@ -841,7 +1049,18 @@
    "EI-2-EMPLOYER",
    "EI-2-WP",
    "EI-2-INSURED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "subsequentPaymentToSameInsuredPerson"
+   },
+   "right": {
+    "op": "monthsElapsedAtMost",
+    "value": 12
+   }
+  }
  },
  {
   "id": "EI-82-6B",
@@ -908,7 +1127,11 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-PRESCRIBED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "amountNotRemittedAtRequiredTime"
+  }
  },
  {
   "id": "EI-82-9AI",
@@ -948,7 +1171,21 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "receivedByDueDay"
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "paidInRequiredManner"
+    }
+   }
+  }
  },
  {
   "id": "EI-82-9AIIA",
@@ -993,7 +1230,12 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "daysLateInRange",
+   "lo": 1,
+   "hi": 3
+  }
  },
  {
   "id": "EI-82-9AIIB",
@@ -1043,7 +1285,12 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "daysLateInRange",
+   "lo": 4,
+   "hi": 5
+  }
  },
  {
   "id": "EI-82-9AIIC",
@@ -1093,7 +1340,12 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "daysLateInRange",
+   "lo": 6,
+   "hi": 7
+  }
  },
  {
   "id": "EI-82-9AIII",
@@ -1138,7 +1390,11 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "daysLateAbove",
+   "value": 7
+  }
  },
  {
   "id": "EI-82-9B",
@@ -1170,7 +1426,18 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "priorS82_9PenaltyPayableInYear"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "knowingOrGrosslyNegligentFailure"
+   }
+  }
  },
  {
   "id": "EI-82-01-1",
@@ -1220,7 +1487,42 @@
    "EI-2-INSURED",
    "EI-2-YEAR",
    "EI-81-MIN"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "calendarYearAbove",
+       "value": 2015
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "excessRemunerationFromClericalAdminOrSystemError"
+      }
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "employerElectsAndEmployeeRepaysWithin3Years"
+     }
+    },
+    "right": {
+     "op": "not",
+     "arg": {
+      "op": "hasFact",
+      "fact": "correctingInfoReturnFiledBeforeElection"
+     }
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "additionalMinisterConditionsMet"
+   }
+  }
  },
  {
   "id": "EI-82-01-2",
@@ -1283,7 +1585,18 @@
    "EI-2-YEAR",
    "EI-2-WP",
    "EI-2-EP"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "calendarYearAbove",
+    "value": 2003
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "immediateEmployerSuccessionUnderS82_1"
+   }
+  }
  },
  {
   "id": "EI-82-1-MATCH",
@@ -1320,7 +1633,11 @@
   "amounts": [],
   "defLinks": [
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "corporateEmployerFailedS82_1"
+  }
  },
  {
   "id": "EI-83-2",
@@ -1496,7 +1813,21 @@
    "EI-81-MIN",
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "yearsElapsedAbove",
+    "value": 3
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "employerMisrepresentationOrFraudInPartIV"
+    }
+   }
+  }
  },
  {
   "id": "EI-85-4",
@@ -1573,7 +1904,11 @@
    "EI-81-MIN",
    "EI-2-INSURED",
    "EI-2-EMPLOYMENT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "employerPaysRemunerationForInsurableEmployment"
+  }
  },
  {
   "id": "EI-87-2A",
@@ -1634,7 +1969,28 @@
    "EI-2-EMPLOYER",
    "EI-81-MIN",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "includesAllRecordsBooksAccountsVouchers"
+    },
+    "right": {
+     "op": "yearsElapsedAtMost",
+     "value": 6
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "writtenMinisterEarlyDisposalPermission"
+    }
+   }
+  }
  },
  {
   "id": "EI-87-31",
@@ -1652,7 +2008,11 @@
   "amounts": [],
   "defLinks": [
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "keepsS87RecordsElectronically"
+  }
  },
  {
   "id": "EI-87-32",
@@ -1696,7 +2056,11 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-81-MIN"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "subjectToS90RulingOrS91Appeal"
+  }
  },
  {
   "id": "EI-89-1",
@@ -1930,7 +2294,21 @@
   "defLinks": [
    "EI-2-YEAR",
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "requesterIsCommission"
+    }
+   },
+   "right": {
+    "op": "mmddBefore",
+    "value": 630
+   }
+  }
  },
  {
   "id": "EI-90-3",
@@ -1971,7 +2349,14 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-INSURED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "not",
+   "arg": {
+    "op": "hasFact",
+    "fact": "rulingRequestMadeAboutInsuredPerson"
+   }
+  }
  },
  {
   "id": "EI-90-4B",
@@ -1997,7 +2382,14 @@
   "amounts": [],
   "defLinks": [
    "EI-2-INSURED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "not",
+   "arg": {
+    "op": "hasFact",
+    "fact": "rulingRequestMadeAboutInsuredPerson"
+   }
+  }
  },
  {
   "id": "EI-90-01",
@@ -2055,7 +2447,11 @@
   "defLinks": [
    "EI-81-MIN",
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "daysAfterNoticeAtMost",
+   "value": 90
+  }
  },
  {
   "id": "EI-92",
@@ -2081,7 +2477,11 @@
    "EI-2-EMPLOYER",
    "EI-81-MIN",
    "EI-85-1B"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "daysAfterNoticeAtMost",
+   "value": 90
+  }
  },
  {
   "id": "EI-93-1",
@@ -2196,7 +2596,11 @@
    "EI-2-INSURED",
    "EI-2-WP",
    "EI-86-22"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "deductedEmployeePremiumNotRemitted"
+  }
  },
  {
   "id": "EI-86-21A",
@@ -2233,7 +2637,32 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-86-22"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "s86_2Applies"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "propertyEqualInValueToDeemedTrust"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "biaSs81_1And81_2ExceptedFromPriorityOverride"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "deemedTrustAmountNotRemittedWhenAndAsRequired"
+   }
+  }
  },
  {
   "id": "EI-86-21B",
@@ -2262,7 +2691,25 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-86-22"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "s86_2_1DeemedTrustApplies"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "biaSs81_1And81_2ExceptedFromPriorityOverride"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "deemedTrustAmountNotRemittedWhenAndAsRequired"
+   }
+  }
  },
  {
   "id": "EI-86-21C",
@@ -2289,7 +2736,11 @@
   "defLinks": [
    "EI-86-22",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "deemedTrustAmountNotRemittedWhenAndAsRequired"
+  }
  },
  {
   "id": "EI-86-21D",
@@ -2308,7 +2759,11 @@
   "defLinks": [
    "EI-86-22",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "deemedTrustAmountNotRemittedWhenAndAsRequired"
+  }
  },
  {
   "id": "EI-86-22",
@@ -2344,7 +2799,11 @@
    "EI-86-7",
    "EI-81-MIN",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "coversS86_3ParasAAndBCertifiedAmounts"
+  }
  },
  {
   "id": "EI-86-4A",
@@ -2372,7 +2831,11 @@
   "defLinks": [
    "EI-86-7",
    "EI-81-MIN"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "representativeDistributesControlledPropertyWithoutCert"
+  }
  },
  {
   "id": "EI-86-4B",
@@ -2393,7 +2856,18 @@
    "EI-86-7",
    "EI-81-MIN",
    "EI-85-1B"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "representativeDistributesControlledPropertyWithoutCert"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "assessedAmountWithinDistributedValueCap"
+   }
+  }
  },
  {
   "id": "EI-86-5",
@@ -2552,7 +3026,18 @@
    "EI-81-MIN",
    "EI-81-AP",
    "EI-2-DWELLING"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "ministerExParteApplicationOnOath"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "dwellingWarrantThreeStatutoryConditionsMet"
+   }
+  }
  },
  {
   "id": "EI-88-4A",
@@ -2707,7 +3192,46 @@
    "EI-2-DOCUMENTS",
    "EI-88-6-THIRD-PARTY",
    "EI-88-7-GROUP"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "and",
+       "left": {
+        "op": "hasFact",
+        "fact": "ministerExParteApplicationOnOath"
+       },
+       "right": {
+        "op": "hasFact",
+        "fact": "unnamedTargetAscertainable"
+       }
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "verifiesPartIVCompliance"
+      }
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "reasonableGroundsTargetMayHaveFailedCompliance"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "infoNotOtherwiseMoreReadilyAvailable"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "subjectToAppropriateJudgeConditions"
+   }
+  }
  },
  {
   "id": "EI-88-8",
@@ -2748,7 +3272,11 @@
   "defLinks": [
    "EI-81-JUDGE",
    "EI-88-6-THIRD-PARTY"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "daysAfterNoticeAtMost",
+   "value": 15
+  }
  },
  {
   "id": "EI-88-10A",
@@ -2812,7 +3340,11 @@
   "amounts": [],
   "defLinks": [
    "EI-2-DOCUMENTS"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "documentInspectedAuditedExaminedOrProvidedUnderS88"
+  }
  },
  {
   "id": "EI-88-12B",
@@ -3112,7 +3644,18 @@
   "defLinks": [
    "EI-2-MIN",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "jointRecommendationOfMinisters"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "gicConsidersInPublicInterest"
+   }
+  }
  },
  {
   "id": "EI-66-9",
@@ -3465,7 +4008,32 @@
    "EI-2-MIN",
    "EI-2-YEAR",
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "jointRecommendationOfMinisters"
+     },
+     "right": {
+      "op": "mmddAtMost",
+      "value": 930
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "gicConsidersInPublicInterest"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "commissionSetS66Rate"
+   }
+  }
  },
  {
   "id": "EI-66-32-1B",
@@ -3487,7 +4055,28 @@
    "EI-2-MIN",
    "EI-2-COMMISSION",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "jointRecommendationOfMinisters"
+    },
+    "right": {
+     "op": "mmddAtMost",
+     "value": 930
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "commissionSetS66RateBySept14"
+    }
+   }
+  }
  },
  {
   "id": "EI-66-32-2",
@@ -4053,7 +4642,18 @@
    "EI-2-INSURED",
    "EI-2-PRESCRIBED",
    "EI-2-WP"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "combinesS61AndS63_1_aPaymentsChargedUnderPartIII"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "baseIsEstimatedQualifyingInsurableEarningsInMainEstimates"
+   }
+  }
  },
  {
   "id": "EI-79-A",
@@ -4288,7 +4888,25 @@
   "defLinks": [
    "EI-81-MIN",
    "EI-2-AFFIDAVIT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "designatedByMinisterForOaths"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "employmentInSpecifiedEiStatutoryProvisions"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "actingInCourseOfSpecifiedEmployment"
+   }
+  }
  },
  {
   "id": "EI-98-1",
@@ -4329,7 +4947,18 @@
   "amounts": [],
   "defLinks": [
    "EI-81-MIN"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "mnrCertificateUnderS98_1"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "historicalS79Uia1971CertificateAfterJan1_1972"
+   }
+  }
  },
  {
   "id": "EI-98-2B",
@@ -4379,7 +5008,18 @@
   "amounts": [],
   "defLinks": [
    "EI-2-DOCUMENTS"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "or",
+   "left": {
+    "op": "hasFact",
+    "fact": "courtActionPendingOnFeb10_1988"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "courtDecisionGivenOnOrBeforeFeb10_1988"
+   }
+  }
  },
  {
   "id": "EI-99",
@@ -4692,7 +5332,25 @@
    "EI-2-YEAR",
    "EI-2-EMPLOYMENT",
    "EI-95"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "employeePremiumOverpaymentOrNoInsurableEmployment"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "writtenApplicationToMinister"
+    }
+   },
+   "right": {
+    "op": "yearsElapsedAtMost",
+    "value": 3
+   }
+  }
  },
  {
   "id": "EI-96-2",
@@ -4719,7 +5377,25 @@
    "EI-81-MIN",
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "appealDecisionUnderS91_92Or103"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "writtenApplicationToMinister"
+    }
+   },
+   "right": {
+    "op": "daysAfterNoticeAtMost",
+    "value": 30
+   }
+  }
  },
  {
   "id": "EI-96-3",
@@ -4754,7 +5430,18 @@
    "EI-81-MIN",
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "yearsElapsedAtMost",
+    "value": 3
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "applicantSatisfiesMinisterOfExcessOrUnnecessaryAmount"
+   }
+  }
  },
  {
   "id": "EI-96-3-1",
@@ -4781,7 +5468,18 @@
    "EI-81-MIN",
    "EI-2-EMPLOYER",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "amountDeemedNotDeductedUnderS82_01"
+   },
+   "right": {
+    "op": "yearsElapsedAtMost",
+    "value": 3
+   }
+  }
  },
  {
   "id": "EI-96-4",
@@ -4811,7 +5509,11 @@
    "EI-2-IE",
    "EI-2-WP",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "earningsCentsAtMost",
+   "value": 200000
+  }
  },
  {
   "id": "EI-96-4-1",
@@ -4846,7 +5548,18 @@
    "EI-81-MIN",
    "EI-2-YEAR",
    "EI-2-EMPLOYMENT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "selfEmployedUnderPartVII_1"
+   },
+   "right": {
+    "op": "earningsCentsAbove",
+    "value": 200000
+   }
+  }
  },
  {
   "id": "EI-96-5",
@@ -4896,7 +5609,35 @@
    "EI-81-MIN",
    "EI-2-IE",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "not",
+      "arg": {
+       "op": "hasFact",
+       "fact": "selfEmployedUnderPartVII_1"
+      }
+     },
+     "right": {
+      "op": "earningsCentsAbove",
+      "value": 200000
+     }
+    },
+    "right": {
+     "op": "netEarningsCentsBelow",
+     "value": 200000
+    }
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 100
+   }
+  }
  },
  {
   "id": "EI-96-5-1",
@@ -4954,7 +5695,39 @@
    "EI-2-IE",
    "EI-2-YEAR",
    "EI-2-EMPLOYMENT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "and",
+      "left": {
+       "op": "hasFact",
+       "fact": "hasInsurableEarnings"
+      },
+      "right": {
+       "op": "hasFact",
+       "fact": "selfEmployedUnderPartVII_1"
+      }
+     },
+     "right": {
+      "op": "earningsCentsAbove",
+      "value": 200000
+     }
+    },
+    "right": {
+     "op": "netEarningsCentsBelow",
+     "value": 200000
+    }
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 100
+   }
+  }
  },
  {
   "id": "EI-96-6",
@@ -5018,7 +5791,25 @@
    "EI-81-MIN",
    "EI-2-EP",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "baseEmployerPremiumCentsBelow",
+     "value": 6000000
+    },
+    "right": {
+     "op": "computedRefundCentsAbove",
+     "value": 100
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "subjectToS96_8Cap"
+   }
+  }
  },
  {
   "id": "EI-96-7",
@@ -5092,7 +5883,25 @@
    "EI-81-MIN",
    "EI-2-EP",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "baseEmployerPremiumCentsBelow",
+     "value": 6000000
+    },
+    "right": {
+     "op": "computedRefundCentsAbove",
+     "value": 100
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "subjectToS96_8Cap"
+   }
+  }
  },
  {
   "id": "EI-96-7-1",
@@ -5155,7 +5964,11 @@
    "EI-81-MIN",
    "EI-2-EP",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "baseEmployerPremiumCentsBelow",
+   "value": 5000000
+  }
  },
  {
   "id": "EI-96-8B",
@@ -5200,7 +6013,12 @@
    "EI-81-MIN",
    "EI-2-EP",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "baseEmployerPremiumCentsInRange",
+   "lo": 5000000,
+   "hi": 6000000
+  }
  },
  {
   "id": "EI-96-8-1",
@@ -5300,7 +6118,26 @@
    "EI-2-IE",
    "EI-2-EP",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "deductiblePremiumEarningsPaidInYear"
+    },
+    "right": {
+     "op": "employeeAgeInRange",
+     "lo": 18,
+     "hi": 25
+    }
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 100
+   }
+  }
  },
  {
   "id": "EI-96-8-3",
@@ -5376,7 +6213,26 @@
    "EI-2-IE",
    "EI-2-EP",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "deductiblePremiumEarningsPaidInYear"
+    },
+    "right": {
+     "op": "employeeAgeInRange",
+     "lo": 18,
+     "hi": 25
+    }
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 100
+   }
+  }
  },
  {
   "id": "EI-96-8-4",
@@ -5490,7 +6346,18 @@
    "EI-81-MIN",
    "EI-2-EP",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "baseEmployerPremiumCentsAtMost",
+    "value": 1000000
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 200
+   }
+  }
  },
  {
   "id": "EI-96-8-8",
@@ -5602,7 +6469,18 @@
    "EI-81-MIN",
    "EI-2-EP",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "baseEmployerPremiumCentsAtMost",
+    "value": 1000000
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 200
+   }
+  }
  },
  {
   "id": "EI-96-8-92",
@@ -5714,7 +6592,18 @@
    "EI-81-MIN",
    "EI-2-EP",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "baseEmployerPremiumCentsAtMost",
+    "value": 1500000
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 200
+   }
+  }
  },
  {
   "id": "EI-96-8-95",
@@ -5824,7 +6713,25 @@
    "EI-2-EMPLOYER",
    "EI-2-EP",
    "EI-2-IE"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "baseEmployerPremiumCentsAtMost",
+     "value": 1500000
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "deductiblePremiumEarningsPaidInYear"
+    }
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 200
+   }
+  }
  },
  {
   "id": "EI-96-8-98",
@@ -5885,7 +6792,25 @@
    "EI-2-EMPLOYER",
    "EI-2-EP",
    "EI-2-IE"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "baseEmployerPremiumCentsAtMost",
+     "value": 1500000
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "deductiblePremiumEarningsPaidInYear"
+    }
+   },
+   "right": {
+    "op": "computedRefundCentsAbove",
+    "value": 200
+   }
+  }
  },
  {
   "id": "EI-96-9",
@@ -5937,7 +6862,18 @@
   "defLinks": [
    "EI-81-MIN",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "writtenApplicationToMinister"
+   },
+   "right": {
+    "op": "yearsElapsedAtMost",
+    "value": 3
+   }
+  }
  },
  {
   "id": "EI-96-11",
@@ -5994,7 +6930,21 @@
   ],
   "defLinks": [
    "EI-2-PRESCRIBED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "interestCentsAtLeast",
+    "value": 100
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "s96_13_1Excluded"
+    }
+   }
+  }
  },
  {
   "id": "EI-96-13-1",
@@ -6167,7 +7117,11 @@
   "defLinks": [
    "EI-81-AP",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "yearsElapsedAtMost",
+   "value": 5
+  }
  },
  {
   "id": "EI-102-5",
@@ -6187,7 +7141,32 @@
   "amounts": [],
   "defLinks": [
    "EI-2-AFFIDAVIT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "craOfficerHasChargeOfRecords"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "craOfficerKnowsFactsOfCase"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "affidavitStatesRegisteredMailingOnNamedDayWithAddress"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "affidavitExhibitsRegCertAndNoticeCopy"
+   }
+  }
  },
  {
   "id": "EI-102-6",
@@ -6207,7 +7186,32 @@
   "amounts": [],
   "defLinks": [
    "EI-2-AFFIDAVIT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "craOfficerHasChargeOfRecords"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "craOfficerKnowsFactsOfCase"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "affidavitStatesPersonalServiceOnNamedDay"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "affidavitExhibitsTrueCopyOfNotice"
+   }
+  }
  },
  {
   "id": "EI-102-7",
@@ -6227,7 +7231,25 @@
   "amounts": [],
   "defLinks": [
    "EI-2-AFFIDAVIT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "partIVOrRegsRequireDocument"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "craOfficerHasChargeOfRecords"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "carefulSearchFoundNoFiling"
+   }
+  }
  },
  {
   "id": "EI-102-8",
@@ -6247,7 +7269,25 @@
   "amounts": [],
   "defLinks": [
    "EI-2-AFFIDAVIT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "partIVOrRegsRequireDocument"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "craOfficerHasChargeOfRecords"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "carefulExamShowsParticularFilingDay"
+   }
+  }
  },
  {
   "id": "EI-102-9",
@@ -6269,7 +7309,18 @@
    "EI-81-MIN",
    "EI-2-EMPLOYER",
    "EI-2-DOCUMENTS"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "craOfficerHasChargeOfRecords"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "annexedDocOrCopyMadeByEmployerOrMinister"
+   }
+  }
  },
  {
   "id": "EI-102-10",
@@ -6292,7 +7343,32 @@
    "EI-2-EMPLOYER",
    "EI-85-1B",
    "EI-2-YEAR"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "and",
+     "left": {
+      "op": "hasFact",
+      "fact": "craOfficerHasChargeOfRecords"
+     },
+     "right": {
+      "op": "hasFact",
+      "fact": "craOfficerKnowsAgencyPractice"
+     }
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "examShowsAssessmentNoticeCommunicatedOnDay"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "carefulSearchFoundNoTimelyAppeal"
+   }
+  }
  },
  {
   "id": "EI-102-18",
@@ -6311,7 +7387,18 @@
   "amounts": [],
   "defLinks": [
    "EI-2-AFFIDAVIT"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "craOfficerHasChargeOfRecords"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "examShowsReceiverGeneralDidNotReceivePremium"
+   }
+  }
  },
  {
   "id": "EI-102-11A",
@@ -6463,7 +7550,14 @@
   "quote": "in the absence of evidence to the contrary, proof that the return, certificate, statement or answer was filed or delivered",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "eiPremCond": {
+   "op": "not",
+   "arg": {
+    "op": "hasFact",
+    "fact": "contraryEvidenceProduced"
+   }
+  }
  },
  {
   "id": "EI-102-17",
@@ -6482,7 +7576,14 @@
   "defLinks": [
    "EI-81-MIN",
    "EI-2-EMPLOYER"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "not",
+   "arg": {
+    "op": "hasFact",
+    "fact": "contraryEvidenceProduced"
+   }
+  }
  },
  {
   "id": "EI-102-19A",
@@ -6624,7 +7725,18 @@
     1
    ]
   ],
-  "defLinks": []
+  "defLinks": [],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "contravenedS108_1_aOrBReg"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "summaryConviction"
+   }
+  }
  },
  {
   "id": "EI-106-4A",
@@ -6776,7 +7888,28 @@
   "amounts": [],
   "defLinks": [
    "EI-85-1B"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "and",
+    "left": {
+     "op": "hasFact",
+     "fact": "convictedForS82_1OrS108RegContravention"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "sameContravention"
+    }
+   },
+   "right": {
+    "op": "not",
+    "arg": {
+     "op": "hasFact",
+     "fact": "penaltyAssessedOrDemandedBeforeInformation"
+    }
+   }
+  }
  },
  {
   "id": "EI-107",
@@ -6889,7 +8022,25 @@
    "EI-81-MIN",
    "EI-2-EMPLOYER",
    "EI-2-INSURED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "or",
+    "left": {
+     "op": "hasFact",
+     "fact": "underOtherPersonControlSupervisionOrPaidByThem"
+    },
+    "right": {
+     "op": "hasFact",
+     "fact": "worksOnOtherPersonLicensedPremisesWithConcurrence"
+    }
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "deemingForPremiumPaymentInAdditionToActualEmployer"
+   }
+  }
  },
  {
   "id": "EI-108-1G",
@@ -7153,7 +8304,18 @@
    "EI-81-MIN",
    "EI-2-EMPLOYER",
    "EI-2-IE"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "ministerConsidersRegImpossibleToApply"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "ministerOwnInitiativeOrEmployerRequest"
+   }
+  }
  },
  {
   "id": "EI-108-3",
@@ -7212,7 +8374,11 @@
   "defLinks": [
    "EI-2-EMPLOYER",
    "EI-2-PRESCRIBED"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "hasFact",
+   "fact": "associatedEmployersUnderS96_9"
+  }
  },
  {
   "id": "EI-2-SUPPORT",
@@ -7273,7 +8439,18 @@
   "amounts": [],
   "defLinks": [
    "EI-2-COMMISSION"
-  ]
+  ],
+  "eiPremCond": {
+   "op": "and",
+   "left": {
+    "op": "hasFact",
+    "fact": "gicApproval"
+   },
+   "right": {
+    "op": "hasFact",
+    "fact": "amountOwingUnderActOutsidePartsIVAndVII"
+   }
+  }
  },
  {
   "id": "EI-88-6-THIRD-PARTY",

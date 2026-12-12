@@ -290,7 +290,7 @@
   "section": "118",
   "kind": "permission",
   "actor": "an individual computing the tax payable under Part I for a taxation year",
-  "statement": "Spouse or common-law partner amount: in computing tax payable under Part I, an individual who at any time in the year is married or in a common-law partnership, supports the spouse or common-law partner and is not living separate and apart by reason of a breakdown, may deduct A x B of s. 118(1) where B includes the total of (i) the basic personal amount and (ii) C + C.01 - C.1, with C.01 the basic personal amount and C.1 the spouse or common-law partner's income for the year (or, if separated at year end by a breakdown, that income while married or in the partnership and not so separated). The typed formula is the credit on that B: the appropriate percentage (14%) times bpa + (bpa - spouseInc), where bpa carries the value of ITA-118-1.1 and spouseInc carries the amount determined by the description of C.1. The term C ($2,150 when the spouse or partner is dependent by reason of infirmity) is the infirm-dependant supplement held by claim #60 (ita-seniors-families) and is taken as nil here. The statute states no floor, and the typed formula applies none, so it goes below zero when spouseInc exceeds twice bpa. Income for the year under s. 118(4)(a.2) (no s. 20(1)(ww) deduction) and the limits of s. 118(4)(a), (a.1) and (c) and s. 118(5) are held by claim #60 and not encoded. Married person, common-law partnership and support are not encoded (s. 248(1) and s. 252 outside this slice).",
+  "statement": "Spouse or common-law partner amount: in computing tax payable under Part I, an individual who at any time in the year is married or in a common-law partnership, supports the spouse or common-law partner and is not living separate and apart by reason of a breakdown, may deduct A x B of s. 118(1) where B includes the total of (i) the basic personal amount and (ii) C + C.01 - C.1, with C.01 the basic personal amount and C.1 the spouse or common-law partner's income for the year (or, if separated at year end by a breakdown, that income while married or in the partnership and not so separated). The typed formula is the credit on that B: the appropriate percentage (14%) times bpa + (bpa - spouseInc), where bpa carries the value of ITA-118-1.1 and spouseInc carries the amount determined by the description of C.1. The term C ($2,150 when the spouse or partner is dependent by reason of infirmity) is the infirm-dependant supplement held by claim #60 (ita-seniors-families) and is taken as nil here. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula C + C.01 - C.1 in subparagraph (ii) is floored at zero before adding the individual's own basic personal amount. Income for the year under s. 118(4)(a.2) (no s. 20(1)(ww) deduction) and the limits of s. 118(4)(a), (a.1) and (c) and s. 118(5) are held by claim #60 and not encoded. Married person, common-law partnership and support are not encoded (s. 248(1) and s. 252 outside this slice).",
   "conditions": [
    "the individual, at any time in the year, is a married person or a person in a common-law partnership who supports the individual's spouse or common-law partner",
    "the individual is not living separate and apart from the spouse or common-law partner by reason of a breakdown of their marriage or common-law partnership",
@@ -310,7 +310,7 @@
        "var": "bpa"
       },
       {
-       "sub": [
+       "excess": [
         {
          "var": "bpa"
         },
@@ -340,7 +340,7 @@
   "section": "118",
   "kind": "permission",
   "actor": "an individual computing the tax payable under Part I for a taxation year",
-  "statement": "Wholly dependent person: an individual who does not claim a deduction because of paragraph 118(1)(a) and who, at any time in the year, (i) is unmarried and not in a common-law partnership, or is married or in a common-law partnership but neither supported nor lived with the spouse or partner and is not supported by them, and (ii) alone or jointly maintains a self-contained domestic establishment in which the individual lives and actually supports a person who is (A) resident in Canada (unless a child of the individual), (B) wholly dependent for support on the individual, (C) related to the individual, and (D) under 18 or so dependent by reason of infirmity (unless a parent or grandparent), may deduct A x B of s. 118(1) where B includes the total of (iii) the basic personal amount and (iv) D + D.01 - D.1, with D.01 the basic personal amount and D.1 the dependent person's income for the year. The typed formula is the credit on that B: 14% times bpa + (bpa - depInc), where depInc carries D.1. The term D ($2,150 in the two infirmity cases) is the infirm-dependant supplement held by claim #60 and is taken as nil. As in ITA-118-1-A the statute states no floor and none is applied. s. 118(4)(a), (a.1), (b) and (c) and s. 118(5) limit who may claim and are held by claim #60; residence (s. 250), relation (s. 251), self-contained domestic establishment and support are not encoded.",
+  "statement": "Wholly dependent person: an individual who does not claim a deduction because of paragraph 118(1)(a) and who, at any time in the year, (i) is unmarried and not in a common-law partnership, or is married or in a common-law partnership but neither supported nor lived with the spouse or partner and is not supported by them, and (ii) alone or jointly maintains a self-contained domestic establishment in which the individual lives and actually supports a person who is (A) resident in Canada (unless a child of the individual), (B) wholly dependent for support on the individual, (C) related to the individual, and (D) under 18 or so dependent by reason of infirmity (unless a parent or grandparent), may deduct A x B of s. 118(1) where B includes the total of (iii) the basic personal amount and (iv) D + D.01 - D.1, with D.01 the basic personal amount and D.1 the dependent person's income for the year. The typed formula is the credit on that B: 14% times bpa + (bpa - depInc), where depInc carries D.1. The term D ($2,150 in the two infirmity cases) is the infirm-dependant supplement held by claim #60 and is taken as nil. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula D + D.01 - D.1 in subparagraph (iv) is floored at zero before adding the individual's own basic personal amount. s. 118(4)(a), (a.1), (b) and (c) and s. 118(5) limit who may claim and are held by claim #60; residence (s. 250), relation (s. 251), self-contained domestic establishment and support are not encoded.",
   "conditions": [
    "the individual does not claim a deduction for the year because of paragraph 118(1)(a)",
    "at any time in the year the individual is (A) unmarried and not in a common-law partnership, or (B) married or in a common-law partnership, neither supported nor lived with the spouse or common-law partner, and is not supported by that spouse or common-law partner",
@@ -368,7 +368,7 @@
        "var": "bpa"
       },
       {
-       "sub": [
+       "excess": [
         {
          "var": "bpa"
         },
@@ -398,7 +398,7 @@
   "section": "118",
   "kind": "permission",
   "actor": "an individual who, before the end of the year, has attained the age of 65 years",
-  "statement": "Age credit: in computing tax payable under Part I for a year, an individual who has attained 65 before the end of the year may deduct A x ($6,408 - B), where A is the appropriate percentage (14%) and B is 15% of the amount, if any, by which the individual's income for the year would exceed $25,921 if no amount were included in respect of a gain from a disposition of property to which s. 79 applies and no amount were deductible under paragraph 20(1)(ww). The typed formula takes that adjusted income as the input ageInc (income for the year, not taxable income) and the printed amounts without indexation (s. 117.1(2)(h), see ITA-117.1-1). The statute states no floor, and the typed formula applies none, so it goes below zero where 15% of the excess passes $6,408 (income above $68,641); the credit is reduced to nil there in practice, which the text does not say.",
+  "statement": "Age credit: in computing tax payable under Part I for a year, an individual who has attained 65 before the end of the year may deduct A x ($6,408 - B), where A is the appropriate percentage (14%) and B is 15% of the amount, if any, by which the individual's income for the year would exceed $25,921 if no amount were included in respect of a gain from a disposition of property to which s. 79 applies and no amount were deductible under paragraph 20(1)(ww). The typed formula takes that adjusted income as the input ageInc (income for the year, not taxable income) and the printed amounts without indexation (s. 117.1(2)(h), see ITA-117.1-1). Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula A x ($6,408 - B) is floored at zero where B reaches or exceeds $6,408 (income at or above $68,641).",
   "conditions": [
    "the individual has attained the age of 65 years before the end of the year",
    "A is the appropriate percentage for the year, taken at 14%",
@@ -412,7 +412,7 @@
    "rate": [
     "14/100",
     {
-     "sub": [
+     "excess": [
       {
        "lit": "6408"
       },
@@ -512,7 +512,7 @@
   "section": "118",
   "kind": "permission",
   "actor": "an individual computing the tax payable under Part I for a taxation year after 2025 and before 2031",
-  "statement": "Top-up tax credit: in computing tax payable under Part I for a taxation year that is after 2024 and before 2031, an individual may deduct (A - B x C) x D, where A = E + F, E is the total of the amounts deducted for the year under s. 118(1), (2), (3) and (10) and under ss. 118.01, 118.041, 118.05, 118.06, 118.07, 118.2, 118.3, 118.5, 118.61, 118.62, 118.7, 118.8 and 118.9, F is the lesser of the amount deducted under s. 118.1 and $200 x the appropriate percentage, B is the appropriate percentage (14%), C is the first dollar amount referred to in paragraph 117(2)(b) ($57,375, the lower limit of that band) and D is 3.45% if the year is 2025 and 7.14% in any other case. This rule is the case of any year other than 2025 (D = 7.14%, that is 2026 to 2030); ITA-118-11-2025 is the 2025 case. The typed formula takes E as the input credTotal and the s. 118.1 deduction as donCredit; the credits that make up E and the s. 118.1 credit are computed by other rules, several held by claim #60 (118(3), 118.01, 118.041, 118.7, 118.8, 118.9) or outside this slice (118.1 to 118.62). The statute states no floor, and the typed formula applies none, so it is negative when A is below B x C ($8,032.50); the text does not say the credit is then nil. C is a specified amount under s. 117.1(2)(d) (ITA-117.1-2), indexed with s. 117(2). The $200 and the percentages are not specified amounts of s. 117.1(2). The credits making up E are computed by ITA-118-1-A, ITA-118-1-B, ITA-118-1-C, ITA-118-2, ITA-118-10, ITA-118.05-3, ITA-118.06-2, ITA-118.07-2, ITA-118.2-1, ITA-118.3-1, ITA-118.3-1-U18, ITA-118.5-1-A to D, ITA-118.61-2 and ITA-118.62, and the s. 118.1 credit by ITA-118.1-3; these are permission rules, and defLinks resolve to definition rules only, so they are named here and not linked.",
+  "statement": "Top-up tax credit: in computing tax payable under Part I for a taxation year that is after 2024 and before 2031, an individual may deduct (A - B x C) x D, where A = E + F, E is the total of the amounts deducted for the year under s. 118(1), (2), (3) and (10) and under ss. 118.01, 118.041, 118.05, 118.06, 118.07, 118.2, 118.3, 118.5, 118.61, 118.62, 118.7, 118.8 and 118.9, F is the lesser of the amount deducted under s. 118.1 and $200 x the appropriate percentage, B is the appropriate percentage (14%), C is the first dollar amount referred to in paragraph 117(2)(b) ($57,375, the lower limit of that band) and D is 3.45% if the year is 2025 and 7.14% in any other case. This rule is the case of any year other than 2025 (D = 7.14%, that is 2026 to 2030); ITA-118-11-2025 is the 2025 case. The typed formula takes E as the input credTotal and the s. 118.1 deduction as donCredit; the credits that make up E and the s. 118.1 credit are computed by other rules, several held by claim #60 (118(3), 118.01, 118.041, 118.7, 118.8, 118.9) or outside this slice (118.1 to 118.62). Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula (A - B x C) x D is floored at zero when A is at or below B x C ($8,032.50). C is a specified amount under s. 117.1(2)(d) (ITA-117.1-2), indexed with s. 117(2). The $200 and the percentages are not specified amounts of s. 117.1(2). The credits making up E are computed by ITA-118-1-A, ITA-118-1-B, ITA-118-1-C, ITA-118-2, ITA-118-10, ITA-118.05-3, ITA-118.06-2, ITA-118.07-2, ITA-118.2-1, ITA-118.3-1, ITA-118.3-1-U18, ITA-118.5-1-A to D, ITA-118.61-2 and ITA-118.62, and the s. 118.1 credit by ITA-118.1-3; these are permission rules, and defLinks resolve to definition rules only, so they are named here and not linked.",
   "conditions": [
    "the taxation year is after 2024 and before 2031, and is not 2025 (2025 is ITA-118-11-2025)",
    "credTotal is E: the total of the amounts deducted for the year under subsections 118(1), (2), (3) and (10) and sections 118.01, 118.041, 118.05, 118.06, 118.07, 118.2, 118.3, 118.5, 118.61, 118.62, 118.7, 118.8 and 118.9",
@@ -526,7 +526,7 @@
    "rate": [
     "7.14/100",
     {
-     "sub": [
+     "excess": [
       {
        "add": [
         {
@@ -593,7 +593,7 @@
   "section": "118",
   "kind": "permission",
   "actor": "an individual computing the tax payable under Part I for the 2025 taxation year",
-  "statement": "Top-up tax credit for the 2025 taxation year: the same formula as ITA-118-11 with D equal to 3.45%, the rate paragraph (a) of the description of D sets for 2025. All the limits stated in ITA-118-11 apply here too, including that no floor is stated and none is applied, and that C is a specified amount indexed under s. 117.1(2)(d) (ITA-117.1-2).",
+  "statement": "Top-up tax credit for the 2025 taxation year: the same formula as ITA-118-11 with D equal to 3.45%, the rate paragraph (a) of the description of D sets for 2025. All the limits stated in ITA-118-11 apply here too, including the ITA s. 257 nil floor on negative formula results, and that C is a specified amount indexed under s. 117.1(2)(d) (ITA-117.1-2).",
   "conditions": [
    "the taxation year is 2025",
    "credTotal, donCredit, B and C are as in ITA-118-11",
@@ -605,7 +605,7 @@
    "rate": [
     "3.45/100",
     {
-     "sub": [
+     "excess": [
       {
        "add": [
         {
@@ -971,7 +971,7 @@
   "section": "118.04",
   "kind": "permission",
   "actor": "an individual computing the tax payable under Part I for the 2009 taxation year",
-  "statement": "Home renovation tax credit: for the individual's 2009 taxation year, A x (B - $1,000), where A is the appropriate percentage for the year and B is the lesser of $10,000 and the total of the individual's qualifying expenditures. The appropriate percentage for 2009 is not in the consolidated s. 117(2), so it is the input ap; the total is renoExp. The statute states no floor, and the typed formula applies none, so it goes below zero where renoExp is under $1,000. Spent: the eligible period ended January 31, 2010.",
+  "statement": "Home renovation tax credit: for the individual's 2009 taxation year, A x (B - $1,000), where A is the appropriate percentage for the year and B is the lesser of $10,000 and the total of the individual's qualifying expenditures. The appropriate percentage for 2009 is not in the consolidated s. 117(2), so it is the input ap; the total is renoExp. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula A x (B - $1,000) is floored at zero where renoExp is at or below $1,000. Spent: the eligible period ended January 31, 2010.",
   "conditions": [
    "the taxation year is the individual's 2009 taxation year",
    "A is the appropriate percentage for the year (input ap)",
@@ -986,7 +986,7 @@
      "var": "ap"
     },
     {
-     "sub": [
+     "excess": [
       {
        "lesser": [
         {
@@ -1381,7 +1381,7 @@
   "section": "118.2",
   "kind": "permission",
   "actor": "an individual computing the tax payable under Part I for a taxation year",
-  "statement": "Medical expense credit: in computing tax payable under Part I, an individual may deduct A x [(B - C) + D], where A is the appropriate percentage (14%), B is the total of the individual's medical expenses (ITA-118.2-1-B), C is the lesser of $1,813 and 3% of the individual's income for the year, and D is the total, over the individual's dependants other than a child under 18 at year end, of E - F (ITA-118.2-1-D). The typed formula takes B as the input medExp, the individual's income for the year as inc (income for the year, not taxable income) and D as medDep. The printed $1,813 is carried unindexed, as for the other dollar amounts of this block: s. 117.1(2)(k) indexes it (ITA-117.1-1, with priorAmt and cpiFactor as inputs), and the typed credit evaluates at the printed amount. The statute states no floor, and the typed formula applies none, so it is negative where B is below C and D is nil; the text does not say the credit is then nil. No rounding is stated. B and D are sums over a variable set of expenses and dependants, which Expr cannot aggregate, so they are inputs. Named cross-block gaps: dependant within the meaning of s. 118(6), held by claim #60 (ita-seniors-families); s. 64 and s. 122.51(2), referred to in B(b) and (c), are outside this block.",
+  "statement": "Medical expense credit: in computing tax payable under Part I, an individual may deduct A x [(B - C) + D], where A is the appropriate percentage (14%), B is the total of the individual's medical expenses (ITA-118.2-1-B), C is the lesser of $1,813 and 3% of the individual's income for the year, and D is the total, over the individual's dependants other than a child under 18 at year end, of E - F (ITA-118.2-1-D). The typed formula takes B as the input medExp, the individual's income for the year as inc (income for the year, not taxable income) and D as medDep. The printed $1,813 is carried unindexed, as for the other dollar amounts of this block: s. 117.1(2)(k) indexes it (ITA-117.1-1, with priorAmt and cpiFactor as inputs), and the typed credit evaluates at the printed amount. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula A x [(B - C) + D] is floored at zero when (B - C) + D is negative. No rounding is stated. B and D are sums over a variable set of expenses and dependants, which Expr cannot aggregate, so they are inputs. Named cross-block gaps: dependant within the meaning of s. 118(6), held by claim #60 (ita-seniors-families); s. 64 and s. 122.51(2), referred to in B(b) and (c), are outside this block.",
   "conditions": [
    "A is the appropriate percentage for the year, taken at 14% (s. 248(1) with s. 117(2)(a))",
    "B (input medExp) is the total of the individual's medical expenses (ITA-118.2-1-B)",
@@ -1396,31 +1396,38 @@
    "rate": [
     "14/100",
     {
-     "add": [
+     "excess": [
       {
-       "sub": [
+       "add": [
         {
-         "var": "medExp"
-        },
-        {
-         "lesser": [
+         "sub": [
           {
-           "lit": "1813"
+           "var": "medExp"
           },
           {
-           "rate": [
-            "3/100",
+           "lesser": [
             {
-             "var": "inc"
+             "lit": "1813"
+            },
+            {
+             "rate": [
+              "3/100",
+              {
+               "var": "inc"
+              }
+             ]
             }
            ]
           }
          ]
+        },
+        {
+         "var": "medDep"
         }
        ]
       },
       {
-       "var": "medDep"
+       "lit": "0"
       }
      ]
     }
@@ -1479,7 +1486,7 @@
   "section": "118.2",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "D, the dependants' excess: the total of all amounts each of which is, for a dependant of the individual (within s. 118(6), a named cross-block gap held by claim #60), other than a child of the individual not 18 before the end of the year, the amount E - F (ITA-118.2-1-F). The total is a sum over a variable set of dependants, which Expr cannot aggregate, so it is the input medDep in the credit; the per-dependant amount E - F is typed in ITA-118.2-1-F. The statute states no 'if any', so a dependant's amount may be negative on the text, and nothing says it is then nil.",
+  "statement": "D, the dependants' excess: the total of all amounts each of which is, for a dependant of the individual (within s. 118(6), a named cross-block gap held by claim #60), other than a child of the individual not 18 before the end of the year, the amount E - F (ITA-118.2-1-F). The total is a sum over a variable set of dependants, which Expr cannot aggregate, so it is the input medDep in the credit; the per-dependant amount E - F is typed in ITA-118.2-1-F. Under ITA s. 257 (negative formula amounts deemed nil), each dependant's algebraic formula E - F (ITA-118.2-1-F) is floored at zero.",
   "conditions": [
    "each amount is in respect of a dependant of the individual within the meaning assigned by subsection 118(6) (not encoded, claim #60)",
    "a child of the individual who has not attained 18 before the end of the year is excluded",
@@ -1508,7 +1515,7 @@
   "overrides": [],
   "quote": "F is the lesser of $1,813 and 3% of the dependant",
   "formula": {
-   "sub": [
+   "excess": [
     {
      "var": "depMedExp"
     },
@@ -3367,7 +3374,7 @@
   "section": "118.1",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "Total gifts of an individual for a year, where the individual does not die in the year or the following year: (a) the least of (i) total charitable gifts and (iii) the lesser of income for the year and 0.75A + 0.25(B + C + D - E), plus (c) total cultural gifts and (d) total ecological gifts. A is income for the year; B, C, D and E are totals over the gifts and dispositions of the individual (taxable capital gains on gifts, gains under s. 40(1.01), s. 13(1) recapture on gifts of depreciable property, and the s. 110.6 deduction on those gains), each an aggregation over a variable set of dispositions that is not typed, so they are the inputs giftGainB, giftGainC, giftRecapD and giftExclE. The 75% net-income limit is the typed 0.75A; the 25% add-back is the typed 0.25(B + C + D - E). Paragraph (b) is repealed. The statute states no floor on B + C + D - E and none is applied. The cultural and ecological totals carry no income limit in this text. The case of the year of death is ITA-118.1-1-TG-DEATH. The deeming and the amounts it needs from the gift itself (fair market value, proceeds, adjusted cost base, advantage) are not typed beyond the formula stated: the spec has no tax-base or property model.",
+  "statement": "Total gifts of an individual for a year, where the individual does not die in the year or the following year: (a) the least of (i) total charitable gifts and (iii) the lesser of income for the year and 0.75A + 0.25(B + C + D - E), plus (c) total cultural gifts and (d) total ecological gifts. A is income for the year; B, C, D and E are totals over the gifts and dispositions of the individual (taxable capital gains on gifts, gains under s. 40(1.01), s. 13(1) recapture on gifts of depreciable property, and the s. 110.6 deduction on those gains), each an aggregation over a variable set of dispositions that is not typed, so they are the inputs giftGainB, giftGainC, giftRecapD and giftExclE. The 75% net-income limit is the typed 0.75A; the 25% add-back is the typed 0.25(B + C + D - E). Paragraph (b) is repealed. Under ITA s. 257 (negative formula amounts deemed nil), the algebraic formula 0.75A + 0.25(B + C + D - E) is floored at zero. The cultural and ecological totals carry no income limit in this text. The case of the year of death is ITA-118.1-1-TG-DEATH. The deeming and the amounts it needs from the gift itself (fair market value, proceeds, adjusted cost base, advantage) are not typed beyond the formula stated: the spec has no tax-base or property model.",
   "conditions": [
    "charGifts, culGifts and ecoGifts are the totals of ITA-118.1-1-TCG, ITA-118.1-1-TCUL and ITA-118.1-1-TECO (inputs)",
    "the individual does not die in the year or in the following taxation year: otherwise ITA-118.1-1-TG-DEATH applies",
@@ -3392,43 +3399,50 @@
            "var": "inc"
           },
           {
-           "add": [
+           "excess": [
             {
-             "rate": [
-              "75/100",
+             "add": [
               {
-               "var": "inc"
-              }
-             ]
-            },
-            {
-             "rate": [
-              "25/100",
-              {
-               "sub": [
+               "rate": [
+                "75/100",
                 {
-                 "add": [
+                 "var": "inc"
+                }
+               ]
+              },
+              {
+               "rate": [
+                "25/100",
+                {
+                 "sub": [
                   {
                    "add": [
                     {
-                     "var": "giftGainB"
+                     "add": [
+                      {
+                       "var": "giftGainB"
+                      },
+                      {
+                       "var": "giftGainC"
+                      }
+                     ]
                     },
                     {
-                     "var": "giftGainC"
+                     "var": "giftRecapD"
                     }
                    ]
                   },
                   {
-                   "var": "giftRecapD"
+                   "var": "giftExclE"
                   }
                  ]
-                },
-                {
-                 "var": "giftExclE"
                 }
                ]
               }
              ]
+            },
+            {
+             "lit": "0"
             }
            ]
           }
@@ -5978,7 +5992,7 @@
   "overrides": [],
   "quote": "is the amount determined by the formula A + (B - C) - (D + E)",
   "formula": {
-   "sub": [
+   "excess": [
     {
      "add": [
       {
