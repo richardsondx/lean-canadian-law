@@ -2238,7 +2238,7 @@
       "scope": "Part III (ss. 50-66.4): Division I proposals by commercial debtors and Division II consumer proposals (ss. 66.11-66.4), the stay of proceedings, approval by creditors and the court, and annulment",
       "status": "done",
       "title": "Proposals, including consumer proposals",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "verifications": [
         {
           "layer": "second-reading",
@@ -2250,6 +2250,21 @@
           "artifact": "second-reading verdict files (three rounds, two readers), summarized in the block's pull request; not committed",
           "notChecked": [
             "French version",
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent cross-family blind bilingual judge (6 sittings across 271 rules, EN and FR; 9 escalated statutory/rule-shape questions reviewed by an isolated Gemini Pro advisor): Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro advisor) judging an Anthropic Claude (claude-opus-5-5) encoding",
+          "date": "2026-12-11",
+          "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims:pit-date 2026-06-20 (consolidation 2026-06-22), src-data/laws-lois-xml snapshot 855cdfc (2026-11-16), English and French",
+          "scope": "271 of 271 rules, 2,168 of 2,168 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, with verbatim XML anchor verification (0 failures)",
+          "found": "254 of 271 rules right on all 8 fields (2,143 ok, 11 wrong, 4 missing, 10 contestable; 0 statement/amount defects). Wrong (11): BIA-50-3.kind/.actor (duty/'the inspectors' should be prohibition), BIA-50.4-10.kind/.actor (prohibition/'the court' imported from marginal note; should be applicationGate/definition/'the Act'), BIA-65.1-5.kind/.actor and BIA-66.34-5.kind/.actor (prohibition/'any person' should be definition/'the Act'), BIA-66.35-1.kind/.actor (prohibition/'an assignee of wages' should be definition/'the Act', matching BIA-66.35-3), BIA-66-1.4.kind (permission with actor 'the Act' should be definition). Missing (4): BIA-50-10.conditions (omits 'The proposal is in respect of an insolvent person'), BIA-54-2-b.defLinks and BIA-59-3.defLinks (omit BIA-50-1.7, Pattern 17), BIA-65.11-2.overrides (omits exception edge to 65.11(1)). Contestable (10): BIA-50.4-4.conditions (EN 'and' vs FR 'ou encore' R. v. Daoust divergence), BIA-50-1.6/66.12-4.overrides (subjectTo -> 124 for (a) 124-126 omits (b) 124-134), BIA-65.1-5/66.34-5.overrides (FR supremacy 'l'emportent sur...'), BIA-65.11-10.kind (exemption vs applicationGate), BIA-65.2-5.defLinks (BIA-50-1.7), BIA-65.22/66.32-2.formula (comparators.py C3 zero floor without express floor words), BIA-66.4-2-a.actor ('the trustee acting as administrator' imported onto passive (a)). No rules were modified by this run.",
+          "artifact": "verifications/bia-proposals/google-gemini-4-hydrogen-high-2026-12-11.md",
+          "notChecked": [
             "case law",
             "guidance divergence",
             "provisions outside the closure",
