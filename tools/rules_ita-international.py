@@ -851,13 +851,13 @@ DATA = [
         "Previously taxed FAPI deduction: where a Canadian resident receives a "
         "dividend on a share of a corporation that was at any time a CFA, the "
         "taxpayer may deduct, in respect of the taxable-surplus portion of the "
-        "dividend, the lesser of (a) that portion minus any para. 113(1)(b) "
-        "deduction, and (b) the amount, if any, by which prior para. 92(1)(a) "
-        "ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed "
-        "formula computes lesser(taxableSurplusDividend - s113bDeduction, "
-        "excess(acbAdditions, acbDeductions)) directly as written (s. 257 / "
-        "non-negative para (a) floor and Reg. 5900 taxable surplus rules are "
-        "named gaps; prose conditions marked debt).",
+        "dividend, the lesser of (a) the amount by which that portion exceeds "
+        "any para. 113(1)(b) deduction, and (b) the amount, if any, by which "
+        "prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB "
+        "deductions. Typed formula computes lesser(excess("
+        "taxableSurplusDividend, s113bDeduction), excess(acbAdditions, "
+        "acbDeductions)) (Reg. 5900 taxable surplus rules are a named gap; "
+        "prose conditions marked debt).",
         [
             "Taxpayer resident in Canada received a dividend on a share of a "
             "current or former controlled foreign affiliate",
@@ -871,7 +871,7 @@ DATA = [
         formula={
             "lesser": [
                 {
-                    "sub": [
+                    "excess": [
                         {"var": "taxableSurplusDividend"},
                         {"var": "s113bDeduction"},
                     ]
@@ -1150,13 +1150,13 @@ DATA = [
         "For a dividend portion prescribed to be paid out of hybrid surplus "
         "(Reg. Part LIX, named gap), a Canadian resident corporation may "
         "deduct: (i) 1/2 of the hybrid-surplus dividend portion, PLUS (ii) the "
-        "lesser of (A) [hybrid underlying foreign tax x (RTF - 1/2) + hybrid "
-        "non-business-income tax x RTF] and (B) 1/2 of the hybrid-surplus "
-        "dividend portion (so total deduction never exceeds the hybrid-surplus "
-        "dividend). Typed formula computes 1/2 x hybridSurplusDiv + "
-        "lesser(hybridUft x (rtf - 1/2) + hybridNbit x rtf, 1/2 x "
-        "hybridSurplusDiv) (non-business-income tax definition in s. 126(7) "
-        "is a named gap; prose conditions marked debt).",
+        "lesser of (A) [hybrid underlying foreign tax x excess(RTF, 1/2) + "
+        "hybrid non-business-income tax x RTF] and (B) 1/2 of the "
+        "hybrid-surplus dividend portion (so total deduction never exceeds the "
+        "hybrid-surplus dividend). Typed formula computes 1/2 x "
+        "hybridSurplusDiv + lesser(hybridUft x excess(rtf, 1/2) + hybridNbit "
+        "x rtf, 1/2 x hybridSurplusDiv) (non-business-income tax definition in "
+        "s. 126(7) is a named gap; prose conditions marked debt).",
         [
             "Corporation is resident in Canada and received a dividend on a "
             "share of a foreign affiliate",
@@ -1176,7 +1176,7 @@ DATA = [
                                 {
                                     "mul": [
                                         {"var": "hybridUft"},
-                                        {"sub": [{"var": "rtf"}, {"lit": "1/2"}]},
+                                        {"excess": [{"var": "rtf"}, {"lit": "1/2"}]},
                                     ]
                                 },
                                 {
@@ -1209,10 +1209,10 @@ DATA = [
         "For a dividend portion prescribed to be paid out of taxable surplus "
         "(Reg. Part LIX, named gap), a Canadian resident corporation may "
         "deduct the lesser of (i) prescribed underlying foreign tax (UFT) "
-        "applicable to the taxable-surplus dividend multiplied by (RTF - 1), "
-        "and (ii) that taxable-surplus portion of the dividend. Typed formula "
-        "computes lesser(uft x (rtf - 1), taxableSurplusDiv) (prose "
-        "conditions marked debt).",
+        "applicable to the taxable-surplus dividend multiplied by excess(RTF, "
+        "1), and (ii) that taxable-surplus portion of the dividend. Typed "
+        "formula computes lesser(uft x excess(rtf, 1), taxableSurplusDiv) "
+        "(prose conditions marked debt).",
         [
             "Corporation is resident in Canada and received a dividend on a "
             "share of a foreign affiliate",
@@ -1227,7 +1227,7 @@ DATA = [
         "(B) one, and (ii) that portion of the dividend,",
         formula={
             "lesser": [
-                {"mul": [{"var": "uft"}, {"sub": [{"var": "rtf"}, {"lit": "1"}]}]},
+                {"mul": [{"var": "uft"}, {"excess": [{"var": "rtf"}, {"lit": "1"}]}]},
                 {"var": "taxableSurplusDiv"},
             ]
         },
@@ -1246,9 +1246,9 @@ DATA = [
         "resident corporation may additionally deduct the lesser of (i) "
         "non-business-income tax (NBIT, e.g. foreign dividend withholding tax) "
         "paid by the corporation applicable to the taxable-surplus dividend "
-        "multiplied by RTF, and (ii) the taxable-surplus dividend portion "
-        "minus the para. 113(1)(b) deduction. Typed formula computes "
-        "lesser(nbit x rtf, taxableSurplusDiv - s113bDed) directly as written "
+        "multiplied by RTF, and (ii) the amount by which the taxable-surplus "
+        "dividend portion exceeds the para. 113(1)(b) deduction. Typed formula "
+        "computes lesser(nbit x rtf, excess(taxableSurplusDiv, s113bDed)) "
         "(non-business-income tax definition in s. 126(7) is a named gap; "
         "prose conditions marked debt).",
         [
@@ -1268,7 +1268,7 @@ DATA = [
         formula={
             "lesser": [
                 {"mul": [{"var": "nbit"}, {"var": "rtf"}]},
-                {"sub": [{"var": "taxableSurplusDiv"}, {"var": "s113bDed"}]},
+                {"excess": [{"var": "taxableSurplusDiv"}, {"var": "s113bDed"}]},
             ]
         },
         defLinks=["ITA-95-1-FA", "ITA-95-1-RTF"],

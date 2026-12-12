@@ -62,8 +62,8 @@ theorem boundary_ITA_113_1_A1_17 : amountEq (evalExpr [("hybridSurplusDiv", ⟨1
 theorem boundary_ITA_113_1_B_0 : amountEq (evalExpr [("uft", ⟨0, 1⟩), ("rtf", ⟨0, 1⟩), ("taxableSurplusDiv", ⟨0, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_113_1_B_1 : amountEq (evalExpr [("uft", ⟨100010, 1⟩), ("rtf", ⟨100010, 1⟩), ("taxableSurplusDiv", ⟨100010, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨100010, 1⟩ = true := by decide
 theorem boundary_ITA_113_1_B_2 : amountEq (evalExpr [("uft", ⟨0, 1⟩), ("rtf", ⟨0, 1⟩), ("taxableSurplusDiv", ⟨100010, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_113_1_B_3 : amountEq (evalExpr [("uft", ⟨100010, 1⟩), ("rtf", ⟨0, 1⟩), ("taxableSurplusDiv", ⟨0, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-100010, 1⟩ = true := by decide
-theorem boundary_ITA_113_1_B_4 : amountEq (evalExpr [("uft", ⟨100010, 1⟩), ("rtf", ⟨0, 1⟩), ("taxableSurplusDiv", ⟨100010, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-100010, 1⟩ = true := by decide
+theorem boundary_ITA_113_1_B_3 : amountEq (evalExpr [("uft", ⟨100010, 1⟩), ("rtf", ⟨0, 1⟩), ("taxableSurplusDiv", ⟨0, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ITA_113_1_B_4 : amountEq (evalExpr [("uft", ⟨100010, 1⟩), ("rtf", ⟨0, 1⟩), ("taxableSurplusDiv", ⟨100010, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_113_1_B_5 : amountEq (evalExpr [("uft", ⟨0, 1⟩), ("rtf", ⟨1, 1⟩), ("taxableSurplusDiv", ⟨0, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_113_1_B_6 : amountEq (evalExpr [("uft", ⟨0, 1⟩), ("rtf", ⟨1, 1⟩), ("taxableSurplusDiv", ⟨100010, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ITA_113_1_B_7 : amountEq (evalExpr [("uft", ⟨100010, 1⟩), ("rtf", ⟨1, 1⟩), ("taxableSurplusDiv", ⟨0, 1⟩)] (rule_ITA_113_1_B.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide

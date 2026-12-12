@@ -368,3 +368,29 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Statutory "amount by which ... exceeds" encoded as unfloored sub
+
+A provision expressing `"the amount by which A exceeds B"`
+(`"l’excédent de A sur B"`), often nested inside a product or
+`lesser` cap and without an `"if any"` (`"éventuel"`) phrase or
+algebraic formula header, was encoded with unfloored `Expr.sub`
+instead of zero-floored `Expr.excess`. Unlike Pattern 16
+(`"the amount, if any"` at the formula top) and Pattern 22
+(algebraic formulas relying on ITA s. 257), these prose excess
+subtractions carry their zero floor directly in `"exceeds"` /
+`"l’excédent de ... sur"` and can evaluate negative when the
+subtrahend exceeds the minuend. Instance: four rules in
+`ita-international` (`ITA-91-5` for s. `91(5)(a)`, `ITA-113-1-A1`
+for s. `113(1)(a.1)(ii)(A)(I)`, `ITA-113-1-B` for s. `113(1)(b)(i)`,
+and `ITA-113-1-C` for s. `113(1)(c)(ii)`; Finding #228, PR #229),
+where `ITA-113-1-B` evaluated to `-100,010` at `rtf = 0` in
+`tests/boundary/BoundaryInternational.lean` and `ITA-91-5`
+misattributed its paragraph `(a)` floor to a named `s. 257` gap
+while using `excess` for paragraph `(b)` in the same formula. Check:
+Layer 1 floor accounting (`T4` in `tools/accounting.py`) checks only
+top-level `sub` paired with `"amount, if any"`; audit all
+`Expr.sub` nodes (including nested ones) in typed formulas against
+both English (`"exceeds"`) and French (`"l’excédent de ... sur"`)
+texts, and verify subtrahend-heavy inputs in the boundary suite
+(`tools/boundary.py`).

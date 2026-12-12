@@ -1064,7 +1064,7 @@
     "section": "91",
     "kind": "permission",
     "actor": "a Canadian resident receiving a taxable-surplus dividend from a controlled foreign affiliate",
-    "statement": "Previously taxed FAPI deduction: where a Canadian resident receives a dividend on a share of a corporation that was at any time a CFA, the taxpayer may deduct, in respect of the taxable-surplus portion of the dividend, the lesser of (a) that portion minus any para. 113(1)(b) deduction, and (b) the amount, if any, by which prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed formula computes lesser(taxableSurplusDividend - s113bDeduction, excess(acbAdditions, acbDeductions)) directly as written (s. 257 / non-negative para (a) floor and Reg. 5900 taxable surplus rules are named gaps; prose conditions marked debt).",
+    "statement": "Previously taxed FAPI deduction: where a Canadian resident receives a dividend on a share of a corporation that was at any time a CFA, the taxpayer may deduct, in respect of the taxable-surplus portion of the dividend, the lesser of (a) the amount by which that portion exceeds any para. 113(1)(b) deduction, and (b) the amount, if any, by which prior para. 92(1)(a) ACB additions exceed prior para. 92(1)(b) ACB deductions. Typed formula computes lesser(excess(taxableSurplusDividend, s113bDeduction), excess(acbAdditions, acbDeductions)) (Reg. 5900 taxable surplus rules are a named gap; prose conditions marked debt).",
     "conditions": [
       "Taxpayer resident in Canada received a dividend on a share of a current or former controlled foreign affiliate",
       "Portion of the dividend is prescribed to be paid out of taxable surplus"
@@ -1074,7 +1074,7 @@
     "formula": {
       "lesser": [
         {
-          "sub": [
+          "excess": [
             {
               "var": "taxableSurplusDividend"
             },
@@ -1396,7 +1396,7 @@
     "section": "113",
     "kind": "permission",
     "actor": "a corporation resident in Canada receiving a hybrid-surplus dividend from a foreign affiliate",
-    "statement": "For a dividend portion prescribed to be paid out of hybrid surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct: (i) 1/2 of the hybrid-surplus dividend portion, PLUS (ii) the lesser of (A) [hybrid underlying foreign tax x (RTF - 1/2) + hybrid non-business-income tax x RTF] and (B) 1/2 of the hybrid-surplus dividend portion (so total deduction never exceeds the hybrid-surplus dividend). Typed formula computes 1/2 x hybridSurplusDiv + lesser(hybridUft x (rtf - 1/2) + hybridNbit x rtf, 1/2 x hybridSurplusDiv) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).",
+    "statement": "For a dividend portion prescribed to be paid out of hybrid surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct: (i) 1/2 of the hybrid-surplus dividend portion, PLUS (ii) the lesser of (A) [hybrid underlying foreign tax x excess(RTF, 1/2) + hybrid non-business-income tax x RTF] and (B) 1/2 of the hybrid-surplus dividend portion (so total deduction never exceeds the hybrid-surplus dividend). Typed formula computes 1/2 x hybridSurplusDiv + lesser(hybridUft x excess(rtf, 1/2) + hybridNbit x rtf, 1/2 x hybridSurplusDiv) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).",
     "conditions": [
       "Corporation is resident in Canada and received a dividend on a share of a foreign affiliate",
       "Dividend portion is prescribed to be paid out of hybrid surplus"
@@ -1423,7 +1423,7 @@
                       "var": "hybridUft"
                     },
                     {
-                      "sub": [
+                      "excess": [
                         {
                           "var": "rtf"
                         },
@@ -1498,7 +1498,7 @@
     "section": "113",
     "kind": "permission",
     "actor": "a corporation resident in Canada receiving a taxable-surplus dividend from a foreign affiliate",
-    "statement": "For a dividend portion prescribed to be paid out of taxable surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct the lesser of (i) prescribed underlying foreign tax (UFT) applicable to the taxable-surplus dividend multiplied by (RTF - 1), and (ii) that taxable-surplus portion of the dividend. Typed formula computes lesser(uft x (rtf - 1), taxableSurplusDiv) (prose conditions marked debt).",
+    "statement": "For a dividend portion prescribed to be paid out of taxable surplus (Reg. Part LIX, named gap), a Canadian resident corporation may deduct the lesser of (i) prescribed underlying foreign tax (UFT) applicable to the taxable-surplus dividend multiplied by excess(RTF, 1), and (ii) that taxable-surplus portion of the dividend. Typed formula computes lesser(uft x excess(rtf, 1), taxableSurplusDiv) (prose conditions marked debt).",
     "conditions": [
       "Corporation is resident in Canada and received a dividend on a share of a foreign affiliate",
       "Dividend portion is prescribed to be paid out of taxable surplus"
@@ -1513,7 +1513,7 @@
               "var": "uft"
             },
             {
-              "sub": [
+              "excess": [
                 {
                   "var": "rtf"
                 },
@@ -1564,7 +1564,7 @@
     "section": "113",
     "kind": "permission",
     "actor": "a corporation resident in Canada paying foreign withholding tax on a taxable-surplus dividend",
-    "statement": "For a taxable-surplus dividend from a foreign affiliate, a Canadian resident corporation may additionally deduct the lesser of (i) non-business-income tax (NBIT, e.g. foreign dividend withholding tax) paid by the corporation applicable to the taxable-surplus dividend multiplied by RTF, and (ii) the taxable-surplus dividend portion minus the para. 113(1)(b) deduction. Typed formula computes lesser(nbit x rtf, taxableSurplusDiv - s113bDed) directly as written (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).",
+    "statement": "For a taxable-surplus dividend from a foreign affiliate, a Canadian resident corporation may additionally deduct the lesser of (i) non-business-income tax (NBIT, e.g. foreign dividend withholding tax) paid by the corporation applicable to the taxable-surplus dividend multiplied by RTF, and (ii) the amount by which the taxable-surplus dividend portion exceeds the para. 113(1)(b) deduction. Typed formula computes lesser(nbit x rtf, excess(taxableSurplusDiv, s113bDed)) (non-business-income tax definition in s. 126(7) is a named gap; prose conditions marked debt).",
     "conditions": [
       "Corporation is resident in Canada and received a taxable-surplus dividend from a foreign affiliate",
       "Corporation paid non-business-income tax applicable to that taxable-surplus dividend"
@@ -1584,7 +1584,7 @@
           ]
         },
         {
-          "sub": [
+          "excess": [
             {
               "var": "taxableSurplusDiv"
             },
