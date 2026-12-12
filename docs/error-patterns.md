@@ -368,3 +368,24 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Conditional outer negative bar turned into an affirmative prerequisite
+
+A statutory limitation phrased conditionally as an outer negative bar
+(`"but no ... may be instituted after ..."` / `"toutefois, nul ... ne
+peut être interjeté après ..."`) is encoded in a conjunctive
+`conditions` list as an unconditional affirmative prerequisite
+(`"Must be instituted within ..."`), making an alternative statutory
+branch that applies when no trigger notice has been sent unsatisfiable
+on its face. Instance: Income Tax Act `s. 169(1)` (`ITA-169-1` in
+`ita-administration`, Finding #371, PR #381), where `conditions[1]`
+permits an appeal after 90 days without Ministerial notification under
+paragraph `169(1)(b)`, while `conditions[2]` required `"Must be
+instituted within 90 days after confirmation or reassessment notice is
+sent"` even though `statement` preserved the conditional bar. Check: no
+complete mechanical form; Layer 0–2 checks verify verbatim `quote`,
+`amounts`, and `statement`, not whether prose `conditions` preserve a
+disjunctive branch when read conjunctively. The second reading checks
+every `conditions` element against each disjunctive limb of the
+provision in both official texts to verify that negative outer bars
+remain guarded by their trigger condition.
