@@ -390,7 +390,11 @@ DATA += [
       "remuneration or conduct of the trustee",
       [E("exception", "113(1)", "shall not be counted in respect of any "
          "resolution affecting the remuneration or conduct of the trustee")]),
-    R("BIA-113-3", "113(3)", "113", "prohibition", "relatives, officers, directors and employees of the bankrupt",
+    R("BIA-113-3", "113(3)", "113", "prohibition",
+      "specified relatives and spouse or common-law partner of the "
+      "bankrupt, or a corporate bankrupt's officers, directors, employees, "
+      "and any wholly owned subsidiary corporation or its officers, "
+      "directors or employees",
       "The bankrupt's listed relatives and spouse or common-law partner, "
       "and, for a corporate bankrupt, its officers, directors and "
       "employees and any wholly owned subsidiary and its officers, "
