@@ -2385,6 +2385,7 @@ DATA += [
         "the deductible portion shall be deemed to be income of the recipient corporation for the particular year from an active business carried on by it in Canada,",
         overrides=[
             ov("deeming", "125(1)", "shall be deemed to be income of the recipient corporation for the particular year from an active business carried on by it in Canada,", "recharacterizes associated-corporation rent/interest/royalties as active business income for SBD"),
+            ov("deeming", "125(1)", "shall be deemed to have been made or incurred by the recipient corporation for the purpose of gaining or producing that income", "deems related outlays or expenses incurred to gain or produce that active business income"),
         ],
         defLinks=["DIV-248-CORPORATION", "DIV-248-ACTIVE-BUS"],
     ),
