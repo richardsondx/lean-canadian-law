@@ -368,3 +368,29 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. A mandatory official act carried as `power` instead of `duty`
+
+A provision that commands a statutory official (such as the Minister)
+to act when a trigger occurs — using imperative `"shall"` and
+`"must"` in English and present-indicative obligation (`"attribue"`,
+`"doit"`) in French under *Interpretation Act* s. 11 — is encoded as
+kind `power` ("authorised to act on the world") rather than kind
+`duty` ("must do something"). Even where the official chooses *how*
+to carry out the mandate (such as choosing which associated
+corporations receive a share of a fixed total), an obligation over
+*whether* to act and the required total is a `duty`. Instance: Income
+Tax Act s. 125(4) (`ITA-125-4` in `ita-corp-basics`, Finding #252,
+PR #260), where `"the Minister shall, for the purpose of this
+section, allocate an amount to one or more of them for the taxation
+year. The total amount so allocated must equal..."` / `"le ministre
+attribue, pour l’application du présent article, un montant à une ou
+plusieurs d’entre elles pour l’année. Le montant total ainsi
+attribué doit correspondre..."` was encoded as `power`. Check: no
+complete mechanical form in Layer 0–1 (substring and accounting checks
+do not classify deontic `kind`). Second-reading checks compare `kind`
+against the operative verb in both official languages (`shall`/`must`
+and French present indicative vs. `may`/`peut`) before accepting
+`power` on an official actor; scanning `power` rules whose quotes
+pair an official actor with `"shall"` or `"must"` surfaces candidate
+rows for bilingual verification.
