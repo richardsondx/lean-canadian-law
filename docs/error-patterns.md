@@ -368,3 +368,36 @@ the earlier branch. Second-reading checks compare every parallel
 branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
+
+### 28. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
+
+An `applicationGate` rule — whose entire normative function is
+restricting when another rule applies to the satisfaction of statutory
+prerequisites — leaves `conditions` empty (`[]`), compresses those
+prerequisites in prose inside `statement` (dropping a
+`"having regard to all the circumstances, it may reasonably be
+considered"` standard or distorting a single-year counterfactual tax
+comparison into a multi-year aggregate), and tags its override edge to
+the gated provision as `exception` instead of `subjectTo`
+(`docs/rule-shape.md`). Instance: Income Tax Act `s. 112(2.5)`
+(`DIV-112-2.5` in `ita-dividends-integration`, Finding `#726`, Fix
+`fix-div-112-2-5-conditions`; part of `21` of `24` `applicationGate`
+rules in that block initially carrying `conditions = []`), where
+`DIV-112-2.5` left `conditions = []`, omitted `"having regard to all
+the circumstances, it may reasonably be considered"` (`"il est
+raisonnable de considérer en contexte"`) and `"event"` (`"événement"`),
+compressed the single-year counterfactual comparing taxes payable
+`"for a taxation year"` against what they would be `"for the year"` if
+the investment income were the corporation's only income `"for the year
+and all other taxation years"` with no `ss. 127(5)` or `127.2(1)`
+deductions into `"lower total tax ... across all years"`, omitted the
+French `"dividende reçu sur une action"` (`"received"`), and tagged its
+`112(2.4)` gate edge as `exception` rather than `subjectTo`. Check: no
+complete mechanical form; Layer 0 quote/override checks, Layer 1
+accounting (`tools/accounting.py`, `tools/comparators.py`), and
+`edgeExists` combo checks pass when `quote` and `overrides.words` match
+the XML and `conditions` is empty. Second-reading checks must verify
+that every `applicationGate` rule populates `conditions` with every
+statutory prerequisite, standard of review, and counterfactual test
+from both English and French XML and carries `subjectTo` on its gate
+edge.

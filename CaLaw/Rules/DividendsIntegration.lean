@@ -2175,10 +2175,10 @@ def rule_DIV_112_2_5 : Rule :=
     sectionLabel := "112",
     kind := .applicationGate,
     actor := "the Act",
-    statement := "Subsection 112(2.4) applies only where the share was issued or acquired as part of a transaction or series that enabled any corporation to earn investment income (or substituted income) at lower total tax than if that investment income were its only income across all years with no ss. 127(5)/127.2(1) deductions.",
-    conditions := [],
+    statement := "Subsection 112(2.4) applies only in respect of a dividend received on a share (EN: 'a dividend on a share'; FR: 'un dividende reçu sur une action') where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income (or any income substituted therefor) and, as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act.",
+    conditions := ["dividend received on a share (EN: 'a dividend on a share'; FR: 'un dividende reçu sur une action')", "having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income (or any income substituted therefor)", "as a result, the amount of the corporation's taxes payable under the Act for a taxation year is less than the amount that its taxes payable under the Act would be for the year if that investment income were the only income of the corporation for the year and all other taxation years and no amount were deductible under subsections 127(5) and 127.2(1) in computing its taxes payable under the Act"],
     overrides := [
-      { kind := .exception, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions" },
+      { kind := .subjectTo, target := "112(2.4)", targetEncoded := true, words := "Subsection 112(2.4) applies only in respect of a dividend on a share where,", note := "gates s. 112(2.4) collateralized-share denial to after-tax financing / tax-shield transactions (EN words; FR: 'Le paragraphe (2.4) ne s’applique à un dividende reçu sur une action que dans le cas où')" },
     ],
     quote := "Subsection 112(2.4) applies only in respect of a dividend on a share where, having regard to all the circumstances, it may reasonably be considered that the share was issued or acquired as part of a transaction or event or a series of transactions or events that enabled any corporation to earn investment income,",
     formula := none,
@@ -3567,7 +3567,7 @@ theorem combo_edge_32 : edgeExists rules "DIV-112-2.2" "112(1)" .exception = tru
 theorem combo_edge_33 : edgeExists rules "DIV-112-2.21" "112(2.2)" .exception = true := by decide
 theorem combo_edge_34 : edgeExists rules "DIV-112-2.3" "112(1)" .exception = true := by decide
 theorem combo_edge_35 : edgeExists rules "DIV-112-2.4" "112(1)" .exception = true := by decide
-theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .exception = true := by decide
+theorem combo_edge_36 : edgeExists rules "DIV-112-2.5" "112(2.4)" .subjectTo = true := by decide
 theorem combo_edge_37 : edgeExists rules "DIV-112-3A" "112(5.5)" .subjectTo = true := by decide
 theorem combo_edge_38 : edgeExists rules "DIV-112-3B" "112(5.5)" .subjectTo = true := by decide
 theorem combo_edge_39 : edgeExists rules "DIV-112-3.01" "112(3)(a)" .exception = true := by decide
