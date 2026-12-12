@@ -642,6 +642,9 @@ DATA = [
     rule(
         "RF-225-2", "225(2)", "225", "prohibition", "a person calculating net tax",
         "No double inclusion in A: an amount shall not be included in total A in s. 225(1) for a reporting period to the extent it was included in total A for a preceding reporting period of the person.",
+        conditions=[
+            "bars inclusion in total A in s. 225(1) for a reporting period to the extent that the amount was included in total A for a preceding reporting period of the person",
+        ],
         overrides=[
             edge("exception", "225(1)", "An amount shall not be included in the total for A in the formula set out in subsection (1) for a reporting period of a person to the extent that that amount was included in that total for a preceding reporting period of the person.",
                  "prevents counting the same tax or net tax addition in A across two reporting periods"),

@@ -970,7 +970,7 @@ def rule_RF_225_2 : Rule :=
     kind := .prohibition,
     actor := "a person calculating net tax",
     statement := "No double inclusion in A: an amount shall not be included in total A in s. 225(1) for a reporting period to the extent it was included in total A for a preceding reporting period of the person.",
-    conditions := [],
+    conditions := ["bars inclusion in total A in s. 225(1) for a reporting period to the extent that the amount was included in total A for a preceding reporting period of the person"],
     overrides := [
       { kind := .exception, target := "225(1)", targetEncoded := true, words := "An amount shall not be included in the total for A in the formula set out in subsection (1) for a reporting period of a person to the extent that that amount was included in that total for a preceding reporting period of the person.", note := "prevents counting the same tax or net tax addition in A across two reporting periods" },
     ],
