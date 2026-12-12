@@ -1303,15 +1303,18 @@ DATA = [
       "any debt for interest owed in relation to an amount referred to in "
       "any of paragraphs (a) to (g.1)."),
     R("BIA-178-1.1", "178(1.1)", "178", "power", "the court",
-      "More than five years after a bankrupt with a student or apprentice "
-      "loan debt ceases to be a student or eligible apprentice, the court "
-      "may, on application, order that subsection 178(1) does not apply to "
-      "the debt, if satisfied that the bankrupt has acted in good faith in "
-      "connection with the debt and has and will continue to experience "
-      "financial difficulty to the extent of being unable to pay it. The "
-      "student and apprentice loan statutes are not encoded.",
-      ["At any time after five years after the bankrupt ceases to be a full- "
-       "or part-time student or an eligible apprentice",
+      "At any time after five years after the day on which a bankrupt with "
+      "a student or apprentice loan debt ceases to be a student or eligible "
+      "apprentice (English requires strictly more than five years; French "
+      "requires 'depuis au moins cinq ans', i.e., at least five years), "
+      "the court may, on application, order that subsection 178(1) does not "
+      "apply to the debt, if satisfied that the bankrupt has acted in good "
+      "faith in connection with the debt and has and will continue to "
+      "experience financial difficulty to the extent of being unable to "
+      "pay it. The student and apprentice loan statutes are not encoded.",
+      ["At any time after five years after the day on which the bankrupt "
+       "ceases to be a full- or part-time student or an eligible apprentice "
+       "(French: 'depuis au moins cinq ans', >= 5 years; English: strict > 5 years)",
        "On application",
        "(a) the bankrupt has acted in good faith in connection with the "
        "bankrupt's liabilities under the debt; and",
