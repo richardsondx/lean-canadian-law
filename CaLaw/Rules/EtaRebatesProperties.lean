@@ -110,4 +110,32 @@ theorem prescribedPlanRestrictionScope :
     rule_ETA_261_31_REBATE.overrides.any (fun e => e.target == "261.4(1)") = true ∧
     rule_ETA_261_31_REBATE.overrides.any (fun e => e.target == "261.4(2)") = false := by decide
 
+-- Section 125 applies to each completed formula before any aggregation.
+private def rentalUnit (tax value : Int) (share : Amount) : Amount :=
+  rebateValue rule_ETA_256_2_3
+    [("federalTax165_1", ⟨tax,1⟩), ("taxShare", share), ("unitValue", ⟨value,1⟩)]
+
+theorem rentalBelowThreshold : amountEq (rentalUnit 20000 400000 ⟨1,1⟩) ⟨3150,1⟩ = true := by decide
+theorem rentalAtThreshold : amountEq (rentalUnit 22500 450000 ⟨1,1⟩) ⟨0,1⟩ = true := by decide
+theorem rentalAboveThreshold : amountEq (rentalUnit 25000 500000 ⟨1,1⟩) ⟨0,1⟩ = true := by decide
+
+-- One $1.3 million triplex, with the same $65,000 purchase tax for all three units.
+theorem rentalTriplex :
+    let small := rentalUnit 65000 400000 ⟨4,13⟩
+    let large := rentalUnit 65000 500000 ⟨5,13⟩
+    amountEq (amountAdd (amountAdd small small) large) ⟨6300,1⟩ = true := by decide
+
+-- Formula inputs only. Subsections (4) and (5) deduct both entitlements before flooring.
+private def netUnit (r : Rule) (extra : Int) : Amount :=
+  rebateValue r [("federalTax165_1", ⟨20000,1⟩), ("taxShare", ⟨1,1⟩),
+    ("unitValue", ⟨400000,1⟩), ("ordinaryEntitlement", ⟨3000,1⟩), ("extraEntitlement", ⟨extra,1⟩)]
+
+theorem rentalNetOfCredits :
+    [rule_ETA_256_2_4, rule_ETA_256_2_5].all (fun r =>
+      amountEq (netUnit r 50) ⟨100,1⟩ && amountEq (netUnit r 200) ⟨0,1⟩) = true := by decide
+
+theorem rentalLandAboveThreshold :
+    amountEq (rebateValue rule_ETA_256_2_6
+      [("landTaxBase", ⟨6250,1⟩), ("siteValue", ⟨125000,1⟩)]) ⟨0,1⟩ = true := by decide
+
 end CaLaw.Rules.EtaRebatesProperties

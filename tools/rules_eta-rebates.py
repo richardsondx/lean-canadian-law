@@ -806,10 +806,10 @@ DATA += [
          "For (3), (5) and 255 treat the cooperative as outside the cooperative category on a taxable supply to it of (3.1) prescribed property satisfying (3.1)(a) or (b) and prescribed conditions.",
          overrides=[edge("deeming","non-cooperative status for this supply","is deemed not to be a cooperative housing corporation")],quote="is deemed not to be a cooperative housing corporation"),
     rule("ETA-256.2-3","256.2(3)","256.2","duty","the Minister",
-         "Sum the statutory per-unit amounts for the units qualifying at first tax payable or deemed paid. The formula gives one qualifying unit's contribution.",
+         "Sum the statutory per-unit amounts for the units qualifying at first tax payable or deemed paid. Under s. 125 count a negative unit result as zero before summing.",
          conditions=["A non-cooperative non-builder buys the complex or interest by taxable sale from another person, or a builder leases residential possession or use of a unit causing a s. 191 deemed sale and purchase of the complex/addition. The complex/addition is or includes a qualifying unit. There is no input tax credit entitlement on the actual or deemed purchase.",unit_allocation,"federalTax165_1 is federal 165(1) tax on the actual or deemed purchase."],
          overrides=[edge("subjectTo",t,"subject to subsections (3.1) to (3.4), (7) and (8)") for t in ["256.2(3.1)","256.2(3.2)","256.2(3.3)","256.2(3.4)","256.2(7)","256.2(8)"]],
-         def_links=["ETA-256.2-UNIT","ETA-256.2-AREA"],formula=unit_amount,quote="36% of the total tax under subsection 165(1)"),
+         def_links=["ETA-256.2-UNIT","ETA-256.2-AREA"],formula=greater(lit(0),unit_amount),quote="36% of the total tax under subsection 165(1)"),
     rule("ETA-256.2-3.1","256.2(3.1)","256.2","applicationGate","the Act",
          "Use (3.2) for prescribed purpose-built property and conditions. Sale to a non-builder of a complex or interest, or of a complex/addition to a builder otherwise than under 190(1), requires construction or last substantial renovation begun after September 13, 2023 and before 2031, substantially completed before 2036. Alternatively the 190(1) conversion builder receives a deemed sale and necessary conversion work meets those dates.",
          quote="begins after September 13, 2023 but before 2031"),
@@ -822,19 +822,19 @@ DATA += [
          overrides=[edge("deeming","eligibility conditions satisfied","are deemed to be met"),edge("deeming","hypothetical taxable purchase","is deemed to be the taxable supply"),edge("deeming","hypothetical purchase time","is deemed to be the particular time"),edge("notwithstanding","256.2(3.1)","despite subsections (3.1) and (3.2)"),edge("notwithstanding","256.2(3.2)","despite subsections (3.1) and (3.2)")],
          formula=mul(var("hypotheticalEntitlement"),var("floorShare")),def_links=["ETA-256.2-AREA","ETA-256.2-CONTENT"],quote="the amount that, in the absence of subsection 191(6)"),
     rule("ETA-256.2-4","256.2(4)","256.2","duty","the Minister",
-         "Use only subsection 165(1) tax deemed paid at the particular time for federalTax165_1. Sum the per-unit ordinary calculation less the buyer's entitlements under both 254.1(2) and (2.1).",
+         "Use only subsection 165(1) tax deemed paid at the particular time for federalTax165_1. Sum the per-unit ordinary calculation less the buyer's entitlements under both 254.1(2) and (2.1). Under s. 125 count each negative result after both deductions as zero before summing.",
          conditions=["A non-cooperative builder makes an exempt building sale under Schedule V Part I 5.1 and an exempt lease or assignment of land under s. 7 with continuous use/possession for at least twenty years or a purchase option. Section 191 produces a deemed taxable sale/purchase and tax paid. No input credit entitlement. For a multiple unit complex/addition at least one qualifying unit exists at that time; sum only qualifying units. For an exempt single-unit or condo sale the buyer qualifies under 254.1(2).",unit_allocation],
-         formula=sub(unit_amount,add(var("ordinaryEntitlement"),var("extraEntitlement"))),overrides=rental_limits,def_links=["ETA-256.2-UNIT","ETA-256.2-AREA"],quote="the recipient of that supply is entitled to claim a rebate under subsection 254.1(2)"),
+         formula=excess(unit_amount,add(var("ordinaryEntitlement"),var("extraEntitlement"))),overrides=rental_limits,def_links=["ETA-256.2-UNIT","ETA-256.2-AREA"],quote="the recipient of that supply is entitled to claim a rebate under subsection 254.1(2)"),
     rule("ETA-256.2-5","256.2(5)","256.2","duty","the Minister",
-         "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements.",
+         "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements. Under s. 125 count a negative result after both deductions as zero.",
          conditions=["The cooperative buys a complex or interest by taxable sale as non-builder, or leases as builder under Schedule V Part I s. 6 causing a 191 deemed sale/purchase and tax payment. No input credit entitlement. The cooperative first gives post-construction/last substantial renovation occupancy under a s. 6 exempt supply when the unit qualifies.",
                      "For taxShare use one for a single unit complex only; otherwise use the floor share. For unitValue use own FMV for single units and condos, otherwise floor share times complex FMV, at first tax payable or deemed payment."],
-         formula=sub(unit_amount,add(var("ordinaryEntitlement"),var("extraEntitlement"))),overrides=rental_limits,def_links=["ETA-256.2-UNIT","ETA-256.2-AREA"],quote="the cooperative first gives occupancy of the unit"),
+         formula=excess(unit_amount,add(var("ordinaryEntitlement"),var("extraEntitlement"))),overrides=rental_limits,def_links=["ETA-256.2-UNIT","ETA-256.2-AREA"],quote="the cooperative first gives occupancy of the unit"),
     rule("ETA-256.2-6","256.2(6)","256.2","duty","the Minister",
-         "Apply 36% to the deemed 165(1) tax if taxed at land FMV, otherwise to qualifying basic tax content where deemed tax equals basic tax content. Multiply by the remaining fraction of the $87,500–112,500 band.",
+         "Apply 36% to the deemed 165(1) tax if taxed at land FMV, otherwise to qualifying basic tax content where deemed tax equals basic tax content. Multiply by the remaining fraction of the $87,500–112,500 band. Under s. 125 count a negative result as zero.",
          conditions=["Schedule V Part I 7(a) supply to a 7(a)(i) person with a unit affixed or to be affixed for individuals' primary residence, or 7(b) trailer park site. Sections 190(3)–(5), 200(2), 206(4) or 207(1) produce a deemed taxable sale/purchase and tax payment; no input credit entitlement.",
                      "Use land FMV for 7(a), otherwise park/addition FMV divided by its total sites at that time (variable denominator supplied as a per-site input)."],
-         formula=mul(rate("36/100",var("landTaxBase")),rate("1/25000",sub(lit(112500),greater(lit(87500),var("siteValue"))))),overrides=rental_limits,def_links=["ETA-256.2-CONTENT"],quote="36% of the qualifying portion of the basic tax content of the land"),
+         formula=greater(lit(0),mul(rate("36/100",var("landTaxBase")),rate("1/25000",sub(lit(112500),greater(lit(87500),var("siteValue")))))),overrides=rental_limits,def_links=["ETA-256.2-CONTENT"],quote="36% of the qualifying portion of the basic tax content of the land"),
     rule("ETA-256.2-6.1","256.2(6.1)","256.2","definition","the Act",
          "Subtract all 256.3–256.77 rebates payable on the complex, interest or addition from the 165(1) tax base for (3)–(5) where the person lacked entitlement under the last pre-February 26, 2008 assented amendment but qualified immediately after assent to the Budget Implementation Act, 2008.",
          formula=sub(var("taxPaid"),var("transitionRebates")),quote="shall be reduced by the total of all rebates payable"),
@@ -2202,6 +2202,8 @@ def add_incorporated_definitions():
         if rule_id in included:
             continue
         item = available[rule_id]
+        # The charging block alone emits these predicates in its Lean records.
+        item.pop("etaPosCond", None)
         DATA.append(item)
         included.add(rule_id)
         pending.extend(item["defLinks"])

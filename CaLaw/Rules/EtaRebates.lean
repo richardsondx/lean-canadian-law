@@ -2062,7 +2062,7 @@ def rule_ETA_256_2_3 : Rule :=
     sectionLabel := "256.2",
     kind := .duty,
     actor := "the Minister",
-    statement := "Sum the statutory per-unit amounts for the units qualifying at first tax payable or deemed paid. The formula gives one qualifying unit's contribution.",
+    statement := "Sum the statutory per-unit amounts for the units qualifying at first tax payable or deemed paid. Under s. 125 count a negative unit result as zero before summing.",
     conditions := ["A non-cooperative non-builder buys the complex or interest by taxable sale from another person, or a builder leases residential possession or use of a unit causing a s. 191 deemed sale and purchase of the complex/addition. The complex/addition is or includes a qualifying unit. There is no input tax credit entitlement on the actual or deemed purchase.", "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV.", "federalTax165_1 is federal 165(1) tax on the actual or deemed purchase."],
     overrides := [
       { kind := .subjectTo, target := "256.2(3.1)", targetEncoded := true, words := "subject to subsections (3.1) to (3.4), (7) and (8)", note := "" },
@@ -2075,7 +2075,7 @@ def rule_ETA_256_2_3 : Rule :=
       { kind := .subjectTo, target := "256.2(8)(b)", targetEncoded := true, words := "subject to subsections (3.1) to (3.4), (7) and (8)", note := "Encoded subdivision of the cited parent." },
     ],
     quote := "36% of the total tax under subsection 165(1)",
-    formula := some (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue")))))),
     amounts := [],
     defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX"] }
 
@@ -2147,7 +2147,7 @@ def rule_ETA_256_2_4 : Rule :=
     sectionLabel := "256.2",
     kind := .duty,
     actor := "the Minister",
-    statement := "Use only subsection 165(1) tax deemed paid at the particular time for federalTax165_1. Sum the per-unit ordinary calculation less the buyer's entitlements under both 254.1(2) and (2.1).",
+    statement := "Use only subsection 165(1) tax deemed paid at the particular time for federalTax165_1. Sum the per-unit ordinary calculation less the buyer's entitlements under both 254.1(2) and (2.1). Under s. 125 count each negative result after both deductions as zero before summing.",
     conditions := ["A non-cooperative builder makes an exempt building sale under Schedule V Part I 5.1 and an exempt lease or assignment of land under s. 7 with continuous use/possession for at least twenty years or a purchase option. Section 191 produces a deemed taxable sale/purchase and tax paid. No input credit entitlement. For a multiple unit complex/addition at least one qualifying unit exists at that time; sum only qualifying units. For an exempt single-unit or condo sale the buyer qualifies under 254.1(2).", "For single-unit complexes and condos taxShare is one and unitValue is unit FMV at the statutory time. Otherwise taxShare is unit floor share and unitValue is that share times complex/addition FMV."],
     overrides := [
       { kind := .subjectTo, target := "256.2(7)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "" },
@@ -2156,7 +2156,7 @@ def rule_ETA_256_2_4 : Rule :=
       { kind := .subjectTo, target := "256.2(8)(b)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "Encoded subdivision of the cited parent." },
     ],
     quote := "the recipient of that supply is entitled to claim a rebate under subsection 254.1(2)",
-    formula := some (Expr.sub (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))) (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "extraEntitlement"))),
+    formula := some (Expr.excess (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))) (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "extraEntitlement"))),
     amounts := [],
     defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX"] }
 
@@ -2166,7 +2166,7 @@ def rule_ETA_256_2_5 : Rule :=
     sectionLabel := "256.2",
     kind := .duty,
     actor := "the Minister",
-    statement := "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements.",
+    statement := "For federalTax165_1 use only subsection 165(1) tax payable on the purchase or deemed paid on the deemed purchase. For the qualifying unit pay the per-unit amount less the recipient's 255(2) and (2.1) entitlements. Under s. 125 count a negative result after both deductions as zero.",
     conditions := ["The cooperative buys a complex or interest by taxable sale as non-builder, or leases as builder under Schedule V Part I s. 6 causing a 191 deemed sale/purchase and tax payment. No input credit entitlement. The cooperative first gives post-construction/last substantial renovation occupancy under a s. 6 exempt supply when the unit qualifies.", "For taxShare use one for a single unit complex only; otherwise use the floor share. For unitValue use own FMV for single units and condos, otherwise floor share times complex FMV, at first tax payable or deemed payment."],
     overrides := [
       { kind := .subjectTo, target := "256.2(7)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "" },
@@ -2175,7 +2175,7 @@ def rule_ETA_256_2_5 : Rule :=
       { kind := .subjectTo, target := "256.2(8)(b)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "Encoded subdivision of the cited parent." },
     ],
     quote := "the cooperative first gives occupancy of the unit",
-    formula := some (Expr.sub (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))) (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "extraEntitlement"))),
+    formula := some (Expr.excess (Expr.mul (Expr.lesser (Expr.lit ⟨6300, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "federalTax165_1")) (Expr.var "taxShare"))) (Expr.rate ⟨1, 100000⟩ (Expr.sub (Expr.lit ⟨450000, 1⟩) (Expr.greater (Expr.lit ⟨350000, 1⟩) (Expr.var "unitValue"))))) (Expr.add (Expr.var "ordinaryEntitlement") (Expr.var "extraEntitlement"))),
     amounts := [],
     defLinks := ["ETA-256.2-UNIT", "ETA-256.2-AREA", "ETA-123-BUILDER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION"] }
 
@@ -2185,7 +2185,7 @@ def rule_ETA_256_2_6 : Rule :=
     sectionLabel := "256.2",
     kind := .duty,
     actor := "the Minister",
-    statement := "Apply 36% to the deemed 165(1) tax if taxed at land FMV, otherwise to qualifying basic tax content where deemed tax equals basic tax content. Multiply by the remaining fraction of the $87,500–112,500 band.",
+    statement := "Apply 36% to the deemed 165(1) tax if taxed at land FMV, otherwise to qualifying basic tax content where deemed tax equals basic tax content. Multiply by the remaining fraction of the $87,500–112,500 band. Under s. 125 count a negative result as zero.",
     conditions := ["Schedule V Part I 7(a) supply to a 7(a)(i) person with a unit affixed or to be affixed for individuals' primary residence, or 7(b) trailer park site. Sections 190(3)–(5), 200(2), 206(4) or 207(1) produce a deemed taxable sale/purchase and tax payment; no input credit entitlement.", "Use land FMV for 7(a), otherwise park/addition FMV divided by its total sites at that time (variable denominator supplied as a per-site input)."],
     overrides := [
       { kind := .subjectTo, target := "256.2(7)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "" },
@@ -2194,7 +2194,7 @@ def rule_ETA_256_2_6 : Rule :=
       { kind := .subjectTo, target := "256.2(8)(b)", targetEncoded := true, words := "subject to subsections (7) and (8)", note := "Encoded subdivision of the cited parent." },
     ],
     quote := "36% of the qualifying portion of the basic tax content of the land",
-    formula := some (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "landTaxBase")) (Expr.rate ⟨1, 25000⟩ (Expr.sub (Expr.lit ⟨112500, 1⟩) (Expr.greater (Expr.lit ⟨87500, 1⟩) (Expr.var "siteValue"))))),
+    formula := some (Expr.greater (Expr.lit ⟨0, 1⟩) (Expr.mul (Expr.rate ⟨36, 100⟩ (Expr.var "landTaxBase")) (Expr.rate ⟨1, 25000⟩ (Expr.sub (Expr.lit ⟨112500, 1⟩) (Expr.greater (Expr.lit ⟨87500, 1⟩) (Expr.var "siteValue")))))),
     amounts := [],
     defLinks := ["ETA-256.2-CONTENT", "ETA-123-DEF-TRAILER-PARK", "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK"] }
 
