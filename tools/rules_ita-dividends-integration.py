@@ -2356,8 +2356,12 @@ DATA += [
     ),
     rule(
         "DIV-129-5B", "129", "129(5)(b)", "definition", "the Act",
-        "2019 transitional RDTOH split in any case where paragraph 129(5)(a) does not apply: the corporation's preceding-year-end ERDTOH is deemed to be the clause (a)(i)(A) amount (preceding RDTOH minus preceding dividend refund, floored at nil by s. 257).",
+        "2019 transitional RDTOH split: for the corporation's first taxation year to which ERDTOH in s. 129(4) applies, in any case where paragraph 129(5)(a) does not apply, for the purpose of applying paragraph (b) of the ERDTOH definition at year-end, the corporation's preceding-year-end ERDTOH is deemed to be the clause (a)(i)(A) amount (preceding RDTOH minus preceding dividend refund, floored at nil by s. 257).",
         "the corporation’s eligible refundable dividend tax on hand at the end of its preceding taxation year is deemed to be the amount that would be determined for clause (a)(i)(A) if paragraph (a) applied to the corporation in respect of the taxation year.",
+        conditions=[
+            "applies to the corporation's first taxation year in respect of which the definition 'eligible refundable dividend tax on hand' in s. 129(4) applies, for the purpose of applying paragraph (b) of that definition",
+            "in any other case where paragraph 129(5)(a) does not apply (non-CCPC in current or preceding year, or s. 89(11) election applies to either year)",
+        ],
         overrides=[
             ov("deeming", "129(4)", "is deemed to be the amount that would be determined for clause (a)(i)(A)", "allocates 100% of net preceding-year RDTOH to ERDTOH whenever paragraph (a) does not apply"),
         ],
