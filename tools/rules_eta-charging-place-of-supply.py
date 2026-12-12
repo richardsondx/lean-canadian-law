@@ -1485,7 +1485,7 @@ DATA = [
     ),
     rule(
         "ETA-167.11-3A", "167.11(3)", "167.11", "exemption", "the recipient of a qualifying supply under a s. 167.11(2) election",
-        "For the purposes of Part IX, effect of s. 167.11(2) election — tax relief (para. (a)): no tax is payable on supplies under the agreement EXCEPT (i) taxable service to be rendered by supplier, (ii) taxable service unless s. 167(1)(a) applies, (iii) taxable lease/licence/similar arrangement, (iv) taxable sale of real property if recipient is not a registrant, (v) property/service previously relieved under s. 167.11(3), and (vi) non-capital IPP where A − B exceeds 10 percentage points, where A = extent (as a percentage of the supplier's total use) of the supplier's use of the property in commercial activities immediately before the qualifying supply and B = the recipient's corresponding extent immediately after (typed formula carries A − B only with fraction-of-1 inputs `pctSupplier`, `pctRecipient`; the strict `> 10%` comparison is in prose).",
+        "For the purposes of Part IX, effect of s. 167.11(2) election — tax relief (para. (a)): no tax is payable on supplies under the agreement EXCEPT (i) taxable service to be rendered by supplier, (ii) taxable service unless s. 167(1)(a) applies, (iii) taxable lease/licence/similar arrangement, (iv) taxable sale of real property if recipient is not a registrant, (v) property/service previously relieved under s. 167.11(3), and (vi) non-capital IPP where A − B exceeds 10 percentage points, where A = extent (as a percentage of the supplier's total use) of the supplier's use of the property in commercial activities immediately before the qualifying supply and B = the recipient's corresponding extent immediately after (typed formula carries A − B floored at nil by section 125 with fraction-of-1 inputs `pctSupplier`, `pctRecipient`; the strict `> 10%` comparison is in prose).",
         conditions=[
             "joint election made under s. 167.11(2) in respect of a qualifying supply",
             "carve-outs where tax remains payable: (a)(i) service to be rendered by supplier, (a)(ii) service unless s. 167(1)(a) applies, (a)(iii) lease/licence, (a)(iv) non-registrant real property sale, (a)(v) repeat s. 167.11(3) relief, (a)(vi) non-capital IPP where A − B > 10 percentage points (A = supplier commercial-use percentage immediately before; B = recipient commercial-use percentage immediately after; fractions of 1 > 10/100)",
@@ -1497,7 +1497,7 @@ DATA = [
                  "relieves provincial HST on elected foreign bank branch transfers"),
         ],
         quote="For the purposes of this Part, if a supplier and a recipient make a joint election referred to in subsection (2) in respect of a qualifying supply made at any time, (a) no tax is payable in respect of a supply of any property or service made under the agreement for the qualifying supply other than",
-        formula=sub(var("pctSupplier"), var("pctRecipient")),
+        formula=excess(var("pctSupplier"), var("pctRecipient")),
         amounts=[("ipp_commercial_use_drop_threshold", 10, 100)],
         def_links=[
             "ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX",
@@ -1588,7 +1588,7 @@ DATA = [
     ),
     rule(
         "ETA-167.11-5", "167.11(5)", "167.11", "permission", "the recipient of a pre-November 17, 2005 elected qualifying supply",
-        "For the purposes of Part IX, net-tax adjustment for pre-November 17, 2005 elected qualifying supplies: where tax was paid despite s. 167.11(3) relief, that tax is deemed (except for s. 167.11(4) and despite s. 167.11(3)) to have been payable, and the recipient may deduct, in determining net tax for the reporting period in which the election is filed with the Minister, the total of all per-supply amounts determined by A − B, where A is the tax paid by the recipient despite s. 167.11(3) and B is the total of (a) input tax credits the recipient was entitled to claim, (b) other net-tax deductions (other than under s. 167.11(5)), and (c) rebates, refunds, remissions, or other recoveries (other than (a) and (b)). Note: no floor words appear in EN or FR; the typed formula carries one per-supply A − B term, and a negative term offsets positive terms in the total. 'Net tax' and 'input tax credit' live in eta-input-tax-credits (outside this block).",
+        "For the purposes of Part IX, net-tax adjustment for pre-November 17, 2005 elected qualifying supplies: where tax was paid despite s. 167.11(3) relief, that tax is deemed (except for s. 167.11(4) and despite s. 167.11(3)) to have been payable, and the recipient may deduct, in determining net tax for the reporting period in which the election is filed with the Minister, the total of all per-supply amounts determined by A − B (each per-supply formula floored at nil by section 125, absent \"positive or negative\" wording), where A is the tax paid by the recipient despite s. 167.11(3) and B is the total of (a) input tax credits the recipient was entitled to claim, (b) other net-tax deductions (other than under s. 167.11(5)), and (c) rebates, refunds, remissions, or other recoveries (other than (a) and (b)). 'Net tax' and 'input tax credit' live in eta-input-tax-credits (outside this block).",
         conditions=[
             "joint election under s. 167.11(2) for a qualifying supply made before November 17, 2005",
             "tax was paid by the recipient despite no tax being payable under s. 167.11(3)",
@@ -1604,7 +1604,7 @@ DATA = [
                  "enables retroactive net-tax recovery via sum of per-supply A − B"),
         ],
         quote="For the purposes of this Part, if a supplier and a recipient make a joint election referred to in subsection (2) in respect of a qualifying supply made before November 17, 2005 under an agreement for the qualifying supply and tax is paid by the recipient in respect of property or a service supplied under the agreement for the qualifying supply despite no tax being payable in respect of that supply as a result of subsection (3),",
-        formula=sub(var("taxPaid"), add(add(var("itcEntitled"), var("otherNetTaxDeductions")), var("otherRecoveries"))),
+        formula=excess(var("taxPaid"), add(add(var("itcEntitled"), var("otherNetTaxDeductions")), var("otherRecoveries"))),
         def_links=["ETA-123-SUPPLIER", "ETA-123-RECIPIENT", "ETA-167.11-1-QS", "ETA-167.11-2", "ETA-123-TAX", "ETA-123-AMOUNT", "ETA-123-MINISTER", "ETA-123-REPORTING-PERIOD", "ETA-123-PROPERTY", "ETA-123-SERVICE", "ETA-123-SUPPLY"],
     ),
     rule(
@@ -1943,11 +1943,11 @@ def payphoneTaxRaw (provRate consideration : Amount) : Amount :=
 def invoiceTax (totalRate totalConsideration : Amount) : Amount :=
   evalExpr [("totalRate", totalRate), ("totalConsideration", totalConsideration)] (ruleFormula rule_ETA_165_2_1)
 
-/-- Foreign bank branch IPP commercial-use drop `A - B` in fraction units (s. 167.11(3)(a)(vi)). -/
+/-- Foreign bank branch IPP commercial-use drop `max(0, A - B)` in fraction units (s. 167.11(3)(a)(vi), floored by s. 125). -/
 def afbIppUseDrop (pctSupplier pctRecipient : Amount) : Amount :=
   evalExpr [("pctSupplier", pctSupplier), ("pctRecipient", pctRecipient)] (ruleFormula rule_ETA_167_11_3A)
 
-/-- Pre-Nov 17, 2005 foreign bank branch per-supply net-tax deduction `A - (B1 + B2 + B3)` (s. 167.11(5)). -/
+/-- Pre-Nov 17, 2005 foreign bank branch per-supply net-tax deduction `max(0, A - (B1 + B2 + B3))` (s. 167.11(5), floored by s. 125). -/
 def afbNetTaxDeduct (taxPaid itcEntitled otherNetTaxDeductions otherRecoveries : Amount) : Amount :=
   evalExpr [
     ("taxPaid", taxPaid),
