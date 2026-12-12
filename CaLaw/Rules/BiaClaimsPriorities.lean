@@ -2227,9 +2227,9 @@ def rule_BIA_155_c : Rule :=
   { id := "BIA-155-c",
     provision := "155(c)",
     sectionLabel := "155",
-    kind := .exemption,
+    kind := .prohibition,
     actor := "the trustee",
-    statement := "In a summary administration: notice of the bankruptcy is not published in a local newspaper unless the trustee deems it expedient or the court orders it.",
+    statement := "In a summary administration: a notice of the bankruptcy must not be published in a local newspaper unless the trustee deems it expedient or the court orders it.",
     conditions := ["Summary administration", "The trustee does not deem publication expedient and the court has not ordered it"],
     overrides := [
       { kind := .exception, target := "102(4)", targetEncoded := true, words := "a notice of the bankruptcy shall not be published in a local newspaper", note := "Displaces the publication duty." },

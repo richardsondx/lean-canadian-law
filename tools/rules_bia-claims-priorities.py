@@ -1478,8 +1478,8 @@ DATA += [
       "not be required unless directed by the official receiver",
       [E("exception", "16(1)", "shall not be required unless directed by "
          "the official receiver", "Outside the block.")]),
-    R("BIA-155-c", "155(c)", "155", "exemption", "the trustee",
-      SUMM + "notice of the bankruptcy is not published in a local "
+    R("BIA-155-c", "155(c)", "155", "prohibition", "the trustee",
+      SUMM + "a notice of the bankruptcy must not be published in a local "
       "newspaper unless the trustee deems it expedient or the court orders "
       "it.",
       ["Summary administration",
