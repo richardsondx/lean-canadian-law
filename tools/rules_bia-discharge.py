@@ -1206,10 +1206,18 @@ DATA = [
       [],
       "An order of discharge does not release the bankrupt from"),
     R("BIA-178-1-a", "178(1)(a)", "178", "definition", "the Act",
-      "Not released: a fine, penalty, restitution order or similar order "
-      "imposed by a court for an offence, or a debt arising out of a "
-      "recognizance or bail.",
-      ["Imposed by a court in respect of an offence"],
+      "Not released: (1) a fine, penalty, restitution order or similar order "
+      "imposed by a court in respect of an offence (French omits 'in respect "
+      "of an offence': 'infligée ou rendue par un tribunal'), or (2) a debt "
+      "arising out of a recognizance or bail (French adds 'en matière pénale' "
+      "for limb 2).",
+      [
+          "For a fine, penalty, restitution order or other order similar in "
+          "nature: imposed by a court in respect of an offence (EN) / "
+          "infligée ou rendue par un tribunal (FR)",
+          "For a debt arising out of a recognizance or bail: in criminal or "
+          "penal matters ('en matière pénale' in the enacted French text)",
+      ],
       "any fine, penalty, restitution order or other order similar in nature "
       "to a fine, penalty or restitution order, imposed by a court in "
       "respect of an offence, or any debt arising out of a recognizance or "
