@@ -1119,11 +1119,16 @@ DATA += [
       [E("exception", "141", "until the claims of all other creditors of "
          "the borrower have been satisfied", "Postpones the loan behind "
          "rateable payment.")]),
-    R("BIA-140", "140", "140", "prohibition", "an officer or director",
-      "When a corporation is bankrupt, no officer or director has its "
-      "claim for wages, salary, commission or compensation preferred under "
-      "s. 136.",
-      ["The bankrupt is a corporation"],
+    R("BIA-140", "140", "140", "prohibition",
+      "an officer or director of the bankrupt corporation",
+      "When a corporation becomes bankrupt, no officer or director of it "
+      "has a claim preferred under s. 136 for wages, salary, commission or "
+      "compensation for work done or services rendered to the corporation in "
+      "any capacity.",
+      ["The bankrupt is a corporation",
+       "The claimant is an officer or director of that corporation",
+       "The claim is for wages, salary, commission or compensation for work "
+       "done or services rendered to the corporation in any capacity"],
       "no officer or director thereof is entitled to have his claim "
       "preferred as provided by section 136",
       [E("exception", "136(1)(d)", "no officer or director thereof is "

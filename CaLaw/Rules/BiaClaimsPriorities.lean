@@ -1681,9 +1681,9 @@ def rule_BIA_140 : Rule :=
     provision := "140",
     sectionLabel := "140",
     kind := .prohibition,
-    actor := "an officer or director",
-    statement := "When a corporation is bankrupt, no officer or director has its claim for wages, salary, commission or compensation preferred under s. 136.",
-    conditions := ["The bankrupt is a corporation"],
+    actor := "an officer or director of the bankrupt corporation",
+    statement := "When a corporation becomes bankrupt, no officer or director of it has a claim preferred under s. 136 for wages, salary, commission or compensation for work done or services rendered to the corporation in any capacity.",
+    conditions := ["The bankrupt is a corporation", "The claimant is an officer or director of that corporation", "The claim is for wages, salary, commission or compensation for work done or services rendered to the corporation in any capacity"],
     overrides := [
       { kind := .exception, target := "136(1)(d)", targetEncoded := true, words := "no officer or director thereof is entitled to have his claim preferred as provided by section 136", note := "Takes officers and directors out of the wage class." },
     ],
