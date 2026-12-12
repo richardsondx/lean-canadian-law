@@ -678,9 +678,10 @@ DATA = [
     ),
     rule(
         "OAS-12-2", "12(2)", "12", "definition", "the Act",
-        "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the adjustment-quarter Consumer Price Index ratio over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries the precomputed CPI ratio and mbiRounded carries monthly base income rounded down to a multiple of $2.",
+        "Subject to subsections 12(1.1) and 12(1.2), for any month in a payment quarter commencing after June 30, 2005, the supplement is the excess (floored at zero per French 'l’excédent sur') of the immediately preceding three-month period's maximum supplement multiplied by the ratio of the Consumer Price Index for the first adjustment quarter that relates to that payment quarter (numerator) to the Consumer Price Index for the second adjustment quarter that relates to that payment quarter (denominator) over $1 for each full $2 of monthly base income. Because Expr has no division-by-variable or floor-to-multiple-of-2 operator, cpiRatio carries that precomputed CPI ratio (first adjustment quarter CPI divided by second adjustment quarter CPI) and mbiRounded carries monthly base income rounded down to a multiple of $2.",
         conditions=[
             "month is in any payment quarter commencing after June 30, 2005",
+            "cpiRatio is the ratio of the Consumer Price Index for the first adjustment quarter to the Consumer Price Index for the second adjustment quarter relating to that payment quarter",
         ],
         overrides=[
             edge("subjectTo", "12(1.1)", "Subject to subsections (1.1) and (1.2)",
