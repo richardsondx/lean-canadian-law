@@ -259,7 +259,10 @@ floor phrases miss them. Instance: eight formula rules in
 `ITA-207.01-1-EFA-A` outer and inner `D(ii)`, and
 `ITA-207.01-1-TPIB`; finding #223), where `ITA-207.01-1-EFA-A`
 evaluated to `-8,000` at all-zero inputs in
-`tests/boundary/BoundaryRegisteredPlans.lean`. Check: audit all
+`tests/boundary/BoundaryRegisteredPlans.lean`; ten algebraic-formula
+rules in `ita-non-refundable-credits` (Finding #340, fixed in PR #341
+with Lean 4 counterexample proofs) and twelve `ss. 122.5(3.001)-(3.004)`
+rules in `ita-gst-credit` (Finding #342, fixed in PR #343). Check: audit all
 `Expr.sub` nodes in typed formulas against the Act's general nil
 floor section and verify at zero/small inputs in the boundary
 suite (`tools/boundary.py`).
@@ -319,7 +322,10 @@ weeks per prescribed rules when claimants cannot agree, when
 "Nombre maximal de semaines pouvant être partagées") only states
 the 26-week combined ceiling across `s. 23.1` and `s. 152.06`,
 and `s. 23.1(9)` ("Failure to agree" / "Absence d’entente") is
-the actual failure-to-agree division rule. Check: no mechanical
+the actual failure-to-agree division rule; and Canada Pension Plan
+`s. 2(1)` (`CPP-2-PENSIONABLEEMP` in `cpp-contributions`, Finding #311,
+fixed in PR #312), which cited `"section 6"` instead of `"subsection 6(1)"`
+for the definition of pensionable employment. Check: no mechanical
 form. Layer 0–2 checks verify verbatim `quote` and
 `overrides.words` substrings and encoded `overrides.target`
 resolution, not parenthetical subsection citations inside prose
@@ -547,3 +553,76 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+
+### 36. A statutory qualifier or date cutoff attached to the wrong antecedent
+
+A rule preserves the statutory words or date threshold but attaches them
+to the wrong noun phrase or event in the sentence, silently changing who
+or what the cutoff restricts. Instances: Canada Pension Plan `s. 56(5)`
+(`CPP-56-5` in `cpp-disability`, Finding #299, fixed in PR #300), which
+attached the `"after December 1977"` (`"postérieur à décembre 1977"`)
+cutoff to the child-rearing month rather than the month for which the
+benefit is payable; and Bankruptcy and Insolvency Act `s. 75` (`BIA-75`
+in `bia-property-exemptions`, Finding #328, fixed in PR #330), which
+stated `"before the instrument"` instead of `"prior to the registration
+of the instrument"` (`"avant l’enregistrement de l’instrument"`). Check:
+no mechanical form; the words appear in the rule, so substring and
+comparator checks pass. Second-reading checks must trace each temporal
+or qualifying modifier back to its grammatical antecedent in both
+English and French XML.
+
+### 37. A statutory scope, temporal, or ongoing-status qualifier dropped, misstated, or broadened in prose
+
+A rule simplifies or paraphrases statutory prose by omitting an
+ongoing-status verb, a tense pair, a boundary date, a tie-breaker
+(`"whichever is earlier"`), or an enumerated-list boundary, by
+misstating the referenced weighting or exception content, or by
+injecting an ungrounded term, silently altering the rule's reach.
+Instances: `CPP-46-2` (Finding #295, PR #296: misstated s. 46(2)
+weighting as pre-/post-division contributory months instead of
+disability-excluded months and s. 49 contributory months), `CPP-65-1`
+(Finding #297, PR #298: misdescribed ss. 65(2)–(3) provincial/municipal
+assistance and approved disability-program repayment exceptions as
+tax/overpayment recovery), `CPP-4.1E` (Finding #309, PR #310: narrowed
+Act-wide `"under this Act"`), `CPP-13-1B` (Finding #307, PR #308: added
+ungrounded `"or dying"`), `CPP-17B`/`17.1B`/`19B` (Finding #357, PR
+#358: dropped `"whichever is earlier"` and paragraph `13(1)(c)`
+citation), `CPP-6-2` (Finding #359, PR #360: compressed `"no cash
+remuneration is paid"`), `BIA-69.3-2-b` (Finding #313, PR #314: dropped
+ongoing `"is in arrears"` / `"continues to be in default"`), `BIA-81.6-1`
+(Finding #315, PR #316: compressed `"participated or participates"` to
+present tense), `BIA-84.1-3` (Finding #317, PR #326: dropped `"on or
+after the date of the bankruptcy"`), `BIA-95-2` (Finding #361, PR #362:
+broadened five enumerated acts to include provision of services), and
+`ITA-207.01-1-ADV` (Finding #301, PR #302: omitted `"(determined without
+reference to paragraph 82(1)(b))"`). Check: no complete mechanical form;
+second-reading and cross-family bilingual checks compare every temporal
+phrase, verb tense pair, tie-breaker, cross-referenced mechanism, and
+enumerated list item word-for-word against both English and French XML.
+
+### 38. Silent single-language encoding of a scope, direction, or date bilingual divergence
+
+Distinct from Pattern 24 (disjoint categories with no shared meaning),
+the English and French texts share a common core but diverge on scope
+(e.g., `"spouse"` vs `"époux ou conjoint de fait"`), direction or
+comparator (e.g., `"to"` vs `"from"` or opposite distance endpoints),
+or an explicit date cutoff present in only one language, yet the rule
+silently encodes one language without flagging the divergence.
+Instances: `ITA-54.1-2` (Finding #305, PR #306: EN/FR 40-kilometre
+distance comparison), `ITA-146.6-12` (Finding #303, PR #304: EN/FR
+trigger and `"rentier"` divergence), `ITA-146-5.21` (Finding #348, PR
+#349: FR `"après le 8 octobre 1986"` cutoff absent from EN),
+`ITA-146.1-7.2-EA` (Finding #350, PR #351: opposite-direction
+substituted-RESP rule), `ITA-146-1-RI` (Finding #353, PR #354: EN
+`"spouse"` vs FR `"époux ou conjoint de fait"`), and `ITA-146.3-5.4-A`/
+`-B` (Finding #355, PR #356: EN `"spouse"` vs FR `"époux ou conjoint de
+fait"`). Check: Step 7 of `docs/lawyer-agent.md` specifies the bilingual
+comparison and escalation pass against both EN and FR XML. As illustrated
+by these fixes, keep editorial *R. v. Daoust* divergence notes in
+`statement` while keeping `conditions` focused on statutory prerequisites
+(noting that a substantive statutory prerequisite uncovered during the
+bilingual pass can still belong in `conditions`). Before flagging a
+cross-reference paragraph-letter mismatch (`EN (e)` vs `FR c)`), inspect
+the target provision itself in both languages to verify whether French
+folded earlier paragraphs into the chapeau rather than citing a
+different rule (cf. closed Finding #346).
