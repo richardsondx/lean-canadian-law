@@ -15,7 +15,24 @@
   "quote": "Every one commits bigamy who (a) in Canada, (i) being married, goes through a form of marriage with another person",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "inCanada"
+      },
+      {
+       "hasFact": "isMarried"
+      }
+     ]
+    },
+    {
+     "hasFact": "goesThroughFormOfMarriageWithAnotherPerson"
+    }
+   ]
+  }
  },
  {
   "id": "CC-290-1-a-ii",
@@ -33,7 +50,24 @@
   "quote": "(ii) knowing that another person is married, goes through a form of marriage with that person",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "inCanada"
+      },
+      {
+       "hasFact": "knowsOtherPersonIsMarried"
+      }
+     ]
+    },
+    {
+     "hasFact": "goesThroughFormOfMarriageWithThatPerson"
+    }
+   ]
+  }
  },
  {
   "id": "CC-290-1-a-iii",
@@ -50,7 +84,24 @@
   "quote": "(iii) on the same day or simultaneously, goes through a form of marriage with more than one person",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "inCanada"
+      },
+      {
+       "hasFact": "sameDayOrSimultaneously"
+      }
+     ]
+    },
+    {
+     "hasFact": "goesThroughFormOfMarriageWithMoreThanOnePerson"
+    }
+   ]
+  }
  },
  {
   "id": "CC-290-1-b",
@@ -72,7 +123,24 @@
    "CC-290-1-a-i",
    "CC-290-1-a-ii",
    "CC-290-1-a-iii"
-  ]
+  ],
+  "ccCmCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "canadianCitizenResidentInCanada"
+      },
+      {
+       "hasFact": "leavesCanadaWithIntentUnder290_1a"
+      }
+     ]
+    },
+    {
+     "hasFact": "pursuantToIntentDoesActOutsideCanada"
+    }
+   ]
+  }
  },
  {
   "id": "CC-290-2-a",
@@ -122,7 +190,10 @@
    "CC-290-1-a-ii",
    "CC-290-1-a-iii",
    "CC-290-1-b"
-  ]
+  ],
+  "ccCmCond": {
+   "hasFact": "believesSpouseDeadInGoodFaithOnReasonableGrounds"
+  }
  },
  {
   "id": "CC-290-2-b",
@@ -173,7 +244,26 @@
    "CC-290-1-a-ii",
    "CC-290-1-a-iii",
    "CC-290-1-b"
-  ]
+  ],
+  "ccCmCond": {
+   "and": [
+    {
+     "and": [
+      {
+       "hasFact": "spouseContinuouslyAbsent"
+      },
+      {
+       "spouseAbsenceYearsAtLeast": 7
+      }
+     ]
+    },
+    {
+     "not": {
+      "hasFact": "knewSpouseAliveDuringAbsence"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-290-2-c",
@@ -223,7 +313,10 @@
    "CC-290-1-a-ii",
    "CC-290-1-a-iii",
    "CC-290-1-b"
-  ]
+  ],
+  "ccCmCond": {
+   "hasFact": "divorcedFromBondOfFirstMarriage"
+  }
  },
  {
   "id": "CC-290-2-d",
@@ -273,7 +366,10 @@
    "CC-290-1-a-ii",
    "CC-290-1-a-iii",
    "CC-290-1-b"
-  ]
+  ],
+  "ccCmCond": {
+   "hasFact": "formerMarriageDeclaredVoidByCompetentCourt"
+  }
  },
  {
   "id": "CC-290-3",
@@ -292,7 +388,8 @@
    "CC-290-1-a-ii",
    "CC-290-1-a-iii",
    "CC-290-1-b"
-  ]
+  ],
+  "ccCmCond": null
  },
  {
   "id": "CC-290-4",
@@ -316,7 +413,12 @@
   "quote": "Every marriage or form of marriage shall, for the purpose of this section, be deemed to be valid unless the accused establishes that it was invalid.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "not": {
+    "hasFact": "accusedEstablishesMarriageInvalid"
+   }
+  }
  },
  {
   "id": "CC-290-5",
@@ -335,7 +437,8 @@
    "CC-290-1-a-ii",
    "CC-290-1-a-iii",
    "CC-290-1-b"
-  ]
+  ],
+  "ccCmCond": null
  },
  {
   "id": "CC-291-1",
@@ -354,7 +457,8 @@
    "CC-290-1-a-ii",
    "CC-290-1-a-iii",
    "CC-290-1-b"
-  ]
+  ],
+  "ccCmCond": null
  },
  {
   "id": "CC-291-2",
@@ -370,7 +474,10 @@
   "quote": "For the purposes of this section, a certificate of marriage issued under the authority of law is evidence of the marriage or form of marriage to which it relates without proof of the signature or official character of the person by whom it purports to be signed.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "hasFact": "certificateIssuedUnderAuthorityOfLaw"
+  }
  },
  {
   "id": "CC-292-1",
@@ -386,7 +493,10 @@
   "quote": "Every person who procures or knowingly aids in procuring a feigned marriage between themselves and another person is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "hasFact": "procuresOrKnowinglyAidsFeignedMarriage"
+  }
  },
  {
   "id": "CC-292-2",
@@ -403,7 +513,19 @@
   "quote": "No person shall be convicted of an offence under this section on the evidence of only one witness unless the evidence of that witness is corroborated in a material particular by evidence that implicates the accused.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "hasFact": "convictionRestsOnOnlyOneWitness"
+    },
+    {
+     "not": {
+      "hasFact": "witnessEvidenceCorroboratedImplicatingAccused"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-293-1-a",
@@ -419,7 +541,10 @@
   "quote": "(a) practises or enters into or in any manner agrees or consents to practise or enter into any form of polygamy or any kind of conjugal union with more than one person at the same time, whether or not it is by law recognized as a binding form of marriage",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "hasFact": "practisesOrEntersPolygamyOrConjugalUnionWithMoreThanOneAtSameTime"
+  }
  },
  {
   "id": "CC-293-1-b",
@@ -436,7 +561,17 @@
   "quote": "(b) celebrates, assists or is a party to a rite, ceremony, contract or consent that purports to sanction a relationship mentioned in paragraph (a).",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "hasFact": "celebratesAssistsOrPartyToRiteCeremonyContractOrConsent"
+    },
+    {
+     "hasFact": "ritePurportsToSanction293_1aRelationship"
+    }
+   ]
+  }
  },
  {
   "id": "CC-293-2-EVID",
@@ -450,7 +585,8 @@
   "quote": "Where an accused is charged with an offence under this section, no averment or proof of the method by which the alleged relationship was entered into, agreed to or consented to is necessary in the indictment or on the trial of the accused, nor is it necessary on the trial to prove that the persons who are alleged to have entered into the relationship had or intended to have sexual intercourse.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": null
  },
  {
   "id": "CC-293.1",
@@ -467,7 +603,17 @@
   "quote": "Every person who celebrates, aids or participates in a marriage rite or ceremony knowing that one of the persons being married is marrying against their will is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "hasFact": "celebratesAidsOrParticipatesInMarriageRiteOrCeremony"
+    },
+    {
+     "hasFact": "knowsPersonMarryingAgainstTheirWill"
+    }
+   ]
+  }
  },
  {
   "id": "CC-293.2",
@@ -484,7 +630,17 @@
   "quote": "Every person who celebrates, aids or participates in a marriage rite or ceremony knowing that one of the persons being married is under the age of 16 years is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "hasFact": "celebratesAidsOrParticipatesInMarriageRiteOrCeremony"
+    },
+    {
+     "personAgeBelow": 16
+    }
+   ]
+  }
  },
  {
   "id": "CC-294-a",
@@ -501,7 +657,19 @@
   "quote": "(a) solemnizes or pretends to solemnize a marriage without lawful authority",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "hasFact": "solemnizesOrPretendsToSolemnizeMarriage"
+    },
+    {
+     "not": {
+      "hasFact": "hasLawfulAuthorityToSolemnize"
+     }
+    }
+   ]
+  }
  },
  {
   "id": "CC-294-b",
@@ -518,7 +686,17 @@
   "quote": "(b) procures a person to solemnize a marriage knowing that he is not lawfully authorized to solemnize the marriage.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "hasFact": "procuresPersonToSolemnizeMarriage"
+    },
+    {
+     "hasFact": "knowsSolemnizerNotLawfullyAuthorized"
+    }
+   ]
+  }
  },
  {
   "id": "CC-295",
@@ -535,6 +713,16 @@
   "quote": "Every person who, being lawfully authorized to solemnize marriage, knowingly solemnizes a marriage in contravention of federal law or the laws of the province in which the marriage is solemnized is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than two years; or (b) an offence punishable on summary conviction.",
   "formula": null,
   "amounts": [],
-  "defLinks": []
+  "defLinks": [],
+  "ccCmCond": {
+   "and": [
+    {
+     "hasFact": "isLawfullyAuthorizedToSolemnizeMarriage"
+    },
+    {
+     "hasFact": "knowinglySolemnizesInContraventionOfLaw"
+    }
+   ]
+  }
  }
 ]

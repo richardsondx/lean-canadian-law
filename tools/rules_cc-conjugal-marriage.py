@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Drafter: Anthropic Claude (Claude Code, Opus 5.5)
-# Reader: Anthropic Claude (fresh same-family second reading; same
-# family as the drafter, so the reading stands as a second reading
-# and earns no cross-family credit)
+# Drafter: Anthropic Claude, Muse Spark
+# Reader: Anthropic Claude, Muse Spark (fresh same-family second
+# reading; same family as the drafter, so the reading stands as a
+# second reading and earns no cross-family credit)
 """Rules block cc-conjugal-marriage: Criminal Code (C-46), Part VIII,
 ss. 287 to 295: bigamy, its matters of defence and evidence rules
 (s. 290), its punishment and the certificate of marriage (s. 291),
@@ -669,6 +669,216 @@ GOLDEN = [
     ),
 ]
 
+CCCM_FACTS = {
+    "inCanada",
+    "isMarried",
+    "goesThroughFormOfMarriageWithAnotherPerson",
+    "knowsOtherPersonIsMarried",
+    "goesThroughFormOfMarriageWithThatPerson",
+    "sameDayOrSimultaneously",
+    "goesThroughFormOfMarriageWithMoreThanOnePerson",
+    "canadianCitizenResidentInCanada",
+    "leavesCanadaWithIntentUnder290_1a",
+    "pursuantToIntentDoesActOutsideCanada",
+    "believesSpouseDeadInGoodFaithOnReasonableGrounds",
+    "spouseContinuouslyAbsent",
+    "knewSpouseAliveDuringAbsence",
+    "divorcedFromBondOfFirstMarriage",
+    "formerMarriageDeclaredVoidByCompetentCourt",
+    "accusedEstablishesMarriageInvalid",
+    "certificateIssuedUnderAuthorityOfLaw",
+    "procuresOrKnowinglyAidsFeignedMarriage",
+    "convictionRestsOnOnlyOneWitness",
+    "witnessEvidenceCorroboratedImplicatingAccused",
+    "practisesOrEntersPolygamyOrConjugalUnionWithMoreThanOneAtSameTime",
+    "celebratesAssistsOrPartyToRiteCeremonyContractOrConsent",
+    "ritePurportsToSanction293_1aRelationship",
+    "celebratesAidsOrParticipatesInMarriageRiteOrCeremony",
+    "knowsPersonMarryingAgainstTheirWill",
+    "solemnizesOrPretendsToSolemnizeMarriage",
+    "hasLawfulAuthorityToSolemnize",
+    "procuresPersonToSolemnizeMarriage",
+    "knowsSolemnizerNotLawfullyAuthorized",
+    "isLawfullyAuthorizedToSolemnizeMarriage",
+    "knowinglySolemnizesInContraventionOfLaw",
+}
+
+
+def cf(x):
+    return {"hasFact": x}
+
+
+def cand(a, b):
+    return {"and": [a, b]}
+
+
+def cor(a, b):
+    return {"or": [a, b]}
+
+
+def cnot(a):
+    return {"not": a}
+
+
+def call(*xs):
+    res = xs[0]
+    for x in xs[1:]:
+        res = cand(res, x)
+    return res
+
+
+# Stage 4a typed CcCmCond predicates for all 19 conditional rules
+# (34 prose condition entries, 0 string atoms). Lift claim #1048.
+CCCM_CONDS = {
+    "CC-290-1-a-i": call(
+        cf("inCanada"), cf("isMarried"),
+        cf("goesThroughFormOfMarriageWithAnotherPerson"),
+    ),
+    "CC-290-1-a-ii": call(
+        cf("inCanada"), cf("knowsOtherPersonIsMarried"),
+        cf("goesThroughFormOfMarriageWithThatPerson"),
+    ),
+    "CC-290-1-a-iii": call(
+        cf("inCanada"), cf("sameDayOrSimultaneously"),
+        cf("goesThroughFormOfMarriageWithMoreThanOnePerson"),
+    ),
+    "CC-290-1-b": call(
+        cf("canadianCitizenResidentInCanada"),
+        cf("leavesCanadaWithIntentUnder290_1a"),
+        cf("pursuantToIntentDoesActOutsideCanada"),
+    ),
+    "CC-290-2-a": cf("believesSpouseDeadInGoodFaithOnReasonableGrounds"),
+    "CC-290-2-b": call(
+        cf("spouseContinuouslyAbsent"),
+        {"spouseAbsenceYearsAtLeast": 7},
+        cnot(cf("knewSpouseAliveDuringAbsence")),
+    ),
+    "CC-290-2-c": cf("divorcedFromBondOfFirstMarriage"),
+    "CC-290-2-d": cf("formerMarriageDeclaredVoidByCompetentCourt"),
+    "CC-290-4": cnot(cf("accusedEstablishesMarriageInvalid")),
+    "CC-291-2": cf("certificateIssuedUnderAuthorityOfLaw"),
+    "CC-292-1": cf("procuresOrKnowinglyAidsFeignedMarriage"),
+    "CC-292-2": cand(
+        cf("convictionRestsOnOnlyOneWitness"),
+        cnot(cf("witnessEvidenceCorroboratedImplicatingAccused")),
+    ),
+    "CC-293-1-a": cf(
+        "practisesOrEntersPolygamyOrConjugalUnionWithMoreThanOneAtSameTime"
+    ),
+    "CC-293-1-b": cand(
+        cf("celebratesAssistsOrPartyToRiteCeremonyContractOrConsent"),
+        cf("ritePurportsToSanction293_1aRelationship"),
+    ),
+    "CC-293.1": cand(
+        cf("celebratesAidsOrParticipatesInMarriageRiteOrCeremony"),
+        cf("knowsPersonMarryingAgainstTheirWill"),
+    ),
+    "CC-293.2": cand(
+        cf("celebratesAidsOrParticipatesInMarriageRiteOrCeremony"),
+        {"personAgeBelow": 16},
+    ),
+    "CC-294-a": cand(
+        cf("solemnizesOrPretendsToSolemnizeMarriage"),
+        cnot(cf("hasLawfulAuthorityToSolemnize")),
+    ),
+    "CC-294-b": cand(
+        cf("procuresPersonToSolemnizeMarriage"),
+        cf("knowsSolemnizerNotLawfullyAuthorized"),
+    ),
+    "CC-295": cand(
+        cf("isLawfullyAuthorizedToSolemnizeMarriage"),
+        cf("knowinglySolemnizesInContraventionOfLaw"),
+    ),
+}
+
+COND_CASES = [
+    # s. 290(1)(a)(i)-(iii), (b) bigamy branches
+    ("cond_cccm_290_1_a_i_true", "evalRuleCcCmCond rule_CC_290_1_a_i { facts := [.inCanada, .isMarried, .goesThroughFormOfMarriageWithAnotherPerson] } = true"),
+    ("cond_cccm_290_1_a_i_not_married_false", "evalRuleCcCmCond rule_CC_290_1_a_i { facts := [.inCanada, .goesThroughFormOfMarriageWithAnotherPerson] } = false"),
+    ("cond_cccm_290_1_a_ii_true", "evalRuleCcCmCond rule_CC_290_1_a_ii { facts := [.inCanada, .knowsOtherPersonIsMarried, .goesThroughFormOfMarriageWithThatPerson] } = true"),
+    ("cond_cccm_290_1_a_ii_no_knowledge_false", "evalRuleCcCmCond rule_CC_290_1_a_ii { facts := [.inCanada, .goesThroughFormOfMarriageWithThatPerson] } = false"),
+    ("cond_cccm_290_1_a_iii_true", "evalRuleCcCmCond rule_CC_290_1_a_iii { facts := [.inCanada, .sameDayOrSimultaneously, .goesThroughFormOfMarriageWithMoreThanOnePerson] } = true"),
+    ("cond_cccm_290_1_a_iii_not_same_day_false", "evalRuleCcCmCond rule_CC_290_1_a_iii { facts := [.inCanada, .goesThroughFormOfMarriageWithMoreThanOnePerson] } = false"),
+    ("cond_cccm_290_1_b_true", "evalRuleCcCmCond rule_CC_290_1_b { facts := [.canadianCitizenResidentInCanada, .leavesCanadaWithIntentUnder290_1a, .pursuantToIntentDoesActOutsideCanada] } = true"),
+    ("cond_cccm_290_1_b_no_intent_false", "evalRuleCcCmCond rule_CC_290_1_b { facts := [.canadianCitizenResidentInCanada, .pursuantToIntentDoesActOutsideCanada] } = false"),
+    # s. 290(2)(a)-(d) defences
+    ("cond_cccm_290_2_a_true", "evalRuleCcCmCond rule_CC_290_2_a { facts := [.believesSpouseDeadInGoodFaithOnReasonableGrounds] } = true"),
+    ("cond_cccm_290_2_a_false", "evalRuleCcCmCond rule_CC_290_2_a {} = false"),
+    ("cond_cccm_290_2_b_years7_true", "evalRuleCcCmCond rule_CC_290_2_b { spouseAbsenceYears := 7, facts := [.spouseContinuouslyAbsent] } = true"),
+    ("cond_cccm_290_2_b_years8_true", "evalRuleCcCmCond rule_CC_290_2_b { spouseAbsenceYears := 8, facts := [.spouseContinuouslyAbsent] } = true"),
+    ("cond_cccm_290_2_b_years6_false", "evalRuleCcCmCond rule_CC_290_2_b { spouseAbsenceYears := 6, facts := [.spouseContinuouslyAbsent] } = false"),
+    ("cond_cccm_290_2_b_knew_alive_false", "evalRuleCcCmCond rule_CC_290_2_b { spouseAbsenceYears := 7, facts := [.spouseContinuouslyAbsent, .knewSpouseAliveDuringAbsence] } = false"),
+    ("cond_cccm_290_2_c_true", "evalRuleCcCmCond rule_CC_290_2_c { facts := [.divorcedFromBondOfFirstMarriage] } = true"),
+    ("cond_cccm_290_2_c_false", "evalRuleCcCmCond rule_CC_290_2_c {} = false"),
+    ("cond_cccm_290_2_d_true", "evalRuleCcCmCond rule_CC_290_2_d { facts := [.formerMarriageDeclaredVoidByCompetentCourt] } = true"),
+    ("cond_cccm_290_2_d_false", "evalRuleCcCmCond rule_CC_290_2_d {} = false"),
+    # s. 290(4) deemed validity, s. 291(2) certificate
+    ("cond_cccm_290_4_not_established_true", "evalRuleCcCmCond rule_CC_290_4 {} = true"),
+    ("cond_cccm_290_4_established_false", "evalRuleCcCmCond rule_CC_290_4 { facts := [.accusedEstablishesMarriageInvalid] } = false"),
+    ("cond_cccm_291_2_true", "evalRuleCcCmCond rule_CC_291_2 { facts := [.certificateIssuedUnderAuthorityOfLaw] } = true"),
+    ("cond_cccm_291_2_false", "evalRuleCcCmCond rule_CC_291_2 {} = false"),
+    # s. 292 feigned marriage and corroboration
+    ("cond_cccm_292_1_true", "evalRuleCcCmCond rule_CC_292_1 { facts := [.procuresOrKnowinglyAidsFeignedMarriage] } = true"),
+    ("cond_cccm_292_1_false", "evalRuleCcCmCond rule_CC_292_1 {} = false"),
+    ("cond_cccm_292_2_one_witness_uncorroborated_true", "evalRuleCcCmCond rule_CC_292_2 { facts := [.convictionRestsOnOnlyOneWitness] } = true"),
+    ("cond_cccm_292_2_corroborated_false", "evalRuleCcCmCond rule_CC_292_2 { facts := [.convictionRestsOnOnlyOneWitness, .witnessEvidenceCorroboratedImplicatingAccused] } = false"),
+    ("cond_cccm_292_2_not_one_witness_false", "evalRuleCcCmCond rule_CC_292_2 {} = false"),
+    # s. 293 polygamy
+    ("cond_cccm_293_1_a_true", "evalRuleCcCmCond rule_CC_293_1_a { facts := [.practisesOrEntersPolygamyOrConjugalUnionWithMoreThanOneAtSameTime] } = true"),
+    ("cond_cccm_293_1_a_false", "evalRuleCcCmCond rule_CC_293_1_a {} = false"),
+    ("cond_cccm_293_1_b_true", "evalRuleCcCmCond rule_CC_293_1_b { facts := [.celebratesAssistsOrPartyToRiteCeremonyContractOrConsent, .ritePurportsToSanction293_1aRelationship] } = true"),
+    ("cond_cccm_293_1_b_no_sanction_false", "evalRuleCcCmCond rule_CC_293_1_b { facts := [.celebratesAssistsOrPartyToRiteCeremonyContractOrConsent] } = false"),
+    # s. 293.1 forced marriage, s. 293.2 under-16 marriage (age boundary)
+    ("cond_cccm_293_1_forced_true", "evalRuleCcCmCond rule_CC_293_1 { facts := [.celebratesAidsOrParticipatesInMarriageRiteOrCeremony, .knowsPersonMarryingAgainstTheirWill] } = true"),
+    ("cond_cccm_293_1_no_knowledge_false", "evalRuleCcCmCond rule_CC_293_1 { facts := [.celebratesAidsOrParticipatesInMarriageRiteOrCeremony] } = false"),
+    ("cond_cccm_293_2_age15_true", "evalRuleCcCmCond rule_CC_293_2 { personAgeYears := 15, facts := [.celebratesAidsOrParticipatesInMarriageRiteOrCeremony] } = true"),
+    ("cond_cccm_293_2_age16_false", "evalRuleCcCmCond rule_CC_293_2 { personAgeYears := 16, facts := [.celebratesAidsOrParticipatesInMarriageRiteOrCeremony] } = false"),
+    ("cond_cccm_293_2_age15_no_rite_false", "evalRuleCcCmCond rule_CC_293_2 { personAgeYears := 15 } = false"),
+    # s. 294 pretending to solemnize, s. 295 marriage contrary to law
+    ("cond_cccm_294_a_true", "evalRuleCcCmCond rule_CC_294_a { facts := [.solemnizesOrPretendsToSolemnizeMarriage] } = true"),
+    ("cond_cccm_294_a_authorized_false", "evalRuleCcCmCond rule_CC_294_a { facts := [.solemnizesOrPretendsToSolemnizeMarriage, .hasLawfulAuthorityToSolemnize] } = false"),
+    ("cond_cccm_294_b_true", "evalRuleCcCmCond rule_CC_294_b { facts := [.procuresPersonToSolemnizeMarriage, .knowsSolemnizerNotLawfullyAuthorized] } = true"),
+    ("cond_cccm_294_b_no_knowledge_false", "evalRuleCcCmCond rule_CC_294_b { facts := [.procuresPersonToSolemnizeMarriage] } = false"),
+    ("cond_cccm_295_true", "evalRuleCcCmCond rule_CC_295 { facts := [.isLawfullyAuthorizedToSolemnizeMarriage, .knowinglySolemnizesInContraventionOfLaw] } = true"),
+    ("cond_cccm_295_no_contravention_false", "evalRuleCcCmCond rule_CC_295 { facts := [.isLawfullyAuthorizedToSolemnizeMarriage] } = false"),
+]
+
+
+def render_cccm_cond(c):
+    (k, v), = c.items()
+    if k == "hasFact":
+        return f"CcCmCond.hasFact .{v}"
+    if k in ("personAgeBelow", "spouseAbsenceYearsAtLeast"):
+        return f"CcCmCond.{k} {v}"
+    if k == "not":
+        return f"CcCmCond.not ({render_cccm_cond(v)})"
+    a, b = v
+    return f"CcCmCond.{k} ({render_cccm_cond(a)}) ({render_cccm_cond(b)})"
+
+
+def check_cccm_cond(c, rid, failures):
+    if not isinstance(c, dict) or len(c) != 1:
+        failures.append(f"{rid}: malformed ccCmCond node {c!r}")
+        return
+    (k, v), = c.items()
+    if k == "hasFact":
+        if v not in CCCM_FACTS:
+            failures.append(f"{rid}: unknown CcCmFact {v!r}")
+    elif k in ("personAgeBelow", "spouseAbsenceYearsAtLeast"):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            failures.append(f"{rid}: bad numeric bound for {k}: {v!r}")
+    elif k == "not":
+        check_cccm_cond(v, rid, failures)
+    elif k in ("and", "or"):
+        if not isinstance(v, list) or len(v) != 2:
+            failures.append(f"{rid}: malformed {k} {v!r}")
+            return
+        check_cccm_cond(v[0], rid, failures)
+        check_cccm_cond(v[1], rid, failures)
+    else:
+        failures.append(f"{rid}: unknown ccCmCond node {k!r}")
+
+
 
 def strip_tags(s):
     s = re.sub(r"<[^>]+>", " ", s)
@@ -755,7 +965,13 @@ def render(rules, labels, definition_ids, path):
         lines.append("    formula := none,")
         lines.append("    amounts := [],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if r.get("ccCmCond") is not None:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(
+                f"    ccCmCond := some ({render_cccm_cond(r['ccCmCond'])}) }}"
+            )
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -786,6 +1002,13 @@ def render(rules, labels, definition_ids, path):
         )
     lines.append("")
     for name, stmt in GOLDEN:
+        lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.append(
+        "theorem all_conditional_rules_lifted : "
+        "rules.all (fun r => r.conditions.isEmpty || r.ccCmCond.isSome) = true := by decide"
+    )
+    for name, stmt in COND_CASES:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     lines.append("end CaLaw.Rules.ConjugalMarriage")
@@ -847,6 +1070,14 @@ def main():
                     f"{r['id']}: defLink {link} is not an encoded "
                     f"definition rule"
                 )
+        cc = CCCM_CONDS.get(r["id"])
+        r["ccCmCond"] = cc
+        if cc is not None:
+            check_cccm_cond(cc, r["id"], failures)
+        elif r["conditions"]:
+            failures.append(
+                f"{r['id']}: conditional rule missing ccCmCond"
+            )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
@@ -861,6 +1092,8 @@ def main():
         f"{total_edges} override edges ({encoded_edges} encoded, "
         f"{unencoded_edges} unencoded), "
         f"{sum(len(r['defLinks']) for r in rules)} definition links, "
+        f"{sum(1 for r in rules if r.get('ccCmCond') is not None)} lifted conditions "
+        f"({len(COND_CASES)} cond cases + coverage theorem), "
         f"rendered ConjugalMarriage.lean"
     )
     if failures:
@@ -869,7 +1102,7 @@ def main():
             print(" -", x)
         sys.exit(1)
     print(
-        "all quote, override-words, section, and defLink checks pass"
+        "all quote, override-words, section, defLink, and ccCmCond checks pass"
     )
 
 

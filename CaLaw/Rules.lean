@@ -7800,6 +7800,75 @@ def evalCcDnCond (c : CcDnCase) : CcDnCond → Bool
   | .or a b => evalCcDnCond c a || evalCcDnCond c b
   | .not a => !evalCcDnCond c a
 
+/-- Atomic statutory facts for `cc-conjugal-marriage` (Criminal Code,
+    `C-46`, Part VIII ss. 287-295). Zero string atoms: the under-16 age
+    line and the seven-year spouse-absence line live on `CcCmCase`. -/
+inductive CcCmFact where
+  | inCanada
+  | isMarried
+  | goesThroughFormOfMarriageWithAnotherPerson
+  | knowsOtherPersonIsMarried
+  | goesThroughFormOfMarriageWithThatPerson
+  | sameDayOrSimultaneously
+  | goesThroughFormOfMarriageWithMoreThanOnePerson
+  | canadianCitizenResidentInCanada
+  | leavesCanadaWithIntentUnder290_1a
+  | pursuantToIntentDoesActOutsideCanada
+  | believesSpouseDeadInGoodFaithOnReasonableGrounds
+  | spouseContinuouslyAbsent
+  | knewSpouseAliveDuringAbsence
+  | divorcedFromBondOfFirstMarriage
+  | formerMarriageDeclaredVoidByCompetentCourt
+  | accusedEstablishesMarriageInvalid
+  | certificateIssuedUnderAuthorityOfLaw
+  | procuresOrKnowinglyAidsFeignedMarriage
+  | convictionRestsOnOnlyOneWitness
+  | witnessEvidenceCorroboratedImplicatingAccused
+  | practisesOrEntersPolygamyOrConjugalUnionWithMoreThanOneAtSameTime
+  | celebratesAssistsOrPartyToRiteCeremonyContractOrConsent
+  | ritePurportsToSanction293_1aRelationship
+  | celebratesAidsOrParticipatesInMarriageRiteOrCeremony
+  | knowsPersonMarryingAgainstTheirWill
+  | solemnizesOrPretendsToSolemnizeMarriage
+  | hasLawfulAuthorityToSolemnize
+  | procuresPersonToSolemnizeMarriage
+  | knowsSolemnizerNotLawfullyAuthorized
+  | isLawfullyAuthorizedToSolemnizeMarriage
+  | knowinglySolemnizesInContraventionOfLaw
+  deriving DecidableEq, Repr
+
+/-- Typed case record for evaluating Criminal Code (`C-46`) Part VIII
+    `cc-conjugal-marriage` conditions (ss. 287-295). -/
+structure CcCmCase where
+  personAgeYears : Nat := 0
+  spouseAbsenceYears : Nat := 0
+  facts : List CcCmFact := []
+  deriving DecidableEq, Repr
+
+/-- Whether an atomic `cc-conjugal-marriage` fact holds for a case. -/
+def ccCmFactHolds (c : CcCmCase) (f : CcCmFact) : Bool :=
+  c.facts.contains f
+
+/-- Typed condition language for `cc-conjugal-marriage` (C-46, ss. 287-295).
+    Zero string atoms. -/
+inductive CcCmCond where
+  | hasFact : CcCmFact → CcCmCond
+  | personAgeBelow : Nat → CcCmCond
+  | spouseAbsenceYearsAtLeast : Nat → CcCmCond
+  | and : CcCmCond → CcCmCond → CcCmCond
+  | or : CcCmCond → CcCmCond → CcCmCond
+  | not : CcCmCond → CcCmCond
+  deriving DecidableEq, Repr
+
+/-- Evaluate a typed `cc-conjugal-marriage` condition against a `CcCmCase`. -/
+def evalCcCmCond (c : CcCmCase) : CcCmCond → Bool
+  | .hasFact f => ccCmFactHolds c f
+  | .personAgeBelow n => c.personAgeYears < n
+  | .spouseAbsenceYearsAtLeast n => n ≤ c.spouseAbsenceYears
+  | .and a b => evalCcCmCond c a && evalCcCmCond c b
+  | .or a b => evalCcCmCond c a || evalCcCmCond c b
+  | .not a => !evalCcCmCond c a
+
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
     its section label in the structural layer (for example
@@ -7902,6 +7971,7 @@ structure Rule where
   csfaLaCond : Option CsfaLaCond := none
   cppSdpCond : Option CppSdpCond := none
   ccDnCond : Option CcDnCond := none
+  ccCmCond : Option CcCmCond := none
   deriving DecidableEq, Repr
 
 /-- Evaluate a rule's typed `ogrCond` against an `OgrCase`; returns `false`
@@ -8080,6 +8150,13 @@ def evalRuleCppSdpCond (r : Rule) (c : CppSdpCase) : Bool :=
 def evalRuleCcDnCond (r : Rule) (c : CcDnCase) : Bool :=
   match r.ccDnCond with
   | some k => evalCcDnCond c k
+  | none => false
+
+/-- Evaluate a rule's typed `ccCmCond` against a `CcCmCase`; returns `false`
+    when the rule has no lifted `ccCmCond`. -/
+def evalRuleCcCmCond (r : Rule) (c : CcCmCase) : Bool :=
+  match r.ccCmCond with
+  | some k => evalCcCmCond c k
   | none => false
 
 end CaLaw.Rules

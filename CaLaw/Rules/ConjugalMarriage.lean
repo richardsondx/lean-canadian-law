@@ -25,7 +25,8 @@ def rule_CC_290_1_a_i : Rule :=
     quote := "Every one commits bigamy who (a) in Canada, (i) being married, goes through a form of marriage with another person",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.and (CcCmCond.hasFact .inCanada) (CcCmCond.hasFact .isMarried)) (CcCmCond.hasFact .goesThroughFormOfMarriageWithAnotherPerson)) }
 
 def rule_CC_290_1_a_ii : Rule :=
   { id := "CC-290-1-a-ii",
@@ -39,7 +40,8 @@ def rule_CC_290_1_a_ii : Rule :=
     quote := "(ii) knowing that another person is married, goes through a form of marriage with that person",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.and (CcCmCond.hasFact .inCanada) (CcCmCond.hasFact .knowsOtherPersonIsMarried)) (CcCmCond.hasFact .goesThroughFormOfMarriageWithThatPerson)) }
 
 def rule_CC_290_1_a_iii : Rule :=
   { id := "CC-290-1-a-iii",
@@ -53,7 +55,8 @@ def rule_CC_290_1_a_iii : Rule :=
     quote := "(iii) on the same day or simultaneously, goes through a form of marriage with more than one person",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.and (CcCmCond.hasFact .inCanada) (CcCmCond.hasFact .sameDayOrSimultaneously)) (CcCmCond.hasFact .goesThroughFormOfMarriageWithMoreThanOnePerson)) }
 
 def rule_CC_290_1_b : Rule :=
   { id := "CC-290-1-b",
@@ -67,7 +70,8 @@ def rule_CC_290_1_b : Rule :=
     quote := "(b) being a Canadian citizen resident in Canada leaves Canada with intent to do anything mentioned in subparagraphs (a)(i) to (iii) and, pursuant thereto, does outside Canada anything mentioned in those subparagraphs in circumstances mentioned therein.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii"] }
+    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii"],
+    ccCmCond := some (CcCmCond.and (CcCmCond.and (CcCmCond.hasFact .canadianCitizenResidentInCanada) (CcCmCond.hasFact .leavesCanadaWithIntentUnder290_1a)) (CcCmCond.hasFact .pursuantToIntentDoesActOutsideCanada)) }
 
 def rule_CC_290_2_a : Rule :=
   { id := "CC-290-2-a",
@@ -86,7 +90,8 @@ def rule_CC_290_2_a : Rule :=
     quote := "No person commits bigamy by going through a form of marriage if (a) that person in good faith and on reasonable grounds believes that his spouse is dead",
     formula := none,
     amounts := [],
-    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii", "CC-290-1-b"] }
+    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii", "CC-290-1-b"],
+    ccCmCond := some (CcCmCond.hasFact .believesSpouseDeadInGoodFaithOnReasonableGrounds) }
 
 def rule_CC_290_2_b : Rule :=
   { id := "CC-290-2-b",
@@ -105,7 +110,8 @@ def rule_CC_290_2_b : Rule :=
     quote := "(b) the spouse of that person has been continuously absent from him for seven years immediately preceding the time when he goes through the form of marriage, unless he knew that his spouse was alive at any time during those seven years",
     formula := none,
     amounts := [],
-    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii", "CC-290-1-b"] }
+    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii", "CC-290-1-b"],
+    ccCmCond := some (CcCmCond.and (CcCmCond.and (CcCmCond.hasFact .spouseContinuouslyAbsent) (CcCmCond.spouseAbsenceYearsAtLeast 7)) (CcCmCond.not (CcCmCond.hasFact .knewSpouseAliveDuringAbsence))) }
 
 def rule_CC_290_2_c : Rule :=
   { id := "CC-290-2-c",
@@ -124,7 +130,8 @@ def rule_CC_290_2_c : Rule :=
     quote := "(c) that person has been divorced from the bond of the first marriage",
     formula := none,
     amounts := [],
-    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii", "CC-290-1-b"] }
+    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii", "CC-290-1-b"],
+    ccCmCond := some (CcCmCond.hasFact .divorcedFromBondOfFirstMarriage) }
 
 def rule_CC_290_2_d : Rule :=
   { id := "CC-290-2-d",
@@ -143,7 +150,8 @@ def rule_CC_290_2_d : Rule :=
     quote := "(d) the former marriage has been declared void by a court of competent jurisdiction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii", "CC-290-1-b"] }
+    defLinks := ["CC-290-1-a-i", "CC-290-1-a-ii", "CC-290-1-a-iii", "CC-290-1-b"],
+    ccCmCond := some (CcCmCond.hasFact .formerMarriageDeclaredVoidByCompetentCourt) }
 
 def rule_CC_290_3 : Rule :=
   { id := "CC-290-3",
@@ -173,7 +181,8 @@ def rule_CC_290_4 : Rule :=
     quote := "Every marriage or form of marriage shall, for the purpose of this section, be deemed to be valid unless the accused establishes that it was invalid.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.not (CcCmCond.hasFact .accusedEstablishesMarriageInvalid)) }
 
 def rule_CC_290_5 : Rule :=
   { id := "CC-290-5",
@@ -215,7 +224,8 @@ def rule_CC_291_2 : Rule :=
     quote := "For the purposes of this section, a certificate of marriage issued under the authority of law is evidence of the marriage or form of marriage to which it relates without proof of the signature or official character of the person by whom it purports to be signed.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.hasFact .certificateIssuedUnderAuthorityOfLaw) }
 
 def rule_CC_292_1 : Rule :=
   { id := "CC-292-1",
@@ -229,7 +239,8 @@ def rule_CC_292_1 : Rule :=
     quote := "Every person who procures or knowingly aids in procuring a feigned marriage between themselves and another person is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.hasFact .procuresOrKnowinglyAidsFeignedMarriage) }
 
 def rule_CC_292_2 : Rule :=
   { id := "CC-292-2",
@@ -243,7 +254,8 @@ def rule_CC_292_2 : Rule :=
     quote := "No person shall be convicted of an offence under this section on the evidence of only one witness unless the evidence of that witness is corroborated in a material particular by evidence that implicates the accused.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.hasFact .convictionRestsOnOnlyOneWitness) (CcCmCond.not (CcCmCond.hasFact .witnessEvidenceCorroboratedImplicatingAccused))) }
 
 def rule_CC_293_1_a : Rule :=
   { id := "CC-293-1-a",
@@ -257,7 +269,8 @@ def rule_CC_293_1_a : Rule :=
     quote := "(a) practises or enters into or in any manner agrees or consents to practise or enter into any form of polygamy or any kind of conjugal union with more than one person at the same time, whether or not it is by law recognized as a binding form of marriage",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.hasFact .practisesOrEntersPolygamyOrConjugalUnionWithMoreThanOneAtSameTime) }
 
 def rule_CC_293_1_b : Rule :=
   { id := "CC-293-1-b",
@@ -271,7 +284,8 @@ def rule_CC_293_1_b : Rule :=
     quote := "(b) celebrates, assists or is a party to a rite, ceremony, contract or consent that purports to sanction a relationship mentioned in paragraph (a).",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.hasFact .celebratesAssistsOrPartyToRiteCeremonyContractOrConsent) (CcCmCond.hasFact .ritePurportsToSanction293_1aRelationship)) }
 
 def rule_CC_293_2_EVID : Rule :=
   { id := "CC-293-2-EVID",
@@ -299,7 +313,8 @@ def rule_CC_293_1 : Rule :=
     quote := "Every person who celebrates, aids or participates in a marriage rite or ceremony knowing that one of the persons being married is marrying against their will is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.hasFact .celebratesAidsOrParticipatesInMarriageRiteOrCeremony) (CcCmCond.hasFact .knowsPersonMarryingAgainstTheirWill)) }
 
 def rule_CC_293_2 : Rule :=
   { id := "CC-293.2",
@@ -313,7 +328,8 @@ def rule_CC_293_2 : Rule :=
     quote := "Every person who celebrates, aids or participates in a marriage rite or ceremony knowing that one of the persons being married is under the age of 16 years is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than five years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.hasFact .celebratesAidsOrParticipatesInMarriageRiteOrCeremony) (CcCmCond.personAgeBelow 16)) }
 
 def rule_CC_294_a : Rule :=
   { id := "CC-294-a",
@@ -327,7 +343,8 @@ def rule_CC_294_a : Rule :=
     quote := "(a) solemnizes or pretends to solemnize a marriage without lawful authority",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.hasFact .solemnizesOrPretendsToSolemnizeMarriage) (CcCmCond.not (CcCmCond.hasFact .hasLawfulAuthorityToSolemnize))) }
 
 def rule_CC_294_b : Rule :=
   { id := "CC-294-b",
@@ -341,7 +358,8 @@ def rule_CC_294_b : Rule :=
     quote := "(b) procures a person to solemnize a marriage knowing that he is not lawfully authorized to solemnize the marriage.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.hasFact .procuresPersonToSolemnizeMarriage) (CcCmCond.hasFact .knowsSolemnizerNotLawfullyAuthorized)) }
 
 def rule_CC_295 : Rule :=
   { id := "CC-295",
@@ -355,7 +373,8 @@ def rule_CC_295 : Rule :=
     quote := "Every person who, being lawfully authorized to solemnize marriage, knowingly solemnizes a marriage in contravention of federal law or the laws of the province in which the marriage is solemnized is guilty of (a) an indictable offence and liable to imprisonment for a term of not more than two years; or (b) an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    ccCmCond := some (CcCmCond.and (CcCmCond.hasFact .isLawfullyAuthorizedToSolemnizeMarriage) (CcCmCond.hasFact .knowinglySolemnizesInContraventionOfLaw)) }
 
 def rules : List Rule := [rule_CC_290_1_a_i, rule_CC_290_1_a_ii, rule_CC_290_1_a_iii, rule_CC_290_1_b, rule_CC_290_2_a, rule_CC_290_2_b, rule_CC_290_2_c, rule_CC_290_2_d, rule_CC_290_3, rule_CC_290_4, rule_CC_290_5, rule_CC_291_1, rule_CC_291_2, rule_CC_292_1, rule_CC_292_2, rule_CC_293_1_a, rule_CC_293_1_b, rule_CC_293_2_EVID, rule_CC_293_1, rule_CC_293_2, rule_CC_294_a, rule_CC_294_b, rule_CC_295]
 
@@ -376,5 +395,49 @@ theorem golden_291_punishment_rests_on_bigamy : (rule_CC_291_1.kind == .penalty 
 theorem golden_290_4_validity_presumed : edgeExists rules "CC-290-4" "a valid marriage or form of marriage" .deeming = true := by decide
 theorem golden_290_1_b_extends_the_canadian_branches : (rule_CC_290_1_b.defLinks.contains "CC-290-1-a-i" && rule_CC_290_1_b.defLinks.contains "CC-290-1-a-iii") = true := by decide
 theorem golden_292_2_corroboration_binds_the_court : (rule_CC_292_2.kind == .prohibition && rule_CC_292_1.kind == .prohibition) = true := by decide
+
+theorem all_conditional_rules_lifted : rules.all (fun r => r.conditions.isEmpty || r.ccCmCond.isSome) = true := by decide
+theorem cond_cccm_290_1_a_i_true : evalRuleCcCmCond rule_CC_290_1_a_i { facts := [.inCanada, .isMarried, .goesThroughFormOfMarriageWithAnotherPerson] } = true := by decide
+theorem cond_cccm_290_1_a_i_not_married_false : evalRuleCcCmCond rule_CC_290_1_a_i { facts := [.inCanada, .goesThroughFormOfMarriageWithAnotherPerson] } = false := by decide
+theorem cond_cccm_290_1_a_ii_true : evalRuleCcCmCond rule_CC_290_1_a_ii { facts := [.inCanada, .knowsOtherPersonIsMarried, .goesThroughFormOfMarriageWithThatPerson] } = true := by decide
+theorem cond_cccm_290_1_a_ii_no_knowledge_false : evalRuleCcCmCond rule_CC_290_1_a_ii { facts := [.inCanada, .goesThroughFormOfMarriageWithThatPerson] } = false := by decide
+theorem cond_cccm_290_1_a_iii_true : evalRuleCcCmCond rule_CC_290_1_a_iii { facts := [.inCanada, .sameDayOrSimultaneously, .goesThroughFormOfMarriageWithMoreThanOnePerson] } = true := by decide
+theorem cond_cccm_290_1_a_iii_not_same_day_false : evalRuleCcCmCond rule_CC_290_1_a_iii { facts := [.inCanada, .goesThroughFormOfMarriageWithMoreThanOnePerson] } = false := by decide
+theorem cond_cccm_290_1_b_true : evalRuleCcCmCond rule_CC_290_1_b { facts := [.canadianCitizenResidentInCanada, .leavesCanadaWithIntentUnder290_1a, .pursuantToIntentDoesActOutsideCanada] } = true := by decide
+theorem cond_cccm_290_1_b_no_intent_false : evalRuleCcCmCond rule_CC_290_1_b { facts := [.canadianCitizenResidentInCanada, .pursuantToIntentDoesActOutsideCanada] } = false := by decide
+theorem cond_cccm_290_2_a_true : evalRuleCcCmCond rule_CC_290_2_a { facts := [.believesSpouseDeadInGoodFaithOnReasonableGrounds] } = true := by decide
+theorem cond_cccm_290_2_a_false : evalRuleCcCmCond rule_CC_290_2_a {} = false := by decide
+theorem cond_cccm_290_2_b_years7_true : evalRuleCcCmCond rule_CC_290_2_b { spouseAbsenceYears := 7, facts := [.spouseContinuouslyAbsent] } = true := by decide
+theorem cond_cccm_290_2_b_years8_true : evalRuleCcCmCond rule_CC_290_2_b { spouseAbsenceYears := 8, facts := [.spouseContinuouslyAbsent] } = true := by decide
+theorem cond_cccm_290_2_b_years6_false : evalRuleCcCmCond rule_CC_290_2_b { spouseAbsenceYears := 6, facts := [.spouseContinuouslyAbsent] } = false := by decide
+theorem cond_cccm_290_2_b_knew_alive_false : evalRuleCcCmCond rule_CC_290_2_b { spouseAbsenceYears := 7, facts := [.spouseContinuouslyAbsent, .knewSpouseAliveDuringAbsence] } = false := by decide
+theorem cond_cccm_290_2_c_true : evalRuleCcCmCond rule_CC_290_2_c { facts := [.divorcedFromBondOfFirstMarriage] } = true := by decide
+theorem cond_cccm_290_2_c_false : evalRuleCcCmCond rule_CC_290_2_c {} = false := by decide
+theorem cond_cccm_290_2_d_true : evalRuleCcCmCond rule_CC_290_2_d { facts := [.formerMarriageDeclaredVoidByCompetentCourt] } = true := by decide
+theorem cond_cccm_290_2_d_false : evalRuleCcCmCond rule_CC_290_2_d {} = false := by decide
+theorem cond_cccm_290_4_not_established_true : evalRuleCcCmCond rule_CC_290_4 {} = true := by decide
+theorem cond_cccm_290_4_established_false : evalRuleCcCmCond rule_CC_290_4 { facts := [.accusedEstablishesMarriageInvalid] } = false := by decide
+theorem cond_cccm_291_2_true : evalRuleCcCmCond rule_CC_291_2 { facts := [.certificateIssuedUnderAuthorityOfLaw] } = true := by decide
+theorem cond_cccm_291_2_false : evalRuleCcCmCond rule_CC_291_2 {} = false := by decide
+theorem cond_cccm_292_1_true : evalRuleCcCmCond rule_CC_292_1 { facts := [.procuresOrKnowinglyAidsFeignedMarriage] } = true := by decide
+theorem cond_cccm_292_1_false : evalRuleCcCmCond rule_CC_292_1 {} = false := by decide
+theorem cond_cccm_292_2_one_witness_uncorroborated_true : evalRuleCcCmCond rule_CC_292_2 { facts := [.convictionRestsOnOnlyOneWitness] } = true := by decide
+theorem cond_cccm_292_2_corroborated_false : evalRuleCcCmCond rule_CC_292_2 { facts := [.convictionRestsOnOnlyOneWitness, .witnessEvidenceCorroboratedImplicatingAccused] } = false := by decide
+theorem cond_cccm_292_2_not_one_witness_false : evalRuleCcCmCond rule_CC_292_2 {} = false := by decide
+theorem cond_cccm_293_1_a_true : evalRuleCcCmCond rule_CC_293_1_a { facts := [.practisesOrEntersPolygamyOrConjugalUnionWithMoreThanOneAtSameTime] } = true := by decide
+theorem cond_cccm_293_1_a_false : evalRuleCcCmCond rule_CC_293_1_a {} = false := by decide
+theorem cond_cccm_293_1_b_true : evalRuleCcCmCond rule_CC_293_1_b { facts := [.celebratesAssistsOrPartyToRiteCeremonyContractOrConsent, .ritePurportsToSanction293_1aRelationship] } = true := by decide
+theorem cond_cccm_293_1_b_no_sanction_false : evalRuleCcCmCond rule_CC_293_1_b { facts := [.celebratesAssistsOrPartyToRiteCeremonyContractOrConsent] } = false := by decide
+theorem cond_cccm_293_1_forced_true : evalRuleCcCmCond rule_CC_293_1 { facts := [.celebratesAidsOrParticipatesInMarriageRiteOrCeremony, .knowsPersonMarryingAgainstTheirWill] } = true := by decide
+theorem cond_cccm_293_1_no_knowledge_false : evalRuleCcCmCond rule_CC_293_1 { facts := [.celebratesAidsOrParticipatesInMarriageRiteOrCeremony] } = false := by decide
+theorem cond_cccm_293_2_age15_true : evalRuleCcCmCond rule_CC_293_2 { personAgeYears := 15, facts := [.celebratesAidsOrParticipatesInMarriageRiteOrCeremony] } = true := by decide
+theorem cond_cccm_293_2_age16_false : evalRuleCcCmCond rule_CC_293_2 { personAgeYears := 16, facts := [.celebratesAidsOrParticipatesInMarriageRiteOrCeremony] } = false := by decide
+theorem cond_cccm_293_2_age15_no_rite_false : evalRuleCcCmCond rule_CC_293_2 { personAgeYears := 15 } = false := by decide
+theorem cond_cccm_294_a_true : evalRuleCcCmCond rule_CC_294_a { facts := [.solemnizesOrPretendsToSolemnizeMarriage] } = true := by decide
+theorem cond_cccm_294_a_authorized_false : evalRuleCcCmCond rule_CC_294_a { facts := [.solemnizesOrPretendsToSolemnizeMarriage, .hasLawfulAuthorityToSolemnize] } = false := by decide
+theorem cond_cccm_294_b_true : evalRuleCcCmCond rule_CC_294_b { facts := [.procuresPersonToSolemnizeMarriage, .knowsSolemnizerNotLawfullyAuthorized] } = true := by decide
+theorem cond_cccm_294_b_no_knowledge_false : evalRuleCcCmCond rule_CC_294_b { facts := [.procuresPersonToSolemnizeMarriage] } = false := by decide
+theorem cond_cccm_295_true : evalRuleCcCmCond rule_CC_295 { facts := [.isLawfullyAuthorizedToSolemnizeMarriage, .knowinglySolemnizesInContraventionOfLaw] } = true := by decide
+theorem cond_cccm_295_no_contravention_false : evalRuleCcCmCond rule_CC_295 { facts := [.isLawfullyAuthorizedToSolemnizeMarriage] } = false := by decide
 
 end CaLaw.Rules.ConjugalMarriage
