@@ -110,6 +110,17 @@ are not part of the enacted text (Interpretation Act, s. 14).
 Check: every reference records the element it sits in, and the
 fault files carry the context as a column.
 
+### Classification data drifts from the kernel fault list
+
+An external-reference classifier reused a snapshot generated from
+an older reference schema and a different source-node selection.
+The published rows diverged from the kernel list in the keys and
+their multiplicities. Instance: [finding #117](https://github.com/richardsondx/lean-canadian-law/issues/117)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/117#issuecomment-7607657928).
+Check: regenerate from the kernel walk and compare ordered
+(group, chapter, site, target) keys, including repeated rows.
+Retain the judged sample and verdicts as a historical record.
+
 ### 11. Repealed placeholders resolved as live targets
 
 References resolving only to a repealed placeholder (a section
