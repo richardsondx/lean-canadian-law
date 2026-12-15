@@ -77,7 +77,7 @@ inductive Reading where
 
 inductive Evidence where
   | noneFalse | falseTestimony | otherFalseEvidence
-  deriving DecidableEq, BEq
+  deriving DecidableEq, BEq, Repr
 
 /-- The base case supplies causation and means only. The detailed findings
 replace any existing summary flag for (6), including a contradictory one. -/

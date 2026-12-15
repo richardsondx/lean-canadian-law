@@ -1,4 +1,5 @@
 import CaLaw.Semantics.Adapters
+import CaLaw.Semantics.HomicideScenarios
 
 /-!
 # CaLawSemantics: the optional semantic adapter library
