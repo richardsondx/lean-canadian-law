@@ -26,10 +26,9 @@
 //   events, oldest first, each {judge, pr, date, kind, cleared}.
 //   kind is second-reading or cross-family, from the registry
 //   verification's layer; judge is the GitHub login named in the
-//   verification's who text, else null; pr is the merged
-//   verification pull request for the block merged on the entry's
-//   date (or the block's only verification pull request), else
-//   null; cleared is true only on the earliest cross-family entry
+//   verification's who text, else null; pr is the verification
+//   pull request that added the recorded files, or null if unknown.
+//   cleared is true only on the earliest cross-family entry
 //   of a block that no longer stands in the judgement queue.
 // A block whose status reads "in-review" also carries pr (the
 // open pull request that submitted its work) and prRules (the
@@ -746,15 +745,39 @@ for (const b of blocks) claimHistory[b.id].sort((a, b) => (a.opened < b.opened ?
 // cross-family-judge (the registry's other layers are
 // adjudications and pipeline passes, not judgings). judge is the
 // GitHub login the who text names, as "@login" or as the
-// contributed run's runner, else null. pr is the merged
-// verification pull request for the block merged on the entry's
-// date, else the block's only verification pull request, else
-// null. cleared follows the judgement queue's own rule (a block
+// contributed run's runner, else null. Two readings of one block
+// can land on the same day. Trace each artifact to the merge that
+// introduced it on main. cleared follows the queue's rule (a block
 // stands on the queue while no cross-family verification is
 // recorded): the earliest cross-family entry of a block that no
 // longer stands on the queue is the one that cleared it, and no
 // other entry clears.
 const judgementIds = new Set(judgementQueue.map(it => it.id));
+// Trace file additions on main. Ignore the root so a shallow checkout
+// cannot attribute every pre-existing file to its oldest visible commit.
+// A rules PR can carry its own second reading. Only link dedicated
+// verification PRs here. The workflow checks out the full history.
+const verificationBySha = new Map(mergedPrsForLifts
+  .filter(p => p.merge_commit_sha && /^verif(?:y|ication)\b/i.test(p.title))
+  .map(p => [p.merge_commit_sha, p.number]));
+const artifactPr = new Map();
+try {
+  const log = execFileSync("git", ["-C", root, "-c", "log.showRoot=false", "log", "--first-parent", "--no-renames",
+    "--diff-filter=A", "--format=%H", "--name-only", "--", "verifications/"],
+    { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+  let pr = null;
+  for (const line of log.split("\n")) {
+    if (/^[0-9a-f]{40}$/.test(line)) pr = verificationBySha.get(line) ?? null;
+    // A deleted and re-added path has more than one origin.
+    if (line.startsWith("verifications/")) artifactPr.set(line, artifactPr.has(line) ? null : pr);
+  }
+} catch { /* Without git history the links remain null. */ }
+const verificationPr = artifact => {
+  if (typeof artifact !== "string") return null;
+  const files = artifact.match(/verifications\/[\w./-]+\.(?:json|md)\b/g) || [];
+  const origins = new Set(files.map(file => artifactPr.get(file)));
+  return origins.size === 1 ? artifactPr.get(files[0]) ?? null : null;
+};
 const judgingHistory = {};
 for (const b of blocks) {
   const judged = (b.verifications || []).filter(v => v.layer === "second-reading" || v.layer === "cross-family-judge");
@@ -764,11 +787,9 @@ for (const b of blocks) {
     const who = v.who || "";
     const at = who.match(/@([A-Za-z0-9-]+)/);
     const runner = who.match(/contributed run,?\s*(?:by\s+)?@?([A-Za-z0-9-]+)/i);
-    const cands = mergedPrsForLifts.filter(p => blockFromText(p.title, p.body) === b.id && kindOf(p.title) === "verification");
-    const exact = v.date ? cands.filter(p => p.merged_at.slice(0, 10) === v.date).sort((a, b) => a.number - b.number) : [];
     return {
       judge: at ? at[1] : runner ? runner[1] : null,
-      pr: exact.length ? exact[0].number : cands.length === 1 ? cands[0].number : null,
+      pr: verificationPr(v.artifact),
       date: v.date ?? null,
       kind,
       cleared: kind === "cross-family" && v.date === firstCross && !judgementIds.has(b.id),
