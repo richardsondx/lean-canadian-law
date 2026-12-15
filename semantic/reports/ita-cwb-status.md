@@ -1,6 +1,6 @@
 # Canada Workers Benefit semantic status
 
-Twenty-seven of 42 encoded records have a scoped proof. The latest five cover the post-death effects under subsection 122.7(12) and the definition of a return of income in subsection (1). Each proof declares its inputs and scope. The table describes the scope of each successful binding and the work left on the other records.
+Thirty-four of 42 encoded records have a scoped proof. The latest seven cover spouse, dependant, child and parent findings and the social-assistance saving rule. Each proof declares its inputs and scope. The table describes the scope of each successful binding and the work left on the other records.
 
 ## Open interpretation questions
 
@@ -15,21 +15,21 @@ In the eligibility and benefit arithmetic batch, Astra 6.3 Light was requested f
 | Rule | Scope or remaining work | Status |
 |---|---|---|
 | `CWB-D-ANI` | Needs executable income construction and cross-reference inputs. | Unverified |
-| `CWB-D-COHAB` | Needs relationship and separation timing, with explicit spouse eligibility. | Unverified |
+| `CWB-D-COHAB` | The CWB cohabiting-spouse or common-law-partner definition delegates to section 122.6 at the same date. | Verified at stated scope |
 | `CWB-D-DEI` | Needs executable institution and student definitions. | Unverified |
-| `CWB-D-EDEP` | Needs executable child, parent and dependant definitions and claimant assignment. | Unverified |
+| `CWB-D-EDEP` | The claimant’s child qualifies under this definition if they resided with the claimant at year-end, were under 19 at year-end, and were not an eligible individual. | Verified at stated scope |
 | `CWB-D-EIND` | Eligible individual predicate over supplied residency, ineligibility, year-end age, partner and parent findings. | Verified at stated scope |
-| `CWB-D-ESPOUSE` | Needs relationship and separation timing, with explicit spouse eligibility. | Unverified |
+| `CWB-D-ESPOUSE` | For an eligible claimant, the candidate spouse must be cohabiting with the claimant at year-end, resident in Canada throughout the year, and outside the ineligible-individual definition. | Verified at stated scope |
 | `CWB-D-IIND` | English explicitly totals enrolment weeks. French uses a period formulation. Adjudicate treatment of separated periods. | Open interpretation |
 | `CWB-D-ROI` | The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories. | Verified at stated scope |
 | `CWB-D-WI` | Needs executable income construction and cross-reference inputs. | Unverified |
-| `CWB-D-COHAB-1226` | Needs relationship and separation timing, with explicit spouse eligibility. | Unverified |
+| `CWB-D-COHAB-1226` | A spouse or partner is cohabiting at the specified time unless a single breakdown-related separation period of at least 90 days contains the date being assessed. | Verified at stated scope |
 | `CWB-D-DEI-1186` | Needs executable institution and student definitions. | Unverified |
 | `CWB-D-QSTUD-1186` | Needs executable institution and student definitions. | Unverified |
-| `CWB-D-CHILD-252` | Needs executable child, parent and dependant definitions and claimant assignment. | Unverified |
-| `CWB-D-PARENT-252` | Needs executable child, parent and dependant definitions and claimant assignment. | Unverified |
+| `CWB-D-CHILD-252` | Checks all four live inclusion branches in subsection 252(1), including whole dependence plus current custody and control or custody and control immediately before age 19. | Verified at stated scope |
+| `CWB-D-PARENT-252` | Checks the inclusion of current parents, former parents under subsection 252(1)(b), and parents of a spouse or common-law partner. | Verified at stated scope |
 | `CWB-122.7-1.1` | Needs executable election and saving provisions. | Unverified |
-| `CWB-122.7-1.2` | Needs executable election and saving provisions. | Unverified |
+| `CWB-122.7-1.2` | For the eligible-dependant and eligible-individual definitions, preserve parent status when covered assistance is the sole obstacle, except for a special allowance for that child in the taxation year. | Verified at stated scope |
 | `CWB-122.7-1.3a` | Adjusted net income arithmetic once the claimant has been selected as the strictly lower earner. | Verified at stated scope |
 | `CWB-122.7-1.3b` | Adjusted net income arithmetic once the spouse has been selected as the lower earner or the working incomes tie. | Verified at stated scope |
 | `CWB-122.7-2-single` | Arithmetic correspondence of benefit2Single to the independent s. 122.7(2) single-branch reference formula, for all Amount inputs. Nothing else: not eligibility, not s. 122.7(5), not the family branch, not the disability supplement. | Verified at stated scope |
@@ -92,3 +92,11 @@ GPT-6.2 Sol ran at medium reasoning. The cumulative session counters cover the p
 | New verified rules | Uncached input tokens | Cached input tokens | Output tokens | Estimated USD | USD per new verified rule |
 |---:|---:|---:|---:|---:|---:|
 | 5 | 11,891 | 5,207,610 | 7,616 | $0.6207 | **$0.1241** |
+
+### Family relationship batch
+
+GPT-6.2 Sol ran at medium reasoning. The cumulative session counters cover the prior PR check and merge, implementation and local verification through this coverage snapshot. The same Standard API rates apply, with reasoning included in output tokens. The estimate excludes GitHub Actions and subsequent review.
+
+| New verified rules | Uncached input tokens | Cached input tokens | Output tokens | Estimated USD | USD per new verified rule |
+|---:|---:|---:|---:|---:|---:|
+| 7 | 28,262 | 22,854,796 | 13,761 | $2.4796 | **$0.3542** |

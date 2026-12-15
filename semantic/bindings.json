@@ -1873,5 +1873,407 @@
       "interp-cwb-d-roi-v1"
     ],
     "expected_scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-cohab-1226",
+    "project_id": "lean-canadian-law",
+    "project_revision": "9191a28c",
+    "lean_module": "CaLaw.Semantics.CwbRelationships",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.cohabitingPartner1226",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.6",
+        "language": "en",
+        "sha256": "76d05da9e102166449fb7d6e4ee1a2d22b03cf61392874b0e3aecac2a191d010",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.6",
+        "language": "fr",
+        "sha256": "78921c114457c7a66a2ac5265149bcefdeaaab578c581629c66140346ee598ee",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-cohab-1226-v1",
+    "reference_representation": "A spouse or partner is cohabiting at the specified time unless a single breakdown-related separation period of at least 90 days contains the date being assessed.",
+    "variable_mapping": {
+      "findings": "isSpouseOrPartner : Bool) (day : Nat) (periods : List CaLaw.Rules.CanadaWorkersBenefit.CwbSeparationPeriod"
+    },
+    "domain": {
+      "inputs": "isSpouseOrPartner : Bool) (day : Nat) (periods : List CaLaw.Rules.CanadaWorkersBenefit.CwbSeparationPeriod"
+    },
+    "assumptions": [
+      "Supply the relationship finding at the relevant time and the established continuous periods of living apart. Date indices use inclusive endpoints. The evaluator does not establish those facts or sum separate periods."
+    ],
+    "adapter_id": "calaw-cwb-relationships-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-relationships-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.cohabitingPartner1226",
+      "encode_declaration": "CaLaw.Semantics.CwbRelationships.cohabitingReference",
+      "preserves": [
+        "A spouse or partner is cohabiting at the specified time unless a single breakdown-related separation period of at least 90 days contains the date being assessed."
+      ],
+      "omits": [
+        "Supply the relationship finding at the relevant time and the established continuous periods of living apart. Date indices use inclusive endpoints. The evaluator does not establish those facts or sum separate periods."
+      ],
+      "restriction": "Supply the relationship finding at the relevant time and the established continuous periods of living apart. Date indices use inclusive endpoints. The evaluator does not establish those facts or sum separate periods.",
+      "binder": "isSpouseOrPartner : Bool) (day : Nat) (periods : List CaLaw.Rules.CanadaWorkersBenefit.CwbSeparationPeriod",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.cohabitingPartner1226 isSpouseOrPartner day periods = CaLaw.Semantics.CwbRelationships.cohabitingReference isSpouseOrPartner day periods)",
+      "proof_theorem": "CaLaw.Semantics.CwbRelationships.cohabiting_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-d-cohab-1226-v1"
+    ],
+    "expected_scope": "A spouse or partner is cohabiting at the specified time unless a single breakdown-related separation period of at least 90 days contains the date being assessed."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-cohab",
+    "project_id": "lean-canadian-law",
+    "project_revision": "9191a28c",
+    "lean_module": "CaLaw.Semantics.CwbRelationships",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.cwbCohabitingPartner",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "en",
+        "sha256": "0c394b7fafaf70aa0799c3dcfee30b71d9eed9ab6d99812af1cf25397f151629",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "fr",
+        "sha256": "6cddbedf9a265d98588c0466e71fab317adb77730e365e346d1fbd3a3bfdf49f",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.6",
+        "language": "en",
+        "sha256": "76d05da9e102166449fb7d6e4ee1a2d22b03cf61392874b0e3aecac2a191d010",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.6",
+        "language": "fr",
+        "sha256": "78921c114457c7a66a2ac5265149bcefdeaaab578c581629c66140346ee598ee",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-cohab-v1",
+    "reference_representation": "The CWB cohabiting-spouse or common-law-partner definition delegates to section 122.6 at the same date.",
+    "variable_mapping": {
+      "findings": "isSpouseOrPartner : Bool) (day : Nat) (periods : List CaLaw.Rules.CanadaWorkersBenefit.CwbSeparationPeriod"
+    },
+    "domain": {
+      "inputs": "isSpouseOrPartner : Bool) (day : Nat) (periods : List CaLaw.Rules.CanadaWorkersBenefit.CwbSeparationPeriod"
+    },
+    "assumptions": [
+      "The relationship and separation findings are supplied. The substantive section 122.6 predicate has its own binding."
+    ],
+    "adapter_id": "calaw-cwb-relationships-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-relationships-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.cwbCohabitingPartner",
+      "encode_declaration": "CaLaw.Rules.CanadaWorkersBenefit.cohabitingPartner1226",
+      "preserves": [
+        "The CWB cohabiting-spouse or common-law-partner definition delegates to section 122.6 at the same date."
+      ],
+      "omits": [
+        "The relationship and separation findings are supplied. The substantive section 122.6 predicate has its own binding."
+      ],
+      "restriction": "The relationship and separation findings are supplied. The substantive section 122.6 predicate has its own binding.",
+      "binder": "isSpouseOrPartner : Bool) (day : Nat) (periods : List CaLaw.Rules.CanadaWorkersBenefit.CwbSeparationPeriod",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.cwbCohabitingPartner isSpouseOrPartner day periods = CaLaw.Rules.CanadaWorkersBenefit.cohabitingPartner1226 isSpouseOrPartner day periods)",
+      "proof_theorem": "CaLaw.Semantics.CwbRelationships.cwbCohabiting_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-d-cohab-v1"
+    ],
+    "expected_scope": "The CWB cohabiting-spouse or common-law-partner definition delegates to section 122.6 at the same date."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-edep",
+    "project_id": "lean-canadian-law",
+    "project_revision": "9191a28c",
+    "lean_module": "CaLaw.Semantics.CwbRelationships",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.cwbEligibleDependant",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "en",
+        "sha256": "0c394b7fafaf70aa0799c3dcfee30b71d9eed9ab6d99812af1cf25397f151629",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "fr",
+        "sha256": "6cddbedf9a265d98588c0466e71fab317adb77730e365e346d1fbd3a3bfdf49f",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-edep-v1",
+    "reference_representation": "The claimant’s child qualifies under this definition if they resided with the claimant at year-end, were under 19 at year-end, and were not an eligible individual.",
+    "variable_mapping": {
+      "findings": "isChild residedWithClaimantAtYearEnd isEligibleIndividual : Bool) (ageAtYearEnd : Nat"
+    },
+    "domain": {
+      "inputs": "isChild residedWithClaimantAtYearEnd isEligibleIndividual : Bool) (ageAtYearEnd : Nat"
+    },
+    "assumptions": [
+      "Supply the child and ordinary eligible-individual findings for the year. Subsection (10) separately assigns a dependant when claimants compete."
+    ],
+    "adapter_id": "calaw-cwb-relationships-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-relationships-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.cwbEligibleDependant",
+      "encode_declaration": "CaLaw.Semantics.CwbRelationships.dependantReference",
+      "preserves": [
+        "The claimant’s child qualifies under this definition if they resided with the claimant at year-end, were under 19 at year-end, and were not an eligible individual."
+      ],
+      "omits": [
+        "Supply the child and ordinary eligible-individual findings for the year. Subsection (10) separately assigns a dependant when claimants compete."
+      ],
+      "restriction": "Supply the child and ordinary eligible-individual findings for the year. Subsection (10) separately assigns a dependant when claimants compete.",
+      "binder": "isChild residedWithClaimantAtYearEnd isEligibleIndividual : Bool) (ageAtYearEnd : Nat",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.cwbEligibleDependant isChild residedWithClaimantAtYearEnd isEligibleIndividual ageAtYearEnd = CaLaw.Semantics.CwbRelationships.dependantReference isChild residedWithClaimantAtYearEnd isEligibleIndividual ageAtYearEnd)",
+      "proof_theorem": "CaLaw.Semantics.CwbRelationships.dependant_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-d-edep-v1"
+    ],
+    "expected_scope": "The claimant’s child qualifies under this definition if they resided with the claimant at year-end, were under 19 at year-end, and were not an eligible individual."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-espouse",
+    "project_id": "lean-canadian-law",
+    "project_revision": "9191a28c",
+    "lean_module": "CaLaw.Semantics.CwbRelationships",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.cwbEligibleSpouse",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "en",
+        "sha256": "0c394b7fafaf70aa0799c3dcfee30b71d9eed9ab6d99812af1cf25397f151629",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1)",
+        "language": "fr",
+        "sha256": "6cddbedf9a265d98588c0466e71fab317adb77730e365e346d1fbd3a3bfdf49f",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-espouse-v1",
+    "reference_representation": "For an eligible claimant, the candidate spouse must be cohabiting with the claimant at year-end, resident in Canada throughout the year, and outside the ineligible-individual definition.",
+    "variable_mapping": {
+      "findings": "ineligibleIndividual residentThroughout cohabitingAtYearEnd : Bool"
+    },
+    "domain": {
+      "inputs": "ineligibleIndividual residentThroughout cohabitingAtYearEnd : Bool"
+    },
+    "assumptions": [
+      "Assume an eligible claimant and supply the candidate spouse’s residence, cohabitation and ineligibility findings."
+    ],
+    "adapter_id": "calaw-cwb-relationships-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-relationships-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.cwbEligibleSpouse",
+      "encode_declaration": "CaLaw.Semantics.CwbRelationships.spouseReference",
+      "preserves": [
+        "For an eligible claimant, the candidate spouse must be cohabiting with the claimant at year-end, resident in Canada throughout the year, and outside the ineligible-individual definition."
+      ],
+      "omits": [
+        "Assume an eligible claimant and supply the candidate spouse’s residence, cohabitation and ineligibility findings."
+      ],
+      "restriction": "Assume an eligible claimant and supply the candidate spouse’s residence, cohabitation and ineligibility findings.",
+      "binder": "ineligibleIndividual residentThroughout cohabitingAtYearEnd : Bool",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.cwbEligibleSpouse ineligibleIndividual residentThroughout cohabitingAtYearEnd = CaLaw.Semantics.CwbRelationships.spouseReference ineligibleIndividual residentThroughout cohabitingAtYearEnd)",
+      "proof_theorem": "CaLaw.Semantics.CwbRelationships.spouse_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-d-espouse-v1"
+    ],
+    "expected_scope": "For an eligible claimant, the candidate spouse must be cohabiting with the claimant at year-end, resident in Canada throughout the year, and outside the ineligible-individual definition."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-child-252",
+    "project_id": "lean-canadian-law",
+    "project_revision": "9191a28c",
+    "lean_module": "CaLaw.Semantics.CwbRelationships",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.includedAsChild252",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:252(1)",
+        "language": "en",
+        "sha256": "9b973a5c554574dbf23a4408980eb15fa4b3ecddfbb777ec657269c8c8aec9f2",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:252(1)",
+        "language": "fr",
+        "sha256": "5e3b89f53de4164708acf3820d6bc141f566deab40032de8a20d2f1b0770fba8",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-child-252-v1",
+    "reference_representation": "Checks all four live inclusion branches in subsection 252(1), including whole dependence plus current custody and control or custody and control immediately before age 19.",
+    "variable_mapping": {
+      "findings": "facts : CaLaw.Rules.CanadaWorkersBenefit.CwbChildFindings"
+    },
+    "domain": {
+      "inputs": "facts : CaLaw.Rules.CanadaWorkersBenefit.CwbChildFindings"
+    },
+    "assumptions": [
+      "Supply the legal relationship, dependence, custody and partner findings. This check covers the statutory inclusion branches. The general meaning of child remains a separate input where relevant."
+    ],
+    "adapter_id": "calaw-cwb-relationships-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-relationships-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.includedAsChild252",
+      "encode_declaration": "CaLaw.Semantics.CwbRelationships.childReference",
+      "preserves": [
+        "Checks all four live inclusion branches in subsection 252(1), including whole dependence plus current custody and control or custody and control immediately before age 19."
+      ],
+      "omits": [
+        "Supply the legal relationship, dependence, custody and partner findings. This check covers the statutory inclusion branches. The general meaning of child remains a separate input where relevant."
+      ],
+      "restriction": "Supply the legal relationship, dependence, custody and partner findings. This check covers the statutory inclusion branches. The general meaning of child remains a separate input where relevant.",
+      "binder": "facts : CaLaw.Rules.CanadaWorkersBenefit.CwbChildFindings",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.includedAsChild252 facts = CaLaw.Semantics.CwbRelationships.childReference facts)",
+      "proof_theorem": "CaLaw.Semantics.CwbRelationships.child_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-d-child-252-v1"
+    ],
+    "expected_scope": "Checks all four live inclusion branches in subsection 252(1), including whole dependence plus current custody and control or custody and control immediately before age 19."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-d-parent-252",
+    "project_id": "lean-canadian-law",
+    "project_revision": "9191a28c",
+    "lean_module": "CaLaw.Semantics.CwbRelationships",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.includedAsParent252",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:252(2)",
+        "language": "en",
+        "sha256": "1f21aa1c35c392b0e1213c0c8e5459d0013b84275ee1a73d6780e72dda8e0cf3",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:252(2)",
+        "language": "fr",
+        "sha256": "4d4214c936730b8786dcb6690740b508ef4cb958ee7f6f8b43a4c72c68397173",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:252(1)",
+        "language": "en",
+        "sha256": "9b973a5c554574dbf23a4408980eb15fa4b3ecddfbb777ec657269c8c8aec9f2",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:252(1)",
+        "language": "fr",
+        "sha256": "5e3b89f53de4164708acf3820d6bc141f566deab40032de8a20d2f1b0770fba8",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-d-parent-252-v1",
+    "reference_representation": "Checks the inclusion of current parents, former parents under subsection 252(1)(b), and parents of a spouse or common-law partner.",
+    "variable_mapping": {
+      "findings": "current former partnerParent : Bool"
+    },
+    "domain": {
+      "inputs": "current former partnerParent : Bool"
+    },
+    "assumptions": [
+      "Supply the relationship findings, including whether the historic child status arose specifically under paragraph 252(1)(b)."
+    ],
+    "adapter_id": "calaw-cwb-relationships-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-relationships-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.includedAsParent252",
+      "encode_declaration": "CaLaw.Semantics.CwbRelationships.parentReference",
+      "preserves": [
+        "Checks the inclusion of current parents, former parents under subsection 252(1)(b), and parents of a spouse or common-law partner."
+      ],
+      "omits": [
+        "Supply the relationship findings, including whether the historic child status arose specifically under paragraph 252(1)(b)."
+      ],
+      "restriction": "Supply the relationship findings, including whether the historic child status arose specifically under paragraph 252(1)(b).",
+      "binder": "current former partnerParent : Bool",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.includedAsParent252 current former partnerParent = CaLaw.Semantics.CwbRelationships.parentReference current former partnerParent)",
+      "proof_theorem": "CaLaw.Semantics.CwbRelationships.parent_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-d-parent-252-v1"
+    ],
+    "expected_scope": "Checks the inclusion of current parents, former parents under subsection 252(1)(b), and parents of a spouse or common-law partner."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cwb-122.7-1.2",
+    "project_id": "lean-canadian-law",
+    "project_revision": "9191a28c",
+    "lean_module": "CaLaw.Semantics.CwbRelationships",
+    "declaration": "CaLaw.Rules.CanadaWorkersBenefit.cwbParentAfterAssistance",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.2)",
+        "language": "en",
+        "sha256": "e2854080832332d76befe7e408860cd3783bc38e635ed05b9d2793ac7f321a3b",
+        "revision": "855cdfc"
+      },
+      {
+        "source_id": "laws-lois-xml:I-3.3:122.7(1.2)",
+        "language": "fr",
+        "sha256": "1a5fe398744baf78d9d161655e108e31d4d5c39c9c1df9fbb59545555b37ae27",
+        "revision": "855cdfc"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cwb-122.7-1.2-v1",
+    "reference_representation": "For the eligible-dependant and eligible-individual definitions, preserve parent status when covered assistance is the sole obstacle, except for a special allowance for that child in the taxation year.",
+    "variable_mapping": {
+      "findings": "ordinary assistanceOnly specialAllowance : Bool"
+    },
+    "domain": {
+      "inputs": "ordinary assistanceOnly specialAllowance : Bool"
+    },
+    "assumptions": [
+      "Supply ordinary parent status and whether assistance under a federal, provincial or Indigenous governing body program for the other person is the sole obstacle. Determine special-allowance status separately. The exception does not undo independently established parent status."
+    ],
+    "adapter_id": "calaw-cwb-relationships-adapter",
+    "adapter": {
+      "adapter_id": "calaw-cwb-relationships-adapter",
+      "target_declaration": "CaLaw.Rules.CanadaWorkersBenefit.cwbParentAfterAssistance",
+      "encode_declaration": "CaLaw.Semantics.CwbRelationships.assistanceReference",
+      "preserves": [
+        "For the eligible-dependant and eligible-individual definitions, preserve parent status when covered assistance is the sole obstacle, except for a special allowance for that child in the taxation year."
+      ],
+      "omits": [
+        "Supply ordinary parent status and whether assistance under a federal, provincial or Indigenous governing body program for the other person is the sole obstacle. Determine special-allowance status separately. The exception does not undo independently established parent status."
+      ],
+      "restriction": "Supply ordinary parent status and whether assistance under a federal, provincial or Indigenous governing body program for the other person is the sole obstacle. Determine special-allowance status separately. The exception does not undo independently established parent status.",
+      "binder": "ordinary assistanceOnly specialAllowance : Bool",
+      "preserved_proposition": "(CaLaw.Rules.CanadaWorkersBenefit.cwbParentAfterAssistance ordinary assistanceOnly specialAllowance = CaLaw.Semantics.CwbRelationships.assistanceReference ordinary assistanceOnly specialAllowance)",
+      "proof_theorem": "CaLaw.Semantics.CwbRelationships.assistance_eq"
+    },
+    "route": "B",
+    "dependencies": [
+      "interp-cwb-122.7-1.2-v1"
+    ],
+    "expected_scope": "For the eligible-dependant and eligible-individual definitions, preserve parent status when covered assistance is the sole obstacle, except for a special allowance for that child in the taxation year."
   }
 ]

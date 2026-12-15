@@ -42,6 +42,13 @@ REQUIRED = {
     "calaw-cwb-122.7-12c",
     "calaw-cwb-122.7-12d",
     "calaw-cwb-d-roi",
+    "calaw-cwb-d-cohab-1226",
+    "calaw-cwb-d-cohab",
+    "calaw-cwb-d-edep",
+    "calaw-cwb-d-espouse",
+    "calaw-cwb-d-child-252",
+    "calaw-cwb-d-parent-252",
+    "calaw-cwb-122.7-1.2",
 }
 
 
