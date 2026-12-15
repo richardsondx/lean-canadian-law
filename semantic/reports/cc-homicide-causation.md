@@ -43,3 +43,5 @@ defeats both raw results when conviction and death by sentence were procured.
 The choice between readings remains open. Section 222 alone also leaves
 the elements of the pathway findings and external exemptions outside these
 proofs. The historical pilot-run.json predates the evaluator binding.
+
+[Compare scenarios, inspect sensitivity and reproduce the bilingual witness](section-222-scenarios.md).

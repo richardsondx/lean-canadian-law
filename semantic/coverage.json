@@ -1,6 +1,6 @@
 {
   "schema": "calaw-semantic-coverage/1",
-  "project_revision": "7133bad",
+  "project_revision": "3837624",
   "semantica_freeze": "37958a6",
   "source_snapshot": "855cdfc",
   "denominators": {
@@ -49,7 +49,12 @@
       "unsupported_detail": [
         "route A extraction on benefit2Single: structure projection outside the fragment; route B used instead"
       ],
-      "stale": 0
+      "stale": 0,
+      "ruleClass": "computational",
+      "unformalizedGlosses": [
+        "Eligibility and family branch"
+      ],
+      "bilingualStatus": "shared_reference"
     },
     {
       "block": "oas-pension",
@@ -70,7 +75,12 @@
         "s. 7(2) CPI computation and regulation-prescribed manner are external inputs"
       ],
       "unsupported_route_attempts": 0,
-      "stale": 0
+      "stale": 0,
+      "ruleClass": "computational",
+      "unformalizedGlosses": [
+        "Eligibility and CPI inputs"
+      ],
+      "bilingualStatus": "finite_grid_checked"
     },
     {
       "block": "cc-homicide-causation",
@@ -93,12 +103,32 @@
         "Pathway predicates and offence-specific elements outside section 222."
       ],
       "unsupported_route_attempts": 0,
-      "stale": 0
+      "stale": 0,
+      "ruleClass": "standard_dependent",
+      "unformalizedGlosses": [
+        "Significance after intervention and multiple sufficient causes",
+        "Elements of statutory means and individual offences",
+        "Sections 223–228 and Part I defences including s. 34",
+        "Purpose review and residual ambiguity"
+      ],
+      "bilingualStatus": "shared_reference",
+      "scenarioReport": "semantic/reports/section-222-scenarios.md",
+      "exception": {
+        "provision": "222(6)",
+        "bilingualStatus": "divergent_witnessed",
+        "theorem": "CaLaw.Semantics.Scenarios.divergence_iff",
+        "witness": "CaLaw.Semantics.Scenarios.strict_witness",
+        "condition": "Causation and conviction and death by sentence procured solely through other false evidence (non-testimonial).",
+        "resolution": "open",
+        "example": "semantic/examples/section-222.json"
+      }
     }
   ],
   "supplemental_bindings": [
     "calaw-cc-222-causation",
     "calaw-cc-222-5-pathways",
-    "calaw-cc-222-outcome"
+    "calaw-cc-222-outcome",
+    "calaw-cc-222-divergence",
+    "calaw-cc-222-scenario-input"
   ]
 }

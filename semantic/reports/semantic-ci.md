@@ -15,3 +15,9 @@ Missing, duplicate, malformed or non-verified results fail. REFUTED is
 reported separately from operational failures. The policy test checks the
 required IDs against the binding registry and exercises each failure mode.
 The workflow uploads the machine-readable results even on failure.
+
+Two additional mandatory Route C checks prove the exact bilingual
+disagreement condition and the scenario input contract. The workflow
+also runs the [scenario examples](section-222-scenarios.md) and invalid
+input tests. The registry now has eight required verdicts, comprising
+three pilots and five supplemental checks.

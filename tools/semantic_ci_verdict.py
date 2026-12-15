@@ -14,6 +14,8 @@ REQUIRED = {
     "calaw-cc-222-causation",
     "calaw-cc-222-5-pathways",
     "calaw-cc-222-outcome",
+    "calaw-cc-222-divergence",
+    "calaw-cc-222-scenario-input",
 }
 
 

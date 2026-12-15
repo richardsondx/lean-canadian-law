@@ -312,5 +312,100 @@
       "interp-cc-222-v2"
     ],
     "expected_scope": "Section 222(6) overrides (1) and (5) under both readings, with (4) possible categories."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-divergence",
+    "project_id": "lean-canadian-law",
+    "project_revision": "3837624",
+    "lean_module": "CaLaw.Semantics.HomicideScenarios",
+    "declaration": "CaLaw.Semantics.Scenarios.english",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.SectionCase",
+      "proposition": "CaLaw.Semantics.Scenarios.divergence x",
+      "target": "CaLaw.Semantics.Scenarios.english x ≠ CaLaw.Semantics.Scenarios.french x",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "false evidence": "broadEvidence",
+      "faux témoignages": "testimonyOnly"
+    },
+    "domain": {
+      "input": "x : CaLaw.Semantics.SectionCase"
+    },
+    "assumptions": [
+      "Complete conditional inputs. The two scopes are interpretive hypotheses. No credibility or statutory-purpose assessment."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.Scenarios.divergence_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "Exact necessary and sufficient condition for different section outcomes across both readings."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-222-scenario-input",
+    "project_id": "lean-canadian-law",
+    "project_revision": "3837624",
+    "lean_module": "CaLaw.Semantics.HomicideScenarios",
+    "declaration": "CaLaw.Semantics.Scenarios.accepted",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "daa9e7cbd1d47c1ef16162ea0873399f82d328772124a95148a7c647ba6867a6",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:222",
+        "revision": "855cdfc",
+        "sha256": "7043c5e944e82d937f74941e05a1c5d6b0897ca09b84293a53ceee5dd5b0ff5c",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-222-v2",
+    "reference_representation": {
+      "binder": "s : CaLaw.Semantics.Scenarios.Scenario",
+      "proposition": "CaLaw.Semantics.Scenarios.admissibleInput s",
+      "target": "CaLaw.Semantics.Scenarios.accepted s = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "provenance": "theory and source",
+      "observations": "observations",
+      "mixed questions": "standards"
+    },
+    "domain": {
+      "input": "s : CaLaw.Semantics.Scenarios.Scenario"
+    },
+    "assumptions": [
+      "Complete conditional inputs. The two scopes are interpretive hypotheses. No credibility or statutory-purpose assessment."
+    ],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.Scenarios.accepted_iff",
+    "route": "C",
+    "dependencies": [
+      "interp-cc-222-v2"
+    ],
+    "expected_scope": "Input consistency and presence of provenance labels for conditional section 222 scenarios. This is a modeling contract, not evidentiary admissibility."
   }
 ]

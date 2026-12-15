@@ -43,6 +43,8 @@ on:
       - "CaLawSemantics.lean"
       - "tools/semantic_ci_verdict.py"
       - "tests/test_semantic_ci_verdict.py"
+      - "tests/test_homicide_scenarios.py"
+      - "tools/semantics/Scenarios.lean"
       - "semantica.toml"
       - "lean-toolchain"
       - "lakefile.toml"
@@ -56,6 +58,8 @@ on:
       - "CaLawSemantics.lean"
       - "tools/semantic_ci_verdict.py"
       - "tests/test_semantic_ci_verdict.py"
+      - "tests/test_homicide_scenarios.py"
+      - "tools/semantics/Scenarios.lean"
       - "semantica.toml"
       - "lean-toolchain"
       - "lakefile.toml"
@@ -76,6 +80,8 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           build-args: "CaLaw CaLawSemantics"
+      - name: Test section 222 scenarios
+        run: python3 -m unittest discover -s tests -p test_homicide_scenarios.py
       - name: Semantica binding checks
         id: semantica
         uses: richardsondx/semantica/.github/actions/semantica-check@8b25b04ff58705045480408d93278ff66557d966
