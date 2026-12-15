@@ -239,22 +239,37 @@ def rule_ITA_163_1_1 : Rule :=
     defLinks := [],
     adminCond := some (.hasFact .liableToPenaltyUnderS163_1) }
 
-def rule_ITA_164_1 : Rule :=
-  { id := "ITA-164-1",
-    provision := "164(1)",
+def rule_ITA_164_1A : Rule :=
+  { id := "ITA-164-1A",
+    provision := "164(1)(a)",
+    sectionLabel := "164",
+    kind := .power,
+    actor := "the Minister",
+    statement := "If the return of a taxpayer's income for a taxation year has been made within 3 years from the end of the year, the Minister may (discretionary power) under three independently exercisable branches: (i) before sending the notice of assessment for the year, where the taxpayer is, for any purpose of the s. 127.1(2) definition refundable investment tax credit, a s. 127.1(2) qualifying corporation and claims in its return of income for the year to have paid an amount on account of its Part I tax payable for the year because of s. 127.1(1) in respect of its refundable investment tax credit, refund all or part of any amount claimed in the return as an overpayment for the year, not exceeding the amount by which the total determined under paragraph (f) (FR alinéa c)) of the s. 127.1(2) definition in respect of the taxpayer for the year exceeds the total determined under paragraph (g) (FR alinéa d)) of that definition in respect of the taxpayer for the year; (ii) before sending the notice of assessment for the year, where the taxpayer is a s. 125.4(1) qualified corporation, s. 125.5(1) eligible production corporation, or s. 125.6(1) qualifying journalism organization and an amount is deemed under s. 125.4(3), 125.5(3), or 125.6(2) or (2.1) to have been paid on account of its Part I tax payable for the year, refund all or part of any amount claimed in the return as an overpayment for the year, not exceeding the total of those amounts so deemed paid; and (iii) on or after sending the notice of assessment for the year, refund any overpayment for the year, to the extent that the overpayment was not refunded pursuant to subparagraph (i) or (ii) (without requiring written application). Section 127.1(1)-(2) (encoded in ita-sred) and unencoded overpayment/credit definitions (ss. 164(7), 125.4(1)/(3), 125.5(1)/(3), 125.6(1)/(2)/(2.1)) are external to this slice (named gaps).",
+    conditions := ["Chapeau (all branches): The taxpayer's return of income for the taxation year has been made within 3 years from the end of the year", "Subparagraph (a)(i) branch only (before sending the notice of assessment for the year): taxpayer is a s. 127.1(2) qualifying corporation claiming in its return to have paid an amount on account of Part I tax under s. 127.1(1) in respect of its refundable investment tax credit; refund of all or part of any amount claimed as an overpayment not exceeding the amount by which paragraph (f) exceeds paragraph (g) (FR alinéa c) exceeds alinéa d)) of the s. 127.1(2) definition for the taxpayer for the year", "Subparagraph (a)(ii) branch only (before sending the notice of assessment for the year): taxpayer is a s. 125.4(1) qualified corporation, s. 125.5(1) eligible production corporation, or s. 125.6(1) qualifying journalism organization with an amount deemed paid on account of Part I tax under s. 125.4(3), 125.5(3), or 125.6(2) or (2.1); refund of all or part of any amount claimed as an overpayment not exceeding the total of those amounts so deemed paid", "Subparagraph (a)(iii) branch only (on or after sending the notice of assessment for the year): refund of any overpayment for the year is limited to the extent that the overpayment was not refunded pursuant to subparagraph (i) or (ii)"],
+    overrides := [],
+    quote := "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister (a) may, (i) before sending the notice of assessment for the year, where the taxpayer is, for any purpose of the definition refundable investment tax credit (as defined in subsection 127.1(2)), a qualifying corporation (as defined in that subsection) and claims in its return of income for the year to have paid an amount on account of its tax payable under this Part for the year because of subsection 127.1(1) in respect of its refundable investment tax credit (as defined in subsection 127.1(2)), refund all or part of any amount claimed in the return as an overpayment for the year, not exceeding the amount by which the total determined under paragraph (f) of the definition refundable investment tax credit in subsection 127.1(2) in respect of the taxpayer for the year exceeds the total determined under paragraph (g) of that definition in respect of the taxpayer for the year, (ii) before sending the notice of assessment for the year, where the taxpayer is a qualified corporation (as defined in subsection 125.4(1)), an eligible production corporation (as defined in subsection 125.5(1)) or a qualifying journalism organization (as defined in subsection 125.6(1)) and an amount is deemed under subsection 125.4(3), 125.5(3) or 125.6(2) or (2.1) to have been paid on account of its tax payable under this Part for the year, refund all or part of any amount claimed in the return as an overpayment for the year, not exceeding the total of those amounts so deemed to have been paid, and (iii) on or after sending the notice of assessment for the year, refund any overpayment for the year, to the extent that the overpayment was not refunded pursuant to subparagraph (i) or (ii);",
+    formula := none,
+    amounts := [("3 years from end of taxation year (return filing prerequisite for refunds)", ⟨3, 1⟩)],
+    defLinks := [],
+    adminCond := some (.and (.hasFact .returnFiledWithin3YearsOfYearEnd) (.or (.or (.and (.and (.and (.and (.not (.or (.hasFact .onSendingNoticeOfAssessment) (.hasFact .noticeOfAssessmentSent))) (.hasFact .s127_1_2QualifyingCorp)) (.hasFact .claimedS127_1_1RefundableItcInReturn)) (.hasFact .claimedOverpaymentInReturn)) (.hasFact .refundWithinS127_1_2ItcCeiling)) (.and (.and (.and (.and (.not (.or (.hasFact .onSendingNoticeOfAssessment) (.hasFact .noticeOfAssessmentSent))) (.or (.or (.hasFact .s125_4_1QualifiedCorp) (.hasFact .s125_5_1EligibleProductionCorp)) (.hasFact .s125_6_1QualifyingJournalismOrg))) (.hasFact .amountDeemedPaidUnderS125_4_5_6)) (.hasFact .claimedOverpaymentInReturn)) (.hasFact .refundWithinS125_4_5_6DeemedTotal))) (.and (.or (.hasFact .onSendingNoticeOfAssessment) (.hasFact .noticeOfAssessmentSent)) (.hasFact .overpaymentNotRefundedUnderParaA_i_or_ii)))) }
+
+def rule_ITA_164_1B : Rule :=
+  { id := "ITA-164-1B",
+    provision := "164(1)(b)",
     sectionLabel := "164",
     kind := .duty,
     actor := "the Minister",
-    statement := "If a taxpayer's return of income for a taxation year is filed within 3 years from the end of the year, the Minister (a) may (discretionary power) refund qualifying pre-assessment refundable credits (ss. 127.1, 125.4–125.6) and on or after assessment refund any remaining overpayment, and (b) shall (mandatory duty) with all due dispatch make the post-assessment overpayment refund if the taxpayer applies in writing within the Minister's subsection 152(4) assessment period (reading s. 152(4) without paragraph 152(4)(a)). 'With all due dispatch' and unencoded overpayment/credit definitions (ss. 164(7), 127.1, 125.4-125.6) are named gaps.",
-    conditions := ["Return of income for the taxation year is filed within 3 years from the end of the year", "Mandatory refund under para (b) requires written application within the s. 152(4) period (excluding para (4)(a))"],
+    statement := "If the return of a taxpayer's income for a taxation year has been made within 3 years from the end of the year, the Minister shall, with all due dispatch, make the refund referred to in subparagraph 164(1)(a)(iii) (any overpayment for the year to the extent not refunded pursuant to subparagraph (a)(i) or (ii)) after sending the notice of assessment for the year if application for it is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess Part I tax payable by the taxpayer for the year (reading subsection 152(4) without reference to paragraph 152(4)(a)). 'With all due dispatch' and unencoded overpayment definitions (s. 164(7)) are named gaps.",
+    conditions := ["The taxpayer's return of income for the taxation year has been made within 3 years from the end of the year", "Made after sending the notice of assessment for the year, limited to the overpayment balance referred to in subparagraph 164(1)(a)(iii) (not refunded under subparagraph (a)(i) or (ii))", "Application for the refund is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess Part I tax payable by the taxpayer for the year (read without reference to paragraph 152(4)(a))"],
     overrides := [
-      { kind := .exception, target := "152(4)", targetEncoded := true, words := "if that subsection were read without reference to paragraph 152(4)(a)", note := "Modifies the s. 152(4) assessment period for refund applications by excluding paragraph 152(4)(a) (misrepresentation, fraud, or waiver)." },
+      { kind := .exception, target := "152(4)", targetEncoded := true, words := "if that subsection were read without reference to paragraph 152(4)(a)", note := "Modifies the s. 152(4) assessment period solely to compute the refund-application deadline by excluding paragraph 152(4)(a) (s. 152(4) assessment authority itself is unaffected)." },
     ],
-    quote := "If the return of a taxpayer’s income for a taxation year has been made within 3 years from the end of the year, the Minister",
+    quote := "and (b) shall, with all due dispatch, make the refund referred to in subparagraph (a)(iii) after sending the notice of assessment if application for it is made in writing by the taxpayer within the period within which the Minister would be allowed under subsection 152(4) to assess tax payable under this Part by the taxpayer for the year if that subsection were read without reference to paragraph 152(4)(a).",
     formula := none,
-    amounts := [("3 years from year-end filing deadline for refunds", ⟨3, 1⟩)],
+    amounts := [("3 years from end of taxation year (return filing prerequisite for refunds)", ⟨3, 1⟩)],
     defLinks := [],
-    adminCond := some (.and (.and (.hasFact .returnFiledWithin3YearsOfYearEnd) (.hasFact .noticeOfAssessmentSent)) (.hasFact .writtenRefundApplicationWithinS152_4Excl4a)) }
+    adminCond := some (.and (.and (.and (.hasFact .returnFiledWithin3YearsOfYearEnd) (.hasFact .noticeOfAssessmentSent)) (.hasFact .overpaymentNotRefundedUnderParaA_i_or_ii)) (.hasFact .writtenRefundApplicationWithinS152_4Excl4a)) }
 
 def rule_ITA_165_1 : Rule :=
   { id := "ITA-165-1",
@@ -386,7 +401,7 @@ def rule_ITA_231_2_1 : Rule :=
     defLinks := [],
     adminCond := some (.and (.or (.not (.hasFact .relatesToUnnamedPersons)) (.hasFact .hasS231_2_3JudicialAuthorization)) (.or (.or (.hasFact .purposeIsActAdminOrEnforcement) (.hasFact .purposeIsListedInternationalAgreement)) (.hasFact .purposeIsTaxTreaty))) }
 
-def rules : List Rule := [rule_ITA_150_1, rule_ITA_150_1_1, rule_ITA_150_2, rule_ITA_152_2, rule_ITA_152_3_1, rule_ITA_152_4, rule_ITA_152_7, rule_ITA_152_8, rule_ITA_158, rule_ITA_161_1, rule_ITA_162_1, rule_ITA_162_2, rule_ITA_162_7, rule_ITA_163_1_1, rule_ITA_164_1, rule_ITA_165_1, rule_ITA_165_3, rule_ITA_166_1_1, rule_ITA_166_1_7, rule_ITA_169_1, rule_ITA_220_3_1, rule_ITA_230_4, rule_ITA_231_2_1]
+def rules : List Rule := [rule_ITA_150_1, rule_ITA_150_1_1, rule_ITA_150_2, rule_ITA_152_2, rule_ITA_152_3_1, rule_ITA_152_4, rule_ITA_152_7, rule_ITA_152_8, rule_ITA_158, rule_ITA_161_1, rule_ITA_162_1, rule_ITA_162_2, rule_ITA_162_7, rule_ITA_163_1_1, rule_ITA_164_1A, rule_ITA_164_1B, rule_ITA_165_1, rule_ITA_165_3, rule_ITA_166_1_1, rule_ITA_166_1_7, rule_ITA_169_1, rule_ITA_220_3_1, rule_ITA_230_4, rule_ITA_231_2_1]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -692,21 +707,118 @@ theorem cond_adm_163_1_1_not_liable :
     adminCondHolds rule_ITA_163_1_1 {} = false := by
   decide
 
--- 12. ITA-164-1 (s. 164(1)(b)): mandatory overpayment refund duty
-theorem cond_adm_164_1_mandatory_para_b :
-    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = true := by
+-- 12a. ITA-164-1A (s. 164(1)(a)): discretionary refund power across branches (i), (ii), (iii)
+theorem cond_adm_164_1A_para_a_i_itc :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s127_1_2QualifyingCorp, .claimedS127_1_1RefundableItcInReturn, .claimedOverpaymentInReturn, .refundWithinS127_1_2ItcCeiling] } = true := by
   decide
 
-theorem cond_adm_164_1_return_past_3_years_fails :
-    adminCondHolds rule_ITA_164_1 { facts := [.noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+theorem cond_adm_164_1A_para_a_i_return_past_3_years_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.s127_1_2QualifyingCorp, .claimedS127_1_1RefundableItcInReturn, .claimedOverpaymentInReturn, .refundWithinS127_1_2ItcCeiling] } = false := by
   decide
 
-theorem cond_adm_164_1_para_b_no_assessment_fails :
-    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+theorem cond_adm_164_1A_para_a_i_on_sending_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .onSendingNoticeOfAssessment, .s127_1_2QualifyingCorp, .claimedS127_1_1RefundableItcInReturn, .claimedOverpaymentInReturn, .refundWithinS127_1_2ItcCeiling] } = false := by
   decide
 
-theorem cond_adm_164_1_para_b_no_application_fails :
-    adminCondHolds rule_ITA_164_1 { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent] } = false := by
+theorem cond_adm_164_1A_para_a_i_after_notice_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .s127_1_2QualifyingCorp, .claimedS127_1_1RefundableItcInReturn, .claimedOverpaymentInReturn, .refundWithinS127_1_2ItcCeiling] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_i_not_qualifying_corp_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .claimedS127_1_1RefundableItcInReturn, .claimedOverpaymentInReturn, .refundWithinS127_1_2ItcCeiling] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_i_no_itc_claim_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s127_1_2QualifyingCorp, .claimedOverpaymentInReturn, .refundWithinS127_1_2ItcCeiling] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_i_no_overpayment_claimed_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s127_1_2QualifyingCorp, .claimedS127_1_1RefundableItcInReturn, .refundWithinS127_1_2ItcCeiling] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_i_exceeds_ceiling_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s127_1_2QualifyingCorp, .claimedS127_1_1RefundableItcInReturn, .claimedOverpaymentInReturn] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_qualified_corp_125_4 :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s125_4_1QualifiedCorp, .amountDeemedPaidUnderS125_4_5_6, .claimedOverpaymentInReturn, .refundWithinS125_4_5_6DeemedTotal] } = true := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_eligible_prod_125_5 :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s125_5_1EligibleProductionCorp, .amountDeemedPaidUnderS125_4_5_6, .claimedOverpaymentInReturn, .refundWithinS125_4_5_6DeemedTotal] } = true := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_journalism_125_6 :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s125_6_1QualifyingJournalismOrg, .amountDeemedPaidUnderS125_4_5_6, .claimedOverpaymentInReturn, .refundWithinS125_4_5_6DeemedTotal] } = true := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_on_sending_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .onSendingNoticeOfAssessment, .s125_4_1QualifiedCorp, .amountDeemedPaidUnderS125_4_5_6, .claimedOverpaymentInReturn, .refundWithinS125_4_5_6DeemedTotal] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_after_notice_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .s125_4_1QualifiedCorp, .amountDeemedPaidUnderS125_4_5_6, .claimedOverpaymentInReturn, .refundWithinS125_4_5_6DeemedTotal] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_unqualified_corp_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .amountDeemedPaidUnderS125_4_5_6, .claimedOverpaymentInReturn, .refundWithinS125_4_5_6DeemedTotal] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_no_deemed_paid_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s125_4_1QualifiedCorp, .claimedOverpaymentInReturn, .refundWithinS125_4_5_6DeemedTotal] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_no_overpayment_claimed_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s125_4_1QualifiedCorp, .amountDeemedPaidUnderS125_4_5_6, .refundWithinS125_4_5_6DeemedTotal] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_ii_exceeds_deemed_total_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .s125_4_1QualifiedCorp, .amountDeemedPaidUnderS125_4_5_6, .claimedOverpaymentInReturn] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_iii_on_sending_notice :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .onSendingNoticeOfAssessment, .overpaymentNotRefundedUnderParaA_i_or_ii] } = true := by
+  decide
+
+theorem cond_adm_164_1A_para_a_iii_after_sending_notice :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .overpaymentNotRefundedUnderParaA_i_or_ii] } = true := by
+  decide
+
+theorem cond_adm_164_1A_para_a_iii_return_past_3_years_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.noticeOfAssessmentSent, .overpaymentNotRefundedUnderParaA_i_or_ii] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_iii_before_notice_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .overpaymentNotRefundedUnderParaA_i_or_ii] } = false := by
+  decide
+
+theorem cond_adm_164_1A_para_a_iii_already_refunded_fails :
+    adminCondHolds rule_ITA_164_1A { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent] } = false := by
+  decide
+
+-- 12b. ITA-164-1B (s. 164(1)(b)): mandatory post-assessment overpayment refund duty
+theorem cond_adm_164_1B_mandatory_para_b :
+    adminCondHolds rule_ITA_164_1B { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .overpaymentNotRefundedUnderParaA_i_or_ii, .writtenRefundApplicationWithinS152_4Excl4a] } = true := by
+  decide
+
+theorem cond_adm_164_1B_return_past_3_years_fails :
+    adminCondHolds rule_ITA_164_1B { facts := [.noticeOfAssessmentSent, .overpaymentNotRefundedUnderParaA_i_or_ii, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1B_para_b_no_assessment_fails :
+    adminCondHolds rule_ITA_164_1B { facts := [.returnFiledWithin3YearsOfYearEnd, .overpaymentNotRefundedUnderParaA_i_or_ii, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1B_para_b_on_sending_only_fails :
+    adminCondHolds rule_ITA_164_1B { facts := [.returnFiledWithin3YearsOfYearEnd, .onSendingNoticeOfAssessment, .overpaymentNotRefundedUnderParaA_i_or_ii, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1B_para_b_already_refunded_fails :
+    adminCondHolds rule_ITA_164_1B { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .writtenRefundApplicationWithinS152_4Excl4a] } = false := by
+  decide
+
+theorem cond_adm_164_1B_para_b_no_application_fails :
+    adminCondHolds rule_ITA_164_1B { facts := [.returnFiledWithin3YearsOfYearEnd, .noticeOfAssessmentSent, .overpaymentNotRefundedUnderParaA_i_or_ii] } = false := by
   decide
 
 -- 13. ITA-165-1 (s. 165(1)): notice of objection (90-day boundary + individual/GRE 1-year rule)
@@ -872,5 +984,5 @@ theorem cond_adm_231_2_1_no_valid_purpose_fails :
 end CaLaw.Rules.Administration
 
 namespace CaLaw.Rules
-export CaLaw.Rules.Administration (rule_ITA_150_1 rule_ITA_150_1_1 rule_ITA_150_2 rule_ITA_152_2 rule_ITA_152_3_1 rule_ITA_152_4 rule_ITA_152_7 rule_ITA_152_8 rule_ITA_158 rule_ITA_161_1 rule_ITA_162_1 rule_ITA_162_2 rule_ITA_162_7 rule_ITA_163_1_1 rule_ITA_164_1 rule_ITA_165_1 rule_ITA_165_3 rule_ITA_166_1_1 rule_ITA_166_1_7 rule_ITA_169_1 rule_ITA_220_3_1 rule_ITA_230_4 rule_ITA_231_2_1)
+export CaLaw.Rules.Administration (rule_ITA_150_1 rule_ITA_150_1_1 rule_ITA_150_2 rule_ITA_152_2 rule_ITA_152_3_1 rule_ITA_152_4 rule_ITA_152_7 rule_ITA_152_8 rule_ITA_158 rule_ITA_161_1 rule_ITA_162_1 rule_ITA_162_2 rule_ITA_162_7 rule_ITA_163_1_1 rule_ITA_164_1A rule_ITA_164_1B rule_ITA_165_1 rule_ITA_165_3 rule_ITA_166_1_1 rule_ITA_166_1_7 rule_ITA_169_1 rule_ITA_220_3_1 rule_ITA_230_4 rule_ITA_231_2_1)
 end CaLaw.Rules
