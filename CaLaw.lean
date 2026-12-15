@@ -6,6 +6,7 @@ import CaLaw.Rules.CanadaWorkersBenefit
 import CaLaw.Rules.CanadaWorkersBenefitAdvances
 import CaLaw.Rules.CanadaWorkersBenefitCoordination
 import CaLaw.Rules.CanadaWorkersBenefitFilingAndDeath
+import CaLaw.Rules.CanadaWorkersBenefitRelationships
 import CaLaw.Rules.CanadaChildBenefit
 import CaLaw.Rules.NonRefundableCredits
 import CaLaw.Rules.NonRefundableCreditsProperties

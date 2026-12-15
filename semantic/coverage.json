@@ -3,8 +3,8 @@
   "snapshot": "855cdfc65207a6906c414e09a77d7f93267c5356",
   "totals": {
     "encoded": 7048,
-    "verified": 32,
-    "bindings": 34
+    "verified": 39,
+    "bindings": 41
   },
   "instruments": {
     "acts_with_rules": 9,
@@ -39,7 +39,7 @@
     },
     "Income Tax Act (I-3.3)": {
       "encoded": 1965,
-      "verified": 27
+      "verified": 34
     },
     "Old Age Security Act (O-9)": {
       "encoded": 431,
@@ -499,7 +499,7 @@
       "act": "Income Tax Act (I-3.3)",
       "block": "ita-cwb",
       "encoded": 42,
-      "verified": 27
+      "verified": 34
     },
     {
       "act": "Income Tax Act (I-3.3)",
@@ -1020,6 +1020,83 @@
       "scope": "The return must be required or would be required if Part I tax were payable, and must fall outside all four listed excluded return categories.",
       "unresolved": [
         "Supply the return’s classification and the actual and counterfactual obligation findings. The evaluator does not establish the underlying filing duties or that a return has been filed."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-cohab-1226",
+      "block": "ita-cwb",
+      "rule": "CWB-D-COHAB-1226",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "A spouse or partner is cohabiting at the specified time unless a single breakdown-related separation period of at least 90 days contains the date being assessed.",
+      "unresolved": [
+        "Supply the relationship finding at the relevant time and the established continuous periods of living apart. Date indices use inclusive endpoints. The evaluator does not establish those facts or sum separate periods."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-cohab",
+      "block": "ita-cwb",
+      "rule": "CWB-D-COHAB",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The CWB cohabiting-spouse or common-law-partner definition delegates to section 122.6 at the same date.",
+      "unresolved": [
+        "The relationship and separation findings are supplied. The substantive section 122.6 predicate has its own binding."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-edep",
+      "block": "ita-cwb",
+      "rule": "CWB-D-EDEP",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "The claimant’s child qualifies under this definition if they resided with the claimant at year-end, were under 19 at year-end, and were not an eligible individual.",
+      "unresolved": [
+        "Supply the child and ordinary eligible-individual findings for the year. Subsection (10) separately assigns a dependant when claimants compete."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-espouse",
+      "block": "ita-cwb",
+      "rule": "CWB-D-ESPOUSE",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For an eligible claimant, the candidate spouse must be cohabiting with the claimant at year-end, resident in Canada throughout the year, and outside the ineligible-individual definition.",
+      "unresolved": [
+        "Assume an eligible claimant and supply the candidate spouse’s residence, cohabitation and ineligibility findings."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-child-252",
+      "block": "ita-cwb",
+      "rule": "CWB-D-CHILD-252",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Checks all four live inclusion branches in subsection 252(1), including whole dependence plus current custody and control or custody and control immediately before age 19.",
+      "unresolved": [
+        "Supply the legal relationship, dependence, custody and partner findings. This check covers the statutory inclusion branches. The general meaning of child remains a separate input where relevant."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-d-parent-252",
+      "block": "ita-cwb",
+      "rule": "CWB-D-PARENT-252",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "Checks the inclusion of current parents, former parents under subsection 252(1)(b), and parents of a spouse or common-law partner.",
+      "unresolved": [
+        "Supply the relationship findings, including whether the historic child status arose specifically under paragraph 252(1)(b)."
+      ]
+    },
+    {
+      "semantic_id": "calaw-cwb-122.7-1.2",
+      "block": "ita-cwb",
+      "rule": "CWB-122.7-1.2",
+      "competing": [],
+      "verdict": "VERIFIED",
+      "scope": "For the eligible-dependant and eligible-individual definitions, preserve parent status when covered assistance is the sole obstacle, except for a special allowance for that child in the taxation year.",
+      "unresolved": [
+        "Supply ordinary parent status and whether assistance under a federal, provincial or Indigenous governing body program for the other person is the sole obstacle. Determine special-allowance status separately. The exception does not undo independently established parent status."
       ]
     }
   ]
