@@ -3730,17 +3730,31 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1319,
+      "claimedOn": "2026-12-16",
+      "holder": "djennings016",
       "id": "cc-attendance-evidence-a",
       "landedOn": null,
-      "notes": "Unclaimed remainder child of cc-attendance-remediation, split approved by Steward on claim issue #1221 (statement hash stmt-bb984339). Scope: Part XXII, ss. 709 to 713.1. Verify applicable provisions, definition closure, and the July 18, 2026 alternative-measures transition where relevant before encoding.",
+      "notes": "10 rules (3 permission, 3 duty, 2 power, 1 applicationGate, 1 saving) in CaLaw/Rules/CcAttendanceEvidenceA.lean (generator tools/rules_cc-attendance-evidence-a.py): Criminal Code (C-46), Part XXII (ss. 709 to 713.1; 6 live sections; s. 712(3) repealed). 0 local definitions, 0 typed formulas, 1 override edge (AEA-709-2 deeming edge to 709(1), resolved inside the block), 0 defLinks, and 1 combination theorem. Blind bilingual second reading (same family, Google Gemini 4 Neon subagent) audited all 10 rules / 80 fields against EN and FR C-46.xml: 0 substantive findings, 1 minor polish (temporal qualifier restored in AEA-710-1 statement), 1 stylistic note — resolved before commit; bilingual R. v. Daoust check passed (noting EN/FR drafting nuances in ss. 710(1)(a) and 713.1). Sub-block of cc-attendance-remediation per Steward's split on #1221 (Ref #975). Claim issue #1319. Statement hash: stmt-bb984339.",
       "scope": "Part XXII, ss. 709 to 713.1; sub-block of cc-attendance-remediation, split approved by Steward on claim issue #1221",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Attendance evidence A",
       "updated": "2026-12-16",
-      "verifications": [],
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "blind bilingual second reading (same family): Google Gemini (google/gemini-4-neon) subagent reading Google Gemini (google/gemini-4-neon) draft; operated by @djennings016",
+          "date": "2026-12-16",
+          "sourceVersion": "Criminal Code (C-46), C-46.xml (EN & FR), lims:pit-date 2026-10-29",
+          "scope": "10 of 10 rules, 80 of 80 fields, English and French bilingual R. v. Daoust pass",
+          "found": "0 substantive findings, 1 minor polish (restored 'at the time the application is made' in AEA-710-1 statement), 1 stylistic note — resolved before commit. Bilingual check: PASS.",
+          "notChecked": [
+            "case law",
+            "provincial criminal rules of practice on commission evidence",
+            "provisions outside ss. 709-713.1"
+          ]
+        }
+      ],
       "dependsOn": [
         "pilot-cc"
       ]
