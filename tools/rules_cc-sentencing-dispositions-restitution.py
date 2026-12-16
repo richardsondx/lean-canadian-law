@@ -200,7 +200,7 @@ DATA = [
                     O("exception", "739", "does not prevent the court from making an order")),
          links=(COURT,)),
     rule("739.2", "FULL", "duty", "the court",
-         "Specify the day by which the offender must pay the full amount in the restitution order unless the court considers that instalments should be used.",
+         "Require the offender to pay the full amount specified in the restitution order by the day the court specifies in that order, unless the court considers that the amount should be paid in instalments.",
          "require the offender to pay the full amount specified in the order by the day specified in the order",
          conditions=(ORDER, "The court does not consider instalments appropriate."), links=(COURT,)),
     rule("739.2", "PERIODIC", "duty", "the court",
