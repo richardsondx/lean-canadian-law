@@ -2,7 +2,12 @@ import csv
 import json
 import unittest
 
-from generate import historical_difference, repeal_only
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from generate import collect, emit, historical_difference, repeal_only
 from law_history import ROOT, PIN, changes, parse
 
 
@@ -43,6 +48,37 @@ class HistoryTests(unittest.TestCase):
         candidate = present | {"fr": missing["fr"]}
         self.assertEqual(changes(present, candidate, scope),
                          ["fr:check-Sch. V", "fr:schedule-0"])
+
+    def test_bilingual_pagination(self):
+        en, fr = "C.R.C. 1955, p. 2561", "C.R.C. 1955, p. 2802"
+        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+            root = Path(tmp)
+            for folder in ("eng/acts", "fra/lois", "eng/regulations", "fra/reglements", "lookup"):
+                (root / folder).mkdir(parents=True)
+            (root / "lookup/lookup.xml").write_text(
+                '<Regulations><Regulation id="536268e" olid="524935f"/>'
+                '<Regulation id="524935f" olid="536268e"/></Regulations>')
+            for folder, key, citation in [("eng/regulations", "536268", en),
+                                          ("fra/reglements", "524935", fr)]:
+                (root / folder / "postal.xml").write_text(
+                    f'<Regulation xmlns:lims="http://justice.gc.ca/lims" lims:id="{key}">'
+                    f'<InstrumentNumber>{citation}</InstrumentNumber>'
+                    '<Body><Section><Label>1</Label></Section></Body></Regulation>')
+            groups = collect(tmp)
+            self.assertEqual(emit(groups, tmp)["divergences"], 0)
+            index = (root / "CaLaw/Index.lean").read_text()
+            for citation in (en, fr):
+                self.assertIn(citation, index)
+            french = groups["fr-regs"][0]
+            french["sections"][0]["label"] = "2"
+            emit(groups, tmp)
+            with (root / "results/divergences.csv").open() as f:
+                self.assertEqual([r["divergence"] for r in csv.DictReader(f)],
+                                 ["section only in English", "section only in French"])
+            french["otherLanguageId"] = None
+            emit(groups, tmp)
+            with (root / "results/divergences.csv").open() as f:
+                self.assertEqual([r["chapter"] for r in csv.DictReader(f)], [en, fr])
 
     def test_release(self):
         data = json.loads((ROOT / "results/law-history.json").read_text())

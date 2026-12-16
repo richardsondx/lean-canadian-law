@@ -579,7 +579,9 @@ def parse_file(path, lang=None):
                 expanded.append({"ctx": s["ctx"], "label": c,
                                  "subs": s["subs"] if i == 0 else [],
                                  "t": s.get("t", 0), "repealOnly": s["repealOnly"]})
+    lims_id = root.get("{http://justice.gc.ca/lims}id")
     return {"chapter": chapter, "title": title, "sections": expanded,
+            "lookupId": lims_id + lang[0] if lims_id and lang else None,
             "repealed": root.find("Repealed") is not None,
             "defs": defs, "internalRefs": internal, "externalRefs": external,
             "defRefs": defrefs, "blockSections": block_sections,
@@ -690,6 +692,12 @@ def canon_label(label):
     return label
 
 def collect(src):
+    # Justice Canada identifies translations with reciprocal Other Language IDs.
+    lookup = os.path.join(src, "lookup", "lookup.xml")
+    other = {}
+    if os.path.isfile(lookup):
+        other = {e.get("id"): e.get("olid") for e in ET.parse(lookup).iter()
+                 if e.get("id") and e.get("olid")}
     groups = {}
     layout = {
         "en-acts": "eng/acts", "en-regs": "eng/regulations",
@@ -702,6 +710,7 @@ def collect(src):
         for f in files:
             rec = parse_file(os.path.join(d, f), lang=gname[:2])
             rec["file"] = f
+            rec["otherLanguageId"] = other.get(rec["lookupId"])
             if not rec["chapter"]:
                 rec["chapter"] = f[:-4].replace("_", " ")
             out.append(rec)
@@ -1291,6 +1300,15 @@ def emit(cache, outdir, only=None):
     for kind in ("acts", "regs"):
         en = {pairkey(r["chapter"]): r for r in groups[f"en-{kind}"]}
         fr = {pairkey(r["chapter"]): r for r in groups[f"fr-{kind}"]}
+        # Reconcile unmatched citations only. Keep both chapters intact for
+        # the per-language indexes, proofs and reference checks.
+        unmatched_fr = {fr[k]["lookupId"]: k for k in fr.keys() - en.keys()
+                        if fr[k].get("lookupId")}
+        for k in sorted(en.keys() - fr.keys()):
+            counterpart = unmatched_fr.get(en[k].get("otherLanguageId"))
+            if (counterpart in fr and en[k].get("lookupId")
+                    and fr[counterpart].get("otherLanguageId") == en[k]["lookupId"]):
+                fr[k] = fr.pop(counterpart)
         for k in sorted(set(en) | set(fr)):
             if k not in en:
                 div_rows.append([kind, k, "instrument only in French", "", ""])
@@ -1516,9 +1534,10 @@ def main():
         if cache is None:
             with open(a.cache) as f:
                 cache = json.load(f)
-            # Old caches omit instrument repeal metadata. Re-read the XML
+            # Old caches omit repeal or language pairing metadata. Re-read the XML
             # instead of silently counting historical entries as current.
-            if any("repealed" not in record for group in cache.values() for record in group):
+            if any("repealed" not in record or "otherLanguageId" not in record
+                   for group in cache.values() for record in group):
                 cache = collect(a.src)
         emit(cache, a.out, only=a.only)
 
