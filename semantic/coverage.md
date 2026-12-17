@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**38 of 7,898 encoded rules** have a proof at the stated scope across 40 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**39 of 7,971 encoded rules** have a proof at the stated scope across 41 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 5 | 1592 |
+| Criminal Code (C-46) | 6 | 1665 |
 | Employment Insurance Act (E-5.6) | 0 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 27 | 1966 |
@@ -31,9 +31,11 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | bia-proposals | 0 | 271 |
 | bia-surplus-income | 0 | 28 |
 | cc-alternative-measures-b | 0 | 28 |
+| cc-appeals-indictable-procedure | 0 | 52 |
 | cc-appeals-indictable-rights | 0 | 32 |
 | cc-appeals-supreme-court | 0 | 25 |
 | cc-assaults | 0 | 40 |
+| cc-attendance-evidence-b | 0 | 11 |
 | cc-attendance-evidence-c | 0 | 15 |
 | cc-attendance-process-a | 0 | 22 |
 | cc-attendance-process-b | 0 | 25 |
@@ -42,10 +44,10 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-conjugal-marriage | 0 | 23 |
 | cc-defamatory-libel | 0 | 35 |
 | cc-duties-negligence | 0 | 22 |
-| cc-extraterritorial-jurisdiction | 0 | 49 |
+| cc-extraterritorial-jurisdiction | 1 | 49 |
 | cc-false-pretences | 0 | 23 |
 | cc-forgery-documents | 0 | 55 |
-| cc-foundations-general | 0 | 43 |
+| cc-foundations-general | 1 | 43 |
 | cc-hate-conversion-therapy | 0 | 61 |
 | cc-homicide-causation | 3 | 19 |
 | cc-kidnapping-trafficking-abduction | 0 | 40 |
@@ -56,6 +58,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-records-production | 0 | 65 |
 | cc-remediation-agreements-approval | 0 | 42 |
 | cc-remediation-agreements-b | 0 | 26 |
+| cc-remote-attendance-a | 0 | 10 |
 | cc-sentencing-dispositions-discharge | 0 | 17 |
 | cc-sentencing-dispositions-fines | 0 | 38 |
 | cc-sentencing-dispositions-probation-administration | 0 | 42 |
