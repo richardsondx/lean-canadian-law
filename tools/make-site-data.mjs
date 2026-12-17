@@ -448,7 +448,7 @@ const mergedPrsForLifts = (await getAll(`https://api.github.com/repos/${OWNER}/$
 // tier merged after the close, the earliest merged of them
 // stands, so the record still names a PR from the claim's own
 // lifetime rather than none.
-const closingPrFor = claim => {
+const closingPrFor = (claim, explicitOnly = false) => {
   const openedMs = Date.parse(claim.openedAt || claim.createdAt || "");
   const closedMs = Date.parse(claim.closedAtFull || claim.closedAt || "");
   const afterOpen = p => !(openedMs >= 0) || Date.parse(p.merged_at) >= openedMs;
@@ -464,7 +464,7 @@ const closingPrFor = claim => {
     new RegExp(`(?:Closes?|Fixes|Resolves?)\\s+#${claim.number}\\b`, "i").test(p.body || "") ||
     claimFromText(p.title, p.body) === claim.number));
   const byReference = pick(explicit);
-  if (byReference) return byReference;
+  if (byReference || explicitOnly) return byReference;
   const byBlockAuthor = mergedPrsForLifts.filter(p => afterOpen(p) && claim.block && claim.author &&
     blockFromText(p.title, p.body) === claim.block && p.user.login === claim.author);
   const byBlock = pick(byBlockAuthor);
@@ -742,7 +742,7 @@ const duplicateRulings = [/closed as (?:the |a )?duplicate/i, /is the duplicate/
 const releaseRulings = [/this claim is released/i, /releasing this claim/i, /claim releases on/i, /release the claims that have no code/i, /released under the 48/i];
 const closedClaimIssues = (closedIssuesForLifts || []).filter(i => !i.pull_request && /^Claim:/i.test(i.title)).map(i => {
   const m = i.title.match(/Claim:\s*`?([a-z0-9-]+)`?/i);
-  return { number: i.number, block: m ? m[1] : null, author: i.user.login, createdAt: torontoDay(i.created_at), closedAt: i.closed_at ? torontoDay(i.closed_at) : null, openedAt: i.created_at, closedAtFull: i.closed_at };
+  return { number: i.number, block: m ? m[1] : null, author: i.user.login, createdAt: torontoDay(i.created_at), closedAt: i.closed_at ? torontoDay(i.closed_at) : null, openedAt: i.created_at, closedAtFull: i.closed_at, declined: i.state_reason === "not_planned" };
 }).filter(c => c.block);
 const claimHistory = {};
 for (const b of blocks) claimHistory[b.id] = [];
@@ -764,14 +764,27 @@ for (const c of closedClaimIssues) {
     reason = sentence.trim().slice(0, 200) || null;
     break;
   }
+  // A cap release can precede a real submission (claim #1357).
+  // Retain both events. Only lift attribution uses proximity matching.
+  const capRelease = comments.find(x => x.user?.login === "github-actions[bot]" &&
+    x.body?.includes("This reservation is being released."));
   if (state === "closed") {
-    const closer = closingPrFor(c);
-    if (closer && torontoDay(closer.merged_at) === c.closedAt) {
-      state = "completed"; pr = closer.number;
+    const closer = closingPrFor(c, true);
+    const released = c.declined || capRelease;
+    if (closer && (!released || (closer.user.login === c.author &&
+        blockFromText(closer.title, closer.body) === c.block)) &&
+        torontoDay(closer.merged_at) === c.closedAt) {
+      state = "completed";
+      pr = closer.number;
       if (!home) { const pb = blockFromText(closer.title, closer.body); if (pb && knownBlocks.has(pb)) home = pb; }
+    } else if (capRelease) {
+      state = "released";
     }
   }
-  if (home) claimHistory[home].push({ claimant: c.author, issue: c.number, opened: c.createdAt, closed: c.closedAt, state, pr, reason });
+  if (home) claimHistory[home].push({
+    claimant: c.author, issue: c.number, opened: c.createdAt, closed: c.closedAt, state, pr, reason,
+    ...(capRelease ? { capReleasedOn: torontoDay(capRelease.created_at) } : {}),
+  });
 }
 for (const b of blocks) claimHistory[b.id].sort((a, b) => (a.opened < b.opened ? -1 : a.opened > b.opened ? 1 : a.issue - b.issue));
 

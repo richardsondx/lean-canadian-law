@@ -9025,6 +9025,57 @@ structure EiReviewCase where
   requestDay : Nat
   extendedThrough : Option Nat := none
 
+/-- Routes listed in Criminal Code s. 774. -/
+inductive ExtraordinaryRemedyRoute where
+  | certiorari | habeasCorpus | mandamus | procedendo | prohibition
+  deriving DecidableEq, Repr
+
+/-- Established facts for the same proceeding and, for s. 776, the
+    conviction or order sought to be removed. -/
+structure ExtraordinaryRemedyCase where
+  route : Option ExtraordinaryRemedyRoute := none
+  criminalMatter : Bool := false
+  institutedBeforeCompetentCourt : Bool := false
+  broughtByOrForDetainee : Bool := false
+  /-- Charged with an offence. -/
+  custodyBecauseCharged : Bool := false
+  /-- Convicted of an offence. -/
+  custodyBecauseConvicted : Bool := false
+  seeksReviewOfImprisonment : Bool := false
+  legalityDetermined : Bool := false
+  interimDetentionOrdered : Bool := false
+  /-- A judge, justice or provincial court judge, with or without the warrant. -/
+  recipientIsJudgeOrJustice : Bool := false
+  courtConsidersDirectionFurthersJustice : Bool := false
+  appealTaken : Bool := false
+  defendantAppeared : Bool := false
+  defendantPleaded : Bool := false
+  meritsTried : Bool := false
+  appealAvailable : Bool := false
+  deriving Repr
+
+inductive ExtraordinaryRemedyCond where
+  | partScope | furtherDetention | judicialDirection | priorAppeal | availableAppealNotTaken
+  deriving DecidableEq, Repr
+
+def ExtraordinaryRemedyCond.eval (c : ExtraordinaryRemedyCase)
+    (condition : ExtraordinaryRemedyCond) : Bool :=
+  let partScope := c.criminalMatter && c.route.isSome
+  let furtherDetention := partScope &&
+    c.institutedBeforeCompetentCourt && c.broughtByOrForDetainee &&
+    (c.custodyBecauseCharged || c.custodyBecauseConvicted) &&
+    c.seeksReviewOfImprisonment && !c.legalityDetermined
+  let certiorari := c.criminalMatter && c.route == some .certiorari
+  match condition with
+  | .partScope => partScope
+  | .furtherDetention => furtherDetention
+  | .judicialDirection =>
+      furtherDetention && c.interimDetentionOrdered && c.recipientIsJudgeOrJustice &&
+        c.courtConsidersDirectionFurthersJustice
+  | .priorAppeal => certiorari && c.appealTaken
+  | .availableAppealNotTaken =>
+      certiorari && c.defendantAppeared && c.defendantPleaded &&
+        c.meritsTried && c.appealAvailable && !c.appealTaken
 /-- The Parts expressly incorporated by Criminal Code s. 795. -/
 inductive SummaryConvictionPart where
   | xvi | xviii | xviiiOne | xx | xxOne | xxiiPoint01
@@ -9195,6 +9246,7 @@ structure Rule where
   /-- Alternative sets of jointly required facts for Division IV.1 applicability. -/
   ipiCond : Option (List (List IpiFact)) := none
   eiReviewCond : Option EiReviewCond := none
+  extraordinaryRemedyCond : Option ExtraordinaryRemedyCond := none
   summaryConvictionInformationCond : Option SummaryConvictionInformationCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
