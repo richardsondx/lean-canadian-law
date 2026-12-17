@@ -1002,9 +1002,9 @@ for (const { author, parents } of commitHistory) {
 }
 const contributors = [...people.values()].sort((a, b) => a.login.localeCompare(b.login));
 
-// --- findings, from the Finding issues: open waits for validation,
-// closed with a merged fix pull request naming the same code is fixed ---
-const closedIssues = await get(`https://api.github.com/repos/${OWNER}/${REPO}/issues?state=closed&per_page=100`) || [];
+// Retain the full history and use issue numbers, since rule prefixes collide.
+import { findingStatus } from "./finding-status.mjs";
+const closedIssues = closedIssuesForLifts;
 const sectionOf = (body, name) => { const m = (body || "").split(new RegExp(`^## ${name}\\s*$`, "m")); if (m.length < 2) return ""; return m[1].split(/^## /m)[0].trim(); };
 const bulletsOf = txt => txt.split("\n").filter(l => l.startsWith("- ")).map(l => l.slice(2).trim());
 const JUR_BY_REPO = { "lean-canadian-law": "Federal", "lean-ontario-law": "Ontario", "lean-alberta-law": "Alberta", "lean-british-columbia-law": "British Columbia", "lean-quebec-law": "Quebec", "lean-manitoba-law": "Manitoba", "lean-saskatchewan-law": "Saskatchewan", "lean-nova-scotia-law": "Nova Scotia", "lean-new-brunswick-law": "New Brunswick", "lean-newfoundland-law": "Newfoundland and Labrador", "lean-pei-law": "Prince Edward Island", "lean-yukon-law": "Yukon", "lean-northwest-territories-law": "Northwest Territories", "lean-nunavut-law": "Nunavut" };
@@ -1013,23 +1013,18 @@ for (const i of [...(issues || []), ...closedIssues]) {
   if (i.pull_request) continue;
   if (!/^Finding:\s/.test(i.title || "")) continue;
   const rest = i.title.replace(/^Finding:\s+/, "");
-  const idM = rest.match(/^([A-Z]{2,}-\d+-\d+|\S+\s+D\d+)\b/);
-  const id = idM ? idM[1] : rest.split(" ")[0];
+  const id = `federal-${i.number}`;
   const claimTxt = sectionOf(i.body, "Claim").split("\n")[0].trim() || rest;
-  const locTxt = sectionOf(i.body, "Locations");
-  const repoFull = (locTxt.match(/Repo:\s*(\S+)/) || [])[1] || `${OWNER}/${REPO}`;
-  const repo = repoFull.split("/")[1] || repoFull;
-  const sampleBullets = bulletsOf(sectionOf(i.body, "Sample"));
+  const repoFull = `${OWNER}/${REPO}`, repo = REPO;
+  const sampleText = sectionOf(i.body, "Sample") || sectionOf(i.body, "Validation Pack");
+  const sampleBullets = bulletsOf(sampleText);
+  const sample = sampleBullets.join(" ") || sampleText || i.html_url;
   const sizeM = (sampleBullets[0] || "").match(/Items checked:\s*(\d+)/);
   const methodBullets = bulletsOf(sectionOf(i.body, "Method"));
-  const sourceTxt = (methodBullets[0] || "").replace(/^Official source checked against:\s*/, "");
-  let status = "awaiting-validation", fixedBy = null, fixDate = null, fixUrl = null;
-  if (i.state === "closed") {
-    const fix = allMerged.find(pr => new RegExp(`\\b${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(pr.title || ""));
-    if (fix) { status = "fixed"; fixedBy = fix.user.login; fixDate = torontoDay(fix.merged_at); fixUrl = fix.html_url; }
-    else status = "confirmed";
-  }
-  findings.push({ id, claim: { en: claimTxt, fr: claimTxt }, repo, repoUrl: `https://github.com/${repoFull}`, jurisdiction: JUR_BY_REPO[repo] || "Federal", reporterGithub: i.user.login, sampleSize: sizeM ? Number(sizeM[1]) : null, sample: { en: sampleBullets.join(" "), fr: sampleBullets.join(" ") }, status, filedOn: torontoDay(i.created_at), issueUrl: i.html_url, source: { en: sourceTxt, fr: sourceTxt }, fixedBy, fixDate, fixUrl, determinationBy: null });
+  const sourceTxt = (methodBullets[0] || sectionOf(i.body, "Method") || i.html_url).replace(/^Official source checked against:\s*/, "");
+  const outcome = findingStatus(i, commentsFor(i.number), allMerged);
+  const fixDate = outcome.mergedAt ? torontoDay(outcome.mergedAt) : null;
+  findings.push({ id, claim: { en: claimTxt, fr: claimTxt }, repo, repoUrl: `https://github.com/${repoFull}`, jurisdiction: JUR_BY_REPO[repo] || "Federal", reporterGithub: i.user.login, sampleSize: sizeM ? Number(sizeM[1]) : null, sample: { en: sample, fr: sample }, ...outcome, filedOn: torontoDay(i.created_at), issueUrl: i.html_url, source: { en: sourceTxt, fr: sourceTxt }, fixDate });
 }
 findings.sort((a, b) => a.filedOn < b.filedOn ? -1 : 1);
 
