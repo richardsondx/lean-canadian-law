@@ -438,6 +438,12 @@ FORMER_NAMES = [
      "Former French title of the Department of Employment and "
      "Social Development Act (H-5.7); the Act was renamed in 2013."),
     # Repealed or revoked instruments: repealedInstrument.
+    ("Territorial Sea and Fishing Zones Act", "en", "repealedInstrument",
+     None, "R.S.C. 1985, c. T-8. Repealed by S.C. 1996, c. 31, s. 55, "
+     "effective January 31, 1997."),
+    ("Loi sur la mer territoriale et la zone de pêche", "fr", "repealedInstrument",
+     None, "French title of the Territorial Sea and Fishing Zones Act "
+     "(T-8), repealed effective January 31, 1997."),
     ("Loi sur la citoyenneté canadienne", "fr", "repealedInstrument",
      None,
      "The Canadian Citizenship Act, R.S.C. 1970, c. C-19, "
