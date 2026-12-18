@@ -40,6 +40,7 @@ PROSECUTOR = "CC-785-PROSECUTOR"
 AG = "CC-2-AG"
 PERSON = "CC-2-PERSON"
 JUSTICE = "CC-2-JUSTICE"
+COUNSEL = "CC-2-COUNSEL"
 MENTAL_DISORDER = "CC-2-MENTAL-DISORDER"
 UNFIT = "CC-2-UNFIT-TO-STAND-TRIAL"
 DEFINITION_IDS = {
@@ -53,11 +54,13 @@ DEFINITION_IDS = {
     ),
     "FoundationsGeneral": ("cc-foundations-general", (AG,)),
     "CcJuryPriorConvictionsJurisdiction": ("cc-jury-prior-convictions-jurisdiction", (JUSTICE,)),
+    "CcJuryQualificationsEmpanelling": ("cc-jury-qualifications-empanelling", (COUNSEL,)),
 }
 
 PART = "The proceeding is within the proceedings to which Part XXVII applies."
 NOTICE = "A notice of appeal is filed under section 830."
-FALLBACK_DIVERGENCE = "English trigger: no applicable rules of court otherwise provide for the appeal period and manner. French trigger: no such rules exist. A case where rules exist but do not address a detail is reserved."
+FALLBACK_DIVERGENCE = ("The statutory fallback is available. English refers to the absence of applicable rules otherwise providing for the appeal period and manner. "
+                       "French refers to the absence of such rules. A case where applicable rules exist but leave a detail unaddressed is reserved.")
 AG_EXCLUSION = "The appellant is not the Attorney General or counsel acting on the Attorney General's behalf."
 
 
@@ -88,9 +91,9 @@ APPEAL_COURT_NUNAVUT = "CC-829-2-APPEAL-COURT-NUNAVUT"
 DATA = [
     rule(
         "829(1)", "definition", "the Act",
-        "For sections 830 to 838, in a province and subject to subsection 829(2), appeal court means the superior court of criminal jurisdiction for that province. The provision does not state the general appeal court for territories outside the Nunavut case in subsection (2).",
+        "For sections 830 to 838, appeal court means the superior court of criminal jurisdiction for the province, subject to the special Nunavut branch in subsection 829(2). Under Interpretation Act sections 3 and 35, province includes Yukon, the Northwest Territories and Nunavut unless a contrary intention appears. Criminal Code section 2 identifies the Supreme Court in Yukon and the Northwest Territories and the Nunavut Court of Justice in Nunavut for the general superior-court definition.",
         "appeal court means, in any province, the superior court of criminal jurisdiction for the province",
-        suffix="-APPEAL-COURT", conditions=("The appeal is in a province.",),
+        suffix="-APPEAL-COURT", conditions=("The definition is used for sections 830 to 838 in a province within Interpretation Act sections 3 and 35.",),
         overrides=(edge("subjectTo", "829(2)", "Subject to subsection (2)",
                         "Subsection (2) supplies the special Nunavut appeal-court definition."),),
     ),
@@ -136,11 +139,9 @@ DATA = [
     ),
     rule(
         "830(3)", "duty", "the appellant",
-        "If no applicable rules of court otherwise provide, the appellant must serve a written notice of appeal on the respondent and file a copy with the appeal court, together with proof of service, within thirty days after the specified disposition date. The English and French fallback triggers differ in wording; application where rules exist but do not address a detail is reserved.",
+        "Under the legally available statutory fallback, serve a written notice of appeal on the respondent. File a copy of the notice and proof of service with the appeal court within thirty days after the date of the conviction, judgment, verdict of acquittal or other final order or determination that is the subject of the appeal.",
         "a notice of appeal in writing shall be served on the respondent and a copy thereof, together with proof of service, shall be filed with the appeal court within thirty days",
-        suffix="-STATUTORY-FALLBACK", conditions=("The appeal is brought under section 830.", FALLBACK_DIVERGENCE,
-            "A written notice of appeal is served on the respondent.",
-            "A copy of the notice and proof of service are filed with the appeal court within thirty days after the date of the conviction, judgment, verdict of acquittal or other final order or determination appealed from."),
+        suffix="-STATUTORY-FALLBACK", conditions=("The appeal is brought under section 830.", FALLBACK_DIVERGENCE),
         definitions=(APPEAL_COURT,),
     ),
     rule(
@@ -152,7 +153,7 @@ DATA = [
     ),
     rule(
         "831", "applicationGate", "Part XXVII of the Criminal Code",
-        "For an appeal under section 830, the provisions of sections 816, 817, 819 and 825 apply with the modifications required by the circumstances. Their detailed release, custody, abandonment and appeal procedures are outside this block.",
+        "For an appeal under section 830, the provisions of sections 816, 817, 819 and 825 apply with the modifications required by the circumstances. The custody expedition rule qualifies section 819’s hearing-date procedure. The other incorporated procedures continue to apply with the modifications the circumstances require.",
         "The provisions of sections 816, 817, 819 and 825 apply, with such modifications as the circumstances require",
         suffix="-INCORPORATED-PROCEDURE", conditions=("The appeal is brought under section 830.", "The referenced provisions are applied with modifications required by the circumstances."),
     ),
@@ -162,8 +163,8 @@ DATA = [
         "the appeal court shall, after giving the prosecutor a reasonable opportunity to be heard, give such directions as it thinks necessary for expediting the hearing of the appeal",
         suffix="-EXPEDITE-CUSTODY-APPEAL", conditions=("The appeal is brought under section 830.", "An application is received from the person having custody of an appellant described in section 819.", "The application seeks appointment of a date for the appeal hearing.", "The prosecutor has a reasonable opportunity to be heard."),
         definitions=(APPEAL_COURT, PERSON, PROSECUTOR),
-        overrides=(edge("exception", "sections 816, 817, 819 and 825", "except that",
-                        "This custody-related hearing procedure qualifies the ordinary application of the referenced appeal procedures."),),
+        overrides=(edge("exception", "819", "except that",
+                        "The expedited custody procedure qualifies the hearing-date process under section 819. It does not displace the imports of sections 816, 817 and 825."),),
     ),
     rule(
         "832(1)", "power", "the appeal court",
@@ -173,7 +174,7 @@ DATA = [
     ),
     rule(
         "832(1)", "power", "the appeal court",
-        "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2).",
+        "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2). Criminal Code section 2 and Form 32 supply the recognizance definition and form as external dependencies.",
         "in any other case, order that the appellant appear before a justice and enter into a recognizance as provided in section 817",
         suffix="-OTHER-RECOGNIZANCE", conditions=(NOTICE, "The appellant is not the defendant."), definitions=(APPEAL_COURT, JUSTICE),
     ),
@@ -184,7 +185,7 @@ DATA = [
         suffix="-AG-EXCLUSION", conditions=("The appellant is the Attorney General or counsel acting on behalf of the Attorney General.",),
         overrides=(edge("exception", "832(1)", "does not apply",
                         "The exception removes either subsection 832(1) authority when the appellant is the Attorney General or counsel acting for that Attorney General."),),
-        definitions=(AG,),
+        definitions=(AG, COUNSEL),
     ),
     rule(
         "833", "exemption", "a person seeking the judgment, determination or opinion of the appeal court",
@@ -228,7 +229,7 @@ DATA = [
     ),
     rule(
         "835(1)", "power", "the summary conviction court from which the appeal was taken or a justice exercising the same jurisdiction",
-        "After the appeal court renders its decision, the originating summary conviction court or a justice exercising the same jurisdiction has the same authority to enforce a conviction, order or determination affirmed, modified or made by the appeal court as it would have had if no appeal had been taken.",
+        "After the appeal court renders its decision, either the originating summary conviction court or a justice exercising the same jurisdiction may enforce a conviction, order or determination that the appeal court affirmed, modified or made. For either actor the authority is what the originating summary conviction court would have had if no appeal had been taken.",
         "has the same authority to enforce a conviction, order or determination that has been affirmed, modified or made by the appeal court",
         suffix="-ORIGINATING-ENFORCEMENT", conditions=("The appeal court has rendered its decision.", "The conviction, order or determination was affirmed, modified or made by the appeal court."),
         definitions=(SUMMARY_COURT, APPEAL_COURT, JUSTICE),
@@ -301,6 +302,11 @@ GOLDEN_CONDITIONS = (
      "The person appeals under section 830 from a conviction, judgment, verdict or other final order or determination for which that person is entitled to appeal under section 813."),
     ("extension_reaches_s831", "CC-838-EXTEND-TIME",
      "The period to be extended is referred to in section 830, 831 or 832."),
+)
+
+GOLDEN_EDGES = (
+    ("custody_expedition_targets_hearing_date", "CC-831-EXPEDITE-CUSTODY-APPEAL", "819", "exception", "true"),
+    ("custody_expedition_preserves_other_imports", "CC-831-EXPEDITE-CUSTODY-APPEAL", "sections 816, 817, 819 and 825", "exception", "false"),
 )
 
 
@@ -391,6 +397,8 @@ def render(rules, definitions):
         lines.append(f"theorem golden_{label} : {lean_name(rule_id)}.kind = .{kind} := by decide")
     for label, rule_id, condition in GOLDEN_CONDITIONS:
         lines.append(f"theorem golden_{label} : {lean_str(condition)} ∈ {lean_name(rule_id)}.conditions := by decide")
+    for label, rule_id, target, kind, expected in GOLDEN_EDGES:
+        lines.append(f"theorem golden_{label} : edgeExists rules {lean_str(rule_id)} {lean_str(target)} .{kind} = {expected} := by decide")
     lines += ["", f"end CaLaw.Rules.{MODULE}", ""]
     LEAN.write_text("\n".join(lines), encoding="utf-8")
 
@@ -435,7 +443,7 @@ def main():
           f"{len(edges)} edges ({sum(ov['targetEncoded'] for ov in edges)} resolved); "
           f"{sum(len(item['defLinks']) for item in DATA)} definition links; "
           f"{sum(len(item['conditions']) for item in DATA)} prose conditions; "
-          f"{len(GOLDEN_KINDS) + len(GOLDEN_CONDITIONS)} golden theorems")
+          f"{len(GOLDEN_KINDS) + len(GOLDEN_CONDITIONS) + len(GOLDEN_EDGES)} golden theorems")
     print("Pinned bilingual scope, repeal, transition, quote, override-word, definition and section checks passed.")
 
 

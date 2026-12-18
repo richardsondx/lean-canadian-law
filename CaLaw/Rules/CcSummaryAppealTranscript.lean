@@ -5,13 +5,14 @@ import CaLaw.Rules.CcSummaryConvictionCommencement
 import CaLaw.Rules.CcAppealsSupremeCourt
 import CaLaw.Rules.FoundationsGeneral
 import CaLaw.Rules.CcJuryPriorConvictionsJurisdiction
+import CaLaw.Rules.CcJuryQualificationsEmpanelling
 
 set_option maxRecDepth 16384
 
 namespace CaLaw.Rules.CcSummaryAppealTranscript
 open CaLaw.Rules
 
-def definitionIds : List String := ["CC-2-AG", "CC-2-JUSTICE", "CC-2-MENTAL-DISORDER", "CC-2-PERSON", "CC-2-UNFIT-TO-STAND-TRIAL", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT", "CC-829-2-APPEAL-COURT-NUNAVUT", "CC-836-ABANDON-SUPERIOR-COURT-APPEAL"]
+def definitionIds : List String := ["CC-2-AG", "CC-2-COUNSEL", "CC-2-JUSTICE", "CC-2-MENTAL-DISORDER", "CC-2-PERSON", "CC-2-UNFIT-TO-STAND-TRIAL", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT", "CC-829-2-APPEAL-COURT-NUNAVUT", "CC-836-ABANDON-SUPERIOR-COURT-APPEAL"]
 
 def rule_CC_829_1_APPEAL_COURT : Rule :=
   { id := "CC-829-1-APPEAL-COURT",
@@ -19,8 +20,8 @@ def rule_CC_829_1_APPEAL_COURT : Rule :=
     sectionLabel := "829",
     kind := .definition,
     actor := "the Act",
-    statement := "For sections 830 to 838, in a province and subject to subsection 829(2), appeal court means the superior court of criminal jurisdiction for that province. The provision does not state the general appeal court for territories outside the Nunavut case in subsection (2).",
-    conditions := ["The appeal is in a province."],
+    statement := "For sections 830 to 838, appeal court means the superior court of criminal jurisdiction for the province, subject to the special Nunavut branch in subsection 829(2). Under Interpretation Act sections 3 and 35, province includes Yukon, the Northwest Territories and Nunavut unless a contrary intention appears. Criminal Code section 2 identifies the Supreme Court in Yukon and the Northwest Territories and the Nunavut Court of Justice in Nunavut for the general superior-court definition.",
+    conditions := ["The definition is used for sections 830 to 838 in a province within Interpretation Act sections 3 and 35."],
     overrides := [{ kind := .subjectTo, target := "829(2)", targetEncoded := true, words := "Subject to subsection (2)", note := "Subsection (2) supplies the special Nunavut appeal-court definition." }],
     amounts := [], quote := "appeal court means, in any province, the superior court of criminal jurisdiction for the province",
     defLinks := [] }
@@ -91,8 +92,8 @@ def rule_CC_830_3_STATUTORY_FALLBACK : Rule :=
     sectionLabel := "830",
     kind := .duty,
     actor := "the appellant",
-    statement := "If no applicable rules of court otherwise provide, the appellant must serve a written notice of appeal on the respondent and file a copy with the appeal court, together with proof of service, within thirty days after the specified disposition date. The English and French fallback triggers differ in wording; application where rules exist but do not address a detail is reserved.",
-    conditions := ["The appeal is brought under section 830.", "English trigger: no applicable rules of court otherwise provide for the appeal period and manner. French trigger: no such rules exist. A case where rules exist but do not address a detail is reserved.", "A written notice of appeal is served on the respondent.", "A copy of the notice and proof of service are filed with the appeal court within thirty days after the date of the conviction, judgment, verdict of acquittal or other final order or determination appealed from."],
+    statement := "Under the legally available statutory fallback, serve a written notice of appeal on the respondent. File a copy of the notice and proof of service with the appeal court within thirty days after the date of the conviction, judgment, verdict of acquittal or other final order or determination that is the subject of the appeal.",
+    conditions := ["The appeal is brought under section 830.", "The statutory fallback is available. English refers to the absence of applicable rules otherwise providing for the appeal period and manner. French refers to the absence of such rules. A case where applicable rules exist but leave a detail unaddressed is reserved."],
     overrides := [],
     amounts := [], quote := "a notice of appeal in writing shall be served on the respondent and a copy thereof, together with proof of service, shall be filed with the appeal court within thirty days",
     defLinks := ["CC-829-1-APPEAL-COURT"] }
@@ -115,7 +116,7 @@ def rule_CC_831_INCORPORATED_PROCEDURE : Rule :=
     sectionLabel := "831",
     kind := .applicationGate,
     actor := "Part XXVII of the Criminal Code",
-    statement := "For an appeal under section 830, the provisions of sections 816, 817, 819 and 825 apply with the modifications required by the circumstances. Their detailed release, custody, abandonment and appeal procedures are outside this block.",
+    statement := "For an appeal under section 830, the provisions of sections 816, 817, 819 and 825 apply with the modifications required by the circumstances. The custody expedition rule qualifies section 819’s hearing-date procedure. The other incorporated procedures continue to apply with the modifications the circumstances require.",
     conditions := ["The appeal is brought under section 830.", "The referenced provisions are applied with modifications required by the circumstances."],
     overrides := [],
     amounts := [], quote := "The provisions of sections 816, 817, 819 and 825 apply, with such modifications as the circumstances require",
@@ -129,7 +130,7 @@ def rule_CC_831_EXPEDITE_CUSTODY_APPEAL : Rule :=
     actor := "the appeal court",
     statement := "On an application by the custodian of an appellant described in section 819 to appoint a hearing date, the appeal court must, after giving the prosecutor a reasonable opportunity to be heard, give the directions it considers necessary to expedite the hearing.",
     conditions := ["The appeal is brought under section 830.", "An application is received from the person having custody of an appellant described in section 819.", "The application seeks appointment of a date for the appeal hearing.", "The prosecutor has a reasonable opportunity to be heard."],
-    overrides := [{ kind := .exception, target := "sections 816, 817, 819 and 825", targetEncoded := false, words := "except that", note := "This custody-related hearing procedure qualifies the ordinary application of the referenced appeal procedures." }],
+    overrides := [{ kind := .exception, target := "819", targetEncoded := false, words := "except that", note := "The expedited custody procedure qualifies the hearing-date process under section 819. It does not displace the imports of sections 816, 817 and 825." }],
     amounts := [], quote := "the appeal court shall, after giving the prosecutor a reasonable opportunity to be heard, give such directions as it thinks necessary for expediting the hearing of the appeal",
     defLinks := ["CC-829-1-APPEAL-COURT", "CC-2-PERSON", "CC-785-PROSECUTOR"] }
 
@@ -151,7 +152,7 @@ def rule_CC_832_1_OTHER_RECOGNIZANCE : Rule :=
     sectionLabel := "832",
     kind := .power,
     actor := "the appeal court",
-    statement := "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2).",
+    statement := "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2). Criminal Code section 2 and Form 32 supply the recognizance definition and form as external dependencies.",
     conditions := ["A notice of appeal is filed under section 830.", "The appellant is not the defendant."],
     overrides := [],
     amounts := [], quote := "in any other case, order that the appellant appear before a justice and enter into a recognizance as provided in section 817",
@@ -167,7 +168,7 @@ def rule_CC_832_2_AG_EXCLUSION : Rule :=
     conditions := ["The appellant is the Attorney General or counsel acting on behalf of the Attorney General."],
     overrides := [{ kind := .exception, target := "832(1)", targetEncoded := true, words := "does not apply", note := "The exception removes either subsection 832(1) authority when the appellant is the Attorney General or counsel acting for that Attorney General." }],
     amounts := [], quote := "Subsection (1) does not apply where the appellant is the Attorney General or counsel acting on behalf of the Attorney General",
-    defLinks := ["CC-2-AG"] }
+    defLinks := ["CC-2-AG", "CC-2-COUNSEL"] }
 
 def rule_CC_833_NO_WRIT : Rule :=
   { id := "CC-833-NO-WRIT",
@@ -247,7 +248,7 @@ def rule_CC_835_1_ORIGINATING_ENFORCEMENT : Rule :=
     sectionLabel := "835",
     kind := .power,
     actor := "the summary conviction court from which the appeal was taken or a justice exercising the same jurisdiction",
-    statement := "After the appeal court renders its decision, the originating summary conviction court or a justice exercising the same jurisdiction has the same authority to enforce a conviction, order or determination affirmed, modified or made by the appeal court as it would have had if no appeal had been taken.",
+    statement := "After the appeal court renders its decision, either the originating summary conviction court or a justice exercising the same jurisdiction may enforce a conviction, order or determination that the appeal court affirmed, modified or made. For either actor the authority is what the originating summary conviction court would have had if no appeal had been taken.",
     conditions := ["The appeal court has rendered its decision.", "The conviction, order or determination was affirmed, modified or made by the appeal court."],
     overrides := [],
     amounts := [], quote := "has the same authority to enforce a conviction, order or determination that has been affirmed, modified or made by the appeal court",
@@ -323,7 +324,7 @@ theorem golden_external_appeal_bar : rule_CC_837_EXTERNAL_APPEAL_BAR.kind = .pro
 theorem golden_extension_of_time : rule_CC_838_EXTEND_TIME.kind = .power := by decide
 theorem golden_nunavut_origin_and_disposition : "English trigger: the appeal is from a conviction, judgment, verdict or other final order or determination of a summary conviction court constituted by a judge of the Nunavut Court of Justice." ∈ rule_CC_829_2_APPEAL_COURT_NUNAVUT.conditions := by decide
 theorem golden_agreed_statement_15_days : "English says the appellant files the statement with the appeal court within fifteen days after filing the notice of appeal. French says the parties file a joint statement within fifteen days. An appellant-only filing case is reserved." ∈ rule_CC_830_2_AGREED_FACTS.conditions := by decide
-theorem golden_fallback_no_rules : "English trigger: no applicable rules of court otherwise provide for the appeal period and manner. French trigger: no such rules exist. A case where rules exist but do not address a detail is reserved." ∈ rule_CC_830_3_STATUTORY_FALLBACK.conditions := by decide
+theorem golden_fallback_no_rules : "The statutory fallback is available. English refers to the absence of applicable rules otherwise providing for the appeal period and manner. French refers to the absence of such rules. A case where applicable rules exist but leave a detail unaddressed is reserved." ∈ rule_CC_830_3_STATUTORY_FALLBACK.conditions := by decide
 theorem golden_appeal_requires_listed_ground : "At least one ground applies: error in point of law; excess of jurisdiction; or refusal or failure to exercise jurisdiction." ∈ rule_CC_830_1_APPEAL.conditions := by decide
 theorem golden_custody_application : "An application is received from the person having custody of an appellant described in section 819." ∈ rule_CC_831_EXPEDITE_CUSTODY_APPEAL.conditions := by decide
 theorem golden_prosecutor_opportunity : "The prosecutor has a reasonable opportunity to be heard." ∈ rule_CC_831_EXPEDITE_CUSTODY_APPEAL.conditions := by decide
@@ -334,5 +335,7 @@ theorem golden_disposition_requires_notice : "A notice of appeal is filed under 
 theorem golden_external_law_appeal_bar : "The law provides that no appeal lies from the conviction or order." ∈ rule_CC_837_EXTERNAL_APPEAL_BAR.conditions := by decide
 theorem golden_s813_appeal_rights : "The person appeals under section 830 from a conviction, judgment, verdict or other final order or determination for which that person is entitled to appeal under section 813." ∈ rule_CC_836_ABANDON_SUPERIOR_COURT_APPEAL.conditions := by decide
 theorem golden_extension_reaches_s831 : "The period to be extended is referred to in section 830, 831 or 832." ∈ rule_CC_838_EXTEND_TIME.conditions := by decide
+theorem golden_custody_expedition_targets_hearing_date : edgeExists rules "CC-831-EXPEDITE-CUSTODY-APPEAL" "819" .exception = true := by decide
+theorem golden_custody_expedition_preserves_other_imports : edgeExists rules "CC-831-EXPEDITE-CUSTODY-APPEAL" "sections 816, 817, 819 and 825" .exception = false := by decide
 
 end CaLaw.Rules.CcSummaryAppealTranscript

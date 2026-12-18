@@ -5,9 +5,9 @@
   "provision": "829(1)",
   "kind": "definition",
   "actor": "the Act",
-  "statement": "For sections 830 to 838, in a province and subject to subsection 829(2), appeal court means the superior court of criminal jurisdiction for that province. The provision does not state the general appeal court for territories outside the Nunavut case in subsection (2).",
+  "statement": "For sections 830 to 838, appeal court means the superior court of criminal jurisdiction for the province, subject to the special Nunavut branch in subsection 829(2). Under Interpretation Act sections 3 and 35, province includes Yukon, the Northwest Territories and Nunavut unless a contrary intention appears. Criminal Code section 2 identifies the Supreme Court in Yukon and the Northwest Territories and the Nunavut Court of Justice in Nunavut for the general superior-court definition.",
   "conditions": [
-   "The appeal is in a province."
+   "The definition is used for sections 830 to 838 in a province within Interpretation Act sections 3 and 35."
   ],
   "overrides": [
    {
@@ -139,12 +139,10 @@
   "provision": "830(3)",
   "kind": "duty",
   "actor": "the appellant",
-  "statement": "If no applicable rules of court otherwise provide, the appellant must serve a written notice of appeal on the respondent and file a copy with the appeal court, together with proof of service, within thirty days after the specified disposition date. The English and French fallback triggers differ in wording; application where rules exist but do not address a detail is reserved.",
+  "statement": "Under the legally available statutory fallback, serve a written notice of appeal on the respondent. File a copy of the notice and proof of service with the appeal court within thirty days after the date of the conviction, judgment, verdict of acquittal or other final order or determination that is the subject of the appeal.",
   "conditions": [
    "The appeal is brought under section 830.",
-   "English trigger: no applicable rules of court otherwise provide for the appeal period and manner. French trigger: no such rules exist. A case where rules exist but do not address a detail is reserved.",
-   "A written notice of appeal is served on the respondent.",
-   "A copy of the notice and proof of service are filed with the appeal court within thirty days after the date of the conviction, judgment, verdict of acquittal or other final order or determination appealed from."
+   "The statutory fallback is available. English refers to the absence of applicable rules otherwise providing for the appeal period and manner. French refers to the absence of such rules. A case where applicable rules exist but leave a detail unaddressed is reserved."
   ],
   "overrides": [],
   "quote": "a notice of appeal in writing shall be served on the respondent and a copy thereof, together with proof of service, shall be filed with the appeal court within thirty days",
@@ -179,7 +177,7 @@
   "provision": "831",
   "kind": "applicationGate",
   "actor": "Part XXVII of the Criminal Code",
-  "statement": "For an appeal under section 830, the provisions of sections 816, 817, 819 and 825 apply with the modifications required by the circumstances. Their detailed release, custody, abandonment and appeal procedures are outside this block.",
+  "statement": "For an appeal under section 830, the provisions of sections 816, 817, 819 and 825 apply with the modifications required by the circumstances. The custody expedition rule qualifies section 819’s hearing-date procedure. The other incorporated procedures continue to apply with the modifications the circumstances require.",
   "conditions": [
    "The appeal is brought under section 830.",
    "The referenced provisions are applied with modifications required by the circumstances."
@@ -206,9 +204,9 @@
   "overrides": [
    {
     "kind": "exception",
-    "target": "sections 816, 817, 819 and 825",
+    "target": "819",
     "words": "except that",
-    "note": "This custody-related hearing procedure qualifies the ordinary application of the referenced appeal procedures.",
+    "note": "The expedited custody procedure qualifies the hearing-date process under section 819. It does not displace the imports of sections 816, 817 and 825.",
     "targetEncoded": false
    }
   ],
@@ -246,7 +244,7 @@
   "provision": "832(1)",
   "kind": "power",
   "actor": "the appeal court",
-  "statement": "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2).",
+  "statement": "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2). Criminal Code section 2 and Form 32 supply the recognizance definition and form as external dependencies.",
   "conditions": [
    "A notice of appeal is filed under section 830.",
    "The appellant is not the defendant."
@@ -281,7 +279,8 @@
   ],
   "quote": "Subsection (1) does not apply where the appellant is the Attorney General or counsel acting on behalf of the Attorney General",
   "defLinks": [
-   "CC-2-AG"
+   "CC-2-AG",
+   "CC-2-COUNSEL"
   ],
   "amounts": [],
   "formula": null
@@ -410,7 +409,7 @@
   "provision": "835(1)",
   "kind": "power",
   "actor": "the summary conviction court from which the appeal was taken or a justice exercising the same jurisdiction",
-  "statement": "After the appeal court renders its decision, the originating summary conviction court or a justice exercising the same jurisdiction has the same authority to enforce a conviction, order or determination affirmed, modified or made by the appeal court as it would have had if no appeal had been taken.",
+  "statement": "After the appeal court renders its decision, either the originating summary conviction court or a justice exercising the same jurisdiction may enforce a conviction, order or determination that the appeal court affirmed, modified or made. For either actor the authority is what the originating summary conviction court would have had if no appeal had been taken.",
   "conditions": [
    "The appeal court has rendered its decision.",
    "The conviction, order or determination was affirmed, modified or made by the appeal court."
