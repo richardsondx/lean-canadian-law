@@ -27,7 +27,7 @@
   },
   {
     "id": "habeas_constitutional_challenge",
-    "facts": "A person brings habeas corpus proceedings before a judge of the Court of Appeal of Nunavut against a warrant of a judge of the Nunavut Court of Justice of a kind that, in a province or territory other than Nunavut, could only be issued by a superior court of criminal jurisdiction or a judge as defined in section 552. The proceedings challenge the constitutionality of the person's detention.",
+    "facts": "A person brings habeas corpus proceedings before a judge of the Court of Appeal of Nunavut against a warrant of a judge of the Nunavut Court of Justice of a kind that, in a province or territory other than Nunavut, could only be issued by a superior court of criminal jurisdiction or a judge as defined in section 552. The proceedings challenge the constitutionality of the person's detention resulting from that warrant.",
     "expected": "Paragraph 573.2(1)(a) would exclude the proceedings, but subsection 573.2(2), despite subsection (1), allows them because they challenge the constitutionality of the person's detention or confinement.",
     "rules": [
       "CC-573.2-1",
@@ -40,6 +40,80 @@
     "expected": "Subsections 784(2) to (6) apply to the proceedings.",
     "rules": [
       "CC-573.2-3"
+    ]
+  },
+  {
+    "id": "one_applicable_ground_suffices",
+    "facts": "A reviewable subpoena decision of a judge of the Nunavut Court of Justice is tainted by an error of law. The Nunavut appeal judge is satisfied of the error and no other ground is established.",
+    "expected": "Paragraph 573.1(3)(d) alone satisfies the threshold for granting relief under subsection (4). Whether to grant relief remains a separate decision.",
+    "rules": [
+      "CC-573.1-3",
+      "CC-573.1-3-D",
+      "CC-573.1-4-C"
+    ]
+  },
+  {
+    "id": "refusal_at_trial",
+    "facts": "At a properly brought hearing, an applicant establishes a ground for relief. The appeal judge considers that the subject matter should be decided at trial.",
+    "expected": "Paragraph 573.1(4)(f) permits the judge to refuse relief on that basis. The refusal ground has its own criteria.",
+    "rules": [
+      "CC-573.1-4-F"
+    ]
+  },
+  {
+    "id": "dismissal_without_a_ground",
+    "facts": "At the review hearing the appeal judge is satisfied of none of the applicable grounds.",
+    "expected": "The judge cannot grant relief under subsection 573.1(3) and may dismiss under paragraph (4)(g). Dismissal does not depend on proving a ground for relief or on the considerations in paragraph (4)(f).",
+    "rules": [
+      "CC-573.1-3",
+      "CC-573.1-4-F",
+      "CC-573.1-4-G"
+    ]
+  },
+  {
+    "id": "unrelated_order_detention",
+    "facts": "The same judge of the Nunavut Court of Justice issues warrant A and order B. Paragraph 573.2(1)(a) excludes ordinary habeas corpus proceedings against warrant A. The constitutional challenge concerns detention caused only by order B.",
+    "expected": "Section 573.2(2) does not save the proceedings regarding warrant A because the challenged detention did not result from it.",
+    "rules": [
+      "CC-573.2-1",
+      "CC-573.2-2"
+    ]
+  },
+  {
+    "id": "summons_warrant_only_ground",
+    "facts": "The challenged decision relates solely to a summons and no warrant is involved.",
+    "expected": "The general warrant-or-summons category is available. The two warrant-specific grounds in subparagraphs 573.1(3)(b)(iv) and (v) do not apply.",
+    "rules": [
+      "CC-573.1-1",
+      "CC-573.1-3-B-IV",
+      "CC-573.1-3-B-V"
+    ]
+  },
+  {
+    "id": "extension_requires_rules_period",
+    "facts": "A person seeks a section 573.1(6) extension for a deadline described in correspondence, and the applicable rules of court specify no such period.",
+    "expected": "The extension power under section 573.1(6) does not apply to the deadline. It applies to a period specified in the applicable rules of court.",
+    "rules": [
+      "CC-573.1-6",
+      "CC-573.1-6-EXT"
+    ]
+  },
+  {
+    "id": "bilingual_compliance_reservation",
+    "facts": "Existence of a legislative requirement justifying the decision is supported, while evidence that it was met is absent. The applicant relies only on subparagraph 573.1(3)(b)(ii) or (f)(ii).",
+    "expected": "The English compliance wording and French existence wording can yield different outcomes. The grant decision based on that difference is reserved for bilingual interpretation.",
+    "rules": [
+      "CC-573.1-3",
+      "CC-573.1-3-B-II",
+      "CC-573.1-3-F-II"
+    ]
+  },
+  {
+    "id": "bilingual_wrong_reservation",
+    "facts": "There is some harm and the parties dispute whether it is substantial. The judge considers refusing relief on this basis only.",
+    "expected": "The English substantial-wrong wording and French absence-of-harm wording can yield different outcomes. No refusal outcome on that basis alone is encoded.",
+    "rules": [
+      "CC-573.1-4-F"
     ]
   }
 ]
