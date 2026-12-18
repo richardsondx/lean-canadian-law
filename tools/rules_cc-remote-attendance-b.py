@@ -423,6 +423,129 @@ def lean_name(rid: str) -> str:
     return "rule_" + re.sub(r"[^A-Za-z0-9]", "_", rid.replace(".", "p")).lower()
 
 
+TYPED_CONDITIONS = {
+    "RAB-715.234-1": "plea",
+    "RAB-715.234-2": "pleaAudio",
+    "RAB-715.235-1": "sentencing",
+    "RAB-715.235-2": "sentencingAudio",
+    "RAB-715.24": "residualAppearance",
+    "RAB-715.241": "custodyVideo",
+    "RAB-715.242": "adviceSafeguard",
+    "RAB-715.243": "privateCounsel",
+    "RAB-715.25-1": "participantDefinition",
+    "RAB-715.25-2": "participantPermission",
+    "RAB-715.25-5": "participantCosts",
+    "RAB-715.26-1": "presidePermission",
+    "RAB-715.26-2": "presideReasons",
+    "RAB-715.26-3": "presideDiscontinue",
+    "RAB-715.27-2": "juryVideo",
+    "RAB-715.27-3": "requireJuryVideo",
+    "RAB-715.27-4": "juryInPersonOption",
+}
+
+
+LIFT_CASES = """
+private def applies (r : Rule) (c : RemoteProceedingCase) : Bool :=
+  (r.remoteProceedingCond.map (RemoteProceedingCond.eval c)).getD false
+
+private def consent : RemoteProceedingCase :=
+  { method := some .video, purpose := some .accusedMakingPlea
+    prosecutorConsents := true, accusedOrOffenderConsents := true
+    accusedOrOffenderAssessment :=
+      { stage := some .preliminaryInquiry
+        decidingAccusedOrOffenderRemoteAppearanceUnder715231To241 := true
+        courtConsidersMethodAppropriateInAllCircumstances := true
+        consideredFactors := [.locationAndPersonalCircumstances, .inPersonCosts,
+          .suitabilityOfLocation, .fairAndPublicHearing, .natureAndSeriousnessOfOffence] } }
+
+private def audio : RemoteProceedingCase :=
+  { consent with
+    method := some .audio
+    courtSatisfiedVideoNotReadilyAvailableForPlea := true
+    videoEstablishedNotReadilyAvailable := true
+    courtSatisfiedAudioPermitsGuiltyPleaInquiry := true }
+
+example : applies rule_rab_715p234_1 consent = true := by decide
+example : applies rule_rab_715p234_1 { consent with prosecutorConsents := false } = false := by decide
+example : applies rule_rab_715p234_1 { consent with accusedOrOffenderAssessment := {} } = false := by decide
+example : applies rule_rab_715p234_2 audio = true := by decide
+example : applies rule_rab_715p234_2 { audio with courtSatisfiedVideoNotReadilyAvailableForPlea := false } = false := by decide
+example : applies rule_rab_715p234_2 { audio with courtSatisfiedAudioPermitsGuiltyPleaInquiry := false } = false := by decide
+private def sentencing : RemoteProceedingCase :=
+  { audio with purpose := some .offenderAppearingForSentencing }
+
+example : applies rule_rab_715p235_1 { sentencing with method := some .video } = true := by decide
+example : applies rule_rab_715p235_1 consent = false := by decide
+example : applies rule_rab_715p234_2 sentencing = false := by decide
+example : applies rule_rab_715p235_2 { sentencing with courtSatisfiedAudioPermitsGuiltyPleaInquiry := false } = true := by decide
+example : applies rule_rab_715p235_2 { sentencing with videoEstablishedNotReadilyAvailable := false } = false := by decide
+example : applies rule_rab_715p24 consent = true := by decide
+example : applies rule_rab_715p24 { consent with codeExpresslyAuthorizesRemoteAppearance := true } = false := by decide
+example : applies rule_rab_715p24 { consent with codeLimitsOrProhibitsRemoteAppearance := true } = false := by decide
+
+private def custody : RemoteProceedingCase :=
+  { consent with
+    accusedInCustody := true
+    hasAccessToAdvice := some true
+    noWitnessEvidenceBeingTakenOrPresented := true }
+
+example : applies rule_rab_715p241 custody = true := by decide
+example : applies rule_rab_715p241 { custody with noWitnessEvidenceBeingTakenOrPresented := false } = false := by decide
+example : applies rule_rab_715p241 { custody with hasAccessToAdvice := none } = false := by decide
+example : applies rule_rab_715p242
+    { method := some .audio, courtConsideringAllowingAccusedOrOffender := true, hasAccessToAdvice := some false } = true := by decide
+example : applies rule_rab_715p242 { custody with courtConsideringAllowingAccusedOrOffender := true } = false := by decide
+example : RemoteProceedingCase.adviceSafeguardComplies
+    { courtSatisfiedPersonCanUnderstandProceedings := true, courtSatisfiedDecisionsWillBeVoluntary := true } = true := by decide
+example : RemoteProceedingCase.adviceSafeguardComplies
+    { courtSatisfiedPersonCanUnderstandProceedings := true } = false := by decide
+example : applies rule_rab_715p243
+    { method := some .video, accusedOrOffenderAppearsRemotely := true, representedByCounsel := true } = true := by decide
+
+private def participant : RemoteProceedingCase :=
+  { method := some .audio, mayParticipate := true, participantRoleChecked := true
+    courtFindsParticipantMethodAppropriate := true }
+
+example : applies rule_rab_715p25_1 participant = true := by decide
+example : applies rule_rab_715p25_1 { participant with excludedParticipantRoles := [.witness] } = false := by decide
+example : applies rule_rab_715p25_2 participant = true := by decide
+example : applies rule_rab_715p25_2 { participant with contraryCodeProvision := true } = false := by decide
+example : applies rule_rab_715p25_5 { participant with partyHasParticipantParticipateRemotely := true } = true := by decide
+example : applies rule_rab_715p25_5
+    { participant with
+      partyHasParticipantParticipateRemotely := true
+      contraryCostOrder := true } = false := by decide
+
+example : applies rule_rab_715p26_1
+    { method := some .video, judgeOrJusticeConsideringRemotePresiding := true, judgeOrJusticeFindsRemotePresidingNecessary := true } = true := by decide
+example : applies rule_rab_715p26_1
+    { method := some .video, judgeOrJusticeConsideringRemotePresiding := true } = false := by decide
+example : applies rule_rab_715p26_2 { method := some .audio, judgeOrJusticeDecidedToPresideRemotely := true } = true := by decide
+example : applies rule_rab_715p26_3 { method := some .audio, judgeOrJusticePresidingUnder715TwentySixOne := true } = true := by decide
+example : rule_rab_715p27_1.remoteProceedingCond = none := by decide
+
+private def jury : RemoteProceedingCase :=
+  { consent with
+    prospectiveJurorSelection := true
+    juryParticipationOrder := some .allow
+    courtFindsJuryVideoAppropriate := true }
+
+example : applies rule_rab_715p27_2 jury = true := by decide
+example : applies rule_rab_715p27_2 { jury with juryParticipationOrder := some .require } = false := by decide
+example : applies rule_rab_715p27_3
+    { jury with
+      juryParticipationOrder := some .require
+      approvedJuryLocationWillBeProvided := true
+      videoTechnologyAvailableAtApprovedLocation := true } = true := by decide
+example : applies rule_rab_715p27_3
+    { jury with
+      juryParticipationOrder := some .require
+      approvedJuryLocationWillBeProvided := true } = false := by decide
+example : applies rule_rab_715p27_4 jury = true := by decide
+example : applies rule_rab_715p27_4 { jury with approvedJuryLocationWillBeProvided := true } = false := by decide
+"""
+
+
 def render(rules, labels, definition_ids, combos, out_path):
     sorted_labels = sorted(labels)
     lines = [
@@ -460,6 +583,8 @@ def render(rules, labels, definition_ids, combos, out_path):
             for o in r["overrides"]
         )
         links = ", ".join(lean_str(x) for x in r["defLinks"])
+        predicate = r.get("remoteProceedingCond")
+        typed = [f"    remoteProceedingCond := some .{predicate},"] if predicate else []
         lines.extend([
             f"def {nm} : Rule :=",
             f"  {{ id := {lean_str(r['id'])},",
@@ -469,6 +594,7 @@ def render(rules, labels, definition_ids, combos, out_path):
             f"    actor := {lean_str(r['actor'])},",
             f"    statement := {lean_str(r['statement'])},",
             f"    conditions := [{conds}],",
+            *typed,
             f"    overrides := [{ovrs}],",
             f"    quote := {lean_str(r['quote'])},",
             f"    formula := none,",
@@ -493,7 +619,7 @@ def render(rules, labels, definition_ids, combos, out_path):
         lines.append(f"theorem combo_{i} : edgeExists rules {lean_str(rid)} {lean_str(target)} .{kind} = true := by decide")
     for label, rid, condition in GOLDEN_CONDITIONS:
         lines.append(f"theorem golden_{label} : {lean_str(condition)} ∈ {lean_name(rid)}.conditions := by decide")
-    lines.extend(["", f"end {NAMESPACE}", ""])
+    lines.extend(["", LIFT_CASES.strip(), "", f"end {NAMESPACE}", ""])
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
 
@@ -527,6 +653,11 @@ def main():
                 raise ValueError(f"Wrong source anchor for {r['id']}: {o['words']}")
             o["targetEncoded"] = any(other is not r and other["provision"] == o["target"] for other in rules)
     compiled_defs = [*(lean_str(id) for id in local_definitions), *EXTERNAL_DEFINITIONS.values()]
+    if set(TYPED_CONDITIONS) != {r["id"] for r in rules if r["conditions"]}:
+        raise ValueError("Typed conditions must cover every conditional rule")
+    for r in rules:
+        if predicate := TYPED_CONDITIONS.get(r["id"]):
+            r["remoteProceedingCond"] = predicate
     render(rules, SCOPE, compiled_defs, COMBOS, SLICE)
     Path(EXPORT).write_text(json.dumps(rules, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     edges = [o for r in rules for o in r["overrides"]]

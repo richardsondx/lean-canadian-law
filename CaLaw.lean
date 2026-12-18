@@ -198,6 +198,7 @@ import CaLaw.Rules.CcRemoteAttendanceB
 import CaLaw.Rules.CcSummaryConvictionCommencement
 import CaLaw.Rules.CcSummaryConvictionInformationDefects
 import CaLaw.Rules.CcSummaryConvictionTrials
+import CaLaw.Rules.CcSummaryConvictionAdjudication
 import CaLaw.Rules.CcAppealsCommissionEstablishment
 import CaLaw.Rules.CcAppealsCommissionOperations
 import CaLaw.Rules.MiscarriagesOfJustice
@@ -209,6 +210,7 @@ import CaLaw.Rules.CcJuryCountsParticulars
 import CaLaw.Rules.CcJuryJoinderBenchWarrants
 import CaLaw.Rules.CcJuryVenueAmendmentRecords
 import CaLaw.Rules.CcJuryPleas
+import CaLaw.Rules.CcJuryLibellousPleasOrganizationRecords
 import CaLaw.Rules.CcJuryVerdicts
 import CaLaw.Rules.CcMentalDisorderDefinitions
 import CaLaw.Rules.CcMentalDisorderAssessmentOrders
