@@ -112,7 +112,7 @@ DATA = [
     rule("662(4)", "permission", JURY, "The jury may acquit of murder or infanticide as charged and find guilt of an offence under section 243.",
          "the jury may find the accused not guilty of murder or infanticide, as the case may be, but guilty of an offence under section 243",
          conditions=("The count charges murder of a child or infanticide.", "The evidence proves an offence under section 243.",
-                     "The evidence does not prove the murder or infanticide charged, as the case may be."), definitions=(*MURDER_DEFINITION, "CC-233")),
+                     "The evidence proves neither murder nor infanticide."), definitions=(*MURDER_DEFINITION, "CC-233")),
     rule("662(5)", "permission", ACCUSED, "The accused may be convicted of the proved offence under section 320.13.",
          "the accused may be convicted of an offence under that section",
          conditions=("The count charges an offence under section 220, 221 or 236 arising out of operating a conveyance.",
@@ -308,6 +308,9 @@ def render():
 
     lines.extend([
         "",
+        "theorem section_662_4_requires_neither_offence_proved :",
+        '  rule_CC_662_4.conditions.contains "The evidence proves neither murder nor infanticide." = true := by decide',
+        "",
         f"end CaLaw.Rules.{MODULE}",
         "",
     ])
@@ -324,7 +327,7 @@ def main():
           f"{sum(override['targetEncoded'] for override in edges)} internal; "
           f"{sum(len(item['defLinks']) for item in DATA)} definition links; "
           f"{sum(len(item['conditions']) for item in DATA)} prose conditions; "
-          f"{len(COMBINATIONS)} combination and {len(GOLDEN)} Lean golden checks")
+          f"{len(COMBINATIONS)} combination and {len(GOLDEN) + 1} Lean golden checks")
     print("all bilingual designation, commencement, repeal, quote, override-words and section checks pass")
 
 

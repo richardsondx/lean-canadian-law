@@ -159,7 +159,7 @@ def rule_CC_662_4 : Rule :=
     kind := .permission,
     actor := "the jury",
     statement := "The jury may acquit of murder or infanticide as charged and find guilt of an offence under section 243.",
-    conditions := ["The count charges murder of a child or infanticide.", "The evidence proves an offence under section 243.", "The evidence does not prove the murder or infanticide charged, as the case may be."],
+    conditions := ["The count charges murder of a child or infanticide.", "The evidence proves an offence under section 243.", "The evidence proves neither murder nor infanticide."],
     amounts := [],
     overrides := [],
     quote := "the jury may find the accused not guilty of murder or infanticide, as the case may be, but guilty of an offence under section 243",
@@ -274,5 +274,8 @@ theorem golden_rule_CC_662_6_98 : rule_CC_662_6_98.kind = .permission := by deci
 theorem golden_rule_CC_662_6_348 : rule_CC_662_6_348.kind = .permission := by decide
 theorem golden_rule_CC_662_7 : rule_CC_662_7.kind = .permission := by decide
 theorem golden_rule_CC_663 : rule_CC_663.kind = .permission := by decide
+
+theorem section_662_4_requires_neither_offence_proved :
+  rule_CC_662_4.conditions.contains "The evidence proves neither murder nor infanticide." = true := by decide
 
 end CaLaw.Rules.CcJuryVerdicts
