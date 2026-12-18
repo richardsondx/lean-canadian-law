@@ -201,6 +201,7 @@ import CaLaw.Rules.CcSummaryConvictionInformationDefects
 import CaLaw.Rules.CcSummaryConvictionTrials
 import CaLaw.Rules.CcSummaryConvictionAdjudication
 import CaLaw.Rules.CcSummaryPeaceBondGeneral
+import CaLaw.Rules.CcSummaryAppealLawFees
 import CaLaw.Rules.CcAppealsCommissionEstablishment
 import CaLaw.Rules.CcAppealsCommissionOperations
 import CaLaw.Rules.MiscarriagesOfJustice
