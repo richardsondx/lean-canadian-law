@@ -155,10 +155,11 @@ for section, extension, prior, prior_quote, refusal, variation, incorporation in
              f"Subsections 810(4) and (5) apply to recognizances made under section {section} with necessary "
              "modifications. The incorporated subsection 810(5) applies Part XXVII to eligible proceedings. "
              "Through section 795, consistent Part XVI provisions apply with necessary adaptations, including "
-             "compelling appearance. Before the merits decision, adult judicial interim release applies "
-             "after the defendant is lawfully arrested and detained in the proceeding. The court cannot impose "
-             "interim release conditions on a defendant appearing under a summons. See R. v. Penunsi, 2019 SCC 39, "
-             "paragraphs 48 and 75–77.",
+             "compelling appearance. Before the merits decision, the adult judicial interim release-from-custody "
+             "route applies after lawful arrest and detention in the proceeding. A court adjourning the hearing "
+             "of a defendant appearing under a summons cannot impose interim release conditions on that basis. "
+             "Review of an undertaking under subsection 499(3) remains an external dependency. See R. v. Penunsi, "
+             "2019 SCC 39, paragraphs 48, 65–67 and 74–77.",
              "Subsections 810(4) and (5) apply, with such modifications as the circumstances require, to recognizances made under this section",
              conditions=(f"The proceeding is under section {section}.",), definitions=(PROCEEDINGS,)),
         rule(f"{section}({incorporation})", "permission", "the authority issuing the committal warrant",
