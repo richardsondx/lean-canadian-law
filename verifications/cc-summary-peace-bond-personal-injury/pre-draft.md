@@ -1,0 +1,13 @@
+# Golden cases sealed before the rule draft
+
+The source packet records the pin and the effective versions. These are expected legal outcomes against the designated provisions, with no computed amounts.
+
+| Case | Source-derived outcome |
+| --- | --- |
+| A listed offence is reasonably feared against an unnamed 17-year-old in a matter ongoing on July 18, 2026. | Section 810.1(1) may support filing under the new version. Section 118 reaches the ongoing matter. Nonidentification is permitted. A filing assessment for the former under-16 version before commencement has a different result. |
+| The same information asserts only a §752 offence and lacks Attorney General consent. | Section 810.2(1) lacks its consent prerequisite. Section 810.1 has its own listed offence and protected-age prerequisites. A listed s. 752(b) attempt can qualify without the s. 752(a) punishment threshold. |
+| The present fear is proved and the antecedent conviction is a sexual offence in respect of a 17-year-old that falls outside s. 752. | The judge may use s. 810.1(3.01) if the other route predicates hold on the pinned text. This antecedent alone cannot support the distinct s. 810.2(3.1) extension. A prior conviction cannot establish current reasonable fear by itself. |
+| An eligible provincial court judge finds neither the firearm condition nor reporting desirable. | Neither condition is required on that finding. The s. 810.2 firearm omission requires recorded reasons. A positive finding requires the corresponding condition. A weapon condition also requires specifying its duration and both forms of surrender directions as applicable. |
+| A peace officer reasonably believes an abstinence condition was breached. A routine test is separately sought without a served Form 51 notice. | The demand and regular-interval routes have different prerequisites. The demand can come from the specified officer and the authorized demander sets place, time and day. The routine route requires the authorized specifier and served notice. |
+| A young defendant refuses to enter either bond, regardless of a potential victim’s age. | Youth justice court has exclusive order jurisdiction and uses the s. 42(2) sanctions under YCJA s. 14(2). A para. (n) custody and supervision order is capped at 30 days. The separate Code adult post-refusal terms are up to twelve months. |
+| An adult has yet to reach the bond hearing and has not refused a bond. | The s. 810(5)/s. 795 chain supplies adapted interim procedures subject to consistency and restraint. Non-entry committal has no trigger before a failure or refusal to enter. Form 23 is tied to post-refusal warrant procedure. |
