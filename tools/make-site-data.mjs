@@ -809,7 +809,6 @@ const judgementIds = new Set(judgementQueue.map(it => it.id));
 const judgingHistory = {};
 for (const b of blocks) {
   const judged = (b.verifications || []).filter(v => v.layer === "second-reading" || v.layer === "cross-family-judge");
-  const firstCross = judged.filter(v => v.layer === "cross-family-judge" && v.date).map(v => v.date).sort()[0] || null;
   const entries = judged.map(v => {
     const kind = v.layer === "cross-family-judge" ? "cross-family" : "second-reading";
     const who = v.who || "";
@@ -822,10 +821,16 @@ for (const b of blocks) {
       pr: exact.length ? exact[0].number : cands.length === 1 ? cands[0].number : null,
       date: v.date ?? null,
       kind,
-      cleared: kind === "cross-family" && v.date === firstCross && !judgementIds.has(b.id),
+      cleared: false,
     };
   });
   entries.sort((a, b) => ((a.date || "") < (b.date || "") ? -1 : (a.date || "") > (b.date || "") ? 1 : 0));
+  // The stable date sort preserves registry order for same-day readings.
+  // A block leaves the queue once, even if several runs share that date.
+  if (!judgementIds.has(b.id)) {
+    const first = entries.find(e => e.kind === "cross-family" && e.date);
+    if (first) first.cleared = true;
+  }
   judgingHistory[b.id] = entries;
 }
 
