@@ -9,7 +9,7 @@ set_option maxRecDepth 16384
 namespace CaLaw.Rules.CcSummaryAppealTranscript
 open CaLaw.Rules
 
-def definitionIds : List String := ["CC-2-AG", "CC-2-MENTAL-DISORDER", "CC-2-PERSON", "CC-2-UNFIT-TO-STAND-TRIAL", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT", "CC-829-2-APPEAL-COURT-NUNAVUT", "CC-836-ABANDON-SUPERIOR-COURT-APPEAL"]
+def definitionIds : List String := ["CC-2-AG", "CC-2-JUSTICE", "CC-2-MENTAL-DISORDER", "CC-2-PERSON", "CC-2-UNFIT-TO-STAND-TRIAL", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT", "CC-829-2-APPEAL-COURT-NUNAVUT", "CC-836-ABANDON-SUPERIOR-COURT-APPEAL"]
 
 def rule_CC_829_1_APPEAL_COURT : Rule :=
   { id := "CC-829-1-APPEAL-COURT",
@@ -126,7 +126,7 @@ def rule_CC_831_EXPEDITE_CUSTODY_APPEAL : Rule :=
     kind := .duty,
     actor := "the appeal court",
     statement := "On an application by the custodian of an appellant described in section 819 to appoint a hearing date, the appeal court must, after giving the prosecutor a reasonable opportunity to be heard, give the directions it considers necessary to expedite the hearing.",
-    conditions := ["An application is received from the person having custody of an appellant described in section 819.", "The application seeks appointment of a date for the appeal hearing.", "The prosecutor has a reasonable opportunity to be heard."],
+    conditions := ["The appeal is brought under section 830.", "An application is received from the person having custody of an appellant described in section 819.", "The application seeks appointment of a date for the appeal hearing.", "The prosecutor has a reasonable opportunity to be heard."],
     overrides := [{ kind := .exception, target := "sections 816, 817, 819 and 825", targetEncoded := false, words := "except that", note := "This custody-related hearing procedure qualifies the ordinary application of the referenced appeal procedures." }],
     amounts := [], quote := "the appeal court shall, after giving the prosecutor a reasonable opportunity to be heard, give such directions as it thinks necessary for expediting the hearing of the appeal",
     defLinks := ["CC-829-1-APPEAL-COURT", "CC-2-PERSON", "CC-785-PROSECUTOR"] }
@@ -137,7 +137,7 @@ def rule_CC_832_1_DEFENDANT_RELEASE : Rule :=
     sectionLabel := "832",
     kind := .power,
     actor := "the appeal court",
-    statement := "After a notice of appeal is filed under section 830, the appeal court may make a release order as provided in section 816 if the defendant is the appellant, subject to subsection 832(2). A pre-December 18, 2019 undertaking under former section 832 is deemed to be a release order under S.C. 2019, c. 25, s. 357; its original terms are not determined by this rule.",
+    statement := "After a notice of appeal is filed under section 830, the appeal court may make a release order as provided in section 816 if the defendant is the appellant, subject to subsection 832(2).",
     conditions := ["A notice of appeal is filed under section 830.", "The defendant is the appellant."],
     overrides := [],
     amounts := [], quote := "may, if the defendant is the appellant, make a release order as provided in section 816",
@@ -149,11 +149,11 @@ def rule_CC_832_1_OTHER_RECOGNIZANCE : Rule :=
     sectionLabel := "832",
     kind := .power,
     actor := "the appeal court",
-    statement := "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2). A pre-December 18, 2019 undertaking under former section 832 is deemed to be a release order under S.C. 2019, c. 25, s. 357; its original terms are not determined by this rule.",
+    statement := "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2).",
     conditions := ["A notice of appeal is filed under section 830.", "The appellant is not the defendant."],
     overrides := [],
     amounts := [], quote := "in any other case, order that the appellant appear before a justice and enter into a recognizance as provided in section 817",
-    defLinks := ["CC-829-1-APPEAL-COURT"] }
+    defLinks := ["CC-829-1-APPEAL-COURT", "CC-2-JUSTICE"] }
 
 def rule_CC_832_2_AG_EXCLUSION : Rule :=
   { id := "CC-832-2-AG-EXCLUSION",
@@ -249,7 +249,7 @@ def rule_CC_835_1_ORIGINATING_ENFORCEMENT : Rule :=
     conditions := ["The appeal court has rendered its decision.", "The conviction, order or determination was affirmed, modified or made by the appeal court."],
     overrides := [],
     amounts := [], quote := "has the same authority to enforce a conviction, order or determination that has been affirmed, modified or made by the appeal court",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-829-1-APPEAL-COURT", "CC-2-JUSTICE"] }
 
 def rule_CC_835_2_OWN_PROCESS : Rule :=
   { id := "CC-835-2-OWN-PROCESS",
@@ -269,9 +269,9 @@ def rule_CC_836_ABANDON_SUPERIOR_COURT_APPEAL : Rule :=
     sectionLabel := "836",
     kind := .definition,
     actor := "the Act",
-    statement := "A person who appeals under section 830 from a disposition for which they are entitled to appeal under section 813 is taken to have abandoned all their rights of appeal under section 813 concerning that disposition.",
+    statement := "A person who appeals under section 830 from a disposition for which they are entitled to appeal under section 813 is taken to have abandoned all their rights of appeal under section 813. Whether that wording reaches rights tied to a different disposition is reserved.",
     conditions := ["The person appeals under section 830 from a conviction, judgment, verdict or other final order or determination for which that person is entitled to appeal under section 813."],
-    overrides := [{ kind := .deeming, target := "all rights of appeal under section 813 concerning the disposition appealed under section 830", targetEncoded := false, words := "shall be taken to have abandoned", note := "Section 836 deems the s. 813 appeal rights for this disposition abandoned when the specified s. 830 appeal is pursued." }],
+    overrides := [{ kind := .deeming, target := "all of the person’s rights of appeal under section 813", targetEncoded := false, words := "shall be taken to have abandoned", note := "Section 836 deems the person’s section 813 appeal rights abandoned on this trigger. Its effect on rights tied to a different disposition is reserved." }],
     amounts := [], quote := "shall be taken to have abandoned all the person’s rights of appeal under section 813",
     defLinks := ["CC-2-PERSON"] }
 

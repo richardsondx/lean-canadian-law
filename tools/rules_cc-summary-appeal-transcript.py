@@ -39,6 +39,7 @@ SUMMARY_COURT = "CC-785-SUMMARY-CONVICTION-COURT"
 PROSECUTOR = "CC-785-PROSECUTOR"
 AG = "CC-2-AG"
 PERSON = "CC-2-PERSON"
+JUSTICE = "CC-2-JUSTICE"
 MENTAL_DISORDER = "CC-2-MENTAL-DISORDER"
 UNFIT = "CC-2-UNFIT-TO-STAND-TRIAL"
 DEFINITION_IDS = {
@@ -51,6 +52,7 @@ DEFINITION_IDS = {
         (PERSON, MENTAL_DISORDER, UNFIT),
     ),
     "FoundationsGeneral": ("cc-foundations-general", (AG,)),
+    "CcJuryPriorConvictionsJurisdiction": ("cc-jury-prior-convictions-jurisdiction", (JUSTICE,)),
 }
 
 PART = "The proceeding is within the proceedings to which Part XXVII applies."
@@ -62,7 +64,7 @@ AG_EXCLUSION = "The appellant is not the Attorney General or counsel acting on t
 def rule(provision, kind, actor, statement, quote, *, suffix="", conditions=(), definitions=(), overrides=()):
     return {
         "id": "CC-" + provision.replace("(", "-").replace(")", "") + suffix,
-        "sectionLabel": provision.split("(")[0],
+        "section": provision.split("(")[0],
         "provision": provision,
         "kind": kind,
         "actor": actor,
@@ -158,22 +160,22 @@ DATA = [
         "831", "duty", "the appeal court",
         "On an application by the custodian of an appellant described in section 819 to appoint a hearing date, the appeal court must, after giving the prosecutor a reasonable opportunity to be heard, give the directions it considers necessary to expedite the hearing.",
         "the appeal court shall, after giving the prosecutor a reasonable opportunity to be heard, give such directions as it thinks necessary for expediting the hearing of the appeal",
-        suffix="-EXPEDITE-CUSTODY-APPEAL", conditions=("An application is received from the person having custody of an appellant described in section 819.", "The application seeks appointment of a date for the appeal hearing.", "The prosecutor has a reasonable opportunity to be heard."),
+        suffix="-EXPEDITE-CUSTODY-APPEAL", conditions=("The appeal is brought under section 830.", "An application is received from the person having custody of an appellant described in section 819.", "The application seeks appointment of a date for the appeal hearing.", "The prosecutor has a reasonable opportunity to be heard."),
         definitions=(APPEAL_COURT, PERSON, PROSECUTOR),
         overrides=(edge("exception", "sections 816, 817, 819 and 825", "except that",
                         "This custody-related hearing procedure qualifies the ordinary application of the referenced appeal procedures."),),
     ),
     rule(
         "832(1)", "power", "the appeal court",
-        "After a notice of appeal is filed under section 830, the appeal court may make a release order as provided in section 816 if the defendant is the appellant, subject to subsection 832(2). A pre-December 18, 2019 undertaking under former section 832 is deemed to be a release order under S.C. 2019, c. 25, s. 357; its original terms are not determined by this rule.",
+        "After a notice of appeal is filed under section 830, the appeal court may make a release order as provided in section 816 if the defendant is the appellant, subject to subsection 832(2).",
         "may, if the defendant is the appellant, make a release order as provided in section 816",
         suffix="-DEFENDANT-RELEASE", conditions=(NOTICE, "The defendant is the appellant."), definitions=(APPEAL_COURT,),
     ),
     rule(
         "832(1)", "power", "the appeal court",
-        "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2). A pre-December 18, 2019 undertaking under former section 832 is deemed to be a release order under S.C. 2019, c. 25, s. 357; its original terms are not determined by this rule.",
+        "After a notice of appeal is filed under section 830, the appeal court may order an appellant other than the defendant to appear before a justice and enter into a recognizance as provided in section 817, subject to subsection 832(2).",
         "in any other case, order that the appellant appear before a justice and enter into a recognizance as provided in section 817",
-        suffix="-OTHER-RECOGNIZANCE", conditions=(NOTICE, "The appellant is not the defendant."), definitions=(APPEAL_COURT,),
+        suffix="-OTHER-RECOGNIZANCE", conditions=(NOTICE, "The appellant is not the defendant."), definitions=(APPEAL_COURT, JUSTICE),
     ),
     rule(
         "832(2)", "applicationGate", "the subsection 832(1) authority",
@@ -229,7 +231,7 @@ DATA = [
         "After the appeal court renders its decision, the originating summary conviction court or a justice exercising the same jurisdiction has the same authority to enforce a conviction, order or determination affirmed, modified or made by the appeal court as it would have had if no appeal had been taken.",
         "has the same authority to enforce a conviction, order or determination that has been affirmed, modified or made by the appeal court",
         suffix="-ORIGINATING-ENFORCEMENT", conditions=("The appeal court has rendered its decision.", "The conviction, order or determination was affirmed, modified or made by the appeal court."),
-        definitions=(SUMMARY_COURT, APPEAL_COURT),
+        definitions=(SUMMARY_COURT, APPEAL_COURT, JUSTICE),
     ),
     rule(
         "835(2)", "power", "the appeal court",
@@ -239,14 +241,14 @@ DATA = [
     ),
     rule(
         "836", "definition", "the Act",
-        "A person who appeals under section 830 from a disposition for which they are entitled to appeal under section 813 is taken to have abandoned all their rights of appeal under section 813 concerning that disposition.",
+        "A person who appeals under section 830 from a disposition for which they are entitled to appeal under section 813 is taken to have abandoned all their rights of appeal under section 813. Whether that wording reaches rights tied to a different disposition is reserved.",
         "shall be taken to have abandoned all the person’s rights of appeal under section 813",
         suffix="-ABANDON-SUPERIOR-COURT-APPEAL",
         conditions=("The person appeals under section 830 from a conviction, judgment, verdict or other final order or determination for which that person is entitled to appeal under section 813.",),
         definitions=(PERSON,),
-        overrides=(edge("deeming", "all rights of appeal under section 813 concerning the disposition appealed under section 830",
+        overrides=(edge("deeming", "all of the person’s rights of appeal under section 813",
                         "shall be taken to have abandoned",
-                        "Section 836 deems the s. 813 appeal rights for this disposition abandoned when the specified s. 830 appeal is pursued."),),
+                        "Section 836 deems the person’s section 813 appeal rights abandoned on this trigger. Its effect on rights tied to a different disposition is reserved."),),
     ),
     rule(
         "837", "prohibition", "a person seeking to appeal under section 830",
@@ -366,7 +368,7 @@ def render(rules, definitions):
     ]
     for item in rules:
         lines += [f"def {lean_name(item['id'])} : Rule :=", f"  {{ id := {lean_str(item['id'])},",
-        f"    provision := {lean_str(item['provision'])},", f"    sectionLabel := {lean_str(item['sectionLabel'])},",
+        f"    provision := {lean_str(item['provision'])},", f"    sectionLabel := {lean_str(item['section'])},",
                   f"    kind := .{item['kind']},", f"    actor := {lean_str(item['actor'])},",
                   f"    statement := {lean_str(item['statement'])},"]
         lines.append(f"    conditions := [{', '.join(map(lean_str, item['conditions']))}],")
@@ -397,7 +399,7 @@ def render(rules, definitions):
 def main():
     sources = load_sources()
     ids = {item["id"] for item in DATA}
-    if len(ids) != len(DATA) or {item["sectionLabel"] for item in DATA} != ACTIVE:
+    if len(ids) != len(DATA) or {item["section"] for item in DATA} != ACTIVE:
         raise ValueError("Duplicate rules or active section coverage mismatch")
     definitions = {item["id"] for item in DATA if item["kind"] == "definition"}
     for block, (file_id, required) in DEFINITION_IDS.items():
@@ -407,7 +409,7 @@ def main():
             raise ValueError(f"Missing reused definitions from {file_id}: {set(required) - available}")
         definitions.update(required)
     for item in DATA:
-        sec = item["sectionLabel"]
+        sec = item["section"]
         parts = re.findall(r"\(([^()]+)\)", item["provision"][len(sec):])
         nodes = []
         for sections in sources:

@@ -171,10 +171,12 @@ Lorsque la loi prévoit qu’une condamnation ou une ordonnance est sans appel, 
 
 La cour d’appel ou un juge de celle-ci peut, en tout temps, proroger les délais mentionnés aux articles 830, 831 ou 832.
 
-## Transition source outside the block scope: S.C. 2019, c. 25, s. 357
+## Transition source outside the block scope · S.C. 2019, c. 25, ss. 357–358
 
 Source: same Justice Canada XML commit; `annual-statutes-lois-annuelles/en/2019/2019-c25_E.xml` (SHA-256 `c49e501565b9d3e4f50efbc7c7a7cfc71d55217c57d8a67d3ccc78c77566395b`) and `annual-statutes-lois-annuelles/fr/2019/2019-c25_F.xml` (SHA-256 `777bc90b3bd40abc05ce3c3f87703027833b212eaa27bc05048770635bd6746f`). Section 407 sets the effective date of subsection 1(3) at December 18, 2019.
 
 **English, s. 357:** A person who is bound by an undertaking given under subsection 503(3.1) or section 515, 522, 524, 525, 597, 679, 683, 816 or 832 of the Criminal Code before the day on which subsection 1(3) of this Act comes into force is deemed, on and after that day, to be bound by a release order as defined in section 2 of the Criminal Code, as amended by subsection 1(3) of this Act.
 
 **French, s. 357:** Toute personne liée par une promesse remise au titre du paragraphe 503(3.1) ou des articles 515, 522, 524, 525, 597, 679, 683, 816 ou 832 du Code criminel avant la date d’entrée en vigueur du paragraphe 1(3) de la présente loi est, à compter de cette date, réputée être liée par une ordonnance de mise en liberté au sens de l’article 2 du Code criminel, dans sa version modifiée par le paragraphe 1(3) de la présente loi.
+
+Section 358 separately covers a person bound by a qualifying recognizance entered into under former s. 832 before the effective date. From that date the person is deemed bound by a release order as defined in the amended Criminal Code. Section 357 provides the corresponding treatment for a qualifying undertaking. These transitions remain outside the encoded child. [Royal Assent, Bill C-75](https://www.parl.ca/DocumentViewer/en/42-1/bill/C-75/royal-assent)
