@@ -1131,14 +1131,14 @@ def rule_ITA_60_L : Rule :=
     sectionLabel := "60",
     kind := .permission,
     actor := "a taxpayer",
-    statement := "There may be deducted the total of all amounts each of which is an amount paid by or on behalf of the taxpayer in the year, or within 60 days after the end of the year (or a longer period acceptable to the Minister), as a premium under a registered retirement savings plan under which the taxpayer is the annuitant (subpara. (i)), or as one of the other amounts the paragraph's subparagraphs list, to the extent they allow (including the refund-of-premiums conditions the paragraph states). The deduction limit itself is in s. 146 and is not encoded here.",
-    conditions := ["the amount is paid in the year or within 60 days after the end of the year (or a longer Minister-accepted period)", "the payment is a premium under an RRSP under which the taxpayer is the annuitant, or is for one of the paragraph's other listed acquisitions"],
+    statement := "There may be deducted the total of all amounts each of which is an amount paid by or on behalf of the taxpayer in the year, or within 60 days after the end of the year (or a longer period acceptable to the Minister), as a premium under a registered retirement savings plan under which the taxpayer is the annuitant (subpara. (i)), to acquire a qualifying annuity (subpara. (ii)), or to a PRPP or RRIF under subparas. (ii.01)–(ii.1), where that total satisfies three cumulative limits in para. 60(l) itself: (iv) it is designated by the taxpayer in the taxpayer's Part I return of income for the year; (v) it does not exceed the total of the qualifying income inclusions listed in clauses (v)(A) through (v)(D) (including RRSP refund of premiums, qualifying RRIF/annuity/commutation amounts, s. 146(2)(b)(ii) payments, and excess RRIF receipts over the minimum amount); and (vi) it was not deducted in computing the taxpayer's income for a preceding taxation year.",
+    conditions := ["the amount is paid by or on behalf of the taxpayer in the year or within 60 days after the end of the year (or within a longer period acceptable to the Minister)", "the payment is an RRSP premium under subpara. (i) or another qualifying acquisition/transfer listed in subparas. (ii)–(ii.1)", "under subpara. (iv), the total is designated by the taxpayer in the taxpayer's Part I return of income for the year", "under subpara. (v), the total does not exceed the total of the qualifying income inclusions listed in clauses (v)(A)–(D) (such as refund of premiums and qualifying RRIF/annuity inclusions)", "under subpara. (vi), the total was not deducted in computing the taxpayer's income for a preceding taxation year"],
     overrides := [],
     quote := "the total of all amounts each of which is an amount paid by or on behalf of the taxpayer in the year or within 60 days after the end of the year (or within such longer period after the end of the year as is acceptable to the Minister) (i) as a premium under",
     formula := none,
     amounts := [("payment_window_days_after_year_end", ⟨60, 1⟩)],
     defLinks := [],
-    itaIbCond := some (ItaIbCond.and (ItaIbCond.fact .paidQualifyingRrspOrListedS60lAmount) (ItaIbCond.or (ItaIbCond.daysLe 60) (ItaIbCond.fact .withinLongerMinisterAcceptedPeriod))) }
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .paidQualifyingRrspOrListedS60lAmount) (ItaIbCond.or (ItaIbCond.daysLe 60) (ItaIbCond.fact .withinLongerMinisterAcceptedPeriod))) (ItaIbCond.fact .designatedInReturnForYear)) (ItaIbCond.fact .doesNotExceedS60lVQualifyingInclusions)) (ItaIbCond.not (ItaIbCond.fact .amountDeductedInPrecedingTaxationYear))) }
 
 def rule_ITA_60_N : Rule :=
   { id := "ITA-60-N",
@@ -1525,10 +1525,14 @@ theorem cond_ib_60_j_neg_1 : evalRuleItaIbCond rule_ITA_60_J { facts := [.design
 theorem cond_ib_60_j_neg_2 : evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .paidToRppRrspOrRrif], days := 60 } = false := by decide
 theorem cond_ib_60_j_neg_3 : evalRuleItaIbCond rule_ITA_60_J { facts := [.isEligibleAmountUnderS60_01Or104_27Or147_10_2d, .paidToRppRrspOrRrif], days := 60 } = false := by decide
 theorem cond_ib_60_j_neg_4 : evalRuleItaIbCond rule_ITA_60_J { facts := [.designatedInReturnForYear, .isEligibleAmountUnderS60_01Or104_27Or147_10_2d, .paidToRppRrspOrRrif], days := 61 } = false := by decide
-theorem cond_ib_60_l_pos_1 : evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount], days := 60 } = true := by decide
-theorem cond_ib_60_l_pos_2 : evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount, .withinLongerMinisterAcceptedPeriod], days := 61 } = true := by decide
-theorem cond_ib_60_l_neg_1 : evalRuleItaIbCond rule_ITA_60_L { days := 60 } = false := by decide
-theorem cond_ib_60_l_neg_2 : evalRuleItaIbCond rule_ITA_60_L { facts := [.paidQualifyingRrspOrListedS60lAmount], days := 61 } = false := by decide
+theorem cond_ib_60_l_pos_1 : evalRuleItaIbCond rule_ITA_60_L { facts := [.designatedInReturnForYear, .doesNotExceedS60lVQualifyingInclusions, .paidQualifyingRrspOrListedS60lAmount], days := 60 } = true := by decide
+theorem cond_ib_60_l_pos_2 : evalRuleItaIbCond rule_ITA_60_L { facts := [.designatedInReturnForYear, .doesNotExceedS60lVQualifyingInclusions, .paidQualifyingRrspOrListedS60lAmount, .withinLongerMinisterAcceptedPeriod], days := 61 } = true := by decide
+theorem cond_ib_60_l_neg_1 : evalRuleItaIbCond rule_ITA_60_L { facts := [.designatedInReturnForYear, .doesNotExceedS60lVQualifyingInclusions], days := 60 } = false := by decide
+theorem cond_ib_60_l_neg_2 : evalRuleItaIbCond rule_ITA_60_L { facts := [.designatedInReturnForYear, .doesNotExceedS60lVQualifyingInclusions, .paidQualifyingRrspOrListedS60lAmount], days := 61 } = false := by decide
+theorem cond_ib_60_l_neg_3 : evalRuleItaIbCond rule_ITA_60_L { facts := [.doesNotExceedS60lVQualifyingInclusions, .paidQualifyingRrspOrListedS60lAmount], days := 60 } = false := by decide
+theorem cond_ib_60_l_neg_4 : evalRuleItaIbCond rule_ITA_60_L { facts := [.designatedInReturnForYear, .paidQualifyingRrspOrListedS60lAmount], days := 60 } = false := by decide
+theorem cond_ib_60_l_neg_5 : evalRuleItaIbCond rule_ITA_60_L { facts := [.amountDeductedInPrecedingTaxationYear, .designatedInReturnForYear, .doesNotExceedS60lVQualifyingInclusions, .paidQualifyingRrspOrListedS60lAmount], days := 60 } = false := by decide
+theorem cond_ib_60_l_neg_6 : evalRuleItaIbCond rule_ITA_60_L { facts := [.amountDeductedInPrecedingTaxationYear, .designatedInReturnForYear, .doesNotExceedS60lVQualifyingInclusions, .paidQualifyingRrspOrListedS60lAmount, .withinLongerMinisterAcceptedPeriod], days := 61 } = false := by decide
 theorem cond_ib_60_n_pos_1 : evalRuleItaIbCond rule_ITA_60_N { facts := [.includedInIncomeAndNotDeductedInTaxableIncome, .paidListedBenefitRepaymentS60nInYear] } = true := by decide
 theorem cond_ib_60_n_neg_1 : evalRuleItaIbCond rule_ITA_60_N { facts := [.includedInIncomeAndNotDeductedInTaxableIncome] } = false := by decide
 theorem cond_ib_60_n_neg_2 : evalRuleItaIbCond rule_ITA_60_N { facts := [.paidListedBenefitRepaymentS60nInYear] } = false := by decide
