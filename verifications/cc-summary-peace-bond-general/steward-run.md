@@ -20,3 +20,7 @@ The [corrected reading](steward-second-reading-final.json) cleared all 42 record
 - The direct Lean kernel check passed. The committed-only and full corpus golden checks, counts, history tests and proof-placeholder scan passed.
 - English source accounting reported 42 rules and zero unaccounted items. The French projection matched all 42 official provision anchors, one translated override and four uses of the local Attorney General link. French accounting reported 42 rules and zero unaccounted items. The two English paragraphs of s. 810(3.11) map to the one French unit.
 - The paired comparator scan reported zero formula rules and zero unaccounted items. Fixed time limits remain prose. Formula boundary suites and typed-formula properties are inapplicable.
+
+## Corrective reading
+
+A separate Steward review of PR #1593 narrowed s. 810.01(5.1) to the listed items and recorded seven named external dependencies. The [corrective source record](steward-corrective-source.md) explains the scope. The [independent corrective reading](steward-corrective-reread.md) cleared all 64 fields across the eight changed records and confirmed the other 34 matched the original export. The original receipt above identifies the original export.
