@@ -175,6 +175,7 @@ import CaLaw.Rules.EtaAdminObjectionsAppeals
 import CaLaw.Rules.CcAppealsIndictableRights
 import CaLaw.Rules.CcAppealsIndictableProcedure
 import CaLaw.Rules.CcAttendanceProcessB
+import CaLaw.Rules.CcPreliminaryInquiryPreparation
 import CaLaw.Rules.CcAppealsSupremeCourt
 import CaLaw.Rules.CcAppealsIndictablePowers
 import CaLaw.Rules.Restitution
@@ -241,4 +242,3 @@ import CaLaw.Rules.CcMentalDisorderFitness
 import CaLaw.Rules.ParoleIneligibilityReviewHearing
 import CaLaw.Rules.CcConditionalSentenceConditions
 import CaLaw.Rules.PreliminaryInquiryJurisdiction
-import CaLaw.Rules.CcPreliminaryInquiryPreparation
