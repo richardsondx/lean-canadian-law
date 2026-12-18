@@ -204,6 +204,7 @@ import CaLaw.Rules.CcSummaryConvictionAdjudication
 import CaLaw.Rules.CcSummaryRecognizanceAdministration
 import CaLaw.Rules.CcSummaryPeaceBondGeneral
 import CaLaw.Rules.CcSummaryPeaceBondPersonalInjury
+import CaLaw.Rules.CcSummaryAppealTranscript
 import CaLaw.Rules.CcSummaryAppealLawFees
 import CaLaw.Rules.CcAppealsCommissionEstablishment
 import CaLaw.Rules.CcAppealsCommissionOperations
