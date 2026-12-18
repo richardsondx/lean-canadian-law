@@ -30,7 +30,8 @@ PROCEEDINGS = "CC-785-PROCEEDINGS"
 PERSON = "CC-2-PERSON"
 JUDGE = "CC-2-PROVINCIAL-COURT-JUDGE"
 AG = "CC-2-AG"
-PROVIDERS = ("CcSummaryConvictionCommencement", "CcAppealsSupremeCourt", "FoundationsGeneral")
+PEACE_OFFICER = "CC-2-PO"
+PROVIDERS = ("CcSummaryConvictionCommencement", "CcAppealsSupremeCourt", "FoundationsGeneral", "CcAssaults")
 EXTERNAL = {
     "cc-summary-conviction-commencement-rules.json": {
         link: f"CcSummaryConvictionCommencement.rule_{link.replace('-', '_')}.id"
@@ -41,6 +42,7 @@ EXTERNAL = {
         for link in (PERSON, JUDGE)
     },
     "cc-foundations-general-rules.json": {AG: "FoundationsGeneral.rule_CC_2_AG.id"},
+    "cc-assaults-rules.json": {PEACE_OFFICER: "CcAssaults.rule_CC_2_PO.id"},
 }
 
 BENCH = "the provincial court judge"
@@ -51,9 +53,6 @@ PRIOR_810_2 = "The judge is also satisfied that the defendant was convicted prev
 NON_ENTRY = "The defendant fails or refuses to enter into the recognizance."
 ADULT_COMMITTAL = "The adult Code disposition applies. YCJA subsection 14(2) supplies the separate youth sanctions."
 CONDITION_STANDARD = "The proposed condition is reasonable and the judge considers it desirable to secure the defendant’s good conduct."
-ABSTINENCE = "The recognizance requires the defendant to abstain from drugs, alcohol or other intoxicating substances."
-DEMAND_TRIGGER = "The authorized demander has reasonable grounds to believe the defendant breached that abstinence condition."
-NOTICE_TRIGGER = "The regular intervals are specified by an authorized person in a Form 51 notice served on the defendant."
 FIREARM_FINDING = "The judge decides a prohibition on possession is desirable for the safety of the defendant or another person."
 REPORTING_FINDING = "The judge decides a reporting requirement is desirable."
 YOUTH_FORUM = "For an order against a young person, YCJA subsection 14(2) supplies exclusive youth justice court jurisdiction and the adapted procedure."
@@ -94,6 +93,10 @@ def duration_override(section):
         "words": "However, if the provincial court judge is also satisfied",
         "note": "The additional prior conviction finding permits a two-year ceiling under this route.",
     }
+
+
+def framing(section):
+    return f"The judge is deciding which conditions to put in a recognizance under section {section}."
 
 
 DATA = [
@@ -149,25 +152,34 @@ for section, extension, prior, prior_quote, refusal, variation, incorporation in
              application_quote, conditions=(f"{applicants.capitalize()} applies to vary the conditions.",),
              definitions=applicant_defs),
         rule(f"{section}({incorporation})", "applicationGate", "the authority applying the recognizance procedure",
-             "Apply subsections 810(4) and (5) with the necessary adaptations. Subsection 810(4) concerns the "
-             "permitted Form 23 warrant after refusal or failure to enter. Subsection 810(5) applies Part XXVII. "
-             "Its section 795 in turn brings in consistent Part XVI provisions with necessary adaptations, "
-             "including compelling appearance and the distinct adult judicial interim release procedure.",
+             f"Subsections 810(4) and (5) apply to recognizances made under section {section} with necessary "
+             "modifications. The incorporated subsection 810(5) applies Part XXVII to eligible proceedings. "
+             "Through section 795, consistent Part XVI provisions apply with necessary adaptations, including "
+             "compelling appearance and the distinct adult judicial interim release procedure before the merits "
+             "decision, as explained in R. v. Penunsi, 2019 SCC 39.",
+             "Subsections 810(4) and (5) apply, with such modifications as the circumstances require, to recognizances made under this section",
+             conditions=(f"The proceeding is under section {section}.",), definitions=(PROCEEDINGS,)),
+        rule(f"{section}({incorporation})", "permission", "the authority issuing the committal warrant",
+             "The incorporated subsection 810(4) permits Form 23 for a warrant of committal to prison upon "
+             "failure or refusal to enter, with necessary modifications.",
              "Subsections 810(4) and (5) apply, with such modifications as the circumstances require",
-             conditions=(f"The recognizance is made under section {section}.",), definitions=(PROCEEDINGS,)),
+             limb="FORM-23",
+             conditions=(f"An order to enter a recognizance has been made under section {section}.",
+                         NON_ENTRY, ADULT_COMMITTAL)),
     ))
 
 DATA.extend((
     rule("810.1(3.02)", "power", BENCH, "The judge may add reasonable conditions considered desirable to secure the defendant’s good conduct, including those listed here.",
-         "may add any reasonable conditions to the recognizance", conditions=(CONDITION_STANDARD,), definitions=(JUDGE,)),
+         "may add any reasonable conditions to the recognizance", conditions=(framing("810.1"), CONDITION_STANDARD), definitions=(JUDGE,)),
     rule("810.2(4.1)", "power", BENCH, "The judge may add reasonable conditions considered desirable to secure the defendant’s good conduct, including those listed here.",
-         "may add any reasonable conditions to the recognizance", conditions=(CONDITION_STANDARD,), definitions=(JUDGE,)),
+         "may add any reasonable conditions to the recognizance", conditions=(framing("810.2"), CONDITION_STANDARD), definitions=(JUDGE,)),
 ))
 
 
 def condition(provision, statement, quote, *extra, definitions=(JUDGE,)):
+    section = provision.partition("(")[0]
     return rule(provision, "power", BENCH, statement, quote,
-                conditions=(CONDITION_STANDARD, *extra), definitions=definitions)
+                conditions=(framing(section), CONDITION_STANDARD, *extra), definitions=definitions)
 
 
 DATA.extend((
@@ -188,7 +200,7 @@ for provision, paragraphs in (("810.1(3.02)", "cdefghi"), ("810.2(4.1)", "abcdef
     DATA.extend((
         condition(f"{provision}({treatment})", "Require participation in a treatment program.",
                   "participate in a treatment program"),
-        condition(f"{provision}({monitor})", "Require an electronic monitoring device if the Attorney General requests it.",
+        condition(f"{provision}({monitor})", "Require the defendant to wear an electronic monitoring device if the Attorney General requests the condition.",
                   "wear an electronic monitoring device, if the Attorney General makes the request",
                   "The Attorney General requests electronic monitoring.", definitions=(JUDGE, AG)),
         condition(f"{provision}({geographic})", "Require remaining within a specified geographic area unless written permission to leave is obtained from the provincial court judge.",
@@ -197,12 +209,21 @@ for provision, paragraphs in (("810.1(3.02)", "cdefghi"), ("810.2(4.1)", "abcdef
                   "return to and remain at his or her place of residence at specified times"),
         condition(f"{provision}({drugs})", "Require abstention from drugs except as medically prescribed, from alcohol or from other intoxicating substances.",
                   "abstain from the consumption of drugs except in accordance with a medical prescription"),
-        condition(f"{provision}({demand})", "Require a prescribed bodily substance sample for analysis on demand by a peace officer, probation officer or person designated to make a demand under paragraph 810.3(2)(a), at the place, time and day the demander specifies. The demander must reasonably believe the defendant breached the abstinence condition.",
+        condition(f"{provision}({demand})",
+                  "The condition may require a prescribed bodily substance sample for analysis at the place, "
+                  "time and day specified by a peace officer, probation officer or person designated to make a "
+                  "demand under paragraph 810.3(2)(a). The obligation to provide a sample arises on that person's "
+                  "demand if they have reasonable grounds to believe the defendant breached a recognizance "
+                  "condition requiring abstinence from drugs, alcohol or other intoxicating substances.",
                   "on the demand of a peace officer, a probation officer or someone designated under paragraph 810.3(2)(a)",
-                  ABSTINENCE, DEMAND_TRIGGER, definitions=(JUDGE, PERSON)),
-        condition(f"{provision}({periodic})", "Require a prescribed bodily substance sample for analysis at regular intervals specified by a probation officer or a person designated to specify them under paragraph 810.3(2)(b), in a Form 51 notice served on the defendant. This route requires an abstinence condition.",
-                  "in a notice in Form 51 served on the defendant", ABSTINENCE, NOTICE_TRIGGER,
-                  definitions=(JUDGE, PERSON)),
+                  definitions=(JUDGE, PERSON, PEACE_OFFICER)),
+        condition(f"{provision}({periodic})",
+                  "The condition may require prescribed bodily substance samples for analysis at regular intervals "
+                  "if the recognizance requires abstinence from drugs, alcohol or other intoxicating substances. "
+                  "The obligation to provide samples at those intervals depends on a probation officer or person "
+                  "designated to specify them under paragraph 810.3(2)(b) doing so in a Form 51 notice served "
+                  "on the defendant.",
+                  "in a notice in Form 51 served on the defendant", definitions=(JUDGE, PERSON)),
     ))
 
 for section, firearm, surrender, reporting in (("810.1", "3.03", "3.04", "3.05"), ("810.2", "5", "5.1", "6")):
@@ -213,10 +234,10 @@ for section, firearm, surrender, reporting in (("810.1", "3.03", "3.04", "3.05")
         rule(firearm_provision, "duty", BENCH,
              f"The judge must consider whether safety of the defendant or another person makes it desirable to prohibit possession of {WEAPONS}.",
              "shall consider whether it is desirable, in the interests of the defendant’s safety or that of any other person",
-             definitions=(JUDGE, PERSON)),
+             conditions=(framing(section),), definitions=(JUDGE, PERSON)),
         rule(firearm_provision, "duty", BENCH, "On a positive safety determination, the judge must add the possession prohibition and specify its period.",
              "shall add that condition to the recognizance and specify the period during which the condition applies",
-             limb="ADD", conditions=(FIREARM_FINDING,), definitions=(JUDGE,)),
+             limb="ADD", conditions=(framing(section), FIREARM_FINDING), definitions=(JUDGE,)),
         rule(surrender_provision, "duty", BENCH,
              f"The recognizance must specify how the things described in subsection {firearm_provision} that "
              "are in the defendant’s possession are to be surrendered, disposed of, detained, stored or dealt with.",
@@ -231,17 +252,18 @@ for section, firearm, surrender, reporting in (("810.1", "3.03", "3.04", "3.05")
         rule(report_provision, "duty", BENCH,
              "The judge must consider whether reporting to a provincial correctional authority or an appropriate police authority is desirable.",
              "shall consider whether it is desirable to require the defendant to report to the correctional authority of a province",
-             definitions=(JUDGE,)),
+             conditions=(framing(section),), definitions=(JUDGE,)),
         rule(report_provision, "duty", BENCH,
              "On a positive reporting determination, the judge must add the reporting condition to the recognizance.",
              "If the judge decides that it is desirable to do so, the judge shall add that condition to the recognizance",
-             limb="ADD", conditions=(REPORTING_FINDING,), definitions=(JUDGE,)),
+             limb="ADD", conditions=(framing(section), REPORTING_FINDING), definitions=(JUDGE,)),
     ))
 
 DATA.append(
     rule("810.2(5.2)", "duty", BENCH, "If the judge omits the firearm possession condition, the judge must put the reasons for omission on the record.",
          "shall include in the record a statement of the reasons for not adding the condition",
-         conditions=("The judge does not add the condition described in subsection 810.2(5).",), definitions=(JUDGE,))
+         conditions=("The judge makes a recognizance under section 810.2.",
+                     "The judge does not add the condition described in subsection 810.2(5)."), definitions=(JUDGE,))
 )
 
 COMBINATIONS = (("CC-810.1-3.01", "810.1(3)", "exception"), ("CC-810.2-3.1", "810.2(3)", "exception"))
@@ -258,8 +280,10 @@ GOLDEN_CONDITIONS = (
     ("serious_extension", "CC-810.2-3.1", PRIOR_810_2),
     ("extension_keeps_evidence", "CC-810.2-3.1", FEAR),
     ("separate_refusal", "CC-810.1-3.1", NON_ENTRY),
-    ("demand_reason", "CC-810.1-3.02-h", DEMAND_TRIGGER),
-    ("interval_notice", "CC-810.2-4.1-g", NOTICE_TRIGGER),
+    ("demand_condition_scope", "CC-810.1-3.02-h", framing("810.1")),
+    ("periodic_condition_scope", "CC-810.2-4.1-g", framing("810.2")),
+    ("interim_proceeding", "CC-810.2-8", "The proceeding is under section 810.2."),
+    ("post_refusal_form", "CC-810.2-8-FORM-23", NON_ENTRY),
 )
 
 
