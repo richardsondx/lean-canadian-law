@@ -637,6 +637,20 @@ verify that phrases such as “at any time,” “at that time,” and “the pe
 that includes that time” retain the same temporal anchor throughout the
 calculation.
 
+### 35. Actor scope narrowed or misattributed across statutory limbs
+
+An actor field omitted an expressly named class and assigned a separate
+entity's personnel to the principal subject. Instance: Bankruptcy and
+Insolvency Act s. 113(3)(a)–(c) (`BIA-113-3`, Finding #514): the original
+record (`"relatives, officers, directors and employees of the bankrupt"`)
+omitted the bankrupt's spouse or common-law partner in paragraph (a), the
+corporate-bankrupt qualifier in paragraph (b), and wholly owned subsidiary
+corporations in paragraph (c), while misattributing subsidiary personnel
+to the bankrupt. Check: compare every coordinated actor limb and
+relationship phrase in the rule with both official texts; preserve
+separately named entities, corporate qualifiers, and their personnel as
+distinct classes.
+
 ### 34. A numeric eligibility threshold omitted from a typed rule's amounts
 
 A typed rule preserves the calculation operator but omits a numeric
