@@ -1,0 +1,141 @@
+{
+  "block": "ita-capital-gains-definitions",
+  "act": "Income Tax Act (I-3.3)",
+  "layer": "adversarial",
+  "layerNote": "Layer 5 adversarial rereading; this record is deliberately limited to the fields for which the run retained direct bilingual source evidence. It does not certify the full block.",
+  "who": "Adversarial lawyer-agent reviewer (OpenAI Codex, gpt-6-luna)",
+  "model": "OpenAI Codex gpt-6-luna",
+  "date": "2026-12-16",
+  "sourceVersion": "justicecanada/laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Income Tax Act (I-3.3), lims:pit-date 2026-06-18, lims:current-date 2026-10-29; EN SHA-256 3d5e4fc578c3784e0fc3793c8ad483258d68db528f3954c89fd68365de11bfec; FR SHA-256 ee681d8b267f8a4d0c42d2fb6d5d5991b847a50844096e5b8fc21c8d9b328b9d",
+  "scope": "Targeted adversarial check of ITA-55-2.1 kind and ITA-55-3.4 statement, overrides, defLinks, and bilingual interpretation against both official XML texts. Not a complete 82-rule / 656-field pass.",
+  "sourceApplicability": {
+    "targetJurisdiction": "Federal (Canada)",
+    "checkedOn": "2026-12-16",
+    "sourceApplicableThrough": "2026-10-29 consolidation metadata",
+    "applicableInterval": "Not established for all operative amendments and transitions through the review date.",
+    "limitation": "XML root says in-force=yes and the reviewed provisions are present, but this run did not inspect the amending statutes, commencement orders, savings, and transitions for every provision or test every effective boundary. No claim is made about amendments after the pinned consolidation."
+  },
+  "summary": {
+    "rulesJudged": 2,
+    "fieldsJudged": 5,
+    "ok": 0,
+    "wrong": 1,
+    "missing": 1,
+    "contestable": 3,
+    "bilingual": {
+      "agree": 0,
+      "divergeSharedMeaning": 0,
+      "divergeEscalate": 1
+    },
+    "patternChecks": [
+      10,
+      13,
+      18,
+      19,
+      24
+    ],
+    "patternLibraryComplete": false
+  },
+  "mechanical": {
+    "golden": "python3 tools/check_golden.py ita-capital-gains-definitions passed; 0 faults moved to the table class.",
+    "counts": "python3 tools/check_counts.py ita-capital-gains-definitions passed.",
+    "accounting": "tools/accounting.py reported 82 rules and 30 unaccounted items; this run did not treat those flags as legal findings. Prior accounting adjudication exists, but this rerun differed from its recorded 22-item count and requires reconciliation.",
+    "comparators": "tools/comparators.py: 6 formula rules, 0 unaccounted items.",
+    "boundary": "tools/boundary.py generated 12 theorems over 6 formula rules; this run did not execute the generated Lean file.",
+    "lake": "lake env lean CaLaw/Rules/CapitalGainsDefinitions.lean passed with no output. Full lake build CaLaw was started once, reached module 26/151 without an observed failure, then was interrupted because of the throttled build duration; full build status is incomplete."
+  },
+  "verdicts": [
+    {
+      "rule": "ITA-55-2.1",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "The provision makes the application of subsection (2) conditional, so its kind is applicationGate under docs/rule-shape.md. The official texts state “Subsection (2) applies to a taxable dividend” / « Le paragraphe (2) s’applique à un dividende imposable »; the encoded kind is definition."
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions introduce conditions for subsection (2)'s application.",
+        "englishAnchor": "Subsection (2) applies to a taxable dividend received by a corporation resident in Canada",
+        "frenchAnchor": "Le paragraphe (2) s’applique à un dividende imposable reçu par une société résidant au Canada"
+      }
+    },
+    {
+      "rule": "ITA-55-3.4",
+      "fields": {
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The encoded statement follows the English replacement wording, but the French replacement is broader and changes the conjunction. English replaces the phrase beginning “not less than 10% of the issued shares of any class of the capital stock of the corporation”; French replaces « au moins 10 % des actions émises d’une catégorie donnée du capital-actions de la société ou de toute autre société qui est liée à celle-ci » with wording that includes « et de toute autre société ». The versions diverge; this run cannot settle Daoust Step 2 from the quoted evidence available.",
+          "anchor": "English: “not less than 10% of the issued shares of any class of the capital stock of the corporation”; French: « au moins 10 % des actions émises d’une catégorie donnée du capital-actions de la société ou de toute autre société qui est liée à celle-ci » is replaced with « … sauf des actions d’une catégorie exclue au sens du paragraphe 55(1), et de toute autre société qui est liée à cette société »."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The existing cross-family report identifies a marginal-note-only edge phrase and missing exception edges, but the second-reading artifact has no field-level quoted verdict for comparison. I have not independently resolved the target and edge-kind question from a full provision-path analysis.",
+          "anchor": "The operative text begins “In determining whether a person is a specified shareholder of a corporation for the purposes of…”; the words “Specified shareholder exclusion” are the marginal note, not enacted subsection text."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The prior cross-family report disputes the shareholder link and identifies a French related-person link, but the earlier verification has no field-level evidence to weigh against it. The term-level closure needs a complete bilingual pass before deciding whether these links are surplus or missing.",
+          "anchor": "The provision uses “specified shareholder”; the French replacement also contains « société qui est liée à cette société »."
+        }
+      },
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "The English replacement preserves “or” in the related-corporation limb outside its replacement span. The French wording replaces a larger span and uses « et ». Both quoted texts support a real divergence; contextual resolution is not supplied here.",
+        "englishAnchor": "the reference to “not less than 10% of the issued shares of any class of the capital stock of the corporation” … is to be read as …",
+        "frenchAnchor": "le passage « … ou de toute autre société qui est liée à celle-ci » … est remplacé par « … et de toute autre société qui est liée à cette société »"
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Complete field-by-field comparison for the remaining 80 rules, and the remaining fields in the targeted rules.",
+      "where": "The official bilingual provisions and complete rules packet.",
+      "limits": [
+        "all unreviewed rule fields"
+      ]
+    },
+    {
+      "what": "Commencement, amendment, savings, and transition evidence establishing the applicable interval through 2026-12-16.",
+      "where": "Amending statutes, commencement orders, and the law-events/source-history record.",
+      "limits": [
+        "current-law conclusions"
+      ]
+    },
+    {
+      "what": "Reconciliation of the accounting rerun's 30 flags with the prior adjudicated report's 22 flags.",
+      "where": "tools/accounting.py output and verifications/ita-capital-gains-definitions/accounting-2026-12-13.md.",
+      "limits": [
+        "accounting-derived conclusions"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "What is the shared meaning of s. 55(3.4)'s specified-shareholder replacement, given the English narrower replacement span and French wider span with « et »?",
+      "readingA": "The English replacement modifies only the corporation-share limb, leaving the separate related-corporation limb disjunctive.",
+      "readingB": "The French replacement includes the related-corporation limb and changes « ou » to « et ».",
+      "whatTurnsOnIt": "Specified-shareholder status for the qualified-person and butterfly provisions."
+    },
+    {
+      "question": "The two prior verifications disagree substantially, but the earlier second-reading artifact has only aggregate tallies and no field-level quoted reasons. Which of the later cross-family findings survive third-family adjudication on quoted evidence from both sides?",
+      "readingA": "Prior same-family report: 651 fields ok, no wrong or missing fields, five formula fields contestable; no per-field quoted basis is preserved in its JSON artifact.",
+      "readingB": "Prior cross-family report: 41 wrong and 62 missing fields, with quoted anchors for individual findings.",
+      "whatTurnsOnIt": "Whether any prior cross-family findings can be marked adjudicated rather than unresolved."
+    }
+  ],
+  "priorDisagreements": [
+    "The 2026-12-13 same-family second reading reports zero wrong/missing fields; the 2026-12-15 cross-family reading reports 103 wrong/missing fields. This run cannot adjudicate the broad disagreement because one side's raw artifact preserves no per-field evidence."
+  ],
+  "notChecked": [
+    "Full French version comparison for all rules",
+    "Full case law review",
+    "Guidance divergence",
+    "Provisions outside the closure",
+    "Versions after the pinned consolidation date",
+    "Full error-pattern library (only patterns 10, 13, 18, 19 and 24 checked in this targeted pass)",
+    "Commencement, repeal, savings, transitions, and boundary testing for all provisions",
+    "Full 82-rule, 656-field review",
+    "Lean build and execution of the generated boundary suite"
+  ]
+}
