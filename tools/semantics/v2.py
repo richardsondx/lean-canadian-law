@@ -104,7 +104,7 @@ RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "TheftRobbery",
          "UndertakingsContinuity",
          "EiBenefitRepayment",
-         )
+         "GstHstCredit", "GstHstCreditPayments", "GstHstCreditStatus", "GstHstCreditDefinitions")
 
 
 def read(path):

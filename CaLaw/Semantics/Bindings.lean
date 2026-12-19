@@ -641,4 +641,856 @@ theorem correct (x : Input) : evaluate x = reference x := CwbFilingAndDeath.retu
 
 end ReturnKind
 
+namespace Gst3Single
+
+structure Input where
+  inc : Amount
+  adj : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_single x.inc GstCredit.nothing GstCredit.nothing x.adj GstCredit.nothing
+
+def reference (x : Input) :=
+  GstCredit.quarterOfExcess GstCredit.law3 ⟨false, 0, false⟩ x.inc x.adj
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.single_3 x.inc GstCredit.nothing GstCredit.nothing x.adj GstCredit.nothing
+
+end Gst3Single
+
+namespace Gst3Couple
+
+structure Input where
+  dependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_couple x.inc (Amount.ofInt x.dependants) GstCredit.nothing x.adj GstCredit.nothing
+
+def reference (x : Input) :=
+  GstCredit.quarterOfExcess GstCredit.law3 ⟨true, x.dependants, x.claimsDependantCredit⟩ x.inc x.adj
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.couple_3 x.dependants x.claimsDependantCredit x.inc GstCredit.nothing x.adj GstCredit.nothing
+
+end Gst3Couple
+
+namespace Gst3Parent
+
+structure Input where
+  otherDependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_parent x.inc (Amount.ofInt (x.otherDependants + 1 : Nat)) (Amount.ofInt (if x.claimsDependantCredit then 1 else 0)) x.adj GstCredit.nothing
+
+def reference (x : Input) :=
+  GstCredit.quarterOfExcess GstCredit.law3 ⟨false, x.otherDependants + 1, x.claimsDependantCredit⟩ x.inc x.adj
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.parent_3 x.otherDependants x.claimsDependantCredit x.inc x.adj GstCredit.nothing
+
+end Gst3Parent
+
+namespace Gst3001Single
+
+structure Input where
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_001_single x.inc GstCredit.nothing GstCredit.nothing x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.netOfPrior GstCredit.law3001 ⟨false, 0, false⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.single_3001 x.inc GstCredit.nothing GstCredit.nothing x.adj x.prior
+
+end Gst3001Single
+
+namespace Gst3001Couple
+
+structure Input where
+  dependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_001_couple x.inc (Amount.ofInt x.dependants) GstCredit.nothing x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.netOfPrior GstCredit.law3001 ⟨true, x.dependants, x.claimsDependantCredit⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.couple_3001 x.dependants x.claimsDependantCredit x.inc GstCredit.nothing x.adj x.prior
+
+end Gst3001Couple
+
+namespace Gst3001Parent
+
+structure Input where
+  otherDependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_001_parent x.inc (Amount.ofInt (x.otherDependants + 1 : Nat)) (Amount.ofInt (if x.claimsDependantCredit then 1 else 0)) x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.netOfPrior GstCredit.law3001 ⟨false, x.otherDependants + 1, x.claimsDependantCredit⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.parent_3001 x.otherDependants x.claimsDependantCredit x.inc x.adj x.prior
+
+end Gst3001Parent
+
+namespace Gst3002Single
+
+structure Input where
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_002_single x.inc GstCredit.nothing GstCredit.nothing x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3002 ⟨false, 0, false⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.single_3002 x.inc GstCredit.nothing GstCredit.nothing x.adj x.prior
+
+end Gst3002Single
+
+namespace Gst3002Couple
+
+structure Input where
+  dependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_002_couple x.inc (Amount.ofInt x.dependants) GstCredit.nothing x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3002 ⟨true, x.dependants, x.claimsDependantCredit⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.couple_3002 x.dependants x.claimsDependantCredit x.inc GstCredit.nothing x.adj x.prior
+
+end Gst3002Couple
+
+namespace Gst3002Parent
+
+structure Input where
+  otherDependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_002_parent x.inc (Amount.ofInt (x.otherDependants + 1 : Nat)) (Amount.ofInt (if x.claimsDependantCredit then 1 else 0)) x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3002 ⟨false, x.otherDependants + 1, x.claimsDependantCredit⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.parent_3002 x.otherDependants x.claimsDependantCredit x.inc x.adj x.prior
+
+end Gst3002Parent
+
+namespace Gst3003Single
+
+structure Input where
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_003_single x.inc GstCredit.nothing GstCredit.nothing x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3003 ⟨false, 0, false⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.single_3003 x.inc GstCredit.nothing GstCredit.nothing x.adj x.prior
+
+end Gst3003Single
+
+namespace Gst3003Couple
+
+structure Input where
+  dependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_003_couple x.inc (Amount.ofInt x.dependants) GstCredit.nothing x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3003 ⟨true, x.dependants, x.claimsDependantCredit⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.couple_3003 x.dependants x.claimsDependantCredit x.inc GstCredit.nothing x.adj x.prior
+
+end Gst3003Couple
+
+namespace Gst3003Parent
+
+structure Input where
+  otherDependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_003_parent x.inc (Amount.ofInt (x.otherDependants + 1 : Nat)) (Amount.ofInt (if x.claimsDependantCredit then 1 else 0)) x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3003 ⟨false, x.otherDependants + 1, x.claimsDependantCredit⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.parent_3003 x.otherDependants x.claimsDependantCredit x.inc x.adj x.prior
+
+end Gst3003Parent
+
+namespace Gst3004Single
+
+structure Input where
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_004_single x.inc GstCredit.nothing GstCredit.nothing x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3004 ⟨false, 0, false⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.single_3004 x.inc GstCredit.nothing GstCredit.nothing x.adj x.prior
+
+end Gst3004Single
+
+namespace Gst3004Couple
+
+structure Input where
+  dependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_004_couple x.inc (Amount.ofInt x.dependants) GstCredit.nothing x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3004 ⟨true, x.dependants, x.claimsDependantCredit⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.couple_3004 x.dependants x.claimsDependantCredit x.inc GstCredit.nothing x.adj x.prior
+
+end Gst3004Couple
+
+namespace Gst3004Parent
+
+structure Input where
+  otherDependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+  prior : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_004_parent x.inc (Amount.ofInt (x.otherDependants + 1 : Nat)) (Amount.ofInt (if x.claimsDependantCredit then 1 else 0)) x.adj x.prior
+
+def reference (x : Input) :=
+  GstCredit.quarterNetOfPrior GstCredit.law3004 ⟨false, x.otherDependants + 1, x.claimsDependantCredit⟩ x.inc x.adj x.prior
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.parent_3004 x.otherDependants x.claimsDependantCredit x.inc x.adj x.prior
+
+end Gst3004Parent
+
+namespace Gst3005Single
+
+structure Input where
+  inc : Amount
+  adj : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_005_single x.inc GstCredit.nothing GstCredit.nothing x.adj GstCredit.nothing
+
+def reference (x : Input) :=
+  GstCredit.quarterOfExcess GstCredit.law3005 ⟨false, 0, false⟩ x.inc x.adj
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.single_3005 x.inc GstCredit.nothing GstCredit.nothing x.adj GstCredit.nothing
+
+end Gst3005Single
+
+namespace Gst3005Couple
+
+structure Input where
+  dependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_005_couple x.inc (Amount.ofInt x.dependants) GstCredit.nothing x.adj GstCredit.nothing
+
+def reference (x : Input) :=
+  GstCredit.quarterOfExcess GstCredit.law3005 ⟨true, x.dependants, x.claimsDependantCredit⟩ x.inc x.adj
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.couple_3005 x.dependants x.claimsDependantCredit x.inc GstCredit.nothing x.adj GstCredit.nothing
+
+end Gst3005Couple
+
+namespace Gst3005Parent
+
+structure Input where
+  otherDependants : Nat
+  claimsDependantCredit : Bool
+  inc : Amount
+  adj : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.branchPayment GstHstCredit.rule_ITA_122_5_3_005_parent x.inc (Amount.ofInt (x.otherDependants + 1 : Nat)) (Amount.ofInt (if x.claimsDependantCredit then 1 else 0)) x.adj GstCredit.nothing
+
+def reference (x : Input) :=
+  GstCredit.quarterOfExcess GstCredit.law3005 ⟨false, x.otherDependants + 1, x.claimsDependantCredit⟩ x.inc x.adj
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.parent_3005 x.otherDependants x.claimsDependantCredit x.inc x.adj GstCredit.nothing
+
+end Gst3005Parent
+
+namespace Gst301Shared
+
+structure Input where
+  withDependants : Amount
+  withoutDependants : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.sharedCustodyPayment GstHstCredit.rule_ITA_122_5_3_01 x.withDependants x.withoutDependants
+
+def reference (x : Input) :=
+  GstCredit.sharedCustodyReference x.withDependants x.withoutDependants
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.shared_301 x.withDependants x.withoutDependants
+
+end Gst301Shared
+
+namespace Gst302Shared
+
+structure Input where
+  withDependants : Amount
+  withoutDependants : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.sharedCustodyPayment GstHstCredit.rule_ITA_122_5_3_02 x.withDependants x.withoutDependants
+
+def reference (x : Input) :=
+  GstCredit.sharedCustodyReference x.withDependants x.withoutDependants
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.shared_302 x.withDependants x.withoutDependants
+
+end Gst302Shared
+
+namespace Gst303Shared
+
+structure Input where
+  withDependants : Amount
+  withoutDependants : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.sharedCustodyPayment GstHstCredit.rule_ITA_122_5_3_03 x.withDependants x.withoutDependants
+
+def reference (x : Input) :=
+  GstCredit.sharedCustodyReference x.withDependants x.withoutDependants
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.shared_303 x.withDependants x.withoutDependants
+
+end Gst303Shared
+
+namespace Gst304Shared
+
+structure Input where
+  withDependants : Amount
+  withoutDependants : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.sharedCustodyPayment GstHstCredit.rule_ITA_122_5_3_04 x.withDependants x.withoutDependants
+
+def reference (x : Input) :=
+  GstCredit.sharedCustodyReference x.withDependants x.withoutDependants
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.shared_304 x.withDependants x.withoutDependants
+
+end Gst304Shared
+
+namespace Gst305Shared
+
+structure Input where
+  withDependants : Amount
+  withoutDependants : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.sharedCustodyPayment GstHstCredit.rule_ITA_122_5_3_05 x.withDependants x.withoutDependants
+
+def reference (x : Input) :=
+  GstCredit.sharedCustodyReference x.withDependants x.withoutDependants
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.shared_305 x.withDependants x.withoutDependants
+
+end Gst305Shared
+
+namespace Gst306Shared
+
+structure Input where
+  withDependants : Amount
+  withoutDependants : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.sharedCustodyPayment GstHstCredit.rule_ITA_122_5_3_06 x.withDependants x.withoutDependants
+
+def reference (x : Input) :=
+  GstCredit.sharedCustodyReference x.withDependants x.withoutDependants
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.shared_306 x.withDependants x.withoutDependants
+
+end Gst306Shared
+
+namespace GstAdjustedIncome
+
+structure Input where
+  income : Amount
+  relationIncome : Option Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.adjustedIncome x.income (x.relationIncome.getD GstCredit.nothing)
+
+def reference (x : Input) :=
+  GstCredit.adjustedIncomeReference x.income x.relationIncome
+
+theorem correct (x : Input) : evaluate x = reference x := GstCredit.adjustedIncome_eq x.income x.relationIncome
+
+end GstAdjustedIncome
+
+namespace GstEligibleIndividual
+
+structure Input where
+  t : Taxpayer
+
+def evaluate (x : Input) :=
+  GstHstCredit.eligibleIndividualDefinition x.t
+
+def reference (x : Input) :=
+  GstCreditStatus.eligibleIndividualReference x.t
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.eligibleIndividual_eq x.t
+
+end GstEligibleIndividual
+
+namespace GstExcluded
+
+structure Input where
+  t : Taxpayer
+
+def evaluate (x : Input) :=
+  GstHstCredit.excludedBySubsection2 x.t
+
+def reference (x : Input) :=
+  GstCreditStatus.excludedReference x.t
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.excluded_eq x.t
+
+end GstExcluded
+
+namespace GstCohabiting
+
+structure Input where
+  findings : GstHstCredit.CohabitingFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.cohabitingSpouse x.findings
+
+def reference (x : Input) :=
+  GstCreditStatus.cohabitingReference x.findings
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.cohabiting_eq x.findings
+
+end GstCohabiting
+
+namespace GstQualifiedDependant
+
+structure Input where
+  findings : GstHstCredit.DependantFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.qualifiedDependant x.findings
+
+def reference (x : Input) :=
+  GstCreditStatus.qualifiedDependantReference x.findings
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.qualifiedDependant_eq x.findings
+
+end GstQualifiedDependant
+
+namespace GstSharedCustodyParent
+
+structure Input where
+  findings : GstHstCredit.SharedCustodyFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.sharedCustodyParent x.findings
+
+def reference (x : Input) :=
+  GstCreditStatus.sharedCustodyReference x.findings
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.sharedCustody_eq x.findings
+
+end GstSharedCustodyParent
+
+namespace GstReturnOfIncome
+
+structure Input where
+  findings : GstHstCredit.ReturnFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.returnOfIncome x.findings
+
+def reference (x : Input) :=
+  GstCreditStatus.returnReference x.findings
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.return_eq x.findings
+
+end GstReturnOfIncome
+
+namespace GstAdvanceApplies
+
+structure Input where
+  particular : Amount
+  expectedLater : List Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.advancePaymentApplies x.particular x.expectedLater
+
+def reference (x : Input) :=
+  GstCreditStatus.advanceAppliesReference x.particular x.expectedLater
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.advanceApplies_eq x.particular x.expectedLater
+
+end GstAdvanceApplies
+
+namespace GstAdvancePayment
+
+structure Input where
+  applies : Bool
+  particular : GstHstCredit.MonthAmounts
+  later : List GstHstCredit.MonthAmounts
+
+def evaluate (x : Input) :=
+  GstHstCredit.advancePayment x.applies x.particular x.later
+
+def reference (x : Input) :=
+  GstCreditStatus.advancePaymentReference x.applies x.particular x.later
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.advancePayment_eq x.applies x.particular x.later
+
+end GstAdvancePayment
+
+namespace GstAdvanceLaterMonths
+
+structure Input where
+  applies : Bool
+  later : List GstHstCredit.MonthAmounts
+
+def evaluate (x : Input) :=
+  GstHstCredit.laterMonthPayments x.applies x.later
+
+def reference (x : Input) :=
+  GstCreditStatus.laterMonthsReference x.applies x.later
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.laterMonths_eq x.applies x.later
+
+end GstAdvanceLaterMonths
+
+namespace GstSpecifiedMonths
+
+structure Input where
+  taxYear : Nat
+  month : GstHstCredit.CalendarMonth
+
+def evaluate (x : Input) :=
+  GstHstCredit.isSpecifiedMonth x.taxYear x.month
+
+def reference (x : Input) :=
+  GstCreditStatus.specifiedReference x.taxYear x.month
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.specified_eq x.taxYear x.month
+
+end GstSpecifiedMonths
+
+namespace GstMonths3005
+
+structure Input where
+  month : GstHstCredit.CalendarMonth
+
+def evaluate (x : Input) :=
+  GstHstCredit.taxationYearFor3005 x.month
+
+def reference (x : Input) :=
+  GstCreditStatus.taxationYear3005Reference x.month
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.taxationYear3005_eq x.month
+
+end GstMonths3005
+
+namespace GstNilUnder3
+
+structure Input where
+  month : GstHstCredit.CalendarMonth
+  amountUnder3 : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.amountUnder3After46 x.month x.amountUnder3
+
+def reference (x : Input) :=
+  GstCreditStatus.amountUnder3Reference x.month x.amountUnder3
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.amountUnder3_eq x.month x.amountUnder3
+
+end GstNilUnder3
+
+namespace GstOneEligible
+
+structure Input where
+  findings : GstHstCredit.CoupleFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.eligibleAfterSubsection5 x.findings
+
+def reference (x : Input) :=
+  GstCreditStatus.oneEligibleReference x.findings
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.oneEligible_eq x.findings
+
+end GstOneEligible
+
+namespace GstDependantAgreement
+
+structure Input where
+  findings : GstHstCredit.DependantClaimFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.dependantByAgreement x.findings
+
+def reference (x : Input) :=
+  GstCreditStatus.byAgreementReference x.findings
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.byAgreement_eq x.findings
+
+end GstDependantAgreement
+
+namespace GstDependantEligibility
+
+structure Input where
+  findings : GstHstCredit.DependantClaimFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.dependantByEligibility x.findings
+
+def reference (x : Input) :=
+  GstCreditStatus.byEligibilityReference x.findings
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.byEligibility_eq x.findings
+
+end GstDependantEligibility
+
+namespace GstDependantDesignation
+
+structure Input where
+  findings : GstHstCredit.DependantClaimFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.dependantByDesignation x.findings
+
+def reference (x : Input) :=
+  GstCreditStatus.byDesignationReference x.findings
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.byDesignation_eq x.findings
+
+end GstDependantDesignation
+
+namespace GstNotice
+
+structure Input where
+  event : GstHstCredit.StatusEvent
+  eventMonth : GstHstCredit.CalendarMonth
+  notice : Option GstHstCredit.CalendarMonth
+
+def evaluate (x : Input) :=
+  GstHstCredit.noticeDutyMet x.event x.eventMonth x.notice
+
+def reference (x : Input) :=
+  GstCreditStatus.noticeDutyReference x.event x.eventMonth x.notice
+
+theorem correct (x : Input) : evaluate x = reference x := GstCreditStatus.noticeDuty_eq x.event x.eventMonth x.notice
+
+end GstNotice
+
+namespace GstCohabiting1225
+
+structure Input where
+  findings : GstHstCredit.CohabitingFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.cohabitingSpouse1225 x.findings
+
+def reference (x : Input) :=
+  GstCreditDefinitions.cohabiting1225Reference x.findings
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.cohabiting1225_eq x.findings
+
+end GstCohabiting1225
+
+namespace GstQualifiedRelation
+
+structure Input where
+  findings : GstHstCredit.CohabitingFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.qualifiedRelation x.findings
+
+def reference (x : Input) :=
+  GstCreditDefinitions.qualifiedRelationReference x.findings
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.qualifiedRelation_eq x.findings
+
+end GstQualifiedRelation
+
+namespace GstChild
+
+structure Input where
+  findings : GstHstCredit.ChildFindings
+
+def evaluate (x : Input) :=
+  GstHstCredit.childOfTaxpayer x.findings
+
+def reference (x : Input) :=
+  GstCreditDefinitions.childReference x.findings
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.child_eq x.findings
+
+end GstChild
+
+namespace GstFixed3001
+
+structure Input where
+  designated : Option GstHstCredit.CalendarMonth
+  month : GstHstCredit.CalendarMonth
+  taxYear : Nat
+
+def evaluate (x : Input) :=
+  GstHstCredit.fixedFor3001 x.designated x.month x.taxYear
+
+def reference (x : Input) :=
+  GstCreditDefinitions.fixed3001Reference x.designated x.month x.taxYear
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.fixed3001_eq x.designated x.month x.taxYear
+
+end GstFixed3001
+
+namespace GstFixed3002
+
+structure Input where
+  month : GstHstCredit.CalendarMonth
+  taxYear : Nat
+
+def evaluate (x : Input) :=
+  GstHstCredit.fixedFor3002 x.month x.taxYear
+
+def reference (x : Input) :=
+  GstCreditDefinitions.fixed3002Reference x.month x.taxYear
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.fixed3002_eq x.month x.taxYear
+
+end GstFixed3002
+
+namespace GstFixed3003
+
+structure Input where
+  month : GstHstCredit.CalendarMonth
+  taxYear : Nat
+
+def evaluate (x : Input) :=
+  GstHstCredit.fixedFor3003 x.month x.taxYear
+
+def reference (x : Input) :=
+  GstCreditDefinitions.fixed3003Reference x.month x.taxYear
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.fixed3003_eq x.month x.taxYear
+
+end GstFixed3003
+
+namespace GstFixed3004
+
+structure Input where
+  month : GstHstCredit.CalendarMonth
+  taxYear : Nat
+
+def evaluate (x : Input) :=
+  GstHstCredit.fixedFor3004 x.month x.taxYear
+
+def reference (x : Input) :=
+  GstCreditDefinitions.fixed3004Reference x.month x.taxYear
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.fixed3004_eq x.month x.taxYear
+
+end GstFixed3004
+
+namespace GstNonResidentIncome
+
+structure Input where
+  nonResidentAtAnyTime : Bool
+  income : Amount
+  incomeAsIfResident : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.incomeForSection x.nonResidentAtAnyTime x.income x.incomeAsIfResident
+
+def reference (x : Input) :=
+  GstCreditDefinitions.incomeForSectionReference x.nonResidentAtAnyTime x.income x.incomeAsIfResident
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.incomeForSection_eq x.nonResidentAtAnyTime x.income x.incomeAsIfResident
+
+end GstNonResidentIncome
+
+namespace GstBankruptIncome
+
+structure Input where
+  becameBankrupt : Bool
+  income : Amount
+  incomeFromJanuary1 : Amount
+
+def evaluate (x : Input) :=
+  GstHstCredit.incomeWithBankruptcy x.becameBankrupt x.income x.incomeFromJanuary1
+
+def reference (x : Input) :=
+  GstCreditDefinitions.bankruptcyReference x.becameBankrupt x.income x.incomeFromJanuary1
+
+theorem correct (x : Input) :
+    evaluate x = reference x := GstCreditDefinitions.bankruptcy_eq x.becameBankrupt x.income x.incomeFromJanuary1
+
+end GstBankruptIncome
+
 end CaLaw.Semantics.Bindings
