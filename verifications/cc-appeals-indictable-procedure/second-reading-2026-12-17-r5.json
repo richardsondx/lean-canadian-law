@@ -1,0 +1,71 @@
+{
+  "scope": "Round 5: all 9 fields of CC-683-3-CIVIL, CC-683-3-PROCESS and CC-683-3-COSTS (revised after the maintainer review), judged against the English and French text of s. 683(3); plus the defLinks field of the other 50 rules, judged against linked-definitions.json (11 linkable definitions).",
+  "rules_judged": 53,
+  "fields_judged": 77,
+  "findings": [
+    {
+      "id": "CC-683-5",
+      "field": "defLinks",
+      "verdict": "wrong",
+      "reason": "CC-673-1D (sentence) is linked, but the quoted text uses the word 'sentence' only inside the compound term 'conditional sentence order under section 742.1', which is not the s. 673 defined term used in its defined sense. The French confirms it: s. 683(5)(f) reads 'l'ordonnance de sursis visée a l'article 742.1', with no word for 'sentence' at all. The items listed in s. 683(5) may fall within the s. 673 definition of sentence, but the provision does not use the term, and the brief's test is the term actually used in the defined sense, 'and no other'. CC-673-1A and CC-2-PROP ('disposition of forfeited property') are right.",
+      "suggested_fix": "defLinks: [\"CC-673-1A\", \"CC-2-PROP\"] (drop CC-673-1D)."
+    },
+    {
+      "id": "CC-683-3-PROCESS",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "CC-673-1D for 'orders or sentences of the court' is right (French 'ses ordonnances ou sentences'). CC-673-1A is not linked, although the quoted text says 'the orders or sentences of the court', where 'the court' is the court of appeal (the rule's actor, and the subject of the same sentence). The quote starts at 'may issue', so the words 'court of appeal' are outside it; leaving 1A off follows the letter of the quote, but its sibling CC-683-3-CIVIL links 1A for the same subject.",
+      "suggested_fix": "Add CC-673-1A, for consistency with CC-683-3-CIVIL, since 'the court' in the quote is the court of appeal in the defined sense."
+    },
+    {
+      "id": "CC-683-3-COSTS",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The statement says 'an appeal under Part XXI'. s. 683(3) says only 'an appeal' (contrast s. 683(1), 'an appeal under this Part'; French 'un appel'). The gloss is a fair reading in context (s. 683 sits in Part XXI and the court of appeal is the s. 673 court), but it narrows the words; appeals that reach s. 683 through another provision applying it (for example by incorporation elsewhere in the Code) are not 'appeals under Part XXI' in terms.",
+      "suggested_fix": "Either say 'an appeal' as the text does, or keep 'under Part XXI' and note it is a contextual reading (s. 683 sits in Part XXI; the text says only 'an appeal')."
+    },
+    {
+      "id": "CC-683-3-COSTS",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Same point as the statement: the condition adds 'under Part XXI', which the text of s. 683(3) does not state.",
+      "suggested_fix": "'the proceedings are the hearing and determination of an appeal, or proceedings preliminary or incidental to it' (or keep the gloss with a note)."
+    },
+    {
+      "id": "CC-683-3-COSTS",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "Empty. The costs bar is introduced by 'but' and cuts back what the same sentence otherwise grants: the powers exercisable 'on appeals in civil matters' (CC-683-3-CIVIL) would include awarding costs. A separate prohibition with no edge states the bar, so this is a reasonable encoding, but an exception edge would record that the bar limits the civil-matters power. Note that any edge target '683(3)' would resolve to the same provision as this rule, which is ambiguous between the two 683(3) power rules.",
+      "suggested_fix": "Optionally add {kind: exception, target: \"683(3)\", words: \"but no costs shall be allowed\", note: \"limits the civil-matters powers in CC-683-3-CIVIL, which would otherwise include costs\"}; or leave as is and say in CC-683-3-CIVIL's statement that costs are barred by CC-683-3-COSTS."
+    },
+    {
+      "id": "CC-679-1-c",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "CC-673-1D (sentence) is linked only because the quote runs through paragraph (b) ('appeal ... against sentence only') to reach (c). The operative words of this rule (an appeal or leave application to the Supreme Court of Canada) do not use 'sentence'. The quote does contain the term in its defined sense, so the link meets the letter of the test; CC-679-1-a, whose quote stops before (b), does not link it.",
+      "suggested_fix": "Either drop CC-673-1D (the rule does not rely on it) or keep it, with the reason (the quote includes (b))."
+    },
+    {
+      "id": "CC-682-2",
+      "field": "defLinks",
+      "verdict": "defensible",
+      "reason": "CC-2-PROSECUTOR is linked because the quote must run through paragraph (d) to reach 'shall be furnished'. This rule's statement covers (a) to (c) only; paragraph (d) (addresses of the prosecutor) is carried by CC-682-2-d, which rightly links CC-2-PROSECUTOR. The link meets the letter of the test (the term is in the quote) but not the rule's content.",
+      "suggested_fix": "Either drop CC-2-PROSECUTOR here (it belongs to CC-682-2-d) or keep it, with the reason that the quote spans (d)."
+    }
+  ],
+  "coverage_gaps": [
+    "counsel (s. 2 'counsel' means a barrister or solicitor, in respect of the matters or things that barristers and solicitors may do or carry out) is relied on by CC-683-2-EXAMINE, CC-683-2-INQUIRY, CC-684-1, CC-684-2, CC-684-3-a and CC-684-3-b; no landed block encodes it, so it cannot be linked. Name it as a gap.",
+    "justice (s. 2: a justice of the peace or a provincial court judge) is relied on by CC-679-7.1-JUDGE ('the powers of a justice under section 515') and, through 'justice of the peace', by CC-683-1-b-ii; not encoded by a landed block, cannot be linked. Name it as a gap.",
+    "offender (s. 2: a person who has been determined by a court to be guilty of an offence) is relied on by CC-683-5.1 and CC-683-7; not encoded by a landed block, cannot be linked. Name it as a gap.",
+    "accused (s. 2 'accused' includes a defendant, and s. 493/672.1 senses elsewhere) appears in CC-679-5, CC-680-1-a/b, CC-682-2, CC-682-2-d, CC-683-1-g and CC-684-1/2; not among the linkable definitions. Name it as a gap if the block's closure counts it.",
+    "No in-scope rule uses 'trial court' (CC-673-1E), 'unfit to stand trial' or 'mental disorder'; their absence from every defLinks list is right.",
+    "Not read in this round: the error-patterns file named in the brief as a checklist is not among the files the brief lists to read, so the checklist was applied from the brief's own list (rule kinds, definition links both ways, override edges and targets, statement narrowing its conditions, bilingual divergence)."
+  ],
+  "french_notes": [
+    "s. 683(3), civil-matters power: 'Une cour d'appel peut exercer, relativement aux procedures devant elle, tout pouvoir non mentionne au paragraphe (1) qui peut etre exerce par elle lors d'appels en matiere civile' reads the same as the English and as CC-683-3-CIVIL. No divergence.",
+    "s. 683(3), process: 'elle peut decerner tout acte judiciaire necessaire pour l'execution de ses ordonnances ou sentences' matches CC-683-3-PROCESS ('process' = 'acte judiciaire'; 'orders or sentences' = 'ordonnances ou sentences'). No divergence.",
+    "s. 683(3), costs: 'mais aucuns frais ne peuvent etre accordes a l'appelant ou a l'intime sur l'audition et la decision d'un appel, ou a l'occasion de procedures preliminaires ou accessoires a cet appel' matches CC-683-3-COSTS. Like the English, the French says only 'un appel', not 'un appel prevu par la presente partie' (contrast s. 683(1)), which bears on the 'under Part XXI' gloss.",
+    "s. 683(5)(f): the French 'l'ordonnance de sursis' has no word for 'sentence', which supports dropping CC-673-1D from CC-683-5."
+  ],
+  "summary": "53 rules, 77 fields judged. 1 wrong, 6 defensible. The three revised s. 683(3) rules are sound in both languages: kinds (power, power, prohibition), actors, quotes (verbatim, checked mechanically), amounts and formulas (none, rightly) are right. Defensible points: CC-683-3-COSTS adds 'under Part XXI' to 'an appeal' in its statement and conditions, and could carry an exception edge to the civil-matters power; CC-683-3-PROCESS could link CC-673-1A like its sibling. defLinks across the other 50 rules are right except CC-683-5, which links CC-673-1D (sentence) only through 'conditional sentence order' (wrong: not the defined term; the French 'ordonnance de sursis' has no such word), and two links that come only from a quote spanning a neighbouring paragraph (CC-679-1-c to sentence, CC-682-2 to prosecutor; defensible). Gaps to name: counsel, justice, offender (and accused) are relied on but not linkable."
+}

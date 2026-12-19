@@ -59,6 +59,29 @@ SLICE = os.path.join(ROOT, "CaLaw", "Rules", "CcAppealsIndictableProcedure.lean"
 JSON_OUT = os.path.join(ROOT, "results", "cc-appeals-indictable-procedure-rules.json")
 
 
+# Definitions relied on from landed blocks, checked against their results
+# files and resolved in the slice by importing their modules.
+EXTERNAL_DEFINITIONS = {
+    "cc-appeals-indictable-rights": {
+        "CC-673-1A": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1A",
+        "CC-673-1B": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1B",
+        "CC-673-1C": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1C",
+        "CC-673-1D": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1D",
+        "CC-673-1E": "CaLaw.Rules.CcAppealsIndictableRights.rule_CC_673_1E",
+    },
+    "cc-appeals-supreme-court": {
+        "CC-2-PROSECUTOR": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_PROSECUTOR",
+        "CC-2-PROVINCIAL-COURT-JUDGE": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_PROVINCIAL_COURT_JUDGE",
+        "CC-2-UNFIT-TO-STAND-TRIAL": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_UNFIT_TO_STAND_TRIAL",
+        "CC-2-MENTAL-DISORDER": "CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_2_MENTAL_DISORDER",
+    },
+    "cc-foundations-general": {
+        "CC-2-AG": "CaLaw.Rules.FoundationsGeneral.rule_CC_2_AG",
+        "CC-2-PROP": "CaLaw.Rules.FoundationsGeneral.rule_CC_2_PROP",
+    },
+}
+
+
 def E(kind, target, words, note=""):
     """An override edge; targetEncoded is computed by main()."""
     return {
@@ -118,7 +141,7 @@ D1 = [
               'pursuant to section 678;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-679-1-b',
      'provision': '679(1)(b)',
      'section': '679',
@@ -142,7 +165,7 @@ D1 = [
               'sentence only, the appellant has been granted leave to appeal;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1D']},
     {'id': 'CC-679-1-c',
      'provision': '679(1)(c)',
      'section': '679',
@@ -172,7 +195,7 @@ D1 = [
               'application for leave to appeal.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-679-2',
      'provision': '679(2)',
      'section': '679',
@@ -190,7 +213,7 @@ D1 = [
               'prosecutor or to such other person as a judge of the court of appeal directs.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-PROSECUTOR']},
     {'id': 'CC-679-3',
      'provision': '679(3)',
      'section': '679',
@@ -217,7 +240,7 @@ D1 = [
               'the terms of the order; and (c) his detention is not necessary in the public interest.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-679-4',
      'provision': '679(4)',
      'section': '679',
@@ -248,7 +271,7 @@ D1 = [
               'is not necessary in the public interest.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-679-5',
      'provision': '679(5)',
      'section': '679',
@@ -267,7 +290,7 @@ D1 = [
               'surrender themselves into custody in accordance with the order.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-679-5.1',
      'provision': '679(5.1)',
      'section': '679',
@@ -384,7 +407,7 @@ D1 = [
               'were charged with the offence for the first time',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-679-7.1-JUDGE',
      'provision': '679(7.1)',
      'section': '679',
@@ -427,7 +450,7 @@ D1 = [
               'are exercised by a judge of the court of appeal.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-679-8',
      'provision': '679(8)',
      'section': '679',
@@ -474,7 +497,7 @@ D1 = [
               'new hearing or the hearing of the reference, as the case may be.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-680-1-a',
      'provision': '680(1)(a)',
      'section': '680',
@@ -501,7 +524,7 @@ D1 = [
               'vary the decision; or',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-680-1-b',
      'provision': '680(1)(b)',
      'section': '680',
@@ -529,7 +552,7 @@ D1 = [
               'been made.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-680-2',
      'provision': '680(2)',
      'section': '680',
@@ -543,7 +566,7 @@ D1 = [
               'be exercised by a judge of that court.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-680-3',
      'provision': '680(3)',
      'section': '680',
@@ -583,7 +606,7 @@ D1 = [
               'is specified in the request.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-PROVINCIAL-COURT-JUDGE']},
     {'id': 'CC-682-2',
      'provision': '682(2)',
      'section': '682',
@@ -609,7 +632,7 @@ D1 = [
               'appeal, except in so far as it is dispensed with by order of a judge of that court.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-682-2-d',
      'provision': '682(2)(d)',
      'section': '682',
@@ -636,7 +659,7 @@ D1 = [
               'appeal, except in so far as it is dispensed with by order of a judge of that court.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-PROSECUTOR']},
     {'id': 'CC-682-2-DISPENSE',
      'provision': '682(2)',
      'section': '682',
@@ -650,7 +673,7 @@ D1 = [
               'order of a judge of that court.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-682-4',
      'provision': '682(4)',
      'section': '682',
@@ -698,7 +721,7 @@ D1 = [
               'exhibit or other thing connected with the proceedings;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-1-b-i',
      'provision': '683(1)(b)(i)',
      'section': '683',
@@ -720,7 +743,7 @@ D1 = [
               'trial, (i) to attend and be examined before the court of appeal, or',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-1-b-ii',
      'provision': '683(1)(b)(ii)',
      'section': '683',
@@ -747,7 +770,7 @@ D1 = [
               'appointed by the court of appeal for the purpose;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-1-c',
      'provision': '683(1)(c)',
      'section': '683',
@@ -771,7 +794,7 @@ D1 = [
               'examination that is taken under subparagraph (b)(ii);',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-1-d',
      'provision': '683(1)(d)',
      'section': '683',
@@ -798,7 +821,7 @@ D1 = [
               'compellable witness;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-1-e',
      'provision': '683(1)(e)',
      'section': '683',
@@ -837,7 +860,7 @@ D1 = [
               'appeal;',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-1-f',
      'provision': '683(1)(f)',
      'section': '683',
@@ -869,7 +892,7 @@ D1 = [
               'so far as the court of appeal thinks fit to do so; and',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-1-g',
      'provision': '683(1)(g)',
      'section': '683',
@@ -905,7 +928,7 @@ D1 = [
               'appeal.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1B']},
     {'id': 'CC-683-2-EXAMINE',
      'provision': '683(2)',
      'section': '683',
@@ -951,7 +974,7 @@ D1 = [
               'court.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-2.2',
      'provision': '683(2.2)',
      'section': '683',
@@ -994,46 +1017,57 @@ D1 = [
      'formula': None,
      'amounts': [],
      'defLinks': []},
-    {'id': 'CC-683-3',
+    {'id': 'CC-683-3-CIVIL',
      'provision': '683(3)',
      'section': '683',
      'kind': 'power',
      'actor': 'a court of appeal',
      'statement': 'A court of appeal may exercise, in relation to proceedings in the court, any powers '
                   'not mentioned in s. 683(1) that may be exercised by the court on appeals in civil '
-                  'matters, and may issue any process that is necessary to enforce the orders or '
-                  'sentences of the court.',
+                  'matters. This residual power does not authorize an award of costs barred by s. 683(3).',
      'conditions': ['the powers are exercised in relation to proceedings in the court',
-                    'the powers are not mentioned in s. 683(1) and may be exercised by the court on '
-                    'appeals in civil matters',
-                    'the process issued is necessary to enforce the orders or sentences of the court',
-                    'the powers do not extend to allowing costs to the appellant or respondent on the '
-                    'hearing and determination of an appeal or on proceedings preliminary or '
-                    'incidental to it'],
+                    'the powers are not mentioned in s. 683(1)',
+                    'the powers may be exercised by the court on appeals in civil matters',
+                    'the proceeding is governed by s. 683(3) under the applicable appeal route'],
      'overrides': [],
      'quote': 'A court of appeal may exercise, in relation to proceedings in the court, any powers not '
               'mentioned in subsection (1) that may be exercised by the court on appeals in civil '
-              'matters, and may issue any process that is necessary to enforce the orders or sentences '
-              'of the court',
+              'matters',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
+    {'id': 'CC-683-3-PROCESS',
+     'provision': '683(3)',
+     'section': '683',
+     'kind': 'power',
+     'actor': 'a court of appeal',
+     'statement': 'A court of appeal may issue any process that is necessary to enforce the orders or '
+                  'sentences of the court.',
+     'conditions': ['the process is necessary to enforce the orders or sentences of the court',
+                    'the proceeding is governed by s. 683(3) under the applicable appeal route'],
+     'overrides': [],
+     'quote': 'may issue any process that is necessary to enforce the orders or sentences of the court',
+     'formula': None,
+     'amounts': [],
+     'defLinks': ['CC-673-1A', 'CC-673-1D']},
     {'id': 'CC-683-3-COSTS',
      'provision': '683(3)',
      'section': '683',
      'kind': 'prohibition',
      'actor': 'a court of appeal',
-     'statement': 'No costs may be allowed to the appellant or respondent on the hearing and '
-                  'determination of an appeal under Part XXI or on any proceedings preliminary or '
-                  'incidental to it.',
-     'conditions': ['the proceedings are the hearing and determination of an appeal under Part XXI, or '
-                    'proceedings preliminary or incidental to it'],
+     'statement': 'Where s. 683(3) applies, a court of appeal may not award costs to the appellant or '
+                  'respondent on the hearing and determination of the appeal or in proceedings '
+                  'preliminary or incidental to it. The prohibition does not apply to an appeal governed '
+                  'by the contrary costs authority in s. 839(3).',
+     'conditions': ['the proceedings are the hearing and determination of an appeal to which s. 683(3) '
+                    'applies, or proceedings preliminary or incidental to that appeal',
+                    'the contrary costs authority in s. 839(3) does not apply to the appeal'],
      'overrides': [],
      'quote': 'but no costs shall be allowed to the appellant or respondent on the hearing and '
               'determination of an appeal or on any proceedings preliminary or incidental thereto.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-4',
      'provision': '683(4)',
      'section': '683',
@@ -1047,7 +1081,7 @@ D1 = [
               'anywhere in Canada.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-5',
      'provision': '683(5)',
      'section': '683',
@@ -1074,7 +1108,7 @@ D1 = [
               'order under section 742.1.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-2-PROP']},
     {'id': 'CC-683-5.1',
      'provision': '683(5.1)',
      'section': '683',
@@ -1090,7 +1124,7 @@ D1 = [
               'recognizance.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-6',
      'provision': '683(6)',
      'section': '683',
@@ -1105,7 +1139,7 @@ D1 = [
               'considers the revocation to be in the interests of justice.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-683-7',
      'provision': '683(7)',
      'section': '683',
@@ -1124,7 +1158,7 @@ D1 = [
               'offender.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1D']},
     {'id': 'CC-684-1',
      'provision': '684(1)',
      'section': '684',
@@ -1148,7 +1182,7 @@ D1 = [
               'where it appears that the accused has not sufficient means to obtain that assistance.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-684-2',
      'provision': '684(2)',
      'section': '684',
@@ -1167,7 +1201,7 @@ D1 = [
               'the case may be, in the appeal.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-2-AG']},
     {'id': 'CC-684-3-a',
      'provision': '684(3)',
      'section': '684',
@@ -1185,7 +1219,7 @@ D1 = [
               'registrar of the court of appeal',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1C', 'CC-2-AG']},
     {'id': 'CC-684-3-b',
      'provision': '684(3)',
      'section': '684',
@@ -1203,7 +1237,7 @@ D1 = [
               'disbursements.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1C', 'CC-2-AG']},
     {'id': 'CC-685-1-REFER',
      'provision': '685(1)',
      'section': '685',
@@ -1229,7 +1263,7 @@ D1 = [
               'determination',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1C']},
     {'id': 'CC-685-1-DISMISS',
      'provision': '685(1)',
      'section': '685',
@@ -1255,7 +1289,7 @@ D1 = [
               'person to attend the hearing or to appear for the respondent on the hearing.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A']},
     {'id': 'CC-685-2-REFER',
      'provision': '685(2)',
      'section': '685',
@@ -1272,7 +1306,7 @@ D1 = [
               'summary determination',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1C']},
     {'id': 'CC-685-2-DISMISS',
      'provision': '685(2)',
      'section': '685',
@@ -1290,7 +1324,7 @@ D1 = [
               'on any person to attend the hearing or to appear for the respondent on the hearing.',
      'formula': None,
      'amounts': [],
-     'defLinks': []},
+     'defLinks': ['CC-673-1A', 'CC-673-1C']},
 ]
 
 
@@ -1355,7 +1389,12 @@ GOLDEN = [
      'rule_CC_683_1_e, rule_CC_683_1_f, rule_CC_683_1_g].all (fun r => r.kind == .power && '
      'r.conditions.contains "the proceedings are for the purposes of an appeal under Part XXI" && '
      'r.conditions.contains "the court of appeal considers it in the interests of justice") && '
-     'rule_CC_683_3_COSTS.kind == .prohibition && rule_CC_683_3.overrides.isEmpty && '
+     'rule_CC_683_3_COSTS.kind == .prohibition && rule_CC_683_3_CIVIL.kind == .power && rule_CC_683_3_PROCESS.kind == .power && '
+     '[rule_CC_683_3_CIVIL, rule_CC_683_3_PROCESS].all (·.overrides.isEmpty) && '
+     'rule_CC_683_3_CIVIL.conditions.contains "the proceeding is governed by s. 683(3) under the applicable appeal route" && '
+     'rule_CC_683_3_CIVIL.conditions.contains "the powers may be exercised by the court on appeals in civil matters" && '
+     '!(rule_CC_683_3_CIVIL.conditions.contains "the process is necessary to enforce the orders or sentences of the court") && '
+     'rule_CC_683_3_PROCESS.conditions == ["the process is necessary to enforce the orders or sentences of the court", "the proceeding is governed by s. 683(3) under the applicable appeal route"] && '
      'rule_CC_683_5.kind == .power && rule_CC_683_5_1.kind == .power && rule_CC_683_7.kind == .duty) = true'),
     # G7: counsel.
     ("golden_684_counsel",
@@ -1482,7 +1521,8 @@ def eval_expr(e, env):
             "greater": max(a, b), "excess": max(Fraction(0), a - b)}[op]
 
 
-def render(rules, labels, definition_ids, path):
+def render(rules, labels, definition_ids, path, ext=None):
+    ext = ext or {}
     lines = []
     lines.append(
         "-- Generated by tools/rules_cc-appeals-indictable-procedure.py from its "
@@ -1493,6 +1533,8 @@ def render(rules, labels, definition_ids, path):
         "(Part XXI, ss. 679 to 685)."
     )
     lines.append("import CaLaw.Rules")
+    for mod in sorted({binding.rsplit(".", 1)[0] for bindings in ext.values() for binding in bindings.values()}):
+        lines.append(f"import {mod}")
     lines.append("")
     lines.append("set_option maxRecDepth 16384")
     lines.append("set_option maxHeartbeats 0")
@@ -1508,7 +1550,7 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     lines.append(
         f"def definitionIds : List String := "
-        f"[{', '.join(lean_str(x) for x in definition_ids)}]"
+        f"[{', '.join([binding + '.id' for bindings in ext.values() for binding in bindings.values()] + [lean_str(x) for x in definition_ids])}]"
     )
     lines.append("")
     names = []
@@ -1606,6 +1648,18 @@ def main():
     if len(lean_names) != len(set(lean_names)):
         failures.append("duplicate generated Lean rule names")
     definition_ids = [r["id"] for r in rules if r["kind"] == "definition"]
+    ext = globals().get("EXTERNAL_DEFINITIONS", {})
+    for block, bindings in ext.items():
+        # Each borrowed definition must be a landed definition rule of the
+        # named block; the slice imports that block's module and lists the
+        # binding's id, so the kernel checks the link too.
+        with open(os.path.join(ROOT, "results", f"{block}-rules.json"), encoding="utf-8") as fh:
+            landed = json.load(fh)
+        present = {x["id"] for x in landed if x["kind"] == "definition"}
+        missing = sorted(set(bindings) - present)
+        if missing:
+            failures.append(f"{block}: missing definitions {missing}")
+    link_ids = definition_ids + [i for bindings in ext.values() for i in bindings]
     provisions = {r["provision"] for r in rules}
     for r in rules:
         if r["kind"] not in KINDS:
@@ -1636,10 +1690,10 @@ def main():
                 o["kind"] != "deeming" and o["target"] in provisions
             )
         for link in r["defLinks"]:
-            if link not in definition_ids:
+            if link not in link_ids:
                 failures.append(
                     f"{r['id']}: defLink {link} is not an encoded "
-                    f"definition rule"
+                    f"definition rule (in-block or listed in EXTERNAL_DEFINITIONS)"
                 )
         for a in r["amounts"]:
             # Every recorded amount (label, numerator, denominator) must be
@@ -1693,7 +1747,7 @@ def main():
                 f"golden {name}: {rid} evaluates to {got}, expected {want}"
             )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
-    render(rules, labels, definition_ids, SLICE)
+    render(rules, labels, definition_ids, SLICE, ext)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
     total_edges = sum(len(r["overrides"]) for r in rules)

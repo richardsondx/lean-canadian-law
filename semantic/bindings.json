@@ -20143,11 +20143,11 @@
   },
   {
     "protocol": "semantica-binding/1",
-    "semantic_id": "calaw-cc-683-3-gate",
+    "semantic_id": "calaw-cc-683-3-civil-gate",
     "project_id": "lean-canadian-law",
     "project_revision": "calaw-semantics-v2",
     "lean_module": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning",
-    "declaration": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.evaluate",
+    "declaration": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate",
     "sources": [
       {
         "source_id": "laws-lois-xml:C-46:683(3)",
@@ -20162,11 +20162,11 @@
         "language": "fr"
       }
     ],
-    "interpretation_bundle_id": "interp-cc-683-3-gate-v1",
+    "interpretation_bundle_id": "interp-cc-683-3-civil-gate-v2",
     "reference_representation": {
-      "binder": "x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.Findings",
-      "proposition": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.reference x",
-      "target": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.evaluate x = true",
+      "binder": "x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.Findings",
+      "proposition": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.reference x",
+      "target": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate x = true",
       "relation": "iff"
     },
     "variable_mapping": {
@@ -20179,10 +20179,51 @@
     "assumptions": [],
     "adapter_id": null,
     "adapter": null,
-    "native_theorem": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.correct",
+    "native_theorem": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "Criminal Code 683(3) (CC-683-3). Declared findings for power before overrides. Test: p1&p2&p3&p4."
+    "expected_scope": "Criminal Code 683(3) (CC-683-3-CIVIL). Declared appeal-route and branch-specific findings. Test: p1&p2&p3&p4."
+  },
+  {
+    "protocol": "semantica-binding/1",
+    "semantic_id": "calaw-cc-683-3-process-gate",
+    "project_id": "lean-canadian-law",
+    "project_revision": "calaw-semantics-v2",
+    "lean_module": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning",
+    "declaration": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate",
+    "sources": [
+      {
+        "source_id": "laws-lois-xml:C-46:683(3)",
+        "revision": "855cdfc",
+        "sha256": "97e5221338ad22dfa01a787e858691a65ab9a906d5c7715843c7fef66c8cad4b",
+        "language": "en"
+      },
+      {
+        "source_id": "laws-lois-xml:C-46:683(3)",
+        "revision": "855cdfc",
+        "sha256": "c1b96225ae93ace36b4389e16d9e44d244c9f12a4c551a0fe6d72eef3ab08c08",
+        "language": "fr"
+      }
+    ],
+    "interpretation_bundle_id": "interp-cc-683-3-process-gate-v2",
+    "reference_representation": {
+      "binder": "x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.Findings",
+      "proposition": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.reference x",
+      "target": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate x = true",
+      "relation": "iff"
+    },
+    "variable_mapping": {
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
+    },
+    "domain": {},
+    "assumptions": [],
+    "adapter_id": null,
+    "adapter": null,
+    "native_theorem": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.correct",
+    "route": "C",
+    "dependencies": [],
+    "expected_scope": "Criminal Code 683(3) (CC-683-3-PROCESS). Declared appeal-route and branch-specific findings. Test: p1&p2."
   },
   {
     "protocol": "semantica-binding/1",
@@ -20205,7 +20246,7 @@
         "language": "fr"
       }
     ],
-    "interpretation_bundle_id": "interp-cc-683-3-costs-gate-v1",
+    "interpretation_bundle_id": "interp-cc-683-3-costs-gate-v3",
     "reference_representation": {
       "binder": "x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.Findings",
       "proposition": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.reference x",
@@ -20213,7 +20254,8 @@
       "relation": "iff"
     },
     "variable_mapping": {
-      "p1": "x.p1 = true"
+      "p1": "x.p1 = true",
+      "p2": "x.p2 = true"
     },
     "domain": {},
     "assumptions": [],
@@ -20222,7 +20264,7 @@
     "native_theorem": "CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.correct",
     "route": "C",
     "dependencies": [],
-    "expected_scope": "Criminal Code 683(3) (CC-683-3-COSTS). Declared findings for prohibition before overrides. Test: p1."
+    "expected_scope": "Criminal Code 683(3) (CC-683-3-COSTS). Declared proceeding and statutory costs-override findings. Test: p1&p2."
   },
   {
     "protocol": "semantica-binding/1",

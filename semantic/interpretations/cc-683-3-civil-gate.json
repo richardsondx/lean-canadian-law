@@ -1,5 +1,5 @@
 {
-  "interpretation_bundle_id": "interp-cc-683-3-gate-v1",
+  "interpretation_bundle_id": "interp-cc-683-3-civil-gate-v2",
   "provision": "Criminal Code 683(3)",
   "snapshot_revision": "855cdfc",
   "spans": [
@@ -17,20 +17,21 @@
     }
   ],
   "readings": {
-    "encoded_statement": "A court of appeal may exercise, in relation to proceedings in the court, any powers not mentioned in s. 683(1) that may be exercised by the court on appeals in civil matters, and may issue any process that is necessary to enforce the orders or sentences of the court.",
+    "encoded_statement": "A court of appeal may exercise, in relation to proceedings in the court, any powers not mentioned in s. 683(1) that may be exercised by the court on appeals in civil matters. This residual power does not authorize an award of costs barred by s. 683(3).",
     "formal_gate": "p1&p2&p3&p4",
-    "scope": "Criminal Code 683(3) (CC-683-3). Declared findings for power before overrides. Test: p1&p2&p3&p4."
+    "scope": "Criminal Code 683(3) (CC-683-3-CIVIL). Declared appeal-route and branch-specific findings. Test: p1&p2&p3&p4."
   },
   "assumptions": [
-    "Same subject, proceeding and relevant period. & requires both, | allows either or both, ! negates.",
-    "The test checks satisfaction of the listed premises only. Each conditional direction is satisfied when inapplicable or complied with.",
+    "The findings concern the same court, proceeding and relevant period. Each Boolean denotes the stated premise.",
+    "The court cannot derive a power to award costs prohibited by this subsection from the residual civil-appeal grant. The independent costs rule is outside this grant's three factual premises.",
     "p1 = the powers are exercised in relation to proceedings in the court",
-    "p2 = the powers are not mentioned in s. 683(1) and may be exercised by the court on appeals in civil matters",
-    "p3 = the process issued is necessary to enforce the orders or sentences of the court",
-    "p4 = the powers do not extend to allowing costs to the appellant or respondent on the hearing and determination of an appeal or on proceedings preliminary or incidental to it"
+    "p2 = the powers are not mentioned in s. 683(1)",
+    "p3 = the powers may be exercised by the court on appeals in civil matters",
+    "The applicable appeal route must extend s. 683(3) to this proceeding. Section 822(1) excludes s. 683(3) from its s. 813 import. Section 839(2) may supply applicability subject to the required modifications, with costs governed separately by s. 839(3).",
+    "p4 = the proceeding is governed by s. 683(3) under the applicable appeal route"
   ],
   "unresolved": [
-    "Fact finding, cross-references, overrides and ultimate legal result. Independent bilingual review of the reading is required."
+    "Fact finding, classification of the applicable appeal route, other overriding provisions and ultimate legal result. Independent bilingual review of the reading is required."
   ],
   "authorities": []
 }

@@ -50,4 +50,33 @@ Other recorded differences, none changing a rule:
 - s. 683(6): English "any order it makes", French any order made under s. 683(5); the rule follows the English.
 - s. 683(7): English "release order under (5.1)", French any order under (5.1); the rule follows the English.
 
+## After the maintainer review (Steward, 17 Dec 2026)
+
+Steward asked for two changes on PR #1380: split s. 683(3) into its two powers, each with only its own limits, keeping the costs prohibition distinct; and link the s. 673 definitions from cc-appeals-indictable-rights, naming the provider, with a reason for each remaining gap. Both were made, and fresh readers re-read the changed fields in both languages.
+
+| Round | Scope | Fields | Wrong | Defensible |
+| --- | --- | --- | --- | --- |
+| 5 | the three s. 683(3) rules, all fields; the defLinks of every other rule | 77 | 1 | 6 |
+| 6 | the three s. 683(3) rules, all fields; three revised defLinks fields | 30 | 0 | 4 |
+
+The round 5 reader worked from the checklist items in its brief, because the brief did not list the error-patterns file. Round 6 read the file in full.
+
+Wrong, applied: CC-683-5 linked "sentence" (CC-673-1D) only through the words "conditional sentence order". That compound term is not the defined term, and the French ("ordonnance de sursis") has no word for sentence. The link was removed.
+
+Defensible, taken up: CC-683-3-PROCESS now links court of appeal (CC-673-1A), since "the court" in its quote is the court of appeal. CC-679-1-c and CC-682-2 link only the terms their own paragraphs use; their quotes run through other paragraphs.
+
+Defensible, not taken up:
+- CC-683-3-COSTS keeps actor "a court of appeal" and the words "under Part XXI", read from the context of s. 683.
+- CC-683-3-COSTS has no edge to the civil-powers rule. Steward asked for the costs prohibition to stay distinct, and an edge with target "683(3)" would also resolve to the rule itself.
+
+French, recorded here only: the French chapeau of s. 683(5) ("Lorsqu'un appel ou une demande d'autorisation d'appel ont été déposés") has no counterpart to "in the court of appeal". The French goes on to give the power to the court of appeal or one of its judges, so the cases covered are the same, and the rule is unchanged.
+
+Definition links: 56 links on 41 rules. They go to the s. 673 definitions of court of appeal, indictment, registrar and sentence (cc-appeals-indictable-rights) and to the s. 2 definitions of prosecutor and provincial court judge (cc-appeals-supreme-court) and Attorney General and property (cc-foundations-general). The slice imports those modules and proves every link (def_links_resolve), and the tool checks each id against the landed results file.
+
+Gaps, each with its reason:
+- counsel, justice, offender and accused (s. 2 or ordinary words): the Code defines some of them, but no landed block encodes them, so there is nothing to link;
+- the s. 515 release order, s. 522 and the provisions the block borrows: provisions, not definitions, recorded as override edges;
+- interests of justice, public interest, frivolous or vexatious, sufficient merit, unnecessary hardship, substantial ground of appeal and sufficient means: no statutory definition, so their content is case law;
+- rules of court: made by each court of appeal, outside the Code.
+
 The verdict files of this directory hold every finding with its reason.
