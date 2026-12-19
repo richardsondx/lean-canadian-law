@@ -1,0 +1,55 @@
+{
+  "reviewer": {
+    "role": "Independent blind second-reading agent",
+    "family": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-18",
+    "sourceVersion": "Justice Canada Criminal Code paired XML, laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; scoped EN/FR extracts in this directory",
+    "sourceHashes": {
+      "EN": "0de678207fd76a90c590fd3e7af156733e2787668af2858bc176defe47a9a336",
+      "FR": "74bb594a324a8d2447181fae14858cabdd50845f5b47aaf4c7908cb6c066a8fe"
+    },
+    "scope": "All 39 rules reviewed against paired scoped text and docs/rule-shape.md. Per-field review ticks were not recorded; do not infer a complete field-count denominator.",
+    "draftSha256BeforeCorrections": "fc4ec7c563ba1176c18d4fddd63b608453981fd4b4b2e1e058a05e8f7c5558c9"
+  },
+  "findings": [
+    {
+      "id": "CC-657.1-2-c.1",
+      "fields": ["statement", "conditions"],
+      "status": "sustained",
+      "correction": "Record that the English no-card-issued alternative lacks the declarant qualifier present in the French text. Preserve the difference without selecting its legal effect."
+    },
+    {
+      "id": "CC-659",
+      "fields": ["statement"],
+      "status": "sustained",
+      "correction": "Remove the unsupported gloss about warnings otherwise appropriate under applicable law; retain only the statutory abrogation of a mandatory warning requirement."
+    }
+  ],
+  "notSustained": [],
+  "recheck": {
+    "date": "2026-12-18",
+    "rules": ["CC-657.1-2-c.1", "CC-659"],
+    "sustainedCorrectionsApplied": 2,
+    "notSustained": 0,
+    "unresolvedDefects": 0,
+    "bilingualIssue": "The s. 657.1(2)(c.1) wording difference remains explicitly reserved; its legal effect is not resolved by this review."
+  },
+  "tallies": {
+    "sustainedFindings": 2,
+    "appliedFindings": 2,
+    "notSustainedFindings": 0,
+    "unresolvedFindings": 0,
+    "correctionsByField": {
+      "kind": 0,
+      "actor": 0,
+      "statement": 2,
+      "conditions": 1,
+      "overrides": 0,
+      "quote": 0
+    }
+  },
+  "notChecked": [
+    "The legal effect of the s. 657.1(2)(c.1) English/French divergence",
+    "Case law, guidance, provisions outside the scoped source packet, and versions after the pinned source"
+  ]
+}

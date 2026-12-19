@@ -218,6 +218,7 @@ import CaLaw.Rules.CcJuryQualificationsEmpanelling
 import CaLaw.Rules.CcCaseManagementJudge
 import CaLaw.Rules.CcNunavutCourtOfJustice
 import CaLaw.Rules.CcJuryCountsParticulars
+import CaLaw.Rules.CcJuryTrialEvidence
 import CaLaw.Rules.CcJuryJoinderBenchWarrants
 import CaLaw.Rules.CcJuryVenueAmendmentRecords
 import CaLaw.Rules.CcJuryPleas
