@@ -1,0 +1,809 @@
+{
+  "header": {
+    "block": "cc-attendance-evidence-b",
+    "title": "Attendance evidence B",
+    "act": "Criminal Code (C-46)",
+    "claimIssue": 1384,
+    "statementHash": "stmt-bb984339 (claim issue #1384 / docs/rules-blocks.json; child brief hash stmt-6c97da41)",
+    "layer": "second-reading",
+    "role": "independent lawyer agent (relay continuation; reviewed the carried packet and field verdicts against the official English and French XML)",
+    "modelFamilyAndVersion": "OpenAI Codex GPT-6",
+    "sameFamilyAsDrafter": "yes: docs/rules-blocks.json on upstream/main records the prior reviewer as OpenAI Codex GPT-6, same family as drafter",
+    "date": "2026-12-18",
+    "sourceVersion": "Criminal Code (C-46) as consolidated 2026-07-22 (lims:pit-date 2026-07-18, lims:current-date 2026-07-21), justicecanada/laws-lois-xml snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; EN eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518); FR fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "applicabilityPreflight": {
+      "reviewDate": "2026-12-18",
+      "inForceRoot": {
+        "en": "yes",
+        "fr": "yes"
+      },
+      "intervals": [
+        {
+          "provisions": "s. 714",
+          "interval": "[2003-01-01, open-to-2026-07-21)",
+          "authority": "R.S., c. C-34, s. 642 (lims:inforce-start-date 2003-01-01); no repeal notice in EN or FR XML."
+        },
+        {
+          "provisions": "ss. 714.2 to 714.8",
+          "interval": "[2019-09-19, open-to-2026-07-21)",
+          "authority": "S.C. 2019, c. 25, s. 290 (enacted 2019-06-21; in force 90th day after royal assent under s. 406: 2019-09-19); no repeal notice in EN or FR XML."
+        },
+        {
+          "provisions": "s. 714.1",
+          "interval": "[2023-01-14, open-to-2026-07-21)",
+          "authority": "S.C. 2019, c. 25, s. 290 (2019-09-19) as amended in para. 714.1(b) (EN only: 'appear in person') by S.C. 2022, c. 17, s. 44(E) (enacted 2022-12-15; in force 30th day after royal assent under s. 79: 2023-01-14; applies immediately to ongoing proceedings under s. 76)."
+        }
+      ]
+    },
+    "packetPath": "src-data/laws-lois-xml/eng/acts/C-46.xml, src-data/laws-lois-xml/fra/lois/C-46.xml, annual-statutes-lois-annuelles/{en,fr}/{2019/2019-c25,2022/2022-c17}, results/cc-attendance-evidence-b-rules.json, docs/rule-shape.md, docs/error-patterns.md",
+    "scope": "11 of 11 rules, 88 of 88 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass (R. v. Daoust); CaLaw/Rules/AttendanceEvidenceB.lean and CaLaw/Rules.lean RemoteWitnessCond checked for context"
+  },
+  "mechanicalLayers": {
+    "rules_block_script": "python3 tools/rules_cc-attendance-evidence-b.py -> C-46 cc-attendance-evidence-b: 11 rules {'definition': 1, 'duty': 6, 'power': 3, 'saving': 1}; 7 edges (0 resolved, 7 marked unencoded); 0 definition links; 37 prose conditions; 6 combinations; 10 golden theorems; all quote, override-words and section checks pass",
+    "check_golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "check_counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+    "accounting": "accounting: 11 rules, 0 unaccounted items",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items (registry: not-applicable)",
+    "boundary": "not-applicable (0 typed formulas; registry: not-applicable)",
+    "properties": "not-applicable (0 typed formulas; registry: not-applicable)",
+    "lake_env_lean": "PASS: \"$LEANLAWBAR_LAKE_SHIM\" env lean CaLaw/Rules/AttendanceEvidenceB.lean (exit 0; acquired Lake slot after queue wait)",
+    "lake_build": "PASS: \"$LEANLAWBAR_LAKE_SHIM\" build CaLaw — Build completed successfully (250 jobs)"
+  },
+  "summary": {
+    "rulesTotal": 11,
+    "rulesAllEightFieldsOk": 3,
+    "fieldsTotal": 88,
+    "totals": {
+      "ok": 78,
+      "wrong": 3,
+      "missing": 1,
+      "contestable": 6
+    },
+    "byField": {
+      "kind": {
+        "ok": 10,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 10,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 10,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 6,
+        "wrong": 2,
+        "missing": 1,
+        "contestable": 2
+      },
+      "amounts": {
+        "ok": 11,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 11,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 9,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 11,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "gapCallsTotal": 12,
+    "escalationsTotal": 5,
+    "anchorFailures": 0
+  },
+  "notChecked": [
+    "French version: checked for all 11 encoded provisions (full R. v. Daoust bilingual pass completed); French texts of unencoded Part XXII sections (ss. 709–713.1), s. 2 terms beyond audioconference/videoconference/day, and external referenced provisions outside the closure were not systematically audited.",
+    "case law: outside the packet by design; needed for constitutional 'principles of fundamental justice' standard in s. 714.2(1), judicial weighing of circumstances under ss. 714.1/714.3/714.41, and any judicial resolution of the s. 714.5 French timing/instrument requirement and s. 714.1(g) prejudice scope.",
+    "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart comparable to CRA folios).",
+    "provisions outside the closure: Part XXII commissioner provisions ss. 709–713.1 (cc-attendance-evidence-a), rules of court (ss. 482, 482.1, and provincial superior-court civil rules), external provisions applying or modifying ss. 714.1–714.8 (ss. 131, 136(1.1), 502.1(2)-(3), 683(2.2), 700.1, 708, 715.22, 810.21(2)), unencoded s. 2 definitions ('audioconference', 'videoconference'), and S.C. 2022, c. 17 ss. 76–78.1.",
+    "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation 2026-07-22, snapshot 855cdfc65207a6906c414e09a77d7f93267c5356)."
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-714",
+      "provision": "714",
+      "bilingualPass": "versions agree (EN 'shall, as far as possible, be the same as those that govern like matters in civil proceedings' and FR 'sont, autant que possible, les mêmes que celles qui régissent des matières similaires dans des procédures civiles'; EN 'proceedings are taken' vs FR 'procédures sont intentées' converge in shared meaning)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as `duty`, but the grammatical subject in EN \"the practice and procedure in connection with the appointment of commissioners under this Part, the taking of evidence by commissioners, the certifying and return thereof and the use of the evidence in the proceedings shall, as far as possible, be the same\" and FR \"la pratique et la procédure ... sont, autant que possible, les mêmes\" is inanimate, making s. 714 a default procedural-incorporation/scope rule (`definition` under `docs/rule-shape.md`'s scope-provision convention) as plausibly as an operational `duty`."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Encoded as `\"the court and commissioners acting under Part XXII\"`, which is under-inclusive against \"the appointment of commissioners under this Part, the taking of evidence by commissioners, the certifying and return thereof and the use of the evidence in the proceedings\": even under `kind = duty`, parties (seeking appointments, conducting examinations, and using returned evidence) and court officers are governed by the incorporated civil procedure, and under `kind = definition` the actor is `\"the Act\"`."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Omits the opening carve-out \"Except where otherwise provided by this Part or by rules of court\" (FR \"Sauf disposition contraire de la présente partie ou des règles de cour\"), making the standalone statement read as an unqualified imperative (`\"As far as possible, use...\"`), unlike `CC-714.2-1` and `CC-714.7` which include their exceptions in `statement`, and converts an impersonal equivalence rule into a direct imperative."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the Part XXII commissioner scope (`[0]`) and the extent limit and internal carve-out \"as far as possible\" and \"Except where otherwise provided by this Part or by rules of court\" (`[1]`)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in \"Except where otherwise provided by this Part or by rules of court, the practice and procedure ... shall, as far as possible, be the same\"."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision states a procedural-equivalence rule, not a quantitative computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries two `exception` edges quoting \"Except where otherwise provided by this Part or by rules of court\" targeting `\"contrary provisions in Part XXII\"` and `\"contrary rules of court\"` with `targetEncoded = false` (commissioner rules ss. 709–713.1 and rules of court lie outside this slice). Minor rule-shape note: the second edge also carries a non-empty `note` on the same quoted phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no defined terms encoded in `pilot-cc` or this slice."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Contrary provisions in Part XXII (commissioner regime ss. 709–713.1 in block cc-attendance-evidence-a) and applicable rules of court (Criminal Code ss. 482, 482.1) plus provincial superior-court civil practice and procedure.",
+          "whereItLives": "Criminal Code ss. 482, 482.1, 709–713.1; provincial rules of civil procedure",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should Criminal Code s. 714 (`CC-714`) be classified as `kind = duty` (with an expanded actor including parties) or as `kind = definition` (`actor = \"the Act\"`) under `docs/rule-shape.md`'s scope-provision convention?",
+          "readingA": "`kind = duty`: EN uses mandatory \"shall, as far as possible, be the same\" directing courts, commissioners, and parties to follow civil practice.",
+          "readingB": "`kind = definition` (`actor = \"the Act\"`): both EN \"the practice and procedure ... shall, as far as possible, be the same\" and FR \"la pratique et la procédure ... sont, autant que possible, les mêmes\" have an inanimate grammatical subject and establish a default procedural incorporation rule analogous to `CC-8-1` and `CC-8-2`.",
+          "whatTurnsOnIt": "Rule kind taxonomy (`duty` vs `definition`) and whether `actor` names `\"the Act\"` or the court, commissioners, and parties."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714; unencoded Part XXII ss. 709–713.1 and external provisions outside the closure not audited.",
+        "case law: outside the packet by design.",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: ss. 482, 482.1, 709–713.1, and provincial superior-court civil rules.",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.1",
+      "provision": "714.1",
+      "bilingualPass": "versions diverge on para. (g); escalate: EN 'any potential prejudice to the parties caused by the fact that the witness would not be seen by them' restricts visual inability to the parties ('by them'), whereas FR 'le risque d’effet préjudiciable à une partie en raison de l’impossibilité de voir le témoin' covers prejudice to a single party ('une partie') and uses impersonal 'l’impossibilité de voir le témoin' encompassing inability of the court/trier of fact to see the witness.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"A court may order that a witness in Canada give evidence by audioconference or videoconference\" confers a discretionary judicial `power`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the court hearing the proceeding\"` matches \"A court may order\" (FR \"Le tribunal peut ordonner\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes \"A court may order that a witness in Canada give evidence by audioconference or videoconference, if the court is of the opinion that it would be appropriate having regard to all the circumstances, including\"."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Conditions `[0]`–`[7]` faithfully encode the location trigger, appropriateness test, and paras. (a)–(f), but `conditions[8]` copies only EN para. (g) \"any potential prejudice to the parties caused by the fact that the witness would not be seen by them\" (`\"from their inability to see the witness\"`) without noting FR \"le risque d’effet préjudiciable à une partie en raison de l’impossibilité de voir le témoin\", which covers prejudice to any single party and impersonal inability (including the court's inability) to see the witness."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.1."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Conferral of discretionary power with qualitative factors, not an arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 714.1; external overrides such as s. 502.1(2) and saving s. 714.8 sit on their own provisions per `docs/rule-shape.md`."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in `pilot-cc` or this slice is used; relies on unencoded Criminal Code s. 2 definitions of `audioconference` and `videoconference` (recorded as gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definitions of `audioconference` and `videoconference` (not encoded in `pilot-cc` or this slice, and not named as gaps in the block notes).",
+          "whereItLives": "Criminal Code s. 2",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "whatIsMissing": "Case-law weighing of \"all the circumstances\" (paras. (a)–(g)) and interaction with s. 502.1(2) ('Despite section 714.1'), s. 700.1 (video-link subpoenas), and s. 715.22 (purpose provision).",
+          "whereItLives": "Criminal Code ss. 502.1(2), 700.1, 715.22; case law",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In s. 714.1(g) (and incorporated into s. 714.3), does \"the inability to see the witness\" cover only the parties' inability or also the trier of fact's (judge/jury) inability, and single-party prejudice?",
+          "readingA": "EN text \"any potential prejudice to the parties caused by the fact that the witness would not be seen by them\" specifies inability of the parties ('by them') to see the witness.",
+          "readingB": "FR text \"le risque d’effet préjudiciable à une partie en raison de l’impossibilité de voir le témoin\" refers to prejudice to a single party ('à une partie') and uses impersonal 'l’impossibilité de voir le témoin', covering inability of the court/trier of fact as well as any party.",
+          "whatTurnsOnIt": "Whether `CC-714.1.conditions[8]` and `CC-714.3.conditions[8]` improperly narrow s. 714.1(g) when the parties can see or do not claim personal visual prejudice, or when the court itself needs visual observation of demeanour."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.1; external provisions outside the closure not audited.",
+        "case law: outside the packet by design.",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: s. 2 ('audioconference', 'videoconference'), s. 502.1(2), s. 700.1, s. 715.22.",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.2-1",
+      "provision": "714.2(1)",
+      "bilingualPass": "versions agree (EN 'witness outside Canada' / 'shall receive' aligns with FR 'du témoin qui se trouve à l’étranger' / 'le tribunal reçoit').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"A court shall receive evidence given by a witness outside Canada by videoconference\" states a mandatory judicial `duty`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the court hearing the proceeding\"` matches \"A court shall receive\" (FR \"le tribunal reçoit\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty and its \"unless one of the parties satisfies the court that the reception of such testimony would be contrary to the principles of fundamental justice\" exception."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures location outside Canada (`[0]`, aligning with FR \"qui se trouve à l’étranger\"), videoconference mode (`[1]`), and absence of fundamental-justice bar (`[2]`)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.2(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "States a qualitative reception duty, not a computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries a self-referential prose `exception` edge quoting \"unless one of the parties satisfies the court that the reception of such testimony would be contrary to the principles of fundamental justice\" targeting `\"duty to receive foreign videoconference testimony\"` with `targetEncoded = false`, even though internal \"unless\" conditions already live in `conditions[2]` and `docs/rule-shape.md` uses `targetEncoded = false` for targets outside the slice while pointing `exception` edges at displacing rules (compare `CC-714`)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in `pilot-cc` or this slice is used; relies on unencoded s. 2 definition of `videoconference` (recorded as gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of `videoconference` (unencoded in `pilot-cc` and this slice, and unnamed in block notes).",
+          "whereItLives": "Criminal Code s. 2",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "whatIsMissing": "Substantive content of \"contrary to the principles of fundamental justice\" (case law / constitutional standard) and external applications in ss. 502.1(3), 683(2.2), 810.21(2).",
+          "whereItLives": "Case law; Criminal Code ss. 502.1(3), 683(2.2), 810.21(2)",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under `docs/rule-shape.md`, should an internal \"unless...\" proviso inside a single-rule provision (`CC-714.2-1` and `CC-714.7`) carry a self-targeting `exception` edge marked `targetEncoded = false`, or belong solely in `conditions`?",
+          "readingA": "Carry a self-targeting `exception` edge (`target = \"duty to receive foreign videoconference testimony\"`, `targetEncoded = false`) so the proviso is visible in `overrides` and `COMBINATIONS`.",
+          "readingB": "Internal \"unless...\" provisos are already covered in `conditions` per `docs/rule-shape.md` (`\"carve-outs written inside the provision's own text\"`); `targetEncoded = false` is meant for targets outside the slice, not the rule's own encoded duty, and the direction conflicts with `CC-714`.",
+          "whatTurnsOnIt": "Whether `CC-714.2-1.overrides` and `CC-714.7.overrides` (and `combo_2` / `combo_5`) represent valid internal-exception edges or misclassified conditions."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.2(1).",
+        "case law: outside the packet by design (principles of fundamental justice).",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: s. 2 ('videoconference'), ss. 502.1(3), 683(2.2), 810.21(2).",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.2-2",
+      "provision": "714.2(2)",
+      "bilingualPass": "versions diverge, shared meaning is EN anchor: FR 'un préavis d’au moins dix jours ... aux parties' leaves the anchor event implicit, whereas EN 'not less than 10 days before the witness is scheduled to testify' and 'the other parties' explicitly specify both the scheduled-testimony anchor and exclusion of the calling party; the encoding properly follows EN.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"shall give notice to the court before which the evidence is to be given and the other parties\" states a mandatory `duty`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the party wishing to call the witness\"` matches \"A party who wishes to call a witness to give evidence under subsection (1)\" (FR \"La partie qui entend se prévaloir du paragraphe (1)\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the notice obligation, recipients, and \"not less than 10 days before the witness is scheduled to testify\" timing rule."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "While `conditions[0]` accurately captures the trigger \"A party who wishes to call a witness to give evidence under subsection (1)\", `conditions[1]` (`\"Give notice at least 10 days before the witness is scheduled to testify to the court before which the evidence will be given and to the other parties.\"`) places the imperative duty itself (`statement`) into `conditions` rather than a prerequisite or extent limit on when \"shall give notice\" applies."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Under `docs/rule-shape.md`, prose rules carry day counts (`\"not less than 10 days\"`) in `statement`/`conditions` (`amounts = []`), though the 10-day deadline should be tracked as prose-threshold debt."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose deadline rule with no typed arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 714.2(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Contrary intention test (Step 6): Criminal Code s. 2 defines `day` as 6 a.m.–9 p.m. (daytime vs night), which is clearly displaced by \"not less than 10 days before the witness is scheduled to testify\" (FR \"un préavis d’au moins dix jours\"), so `day` must not be linked."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Day-computation rule for \"not less than 10 days before\" (calendar/clear days outside C-46) and form/manner of notice (rules of court / case law).",
+          "whereItLives": "General federal statutory interpretation rules; rules of court (ss. 482, 482.1)",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.2(2).",
+        "case law: outside the packet by design.",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: federal day-computation rules; rules of court (ss. 482, 482.1).",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.3",
+      "provision": "714.3",
+      "bilingualPass": "versions diverge on incorporated s. 714.1(g); escalate: EN s. 714.1(g) ('parties ... seen by them') vs FR s. 714.1(g) ('à une partie ... l’impossibilité de voir le témoin'). Otherwise EN 'witness outside Canada' / 'may receive' agrees with FR 'témoin qui se trouve à l’étranger' / 'peut recevoir'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"The court may receive evidence given by a witness outside Canada by audioconference\" confers a discretionary `power`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the court hearing the proceeding\"` matches \"The court may receive\" (FR \"Le tribunal peut recevoir\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately reflects \"The court may receive evidence given by a witness outside Canada by audioconference, if the court is of the opinion that it would be appropriate having regard to all the circumstances, including those set out in paragraphs 714.1(a) to (g).\""
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Two defects in `conditions[8]` copied unadapted from `714.1(g)`: (1) s. 714.3 authorizes the court to \"receive evidence ... by audioconference\", not make a \"contemplated order\" (unlike s. 714.1, which covers orders for audio or video), and (2) `conditions[8]` inherits the EN-only narrowing of \"those set out in paragraphs 714.1(a) to (g)\" (`\"to the parties from their inability to see the witness\"`) against FR s. 714.1(g) \"à une partie en raison de l’impossibilité de voir le témoin\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.3."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Discretionary qualitative power with no numeric formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Incorporating \"those set out in paragraphs 714.1(a) to (g)\" is a cross-reference, not an override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in `pilot-cc` or this slice is used; relies on unencoded s. 2 definition of `audioconference` (recorded as gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definition of `audioconference` (unencoded in `pilot-cc` and this slice, and unnamed in block notes).",
+          "whereItLives": "Criminal Code s. 2",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Incorporated s. 714.1(g) bilingual scope (`\"to the parties ... by them\"` vs FR `\"à une partie ... l’impossibilité de voir le témoin\"`) and whether `conditions[8]` in `CC-714.3` misapplies `\"contemplated order\"` language from s. 714.1.",
+          "readingA": "Verbal reproduction of s. 714.1(g) (`\"If the contemplated order is for audioconference...\"`) preserves the literal cross-referenced paragraph.",
+          "readingB": "Section 714.3 governs receiving foreign evidence by audioconference (not an \"order\", and always audio), and FR s. 714.1(g) covers prejudice to any single party and impersonal inability to see the witness.",
+          "whatTurnsOnIt": "Wording and bilingual completeness of `CC-714.3.conditions[8]`."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.3 and incorporated s. 714.1(a)–(g).",
+        "case law: outside the packet by design.",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: s. 2 ('audioconference'), ss. 502.1(3), 683(2.2), 810.21(2).",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.4",
+      "provision": "714.4",
+      "bilingualPass": "versions agree, with FR clarifying the trigger: EN 'If the court does not make an order under section 714.1 or does not receive evidence under section 714.2 or 714.3' and FR 'les motifs de sa décision de ne pas rendre l’ordonnance visée à l’article 714.1 ou de ne pas recevoir la déposition visée aux articles 714.2 ou 714.3' confirm the duty arises on a decision not to do so.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"it shall include in the record a statement of the reasons for not doing so\" (FR \"Le tribunal porte au dossier les motifs de sa décision de ne pas...\") states a mandatory `duty`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the court hearing the proceeding\"` matches \"the court ... it shall include\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the duty to record reasons when deciding against a s. 714.1 order or receiving s. 714.2/714.3 evidence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Cleanly states the trigger matching EN \"does not make an order ... or does not receive evidence\" and FR \"sa décision de ne pas rendre l’ordonnance ... ou de ne pas recevoir la déposition\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.4."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Procedural duty with no quantitative formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 714.4."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no defined terms encoded in `pilot-cc` or this slice."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.4.",
+        "case law: outside the packet by design (sufficiency of reasons on the record).",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: ss. 502.1(3), 683(2.2), 810.21(2).",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.41",
+      "provision": "714.41",
+      "bilingualPass": "versions agree (EN 'take any measure that the court considers appropriate in the circumstances to have the witness give evidence' and FR 'prendre toute mesure qu’il estime indiquée dans les circonstances afin que le témoin puisse faire sa déposition').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"The court may, at any time, cease the use of the technological means ... and take any measure\" confers a discretionary `power`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the court hearing the proceeding\"` matches \"The court may\" (FR \"Le tribunal peut\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both limbs of the power, including \"at any time\", \"considers appropriate in the circumstances\", and \"so the witness can give evidence\"."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Carries only the technology-in-use trigger (`[0]`) and omits both explicit statutory constraints on the second-limb power: \"that the court considers appropriate in the circumstances\" (FR \"qu’il estime indiquée dans les circonstances\") and the purposive limit \"to have the witness give evidence\" (FR \"afin que le témoin puisse faire sa déposition\"), which sibling power rules `CC-714.1` and `CC-714.3` include in `conditions`."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.41."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Discretionary procedural power with no arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 714.41."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no defined terms encoded in `pilot-cc` or this slice (\"technological means referred to in section 714.1, 714.2 or 714.3\" implicitly refers to unencoded s. 2 `audioconference` / `videoconference`)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Case-law limits on alternative measures \"appropriate in the circumstances to have the witness give evidence\" after ceasing remote technology.",
+          "whereItLives": "Case law; Criminal Code Part XXII (e.g., ss. 698, 709–713.1)",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.41.",
+        "case law: outside the packet by design.",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: ss. 698, 709–713.1, s. 2 ('audioconference', 'videoconference').",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.5",
+      "provision": "714.5",
+      "bilingualPass": "versions diverge; escalate: FR 'Avant de déposer conformément aux articles 714.2 ou 714.3, le témoin qui se trouve à l’étranger doit, au moyen de l’instrument utilisé pour sa déposition, prêter serment ou faire une affirmation solennelle' adds both timing ('Avant de déposer') and instrument ('au moyen de l’instrument utilisé pour sa déposition') restrictions to the two oath/affirmation routes, whereas EN 'shall be given (a) under oath or affirmation in accordance with Canadian law; (b) under oath or affirmation in accordance with the law in the place where the witness is physically present; or (c) in any other manner...' omits both qualifications.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"shall be given\" (FR \"doit ... prêter serment ou faire une affirmation solennelle. Il peut aussi déposer...\") imposes a mandatory `duty` satisfied through one of three enumerated alternatives."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the witness outside Canada\"` is directly anchored by FR active subject \"le témoin qui se trouve à l’étranger doit\" and EN \"given by a witness who is outside of Canada\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States all three truth-telling modes and properly reserves the EN/FR timing and instrument divergence (`\"Situations turning on an oath or affirmation given at a different time or through a different instrument are reserved.\"`). Minor note: the opening sentence omits explicit mention of \"section 714.2 or 714.3\" (carried in `conditions[1]`)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Two defects: (1) `conditions[2]` duplicates the imperative duty (`\"Give the evidence under oath or affirmation...\"`) from `statement` into `conditions` rather than stating a prerequisite on \"The evidence referred to in section 714.2 or 714.3, that is given by a witness who is outside of Canada, shall be given\"; and (2) `conditions[3]` is `contestable`, asserting FR \"Avant de déposer ... au moyen de l’instrument utilisé pour sa déposition\" as `\"the shared reading\"` while `statement` reserves those very timing/instrument cases and EN para. (b) \"under oath or affirmation in accordance with the law in the place where the witness is physically present\" may permit local-law oaths taken before testifying or off-instrument."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.5."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Qualitative truth-telling assurance rule with no arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 714.5."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no defined terms encoded in `pilot-cc` or this slice."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Legal resolution (case law / adjudication) of the s. 714.5 bilingual divergence on FR 'Avant de déposer' and 'au moyen de l’instrument utilisé pour sa déposition' vs EN silence, plus foreign-law oath requirements under para. (b) and Canadian oath/affirmation formalities.",
+          "whereItLives": "Case law; Canada Evidence Act; foreign local oath law",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In s. 714.5, does the R. v. Daoust shared meaning bind witnesses using routes (a) or (b) to swear/affirm before testifying and through the testimony instrument (as `CC-714.5.conditions[3]` and `RemoteWitnessCase.assuranceComplies` require), or should that restriction remain reserved without disqualifying off-instrument / pre-testimony foreign-law oaths?",
+          "readingA": "FR \"Avant de déposer conformément aux articles 714.2 ou 714.3, le témoin qui se trouve à l’étranger doit, au moyen de l’instrument utilisé pour sa déposition, prêter serment ou faire une affirmation solennelle\" states a narrower, unambiguous rule that also satisfies EN, forming the shared meaning under R. v. Daoust Step 1.",
+          "readingB": "EN \"shall be given (a) under oath or affirmation in accordance with Canadian law; (b) under oath or affirmation in accordance with the law in the place where the witness is physically present; or (c) in any other manner...\" omits timing and instrument limits; requiring the testimony instrument can conflict with local-law formalities under (b), so under Daoust Step 2 (and per `statement`'s own reservation) the restriction is contestable.",
+          "whatTurnsOnIt": "Whether `CC-714.5.conditions[3]` (and `RemoteWitnessCase.assuranceComplies`) properly treats FR timing/instrument qualifications as settled law or must remain open/escalated."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.5 (bilingual divergence escalated).",
+        "case law: outside the packet by design (needed for s. 714.5 bilingual resolution).",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: Canada Evidence Act oath/affirmation provisions; foreign local law under s. 714.5(b).",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.6",
+      "provision": "714.6",
+      "bilingualPass": "versions agree in legal effect (EN deems 'the evidence is deemed to be given in Canada, and given under oath or affirmation in accordance with Canadian law', while FR deems 'Le témoin qui dépose ... est réputé le faire au Canada — sous serment ou après avoir fait une affirmation solennelle conformément au droit canadien'; FR focuses on the witness to support personal perjury/contempt liability, converging with EN).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"the evidence is deemed to be given in Canada\" states a statutory deeming, encoded as `definition` per `docs/rule-shape.md`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition/deeming rules carry `\"the Act\"` under `docs/rule-shape.md`."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures both deemings and the \"for the purposes of the laws relating to evidence, procedure, perjury and contempt of court\" scope limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures location outside Canada (`[0]`), s. 714.2/714.3 testimony (`[1]`), and the four-purpose scope limit (`[2]`)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.6."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Statutory deeming rule with no arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries separate `deeming` edges for both deemings (`\"the evidence is deemed to be given in Canada\"` and `\"given under oath or affirmation in accordance with Canadian law\"`) with `targetEncoded = false`, complying with `docs/rule-shape.md` and Pattern 15."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This is itself the definition/deeming rule and uses no other encoded definitions."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Substantive offences and procedures activated by s. 714.6: perjury (Criminal Code ss. 131–133), contradictory evidence (s. 136(1.1)), contempt of court (s. 708, common-law contempt saved under s. 9), and federal/provincial evidence and procedure laws.",
+          "whereItLives": "Criminal Code ss. 9, 131–133, 136(1.1), 708; Canada Evidence Act",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.6.",
+        "case law: outside the packet by design.",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: ss. 9, 131–133, 136(1.1), 708, Canada Evidence Act.",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.7",
+      "provision": "714.7",
+      "bilingualPass": "versions diverge, shared meaning is EN clarity: EN 'any costs associated with the use of the technology' is narrower and clearer than FR 'les coûts ainsi exposés' ('the costs thus incurred'); encoding properly follows EN.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"shall pay any costs associated with the use of the technology\" (FR \"supporte les coûts ainsi exposés\") imposes a mandatory `duty`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the party calling the witness\"` matches \"a party who calls a witness\" (FR \"La partie qui fait entendre le témoin\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the cost-allocation duty, the \"Unless the court orders otherwise\" carve-out, and EN's technology-cost scope."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately states both the calling trigger (`[0]`) and the absence of a contrary court order (`[1]`)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.7."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Qualitative cost-allocation rule with no numeric formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries a self-referential prose `exception` edge quoting \"Unless the court orders otherwise\" targeting `\"default duty to pay the technology costs\"` with `targetEncoded = false`, duplicating `conditions[1]`, marking its own encoded duty `targetEncoded = false`, and reversing the target direction used in `CC-714`."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no defined terms encoded in `pilot-cc` or this slice."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.7.",
+        "case law: outside the packet by design (scope of technology costs vs witness expenses and judicial discretion to order otherwise).",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: ss. 502.1(3), 683(2.2), 810.21(2), court fee/cost rules.",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    },
+    {
+      "rule": "CC-714.8",
+      "provision": "714.8",
+      "bilingualPass": "versions agree (EN 'Nothing in sections 714.1 to 714.7 is to be construed as preventing a court from receiving evidence by audioconference or videoconference, if the parties so consent' and FR 'Les articles 714.1 à 714.7 n’ont pas pour effet d’empêcher le tribunal, si les parties y consentent, de recevoir en preuve le témoignage par audioconférence ou par vidéoconférence').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Text \"Nothing in sections 714.1 to 714.7 is to be construed as preventing a court from receiving evidence\" is a classic `saving` rule per `docs/rule-shape.md`."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor `\"the court hearing the proceeding\"` matches the court whose ability to receive consensual remote evidence is preserved."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves the court's ability to receive consensual remote evidence against a preclusive reading of ss. 714.1–714.7."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures \"if the parties so consent\" (FR \"si les parties y consentent\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 714.8."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Interpretive saving rule with no arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Follows `docs/rule-shape.md`'s explicit `saving` pattern (`CC-9` convention): `exception` edge quoting \"Nothing in sections 714.1 to 714.7 is to be construed as preventing\" targeting the preserved discretion (`\"court’s ability to receive consensual remote evidence\"`, `targetEncoded = false`) with an accurate note clarifying it does not compel reception or disapply every duty in ss. 714.1–714.7 (though leaving the block with zero `targetEncoded = true` edges across the range)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in `pilot-cc` or this slice is used; relies on unencoded s. 2 definitions of `audioconference` and `videoconference` (recorded as gap call)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Criminal Code s. 2 definitions of `audioconference` and `videoconference` (unencoded in `pilot-cc` and this slice, and unnamed in block notes).",
+          "whereItLives": "Criminal Code s. 2",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "whatIsMissing": "Which specific procedural requirements in ss. 714.1–714.7 (e.g. s. 714.1 factors, s. 714.2(2) 10-day notice, s. 714.3 factors vs s. 714.4 reasons, s. 714.5 assurance, s. 714.7 costs) yield or remain operative when parties consent.",
+          "whereItLives": "Case law; statutory construction of ss. 714.1–714.8",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "French version: checked for s. 714.8.",
+        "case law: outside the packet by design (interaction of party consent with ss. 714.1–714.7).",
+        "guidance divergence: none consulted.",
+        "provisions outside the closure: s. 2 ('audioconference', 'videoconference'), ss. 502.1(3), 683(2.2), 810.21(2).",
+        "versions after the pinned date: not checked (lims:pit-date 2026-07-18)."
+      ]
+    }
+  ]
+}
