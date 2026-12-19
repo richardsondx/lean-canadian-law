@@ -1,0 +1,967 @@
+{
+ "run": {
+  "role": "cross-family judge (Layer 4)",
+  "modelFamily": "Google Gemini",
+  "model": "Gemini 4 Hydrogen (High) runner + isolated fresh runner subagent for borderline calls",
+  "date": "2026-12-18",
+  "block": "cc-sentencing-dispositions-discharge",
+  "statementHash": "stmt-7f28dbe9",
+  "drafterFamily": "OpenAI Codex GPT-6, as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+  "sameFamilyAsDrafter": false,
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, Criminal Code (C-46) eng/acts/C-46.xml (sha256: acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and fra/lois/C-46.xml (sha256: b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+  "applicabilityPreflight": {
+   "checkingDate": "2026-12-18",
+   "applicableInterval": "[2019-12-18, open) at the pinned consolidation 2026-07-18",
+   "sectionDates": {
+    "730": "inforce-start-date 2004-03-31, lastAmendedDate 2019-12-18 (730(2) amended by 2019, c. 25, s. 296, enacted 2019-06-21)",
+    "731": "inforce-start-date 2003-01-01, lastAmendedDate 2003-01-01; 731(3.1) repealed [Repealed, 1997, c. 17, s. 1]",
+    "731.1": "inforce-start-date 2003-01-01, lastAmendedDate 2003-01-01",
+    "732": "inforce-start-date 2003-01-01, lastAmendedDate 2003-01-01"
+   },
+   "notes": "No RelatedProvisions or AmendmentsNotInForce entries in EN/FR XML target ss. 730-732. Repeal placeholder s. 731(3.1) is properly excluded."
+  },
+  "scope": "All 17 rules (136 field judgments across kind, actor, statement, conditions, amounts, formula, overrides, defLinks) in results/cc-sentencing-dispositions-discharge-rules.json covering Criminal Code ss. 730, 731, 731.1, and 732 in English and French, blind to prior runs' reasoning."
+ },
+ "mechanicalLayers": {
+  "goldenCommittedOnly": "PASSED (0 faults moved to table class)",
+  "countsCheck": "PASSED (counts.json agrees with every recountable CSV)",
+  "blockChecker": "PASSED (17 rules: 1 definitions, applicationGate=1, definition=1, duty=2, permission=4, power=7, prohibition=1, saving=1; 12 override edges: 3 resolved inside block, 9 marked unencoded; 2 defLinks; 36 prose conditions; 3 combination theorems; 6 golden theorems; all quote, override-words and section checks pass)",
+  "leanSliceCheck": "lake env lean CaLaw/Rules/SentencingDischarge.lean exited 0 (0 sorry, 0 native_decide in CaLaw/ and Rules/)",
+  "accountingWithoutVars": "PASSED (17 rules, 0 unaccounted items)",
+  "comparators": "0 formula rules, 0 unaccounted items (not-applicable in registry)",
+  "boundary": "not-applicable (prose-only block)",
+  "properties": "not-applicable (prose-only block)"
+ },
+ "totals": {
+  "rulesJudged": 17,
+  "rulesTotal": 17,
+  "fieldsJudged": 136,
+  "ok": 130,
+  "wrong": 3,
+  "missing": 0,
+  "contestable": 3,
+  "nonOkTotal": 6,
+  "byField": {
+   "kind": {
+    "ok": 16,
+    "wrong": 1,
+    "missing": 0,
+    "contestable": 0
+   },
+   "actor": {
+    "ok": 15,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 2
+   },
+   "statement": {
+    "ok": 17,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0
+   },
+   "conditions": {
+    "ok": 14,
+    "wrong": 2,
+    "missing": 0,
+    "contestable": 1
+   },
+   "amounts": {
+    "ok": 17,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0
+   },
+   "formula": {
+    "ok": 17,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0
+   },
+   "overrides": {
+    "ok": 17,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0
+   },
+   "defLinks": {
+    "ok": 17,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0
+   }
+  }
+ },
+ "escalations": [
+  {
+   "rule": "CC-730-2",
+   "field": "actor",
+   "question": "Who is the proper `actor` for s. 730(2), where the operative clause speaks of an instrument continuing in force and the exception confers a custody power on the court, judge or justice?",
+   "readingA": "Keep \"the accused subject to the appearance notice, summons, undertaking or release order\" because the accused is bound by the continuing interim-release instrument pending s. 730(1) disposition.",
+   "readingB": "Record \"the Act\" (if classified as a statutory status/saving rule under docs/rule-shape.md) or \"the accused and the court, judge or justice\", because the grammatical subject of \"continues in force\" (\"demeure en vigueur\") is \"the appearance notice, summons, undertaking or release order\", while the custody-order exception is exercised by \"the court, judge or justice\" (\"le tribunal, le juge ou le juge de paix\").",
+   "whatTurnsOnIt": "Alignment of actor attribution with saving/status norms versus accused-bound obligations."
+  },
+  {
+   "rule": "CC-730-4A",
+   "field": "conditions",
+   "question": "Does s. 730(4)'s \"at any time when it may take action under that subsection\" (\"à tout moment où il peut prendre une mesure en vertu de ce paragraphe\") incorporate only the s. 732.2(5)(a)-(c) appeal-exhaustion timing gates, or also s. 732.2(5)'s procedural prerequisites?",
+   "readingA": "Treat \"at any time when it may take action under that subsection\" strictly as incorporating the s. 732.2(5)(a)-(c) timing triggers (appeal period expired/no appeal, appeal dismissed, written notice of election/abandonment).",
+   "readingB": "Flag that s. 732.2(5) is unencoded and conditions the court's action on \"on application by the prosecutor, require the offender to appear before it and, after hearing the prosecutor and the offender\" (\"à la demande du poursuivant, ordonner au délinquant de comparaître devant lui et, après audition du poursuivant et du délinquant\"), which may govern action taken under s. 730(4) as well.",
+   "whatTurnsOnIt": "Whether a court may act under s. 730(4) proprio motu or only on prosecutor application after hearing the prosecutor and offender."
+  },
+  {
+   "rule": "CC-731.1-2",
+   "field": "actor",
+   "question": "Should s. 731.1(2) (a declaratory saving rule) name \"the court assessing the effect of a probation order\" or \"the Act\" / \"any court or authority applying section 109 or 110\"?",
+   "readingA": "Keep \"the court assessing the effect of a probation order\" as the practical judicial actor applying s. 731.1(2) alongside s. 731.1(1).",
+   "readingB": "Use \"the Act\" or \"any court or authority applying section 109 or 110\", because neither EN (\"For greater certainty, a condition of a probation order referred to in paragraph 732.1(3)(d) does not affect the operation of section 109 or 110\") nor FR (\"Il est entendu que l’adjonction de la condition visée à l’alinéa 732.1(3)d) à une ordonnance de probation ne porte pas atteinte à l’application des articles 109 ou 110\") names \"the court\".",
+   "whatTurnsOnIt": "Avoiding unstated actor narrowing on an actorless statutory saving clause."
+  }
+ ],
+ "gapCalls": [
+  {
+   "what": "Unencoded s. 716 definitions ('accused', 'court', 'fine') and s. 2 definitions ('appearance notice', 'justice', 'offender', 'person', 'prison', 'prosecutor', 'release order', 'summons', 'undertaking') — note 'accused', 'court', and 'fine' are now encoded in sibling block cc-sentencing-procedure-commencement (outside this block's declared dependsOn)",
+   "where": "C-46 ss. 2, 716; sibling block cc-sentencing-procedure-commencement",
+   "limitsFields": ["defLinks"]
+  },
+  {
+   "what": "Unencoded referenced provisions outside block closure: Part XVI (ss. 493-529.5), ss. 109, 110, 732.1(3)(d), 732.2(5), and 733.1",
+   "where": "C-46 ss. 109, 110, Part XVI, 732.1, 732.2, 733.1",
+   "limitsFields": ["conditions", "overrides"]
+  },
+  {
+   "what": "Bilingual shared-meaning adjudication (R. v. Daoust) for identified EN/FR divergences in ss. 730(1) ('other than ... or' vs 'ne prescrit pas ... ou qui n'est pas'), 730(4)/732.2(5)(a) ('and' vs 'ou'), 732(1)(a)-(b) (same convicting/sentencing court; omission of 'probation' and 'if the court so orders' in FR 732(1)(b)), 732(2) ('ordered to serve' vs 'qui purge'), and 732(3) ('subject to' vs 'purgeant déjà')",
+   "where": "Case law / statutory adjudication outside the packet",
+   "limitsFields": ["actor", "statement", "conditions"]
+  }
+ ],
+ "guidanceNotes": [],
+ "notChecked": [
+  "case law",
+  "guidance divergence",
+  "provisions outside the closure",
+  "versions after the pinned date"
+ ],
+ "perRule": {
+  "CC-730-1": {
+   "provision": "730(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches discretionary judicial authority: 'the court before which the accused appears may ... by order direct that the accused be discharged' / 'peut ... prescrire par ordonnance qu'il soit absous'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'the court before which the accused appears' / 'Le tribunal devant lequel comparaît l'accusé'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states absolute or conditional discharge instead of conviction and explicitly records the EN 'other than ... or ...' vs FR 'ne prescrit pas de peine minimale ou qui n'est pas punissable' bilingual gap ('statutory minimum' is minor shorthand for 'prescribed by law' given conditions[1])."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures non-organization accused, guilty plea/finding, common intersection of negative offence limits (withholding one-limb FR cases), and best/public interest tests ('consistent with the public interest in the sense that it is not contrary to that interest' glosses 'not contrary to the public interest' / 'sans nuire à l'intérêt public' without narrowing it)."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Records ('excluded term of imprisonment (years)', 14, 1) matching 'fourteen years' / 'quatorze ans'."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; provision states no numeric calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; 'instead of convicting' describes the discharge disposition and 'made under subsection 731(2)' is a non-overriding cross-reference."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-2-ORG ('organization') from dependsOn; s. 716 terms 'accused' and 'court' are outside dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions diverge on eligibility negation: EN 'other than an offence for which a minimum punishment is prescribed by law or an offence punishable by imprisonment for fourteen years or for life' (conjunctive NOT A and NOT B) vs FR 'pour laquelle la loi ne prescrit pas de peine minimale ou qui n'est pas punissable d'un emprisonnement de quatorze ans ou de l'emprisonnement à perpétuité' (literal disjunctive NOT A or NOT B). Shared meaning under R. v. Daoust is the narrower EN intersection; rule properly models the common case and withholds one-limb FR cases.",
+   "gapCalls": [
+    {
+     "what": "s. 716 definitions 'accused' and 'court' outside declared dependsOn; shared-meaning case law on the EN/FR 'or' divergence",
+     "where": "C-46 s. 716; case law",
+     "limitsFields": ["defLinks", "statement", "conditions"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-730-2": {
+   "provision": "730(2)",
+   "fields": {
+    "kind": {
+     "verdict": "wrong",
+     "reason": "Encoded as 'applicationGate', which under docs/rule-shape.md 'fixes when another rule applies' (e.g., DIV-83-2.2 gating s. 83(2.1)). Section 730(2) does not gate another rule's application; its operative clause states 'the appearance notice, summons, undertaking or release order issued to, given or entered into by the accused continues in force, subject to its terms, until a disposition in respect of the accused is made under subsection (1)' (FR: 'demeure en vigueur, sous réserve de ses dispositions, jusqu'à ce qu'une décision soit rendue à son égard en vertu du paragraphe (1)'), which preserves the continuing status/force of an existing Part XVI instrument ('saving', consistent with CC-672.46-1 and CC-732.2-2-A, or 'definition' fixing temporal legal status)."
+    },
+    "actor": {
+     "verdict": "contestable",
+     "reason": "The grammatical subject of 'continues in force' (FR: 'demeure en vigueur') is 'the appearance notice, summons, undertaking or release order' (FR: 'la sommation, la citation à comparaître, la promesse ou l'ordonnance de mise en liberté'), while the custody exception is exercised by 'the court, judge or justice' (FR: 'le tribunal, le juge ou le juge de paix'). Naming 'the accused subject to the appearance notice, summons, undertaking or release order' as sole actor is contestable against 'the Act' (under saving/definition) or naming both accused and court/judge/justice."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately summarizes continuation of the listed Part XVI instruments until s. 730(1) disposition, subject to Part XVI and instrument terms, unless custody is ordered at plea or finding."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures pre-disposition custody/release status under Part XVI, guilty plea/finding without conviction (minor omission of 'of an offence' / 'd'une infraction' is non-material in context), continuation bounds, and absence of a custody order at plea/finding."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts in s. 730(2)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries subjectTo ('Part XVI', 'subject to its terms') and exception ('unless, at the time the accused pleads guilty or is found guilty, the court, judge or justice orders that the accused be taken into custody pending such a disposition'), all marked targetEncoded=false outside the slice."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 ('accused', 'court') and s. 2 ('appearance notice', 'summons', 'undertaking', 'release order', 'justice') are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree: EN 'Subject to Part XVI... continues in force, subject to its terms, until a disposition in respect of the accused is made under subsection (1) unless...' matches FR 'Sous réserve de la partie XVI... demeure en vigueur, sous réserve de ses dispositions, jusqu'à ce qu'une décision soit rendue à son égard en vertu du paragraphe (1), à moins que...'.",
+   "gapCalls": [
+    {
+     "what": "s. 716 ('accused', 'court'), s. 2 ('appearance notice', 'summons', 'undertaking', 'release order', 'justice'), and Part XVI (including s. 493 'judge') are outside declared dependsOn",
+     "where": "C-46 ss. 2, 493, Part XVI, 716",
+     "limitsFields": ["defLinks", "overrides"]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Proper actor for s. 730(2) ('the accused subject to...' vs 'the Act' / 'the accused and the court, judge or justice').",
+     "readingA": "'the accused subject to the appearance notice, summons, undertaking or release order' (person bound by the continuing instrument).",
+     "readingB": "'the Act' (for statutory continuation/saving) or 'the accused and the court, judge or justice' (reflecting the instrument subject and judicial custody power).",
+     "whatTurnsOnIt": "Actor consistency for statutory instrument-continuation rules."
+    }
+   ],
+   "guidanceNotes": []
+  },
+  "CC-730-3": {
+   "provision": "730(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'definition' convention in docs/rule-shape.md for deeming provisions ('shall be deemed not to have been convicted' / 'est réputé ne pas avoir été condamné')."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Carries 'the Act' as prescribed for definition rules by docs/rule-shape.md."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states deemed non-conviction upon s. 730(1) discharge subject to paragraphs (a)-(c)."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Matches 'Where a court directs under subsection (1) that an offender be discharged of an offence' / 'Le délinquant qui est absous en conformité avec le paragraphe (1)'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries the deeming edge ('shall be deemed not to have been convicted of the offence', targetEncoded=false) and three exception edges targeting encoded paragraphs 730(3)(a), 730(3)(b), and 730(3)(c) ('except that')."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court' and s. 2 'offender' are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree: EN 'shall be deemed not to have been convicted of the offence except that' matches FR 'est réputé ne pas avoir été condamné à l'égard de l'infraction; toutefois, les règles suivantes s'appliquent :'.",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court' and s. 2 'offender' (contrevenant; text uses 'délinquant') outside declared dependsOn",
+     "where": "C-46 ss. 2, 716",
+     "limitsFields": ["defLinks"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-730-3A": {
+   "provision": "730(3)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'permission': 'the offender may appeal' / 'le délinquant peut interjeter appel'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'the offender' discharged under s. 730(1) / 'le délinquant'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the right to appeal the determination of guilt as if it were a conviction for the offence."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Properly carries forward the parent s. 730(3) chapeau trigger ('The offender is discharged of the offence under s. 730(1)')."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries deeming edge ('as if it were a conviction in respect of the offence', targetEncoded=false)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 2 'offender' is outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree in substance: EN 'determination of guilt' vs FR 'verdict de culpabilité' (standard Criminal Code French rendering across ss. 573.1, 686, 691, 692, 724, 728, 730); FR adds 'à laquelle se rapporte l'absolution' which aligns with 'in respect of the offence' via the s. 730(3) chapeau.",
+   "gapCalls": [
+    {
+     "what": "s. 2 'offender' outside declared dependsOn",
+     "where": "C-46 s. 2",
+     "limitsFields": ["defLinks"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-730-3B": {
+   "provision": "730(3)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'permission': 'may appeal from the decision of the court' / 'peut interjeter appel de la décision du tribunal'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Accurately captures 'the Attorney General, with the informant or the informant's agent also eligible in summary conviction proceedings', accommodating both EN 'and' and FR 'ou'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states appeal of the decision not to convict treated as an acquittal judgment/verdict or dismissal of the information."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately captures s. 730(1) discharge and the summary-conviction restriction on the informant and informant's agent."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries deeming edge ('as if that decision were a judgment or verdict of acquittal of the offence or a dismissal of the information against the offender', targetEncoded=false)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-2-AG ('Attorney General') from dependsOn; s. 716 'court' and s. 2 'offender' are outside dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree: EN 'and, in the case of summary conviction proceedings' vs FR 'ou, dans le cas de poursuites sommaires' both confer parallel appeal rights; EN 'dismissal of the information' matches FR 'rejet de l'accusation'.",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court', s. 2 'offender', and Part XXVII summary conviction / informant rules outside declared dependsOn",
+     "where": "C-46 ss. 2, 716, Part XXVII",
+     "limitsFields": ["defLinks"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-730-3C": {
+   "provision": "730(3)(c)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'permission': 'the offender may plead autrefois convict' / 'le délinquant peut plaider autrefois convict'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'the offender' discharged under s. 730(1)."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states permission to plead autrefois convict on a subsequent charge relating to the discharged offence."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately combines s. 730(1) discharge and subsequent charge relating to the offence."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; no override phrasing in paragraph (c)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 2 'offender' is outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree: EN 'may plead autrefois convict in respect of any subsequent charge relating to the offence' matches FR 'peut plaider autrefois convict relativement à toute inculpation subséquente relative à l'infraction'.",
+   "gapCalls": [
+    {
+     "what": "s. 2 'offender' outside declared dependsOn",
+     "where": "C-46 s. 2",
+     "limitsFields": ["defLinks"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-730-4A": {
+   "provision": "730(4)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'power': 'the court that made the probation order may ... revoke the discharge, convict the offender ... and impose any sentence' / 'peut ... annuler l'absolution, déclarer le délinquant coupable ... et infliger toute peine'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'the court that made the probation order' / 'le tribunal qui a rendu l'ordonnance de probation'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately summarizes revocation, conviction, sentencing power, 'in addition to or instead of' s. 732.2(5), and the EN 'and' vs FR 'ou' bilingual gap in incorporated s. 732.2(5)(a)."
+    },
+    "conditions": {
+     "verdict": "contestable",
+     "reason": "conditions[2] paraphrases 'at any time when it may take action under that subsection' (FR: 'à tout moment où il peut prendre une mesure en vertu de ce paragraphe') using only the timing gates in s. 732.2(5)(a)-(c), without addressing or flagging as a gap whether s. 730(4) also requires s. 732.2(5)'s procedural prerequisites ('on application by the prosecutor, require the offender to appear before it and, after hearing the prosecutor and the offender' / FR: 'à la demande du poursuivant, ordonner au délinquant de comparaître devant lui et, après audition du poursuivant et du délinquant')."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; 'in addition to or in lieu of exercising its authority under subsection 732.2(5)' / 'en plus ou au lieu d'exercer le pouvoir que lui confère le paragraphe 732.2(5)' grants cumulative or alternative authority without overriding s. 732.2(5)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court' and s. 2 'offender' are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Rule text agrees across EN and FR in s. 730(4), and properly records the bilingual divergence in incorporated s. 732.2(5)(a): EN 'has expired and the offender has not taken an appeal' vs FR 'est expiré ou le délinquant n'a pas interjeté appel'.",
+   "gapCalls": [
+    {
+     "what": "Unencoded s. 732.2(5) (including prosecutor application and hearing prerequisites) and s. 733.1; s. 716 'court' and s. 2 'offender'/'prosecutor' outside declared dependsOn",
+     "where": "C-46 ss. 2, 716, 732.2(5), 733.1",
+     "limitsFields": ["conditions", "defLinks"]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Does s. 730(4) incorporate only s. 732.2(5)(a)-(c) timing or also its prosecutor-application and hearing prerequisites?",
+     "readingA": "'at any time when it may take action under that subsection' is purely temporal, importing s. 732.2(5)(a)-(c).",
+     "readingB": "Taking action 'under that subsection' is gated in s. 732.2(5) by 'on application by the prosecutor, require the offender to appear before it and, after hearing the prosecutor and the offender', which is unencoded and omitted from conditions[2].",
+     "whatTurnsOnIt": "Whether conditions[2] requires noting the s. 732.2(5) procedural gap."
+    }
+   ],
+   "guidanceNotes": []
+  },
+  "CC-730-4B": {
+   "provision": "730(4)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'prohibition': 'no appeal lies from a conviction under this subsection' / 'il ne peut être interjeté appel d'une déclaration de culpabilité prononcée en vertu du présent paragraphe'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "'a party seeking to appeal the resulting conviction' accurately identifies the norm-bearer of the impersonal appeal bar."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that no appeal lies from a s. 730(4) conviction where the discharge order was appealed."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately lists both statutory conditions (conviction entered under s. 730(4); appeal taken from the discharge order)."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; no override words in the second clause of s. 730(4)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 2 'offender' in underlying text is outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree: EN 'no appeal lies from a conviction under this subsection where an appeal was taken from the order directing that the offender be discharged' matches FR 'il ne peut être interjeté appel d'une déclaration de culpabilité prononcée en vertu du présent paragraphe lorsqu'il a été fait appel de l'ordonnance prescrivant que le délinquant soit absous'.",
+   "gapCalls": [
+    {
+     "what": "s. 2 'offender' outside declared dependsOn",
+     "where": "C-46 s. 2",
+     "limitsFields": ["defLinks"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-731-1A": {
+   "provision": "731(1)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'power': 'a court may ... suspend the passing of sentence and direct' / 'le tribunal peut ... surseoir au prononcé de la peine et ordonner'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'a court' / 'le tribunal'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states suspension of sentence and release on probation-order conditions."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately captures conviction, no minimum punishment prescribed by law, mandatory consideration factors from the s. 731(1) chapeau, and the EN 'character' vs FR 'réputation' nuance."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; no override words."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court' and s. 2 'person'/'offender' are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree in operative norm; minor lexical nuance properly noted in conditions[1] (EN 'character' vs FR 'réputation').",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court' and s. 2 'person'/'offender' outside declared dependsOn",
+     "where": "C-46 ss. 2, 716",
+     "limitsFields": ["defLinks"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-731-1B": {
+   "provision": "731(1)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'power': 'a court may ... direct that the offender comply' / 'le tribunal peut ... ordonner que le délinquant se conforme'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'a court' / 'le tribunal'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states probation conditions in addition to a fine or imprisonment of no more than two years."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately captures conviction, fine or custodial term <= 2 years, s. 731(1) chapeau factors, and EN 'character' vs FR 'réputation'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Records ('maximum custodial term (years)', 2, 1) matching 'not exceeding two years' / 'maximal de deux ans'."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; no override words."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court'/'fine' and s. 2 'person'/'offender' are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree in operative norm ('not exceeding two years' = 'maximal de deux ans'); minor lexical nuance properly noted in conditions[2] (EN 'character' vs FR 'réputation').",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court'/'fine' and s. 2 'person'/'offender' outside declared dependsOn",
+     "where": "C-46 ss. 2, 716",
+     "limitsFields": ["defLinks"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-731-2": {
+   "provision": "731(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'power': 'A court may also make a probation order' / 'Le tribunal peut aussi rendre une ordonnance de probation'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'A court' / 'Le tribunal'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states power to make a probation order when discharging an accused under s. 730(1)."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Matches 'where it discharges an accused under subsection 730(1)' / 'qui s'applique à l'accusé absous aux termes du paragraphe 730(1)'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; no override words."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court' and 'accused' are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree: EN 'make a probation order where it discharges an accused under subsection 730(1)' matches FR 'rendre une ordonnance de probation qui s'applique à l'accusé absous aux termes du paragraphe 730(1)'.",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court' and 'accused' outside declared dependsOn",
+     "where": "C-46 s. 716",
+     "limitsFields": ["defLinks"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-731.1-1": {
+   "provision": "731.1(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'duty': 'the court shall consider' / 'le tribunal vérifie'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'the court' / 'le tribunal'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states mandatory consideration of whether s. 109 or s. 110 applies before making a probation order."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Matches 'Before making a probation order' / 'Avant de rendre une ordonnance de probation'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; no override words."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court' is outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions agree in duty: EN 'shall consider whether section 109 or 110 is applicable' aligns with FR 'vérifie l'applicabilité des articles 109 ou 110'.",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court' and referenced ss. 109, 110 outside declared dependsOn / closure",
+     "where": "C-46 ss. 109, 110, 716",
+     "limitsFields": ["defLinks", "statement"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-731.1-2": {
+   "provision": "731.1(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'saving': 'For greater certainty, a condition ... does not affect the operation of section 109 or 110' preserves ss. 109 and 110 from implied displacement."
+    },
+    "actor": {
+     "verdict": "contestable",
+     "reason": "Neither EN ('For greater certainty, a condition of a probation order referred to in paragraph 732.1(3)(d) does not affect the operation of section 109 or 110') nor FR ('Il est entendu que l'adjonction de la condition visée à l'alinéa 732.1(3)d) à une ordonnance de probation ne porte pas atteinte à l'application des articles 109 ou 110') names 'the court assessing the effect of a probation order'; attributing this general statutory saving solely to that judicial actor is contestable against 'the Act' or 'any court or authority applying section 109 or 110'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states non-impairment of ss. 109 and 110 by a s. 732.1(3)(d) condition ('ss. 109 and 110' is logically equivalent to 'does not affect ... 109 or 110')."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Matches 'a condition of a probation order referred to in paragraph 732.1(3)(d)' / 'l'adjonction de la condition visée à l'alinéa 732.1(3)d) à une ordonnance de probation'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries two forGreaterCertainty edges targeting '109' and '110' (targetEncoded=false) with verbatim 'For greater certainty' and the explanatory note on the first edge."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; no s. 2 or s. 716 defined terms used in text (external ss. 109, 110, 732.1(3)(d) recorded in gapCalls)."
+    }
+   },
+   "bilingualPass": "Versions agree: EN 'For greater certainty ... does not affect the operation of section 109 or 110' matches FR 'Il est entendu que ... ne porte pas atteinte à l'application des articles 109 ou 110'.",
+   "gapCalls": [
+    {
+     "what": "Referenced ss. 109, 110, and 732.1(3)(d) are outside this block's closure",
+     "where": "C-46 ss. 109, 110, 732.1(3)(d)",
+     "limitsFields": ["conditions", "overrides"]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Proper actor for actorless saving clause s. 731.1(2).",
+     "readingA": "'the court assessing the effect of a probation order'.",
+     "readingB": "'the Act' (rule-shape.md convention for actorless declarations) or 'any court or authority applying section 109 or 110', since neither EN nor FR names 'the court'.",
+     "whatTurnsOnIt": "Avoiding unstated actor narrowing on a general statutory saving rule."
+    }
+   ],
+   "guidanceNotes": []
+  },
+  "CC-732-1A": {
+   "provision": "732(1)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'power': 'the court may ... order (a) that the sentence be served intermittently' / 'Le tribunal ... peut ... ordonner : a) que la peine soit purgée de façon discontinue'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches sentencing court and explicitly documents FR 'Le tribunal qui déclare le délinquant coupable ... et le condamne' vs EN 'imposes a sentence ... on an offender convicted of an offence', withholding separate-court cases."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states power to order intermittent service at times specified in the order."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately captures <= 90 days imprisonment, fine default or otherwise, age/character/réputation, nature/circumstances, and appropriate accommodation / établissement adéquat."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Records ('maximum intermittent sentence (days)', 90, 1) matching 'ninety days' / 'quatre-vingt-dix jours'."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; no override words."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court'/'fine' and s. 2 'offender' are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions diverge on two nuances properly recorded in actor and conditions: FR 'Le tribunal qui déclare le délinquant coupable ... et le condamne' specifies the same court convicts and sentences (EN passive 'on an offender convicted'), and FR uses 'réputation' / 'établissement adéquat' vs EN 'character' / 'appropriate accommodation'.",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court'/'fine' and s. 2 'offender' outside declared dependsOn; shared-meaning adjudication of same-court requirement",
+     "where": "C-46 ss. 2, 716; case law",
+     "limitsFields": ["defLinks", "actor"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-732-1B": {
+   "provision": "732(1)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'power': 'the court may ... order ... (b) that the offender comply with the conditions prescribed in a probation order' / 'Le tribunal ... peut ... ordonner : ... b) au délinquant de se conformer aux conditions'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches sentencing court and explicitly records the FR same-court divergence, withholding separate-court cases."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states compliance with probation conditions while out of confinement during intermittent service, notes 'also' for post-completion if ordered in EN, and records both FR omissions ('conditions prévues par l'ordonnance' without 'probation', and 'dès sa sortie de prison' without 'if the court so orders')."
+    },
+    "conditions": {
+     "verdict": "wrong",
+     "reason": "Two anchored defects: (1) conditions[2] states 'Two alternatives govern the timing', flipping the conjunctive connective in EN ('when not in confinement during the period that the sentence is being served and, if the court so orders, on release from prison after completing the intermittent sentence') and FR ('pendant toute période où il purge sa peine hors de la prison et de s'y conformer dès sa sortie de prison') into alternatives/disjunction (Error Patterns 37/51) and contradicting statement's 'also'; (2) conditions omits the prerequisite that the sentence is ordered served intermittently under s. 732(1)(a) ('order (a) that the sentence be served intermittently ...; and (b) ... after completing the intermittent sentence' / FR 'ordonner : a) ...; b) ... hors de la prison'), referencing 'the intermittent sentence' only incidentally inside conditions[2]."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Records ('maximum intermittent sentence (days)', 90, 1) matching 'ninety days' / 'quatre-vingt-dix jours'."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; 'if the court so orders' is an internal term of the order rather than an override of another provision."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court'/'fine' and s. 2 'offender'/'prison' are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions diverge as documented in statement and conditions: FR 'aux conditions prévues par l'ordonnance' omits 'de probation' (EN 'conditions prescribed in a probation order'), and FR 'et de s'y conformer dès sa sortie de prison' lacks EN's express 'if the court so orders' and 'after completing the intermittent sentence' qualification; additionally, EN 'and' / FR 'et' are conjunctive, not 'alternatives'.",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court'/'fine' and s. 2 'offender'/'prison' outside declared dependsOn; shared-meaning adjudication of post-completion compliance and 'probation order' terminology",
+     "where": "C-46 ss. 2, 716; case law",
+     "limitsFields": ["defLinks", "statement", "conditions"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-732-2": {
+   "provision": "732(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'permission': 'An offender ... may ... apply to the court' / 'le délinquant ... peut demander au tribunal'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Accurately identifies offender and documents the EN 'ordered to serve ... intermittently' vs FR 'qui purge une peine à exécution discontinue' divergence."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states permission to apply for consecutive-day service and records the pre-service bilingual gap (though omitting notice to the prosecutor, which belongs in conditions)."
+    },
+    "conditions": {
+     "verdict": "wrong",
+     "reason": "conditions[1] states 'The offender gives notice to the prosecutor.', omitting the explicit temporal precondition in FR 'À la condition d'en informer au préalable le poursuivant' ('au préalable' = beforehand/in advance) and EN's condition-precedent phrasing 'on giving notice to the prosecutor, apply'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Empty list; no override words."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court' and s. 2 'offender'/'prosecutor' (and indirectly 'Attorney General' via 'prosecutor') are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions diverge on actor timing (properly flagged: EN 'who is ordered to serve' vs FR 'qui purge') and FR makes prior notice explicit ('au préalable').",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court' and s. 2 'offender'/'prosecutor' outside declared dependsOn; shared-meaning adjudication of pre-service applications",
+     "where": "C-46 ss. 2, 716; case law",
+     "limitsFields": ["defLinks", "actor", "conditions"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  },
+  "CC-732-3": {
+   "provision": "732(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Matches 'duty': 'the unexpired portion ... shall be served on consecutive days unless the court otherwise orders' / 'la partie non purgée de cette peine est ... purgée de façon continue'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Identifies the offender subject to / serving the intermittent sentence (note minor EN 'a person' vs FR 'au délinquant', equivalent in context since an intermittent sentence presupposes conviction)."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states mandatory consecutive-day service of the unexpired portion unless the court otherwise orders, and flags the EN 'subject to' vs FR 'purgeant déjà' bilingual gap."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately states imposition of a subsequent imprisonment sentence, existing intermittent sentence for another offence (withholding pre-service per FR 'purgeant déjà'), and absence of a contrary court order."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty list; no numeric amounts."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "null; no calculation formula."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries exception edge targeting 'court order varying consecutive-day service' (targetEncoded=false) with verbatim 'unless the court otherwise orders'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty list; s. 716 'court' and s. 2 'person'/'offender' (FR 'délinquant') are outside declared dependsOn and recorded in gapCalls."
+    }
+   },
+   "bilingualPass": "Versions diverge on whether the offender must already be serving the intermittent sentence (EN 'a person who is subject to an intermittent sentence' vs FR 'au délinquant purgeant déjà une peine discontinue'); properly flagged and withheld.",
+   "gapCalls": [
+    {
+     "what": "s. 716 'court' and s. 2 'person'/'offender' outside declared dependsOn; shared-meaning adjudication of pre-service cases",
+     "where": "C-46 ss. 2, 716; case law",
+     "limitsFields": ["defLinks", "actor", "conditions"]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": []
+  }
+ }
+}

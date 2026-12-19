@@ -19,9 +19,12 @@ function writerFamilyOf(block) {
 function hasCrossFamilyVerification(block) {
   const fam = writerFamilyOf(block);
   return (block.verifications || []).some(
-    (v) =>
-      v?.layer === "cross-family-judge" ||
-      (fam && v?.modelFamily && v.modelFamily !== fam && v.crossFamily === true)
+    (v) => {
+      const isCrossFamily =
+        v?.layer === "cross-family-judge" ||
+        (fam && v?.modelFamily && v.modelFamily !== fam && v.crossFamily === true);
+      return isCrossFamily && v?.clearsJudgementQueue !== false;
+    }
   );
 }
 
@@ -42,7 +45,7 @@ const out = {
   generatedFrom: "docs/rules-blocks.json",
   generator: "tools/make-judgement-queue.mjs",
   rule:
-    "A block is on the queue while its status is done and no cross-family verification is recorded. Writer and writerFamily are copied as recorded; null family means not recorded.",
+    "A block is on the queue while its status is done and no cross-family verification that clears the queue is recorded. An explicit clearsJudgementQueue: false leaves the block queued for adjudication. Writer and writerFamily are copied as recorded; null family means not recorded.",
   items,
 };
 

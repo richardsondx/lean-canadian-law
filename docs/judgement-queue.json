@@ -1,7 +1,7 @@
 {
   "generatedFrom": "docs/rules-blocks.json",
   "generator": "tools/make-judgement-queue.mjs",
-  "rule": "A block is on the queue while its status is done and no cross-family verification is recorded. Writer and writerFamily are copied as recorded; null family means not recorded.",
+  "rule": "A block is on the queue while its status is done and no cross-family verification that clears the queue is recorded. An explicit clearsJudgementQueue: false leaves the block queued for adjudication. Writer and writerFamily are copied as recorded; null family means not recorded.",
   "items": [
     {
       "id": "pilot-cc",
@@ -94,6 +94,46 @@
       "briefUrl": "https://law.nshipyard.com/b/ita-international/agent.txt"
     },
     {
+      "id": "cc-mischief-general",
+      "kind": "block",
+      "title": "Mischief and Part XI interpretation",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mischief-general/agent.txt"
+    },
+    {
+      "id": "cc-part-xi-protected-premises-recording",
+      "kind": "block",
+      "title": "Protected premises and film recording",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-part-xi-protected-premises-recording/agent.txt"
+    },
+    {
+      "id": "cc-arson-false-alarms",
+      "kind": "block",
+      "title": "Arson and false fire alarms",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-arson-false-alarms/agent.txt"
+    },
+    {
+      "id": "cc-animal-offences-orders",
+      "kind": "block",
+      "title": "Animal offences and orders",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-animal-offences-orders/agent.txt"
+    },
+    {
       "id": "cc-sentencing-procedure-commencement",
       "kind": "block",
       "title": "Sentencing commencement, custody credit and reports",
@@ -102,16 +142,6 @@
       "writerFamily": null,
       "since": "2026-12-16",
       "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-procedure-commencement/agent.txt"
-    },
-    {
-      "id": "cc-sentencing-procedure-impact-statements",
-      "kind": "block",
-      "title": "Victim and community impact statements",
-      "act": "Criminal Code (C-46)",
-      "writer": "richardsondx",
-      "writerFamily": null,
-      "since": "2026-12-16",
-      "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-procedure-impact-statements/agent.txt"
     },
     {
       "id": "cc-sentencing-procedure-hearing",
@@ -124,16 +154,6 @@
       "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-procedure-hearing/agent.txt"
     },
     {
-      "id": "cc-sentencing-procedure-proof-orders",
-      "kind": "block",
-      "title": "Sentencing proof and contact orders",
-      "act": "Criminal Code (C-46)",
-      "writer": "richardsondx",
-      "writerFamily": "OpenAI",
-      "since": "2026-12-16",
-      "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-procedure-proof-orders/agent.txt"
-    },
-    {
       "id": "cc-sentencing-dispositions-discharge",
       "kind": "block",
       "title": "Discharge, probation orders and intermittent sentences",
@@ -142,16 +162,6 @@
       "writerFamily": null,
       "since": "2026-12-16",
       "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-dispositions-discharge/agent.txt"
-    },
-    {
-      "id": "cc-sentencing-dispositions-probation-conditions",
-      "kind": "block",
-      "title": "Probation conditions",
-      "act": "Criminal Code (C-46)",
-      "writer": "richardsondx",
-      "writerFamily": null,
-      "since": "2026-12-16",
-      "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-dispositions-probation-conditions/agent.txt"
     },
     {
       "id": "cc-sentencing-dispositions-probation-administration",
@@ -174,16 +184,6 @@
       "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-dispositions-fines/agent.txt"
     },
     {
-      "id": "cc-sentencing-dispositions-surcharges",
-      "kind": "block",
-      "title": "Organization fines, fine options and surcharges",
-      "act": "Criminal Code (C-46)",
-      "writer": "FileBay",
-      "writerFamily": null,
-      "since": "2026-12-16",
-      "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-dispositions-surcharges/agent.txt"
-    },
-    {
       "id": "cc-sentencing-dispositions-restitution",
       "kind": "block",
       "title": "Restitution",
@@ -192,6 +192,376 @@
       "writerFamily": "OpenAI",
       "since": "2026-12-16",
       "briefUrl": "https://law.nshipyard.com/b/cc-sentencing-dispositions-restitution/agent.txt"
+    },
+    {
+      "id": "cc-conditional-sentence-conditions",
+      "kind": "block",
+      "title": "Conditional sentence conditions",
+      "act": "Criminal Code (C-46)",
+      "writer": "djennings016",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-conditional-sentence-conditions/agent.txt"
+    },
+    {
+      "id": "cc-conditional-sentence-modification-transfer",
+      "kind": "block",
+      "title": "Conditional sentence modification and transfer",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-conditional-sentence-modification-transfer/agent.txt"
+    },
+    {
+      "id": "cc-conditional-sentence-supervision-breach",
+      "kind": "block",
+      "title": "Conditional sentence supervision and breach",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-conditional-sentence-supervision-breach/agent.txt"
+    },
+    {
+      "id": "cc-custody-sentence-calculation",
+      "kind": "block",
+      "title": "Custody sentence calculation",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-custody-sentence-calculation/agent.txt"
+    },
+    {
+      "id": "cc-parole-ineligibility-orders",
+      "kind": "block",
+      "title": "Parole ineligibility orders",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-parole-ineligibility-orders/agent.txt"
+    },
+    {
+      "id": "cc-parole-ineligibility-review-application",
+      "kind": "block",
+      "title": "Parole ineligibility review applications",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-parole-ineligibility-review-application/agent.txt"
+    },
+    {
+      "id": "cc-parole-ineligibility-review-hearing",
+      "kind": "block",
+      "title": "Parole ineligibility review hearings",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-parole-ineligibility-review-hearing/agent.txt"
+    },
+    {
+      "id": "cc-custody-administration",
+      "kind": "block",
+      "title": "Custody administration and related orders",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-custody-administration/agent.txt"
+    },
+    {
+      "id": "cc-preliminary-inquiry-jurisdiction",
+      "kind": "block",
+      "title": "Preliminary inquiry jurisdiction",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-preliminary-inquiry-jurisdiction/agent.txt"
+    },
+    {
+      "id": "cc-preliminary-inquiry-preparation",
+      "kind": "block",
+      "title": "Preliminary inquiry preparation",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-preliminary-inquiry-preparation/agent.txt"
+    },
+    {
+      "id": "cc-preliminary-inquiry-conclusion",
+      "kind": "block",
+      "title": "Preliminary inquiry conclusion",
+      "act": "Criminal Code (C-46)",
+      "writer": "djennings016",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-preliminary-inquiry-conclusion/agent.txt"
+    },
+    {
+      "id": "cc-case-management-judge",
+      "kind": "block",
+      "title": "Case management judge",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-case-management-judge/agent.txt"
+    },
+    {
+      "id": "cc-trial-re-election-consequences",
+      "kind": "block",
+      "title": "Trial re-election consequences",
+      "act": "Criminal Code (C-46)",
+      "writer": "djennings016",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-trial-re-election-consequences/agent.txt"
+    },
+    {
+      "id": "cc-nunavut-court-of-justice",
+      "kind": "block",
+      "title": "Nunavut Court of Justice",
+      "act": "Criminal Code (C-46)",
+      "writer": "chorlacher",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-nunavut-court-of-justice/agent.txt"
+    },
+    {
+      "id": "cc-jury-indictment-preferral",
+      "kind": "block",
+      "title": "Jury indictment preferral",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-jury-indictment-preferral/agent.txt"
+    },
+    {
+      "id": "cc-jury-pleas",
+      "kind": "block",
+      "title": "Jury trial pleas",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-jury-pleas/agent.txt"
+    },
+    {
+      "id": "cc-jury-qualifications-empanelling",
+      "kind": "block",
+      "title": "Jury qualifications and empanelling",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-jury-qualifications-empanelling/agent.txt"
+    },
+    {
+      "id": "cc-jury-challenges-replacement",
+      "kind": "block",
+      "title": "Jury challenges and replacement",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-jury-challenges-replacement/agent.txt"
+    },
+    {
+      "id": "cc-jury-trial-participation-procedure",
+      "kind": "block",
+      "title": "Jury trial participation and procedure",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-19",
+      "briefUrl": "https://law.nshipyard.com/b/cc-jury-trial-participation-procedure/agent.txt"
+    },
+    {
+      "id": "cc-jury-verdicts",
+      "kind": "block",
+      "title": "Jury trial verdicts",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-jury-verdicts/agent.txt"
+    },
+    {
+      "id": "cc-jury-prior-convictions-jurisdiction",
+      "kind": "block",
+      "title": "Jury prior convictions and jurisdiction",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-jury-prior-convictions-jurisdiction/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-definitions",
+      "kind": "block",
+      "title": "Part XX.1: definitions and interpretation",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-definitions/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-assessment-orders",
+      "kind": "block",
+      "title": "Assessment orders",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-assessment-orders/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-report-privilege",
+      "kind": "block",
+      "title": "Assessment reports and protected statements",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-report-privilege/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-fitness",
+      "kind": "block",
+      "title": "Fitness to stand trial",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-fitness/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-verdicts-boards",
+      "kind": "block",
+      "title": "Verdicts and Review Boards",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-verdicts-boards/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-initial-hearings",
+      "kind": "block",
+      "title": "Initial disposition hearings",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-initial-hearings/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-publication-orders",
+      "kind": "block",
+      "title": "Publication orders",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-publication-orders/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-hearing-records",
+      "kind": "block",
+      "title": "Disposition hearing records",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-hearing-records/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-disposition-terms",
+      "kind": "block",
+      "title": "Disposition terms",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-disposition-terms/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-treatment-orders",
+      "kind": "block",
+      "title": "Treatment orders",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-treatment-orders/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-high-risk-dual-status",
+      "kind": "block",
+      "title": "High-risk accused and dual status offenders",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-high-risk-dual-status/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-appeals",
+      "kind": "block",
+      "title": "Mental disorder appeals",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-appeals/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-disposition-reviews",
+      "kind": "block",
+      "title": "Disposition reviews",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-disposition-reviews/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-stays",
+      "kind": "block",
+      "title": "Stays of proceedings",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-stays/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-interprovincial-transfers",
+      "kind": "block",
+      "title": "Interprovincial transfers",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-interprovincial-transfers/agent.txt"
+    },
+    {
+      "id": "cc-mental-disorder-enforcement",
+      "kind": "block",
+      "title": "Enforcement and regulations",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-mental-disorder-enforcement/agent.txt"
     },
     {
       "id": "cc-appeals-indictable-rights",
@@ -204,14 +574,54 @@
       "briefUrl": "https://law.nshipyard.com/b/cc-appeals-indictable-rights/agent.txt"
     },
     {
-      "id": "cc-appeals-supreme-court",
+      "id": "cc-appeals-indictable-procedure",
       "kind": "block",
-      "title": "Appeals to the Supreme Court",
+      "title": "Indictable offence appeals: procedure",
       "act": "Criminal Code (C-46)",
-      "writer": "OpenAI Codex (GPT-6 Luna)",
+      "writer": "FileBay",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-appeals-indictable-procedure/agent.txt"
+    },
+    {
+      "id": "cc-appeals-indictable-powers",
+      "kind": "block",
+      "title": "Indictable offence appeals: court powers",
+      "act": "Criminal Code (C-46)",
+      "writer": "FileBay",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-appeals-indictable-powers/agent.txt"
+    },
+    {
+      "id": "cc-appeals-miscarriages",
+      "kind": "block",
+      "title": "Miscarriages of justice review",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
       "writerFamily": null,
       "since": "2026-12-16",
-      "briefUrl": "https://law.nshipyard.com/b/cc-appeals-supreme-court/agent.txt"
+      "briefUrl": "https://law.nshipyard.com/b/cc-appeals-miscarriages/agent.txt"
+    },
+    {
+      "id": "cc-appeals-commission-establishment",
+      "kind": "block",
+      "title": "Miscarriage of Justice Review Commission: establishment",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-appeals-commission-establishment/agent.txt"
+    },
+    {
+      "id": "cc-appeals-commission-operations",
+      "kind": "block",
+      "title": "Miscarriage of Justice Review Commission: operations",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-appeals-commission-operations/agent.txt"
     },
     {
       "id": "cc-attendance-process-a",
@@ -234,24 +644,204 @@
       "briefUrl": "https://law.nshipyard.com/b/cc-attendance-process-b/agent.txt"
     },
     {
-      "id": "cc-attendance-evidence-c",
+      "id": "cc-attendance-evidence-a",
       "kind": "block",
-      "title": "Attendance evidence C",
+      "title": "Attendance evidence A",
+      "act": "Criminal Code (C-46)",
+      "writer": "djennings016",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-attendance-evidence-a/agent.txt"
+    },
+    {
+      "id": "cc-attendance-evidence-b",
+      "kind": "block",
+      "title": "Attendance evidence B",
       "act": "Criminal Code (C-46)",
       "writer": "richardsondx",
       "writerFamily": null,
       "since": "2026-12-16",
-      "briefUrl": "https://law.nshipyard.com/b/cc-attendance-evidence-c/agent.txt"
+      "briefUrl": "https://law.nshipyard.com/b/cc-attendance-evidence-b/agent.txt"
     },
     {
-      "id": "cc-alternative-measures-b",
+      "id": "cc-remote-attendance-a",
       "kind": "block",
-      "title": "Alternative measures B",
+      "title": "Remote attendance A",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-remote-attendance-a/agent.txt"
+    },
+    {
+      "id": "cc-remote-attendance-b",
+      "kind": "block",
+      "title": "Remote attendance B",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-remote-attendance-b/agent.txt"
+    },
+    {
+      "id": "cc-remediation-agreements-approval",
+      "kind": "block",
+      "title": "Remediation agreements approval",
       "act": "Criminal Code (C-46)",
       "writer": "IntoTheDerk",
       "writerFamily": null,
       "since": "2026-12-16",
-      "briefUrl": "https://law.nshipyard.com/b/cc-alternative-measures-b/agent.txt"
+      "briefUrl": "https://law.nshipyard.com/b/cc-remediation-agreements-approval/agent.txt"
+    },
+    {
+      "id": "cc-remediation-agreements-b",
+      "kind": "block",
+      "title": "Remediation agreements B",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-remediation-agreements-b/agent.txt"
+    },
+    {
+      "id": "cc-alternative-measures-a",
+      "kind": "block",
+      "title": "Alternative measures A",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-alternative-measures-a/agent.txt"
+    },
+    {
+      "id": "cc-extraordinary-remedies-entry",
+      "kind": "block",
+      "title": "Extraordinary remedies entry",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-extraordinary-remedies-entry/agent.txt"
+    },
+    {
+      "id": "cc-undertakings-continuity",
+      "kind": "block",
+      "title": "Undertakings and release continuity",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-undertakings-continuity/agent.txt"
+    },
+    {
+      "id": "cc-recognizances-default-enforcement",
+      "kind": "block",
+      "title": "Recognizance default and enforcement",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/cc-recognizances-default-enforcement/agent.txt"
+    },
+    {
+      "id": "cc-summary-conviction-commencement",
+      "kind": "block",
+      "title": "Summary conviction commencement",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-conviction-commencement/agent.txt"
+    },
+    {
+      "id": "cc-summary-conviction-information-defects",
+      "kind": "block",
+      "title": "Summary conviction information defects",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-conviction-information-defects/agent.txt"
+    },
+    {
+      "id": "cc-summary-conviction-trials",
+      "kind": "block",
+      "title": "Summary conviction trials",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-conviction-trials/agent.txt"
+    },
+    {
+      "id": "cc-summary-conviction-adjudication",
+      "kind": "block",
+      "title": "Summary conviction adjudication",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-conviction-adjudication/agent.txt"
+    },
+    {
+      "id": "cc-summary-peace-bond-general",
+      "kind": "block",
+      "title": "Summary peace bonds and general recognizances",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-17",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-peace-bond-general/agent.txt"
+    },
+    {
+      "id": "cc-summary-peace-bond-personal-injury",
+      "kind": "block",
+      "title": "Summary personal injury and serious personal injury peace bonds",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-peace-bond-personal-injury/agent.txt"
+    },
+    {
+      "id": "cc-summary-recognizance-administration",
+      "kind": "block",
+      "title": "Summary recognizance administration",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-recognizance-administration/agent.txt"
+    },
+    {
+      "id": "cc-summary-appeal-initiation-release",
+      "kind": "block",
+      "title": "Summary appeal initiation and release",
+      "act": "Criminal Code (C-46)",
+      "writer": "IntoTheDerk",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-appeal-initiation-release/agent.txt"
+    },
+    {
+      "id": "cc-summary-appeal-transcript",
+      "kind": "block",
+      "title": "Summary appeal transcript and hearing",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-appeal-transcript/agent.txt"
+    },
+    {
+      "id": "cc-summary-appeal-law-fees",
+      "kind": "block",
+      "title": "Summary appeals on a question of law and fees",
+      "act": "Criminal Code (C-46)",
+      "writer": "richardsondx",
+      "writerFamily": null,
+      "since": "2026-12-18",
+      "briefUrl": "https://law.nshipyard.com/b/cc-summary-appeal-law-fees/agent.txt"
     },
     {
       "id": "ei-regular-benefits",
@@ -354,16 +944,6 @@
       "briefUrl": "https://law.nshipyard.com/b/eta-registration-filing/agent.txt"
     },
     {
-      "id": "eta-admin-relief-direct-penalties",
-      "kind": "block",
-      "title": "Administration: relief and direct penalties",
-      "act": "Excise Tax Act (E-15)",
-      "writer": "richardsondx",
-      "writerFamily": null,
-      "since": "2026-12-15",
-      "briefUrl": "https://law.nshipyard.com/b/eta-admin-relief-direct-penalties/agent.txt"
-    },
-    {
       "id": "eta-admin-penalty-special-regimes",
       "kind": "block",
       "title": "Administration: special penalty regimes",
@@ -382,6 +962,16 @@
       "writerFamily": null,
       "since": "2026-12-16",
       "briefUrl": "https://law.nshipyard.com/b/eta-admin-records-inspections/agent.txt"
+    },
+    {
+      "id": "eta-admin-privilege-confidentiality",
+      "kind": "block",
+      "title": "Administration: privilege and confidentiality",
+      "act": "Excise Tax Act (E-15)",
+      "writer": "djennings016",
+      "writerFamily": null,
+      "since": "2026-12-16",
+      "briefUrl": "https://law.nshipyard.com/b/eta-admin-privilege-confidentiality/agent.txt"
     },
     {
       "id": "eta-admin-objections-appeals",
@@ -404,23 +994,13 @@
       "briefUrl": "https://law.nshipyard.com/b/cc-theft-devices-misappropriation/agent.txt"
     },
     {
-      "id": "cc-false-pretences",
-      "kind": "block",
-      "title": "False pretences",
-      "act": "Criminal Code (C-46)",
-      "writer": "richardsondx",
-      "writerFamily": null,
-      "since": "2026-12-16",
-      "briefUrl": "https://law.nshipyard.com/b/cc-false-pretences/agent.txt"
-    },
-    {
       "id": "cc-forgery-documents",
       "kind": "block",
       "title": "Forgery and related document offences",
       "act": "Criminal Code (C-46)",
       "writer": "IntoTheDerk",
       "writerFamily": null,
-      "since": "2026-12-15",
+      "since": "2026-12-16",
       "briefUrl": "https://law.nshipyard.com/b/cc-forgery-documents/agent.txt"
     },
     {

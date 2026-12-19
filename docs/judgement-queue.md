@@ -11,14 +11,32 @@ queue is derived from it.
 
 ## What is on the queue
 
-- Every rules block with status done and no recorded cross-family
-  verification. The block leaves the queue the day a verification
-  from a different model family than the writer is recorded in
-  the registry.
+- Every rules block with status done and no cross-family
+  verification that clears the queue. A verification recorded with
+  `clearsJudgementQueue: false` leaves the block queued for
+  adjudication.
 - Every finding at the independent review stage, waiting for a
   reproducer (see [finding-protocol.md](finding-protocol.md),
   Gate 3). The finding leaves the queue when its determination is
   written.
+
+## Outstanding third-family adjudication
+
+`cc-sentencing-dispositions-discharge` remains queued after its
+2026-12-18 cross-family review. The review found six disputed fields:
+`CC-730-2.kind`, `CC-730-2.actor`, `CC-730-4A.conditions`,
+`CC-731.1-2.actor`, `CC-732-1B.conditions`, and
+`CC-732-2.conditions`. The first verification already checked both
+English and French; the open work is adjudicating the verdict
+disagreements, not adding French coverage. A third-family adjudicator
+must assess the disagreements before the queue can be cleared. No
+third-family determination is recorded here.
+
+Queue-record maintenance reviewer: OpenAI Codex GPT-6 Luna,
+PR maintenance reviewer, 2026-12-18. Source version for the disputed
+review: Justice Canada `laws-lois-xml` commit
+`855cdfc65207a6906c414e09a77d7f93267c5356`, Criminal Code C-46,
+English and French, pit-date 2026-07-18 and current-to 2026-07-21.
 
 Each item carries its writer as recorded in the registry, and the
 writer's model family as recorded. Where no family is recorded,
