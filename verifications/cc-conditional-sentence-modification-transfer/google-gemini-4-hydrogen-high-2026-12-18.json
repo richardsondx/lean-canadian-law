@@ -1,0 +1,556 @@
+{
+  "block": "cc-conditional-sentence-modification-transfer",
+  "act": "Criminal Code (C-46)",
+  "claimIssue": 1455,
+  "statementHash": "stmt-23e7dc39 (brief / child hash; registry notes also cite retained split stmt-eaea42af from #1451)",
+  "layer": "cross-family-judge",
+  "layerNote": "Layer 4 cross-family judge: Google Gemini (Gemini 4 Hydrogen High runner, with isolated Gemini Orchestrator Neon subagent review of borderline calls) judging an encoding whose prior verification on main records the drafter as OpenAI Codex GPT-6 family, blind to earlier runs' raw verdicts.",
+  "who": "independent cross-family lawyer agent, Google Gemini (Gemini 4 Hydrogen High; escalated borderline calls to Gemini Orchestrator Neon subagent)",
+  "date": "2026-12-18",
+  "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18 / current-to 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "packetPath": "results/cc-conditional-sentence-modification-transfer-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml + src-data/laws-lois-xml/{eng/acts,fra/lois}/I-21.xml",
+  "applicabilityPreflight": {
+    "instrument": "Criminal Code, R.S.C. 1985, c. C-46 (in-force=\"yes\", pit-date 2026-07-18, current-date 2026-07-21)",
+    "scopedSections": {
+      "742.4": {
+        "inforceStartDate": "2003-01-01",
+        "lastAmendedDate": "2003-01-01",
+        "historicalNote": "1995, c. 22, s. 6; 1999, c. 5, s. 39",
+        "applicableInterval": "[2003-01-01, 2026-07-18]",
+        "nifProvsOrRelated": "none"
+      },
+      "742.5": {
+        "inforceStartDate": "2003-01-01",
+        "lastAmendedDate": "2003-01-01",
+        "historicalNote": "1995, c. 22, s. 6; 1999, c. 5, s. 40",
+        "applicableInterval": "[2003-01-01, 2026-07-18]",
+        "nifProvsOrRelated": "none"
+      }
+    },
+    "incorporatedDependencies": [
+      "C-46 s. 742 (change, optional conditions, supervisor)",
+      "C-46 s. 742.3(2) (optional conditions of conditional sentence order)",
+      "C-46 s. 716 (court for Part XXIII)",
+      "C-46 s. 2 (Attorney General, prosecutor, offender, territorial division, court of criminal jurisdiction, superior court of criminal jurisdiction)",
+      "C-46 s. 2.3(1) (concurrent jurisdiction for Attorney General definition)",
+      "Interpretation Act (I-21, pit-date 2024-11-27, current-date 2025-07-24) ss. 26-28 (day/holiday computation), s. 35 (province includes territories), ss. 43-44 (repeal/saving)"
+    ]
+  },
+  "scope": "17 of 17 rules across C-46 ss. 742.4 and 742.5; all eight fields per rule (136 field verdicts); bilingual EN/FR pass on all 17 rules; scope completeness check of ss. 742.4-742.5.",
+  "mechanical": {
+    "blockChecker": {
+      "command": "python3 tools/rules_cc-conditional-sentence-modification-transfer.py",
+      "exit": 0,
+      "output": "C-46 cc-conditional-sentence-modification-transfer: 17 rules {'applicationGate': 4, 'definition': 1, 'duty': 5, 'permission': 2, 'power': 5}; 3 edges with 1 internal; 43 definition links; 21 prose conditions; 3 combination theorems, 9 Lean golden checks\nall bilingual deadlines, quote, override-words and section checks pass"
+    },
+    "leanSlice": {
+      "command": "\"$LEANLAWBAR_LAKE_SHIM\" env lean CaLaw/Rules/CcConditionalSentenceModificationTransfer.lean",
+      "exit": 0
+    },
+    "golden": {
+      "command": "python3 tools/check_golden.py --committed-only",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/cc-conditional-sentence-modification-transfer-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "exit": 0,
+      "output": "accounting: 17 rules, 0 unaccounted items"
+    },
+    "accountingFrNote": "Running tools/accounting.py against FR C-46.xml flags quote/T0 for CC-742.4-2-a, CC-742.4-2-b, CC-742.4-3-a, CC-742.4-3-b because quotes are in English and FR 742.4(2)-(3) paragraphs are inline; bilingual checking was performed directly against FR C-46.xml.",
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/cc-conditional-sentence-modification-transfer-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "exit": 0,
+      "output": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    },
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)"
+  },
+  "summary": {
+    "rulesJudged": 17,
+    "rulesAllOk": 6,
+    "rulesWithFindings": 11,
+    "fieldsJudged": 136,
+    "tally": {
+      "ok": 113,
+      "wrong": 2,
+      "missing": 6,
+      "contestable": 15
+    },
+    "byField": {
+      "kind": { "ok": 17, "wrong": 0, "missing": 0, "contestable": 0 },
+      "actor": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 3 },
+      "statement": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 3 },
+      "conditions": { "ok": 10, "wrong": 0, "missing": 3, "contestable": 4 },
+      "amounts": { "ok": 17, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 17, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 13, "wrong": 1, "missing": 3, "contestable": 0 },
+      "defLinks": { "ok": 11, "wrong": 1, "missing": 0, "contestable": 5 }
+    }
+  },
+  "sliceGapCalls": [
+    {
+      "whatIsMissing": "Criminal Code s. 2 definition of \"offender\" (\"a person who has been determined by a court to be guilty of an offence\") — plus bilingual mismatch in C-46 where s. 2 pairs \"offender\" with French \"contrevenant\" while ss. 742.4 and 742.5 use \"délinquant\"",
+      "whereItLives": "C-46 s. 2 (not in this block or any dependsOn slice)",
+      "whichRuleFieldsItLimits": "CC-742.4-1, CC-742.4-2-a, CC-742.4-4-NOTICE, CC-742.4-5-APPLY, CC-742.4-5-HEAR, CC-742.5-1-TRANSFER (actor / statement / conditions / defLinks)"
+    },
+    {
+      "whatIsMissing": "Criminal Code s. 2 definition of \"territorial division\" / \"circonscription territoriale\" (includes any province, county, union of counties, township, city, town, parish or other judicial division or place)",
+      "whereItLives": "C-46 s. 2 (not in this block or any dependsOn slice)",
+      "whichRuleFieldsItLimits": "CC-742.5-1-TRANSFER, CC-742.5-1.1-a (statement / conditions / defLinks)"
+    },
+    {
+      "whatIsMissing": "Interpretation Act s. 35(1) definition of \"province\" (includes Yukon, the Northwest Territories and Nunavut, interacting with C-46 s. 2 \"Attorney General\" para. (b)(i) for territorial transfers and equivalent courts)",
+      "whereItLives": "I-21 s. 35(1)",
+      "whichRuleFieldsItLimits": "CC-742.5-1.1-a, CC-742.5-2 (actor / conditions / defLinks)"
+    },
+    {
+      "whatIsMissing": "Interpretation Act ss. 26-28 calendar-day and holiday computation rules for the 7-day, 14-day, and 30-day windows (and C-46 s. 2 \"writing\" / \"écrit\" for s. 742.4(1))",
+      "whereItLives": "I-21 ss. 26-28; C-46 s. 2",
+      "whichRuleFieldsItLimits": "CC-742.4-1, CC-742.4-2-a, CC-742.4-2-b, CC-742.4-2-HEAR, CC-742.4-4-EFFECT, CC-742.4-5-HEAR (amounts / conditions)"
+    },
+    {
+      "whatIsMissing": "C-46 s. 716(a)-(c) underlying s. 2 definitions (superior court of criminal jurisdiction, court of criminal jurisdiction, justice, provincial court judge) already marked as a gap in CC-716-COURT, affecting the hypothetical jurisdiction and equivalent-jurisdiction court tests",
+      "whereItLives": "C-46 s. 2",
+      "whichRuleFieldsItLimits": "CC-742.5-1-TRANSFER, CC-742.5-2 (actor / conditions)"
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-742.5-1.1",
+      "question": "When BOTH triggers in s. 742.5(1.1) apply (an interprovincial transfer of a conditional sentence order arising from proceedings instituted by or on behalf of the Attorney General of Canada), must the court obtain both consents or is either consent sufficient?",
+      "readingA": "Cumulative consents required when both conditions hold: French uses a colon and repeats the restrictive particle without \"ou\" (\"L’ordonnance ne peut être transférée : a) qu’avec le consentement du procureur général de la province..., si les deux circonscriptions territoriales ne sont pas situées dans la même province; b) qu’avec le consentement du procureur général du Canada, si les procédures... ont été engagées par celui-ci ou en son nom\"), meaning each condition independently bars transfer without that Attorney General's consent.",
+      "readingB": "Disjunctive / alternative consent sufficient: English joins paragraphs (a) and (b) with \"or\" (\"The transfer may be granted only with (a) the consent of the Attorney General of the province..., if the two territorial divisions are not in the same province; or (b) the consent of the Attorney General of Canada, if the proceedings... were instituted by or on behalf of the Attorney General of Canada\"), which literally permits transfer with either (a) or (b) when both triggers hold.",
+      "whatTurnsOnIt": "Whether an interprovincial transfer of a federally prosecuted conditional sentence order (e.g., CDSA offence prosecuted by the AG of Canada transferred to another province) requires dual AG consents or only one. CC-742.5-1.1 prudently reserves dual-trigger cases, whereas standalone CC-742.5-1.1-a and CC-742.5-1.1-b omit the reservation."
+    },
+    {
+      "rule": "CC-742.4-4-EFFECT",
+      "question": "How does s. 742.4(4) operate when (i) no party requests a hearing within 7 days, (ii) the court orders a hearing of its own initiative under s. 742.4(2)(b), or (iii) fewer than 14 days have elapsed?",
+      "readingA": "English text governs via R. v. Daoust Step 1/2 reconciliation: \"Where no request or order for a hearing is made within the time period stipulated in subsection (2), the proposed change takes effect fourteen days after the receipt by the court of the notification\" — a timely judicial own-initiative order under s. 742.4(2)(b) prevents default effect, and the change takes effect on day 14 (not earlier).",
+      "readingB": "Literal French wording: \"Dans le cas où la demande d’audience n’est pas présentée dans le délai prévu au paragraphe (2), les modifications proposées prennent effet dans les quatorze jours suivant la réception par le tribunal\" — names only absence of a hearing request (omitting an own-initiative court order) and uses \"dans les quatorze jours\" (within 14 days rather than on day 14).",
+      "whatTurnsOnIt": "Whether a court's own-initiative hearing order under s. 742.4(2)(b) blocks automatic taking effect, and whether a proposed modification can take effect before day 14 (affecting breach liability under s. 742.6). Both divergences are strongly resolvable to the English reading under R. v. Daoust Step 2 harmony with s. 742.4(2)(b), and CC-742.4-4-EFFECT records the reservation."
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-742.4-1",
+      "provision": "742.4(1)",
+      "bilingualPass": "Versions differ slightly in the opinion standard (EN \"makes a change to the optional conditions desirable\" vs FR \"justifie la modification des conditions facultatives\"); rule encodes EN and explicitly notes and reserves FR in conditions[0].",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty verb \"shall give written notification\" (FR \"notifie par écrit\") establishes a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches \"an offender’s supervisor\" (FR \"L’agent de surveillance\")." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the duty to \"give written notification of the proposed change, and the reasons for it, to the offender, to the prosecutor and to the court\" (FR \"notifie par écrit les modifications proposées et les motifs à leur appui au délinquant, au poursuivant et au tribunal\")." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"Where an offender’s supervisor is of the opinion that a change in circumstances makes a change to the optional conditions desirable\" and explicitly notes and reserves FR \"estime que l’évolution des circonstances justifie la modification\"." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts appear in s. 742.4(1)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; s. 742.4(1) contains no override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links all five available encoded terms used in the text: court (CC-716-COURT), change (CC-742-CHANGE), optional conditions (CC-742-OPTIONAL-CONDITIONS), supervisor (CC-742-SUPERVISOR), and prosecutor (CC-2-PROSECUTOR). Unencoded s. 2 offender/writing recorded in sliceGapCalls." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of \"offender\" (FR \"contrevenant\" in s. 2 vs \"délinquant\" in s. 742.4(1)) and \"writing\" / \"par écrit\"",
+          "whereItLives": "C-46 s. 2",
+          "whichRuleFieldsItLimits": "actor, statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-2-a",
+      "provision": "742.4(2)(a)",
+      "bilingualPass": "EN specifies \"Within seven days after receiving a notification referred to in subsection (1)\" whereas FR writes \"Dans les sept jours suivant la notification\" without \"la réception de\" (unlike FR's second clause \"suivant la réception de la notification par le tribunal\").",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive \"may request the court to hold a hearing\" (FR \"peuvent demander au tribunal\") is properly kind permission." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the offender or the prosecutor\" (FR \"le délinquant ou le poursuivant\")." },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the permission to request a hearing within seven days after receiving the s. 742.4(1) notification." },
+        "conditions": { "verdict": "contestable", "reason": "Anchor: EN \"Within seven days after receiving a notification referred to in subsection (1)\" / FR \"Dans les sept jours suivant la notification\". conditions[0] records only receipt (\"The requesting party receives the subsection 742.4(1) notification.\"), omitting both the seven-day temporal limit from conditions (left in statement and amounts) and the FR \"suivant la notification\" wording difference." },
+        "amounts": { "verdict": "ok", "reason": "Accurately records (\"request after receipt, days\", 7, 1) matching \"Within seven days\" / \"Dans les sept jours\"." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; s. 742.4(2)(a) contains no override or deeming phrases." },
+        "defLinks": { "verdict": "contestable", "reason": "Anchor: EN \"consider the proposed change\" / FR \"étudier les modifications proposées\". Links CC-742-OPTIONAL-CONDITIONS even though \"optional conditions\" / \"conditions facultatives\" does not appear verbatim in s. 742.4(2); it is only reachable transitively through CC-742-CHANGE (Pattern 19 borderline)." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 \"offender\" and I-21 ss. 26-27 time-limit calculation rules",
+          "whereItLives": "C-46 s. 2; I-21 ss. 26-27",
+          "whichRuleFieldsItLimits": "actor, conditions, amounts, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-2-b",
+      "provision": "742.4(2)(b)",
+      "bilingualPass": "Same EN \"Within seven days after receiving a notification\" vs FR \"Dans les sept jours suivant la notification\" divergence as CC-742.4-2-a; court power matches FR \"le tribunal peut d’office ordonner\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"the court may, of its own initiative, order that a hearing be held\" (FR \"le tribunal peut d’office ordonner la tenue d’une audience\") is a judicial power." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the court\" (FR \"le tribunal\")." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the court's own-initiative power to order a hearing within seven days after receiving the s. 742.4(1) notice." },
+        "conditions": { "verdict": "contestable", "reason": "Anchor: EN \"Within seven days after receiving a notification referred to in subsection (1)\" / FR \"Dans les sept jours suivant la notification\". conditions[0] states only \"The court receives the subsection 742.4(1) notification.\", omitting the seven-day deadline window from conditions and omitting the FR \"suivant la notification\" nuance." },
+        "amounts": { "verdict": "ok", "reason": "Accurately records (\"court order after receipt, days\", 7, 1) matching \"Within seven days\" / \"Dans les sept jours\"." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; s. 742.4(2)(b) contains no override or deeming phrases." },
+        "defLinks": { "verdict": "contestable", "reason": "Anchor: EN \"consider the proposed change\" / FR \"étudier les modifications proposées\". Links CC-742-OPTIONAL-CONDITIONS transitively via CC-742-CHANGE without \"optional conditions\" appearing verbatim in s. 742.4(2) (Pattern 19 borderline)." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "I-21 ss. 26-27 time-limit calculation rules",
+          "whereItLives": "I-21 ss. 26-27",
+          "whichRuleFieldsItLimits": "conditions, amounts"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-2-HEAR",
+      "provision": "742.4(2)",
+      "bilingualPass": "EN \"a hearing so requested or ordered shall be held within thirty days after the receipt by the court of the notification\" agrees with FR \"l’audience a lieu dans les trente jours suivant la réception de la notification par le tribunal\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory \"shall be held\" (FR mandatory present indicative \"a lieu\") imposes a duty." },
+        "actor": { "verdict": "ok", "reason": "Although the clause is passive in EN/FR, s. 742.4(2)-(3) confirms the court holds the hearing." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the duty to hold the requested or ordered hearing within 30 days after court receipt of the s. 742.4(1) notice." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"a hearing so requested or ordered\" via \"A hearing is requested or ordered under subsection 742.4(2).\"." },
+        "amounts": { "verdict": "ok", "reason": "Accurately records (\"hearing after court receipt, days\", 30, 1) matching \"thirty days\" / \"trente jours\"." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; no override or deeming phrases." },
+        "defLinks": { "verdict": "contestable", "reason": "Anchor: EN \"a hearing so requested or ordered\" / FR \"l’audience a lieu\". Links CC-742-OPTIONAL-CONDITIONS transitively via the proposed change in s. 742.4(2)(a)-(b), though \"optional conditions\" does not appear verbatim in s. 742.4(2) (Pattern 19 borderline)." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "I-21 ss. 26-27 time-limit calculation rules",
+          "whereItLives": "I-21 ss. 26-27",
+          "whichRuleFieldsItLimits": "amounts"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-3-a",
+      "provision": "742.4(3)(a)",
+      "bilingualPass": "EN \"At a hearing held pursuant to subsection (2), the court (a) shall approve or refuse to approve the proposed change\" agrees in substance with FR \"À l’audience, le tribunal rejette ou approuve les modifications proposées\" (FR's broader \"À l’audience\" naturally covers s. 742.4(5) hearings too).",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory \"shall approve or refuse to approve\" (FR \"rejette ou approuve\") imposes a duty to decide." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the court\" (FR \"le tribunal\")." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the court's duty to approve or refuse the proposed change at a s. 742.4(2) hearing or as adapted under s. 742.4(5)." },
+        "conditions": { "verdict": "ok", "reason": "Accurately captures the hearing trigger under s. 742.4(2) and the adaptation under s. 742.4(5)." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in s. 742.4(3)(a)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; no override or deeming phrases." },
+        "defLinks": { "verdict": "contestable", "reason": "Anchor: EN \"shall approve or refuse to approve the proposed change\" / FR \"rejette ou approuve les modifications proposées\". Links CC-742-OPTIONAL-CONDITIONS even though \"optional conditions\" appears only in sibling paragraph (3)(b) and not verbatim in (3)(a) (Pattern 19 borderline)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-3-b",
+      "provision": "742.4(3)(b)",
+      "bilingualPass": "EN \"may make any other change to the optional conditions that the court deems appropriate\" agrees with FR \"peut apporter aux conditions facultatives toute autre modification qu’il estime indiquée\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may make any other change\" (FR \"peut apporter ... toute autre modification\") grants a discretionary judicial power." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the court\" (FR \"le tribunal\")." },
+        "statement": { "verdict": "ok", "reason": "Preserves both the power and the discretionary standard \"that the court deems appropriate\" (\"the court considers appropriate\")." },
+        "conditions": { "verdict": "ok", "reason": "Accurately captures the hearing prerequisite under s. 742.4(2) / s. 742.4(5); \"that the court deems appropriate\" is a discretionary power scope qualifier preserved in statement and quote (Pattern 84)." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in s. 742.4(3)(b)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; no override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "All three linked terms (CC-742-CHANGE, CC-742-OPTIONAL-CONDITIONS, CC-716-COURT) appear directly in s. 742.4(3)(b)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-4-EFFECT",
+      "provision": "742.4(4)",
+      "bilingualPass": "Two genuine bilingual divergences: (1) EN \"Where no request or order for a hearing is made\" vs FR \"Dans le cas où la demande d’audience n’est pas présentée\" (omits own-initiative order); (2) EN \"fourteen days after the receipt by the court\" vs FR \"dans les quatorze jours suivant la réception par le tribunal\" (within 14 days vs day 14). Statement encodes EN and explicitly reserves both divergences.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Self-executing effective-date rule (\"the proposed change takes effect fourteen days after...\") fits the rule-shape.md convention using definition with actor \"the Act\" (Marked gaps #3)." },
+        "actor": { "verdict": "ok", "reason": "Uses \"the Act\" for an operation-of-law effective-date norm per rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the English day-14 default effective date and explicitly identifies and reserves both French divergences (\"dans les quatorze jours\" and omission of court-ordered hearing)." },
+        "conditions": { "verdict": "contestable", "reason": "Anchor: EN \"Where no request or order for a hearing is made within the time period stipulated in subsection (2)\" / FR \"Dans le cas où la demande d’audience n’est pas présentée dans le délai prévu au paragraphe (2)\". conditions[0] flags \"under the English text\" without explicitly recording the narrower FR \"absence of a request\" wording in conditions itself (Pattern 74)." },
+        "amounts": { "verdict": "ok", "reason": "Accurately records (\"default change after court receipt, days\", 14, 1) matching \"fourteen days\" / \"quatorze jours\"." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only timing rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; s. 742.4(4) contains no override or deeming phrases." },
+        "defLinks": { "verdict": "contestable", "reason": "Anchor: EN \"the proposed change takes effect\" / FR \"les modifications proposées prennent effet\". Links CC-742-OPTIONAL-CONDITIONS transitively via CC-742-CHANGE without \"optional conditions\" appearing verbatim in s. 742.4(4) (Pattern 19 borderline)." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "I-21 ss. 26-27 time-limit calculation rules",
+          "whereItLives": "I-21 ss. 26-27",
+          "whichRuleFieldsItLimits": "amounts, statement"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does a timely own-initiative court order under s. 742.4(2)(b) prevent automatic effect under s. 742.4(4), and can the change take effect before day 14 under FR \"dans les quatorze jours\"?",
+          "readingA": "EN \"Where no request or order for a hearing is made ... takes effect fourteen days after the receipt by the court\"",
+          "readingB": "FR \"Dans le cas où la demande d’audience n’est pas présentée ... prennent effet dans les quatorze jours suivant la réception par le tribunal\"",
+          "whatTurnsOnIt": "Validity of court-initiated hearings without a party request and exact effective date for breach liability under s. 742.6."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-4-NOTICE",
+      "provision": "742.4(4)",
+      "bilingualPass": "EN \"and the supervisor shall so notify the offender and file proof of that notification with the court\" agrees with FR \"l’agent de surveillance avise alors le délinquant et dépose la preuve de la notification au tribunal\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory \"shall so notify ... and file proof\" imposes a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the supervisor\" (FR \"l’agent de surveillance\") for the offender." },
+        "statement": { "verdict": "ok", "reason": "Accurately states both parts of the duty: notify the offender of the effective change and file proof with the court." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"so notify\" / \"avise alors\" via \"The proposed change takes effect under subsection 742.4(4).\"." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in clause 2 of s. 742.4(4)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; no override or deeming phrases." },
+        "defLinks": { "verdict": "wrong", "reason": "Anchor: EN \"and the supervisor shall so notify the offender and file proof of that notification with the court\" / FR \"l’agent de surveillance avise alors le délinquant et dépose la preuve de la notification au tribunal\". Links CC-742-OPTIONAL-CONDITIONS even though \"optional conditions\" appears nowhere in s. 742.4(4) EN or FR or in this rule's statement or conditions (Pattern 19 surplus link)." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of \"offender\" (FR \"contrevenant\" vs \"délinquant\")",
+          "whereItLives": "C-46 s. 2",
+          "whichRuleFieldsItLimits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-5-APPLY",
+      "provision": "742.4(5)",
+      "bilingualPass": "EN \"Subsections (1) and (3) apply, with such modifications as the circumstances require, in respect of a change proposed by the offender or the prosecutor to the optional conditions\" agrees with FR \"Les paragraphes (1) et (3) s’appliquent, avec les adaptations nécessaires, aux propositions de modification des conditions facultatives effectuées par le délinquant ou le poursuivant\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Provision extends and adapts ss. 742.4(1) and (3) to offender/prosecutor proposals, fitting applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Uses \"the Act\" for an applicationGate extending statutory subsections." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the mutatis mutandis application of ss. (1) and (3) to offender or prosecutor proposals." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"in respect of a change proposed by the offender or the prosecutor to the optional conditions\"." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; the 30-day hearing limit sits on sibling rule CC-742.4-5-HEAR." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only application gate." },
+        "overrides": { "verdict": "missing", "reason": "Anchor: EN \"Subsections (1) and (3) apply, with such modifications as the circumstances require\" / FR \"Les paragraphes (1) et (3) s’appliquent, avec les adaptations nécessaires\". Carries overrides = [] despite ss. 742.4(1) (CC-742.4-1), 742.4(3)(a) (CC-742.4-3-a), and 742.4(3)(b) (CC-742.4-3-b) being encoded in this slice; requires subjectTo edges (targetEncoded: true) to those three targets under Patterns 36 and 101." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-742-CHANGE, CC-742-OPTIONAL-CONDITIONS, and CC-2-PROSECUTOR, matching the terms in clause 1 (supervisor and court operate through the gated rules (1) and (3))." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of \"offender\" (FR \"contrevenant\" vs \"délinquant\")",
+          "whereItLives": "C-46 s. 2",
+          "whichRuleFieldsItLimits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-5-HEAR",
+      "provision": "742.4(5)",
+      "bilingualPass": "EN \"and in all such cases a hearing must be held, and must be held within thirty days after the receipt by the court of the notification referred to in subsection (1)\" agrees with FR \"l’audience est alors obligatoire et est tenue dans les trente jours suivant la réception par le tribunal de la notification prévue au paragraphe (1)\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"a hearing must be held\" (FR \"l’audience est alors obligatoire et est tenue\") imposes a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the court\" (FR \"le tribunal\")." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the mandatory hearing and 30-day deadline from court receipt of the adapted s. 742.4(1) notice." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"in all such cases\" (proposals by the offender or prosecutor to change optional conditions)." },
+        "amounts": { "verdict": "ok", "reason": "Accurately records (\"mandatory hearing after court receipt, days\", 30, 1) matching \"thirty days\" / \"trente jours\"." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; clause 2 states a mandatory duty with no override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT, CC-742-CHANGE, CC-742-OPTIONAL-CONDITIONS, and CC-2-PROSECUTOR, all active in s. 742.4(5)." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 \"offender\" and I-21 ss. 26-27 time-limit calculation rules",
+          "whereItLives": "C-46 s. 2; I-21 ss. 26-27",
+          "whichRuleFieldsItLimits": "conditions, amounts, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.4-6",
+      "provision": "742.4(6)",
+      "bilingualPass": "EN \"All the functions of the court under this section may be exercised in chambers\" vs FR \"Les attributions conférées au tribunal par le présent article peuvent être exercées par le juge en chambre\" (FR specifies \"par le juge\"); statement explicitly records the FR wording.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may be exercised in chambers\" (FR \"peuvent être exercées\") grants procedural permission." },
+        "actor": { "verdict": "ok", "reason": "Matches EN \"the court\" while statement expressly notes FR \"by the judge in chambers\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the chambers permission and records the FR \"judge in chambers\" difference." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"All the functions of the court under this section\"." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in s. 742.4(6)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only procedural rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; no override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT, the sole defined term in s. 742.4(6)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.5-1-TRANSFER",
+      "provision": "742.5(1)",
+      "bilingualPass": "Versions agree on the transfer power and hypothetical jurisdiction test; minor article difference EN \"on the application of a supervisor\" vs FR \"à la demande de l’agent de surveillance\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"the court that made the order may, subject to subsection (1.1), transfer the order\" grants a judicial power." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the court that made the order\" (FR \"le tribunal qui a rendu l’ordonnance\")." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures transfer to the receiving court, subjection to s. 742.5(1.1), and the hypothetical trial-and-conviction jurisdiction test given mode of trial." },
+        "conditions": { "verdict": "contestable", "reason": "Anchor: EN \"that would, having regard to the mode of trial of the offender, have had jurisdiction to make the order in that other territorial division if the offender had been tried and convicted there of the offence in respect of which the order was made\". conditions[2] compresses this to \"The receiving court meets the statutory hypothetical jurisdiction test.\", omitting the mode-of-trial, same-offence, and other-territorial-division criteria from conditions (though present in statement)." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in s. 742.5(1)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only jurisdictional rule." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo edge targeting encoded \"742.5(1.1)\" with verbatim words \"subject to subsection (1.1)\" (FR \"sous réserve du paragraphe (1.1)\")." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-742-SUPERVISOR and CC-716-COURT. Unencoded s. 2 \"offender\" and \"territorial division\" are recorded in sliceGapCalls." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definitions of \"offender\" and \"territorial division\" and s. 716 underlying s. 2 court definitions",
+          "whereItLives": "C-46 s. 2",
+          "whichRuleFieldsItLimits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.5-1-ENFORCE",
+      "provision": "742.5(1)",
+      "bilingualPass": "EN \"the order may thereafter be dealt with and enforced by the court to which it is so transferred in all respects as if that court had made the order\" agrees with FR \"le tribunal auquel l’ordonnance a été transférée peut, dès lors, statuer sur l’ordonnance et l’appliquer à tous égards comme s’il l’avait rendue\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may thereafter be dealt with and enforced\" (FR \"peut, dès lors, statuer ... et l’appliquer\") confers a power on the receiving court." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the court to which it is so transferred\" (FR \"le tribunal auquel l’ordonnance a été transférée\")." },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the receiving court's power to deal with and enforce the transferred order as if it had made it." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"thereafter\" / \"to which it is so transferred\" via \"The order was transferred to the court under subsection 742.5(1).\"." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in clause 2 of s. 742.5(1)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only power rule." },
+        "overrides": { "verdict": "ok", "reason": "Properly carries a deeming edge (targetEncoded: false) quoting \"as if that court had made the order\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT, the operative defined term in clause 2." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.5-1.1",
+      "provision": "742.5(1.1)",
+      "bilingualPass": "Material bilingual divergence: EN joins (a) and (b) with \"or\" (\"The transfer may be granted only with (a) ..., if ...; or (b) ..., if ...\"), whereas FR uses a colon and repeated restrictive \"qu’avec\" without \"ou\" (\"L’ordonnance ne peut être transférée : a) qu’avec ...; b) qu’avec ...\").",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Restrictive consent prerequisite governing when a s. 742.5(1) transfer may be granted fits applicationGate." },
+        "actor": { "verdict": "contestable", "reason": "Anchor: EN \"The transfer may be granted only with\" / FR \"L’ordonnance ne peut être transférée\". Assigning \"the court that made the order\" narrows out a substitute court acting under s. 742.5(2) when the issuing court is unable to act." },
+        "statement": { "verdict": "contestable", "reason": "Anchor: EN \"The transfer may be granted only with (a) ..., if ...; or (b) ..., if ...\". Accurately captures and reserves the EN \"or\" vs FR repeated \"qu’avec\" divergence, but \"Grant transfer only with the consent required by the applicable paragraph\" leaves unstated that neither paragraph applies (no AG consent required) for an intra-provincial transfer of a provincially prosecuted order." },
+        "conditions": { "verdict": "missing", "reason": "Anchor: EN \"The transfer may be granted only with (a) the consent of the Attorney General of the province ... if the two territorial divisions are not in the same province; or (b) the consent of the Attorney General of Canada, if the proceedings ... were instituted by or on behalf of the Attorney General of Canada\". conditions carries only background context (\"The original court is considering transfer under subsection 742.5(1).\"), omitting both the (a)/(b) triggers and the consent prerequisite(s) (Patterns 31 and 32)." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in s. 742.5(1.1)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only gate." },
+        "overrides": { "verdict": "wrong", "reason": "Anchor: rule overrides[0] target = \"the original court’s transfer power under subsection 742.5(1)\" (targetEncoded: false) despite \"742.5(1)\" being encoded in this slice (CC-742.5-1-TRANSFER). Under docs/rule-shape.md, target must be the encoded provision designation \"742.5(1)\" (targetEncoded: true), with disambiguation in note. (The choice of exception vs subjectTo is noted as a rule-shape.md/Pattern 75 vs Pattern 44 tension.)" },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG (active via marginal note \"Attorney General’s consent\" and paragraphs (a)-(b))." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 \"territorial division\" and I-21 s. 35(1) \"province\" (relevant to paragraphs (a)-(b) under s. 742.5(1.1))",
+          "whereItLives": "C-46 s. 2; I-21 s. 35(1)",
+          "whichRuleFieldsItLimits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "In a dual-trigger case (interprovincial transfer of a conditional sentence order from proceedings instituted by or on behalf of the Attorney General of Canada), are both consents required or only one?",
+          "readingA": "FR \"L’ordonnance ne peut être transférée : a) qu’avec le consentement du procureur général de la province où elle a été rendue, si les deux circonscriptions territoriales ne sont pas situées dans la même province; b) qu’avec le consentement du procureur général du Canada, si les procédures à l’origine de l’ordonnance ont été engagées par celui-ci ou en son nom\"",
+          "readingB": "EN \"The transfer may be granted only with (a) the consent of the Attorney General of the province in which the conditional sentence order was made, if the two territorial divisions are not in the same province; or (b) the consent of the Attorney General of Canada, if the proceedings that led to the issuance of the conditional sentence order were instituted by or on behalf of the Attorney General of Canada\"",
+          "whatTurnsOnIt": "Whether both provincial AG and AG of Canada consents are required on an interprovincial transfer of a federally prosecuted conditional sentence order."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.5-1.1-a",
+      "provision": "742.5(1.1)(a)",
+      "bilingualPass": "EN \"the consent of the Attorney General of the province in which the conditional sentence order was made, if the two territorial divisions are not in the same province; or\" vs FR \"qu’avec le consentement du procureur général de la province où elle a été rendue, si les deux circonscriptions territoriales ne sont pas situées dans la même province;\" (FR omits \"or\").",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Restrictive interprovincial transfer consent gate fits applicationGate." },
+        "actor": { "verdict": "contestable", "reason": "Anchor: EN \"The transfer may be granted only with\" / FR \"L’ordonnance ne peut être transférée\". \"the court that made the order\" excludes a s. 742.5(2) substitute court exercising the transfer power." },
+        "statement": { "verdict": "contestable", "reason": "Anchor: EN \"; or (b) the consent of the Attorney General of Canada\" / FR \"a) qu’avec ... b) qu’avec ...\". Standalone statement (\"The provincial route requires consent...\") omits the EN \"or\" / dual-trigger reservation recorded on CC-742.5-1.1, silently adopting the cumulative FR reading when (b) also triggers." },
+        "conditions": { "verdict": "missing", "reason": "Anchor: EN \"The transfer may be granted only with (a) the consent of the Attorney General of the province in which the conditional sentence order was made, if the two territorial divisions are not in the same province\". conditions has only \"The two territorial divisions are not in the same province.\", omitting both the chapeau transfer context (s. 742.5(1)) and the provincial AG consent prerequisite itself (Patterns 28, 31, 65)." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in s. 742.5(1.1)(a)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only gate." },
+        "overrides": { "verdict": "missing", "reason": "Anchor: EN chapeau \"The transfer may be granted only with\" / FR \"a) qu’avec le consentement\". Carries overrides = [], omitting the exception edge to encoded \"742.5(1)\" inherited from the s. 742.5(1.1) chapeau (Patterns 36 and 48)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG for \"Attorney General of the province\"." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 \"territorial division\" and I-21 s. 35(1) \"province\"",
+          "whereItLives": "C-46 s. 2; I-21 s. 35(1)",
+          "whichRuleFieldsItLimits": "statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.5-1.1-b",
+      "provision": "742.5(1.1)(b)",
+      "bilingualPass": "EN \"or (b) the consent of the Attorney General of Canada, if the proceedings that led to the issuance of the conditional sentence order were instituted by or on behalf of the Attorney General of Canada\" vs FR \"b) qu’avec le consentement du procureur général du Canada, si les procédures à l’origine de l’ordonnance ont été engagées par celui-ci ou en son nom\" (FR omits \"or\").",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Restrictive federal-prosecution consent gate fits applicationGate." },
+        "actor": { "verdict": "contestable", "reason": "Anchor: EN \"The transfer may be granted only with\" / FR \"L’ordonnance ne peut être transférée\". \"the court that made the order\" excludes a s. 742.5(2) substitute court exercising the transfer power." },
+        "statement": { "verdict": "contestable", "reason": "Anchor: EN \"; or (b) the consent of the Attorney General of Canada\" / FR \"a) qu’avec ... b) qu’avec ...\". Standalone statement (\"The federal route requires consent...\") omits the EN \"or\" / dual-trigger reservation recorded on CC-742.5-1.1." },
+        "conditions": { "verdict": "missing", "reason": "Anchor: EN \"The transfer may be granted only with ... (b) the consent of the Attorney General of Canada, if the proceedings that led to the issuance of the conditional sentence order were instituted by or on behalf of the Attorney General of Canada\". conditions has only \"The proceedings leading to the order were instituted by or on behalf of the Attorney General of Canada.\", omitting the chapeau transfer context (s. 742.5(1)) and the AG of Canada consent prerequisite itself (Patterns 28, 31, 65)." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in s. 742.5(1.1)(b)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only gate." },
+        "overrides": { "verdict": "missing", "reason": "Anchor: EN chapeau \"The transfer may be granted only with\" / FR \"b) qu’avec le consentement\". Carries overrides = [], omitting the exception edge to encoded \"742.5(1)\" inherited from the s. 742.5(1.1) chapeau (Patterns 36 and 48)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG for \"Attorney General of Canada\"." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.5-2",
+      "provision": "742.5(2)",
+      "bilingualPass": "EN \"Where a court that has made a conditional sentence order or to which a conditional sentence order has been transferred pursuant to subsection (1) is for any reason unable to act, the powers of that court in relation to the conditional sentence order may be exercised by any other court that has equivalent jurisdiction in the same province\" agrees with FR \"Lorsque le tribunal qui a rendu une ordonnance de sursis ou à qui une ordonnance de sursis a été transférée en application du paragraphe (1) est pour quelque raison dans l’incapacité d’agir, les pouvoirs de ce tribunal concernant cette ordonnance peuvent être exercés par tout autre tribunal ayant une juridiction équivalente dans la même province\".",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may be exercised by any other court\" (FR \"peuvent être exercés par tout autre tribunal\") grants substitute judicial power." },
+        "actor": { "verdict": "ok", "reason": "Matches \"any other court that has equivalent jurisdiction in the same province\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the substitute court's power to exercise the issuing or transferee court's powers when that court is unable to act for any reason." },
+        "conditions": { "verdict": "ok", "reason": "All three statutory conditions (issuing/transferee court, inability to act for any reason, equivalent jurisdiction in the same province) are explicitly stated." },
+        "amounts": { "verdict": "ok", "reason": "Empty list; no numeric amounts in s. 742.5(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; prose-only power rule." },
+        "overrides": { "verdict": "ok", "reason": "Empty list; s. 742.5(2) confers substitute authority without overriding s. 742.5(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT. Unencoded I-21 s. 35(1) \"province\" and s. 2 court sub-definitions recorded in sliceGapCalls." }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "I-21 s. 35(1) definition of \"province\" and C-46 s. 2 underlying court definitions",
+          "whereItLives": "I-21 s. 35(1); C-46 s. 2",
+          "whichRuleFieldsItLimits": "actor, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}
