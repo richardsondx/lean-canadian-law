@@ -965,7 +965,31 @@ reading must resolve every anaphoric shorthand (`"so"`,
 `"otherwise"`, `"the contrary"`) against each limb's `and`/`or`
 (`et`/`ou`) connective in both English and French statutory texts.
 
-### 52. Encoded subsections omitted from a ranged override
+### 52. A relationship or status test attached to the wrong party
+
+When a statutory provision distinguishes two separate actors—such as
+a performer and a payee, or a recipient and a beneficiary—a prose
+paraphrase collapses them and attaches a non-arm's-length or status
+test (and its timing anchor) to the wrong party. Instance: Income
+Tax Act s. 127(9) `"qualified expenditure"` paragraph `(f)`
+(`ITA-127-9-QE`, Finding #376, fixed in PR #386). The statute
+excludes an expenditure for SR&ED `"performed by another person or
+partnership at a time when the taxpayer and the person or partnership
+to which the expenditure is paid or payable do not deal with each
+other at arm’s length"`, testing arm's-length status at performance
+time between the taxpayer and the payee (`"à qui la dépense est
+payée ou payable"`), not the performer; the encoding collapsed the
+clause into `"performed by another person or partnership with which
+the taxpayer does not deal at arm's length"`, reaching the wrong
+result whenever payee and performer differ. Check: no complete
+mechanical form; quote and accounting checks pass because the
+party-binding error sits inside prose. Second-reading checks trace
+every named counterparty (`"another person or partnership"` vs.
+`"the person or partnership to which the expenditure is paid or
+payable"`) and temporal anchor (`"at a time when"` / `"à un moment
+où"`) individually in both English and French texts.
+
+### 53. Encoded subsections omitted from a ranged override
 
 An override naming a statutory range was linked only to headline
 provisions, omitting encoded safe-harbour subsections within that range.
