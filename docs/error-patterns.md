@@ -1286,6 +1286,43 @@ compare each operative phrase in both official-language texts; preserve shared
 meaning in the rule and explicitly record any additional or absent limb in the
 statement and affected edge note. No complete mechanical form.
 
+### 80. An application gate omits edges to provisions inside its scope
+
+A provision that extends the application of rules to a named schedule,
+Part, or class is encoded with no `subjectTo` edges to the affected
+provisions that are present in the rule slice. The gate's statement may
+describe the extension correctly, while the rule graph still leaves its
+targets disconnected. Instance: Excise Tax Act s. 123(4),
+`ETA-123-4-SCHEDULES` in `eta-charging-place-of-supply` (Finding #745,
+fixed in PR #752), whose empty `overrides` omitted the 35 encoded
+Schedule VIII and IX provisions covered by “Schedules V to X.” Check:
+for each `applicationGate`, compare the statutory scope with encoded
+provisions in that scope, and require `subjectTo` edges to each in-slice
+target. Verify the target inventory and edge words against the official
+text. This differs from Pattern 18's missing edges for replacement or
+displacement.
+
+### 81. A prior-period prohibition loses its extent and exception gates
+
+A prohibition rule captures an exception but omits the main trigger's
+prior-period condition or its extent limit, or broadens a nested timing
+exception at an equality boundary. Instance: Excise Tax Act s. 225.1(4),
+`ITC-225.1-4` in `eta-input-tax-credits` (Finding #744, fixed in PR #752):
+the conditions omitted the prior-period claim extent and the paragraph
+(b) claiming/non-disallowance precondition, and changed “less than three
+months” to “within 3 months.” Check each operative clause and exception
+against the rule conditions, including whether the statutory comparison
+is strict or inclusive.
+
+### 82. A direct prohibition is mislabeled as an application gate
+
+A rule that directly bars an actor from acting before a stated time is
+encoded as an `applicationGate`, obscuring the regulated actor and the
+norm. Instance: Bankruptcy and Insolvency Act s. 172.1(1),
+`BIA-172.1-1` in `bia-discharge` (Finding #746, fixed in PR #752), whose
+hearing-timing prohibition was labeled as an Act-level gate rather than
+a prohibition by the court. Check whether the provision governs when a
+rule applies or directly prohibits conduct by an identified actor.
 ### 77. Temporal scope and valuation time omitted from an attribution rule
 
 A rule attributes income or loss under a statutory ratio but omits both
