@@ -1,0 +1,168 @@
+cc-fraud-sentencing-orders corrective check outputs
+Recorded 2026-12-18 18:09 CST on the corrective working tree of branch encode/cc-fraud-sentencing-orders-chorlacher (parent commit 9bf989f6e).
+
+$ python3 tools/rules_cc-fraud-sentencing-orders.py
+cc-fraud-sentencing-orders: 23 rules ({'definition': 1, 'duty': 9, 'penalty': 5, 'power': 4, 'prohibition': 1, 'saving': 3}); 5 override edges (0 resolved inside the block, 5 marked unencoded); 23 definition links across 8 defined terms; 0 formulas; 5 combinations; 13 golden cases; 49 prose conditions
+all bilingual provision, repeal, quote, override-words and section checks pass
+source sha256 eng/acts/C-46.xml: acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518
+source sha256 fra/lois/C-46.xml: b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679
+source sha256 annual-statutes-lois-annuelles/en/2015/2015-c13_E.xml: 34037195e61043102bbb3120560914e2b2e5566b8834a0baa82f99351df1afeb
+source sha256 annual-statutes-lois-annuelles/fr/2015/2015-c13_F.XML: 281b3476d9817598a58a3b401ff57ddb4c4c4de8d9c38ed45cb54a30651429cd
+mechanical French structure check (label sequence EN == FR): s. 379 (1 labels) match, s. 380 (8 labels) match, s. 380.1 (12 labels) match, s. 380.2 (7 labels) match, s. 380.3 (1 labels) match, s. 380.4 (1 labels) match, s. 381 (3 labels) match
+operative saving words S.C. 2015, c. 13, ss. 11, 38, 39 found in EN and FR annual-statute XML; both saving records anchored in those words
+the mechanical French structure check is not a substantive bilingual reread
+exit=0
+
+$ LEAN_NUM_THREADS=1 lake build +CaLaw.Rules.CcFraudSentencingOrders
+Build completed successfully (10 jobs).
+exit=0
+
+$ python3 tools/accounting.py --rules results/cc-fraud-sentencing-orders-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml
+accounting: 23 rules, 0 unaccounted items
+exit=0
+
+$ python3 tools/accounting.py --rules results/cc-fraud-sentencing-orders-rules.json --xml src-data/laws-lois-xml/fra/lois/C-46.xml
+CC-379 [quote/T0] quote not found in the official XML; packet text unavailable
+CC-380.3-SAVING [quote/T0] quote not found in the official XML; packet text unavailable
+CC-380.4-SAVING [quote/T0] quote not found in the official XML; packet text unavailable
+accounting: 23 rules, 3 unaccounted items
+exit=1
+
+$ python3 tools/comparators.py --rules results/cc-fraud-sentencing-orders-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml
+comparator accounting: 0 formula rules, 0 unaccounted items
+exit=0
+
+$ python3 tools/check_design_rules.py
+::warning::design-rules: CaLaw/Rules/BiaPropertyExemptions.lean:1441: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/BiaPropertyExemptions.lean:1446: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/BiaPropertyExemptions.lean:1448: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/BiaClaimsPriorities.lean:379: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/BiaClaimsPriorities.lean:382: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/BiaClaimsPriorities.lean:411: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/SentencingProofOrders.lean:43: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/SentencingProofOrders.lean:44: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/SentencingProofOrders.lean:46: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/CcAppealsIndictableProcedure.lean:430: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/CcAppealsIndictableProcedure.lean:433: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/CcAppealsIndictableProcedure.lean:447: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/CcAppealsIndictableProcedure.lean:461: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/CcAppealsIndictableProcedure.lean:475: forbidden token in Lean file
+::warning::design-rules: CaLaw/Rules/CcAppealsIndictableProcedure.lean:489: forbidden token in Lean file
+::warning::design-rules: CaLaw/Semantics/SentencingProofOrdersMeaning.lean:75: forbidden token in Lean file
+::warning::design-rules: CaLaw/Semantics/SentencingProofOrdersMeaning.lean:80: forbidden token in Lean file
+::warning::design-rules: CaLaw/Semantics/SentencingProofOrdersMeaning.lean:85: forbidden token in Lean file
+::warning::design-rules: CaLaw/Semantics/CcAppealsIndictableProcedureMeaning.lean:779: forbidden token in Lean file
+::warning::design-rules: rules-blocks.json: block pilot-cc is done but its notes carry no statement hash
+::warning::design-rules: rules-blocks.json: block ita-gst-credit is done but its notes carry no statement hash
+::warning::design-rules: tools/federal-picture.json: block cc-murder-manslaughter is logic-lifted but the overlay note never names it
+::warning::design-rules: tools/rules_pilot.py: generator of lifted block pilot-ita declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_pilot.py: generator of lifted block pilot-ita declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-gst-credit.py: generator of lifted block ita-gst-credit declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-gst-credit.py: generator of lifted block ita-gst-credit declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_pilot.py: generator of lifted block pilot-cc declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_pilot.py: generator of lifted block pilot-cc declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-ccb.py: generator of lifted block ita-ccb declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-ccb.py: generator of lifted block ita-ccb declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-non-refundable-credits.py: generator of lifted block ita-non-refundable-credits declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-non-refundable-credits.py: generator of lifted block ita-non-refundable-credits declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ei-special-benefits.py: generator of lifted block ei-special-benefits declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ei-special-benefits.py: generator of lifted block ei-special-benefits declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_cpp-disability.py: generator of lifted block cpp-disability declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_cpp-disability.py: generator of lifted block cpp-disability declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_cpp-retirement.py: generator of lifted block cpp-retirement declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_cpp-retirement.py: generator of lifted block cpp-retirement declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_bia-surplus-income.py: generator of lifted block bia-surplus-income declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_bia-surplus-income.py: generator of lifted block bia-surplus-income declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-losses.py: generator of lifted block ita-losses declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-losses.py: generator of lifted block ita-losses declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-administration.py: generator of lifted block ita-administration declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-administration.py: generator of lifted block ita-administration declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-cca.py: generator of lifted block ita-cca declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-cca.py: generator of lifted block ita-cca declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-international.py: generator of lifted block ita-international declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-international.py: generator of lifted block ita-international declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_cpp-contributions.py: generator of lifted block cpp-contributions declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_cpp-contributions.py: generator of lifted block cpp-contributions declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-corp-basics.py: generator of lifted block ita-corp-basics declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-corp-basics.py: generator of lifted block ita-corp-basics declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ei-regular-benefits.py: generator of lifted block ei-regular-benefits declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ei-regular-benefits.py: generator of lifted block ei-regular-benefits declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_csfa-forgiveness-recovery.py: generator of lifted block csfa-forgiveness-recovery declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_csfa-forgiveness-recovery.py: generator of lifted block csfa-forgiveness-recovery declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_bia-discharge.py: generator of lifted block bia-discharge declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_bia-discharge.py: generator of lifted block bia-discharge declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-seniors-families.py: generator of lifted block ita-seniors-families declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-seniors-families.py: generator of lifted block ita-seniors-families declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-registered-plans.py: generator of lifted block ita-registered-plans declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-registered-plans.py: generator of lifted block ita-registered-plans declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-capital-gains-core.py: generator of lifted block ita-capital-gains-core declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-capital-gains-core.py: generator of lifted block ita-capital-gains-core declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_csfa-repayment.py: generator of lifted block csfa-repayment declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_csfa-repayment.py: generator of lifted block csfa-repayment declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-sred.py: generator of lifted block ita-sred declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-sred.py: generator of lifted block ita-sred declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_oas-general-recovery.py: generator of lifted block oas-general-recovery declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_oas-general-recovery.py: generator of lifted block oas-general-recovery declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ei-premiums-earnings.py: generator of lifted block ei-premiums-earnings declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ei-premiums-earnings.py: generator of lifted block ei-premiums-earnings declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_oas-allowance.py: generator of lifted block oas-allowance declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_oas-allowance.py: generator of lifted block oas-allowance declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_oas-gis.py: generator of lifted block oas-gis declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_oas-gis.py: generator of lifted block oas-gis declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_eta-charging-place-of-supply.py: generator of lifted block eta-charging-place-of-supply declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_eta-charging-place-of-supply.py: generator of lifted block eta-charging-place-of-supply declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-anti-avoidance.py: generator of lifted block ita-anti-avoidance declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-anti-avoidance.py: generator of lifted block ita-anti-avoidance declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-partnerships-trusts.py: generator of lifted block ita-partnerships-trusts declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-partnerships-trusts.py: generator of lifted block ita-partnerships-trusts declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-income-basics.py: generator of lifted block ita-income-basics declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-income-basics.py: generator of lifted block ita-income-basics declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ita-dividends-integration.py: generator of lifted block ita-dividends-integration declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_ita-dividends-integration.py: generator of lifted block ita-dividends-integration declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_eta-registration-filing.py: generator of lifted block eta-registration-filing declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_eta-registration-filing.py: generator of lifted block eta-registration-filing declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_eta-input-tax-credits.py: generator of lifted block eta-input-tax-credits declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_eta-input-tax-credits.py: generator of lifted block eta-input-tax-credits declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_ei-admin-reconsideration.py: generator of lifted block ei-admin-reconsideration declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_cc-extraordinary-remedies-entry.py: generator of lifted block cc-extraordinary-remedies-entry declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_cc-extraordinary-remedies-entry.py: generator of lifted block cc-extraordinary-remedies-entry declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_cc-attendance-evidence-b.py: generator of lifted block cc-attendance-evidence-b declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_cc-attendance-evidence-b.py: generator of lifted block cc-attendance-evidence-b declares no reading family header (Reader: or Reading family:)
+::warning::design-rules: tools/rules_cc-attendance-evidence-c.py: generator of lifted block cc-attendance-evidence-c declares no drafting family header (Drafter: or Drafting family:)
+::warning::design-rules: tools/rules_cc-attendance-evidence-c.py: generator of lifted block cc-attendance-evidence-c declares no reading family header (Reader: or Reading family:)
+design-rules: 100 warning(s), 0 error(s)
+exit=0
+
+$ python3 tools/check_golden.py --committed-only
+GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)
+exit=0
+
+$ python3 tools/check_counts.py
+COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)
+exit=0
+
+$ python3 tools/test_law_history.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+exit=0
+
+$ python3 -m unittest discover -s tests -p test_semantic_*.py
+Resolved 2801 bindings and 3654 source snapshots
+Resolved 2801 bindings and 3654 source snapshots
+Resolved 2801 bindings and 3654 source snapshots
+Resolved 2801 bindings and 3654 source snapshots
+Resolved 2801 bindings and 3654 source snapshots
+exit=0
+
+Ran 15 tests
+
+OK
+
+$ grep -nE "sorry|native_decide" CaLaw/Rules/CcFraudSentencingOrders.lean
+grep exit=1 (1 means no match)
+
+$ child statement hash recomputation (djb2 of id|scope)
+cc-fraud-sentencing-orders stmt-072ffc30

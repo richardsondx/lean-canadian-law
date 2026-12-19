@@ -141,6 +141,7 @@ import CaLaw.Rules.TheftDevicesMisappropriation
 import CaLaw.Rules.TheftRobbery
 import CaLaw.Rules.FalsePretences
 import CaLaw.Rules.ForgeryDocuments
+import CaLaw.Rules.CcFraudSentencingOrders
 import CaLaw.Rules.HateConversionTherapy
 import CaLaw.Rules.CcMischiefGeneral
 import CaLaw.Rules.CcPartXiProtectedPremisesRecording
