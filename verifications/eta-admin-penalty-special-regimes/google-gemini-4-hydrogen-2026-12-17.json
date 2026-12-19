@@ -1,0 +1,3576 @@
+{
+  "block": "eta-admin-penalty-special-regimes",
+  "act": "Excise Tax Act (E-15)",
+  "claimIssue": 1250,
+  "statementHash": "stmt-d394c393",
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: main registry records the drafter family as Anthropic Claude (claude-opus-5-5); this run is Google Gemini (Gemini 4 Hydrogen High runner with isolated Gemini Pro adjudication on hard/borderline calls) judging all 54 rules blind to prior runs reasoning against official English and French E-15.xml.",
+  "who": "independent cross-family blind bilingual judge (all 54 rules, EN and FR): Google Gemini (Gemini 4 Hydrogen High with isolated Gemini Pro escalation) judging an Anthropic Claude (claude-opus-5-5) encoding",
+  "model": "Google Gemini (Gemini 4 Hydrogen High; Gemini Pro isolated escalation)",
+  "date": "2026-12-17",
+  "sourceVersion": "Excise Tax Act (E-15), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/E-15.xml (SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac) and French fra/lois/E-15.xml (SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61); lims:pit-date 2026-10-29, lims:current-date 2026-10-29",
+  "applicableInterval": "Consolidated provisions reviewed as in force through 2026-10-29; section lims:inforce-start-date values: s. 285.01 (2014-01-01), s. 285.02 (2021-06-29), s. 285.03 (2022-12-15), s. 285.1 (2003-01-01). HistoricalNote states application provisions are omitted from consolidated text.",
+  "scope": "54 of 54 rules (432 of 432 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, judged blind to prior runs reasoning with verbatim XML substring anchors.",
+  "mechanical": {
+    "goldenCheck": "python3 tools/check_golden.py --committed-only -> GOLDEN CHECK PASSED (committed-only)",
+    "countsCheck": "python3 tools/check_counts.py -> COUNTS CHECK PASSED",
+    "leanChecks": "lake env lean CaLaw/Rules/EtaAdminPenaltySpecialRegimes.lean, CaLaw/Rules/EtaAdminPenaltySpecialRegimesProperties.lean, tests/boundary/BoundaryEtaAdminPenaltySpecialRegimes.lean all exited 0",
+    "accounting": "python3 tools/accounting.py --rules results/eta-admin-penalty-special-regimes-rules.json --xml src-data/laws-lois-xml/eng/acts/E-15.xml -> 54 rules, 4 unaccounted items (all 4 adjudicated as cross-section scope false positives: transaction in s. 285.01(1), property in s. 285.02, participate in s. 285.03(2))",
+    "comparators": "python3 tools/comparators.py --rules results/eta-admin-penalty-special-regimes-rules.json --xml-en src-data/laws-lois-xml/eng/acts/E-15.xml --xml-fr src-data/laws-lois-xml/fra/lois/E-15.xml -> 5 formula rules, 5 unaccounted items (all 5 adjudicated false positives: 3 FR greater-of wording items, 2 EN/FR ,000 + gross compensation compound cap items)",
+    "boundary": "tests/boundary/BoundaryEtaAdminPenaltySpecialRegimes.lean: 16 generated theorems over 5 formula rules passing by decide"
+  },
+  "summary": {
+    "rulesTotal": 54,
+    "rulesAllOk": 49,
+    "fieldsTotal": 432,
+    "countsByVerdict": {
+      "ok": 425,
+      "wrong": 5,
+      "missing": 0,
+      "contestable": 2
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 52,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 1
+      },
+      "actor": {
+        "ok": 52,
+        "wrong": 1,
+        "missing": 0,
+        "contestable": 1
+      },
+      "statement": {
+        "ok": 54,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "conditions": {
+        "ok": 54,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "amounts": {
+        "ok": 54,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 54,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 51,
+        "wrong": 3,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 54,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 54,
+      "diverge-shared-meaning": 0,
+      "diverge-escalate": 0
+    },
+    "escalationsTotal": 1
+  },
+  "disagreementsWithPriorRuns": [
+    {
+      "rule": "ETA-285.01-6",
+      "field": "kind",
+      "thisRun": "wrong",
+      "priorRuns": "same-family (round 1): defensible; openai-codex (2026-12-16): wrong"
+    },
+    {
+      "rule": "ETA-285.01-6",
+      "field": "actor",
+      "thisRun": "wrong",
+      "priorRuns": "same-family: ok (defensible under definition); openai-codex (2026-12-16): ok"
+    },
+    {
+      "rule": "ETA-285.1-8-a",
+      "field": "overrides",
+      "thisRun": "wrong",
+      "priorRuns": "same-family (round 3): defensible; openai-codex (2026-12-16): wrong"
+    },
+    {
+      "rule": "ETA-285.1-10",
+      "field": "overrides",
+      "thisRun": "ok",
+      "priorRuns": "same-family (round 1): defensible; openai-codex (2026-12-16): wrong"
+    },
+    {
+      "rule": "ETA-285.1-12-a",
+      "field": "overrides",
+      "thisRun": "wrong",
+      "priorRuns": "same-family: ok; openai-codex (2026-12-16): wrong"
+    },
+    {
+      "rule": "ETA-285.1-13",
+      "field": "overrides",
+      "thisRun": "wrong",
+      "priorRuns": "same-family: ok; openai-codex (2026-12-16): wrong"
+    },
+    {
+      "rule": "ETA-285.1-16",
+      "field": "kind",
+      "thisRun": "contestable",
+      "priorRuns": "same-family: ok; openai-codex (2026-12-16): ok"
+    },
+    {
+      "rule": "ETA-285.1-16",
+      "field": "actor",
+      "thisRun": "contestable",
+      "priorRuns": "same-family: ok; openai-codex (2026-12-16): ok"
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "ETA-285.01-1-ECR",
+      "provision": "285.01(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'electronic cash register' and FR 'caisse enregistreuse électronique' align across register/supporting documents, electronic device/computer system, and point-of-sale system."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines the term 'electronic cash register' using statutory 'means' wording in s. 285.01(1).",
+          "anchor": "electronic cash register means a device that keeps a register or supporting documents"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the section scope 'In s. 285.01' and all elements of the device definition in EN and FR.",
+          "anchor": "electronic cash register means a device that keeps a register or supporting documents through the means of an electronic device or computer system designed to record transaction data or any other electronic point-of-sale system."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition; section-only scope is stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds, counts, or dollar amounts appear in this definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational term definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-scope defined terms; 'transaction' is defined in s. 285.03(1) for s. 285.03 only, not s. 285.01 (accounting.py false positive adjudicated).",
+          "anchor": "The following definitions apply in this section."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-1-ESSD",
+      "provision": "285.01(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'electronic suppression of sales device' and FR 'appareil de suppression électronique des ventes' align across software program (a) and hidden programming option (b)(i)-(ii)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'electronic suppression of sales device' via 'means' in s. 285.01(1).",
+          "anchor": "electronic suppression of sales device means (a) a software program"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures both disjunctive limbs (a) and (b)(i)-(ii), preinstalled/later installation, digital preservation neutrality, and section scope.",
+          "anchor": "(i) may be used to create a virtual second till, or (ii) may eliminate or manipulate transaction records, which may or may not be preserved in digital formats"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition; definitional criteria sit properly in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Ordinal 'second till' is a descriptive concept, not a numeric threshold or measure.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings in this definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.01-1-ECR for 'electronic cash register'; 'transaction' in s. 285.03(1) does not apply to s. 285.01 (accounting.py false positive adjudicated).",
+          "anchor": "electronic cash registers"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [
+        "ETA-285.01-1-ESSD [defLinks/D1] defined term 'transaction' (ETA-285.03-1-TX) is out of scope for s. 285.01 (s. 285.03(1) applies 'in this section' only)."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-2-a",
+      "provision": "285.01(2)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'uses, or that knowingly, or under circumstances attributable to neglect, carelessness or wilful default, participates in, assents to or acquiesces in the use of' matches FR 'utilise ... ou qui, sciemment ou par négligence, inattention ou omission volontaire, participe, consent ou acquiesce à l’utilisation'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes a $5,000 statutory penalty ('is liable to a penalty of').",
+          "anchor": "is liable to a penalty of (a) unless paragraph (b) applies, $5,000;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-words summary identifying the person who uses or participates in the use of the device.",
+          "anchor": "Every person that uses"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures both direct use and mens-rea-qualified participation/assent/acquiescence, 'similar device or software', s. 286 records nexus, $5,000 amount, and 'unless para. (b) applies'.",
+          "anchor": "an electronic suppression of sales device or a similar device or software in relation to records that are required to be kept by any person under section 286"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the use/participation trigger, the s. 286 records nexus, and the negative condition that para. (b) does not apply.",
+          "anchor": "unless paragraph (b) applies"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed penalty $5,000.",
+          "anchor": "$5,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fixed statutory penalty encoded in amounts without formula, consistent with ETA fixed-penalty convention.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to 285.01(2)(b) quoting 'unless paragraph (b) applies'.",
+          "anchor": "unless paragraph (b) applies"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.01-1-ESSD; s. 123(1) 'person' and s. 286 live outside the block.",
+          "anchor": "electronic suppression of sales device"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of 'similar device or software', 'neglect, carelessness or wilful default', and s. 286 record-keeping scope / s. 123(1) 'person'",
+          "where": "Case law and ETA ss. 123(1), 286 (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-2-b",
+      "provision": "285.01(2)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'if the action of the person occurs after the Minister has assessed a penalty payable by the person under this section or section 163.3 of the Income Tax Act' matches FR 'si la personne agit ainsi après que le ministre a établi une cotisation concernant une pénalité payable par elle en vertu du présent article ou de l’article 163.3 de la Loi de l’impôt sur le revenu'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes escalated $50,000 penalty under s. 285.01(2).",
+          "anchor": "(b) $50,000 if the action of the person occurs after the Minister has assessed a penalty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits the liable person from the s. 285.01(2) chapeau.",
+          "anchor": "Every person that uses"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the $50,000 penalty and prior-assessment trigger under s. 285.01 or ITA s. 163.3.",
+          "anchor": "$50,000 if the action of the person occurs after the Minister has assessed a penalty payable by the person under this section or section 163.3 of the Income Tax Act"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries forward liability under the s. 285.01(2) chapeau plus the prior-assessment timing trigger.",
+          "anchor": "if the action of the person occurs after the Minister has assessed a penalty"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed penalty $50,000.",
+          "anchor": "$50,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fixed statutory penalty recorded in amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming subjectTo edge from 285.01(2)(a) handles priority.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.01-1-ESSD; ITA s. 163.3 and ETA s. 123(1) 'Minister'/'person' are external.",
+          "anchor": "electronic suppression of sales device"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Scope of prior penalty assessments under Income Tax Act s. 163.3 and s. 123(1) 'Minister'",
+          "where": "Income Tax Act s. 163.3 and ETA s. 123(1) (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-3-a",
+      "provision": "285.01(3)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'capable of being used' / 'is, or is intended to be, capable of being used' aligns with FR 'qui peut être utilisé, ou qui est destiné à pouvoir être utilisé'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes a $5,000 penalty for acquisition or possession of an ESSD or right.",
+          "anchor": "is liable to a penalty of (a) unless paragraph (b) applies, $5,000;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'every person that acquires or possesses a suppression device or a right in respect of one'.",
+          "anchor": "Every person that acquires or possesses an electronic suppression of sales device or a right"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves acquisition/possession of device or right, 'is, or is intended to be, capable of being used' for s. 286 records, $5,000, and 'unless para. (b) applies'.",
+          "anchor": "that is, or is intended to be, capable of being used in relation to records that are required to be kept by any person under section 286"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records acquisition/possession, s. 286 records capability/intended capability, and non-application of para. (b).",
+          "anchor": "unless paragraph (b) applies"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed penalty $5,000.",
+          "anchor": "$5,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fixed statutory penalty recorded in amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to 285.01(3)(b) quoting 'unless paragraph (b) applies'.",
+          "anchor": "unless paragraph (b) applies"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.01-1-ESSD; s. 286 is outside block.",
+          "anchor": "electronic suppression of sales device"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Scope of s. 286 record-keeping requirement and s. 123(1) 'person'",
+          "where": "ETA ss. 123(1), 286 (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-3-b",
+      "provision": "285.01(3)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR match on the $50,000 repeat-offender possession penalty after prior assessment under s. 285.01 or ITA s. 163.3."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes escalated $50,000 possession penalty.",
+          "anchor": "(b) $50,000 if the action of the person occurs after the Minister has assessed a penalty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits actor from s. 285.01(3) chapeau.",
+          "anchor": "Every person that acquires or possesses"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the $50,000 penalty and prior-assessment condition under s. 285.01 or ITA s. 163.3.",
+          "anchor": "$50,000 if the action of the person occurs after the Minister has assessed a penalty payable by the person under this section or section 163.3 of the Income Tax Act"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries forward opening words of s. 285.01(3) and the prior-assessment timing trigger.",
+          "anchor": "after the Minister has assessed a penalty payable by the person under this section or section 163.3"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed penalty $50,000.",
+          "anchor": "$50,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fixed statutory penalty recorded in amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming edges from 285.01(3)(a) and 285.01(7) handle interaction.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.01-1-ESSD.",
+          "anchor": "electronic suppression of sales device"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Income Tax Act s. 163.3 prior-assessment scope",
+          "where": "Income Tax Act s. 163.3 (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-4-a",
+      "provision": "285.01(4)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN list of supply/service verbs and '$10,000' matches FR 'conçoit, développe, fabrique, possède ou offre à des fins de vente, vend ou transfère ... ou qui fournit des services d’installation, de mise à niveau ou d’entretien'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes $10,000 penalty for manufacturing, making available, or servicing an ESSD.",
+          "anchor": "is liable to a penalty of (a) unless paragraph (b) or (c) applies, $10,000;"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-words summary for persons making available or servicing a suppression device.",
+          "anchor": "Every person that designs, develops, manufactures"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Enumerates all statutory manufacturing/sale/transfer/availability and installation/upgrade/maintenance service verbs, s. 286 nexus, $10,000, and 'unless para. (b) or (c) applies'.",
+          "anchor": "designs, develops, manufactures, possesses for sale, offers for sale, sells, transfers or otherwise makes available to another person, or that supplies installation, upgrade or maintenance services for, an electronic suppression of sales device"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records covered conduct, s. 286 capability/intended capability, and non-application of paras. (b) and (c).",
+          "anchor": "unless paragraph (b) or (c) applies"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed penalty $10,000.",
+          "anchor": "$10,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fixed statutory penalty recorded in amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries two subjectTo edges to 285.01(4)(b) and 285.01(4)(c) for 'unless paragraph (b) or (c) applies'.",
+          "anchor": "unless paragraph (b) or (c) applies"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.01-1-ESSD.",
+          "anchor": "electronic suppression of sales device"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Scope of s. 286 record-keeping requirement and s. 123(1) 'person'",
+          "where": "ETA ss. 123(1), 286 (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-4-b",
+      "provision": "285.01(4)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '$50,000' after prior assessment under ss. (2) or (3) or ITA s. 163.3(2) or (3), unless para. (c) applies, matches FR."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes escalated $50,000 penalty under s. 285.01(4).",
+          "anchor": "(b) unless paragraph (c) applies, $50,000"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits actor from s. 285.01(4) chapeau.",
+          "anchor": "Every person that designs, develops, manufactures"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states $50,000 amount, prior assessment under s. 285.01(2)/(3) or ITA s. 163.3(2)/(3), and 'unless para. (c) applies'.",
+          "anchor": "under subsection (2) or (3) or subsection 163.3(2) or (3) of the Income Tax Act"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures opening words of s. 285.01(4), prior assessment trigger, and non-application of para. (c).",
+          "anchor": "unless paragraph (c) applies"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed penalty $50,000.",
+          "anchor": "$50,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fixed statutory penalty recorded in amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to 285.01(4)(c) quoting 'unless paragraph (c) applies'.",
+          "anchor": "unless paragraph (c) applies"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.01-1-ESSD.",
+          "anchor": "electronic suppression of sales device"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Scope of prior penalty assessments under Income Tax Act s. 163.3(2)-(3)",
+          "where": "Income Tax Act s. 163.3 (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-4-c",
+      "provision": "285.01(4)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '$100,000' after prior assessment under s. 285.01(4) or ITA s. 163.3(4) matches FR."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes escalated $100,000 penalty under s. 285.01(4).",
+          "anchor": "(c) $100,000 if the action of the person occurs after the Minister has assessed a penalty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits actor from s. 285.01(4) chapeau.",
+          "anchor": "Every person that designs, develops, manufactures"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states $100,000 penalty and prior assessment under s. 285.01(4) or ITA s. 163.3(4).",
+          "anchor": "under this subsection or subsection 163.3(4) of the Income Tax Act"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures s. 285.01(4) chapeau liability and prior assessment under s. 285.01(4) or ITA s. 163.3(4).",
+          "anchor": "after the Minister has assessed a penalty payable by the person under this subsection or subsection 163.3(4)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed penalty $100,000.",
+          "anchor": "$100,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fixed statutory penalty recorded in amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming edges from 285.01(4)(a)/(b) and 285.01(7) cover interactions.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.01-1-ESSD.",
+          "anchor": "electronic suppression of sales device"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Scope of prior penalty assessment under Income Tax Act s. 163.3(4)",
+          "where": "Income Tax Act s. 163.3(4) (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-5",
+      "provision": "285.01(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the Minister is not to assess, at or after that time, another penalty' and FR passive 'aucune cotisation ... ne peut être établie à ce moment ou par la suite' share the same prohibition on the assessing authority."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Bars the Minister from assessing another penalty for pre-assessment actions ('is not to assess').",
+          "anchor": "the Minister is not to assess, at or after that time, another penalty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names 'the Minister', matching EN 'the Minister is not to assess'.",
+          "anchor": "the Minister is not to assess"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'Despite s. 296', both temporal anchors ('at or after that time' / 'occurred before that time'), and scope under s. 285.01.",
+          "anchor": "Despite section 296, if at any time the Minister assesses a penalty payable by a person under this section"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures prior s. 285.01 assessment at a particular time and pre-assessment occurrence of the other action.",
+          "anchor": "in respect of an action of the person that occurred before that time"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants in s. 285.01(5).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational prohibition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries notwithstanding edge targeting external '296' (targetEncoded: false) quoting 'Despite section 296'.",
+          "anchor": "Despite section 296"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms; s. 296 and s. 123(1) 'Minister'/'person' are external.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "General Ministerial assessment power in s. 296",
+          "where": "ETA s. 296 (outside block, eta-admin-assessments)",
+          "limits": "statement, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-6",
+      "provision": "285.01(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'a person does not have a defence ... by reason that the person exercised due diligence' and FR 'une personne ne peut invoquer en défense ... le fait qu’elle a pris les précautions voulues' both bar a due-diligence defence, with FR using explicit prohibitory modal wording ('ne peut invoquer')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Encoded as 'definition', but s. 285.01(6) does not define a term, compute an amount, or state a principle/scope; it bars a person from raising a due-diligence defence ('does not have a defence' / 'ne peut invoquer en défense'), which is a 'prohibition' under docs/rule-shape.md (like CC s. 9 or ITA s. 18(1)(b)).",
+          "anchor": "a person does not have a defence in relation to a penalty assessed under this section by reason that the person exercised due diligence"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Encoded as 'the Act' following the misclassified 'definition' kind, omitting the statutory bearer of the prohibition ('a person' / 'une personne') in relation to a penalty assessed under s. 285.01.",
+          "anchor": "une personne ne peut invoquer en défense, relativement à une pénalité qui fait l’objet d’une cotisation en vertu du présent article"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 'Except as s. 285.01(7) provides' qualification and the bar on a due-diligence defence for penalties assessed under s. 285.01.",
+          "anchor": "Except as otherwise provided in subsection (7), a person does not have a defence in relation to a penalty assessed under this section"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures assessment under s. 285.01, reliance on due diligence to prevent the action, and non-application of s. 285.01(7).",
+          "anchor": "Except as otherwise provided in subsection (7)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants in s. 285.01(6).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational bar; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to 285.01(7) quoting 'Except as otherwise provided in subsection (7)'.",
+          "anchor": "Except as otherwise provided in subsection (7)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-7",
+      "provision": "285.01(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'degree of care, diligence and skill that a reasonably prudent person would have exercised in comparable circumstances' matches FR 'autant de soin, de diligence et de compétence ... que ne l’aurait fait une personne raisonnablement prudente dans les mêmes circonstances'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exempts a due-diligent person from penalty liability under s. 285.01(3) or (4).",
+          "anchor": "A person is not liable for a penalty under subsection (3) or (4)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'a person liable under s. 285.01(3) or (4)' (protected from liability).",
+          "anchor": "A person is not liable for a penalty under subsection (3) or (4)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the s. 285.01(3)/(4) scope and the reasonably-prudent-person care, diligence and skill standard.",
+          "anchor": "exercised the degree of care, diligence and skill that a reasonably prudent person would have exercised in comparable circumstances to prevent the action from occurring"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records applicability to (3) or (4) and the objective due-diligence standard.",
+          "anchor": "to prevent the action from occurring"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants in s. 285.01(7).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational exemption; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edges to all 5 encoded rules under s. 285.01(3) and (4) ((3)(a), (3)(b), (4)(a), (4)(b), (4)(c)) and omits (2)(a)/(2)(b).",
+          "anchor": "A person is not liable for a penalty under subsection (3) or (4)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Application of the objective 'reasonably prudent person' due-diligence standard",
+          "where": "Case law (outside packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.01-8",
+      "provision": "285.01(8)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'deemed to have never been assessed' aligns with FR 'est réputée ne pas avoir été établie' for vacated s. 285.01 penalty assessments."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule encoded as 'definition' per docs/rule-shape.md.",
+          "anchor": "the penalty is deemed to have never been assessed."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' for definition/deeming rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'For s. 285.01', the vacatur trigger, and accurately explains the downstream effect on (2)(b), (3)(b), (4)(b)-(c) and (5).",
+          "anchor": "For the purposes of this section, if an assessment of a penalty under this section is vacated, the penalty is deemed to have never been assessed."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the vacatur condition.",
+          "anchor": "if an assessment of a penalty under this section is vacated"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants in s. 285.01(8).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational deeming; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries deeming edge targeting '285.01' (targetEncoded: false), matching the full statutory scope 'For the purposes of this section'.",
+          "anchor": "the penalty is deemed to have never been assessed"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.02",
+      "provision": "285.02",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater of $250 and 50% of the amount of tax that has been evaded or attempted to be evaded' and FR 'de 250 $ ou, s’il est plus élevé, d’un montant égal à 50 % du montant de taxe qu’il a éludé ou tenté d’éluder' have identical mathematical meaning (FR comparators.py C1 flag is a phrase-list false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes a monetary penalty ('is liable to pay a penalty').",
+          "anchor": "is liable to pay a penalty equal to the greater of $250 and 50%"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'the recipient of a supply'.",
+          "anchor": "the recipient of a supply of property or a service"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'In addition to any other Part IX penalty', Division II tax nexus, both false-information and consumer-registration-evidence limbs, the formula, and defines taxEvaded.",
+          "anchor": "by providing false information to a particular person that is registered or required to be registered under Subdivision E of Division II or, if the recipient is a consumer of the property or service, by providing to the particular person evidence that the recipient is registered under Subdivision D of Division V"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures recipient status, evasion/attempt of Division II tax, and the two disjunctive means.",
+          "anchor": "evades or attempts to evade the payment or collection of tax payable by the recipient under Division II"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records both $250 minimum and 50% rate.",
+          "anchor": "greater of $250 and 50%"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Encodes greater(250, 50/100 * taxEvaded); verified at boundaries 0 (250), 499 (250), 500 (250), 501 (501/2), and 10000 (5000).",
+          "anchor": "the greater of $250 and 50% of the amount of tax that has been evaded or attempted to be evaded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'In addition to any other penalty under this Part' preserves rather than overrides other penalties; empty overrides is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded definitions; 'property' in s. 285.1(1) applies only to s. 285.1 (accounting.py false positive adjudicated); 'recipient', 'supply', 'service', 'consumer' are s. 123(1) external terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'recipient', 'supply', 'property', 'service', 'consumer', and Division II / V registration rules",
+          "where": "ETA s. 123(1) and Part IX Divisions II and V (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [
+        "ETA-285.02 [defLinks/D1] 'property' (ETA-285.1-1-PROP) is out of scope for s. 285.02 (s. 285.1(1) applies in s. 285.1 only).",
+        "ETA-285.02 [fr/C1] FR wording '250 $ ou, s’il est plus élevé' is valid greater-of phrasing absent from comparators.py EN/FR pattern list."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.03-1-GE",
+      "provision": "285.03(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'gross entitlements' and FR 'droits à paiement' match on arm's-length aggregation, before/after timing, and absolute/contingent entitlement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'gross entitlements' for s. 285.03.",
+          "anchor": "gross entitlements of a person at any time, in respect of a planning activity of the person, means"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'In s. 285.03' scope, non-arm's-length person inclusion, temporal scope, and absolute/contingent entitlement.",
+          "anchor": "either before or after that time and either absolutely or contingently, to receive or obtain in respect of the activity."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants in definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.03-1-PA for 'planning activity'.",
+          "anchor": "planning activity"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of 'not dealing at arm's length'",
+          "where": "ETA s. 126 / case law (outside block)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.03-1-PA",
+      "provision": "285.03(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'has the same meaning as in subsection 285.1(1)' and FR 'S’entend au sens du paragraphe 285.1(1)' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition for 'planning activity' in s. 285.03.",
+          "anchor": "planning activity has the same meaning as in subsection 285.1(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records the section scope and cross-reference to s. 285.1(1) per docs/rule-shape.md.",
+          "anchor": "planning activity has the same meaning as in subsection 285.1(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional cross-reference definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition records no override edge per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-PA.",
+          "anchor": "subsection 285.1(1)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.03-1-S325P",
+      "provision": "285.03(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'one of the purposes' aligns with FR 'l’un des objets' (not 'main purposes'), and both cover solidary/joint and several liability under s. 325 and reduced ability to pay."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'section 325 avoidance planning' in s. 285.03(1).",
+          "anchor": "section 325 avoidance planning , by a person, means"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves (a) section 325 avoidance transaction nexus, (b) 'one of its purposes' (not 'main'), (b)(i) transferee s. 325 liability and counterfactual arm's-length tax-benefit clause, and (b)(ii) ability to pay.",
+          "anchor": "one of the purposes of the transaction or series of transactions is to (i) reduce a transferee’s joint and several, or solidary, liability under section 325"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition; definitional conditions (a) and (b) live in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants ('325' is a section number).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all four in-section definitions used: ETA-285.03-1-PA, ETA-285.03-1-S325T, ETA-285.03-1-TX, ETA-285.03-1-TB.",
+          "anchor": "planning activity in respect of a transaction or series of transactions"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Substantive transfer liability rules in ETA s. 325 and meaning of 'series of transactions' / 'arm's length'",
+          "where": "ETA s. 325 and case law (outside block)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.03-1-S325T",
+      "provision": "285.03(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'if subsection 325(5) applied ... would exceed' and FR 'lorsque le paragraphe 325(5) s’applique ... dépasserait' express the same counterfactual s. 325(5)(c) comparison."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'section 325 avoidance transaction' in s. 285.03(1).",
+          "anchor": "section 325 avoidance transaction means a transaction or series of transactions"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves both paragraph (a) (conditions in s. 325(5)(a) or (b) met) and paragraph (b) (counterfactual s. 325(5)(c)(ii) > s. 325(5)(c)(i)).",
+          "anchor": "the amount determined under subparagraph 325(5)(c)(ii) would exceed the amount determined under subparagraph 325(5)(c)(i)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.03-1-TX for 'transaction'.",
+          "anchor": "transaction or series of transactions"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Section 325(5) avoidance-transaction conditions and subparagraph (c)(i)-(ii) valuation rules",
+          "where": "ETA s. 325(5) (outside block)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.03-1-TB",
+      "provision": "285.03(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'has the same meaning as in subsection 285.1(1)' and FR 'S’entend au sens du paragraphe 285.1(1)' align."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition for 'tax benefit' in s. 285.03.",
+          "anchor": "tax benefit has the same meaning as in subsection 285.1(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records the s. 285.03 scope and cross-reference to s. 285.1(1).",
+          "anchor": "tax benefit has the same meaning as in subsection 285.1(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional cross-reference definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition carries no override edge per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-TB.",
+          "anchor": "subsection 285.1(1)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.03-1-TX",
+      "provision": "285.03(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'transaction includes an arrangement or event' matches FR 'opération Y sont assimilés les arrangements et les événements'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inclusive definition of 'transaction' in s. 285.03(1).",
+          "anchor": "transaction includes an arrangement or event."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records s. 285.03 scope, 'arrangement or event', and explicitly marks '(an inclusive definition)'.",
+          "anchor": "transaction includes an arrangement or event."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional inclusive definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.03-2",
+      "provision": "285.03(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'lesser of (a) 50% of the amount ... and (b) the total of $100,000 and the person’s gross entitlements' matches FR 'moins élevée des sommes suivantes : a) 50 % du montant ... b) le total de 100 000 $ et des droits à paiement'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes a penalty for s. 325 avoidance planning ('is liable to a penalty').",
+          "anchor": "is liable to a penalty equal to the lesser of"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-words summary identifying the person who engages or participates in s. 325 avoidance planning.",
+          "anchor": "Every person that engages in, participates in, assents to or acquiesces in a planning activity"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves all four verbs, knowledge/gross-negligence standard, Part IX nexus, both (a) and (b) limbs with notice-of-assessment timing, and defines formula variables.",
+          "anchor": "that they know is section 325 avoidance planning, or would reasonably be expected to know is section 325 avoidance planning, but for circumstances amounting to gross negligence"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records planning-activity engagement/participation and knowledge/gross-negligence prerequisite.",
+          "anchor": "but for circumstances amounting to gross negligence"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records 50% rate and $100,000 fixed cap component.",
+          "anchor": "50% of the amount payable or remittable under this Part"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Encodes lesser(50/100 * amountSoughtToBeAvoided, 100000 + grossEntitlements); matches golden cases at (0,0)->0, (100000,50000)->50000, (300000,50000)->150000, and (1000000,20000)->120000.",
+          "anchor": "lesser of (a) 50% of the amount payable or remittable under this Part in respect of which the joint and several, or solidary, liability was sought to be avoided through the planning, and (b) the total of $100,000 and the person’s gross entitlements"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming exception from 285.03(3) handles clerical/secretarial exemption.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.03-1-PA, ETA-285.03-1-S325P, and ETA-285.03-1-GE; 'participate' in s. 285.1(1) applies to s. 285.1 only (accounting.py false positive adjudicated).",
+          "anchor": "gross entitlements in respect of the planning at the time at which the notice of assessment of the penalty is sent"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of 'gross negligence' / 'faute lourde' and ETA s. 325 liability baseline",
+          "where": "Case law and ETA s. 325 (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [
+        "ETA-285.03-2 [defLinks/D1] 'participate' (ETA-285.1-1-PART) is out of scope for s. 285.03(2) (s. 285.1(1) applies in s. 285.1 only)."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.03-3",
+      "provision": "285.03(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'solely because the person provided clerical services or secretarial services' matches FR 'du seul fait qu’elle ait rendu des services de bureau ou des services de secrétariat'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Carves clerical/secretarial service providers out of s. 285.03(2) penalty liability.",
+          "anchor": "Subsection (2) does not apply to a person solely because"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names 'a person who provided clerical or secretarial services'.",
+          "anchor": "provided clerical services or secretarial services with respect to the planning."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully restates the 'solely because' clerical/secretarial carve-out from s. 285.03(2).",
+          "anchor": "Subsection (2) does not apply to a person solely because the person provided clerical services or secretarial services with respect to the planning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves the 'only involvement' ('solely because') requirement.",
+          "anchor": "solely because the person provided clerical services or secretarial services"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational exemption; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge to 285.03(2) quoting 'Subsection (2) does not apply to a person solely because'.",
+          "anchor": "Subsection (2) does not apply to a person solely because"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Boundary of 'clerical services or secretarial services' (note: unlike s. 285.1(9), s. 285.03(3) has no express '(other than bookkeeping services)' carve-out)",
+          "where": "Case law (outside packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-CC",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'culpable conduct' and FR 'conduite coupable' align across (a) intentional-equivalent conduct, (b) indifference to Part IX compliance, and (c) wilful, reckless or wanton disregard ('insouciance délibérée, déréglée ou téméraire à l’égard de la loi')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'culpable conduct' in s. 285.1(1).",
+          "anchor": "culpable conduct means conduct, whether an act or a failure to act"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves s. 285.1 scope, act/omission coverage, and all three disjunctive limbs (a)-(c).",
+          "anchor": "(a) is tantamount to intentional conduct; (b) shows an indifference as to whether this Part is complied with; or (c) shows a wilful, reckless or wanton disregard of the law."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Judicial thresholds for 'tantamount to intentional conduct', 'indifference', and 'wilful, reckless or wanton disregard of the law'",
+          "where": "Case law (outside packet)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-ENT",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN list of 8 entity types ('association, corporation, fund, joint venture, organization, partnership, syndicate, trust') matches FR ('association, coentreprise, fiducie, fonds, organisation, personne morale, société de personnes, syndicat')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inclusive definition of 'entity' in s. 285.1(1).",
+          "anchor": "entity includes an association, a corporation, a fund, a joint venture"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves s. 285.1 scope, all eight listed forms, and marks '(an inclusive definition)'.",
+          "anchor": "entity includes an association, a corporation, a fund, a joint venture, an organization, a partnership, a syndicate and a trust."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional inclusive definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-EA",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'one of the main purposes for a person’s participation in the arrangement is to obtain a tax benefit' matches FR 'l’un des principaux objets de la participation d’une personne à l’arrangement est l’obtention d’un avantage fiscal'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'excluded activity' in s. 285.1(1).",
+          "anchor": "excluded activity , in respect of a false statement, means the activity of"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'in respect of a false statement', principal/agent and direct/indirect qualifiers, the 'arrangement' shorthand, 'one of the main purposes' test in (a), and consideration acceptance in (b).",
+          "anchor": "where it can reasonably be considered that one of the main purposes for a person’s participation in the arrangement is to obtain a tax benefit; or (b) accepting (whether as principal or agent or directly or indirectly) consideration"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition; criteria of (a) and (b) are in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-FS, ETA-285.1-1-ENT, ETA-285.1-1-PROP, and ETA-285.1-1-TB; 'participation in the arrangement' is ordinary-sense investor participation rather than the subordinate-act definition of 'participate' (ETA-285.1-1-PART).",
+          "anchor": "a person’s participation in the arrangement"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-FS",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'false statement includes a statement that is misleading because of an omission from the statement' matches FR 'faux énoncé S’entend notamment d’un énoncé qui est trompeur en raison d’une omission'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inclusive definition of 'false statement' in s. 285.1(1).",
+          "anchor": "false statement includes a statement that is misleading because of an omission"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves s. 285.1 scope, misleading-by-omission coverage, and marks '(an inclusive definition)'.",
+          "anchor": "misleading because of an omission from the statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional inclusive definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-GC",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'gross compensation' and FR 'rétribution brute' align on non-arm's-length aggregation, before/after timing, and absolute/contingent entitlements."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'gross compensation' in s. 285.1(1).",
+          "anchor": "gross compensation of a particular person at any time"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves s. 285.1 scope, 'false statement that could be used by or on behalf of another person', non-arm's-length attribution, temporal scope, and absolute/contingent entitlement.",
+          "anchor": "in respect of a false statement that could be used by or on behalf of another person, means all amounts to which the particular person, or any person not dealing at arm’s length with the particular person, is entitled"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-FS for 'false statement'.",
+          "anchor": "false statement"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of 'not dealing at arm's length'",
+          "where": "ETA s. 126 / case law (outside block)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-GE",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'gross entitlements ... in respect of a planning activity or a valuation activity' matches FR 'droits à paiement ... relativement à une activité de planification ou à une activité d’évaluation'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'gross entitlements' in s. 285.1(1).",
+          "anchor": "gross entitlements of a person at any time, in respect of a planning activity or a valuation activity"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves s. 285.1 scope, planning/valuation activity nexus, non-arm's-length attribution, temporal reach, and absolute/contingent entitlement.",
+          "anchor": "either before or after that time and either absolutely or contingently, to receive or obtain in respect of the activity."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-PA and ETA-285.1-1-VA.",
+          "anchor": "planning activity or a valuation activity"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Meaning of 'not dealing at arm's length'",
+          "where": "ETA s. 126 / case law (outside block)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-PART",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'participate includes (a) to cause a subordinate ... and (b) to know of, and to not make a reasonable attempt to prevent' matches FR 'participer S’entend notamment du fait : a) de faire agir un subalterne ... b) d’avoir connaissance ... et de ne pas faire des efforts raisonnables pour prévenir'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inclusive definition of 'participate' in s. 285.1(1).",
+          "anchor": "participate includes (a) to cause a subordinate to act or to omit information"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves both subordinate-liability limbs (a) and (b), section scope, and '(an inclusive definition)'.",
+          "anchor": "and (b) to know of, and to not make a reasonable attempt to prevent, the participation by a subordinate in an act or an omission of information."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional inclusive definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-SUB for 'subordinate'.",
+          "anchor": "subordinate"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-PA",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'planning activity' (a) organizing/creating and (b) selling an interest / promoting (adding 'property' in (b)) matches FR 'activité de planification'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inclusive definition of 'planning activity' in s. 285.1(1).",
+          "anchor": "planning activity includes (a) organizing or creating"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves both (a) and (b), distinct object lists (para. (b) includes 'property'), direct/indirect selling/promoting, and marks '(an inclusive definition)'.",
+          "anchor": "participating, directly or indirectly, in the selling of an interest in, or in the promotion of, an arrangement, an entity, a plan, a property or a scheme."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional inclusive definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-ENT, ETA-285.1-1-PROP, and ETA-285.1-1-PART.",
+          "anchor": "participating, directly or indirectly"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-PROP",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'property has the meaning assigned by subsection 248(1) of the Income Tax Act' matches FR 'bien S’entend au sens du paragraphe 248(1) de la Loi de l’impôt sur le revenu'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition of 'property' in s. 285.1(1).",
+          "anchor": "property has the meaning assigned by subsection 248(1) of the Income Tax Act"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 285.1 scope and cross-reference to ITA s. 248(1).",
+          "anchor": "property has the meaning assigned by subsection 248(1) of the Income Tax Act"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional cross-reference definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Cross-reference definition carries no override edge per docs/rule-shape.md.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Target ITA s. 248(1) 'property' lives outside this block.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'property' in Income Tax Act s. 248(1)",
+          "where": "Income Tax Act s. 248(1) (outside block)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-SUB",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'except that, if the particular person is a member of a partnership, the other person is not a subordinate ... solely because' matches FR 'Toutefois, l’autre personne n’est pas le subalterne ... du seul fait que celle-ci soit l’associé d’une société de personnes'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inclusive definition with partnership-member proviso for 'subordinate' in s. 285.1(1).",
+          "anchor": "subordinate , in respect of a particular person, includes"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves direction/supervision/control test, employee-status neutrality, and the 'except that' partnership-member carve-out.",
+          "anchor": "except that, if the particular person is a member of a partnership, the other person is not a subordinate of the particular person solely because the particular person is a member of the partnership."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition; partnership carve-out is part of the defined term's scope in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-TB",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'refund or rebate under this Part' corresponds to FR 'remboursement accordé en vertu de cette partie' (in French ETA Part IX drafting, 'remboursement' covers both refunds and rebates)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'tax benefit' in s. 285.1(1).",
+          "anchor": "tax benefit means a reduction, avoidance or deferral"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves reduction/avoidance/deferral of tax, net tax or other Part IX payable amount, and increase in Part IX refund or rebate.",
+          "anchor": "tax, net tax or other amount payable under this Part or an increase in a refund or rebate under this Part."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms ('net tax', 'tax' are s. 123(1) terms).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-1-VA",
+      "provision": "285.1(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'anything done by the person in determining the value of a property or a service' matches FR 'Tout acte accompli par une personne dans le cadre de la détermination de la valeur d’un bien ou d’un service'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines 'valuation activity' in s. 285.1(1).",
+          "anchor": "valuation activity of a person means anything done"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 285.1 scope and valuation of property or service.",
+          "anchor": "in determining the value of a property or a service."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional term definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides or deemings.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-PROP for 'property'.",
+          "anchor": "property"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-2",
+      "provision": "285.1(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'makes or furnishes, participates in the making of or causes another person to make or furnish' aligns with FR 'fait ou présente, ou fait faire ou présenter par une autre personne, ... ou qui participe à un tel énoncé'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes planner penalty liability ('is liable to a penalty').",
+          "anchor": "is liable to a penalty in respect of the false statement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-words summary naming the person who makes, furnishes, participates in, or causes the false statement.",
+          "anchor": "Every person who makes or furnishes, participates in the making of or causes another person"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves all action verbs, knowledge/culpable-conduct standard, '(the other person)' cross-reference anchor, Part IX purpose test, and notes that the amount is set by s. 285.1(3).",
+          "anchor": "knows, or would reasonably be expected to know but for circumstances amounting to culpable conduct, is a false statement that could be used by another person"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Separates conduct, culpable-conduct knowledge standard, and usability by another person for a Part IX purpose.",
+          "anchor": "could be used by another person (in subsections (6) and (15) referred to as the “other person”) for a purpose of this Part"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Penalty quantum lives in s. 285.1(3); empty amounts on (2) is accurate.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Quantum lives in s. 285.1(3); null on (2) is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming exceptions sit on (6), (9), and (15)(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-FS, ETA-285.1-1-CC, and ETA-285.1-1-PART.",
+          "anchor": "participates in the making of"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-3-a",
+      "provision": "285.1(3)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the greater of $1,000 and the total of the person’s gross entitlements' matches FR '1 000 $ ou, s’il est plus élevé, le total des droits à paiement' (FR comparators.py C1 flag is a phrase-list false positive)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the s. 285.1(2) penalty amount for planning/valuation statements.",
+          "anchor": "The penalty to which a person is liable under subsection (2) in respect of a false statement is (a)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names 'a person liable under s. 285.1(2)'.",
+          "anchor": "a person is liable under subsection (2)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the planning/valuation branch trigger, notice-of-assessment timing for gross entitlements, formula, and s. 285.1(12)(b) input note.",
+          "anchor": "if the statement is made in the course of a planning activity or a valuation activity, the greater of $1,000 and the total of the person’s gross entitlements, at the time at which the notice of assessment of the penalty is sent"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records s. 285.1(2) liability and course-of-planning-or-valuation-activity trigger.",
+          "anchor": "made in the course of a planning activity or a valuation activity"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed minimum $1,000.",
+          "anchor": "$1,000"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Encodes greater(1000, grossEntitlements); matches golden cases at 0->1000, 999->1000, 1000->1000, 1001->1001, 25000->25000, and 40000->40000.",
+          "anchor": "the greater of $1,000 and the total of the person’s gross entitlements"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming exception from 285.1(15)(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-PA, ETA-285.1-1-VA, ETA-285.1-1-GE, and ETA-285.1-1-FS.",
+          "anchor": "planning activity or a valuation activity"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [
+        "ETA-285.1-3-a [fr/C1] FR wording '1 000 $ ou, s’il est plus élevé' is valid greater-of phrasing absent from comparators.py EN/FR pattern list."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-3-b",
+      "provision": "285.1(3)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(b) in any other case, $1,000.' matches FR 'b) dans les autres cas, 1 000 $.'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the residual $1,000 s. 285.1(2) penalty amount.",
+          "anchor": "(b) in any other case, $1,000."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits 'a person liable under s. 285.1(2)' from subsection (3) chapeau.",
+          "anchor": "a person is liable under subsection (2)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the residual 'in any other case' condition and $1,000 fixed penalty.",
+          "anchor": "in any other case, $1,000."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records s. 285.1(2) liability and negation of the para. (a) planning/valuation trigger.",
+          "anchor": "in any other case, $1,000."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records fixed penalty $1,000.",
+          "anchor": "$1,000."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Fixed statutory penalty recorded in amounts.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming exception from 285.1(15)(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-FS, ETA-285.1-1-PA, and ETA-285.1-1-VA used to determine whether para. (a) or (b) applies.",
+          "anchor": "false statement"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-4",
+      "provision": "285.1(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'makes, or participates in, assents to or acquiesces in the making of, a statement to, or by or on behalf of, another person' matches FR 'fait un énoncé à une autre personne ou qui participe, consent ou acquiesce à un énoncé fait par une autre personne, ou pour son compte'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Imposes preparer/participating misrepresentation penalty ('is liable to a penalty').",
+          "anchor": "is liable to a penalty in respect of the false statement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Plain-words summary naming the preparer/participant liable under s. 285.1(4).",
+          "anchor": "Every person who makes, or participates in, assents to or acquiesces in the making of"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'to, or by or on behalf of, another person', culpable-conduct knowledge test, Part IX usability, and notes quantum is set by s. 285.1(5).",
+          "anchor": "a statement to, or by or on behalf of, another person"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Separates conduct, knowledge/culpable-conduct standard, and Part IX usability by or on behalf of the other person.",
+          "anchor": "could be used by or on behalf of the other person for a purpose of this Part"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Quantum lives in s. 285.1(5); empty amounts is accurate.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Quantum lives in s. 285.1(5); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming exceptions sit on (6), (9), and (15)(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-FS, ETA-285.1-1-CC, and ETA-285.1-1-PART.",
+          "anchor": "participates in, assents to or acquiesces in"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-5",
+      "provision": "285.1(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'greater of (a) $1,000, and (b) the lesser of (i) the total of $100,000 and the person’s gross compensation ... and (ii) 50% of the total' matches FR 'au plus élevé des montants suivants : a) 1 000 $; b) le moins élevé des montants suivants : (i) la somme de 100 000 $ et de la rétribution brute ... (ii) 50 % du total' (comparators.py EN/FR C2 and FR C1 flags are false positives)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the s. 285.1(4) penalty formula.",
+          "anchor": "The penalty to which a person is liable under subsection (4) in respect of a false statement is the greater of"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names 'a person liable under s. 285.1(4)'.",
+          "anchor": "a person is liable under subsection (4)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the $1,000 floor, the $100,000 + grossCompensation cap, 50% of (A)+(B)+(C), the s. 125 nil floor on (A), and explicitly marks the single-instance formula limitation per docs/rule-shape.md.",
+          "anchor": "the amount determined by the formula A - B where A is the net tax of the other person for the period, and B is the amount that would be the net tax of the other person for the period if the statement were not a false statement"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records s. 285.1(4) liability trigger; relevance conditions for (A), (B), (C) are stated in statement and input convention.",
+          "anchor": "liable under subsection (4) in respect of a false statement"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records $1,000 minimum, $100,000 cap component, and 50% rate.",
+          "anchor": "total of $100,000 and the person’s gross compensation"
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Encodes greater(1000, lesser(100000 + grossCompensation, 50/100 * (excess(netTax, netTaxIfNotFalse) + excess(taxPayable, taxPayableIfNotFalse) + excess(rebateIfNotFalse, rebatePayable)))); (A) properly uses excess under ETA s. 125, and all 6 golden cases match.",
+          "anchor": "the greater of (a) $1,000, and (b) the lesser of (i) the total of $100,000 and the person’s gross compensation"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing overrides; incoming exception from 285.1(15)(a).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-GC and ETA-285.1-1-FS; 'net tax' and 'reporting period' are s. 123(1) external terms.",
+          "anchor": "gross compensation"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Multi-period / multi-rebate summation across reporting periods, taxes payable, and rebates in s. 285.1(5)(b)(ii), and general nil-floor s. 125",
+          "where": "CaLaw.Rules.Expr single-instance limit (marked in statement) and ETA s. 125 (outside block)",
+          "limits": "formula, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [
+        "ETA-285.1-5 [en/C2] $100,000 is part of the compound sum 'total of $100,000 and the person's gross compensation', not a standalone cap.",
+        "ETA-285.1-5 [fr/C1] FR 'au plus élevé des montants suivants : a) 1 000 $' is valid greater-of phrasing absent from comparators.py list.",
+        "ETA-285.1-5 [fr/C2] 100 000 $ is part of the compound sum 'la somme de 100 000 $ et de la rétribution brute'."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-6",
+      "provision": "285.1(6)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'not considered to have acted in circumstances amounting to culpable conduct ... solely because the advisor relied, in good faith' matches FR 'n’est pas considérée comme ayant agi dans des circonstances équivalant à une conduite coupable ... du seul fait qu’elle s’est fondée, de bonne foi'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Provides a good-faith reliance safe-harbour exemption taking advisors out of culpable-conduct liability under s. 285.1(2) and (4).",
+          "anchor": "is not considered to have acted in circumstances amounting to culpable conduct"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'an advisor acting on behalf of the other person'.",
+          "anchor": "a person (in this subsection and in subsection (7) referred to as the “advisor”) who acts on behalf of the other person"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves s. 285.1(2)/(4) scope, 'solely because', good-faith reliance on information provided by or on behalf of the other person, and resultant failure to verify, investigate or correct.",
+          "anchor": "relied, in good faith, on information provided to the advisor by or on behalf of the other person or, because of such reliance, failed to verify, investigate or correct the information."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records acting on behalf of the other person and the 'solely because' good-faith reliance / non-verification requirement.",
+          "anchor": "solely because the advisor relied, in good faith"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational exemption; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edges to both named subsections 285.1(2) and 285.1(4).",
+          "anchor": "For the purposes of subsections (2) and (4)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-CC and ETA-285.1-1-FS.",
+          "anchor": "culpable conduct in respect of the false statement"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Standard of 'good faith' reliance in advisor tax-penalty cases",
+          "where": "Case law (outside packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-7",
+      "provision": "285.1(7)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Subsection (6) does not apply in respect of a statement that an advisor makes, or participates in, assents to or acquiesces in the making of, in the course of an excluded activity' matches FR 'Le paragraphe (6) ne s’applique pas à l’énoncé qu’un conseiller fait, ou auquel il participe, consent ou acquiesce, dans le cadre d’une activité exclue'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when s. 285.1(6) applies by disapplying it for excluded activities ('applicationGate' per docs/rule-shape.md).",
+          "anchor": "Subsection (6) does not apply in respect of a statement"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'an advisor'.",
+          "anchor": "an advisor makes, or participates in"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the disapplication of s. 285.1(6) for statements made, participated in, assented to, or acquiesced in during an excluded activity.",
+          "anchor": "Subsection (6) does not apply in respect of a statement that an advisor makes, or participates in, assents to or acquiesces in the making of, in the course of an excluded activity."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures advisor conduct and course-of-excluded-activity trigger.",
+          "anchor": "in the course of an excluded activity."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational gate; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge to 285.1(6) matching 'does not apply' operative words per docs/rule-shape.md (DIV-83-2.2 model).",
+          "anchor": "Subsection (6) does not apply in respect of a statement"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-EA and ETA-285.1-1-PART.",
+          "anchor": "in the course of an excluded activity"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-8-a",
+      "provision": "285.1(8)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'For the purpose of applying this section (other than subsections (4) and (5)) ... the false statements are deemed to be one false statement' aligns with FR 'Les règles suivantes s’appliquent dans le cadre du présent article, sauf les paragraphes (4) et (5) : a) ... ceux-ci sont réputés être un seul faux énoncé'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule encoded as 'definition' per docs/rule-shape.md.",
+          "anchor": "the false statements are deemed to be one false statement"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition/deeming convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the section scope '(other than s. 285.1(4) and (5))', all verbs, two-or-more trigger, and both (i) planning activities and (ii) valuation activity branches.",
+          "anchor": "For the purpose of applying this section (other than subsections (4) and (5)), (a) where a person makes or furnishes, participates in the making of or causes another person to make or furnish two or more false statements"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records two-or-more false statements, (i)/(ii) activity nexus, and exclusion of s. 285.1(4) and (5).",
+          "anchor": "(other than subsections (4) and (5))"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "'two or more' and 'one' are cardinal triggers/identities of the consolidation rule, not threshold formulas.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational deeming; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Deeming edge targets only '285.1(2)', narrowing the statutory scope 'For the purpose of applying this section (other than subsections (4) and (5))' and omitting affected encoded provisions such as 285.1(3)(a)-(b), 285.1(12)(a)-(b), and 285.1(14) (Pattern 55 / docs/rule-shape.md scope-target rule).",
+          "anchor": "For the purpose of applying this section (other than subsections (4) and (5))"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all six encoded terms used: ETA-285.1-1-FS, ETA-285.1-1-PA, ETA-285.1-1-VA, ETA-285.1-1-ENT, ETA-285.1-1-PROP, and ETA-285.1-1-PART.",
+          "anchor": "planning activities that are in respect of a particular arrangement, entity, plan, property or scheme, or (ii) a valuation activity"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-8-b",
+      "provision": "285.1(8)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'for greater certainty, a particular arrangement, entity, plan, property or scheme includes...' matches FR 'il est entendu qu’une entité donnée ou un arrangement, bien, mécanisme, plan ou régime donné comprend...'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Clarifying inclusive definition in s. 285.1(8)(b).",
+          "anchor": "for greater certainty, a particular arrangement, entity, plan, property or scheme includes"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'For greater certainty', s. 285.1(8)(a) anchor, participation vs acquisition of property, and 'one of the main purposes' tax-benefit test.",
+          "anchor": "one of the main purposes for a person’s participation in the arrangement, entity, plan or scheme, or a person’s acquisition of the property, is to obtain a tax benefit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional clarifying definition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries forGreaterCertainty edge to 285.1(8)(a) quoting 'for greater certainty'.",
+          "anchor": "for greater certainty"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-ENT, ETA-285.1-1-PROP, and ETA-285.1-1-TB.",
+          "anchor": "to obtain a tax benefit."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-9",
+      "provision": "285.1(9)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'clerical services (other than bookkeeping services) or secretarial services' matches FR 'des services de bureau (sauf la tenue de la comptabilité) ou des services de secrétariat'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exempts persons providing solely clerical (excluding bookkeeping) or secretarial services.",
+          "anchor": "a person is not considered to have made or furnished, or participated in, assented to or acquiesced in the making of, a false statement solely because"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'a person who provided clerical or secretarial services'.",
+          "anchor": "the person provided clerical services (other than bookkeeping services) or secretarial services"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'For s. 285.1', 'solely because', and the express '(other than bookkeeping services)' carve-out.",
+          "anchor": "clerical services (other than bookkeeping services) or secretarial services with respect to the statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the 'only involvement' ('solely because') prerequisite and bookkeeping exclusion.",
+          "anchor": "solely because the person provided clerical services (other than bookkeeping services)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational exemption; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edges to both substantive liability rules 285.1(2) and 285.1(4) whose conduct elements s. 285.1(9) negates.",
+          "anchor": "a person is not considered to have made or furnished, or participated in, assented to or acquiesced in the making of, a false statement solely because"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-FS and ETA-285.1-1-PART.",
+          "anchor": "false statement"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Boundaries of 'clerical services', 'bookkeeping services', and 'secretarial services'",
+          "where": "Case law (outside packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-10",
+      "provision": "285.1(10)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Despite subsection (6) ... is deemed to be a statement that the person would reasonably be expected to know, but for circumstances amounting to culpable conduct, is a false statement' matches FR 'Malgré le paragraphe (6) ... est réputé être un énoncé dont elle aurait vraisemblablement su, n’eût été de circonstances équivalant à une conduite coupable, qu’il constitue un faux énoncé'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule encoded as 'definition' per docs/rule-shape.md.",
+          "anchor": "is deemed to be a statement that the person would reasonably be expected to know"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition/deeming convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'Despite s. 285.1(6)', both maker limbs (opined on stated value / course of excluded activity), and both out-of-range branches (less than or greater than prescribed percentage * FMV).",
+          "anchor": "(a) less than the product obtained when the prescribed percentage for the property or service is multiplied by the fair market value of the property or service; or (b) greater than the product"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records valuation statement subject, maker disjunction, and prescribed-percentage * FMV range condition.",
+          "anchor": "made by the person who opined on the stated value or by a person in the course of an excluded activity"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prescribed percentages live in Regulations outside the statute text (named gap); empty amounts is accurate.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Threshold depends on unencoded prescribed percentages in Regulations; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries notwithstanding edge to 285.1(6) ('Despite subsection (6)') and two deeming edges targeting both provisions carrying the culpable-conduct knowledge element (285.1(2) and 285.1(4)).",
+          "anchor": "Despite subsection (6)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-EA, ETA-285.1-1-CC, ETA-285.1-1-FS, and ETA-285.1-1-PROP.",
+          "anchor": "in the course of an excluded activity"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Prescribed percentages for properties or services and meaning of 'fair market value'",
+          "where": "Regulations (outside E-15.xml) and case law",
+          "limits": "statement, conditions, amounts, formula"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-11",
+      "provision": "285.1(11)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'if the person establishes that the stated value was reasonable in the circumstances and that the statement was made in good faith and, where applicable, was not based on one or more assumptions...' matches FR 'si la personne établit que la valeur attribuée était raisonnable dans les circonstances et que l’énoncé a été fait de bonne foi et, le cas échéant, n’était pas fondé sur une ou plusieurs hypothèses...'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exempts a person from the s. 285.1(10) valuation deeming upon establishing reasonableness and good faith.",
+          "anchor": "Subsection (10) does not apply to a person in respect of a statement as to the value"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'a person who stated a value'.",
+          "anchor": "if the person establishes that the stated value was reasonable"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves burden on the person to establish all three cumulative requirements (reasonable value, good faith, and 'where applicable' no known/culpable unreasonable or misleading assumptions).",
+          "anchor": "where applicable, was not based on one or more assumptions that the person knew or would reasonably be expected to know, but for circumstances amounting to culpable conduct, were unreasonable or misleading in the circumstances."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Separates all three statutory conditions the person must establish.",
+          "anchor": "the stated value was reasonable in the circumstances and that the statement was made in good faith"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational exemption; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge to 285.1(10) quoting 'Subsection (10) does not apply to a person'.",
+          "anchor": "Subsection (10) does not apply to a person"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-PROP and ETA-285.1-1-CC.",
+          "anchor": "culpable conduct"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Standards for 'reasonable in the circumstances', 'good faith', and 'unreasonable or misleading' assumptions",
+          "where": "Case law (outside packet)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-12-a",
+      "provision": "285.1(12)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN '(i) ... deemed to be an assessment of a separate penalty, and (ii) in any other case, the notice of assessment ... is deemed not to have been sent' aligns with FR 'les présomptions suivantes s’appliquent : (i) ... réputée être une cotisation concernant une pénalité distincte, (ii) dans les autres cas, l’avis de cotisation ... est réputé ne pas avoir été envoyé'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule encoded as 'definition' per docs/rule-shape.md.",
+          "anchor": "is deemed to be an assessment of a separate penalty"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition/deeming convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 285.1 scope, prior gross-entitlements assessment trigger, and both (i) greater gross entitlements at later time and (ii) any other case deemings.",
+          "anchor": "if the person’s gross entitlements in respect of the activity are greater at that later time, the assessment of the penalty made at that later time is deemed to be an assessment of a separate penalty"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records assessment of gross-entitlements-based s. 285.1(2) penalty and later assessment.",
+          "anchor": "another assessment of the penalty is made at a later time"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational deeming; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Both deeming edges target only '285.1(3)(a)', narrowing the chapeau scope 'For the purpose of applying this section' and omitting affected encoded provisions: 285.1(12)(b) (which turns on whether prior assessment notices were 'sent to the person before that time'), 285.1(2), and 285.1(14) (Pattern 55 / scope narrowing).",
+          "anchor": "For the purpose of applying this section"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-GE, ETA-285.1-1-PA, and ETA-285.1-1-VA.",
+          "anchor": "gross entitlements at any time in respect of a planning activity or a valuation activity"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-12-b",
+      "provision": "285.1(12)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall exclude the total of all amounts each of which is the amount of a penalty (other than a penalty the assessment of which is void because of subsection (13))' matches FR 'est exclu des droits à paiement ... le total des montants représentant chacun le montant d’une pénalité (sauf celle dont la cotisation est nulle par l’effet du paragraphe (13))'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Modifies the statutory computation/meaning of 'gross entitlements' for s. 285.1.",
+          "anchor": "a person’s gross entitlements at any time in respect of a planning activity or a valuation activity, in the course of which the person makes or furnishes, participates in the making of or causes another person to make or furnish a false statement, shall exclude"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'For s. 285.1', prior-notice-sent timing, s. 285.1(3)(a) penalty scope for the false statement, and the '(other than penalties whose assessment is void under s. 285.1(13))' carve-out.",
+          "anchor": "(other than a penalty the assessment of which is void because of subsection (13)) determined under paragraph (3)(a) in respect of the false statement for which notice of the assessment was sent to the person before that time"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures activity/false-statement nexus, non-void s. 285.1(3)(a) penalty filter, and prior-notice timing.",
+          "anchor": "for which notice of the assessment was sent to the person before that time"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Exclusion over an unbounded set of prior assessments stays in prose; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides; parenthetical reference to void assessments under (13) is an internal filter, not an override of (13).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all five encoded terms used: ETA-285.1-1-GE, ETA-285.1-1-PA, ETA-285.1-1-VA, ETA-285.1-1-FS, and ETA-285.1-1-PART.",
+          "anchor": "gross entitlements at any time in respect of a planning activity or a valuation activity"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-12-c",
+      "provision": "285.1(12)(c)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'to the extent that the false statement was used by or on behalf of that other person' matches FR 'dans la mesure où cet énoncé a été utilisé par cette autre personne ou pour son compte'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Modifies the computation/meaning of 'gross compensation' for s. 285.1.",
+          "anchor": "the person’s gross compensation at any time in respect of the false statement that could be used by or on behalf of the other person shall exclude"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'For s. 285.1', s. 285.1(4)/(5) nexus, non-void under (13) carve-out, 'to the extent that the false statement was used by or on behalf of that other person', and prior-notice timing.",
+          "anchor": "to the extent that the false statement was used by or on behalf of that other person and for which notice of the assessment was sent to the person before that time."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records s. 285.1(4) assessment, s. 285.1(5) non-void penalty + 'to the extent used' qualifier, and prior-notice timing.",
+          "anchor": "to the extent that the false statement was used by or on behalf of that other person"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Exclusion over an unbounded set of prior assessments stays in prose; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides; parenthetical reference to (13) is a carve-out filter inside the exclusion definition.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-GC and ETA-285.1-1-FS.",
+          "anchor": "gross compensation at any time in respect of the false statement"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-13",
+      "provision": "285.1(13)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'For the purposes of this Part, if an assessment ... is vacated, the assessment is deemed to be void' matches FR 'Pour l’application de la présente partie, la cotisation ... est réputée nulle si elle a été annulée'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule encoded as 'definition' per docs/rule-shape.md.",
+          "anchor": "the assessment is deemed to be void."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition/deeming convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'For Part IX' scope, s. 285.1(2) or (4) penalty assessment, vacatur trigger, and deemed voidness.",
+          "anchor": "For the purposes of this Part, if an assessment of a penalty that is referred to in subsection (2) or (4) is vacated, the assessment is deemed to be void."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures vacatur of a penalty assessment referred to in s. 285.1(2) or (4).",
+          "anchor": "if an assessment of a penalty that is referred to in subsection (2) or (4) is vacated"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational deeming; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Deeming edge targets '285.1(12)' (an unencoded parent label), narrowing the express statutory scope 'For the purposes of this Part' / 'Pour l’application de la présente partie' (Part IX, including external assessment/collection provisions as well as s. 285.1(12)(b)-(c) and (14)) against docs/rule-shape.md ('this Part' target rule) and Pattern 55.",
+          "anchor": "For the purposes of this Part"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part IX assessment, objection, appeal, and collection consequences of a void assessment",
+          "where": "ETA Part IX Division VIII (outside block)",
+          "limits": "overrides, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-14",
+      "provision": "285.1(14)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'not more than the greater of (a) the total amount of the penalties ... under subsection (2) ... and (b) the total amount of the penalties ... under subsection (4)' matches FR 'n’excédant pas le plus élevé des montants suivants : a) le total des pénalités ... selon le paragraphe (2) ... b) le total des pénalités ... selon le paragraphe (4)'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the combined maximum penalty liability for one false statement.",
+          "anchor": "is liable to pay a penalty that is not more than the greater of"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names 'a person liable under both s. 285.1(2) and (4) for the same false statement'.",
+          "anchor": "A person who is liable at any time to a penalty under both subsections (2) and (4) in respect of the same false statement"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves concurrent liability at a time, same-false-statement anchor, 'not more than the greater of', both totals, and notes 'the formula gives that maximum' per docs/rule-shape.md.",
+          "anchor": "not more than the greater of (a) the total amount of the penalties to which the person is liable at that time under subsection (2) in respect of the statement, and (b) the total amount of the penalties to which the person is liable at that time under subsection (4)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records simultaneous liability at that time under both s. 285.1(2) and (4) for the same false statement.",
+          "anchor": "liable at any time to a penalty under both subsections (2) and (4) in respect of the same false statement"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants in s. 285.1(14).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Encodes greater(totalPenaltiesUnder2, totalPenaltiesUnder4) as the statutory ceiling itself (explained in statement since CaLaw.Rules.Expr computes an amount rather than an inequality); golden cases (40000, 15000)->40000 pass.",
+          "anchor": "the greater of (a) the total amount of the penalties to which the person is liable at that time under subsection (2) in respect of the statement, and (b) the total amount of the penalties to which the person is liable at that time under subsection (4)"
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No explicit override words; interacts as a combined ceiling on (2) and (4) penalties.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-FS for 'false statement'.",
+          "anchor": "false statement"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-15-a",
+      "provision": "285.1(15)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'employee (other than a specified employee, as defined in subsection 248(1) of the Income Tax Act, or an employee engaged in an excluded activity)' matches FR 'salarié (sauf un employé déterminé, au sens du paragraphe 248(1) de la Loi de l’impôt sur le revenu, ou un salarié exerçant une activité exclue)'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Exempts qualifying employees of the other person from s. 285.1(2)-(5).",
+          "anchor": "subsections (2) to (5) do not apply to the employee"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately names 'an employee of the other person'.",
+          "anchor": "is employed by the other person referred to in subsections (2) and (4)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries forward the shared s. 285.1(15) chapeau, both carve-outs ('specified employee' under ITA s. 248(1) and 'excluded activity'), and the 'to the extent that' Part IX purpose limit.",
+          "anchor": "If an employee (other than a specified employee, as defined in subsection 248(1) of the Income Tax Act , or an employee engaged in an excluded activity) is employed by the other person referred to in subsections (2) and (4) (a) subsections (2) to (5) do not apply to the employee to the extent that the false statement could be used by or on behalf of the other person for a purpose of this Part"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records employment by the other person, both chapeau carve-outs, and the 'to the extent that' usability limit.",
+          "anchor": "to the extent that the false statement could be used by or on behalf of the other person for a purpose of this Part"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational exemption; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edges covering all five encoded rules in the range ss. 285.1(2) to (5) ((2), (3)(a), (3)(b), (4), (5)) per Pattern 52.",
+          "anchor": "subsections (2) to (5) do not apply to the employee"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-EA and ETA-285.1-1-FS; 'specified employee' is defined in ITA s. 248(1) outside this block.",
+          "anchor": "an employee engaged in an excluded activity"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'specified employee' in Income Tax Act s. 248(1)",
+          "where": "Income Tax Act s. 248(1) (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-15-b",
+      "provision": "285.1(15)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the conduct of the employee is deemed to be that of the other person for the purpose of applying section 285 to the other person' matches FR 'sa conduite est réputée être celle de l’autre personne pour l’application de l’article 285 à celle-ci'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming attribution rule encoded as 'definition' per docs/rule-shape.md.",
+          "anchor": "the conduct of the employee is deemed to be that of the other person"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries 'the Act' per definition/deeming convention.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries forward the shared s. 285.1(15) chapeau and both carve-outs alongside the deeming for applying s. 285 to the other person.",
+          "anchor": "for the purpose of applying section 285 to the other person."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries forward employment by the other person and both chapeau exclusions plus s. 285 application to the other person (Pattern 28 / 65 compliant).",
+          "anchor": "for the purpose of applying section 285 to the other person."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational deeming; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries deeming edge targeting external '285' (targetEncoded: false), matching the express target 'section 285'.",
+          "anchor": "the conduct of the employee is deemed to be that of the other person"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links ETA-285.1-1-EA; 'specified employee' (ITA s. 248(1)) and s. 285 are external.",
+          "anchor": "an employee engaged in an excluded activity"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Section 285 gross-negligence penalty and ITA s. 248(1) 'specified employee'",
+          "where": "ETA s. 285 (eta-admin-relief-direct-penalties) and ITA s. 248(1) (outside block)",
+          "limits": "statement, conditions, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ETA-285.1-16",
+      "provision": "285.1(16)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'the burden of establishing the facts justifying the assessment of the penalty is on the Minister' matches FR 'le ministre a la charge d’établir les faits qui justifient l’imposition de la pénalité'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'definition' ('actor: the Act'), treating an adjudicative burden allocation as a structural principle. However, neither EN ('the burden ... is on the Minister') nor FR ('le ministre a la charge d’établir') defines a term, and 'duty' on 'the Minister' (noting the evidentiary-onus strain per docs/rule-shape.md Marked Gaps #3) would preserve the explicit Ministerial bearer rather than hiding it under 'the Act'; neither of the 9 closed RuleKinds fits an onus-of-proof rule without strain.",
+          "anchor": "the burden of establishing the facts justifying the assessment of the penalty is on the Minister."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'the Act' as a consequence of classifying s. 285.1(16) as 'definition', whereas both EN ('is on the Minister') and FR ('le ministre a la charge d’établir') place the burden directly on 'the Minister'.",
+          "anchor": "le ministre a la charge d’établir les faits qui justifient l’imposition de la pénalité."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states appeal under Part IX, assessment under s. 285.1 or s. 285 in issue, and Ministerial burden of establishing the justifying facts.",
+          "anchor": "If, in an appeal under this Part, a penalty assessed by the Minister under this section or section 285 is in issue, the burden of establishing the facts justifying the assessment of the penalty is on the Minister."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures Part IX appeal and s. 285.1 or s. 285 penalty assessment in issue.",
+          "anchor": "in an appeal under this Part, a penalty assessed by the Minister under this section or section 285 is in issue"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric constants.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational burden rule; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; procedural burden allocation for Part IX penalty appeals.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses no block-encoded defined terms ('Minister' is in s. 123(1); s. 285 and Part IX appeal rules are external).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part IX appeal procedures and s. 285 penalty provisions",
+          "where": "ETA Part IX Division VIII (outside block)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should ETA s. 285.1(16) (burden of proof on the Minister in penalty appeals) be encoded as kind 'definition' with actor 'the Act' or kind 'duty' with actor 'the Minister' (with onus-of-proof strain noted)?",
+          "readingA": "Encoded reading: kind 'definition' with actor 'the Act', treating the burden-of-proof allocation as an adjudicative/structural rule of the Act rather than a mandatory 'shall'/'doit' command (docs/rule-shape.md lines 83-84, 93-96).",
+          "readingB": "Alternative reading: kind 'duty' with actor 'the Minister', because both EN ('the burden of establishing the facts justifying the assessment of the penalty is on the Minister') and FR ('le ministre a la charge d’établir les faits qui justifient l’imposition de la pénalité') name the Minister as the party bearing the obligation, and Marked Gaps #3 (docs/rule-shape.md lines 280-283) accommodates onus-of-proof strain in the statement.",
+          "whatTurnsOnIt": "Whether the norm graph records 'the Minister' as the actor bearing the evidentiary burden in penalty appeals or absorbs it under 'the Act' as a 'definition'."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
