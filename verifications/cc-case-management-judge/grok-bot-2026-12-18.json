@@ -1,0 +1,1627 @@
+{
+  "run": {
+    "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+    "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The block's registry notes record the drafter's family (OpenAI Codex GPT-6 Luna), but because this runner's family is undeclared, whether it is a different family cannot be established. Filed as second-reading, not cross-family-judge.",
+    "modelFamily": "unknown (Grok Bot)",
+    "model": "unknown",
+    "date": "2026-12-18",
+    "block": "cc-case-management-judge",
+    "statementHash": "stmt-a847547d (as recorded in the registry entry and claim issue #1639; not recomputed)",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "repoCommitJudged": "a7a50c78e19424a3bd7a00b1473eb134b8703aca",
+    "packets": "Assembled from results/cc-case-management-judge-rules.json, CaLaw/Rules/CcCaseManagementJudge.lean and tools/rules_cc-case-management-judge.py, against the full English and French text of ss. 551.1-551.7 extracted from the pinned XML (eng/acts/C-46.xml, fra/lois/C-46.xml), plus the s. 2 definitions, s. 599(1) and s. 600, docs/rule-shape.md, docs/lawyer-agent.md, docs/error-patterns.md and the golden cases in results/cc-case-management-judge-golden.json.",
+    "relationToEarlierRuns": "The block's registry verifications array on main is empty; the same-family blind second reading (openai-codex-gpt6-luna-2026-12-18) is filed as files only. Its raw verdicts were opened only after every verdict in perRule was written (blind verdicts frozen, sha256 43c85878f098ac36ce38f4102514a2051ba12c791bc84c06c951c19d346c5736).",
+    "applicability": "Scoped sections in force 2011-08-15 (S.C. 2011, c. 16, s. 4; SI/2011-62). s. 551.1(3) repealed and s. 551.3(1) reframed from 2019-09-19 (S.C. 2019, c. 25, ss. 250-251, s. 406). The XML shows s. 551.1(3) as '[Repealed, 2019, c. 25, s. 250]' / '[Abrogé, 2019, ch. 25, art. 250]' with no operative text; no rule encodes it. No rule is outside the represented window [2019-09-19, 2026-07-21]."
+  },
+  "mechanical": {
+    "tools/rules_cc-case-management-judge.py": "cc-case-management-judge: 25 rules ({'applicationGate': 2, 'definition': 2, 'duty': 12, 'permission': 1, 'power': 8}); 3 override edges (1 resolved inside the block, 2 marked unencoded); 18 definition links; 0 formulas; 3 combinations; 5 golden cases (3 pre-draft fact patterns, 2 applicability-boundary cases); all quote, override-words and section checks pass. No diff against committed files.",
+    "quote substring check (this run)": "all 25 quotes and all 3 override-words strings are verbatim substrings of the English ss. 551.1-551.7 text",
+    "lake build CaLaw": "SKIPPED locally: full-tree lake build CaLaw and CI smoke shards not run on the local box because of RAM limits (16 GB, shared); left to GitHub Actions CI. This verification PR modifies zero .lean files.",
+    "lake env lean CaLaw/Rules/CcCaseManagementJudge.lean": "SKIPPED locally: the module's import CaLaw.Rules.CcAppealsSupremeCourt is not built in the local .lake cache and Rules.olean is 135 MB; left to GitHub Actions CI. This verification PR modifies zero .lean files.",
+    "grep sorry|native_decide in CaLaw/": "no matches",
+    "tools/check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only)",
+    "tools/check_golden.py": "GOLDEN CHECK PASSED (full, with source XML)",
+    "tools/check_counts.py": "COUNTS CHECK PASSED",
+    "tools/test_law_history.py": "Ran 4 tests: OK",
+    "tools/check_design_rules.py": "100 warning(s), 0 error(s); none concerns cc-case-management-judge",
+    "tools/comparators.py": "comparator accounting: 0 formula rules, 0 unaccounted items",
+    "CI smoke shards": "SKIPPED locally: full-tree lake build CaLaw and CI smoke shards not run on the local box because of RAM limits (16 GB, shared); left to GitHub Actions CI. This verification PR modifies zero .lean files.",
+    "re-run 2026-12-18 (finish)": "rules_cc-case-management-judge.py: all quote, override-words and section checks pass; check_golden.py PASSED; check_counts.py PASSED; check_design_rules.py 100 warning(s), 0 error(s), none concerning cc-case-management-judge; test_law_history.py 4 tests OK; comparators.py 0 formula rules, 0 unaccounted items; accounting.py 25 rules, 0 unaccounted items; grep sorry|native_decide in CaLaw/: no matches."
+  },
+  "accounting": {
+    "command": "tools/accounting.py --rules results/cc-case-management-judge-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "result": "accounting: 25 rules, 0 unaccounted items (exit 0). Accounting did not flag the missing links on CC-551.7-1 (prosecutor, accused) or CC-551.7-8 (peace officer), because those definitions are not encoded inside this block."
+  },
+  "totals": {
+    "rulesJudged": 25,
+    "rulesTotal": 25,
+    "fieldsJudged": 200,
+    "ok": 173,
+    "wrong": 17,
+    "contestable": 6,
+    "missing": 4,
+    "byField": {
+      "kind": {
+        "ok": 23,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 23,
+        "contestable": 2
+      },
+      "statement": {
+        "wrong": 17,
+        "ok": 8
+      },
+      "conditions": {
+        "ok": 23,
+        "missing": 2
+      },
+      "amounts": {
+        "ok": 25
+      },
+      "formula": {
+        "ok": 25
+      },
+      "overrides": {
+        "ok": 24,
+        "contestable": 1
+      },
+      "defLinks": {
+        "ok": 22,
+        "contestable": 1,
+        "missing": 2
+      }
+    },
+    "rulesRightOnEveryField": 8
+  },
+  "defects": [
+    {
+      "id": "D-1",
+      "rules": [
+        "CC-551.1-1",
+        "CC-551.1-2",
+        "CC-551.3-1",
+        "CC-551.3-4",
+        "CC-551.4-1",
+        "CC-551.4-2",
+        "CC-551.6-1",
+        "CC-551.6-2",
+        "CC-551.7-1",
+        "CC-551.7-2",
+        "CC-551.7-2B",
+        "CC-551.7-3",
+        "CC-551.7-4",
+        "CC-551.7-6",
+        "CC-551.7-8",
+        "CC-551.7-11"
+      ],
+      "fields": [
+        "statement"
+      ],
+      "class": "reviewer commentary embedded in the operative statement (error pattern 95)",
+      "summary": "16 statements append the marker \"The prose conditions are marked debt under Design Plan v2.\", which is not enacted text. CC-551.4-1, CC-551.6-2 and CC-551.7-8 also append bilingual commentary, and CC-551.2 appends bilingual commentary without the debt marker (17 statements in all). The operative content of each statement otherwise matches the provision.",
+      "anchor": "The prose conditions are marked debt under Design Plan v2."
+    },
+    {
+      "id": "D-2",
+      "rules": [
+        "CC-551.7-1"
+      ],
+      "fields": [
+        "defLinks"
+      ],
+      "class": "dropped definition links (error pattern 17)",
+      "summary": "s. 551.7(1) uses \"on application by the prosecutor or the accused\", the same phrase as s. 551.1(1), where CC-551.1-1 links CC-2-PROSECUTOR and CC-2-PERSON; CC-551.7-1 has defLinks [].",
+      "anchor": "may, on application by the prosecutor or the accused or on his or her own motion, determine"
+    },
+    {
+      "id": "D-3",
+      "rules": [
+        "CC-551.7-8"
+      ],
+      "fields": [
+        "defLinks"
+      ],
+      "class": "dropped definition link (error pattern 17)",
+      "summary": "s. 551.7(8) uses \"peace officers\" / \"peace officer\". CC-2-PO is encoded elsewhere (results/cc-assaults-rules.json), and the parallel s. 600 rules (CC-600, CC-600-APPOINTMENT) link it. CC-551.7-8 links only CC-2-PERSON. The closure note calls peace officer unencoded by the imported slices, but it is encoded in the repo.",
+      "anchor": "is sufficient warrant, justification and authority to all sheriffs, keepers of prisons and peace officers"
+    },
+    {
+      "id": "D-4",
+      "rules": [
+        "CC-551.2"
+      ],
+      "fields": [
+        "conditions"
+      ],
+      "class": "extent limit not carried in conditions (error pattern 30)",
+      "summary": "conditions is empty, but the duty's included means is limited by \"to the extent possible\" (FR \"dans la mesure du possible\").",
+      "anchor": "ensuring that the evidence on the merits is presented, to the extent possible, without interruption"
+    },
+    {
+      "id": "D-5",
+      "rules": [
+        "CC-551.7-11"
+      ],
+      "fields": [
+        "conditions"
+      ],
+      "class": "attached statutory condition omitted from conditions (error pattern 32)",
+      "summary": "The second duty (return of documents) applies only \"in the case of a trial for which an indictment, information or writings were transmitted by an officer under subsection (6)\"; conditions carry only the adjudication trigger.",
+      "anchor": "in the case of a trial for which an indictment, information or writings were transmitted by an officer under subsection (6)"
+    }
+  ],
+  "contestable": [
+    {
+      "rule": "CC-551.3-1",
+      "field": "defLinks",
+      "anchor": "ordering, in each case set out in subsection 599(1)",
+      "note": "Links CC-2-PROVINCIAL-COURT-JUDGE, a term s. 551.3(1) does not use in either language; possibly surplus (pattern 19)."
+    },
+    {
+      "rule": "CC-551.3-4",
+      "field": "kind",
+      "anchor": "is binding on the parties for the remainder of the trial",
+      "note": "Binding-effect rule encoded as duty; a definition/scope reading is also defensible."
+    },
+    {
+      "rule": "CC-551.7-4",
+      "field": "actor",
+      "anchor": "the order may only be made",
+      "note": "Gate actor is the Chief Justice or Chief Judge; the other gate, CC-551.4-2, uses \"the Act\"."
+    },
+    {
+      "rule": "CC-551.7-4",
+      "field": "overrides",
+      "anchor": "However, the order may only be made in respect of a trial for an indictable offence",
+      "note": "No edge to CC-551.7-3 although \"However\" limits the subsection (3) order; other CC rules encode \"However\" as an exception edge."
+    },
+    {
+      "rule": "CC-551.7-8",
+      "field": "kind",
+      "anchor": "and the sheriff may appoint and authorize any peace officer",
+      "note": "Two limbs (order as authority; sheriff's power) in one power rule; the parallel s. 600 is split into CC-600 and CC-600-APPOINTMENT (pattern 39)."
+    },
+    {
+      "rule": "CC-551.7-8",
+      "field": "actor",
+      "anchor": "all sheriffs, keepers of prisons and peace officers",
+      "note": "Combined actor for the two limbs."
+    }
+  ],
+  "gapCalls": [
+    {
+      "id": "G1",
+      "rules": "CC-551.3-1",
+      "what": "The cases in which a change of territorial division may be ordered, and the conditions of s. 599.",
+      "where": "s. 599(1) (outside the block; encoded in cc-jury-venue-amendment-records)",
+      "limits": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "id": "G2",
+      "rules": "CC-551.3-1",
+      "what": "The content of Charter applications that may be adjudicated before the merits stage.",
+      "where": "Canadian Charter of Rights and Freedoms; case law",
+      "limits": [
+        "statement"
+      ]
+    },
+    {
+      "id": "G3",
+      "rules": "CC-551.3-1, CC-551.6-2, CC-551.7-9",
+      "what": "Which powers \"a trial judge has\" before the merits stage and at trial.",
+      "where": "general Criminal Code trial provisions and case law",
+      "limits": [
+        "statement"
+      ]
+    },
+    {
+      "id": "G4",
+      "rules": "CC-551.1-1, CC-551.1-2, CC-551.3-4, CC-551.7-1, CC-551.7-3",
+      "what": "The standards \"necessary for the proper administration of justice\" and \"interests of justice\".",
+      "where": "case law (outside the packet)",
+      "limits": [
+        "conditions"
+      ]
+    },
+    {
+      "id": "G5",
+      "rules": "CC-551.7-6, CC-551.7-8, CC-551.7-3, CC-551.7-11",
+      "what": "The s. 2 meanings of \"peace officer\" (encoded as CC-2-PO elsewhere), \"prison\", \"territorial division\" and \"writing\".",
+      "where": "Criminal Code s. 2",
+      "limits": [
+        "defLinks"
+      ]
+    },
+    {
+      "id": "G6",
+      "rules": "all",
+      "what": "Effect of general repeal savings (Interpretation Act s. 43) on appointments or proceedings spanning the 2019-09-19 repeal of s. 551.1(3).",
+      "where": "Interpretation Act s. 43; S.C. 2019, c. 25",
+      "limits": [
+        "conditions"
+      ]
+    }
+  ],
+  "escalations": [],
+  "guidanceNotes": [],
+  "bilingualNotes": [
+    {
+      "rule": "CC-551.1-1",
+      "note": "unresolved bilingual threshold (reserved). EN s. 551.1(1) \"if he or she is of the opinion that it is necessary for the proper administration of justice\" (the rule: \"if the appointment is considered necessary\") sets a necessity threshold; FR \"s'il est d'avis que cela servirait la bonne administration de la justice\" (is of the opinion that this would serve the proper administration of justice) is worded as a lower threshold. Whether the two formulations express the same threshold is not resolved by this run; the earlier statement that the shared meaning is the English necessity threshold is withdrawn. Flagged as a reserved bilingual threshold in s. 551.1(1) for resolution; no field verdict is changed."
+    },
+    {
+      "rule": "CC-551.1-2",
+      "note": "diverge-shared-meaning. FR \"une conférence entre les parties ou leurs avocats\" (a conference between the parties or their lawyers) is wider than EN \"a conference between the prosecutor and the accused or counsel for the accused\"; the shared meaning is the narrower English formulation, which the rule follows. Not escalated."
+    },
+    {
+      "rule": "CC-551.2",
+      "note": "diverge, shared meaning holds. FR \"favorise la tenue d'un procès équitable et efficace\" states the role directly where EN says \"shall assist in promoting\"; both impose the same role on the case management judge. Not escalated."
+    },
+    {
+      "rule": "CC-551.4-1",
+      "note": "diverge, shared meaning. FR (d) \"les décisions et ordonnances qu'il a rendues\" (made by the judge) is narrower than EN \"any orders and decisions\". Shared meaning is the narrower French; the rule follows the English and records the difference. Contestable only as to which list governs; not escalated."
+    },
+    {
+      "rule": "CC-551.6-2",
+      "note": "diverge, shared meaning. FR \"tous les pouvoirs dévolus à un juge\" (all the powers) vs EN \"the powers of a trial judge\"; no operative difference. Not escalated."
+    },
+    {
+      "rule": "CC-551.7-2B",
+      "note": "diverge-shared-meaning, as for s. 551.1(2): FR \"entre les parties ou leurs avocats\". Rule follows the English."
+    },
+    {
+      "rule": "CC-551.7-3",
+      "note": "diverge, minor. FR \"la question soulevée dans le cadre de plusieurs des procès en cause\" (several of the trials) vs EN \"some or all of the related trials\"; the rule follows the English. Not escalated."
+    },
+    {
+      "rule": "CC-551.7-8",
+      "note": "diverge, shared meaning. FR \"transférer et recevoir un accusé et à prendre à son égard les mesures prévues dans l'ordonnance\" vs EN \"removal, disposal and reception\"; the rule follows the English and records the difference. Not escalated."
+    }
+  ],
+  "bilingualPass": {
+    "CC-551.1-1": "unresolved bilingual threshold (reserved). EN s. 551.1(1) \"if he or she is of the opinion that it is necessary for the proper administration of justice\" (the rule: \"if the appointment is considered necessary\") sets a necessity threshold; FR \"s'il est d'avis que cela servirait la bonne administration de la justice\" (is of the opinion that this would serve the proper administration of justice) is worded as a lower threshold. Whether the two formulations express the same threshold is not resolved by this run; the earlier statement that the shared meaning is the English necessity threshold is withdrawn. Flagged as a reserved bilingual threshold in s. 551.1(1) for resolution; no field verdict is changed.",
+    "CC-551.1-2": "diverge-shared-meaning. FR \"une conférence entre les parties ou leurs avocats\" (a conference between the parties or their lawyers) is wider than EN \"a conference between the prosecutor and the accused or counsel for the accused\"; the shared meaning is the narrower English formulation, which the rule follows. Not escalated.",
+    "CC-551.1-4": "agree: FR \"n'empêchera pas celui-ci d'entendre la preuve sur le fond\".",
+    "CC-551.2": "diverge, shared meaning holds. FR \"favorise la tenue d'un procès équitable et efficace\" states the role directly where EN says \"shall assist in promoting\"; both impose the same role on the case management judge. Not escalated.",
+    "CC-551.3-1": "agree in substance. FR chapeau \"Il peut à cette fin notamment\" adds an express \"may\"; EN \"exercises the powers\" is equivalent in effect.",
+    "CC-551.3-2": "agree: FR \"Il ordonne la tenue d'une audience en vue d'exercer le pouvoir prévu à l'alinéa (1)g)\".",
+    "CC-551.3-3": "agree: FR \"Il exerce ce pouvoir, le cas échéant, au procès.\"",
+    "CC-551.3-4": "agree: FR \"sauf si le tribunal est convaincu que cela ne sert pas l'intérêt de la justice notamment parce qu'une preuve nouvelle a été fournie\".",
+    "CC-551.4-1": "diverge, shared meaning. FR (d) \"les décisions et ordonnances qu'il a rendues\" (made by the judge) is narrower than EN \"any orders and decisions\". Shared meaning is the narrower French; the rule follows the English and records the difference. Contestable only as to which list governs; not escalated.",
+    "CC-551.4-2": "agree: FR \"Le présent article ne s'applique pas au juge responsable de la gestion de l'instance qui est aussi celui qui entend la preuve sur le fond.\"",
+    "CC-551.5": "agree: FR places \"Sous réserve d'ajournement par le tribunal\" first; same qualification.",
+    "CC-551.6-1": "agree.",
+    "CC-551.6-2": "diverge, shared meaning. FR \"tous les pouvoirs dévolus à un juge\" (all the powers) vs EN \"the powers of a trial judge\"; no operative difference. Not escalated.",
+    "CC-551.7-1": "agree in substance.",
+    "CC-551.7-2": "agree.",
+    "CC-551.7-2B": "diverge-shared-meaning, as for s. 551.1(2): FR \"entre les parties ou leurs avocats\". Rule follows the English.",
+    "CC-551.7-3": "diverge, minor. FR \"la question soulevée dans le cadre de plusieurs des procès en cause\" (several of the trials) vs EN \"some or all of the related trials\"; the rule follows the English. Not escalated.",
+    "CC-551.7-4": "agree.",
+    "CC-551.7-5": "agree.",
+    "CC-551.7-6": "agree in substance. FR \"immédiatement\" vs EN \"without delay\"; same duty.",
+    "CC-551.7-7": "agree.",
+    "CC-551.7-8": "diverge, shared meaning. FR \"transférer et recevoir un accusé et à prendre à son égard les mesures prévues dans l'ordonnance\" vs EN \"removal, disposal and reception\"; the rule follows the English and records the difference. Not escalated.",
+    "CC-551.7-9": "agree in substance; FR \"tous les pouvoirs\".",
+    "CC-551.7-10": "agree.",
+    "CC-551.7-11": "agree."
+  },
+  "perRule": {
+    "CC-551.1-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"may ... appoint a judge as the case management judge\": a discretionary appointment power."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Chief Justice or the Chief Judge of the court before which a trial is to be or is being held or the judge that the Chief Justice or the Chief Judge designates\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative content matches s. 551.1(1) (trigger, necessity opinion, both timing limits). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Three conditions carry the application/own-motion trigger, the \"necessary for the proper administration of justice\" opinion, and the two timing limits (before jury selection; before the merits-evidence stage)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in s. 551.1(1)."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links prosecutor, person (for \"the accused\") and provincial court judge (\"a provincial court judge\"), all used in the subsection."
+      },
+      "bilingual": "unresolved bilingual threshold (reserved). EN s. 551.1(1) \"if he or she is of the opinion that it is necessary for the proper administration of justice\" (the rule: \"if the appointment is considered necessary\") sets a necessity threshold; FR \"s'il est d'avis que cela servirait la bonne administration de la justice\" (is of the opinion that this would serve the proper administration of justice) is worded as a lower threshold. Whether the two formulations express the same threshold is not resolved by this run; the earlier statement that the shared meaning is the English necessity threshold is withdrawn. Flagged as a reserved bilingual threshold in s. 551.1(1) for resolution; no field verdict is changed.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.1-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"may order that a conference ... or a hearing be held\": power."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"The Chief Justice or the Chief Judge or his or her designate\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches the English s. 551.1(2). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the purpose \"for the purpose of deciding if it is necessary for the proper administration of justice to proceed with the appointment\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links prosecutor, person (accused) and counsel, all named in the English text."
+      },
+      "bilingual": "diverge-shared-meaning. FR \"une conférence entre les parties ou leurs avocats\" (a conference between the parties or their lawyers) is wider than EN \"a conference between the prosecutor and the accused or counsel for the accused\"; the shared meaning is the narrower English formulation, which the rule follows. Not escalated.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.1-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"does not prevent him or her from becoming the judge who hears the evidence on the merits\": a permission (something allowed). Acceptable; no prohibition is created."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The appointed case management judge."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches \"The appointment of a judge as the case management judge does not prevent him or her from becoming the judge who hears the evidence on the merits.\""
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No condition in the text."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree: FR \"n'empêchera pas celui-ci d'entendre la preuve sur le fond\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall assist in promoting a fair and efficient trial\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"The case management judge\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The operative sentence matches s. 551.2, including \"to the extent possible\". But the statement appends reviewer commentary on the French wording (\"The French text uses “favorise” (promotes) rather than an express “shall assist”; this English duty wording records that bilingual difference.\"), which is not part of the operative proposition (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "conditions is empty, but s. 551.2 carries an extent limit: \"ensuring that the evidence on the merits is presented, to the extent possible, without interruption\" (FR \"dans la mesure du possible\"). Pattern 30 treats extent limits (\"to the extent that\") as conditions that must be in the conditions field; \"to the extent possible\" is the same kind of limit."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "diverge, shared meaning holds. FR \"favorise la tenue d'un procès équitable et efficace\" states the role directly where EN says \"shall assist in promoting\"; both impose the same role on the case management judge. Not escalated.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.3-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"exercises the powers that a trial judge has before that stage\": power."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the case management judge, as a trial judge\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "The statement carries the chapeau, all eight paragraphs (a)-(h), the six subparagraphs of (g), and \"subject to section 551.7\". The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"before the stage of the presentation of the evidence on the merits\" and the s. 551.7 qualification on paragraph (g)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "subjectTo edge on paragraph (g), words \"subject to section 551.7\", target 551.7; the edge sits on the provision containing the words. targetEncoded false is computed because no rule has provision exactly \"551.7\"."
+      },
+      "defLinks": {
+        "verdict": "contestable",
+        "reason": "Links CC-2-COUNT, which is used (\"the severance of counts\"). It also links CC-2-PROVINCIAL-COURT-JUDGE, but s. 551.3(1) does not use \"provincial court judge\" in either language; no sibling rule uses that link for a cross-reference either. Possibly a surplus link (pattern 19), though harmless. CC-2-PERSON for \"accused\" follows the block's convention."
+      },
+      "bilingual": "agree in substance. FR chapeau \"Il peut à cette fin notamment\" adds an express \"may\"; EN \"exercises the powers\" is equivalent in effect.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.3-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall order that a hearing be held\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"The case management judge\"."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches \"shall order that a hearing be held for the purpose of exercising the power referred to in paragraph (1)(g)\"."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No separate trigger; the purpose is in the statement."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree: FR \"Il ordonne la tenue d'une audience en vue d'exercer le pouvoir prévu à l'alinéa (1)g)\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.3-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Deems the exercise of the (1)(g) power to be \"at trial\"; definition kind covers deeming/scope provisions by convention."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\"."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches \"When the case management judge exercises the power referred to in paragraph (1)(g), he or she is doing so at trial.\""
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Definition-type rule; the trigger is in the statement."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No deeming edge is required for a timing/forum deeming of this kind; none recorded, acceptable."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree: FR \"Il exerce ce pouvoir, le cas échéant, au procès.\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.3-4": {
+      "kind": {
+        "verdict": "contestable",
+        "reason": "\"is binding on the parties for the remainder of the trial\": a binding-effect rule. Encoded as duty on the parties; it could equally be read as a scope/definition provision. Either reading is defensible."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"binding on the parties\": the parties bear the binding effect."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches, including the different-judge clause and \"unless the court is satisfied that it would not be in the interests of justice because, among other considerations, fresh evidence has been adduced\". The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the (1)(g) source and the unless-clause, correctly treating fresh evidence as one consideration among others (\"among other considerations\")."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "The \"unless\" carve-out is carried in conditions; no override edge is required for an internal unless-clause."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "CC-2-PERSON for \"parties\"/persons is acceptable."
+      },
+      "bilingual": "agree: FR \"sauf si le tribunal est convaincu que cela ne sert pas l'intérêt de la justice notamment parce qu'une preuve nouvelle a été fournie\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.4-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall ensure that the court record includes\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the case management judge\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches, including all five listed items (a)-(e). The statement also appends bilingual commentary (\"The French text specifies the decisions and orders made by the judge.\") and the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"When the case management judge is of the opinion that the measures ... have been taken — including adjudicating the issues that can be decided\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in (1); the s. 551.4(2) exception sits on its own rule with an edge to 551.4(1)."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "diverge, shared meaning. FR (d) \"les décisions et ordonnances qu'il a rendues\" (made by the judge) is narrower than EN \"any orders and decisions\". Shared meaning is the narrower French; the rule follows the English and records the difference. Contestable only as to which list governs; not escalated.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.4-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"This section does not apply to ...\": application gate."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches. The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"a case management judge who also hears the evidence on the merits\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "exception edge to 551.4(1), words \"This section does not apply\", resolved inside the block."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree: FR \"Le présent article ne s'applique pas au juge responsable de la gestion de l'instance qui est aussi celui qui entend la preuve sur le fond.\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.5": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall proceed continuously\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "The trial itself / the court conducting it; acceptable."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches \"Even if the judge who hears the evidence on the merits is not the same as the case management judge, the trial of an accused shall proceed continuously, subject to adjournment by the court.\""
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "The \"Even if\" clause extends rather than limits the duty; empty conditions acceptable."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "subjectTo edge, words \"subject to adjournment by the court\", target outside the block."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree: FR places \"Sous réserve d'ajournement par le tribunal\" first; same qualification.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.6-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall adjudicate any issue referred\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the case management judge\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches. The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"During the presentation of the evidence on the merits\" and referral by the judge hearing the merits evidence."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.6-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"may exercise the powers of a trial judge\": power."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the case management judge\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches. The statement appends bilingual commentary (\"The French text says “tous les pouvoirs” ... recorded as a bilingual difference.\") and the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"For the purposes of adjudicating an issue\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "diverge, shared meaning. FR \"tous les pouvoirs dévolus à un juge\" (all the powers) vs EN \"the powers of a trial judge\"; no operative difference. Not escalated.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-1": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"may ... determine if it is in the interests of justice\": power."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Chief Justice or the Chief Judge of that court or his or her designate\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches, including subparagraphs (i) to (iii), same province, same jurisdiction, and \"including ensuring consistent decisions\". The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the issue-type and same-province/same-jurisdiction conditions."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "missing",
+        "reason": "s. 551.7(1) uses \"on application by the prosecutor or the accused\", the same phrase as s. 551.1(1), where CC-551.1-1 links CC-2-PROSECUTOR and CC-2-PERSON. CC-551.7-1 has defLinks []. Pattern 17 (dropped definition links)."
+      },
+      "bilingual": "agree in substance.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-2": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Paragraph (a) \"shall take into account\": duty. The paragraph (b) power is split into CC-551.7-2B, so no mixed modality (pattern 93 avoided)."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Chief Justice or the Chief Judge or his or her designate\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches paragraph (a). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"To make the determination\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-2B": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"may order that a conference ... or a hearing be held\": power."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Chief Justice or Chief Judge, or designate (chapeau of (2))."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches paragraph (b). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the \"To make the determination\" purpose from the chapeau."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links prosecutor, person, counsel as in the parallel CC-551.1-2."
+      },
+      "bilingual": "diverge-shared-meaning, as for s. 551.1(2): FR \"entre les parties ou leurs avocats\". Rule follows the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-3": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall issue an order\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "Chief Justice or Chief Judge, or designate."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches, including all four order contents (a)-(d). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"If ... determines that it is in the interests of justice to adjudicate the issue at a joint hearing\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words in (3); the (4) limitation is a separate rule."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "\"territorial division\" is a named gap; no encoded term unlinked."
+      },
+      "bilingual": "diverge, minor. FR \"la question soulevée dans le cadre de plusieurs des procès en cause\" (several of the trials) vs EN \"some or all of the related trials\"; the rule follows the English. Not escalated.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-4": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"the order may only be made ... if the indictment has been preferred\": fixes when the (3) order may be made; applicationGate."
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Actor is \"Chief Justice or Chief Judge, or designate\". CC-551.4-2, the other gate, uses \"the Act\". A gate is a rule of the Act about when another rule applies; the choice is inconsistent within the block but not clearly wrong."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches, including the provincial court judge carve-out. The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the preferral condition and the \"other than a trial before a provincial court judge\" carve-out."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "contestable",
+        "reason": "overrides is empty. s. 551.7(4) opens \"However, the order may only be made ...\" (FR \"L'ordonnance ne peut toutefois viser ...\"), limiting the subsection (3) order, which is encoded as CC-551.7-3. Other Criminal Code rules encode \"However\" limitations as exception edges (e.g. CC-810.01-3.1, CC-344-2). Patterns 36/18 point toward an edge to 551.7(3); whether a gate must carry it is contestable."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links provincial court judge and indictment, both used."
+      },
+      "bilingual": "agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-5": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall cause a copy of the order to be included ... and to be provided\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"The Chief Justice or the Chief Judge or his or her designate\"."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Both limbs carried."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-6": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall ... transmit\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the officer in that territorial division who has custody of the indictment or information and the writings relating to the trial\"."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content matches. The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries the other-territorial-division condition and \"when he or she receives the order\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "Links clerk of the court and indictment. \"writings\" is a named gap."
+      },
+      "bilingual": "agree in substance. FR \"immédiatement\" vs EN \"without delay\"; same duty.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-7": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"shall require the parties ... to appear\": duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"The judge appointed under the order\"."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "No condition."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-8": {
+      "kind": {
+        "verdict": "contestable",
+        "reason": "The subsection has two limbs: the order \"is sufficient warrant, justification and authority\" (a status conferred on the order) and \"the sheriff may appoint and authorize any peace officer\" (a power). The parallel s. 600 is encoded as two rules, CC-600 (applicationGate) and CC-600-APPOINTMENT (power). One power rule bundling both is defensible but contestable (pattern 39)."
+      },
+      "actor": {
+        "verdict": "contestable",
+        "reason": "Combined actor: \"the order, as authority for all sheriffs, prison keepers and peace officers; a sheriff for the appointment power\". Two actors in one rule (pattern 39)."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Operative content of both limbs matches. The statement appends bilingual commentary and the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Carries \"made under subsection (2) or (3)\"."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "missing",
+        "reason": "s. 551.7(8) uses \"peace officers\" twice (\"all sheriffs, keepers of prisons and peace officers\"; \"appoint and authorize any peace officer\"). \"peace officer\" is defined in s. 2 and encoded as CC-2-PO (e.g. results/cc-assaults-rules.json). The parallel s. 600 rules link CC-2-PO in both limbs. CC-551.7-8 links only CC-2-PERSON. The block's closure calls peace officer a gap \"not encoded by the imported slices\", but it is encoded elsewhere in the repo. Pattern 17."
+      },
+      "bilingual": "diverge, shared meaning. FR \"transférer et recevoir un accusé et à prendre à son égard les mesures prévues dans l'ordonnance\" vs EN \"removal, disposal and reception\"; the rule follows the English and records the difference. Not escalated.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-9": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "\"may ... exercise the powers of a trial judge\": power."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"The judge appointed under the order\"."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "Purpose carried in statement."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree in substance; FR \"tous les pouvoirs\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-10": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Deeming/scope: \"he or she is doing so at trial\"; definition by convention, as CC-551.3-3."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the Act\"."
+      },
+      "statement": {
+        "verdict": "ok",
+        "reason": "Matches."
+      },
+      "conditions": {
+        "verdict": "ok",
+        "reason": "None needed."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No encoded defined term used."
+      },
+      "bilingual": "agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-551.7-11": {
+      "kind": {
+        "verdict": "ok",
+        "reason": "Two \"shall\" duties of the same judge; duty."
+      },
+      "actor": {
+        "verdict": "ok",
+        "reason": "\"the judge\" who adjudicated."
+      },
+      "statement": {
+        "verdict": "wrong",
+        "reason": "Both limbs carried (record inclusion; return of documents). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+      },
+      "conditions": {
+        "verdict": "missing",
+        "reason": "Conditions carry only \"Once the judge has adjudicated the issue\". The second duty applies only \"in the case of a trial for which an indictment, information or writings were transmitted by an officer under subsection (6)\"; that case-condition is in the statement but not in conditions (pattern 32)."
+      },
+      "amounts": {
+        "verdict": "ok",
+        "reason": "No quantity in the text."
+      },
+      "formula": {
+        "verdict": "ok",
+        "reason": "Nothing is computed."
+      },
+      "overrides": {
+        "verdict": "ok",
+        "reason": "No override words."
+      },
+      "defLinks": {
+        "verdict": "ok",
+        "reason": "No link required; \"indictment\" appears only in the second limb and is linked in CC-551.7-6. Not flagged."
+      },
+      "bilingual": "agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "versions after the pinned date"
+      ]
+    }
+  },
+  "disagreements": [
+    {
+      "rule": "CC-551.1-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "The operative content matches s. 551.1(1) (trigger, necessity opinion, both timing limits). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.1-1",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "openai-codex-gpt6-luna-2026-12-18": "contestable",
+      "note": "Links prosecutor, person (for \"the accused\") and provincial court judge (\"a provincial court judge\"), all used in the subsection. Prior run marked defLinks contestable only because s. 2 was outside its permitted packet."
+    },
+    {
+      "rule": "CC-551.1-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches the English s. 551.1(2). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.1-2",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "openai-codex-gpt6-luna-2026-12-18": "contestable",
+      "note": "Links prosecutor, person (accused) and counsel, all named in the English text. Prior run marked defLinks contestable only because s. 2 was outside its permitted packet."
+    },
+    {
+      "rule": "CC-551.2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "The operative sentence matches s. 551.2, including \"to the extent possible\". But the statement appends reviewer commentary on the French wording (\"The French text uses “favorise” (promotes) rather than an express “shall assist”; this English duty wording records that bilingual difference.\"), which is not part of the operative proposition (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.2",
+      "field": "conditions",
+      "thisRun": "missing",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "conditions is empty, but s. 551.2 carries an extent limit: \"ensuring that the evidence on the merits is presented, to the extent possible, without interruption\" (FR \"dans la mesure du possible\"). Pattern 30 treats extent limits (\"to the extent that\") as conditions that must be in the conditions field; \"to the extent possible\" is the same kind of limit."
+    },
+    {
+      "rule": "CC-551.3-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "The statement carries the chapeau, all eight paragraphs (a)-(h), the six subparagraphs of (g), and \"subject to section 551.7\". The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.3-4",
+      "field": "kind",
+      "thisRun": "contestable",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "\"is binding on the parties for the remainder of the trial\": a binding-effect rule. Encoded as duty on the parties; it could equally be read as a scope/definition provision. Either reading is defensible."
+    },
+    {
+      "rule": "CC-551.3-4",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches, including the different-judge clause and \"unless the court is satisfied that it would not be in the interests of justice because, among other considerations, fresh evidence has been adduced\". The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.3-4",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "openai-codex-gpt6-luna-2026-12-18": "contestable",
+      "note": "CC-2-PERSON for \"parties\"/persons is acceptable. Prior run marked defLinks contestable only because s. 2 was outside its permitted packet."
+    },
+    {
+      "rule": "CC-551.4-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches, including all five listed items (a)-(e). The statement also appends bilingual commentary (\"The French text specifies the decisions and orders made by the judge.\") and the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.4-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches. The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.6-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches. The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.6-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches. The statement appends bilingual commentary (\"The French text says “tous les pouvoirs” ... recorded as a bilingual difference.\") and the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-1",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches, including subparagraphs (i) to (iii), same province, same jurisdiction, and \"including ensuring consistent decisions\". The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-1",
+      "field": "defLinks",
+      "thisRun": "missing",
+      "openai-codex-gpt6-luna-2026-12-18": "not-applicable",
+      "note": "s. 551.7(1) uses \"on application by the prosecutor or the accused\", the same phrase as s. 551.1(1), where CC-551.1-1 links CC-2-PROSECUTOR and CC-2-PERSON. CC-551.7-1 has defLinks []. Pattern 17 (dropped definition links). Prior run marked defLinks not-applicable; this run read it as an empty link list to judge."
+    },
+    {
+      "rule": "CC-551.7-2",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches paragraph (a). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-2B",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches paragraph (b). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-2B",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "openai-codex-gpt6-luna-2026-12-18": "contestable",
+      "note": "Links prosecutor, person, counsel as in the parallel CC-551.1-2. Prior run marked defLinks contestable only because s. 2 was outside its permitted packet."
+    },
+    {
+      "rule": "CC-551.7-3",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches, including all four order contents (a)-(d). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-4",
+      "field": "actor",
+      "thisRun": "contestable",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Actor is \"Chief Justice or Chief Judge, or designate\". CC-551.4-2, the other gate, uses \"the Act\". A gate is a rule of the Act about when another rule applies; the choice is inconsistent within the block but not clearly wrong."
+    },
+    {
+      "rule": "CC-551.7-4",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches, including the provincial court judge carve-out. The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-4",
+      "field": "overrides",
+      "thisRun": "contestable",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "overrides is empty. s. 551.7(4) opens \"However, the order may only be made ...\" (FR \"L'ordonnance ne peut toutefois viser ...\"), limiting the subsection (3) order, which is encoded as CC-551.7-3. Other Criminal Code rules encode \"However\" limitations as exception edges (e.g. CC-810.01-3.1, CC-344-2). Patterns 36/18 point toward an edge to 551.7(3); whether a gate must carry it is contestable."
+    },
+    {
+      "rule": "CC-551.7-4",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "openai-codex-gpt6-luna-2026-12-18": "contestable",
+      "note": "Links provincial court judge and indictment, both used. Prior run marked defLinks contestable only because s. 2 was outside its permitted packet."
+    },
+    {
+      "rule": "CC-551.7-6",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content matches. The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-6",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "openai-codex-gpt6-luna-2026-12-18": "contestable",
+      "note": "Links clerk of the court and indictment. \"writings\" is a named gap. Prior run marked defLinks contestable only because s. 2 was outside its permitted packet."
+    },
+    {
+      "rule": "CC-551.7-8",
+      "field": "kind",
+      "thisRun": "contestable",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "The subsection has two limbs: the order \"is sufficient warrant, justification and authority\" (a status conferred on the order) and \"the sheriff may appoint and authorize any peace officer\" (a power). The parallel s. 600 is encoded as two rules, CC-600 (applicationGate) and CC-600-APPOINTMENT (power). One power rule bundling both is defensible but contestable (pattern 39)."
+    },
+    {
+      "rule": "CC-551.7-8",
+      "field": "actor",
+      "thisRun": "contestable",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Combined actor: \"the order, as authority for all sheriffs, prison keepers and peace officers; a sheriff for the appointment power\". Two actors in one rule (pattern 39)."
+    },
+    {
+      "rule": "CC-551.7-8",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Operative content of both limbs matches. The statement appends bilingual commentary and the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-8",
+      "field": "defLinks",
+      "thisRun": "missing",
+      "openai-codex-gpt6-luna-2026-12-18": "contestable",
+      "note": "s. 551.7(8) uses \"peace officers\" twice (\"all sheriffs, keepers of prisons and peace officers\"; \"appoint and authorize any peace officer\"). \"peace officer\" is defined in s. 2 and encoded as CC-2-PO (e.g. results/cc-assaults-rules.json). The parallel s. 600 rules link CC-2-PO in both limbs. CC-551.7-8 links only CC-2-PERSON. The block's closure calls peace officer a gap \"not encoded by the imported Prior run marked defLinks contestable only because s. 2 was outside its permitted packet."
+    },
+    {
+      "rule": "CC-551.7-11",
+      "field": "statement",
+      "thisRun": "wrong",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Both limbs carried (record inclusion; return of documents). The statement appends the reviewer marker \"The prose conditions are marked debt under Design Plan v2.\", which is not part of the enacted text (error pattern 95)."
+    },
+    {
+      "rule": "CC-551.7-11",
+      "field": "conditions",
+      "thisRun": "missing",
+      "openai-codex-gpt6-luna-2026-12-18": "ok",
+      "note": "Conditions carry only \"Once the judge has adjudicated the issue\". The second duty applies only \"in the case of a trial for which an indictment, information or writings were transmitted by an officer under subsection (6)\"; that case-condition is in the statement but not in conditions (pattern 32)."
+    }
+  ],
+  "notChecked": [
+    "case law: outside the packet by design; the standards in G4 were not judged.",
+    "guidance divergence: no guidance counterpart consulted.",
+    "provisions outside the closure: s. 599, the Charter, general trial-judge powers, Interpretation Act s. 43 read only for gap calls.",
+    "versions after the pinned date: not checked.",
+    "Statement hash stmt-a847547d: not recomputed."
+  ],
+  "frenchCoverage": {
+    "status": "covered",
+    "detail": "Every scoped provision of ss. 551.1-551.7 was read in full in English and French; the bilingual pass covers all 25 rules."
+  }
+}
