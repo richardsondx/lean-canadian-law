@@ -1438,7 +1438,28 @@ relying on the root in-force attribute. Preserve the raw labels in
 results/historical-differences.csv. Escalate conflicting language status.
 See [the source protocol](law-sources.md).
 
-### 85. Schedule provisions omitted from section lookup
+### 85. Conditional statutory fallback collapsed into an unconditional paraphrase
+
+A `statement` drops the statutory trigger condition for a fallback
+rule and substitutes an invented business-day or administrative
+qualifier on the fallback target, altering both when the fallback
+applies and what day or standard it selects. Instance: Income Tax
+Act s. 111(8) `"exchange rate"` (`ITA-111-8-ER` in `ita-losses`,
+Finding #255, PR #263), whose `statement` originally compressed
+`"on the day that includes that time or, if that day is not a
+business day, on the day that immediately precedes that day"`
+(`"le jour qui comprend ce moment ou, si ce jour n’est pas un jour
+ouvrable, la veille de ce jour"`) to `"on that day (or immediately
+preceding business day)"`, dropping the non-business-day trigger
+while adding an unstatutory business-day requirement to the
+preceding calendar day (for example, skipping Sunday to Friday
+instead of Saturday). Check: no mechanical form. Quote substring
+checks pass when the verbatim `quote` stops before the fallback
+clause; the second reading must check every fallback branch, its
+trigger condition, and any day/business-day qualifier directly
+against both official English and French statutory texts.
+
+### 86. Schedule provisions omitted from section lookup
 
 Schedule and Part provisions encoded outside `<Section>` elements
 were absent from the accounting tools' section index. Instance:
@@ -1448,7 +1469,7 @@ Excise Tax Act Schedule VIII and Schedule IX Parts I to IX in
 and their grouped provisions are indexed by the slice's canonical
 `Sch.` labels, and packet selection includes their XML structure.
 
-### 86. Clause-specific triggers and subject-matter limits flattened
+### 87. Clause-specific triggers and subject-matter limits flattened
 
 A rule combines several statutory grounds but drops a trigger or scope
 limiter attached to only one ground, broadening when the consequence
