@@ -580,6 +580,34 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
+### 33. Conjunctive statutory nexus omitted on a typed formula variable
+
+A rule compresses a multi-limb offset or formula component in
+`statement` and `conditions` to one limb—for example, retaining only
+the second subparagraph `(ii)` while dropping a threshold status
+condition and subparagraph `(i)`'s nexus requirement—leaving the
+rule's typed formula variable wider than the enacted statutory amount.
+Because the formula expression (`excess`, `add`, `sub`) and variable
+names remain syntactically valid and the rule's verbatim `quote` and
+`defLinks` sit on the parent subsection, Layer 0 quote checks and
+Layer 1 accounting/comparator checks pass with zero flags. Instance:
+Income Tax Act s. 74.4(2)(g)(i) (`ITA-74.4-2` in
+`ita-anti-avoidance`, Finding #566, fixed in PR #573), where
+`statement` compressed paragraph `(g)` (FR `s. 74.4(2)b)(iii)`) to
+`"taxable dividends included in the designated person's split income"`,
+omitting both `"where the designated person is a specified individual
+in relation to the year"` (`"lorsque la personne désignée est un
+particulier déterminé pour l’année"`) and subparagraph `(g)(i)`'s
+requirement that the dividends `"can reasonably be considered to be part
+of the benefit sought to be conferred"` (`"(A) il est raisonnable de
+considérer qu’ils font partie de l’avantage que l’on cherche à conférer"`),
+while subtracting `splitIncomeDividends` in `excess(...)`. Check: no
+complete mechanical form; the second reading checks every typed formula
+input variable's prose description and `conditions` against each
+conjunctive subparagraph and status condition in both English and
+French statutory texts.
+
+
 ### 42. Conditional definition or deeming rules leaving `conditions` empty
 
 A rule classified as `kind = definition` (including statutory deeming
@@ -612,7 +640,8 @@ verify that every statutory prerequisite, temporal bound, actor
 disjunction, purpose test, and scope limit is explicitly recorded in
 `conditions`.
 
-### 33. A time-indexed proportional deeming flattened into an aggregate statement
+
+### 34. A time-indexed proportional deeming flattened into an aggregate statement
 
 A rule paraphrases a statutory look-through or attribution deeming as a
 general proportional relationship, dropping the time at which the deemed

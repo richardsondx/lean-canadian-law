@@ -1337,32 +1337,52 @@ DATA = [
       "share of the capital stock of a corporation."),
 
     R("ITA-74.4-2", "74.4(2)", "74.4", "definition",
-      "an individual who transferred or lent property to a non-small-business "
-      "corporation to reduce income and benefit a designated person",
+      "an individual who transferred or lent property to a corporation to "
+      "reduce income and benefit a designated person",
       "Where an individual transfers or lends property to a corporation and "
       "one of the main purposes may reasonably be considered to be reducing "
       "the individual's income and benefiting a designated person, then for "
-      "any period throughout which (a) the designated person would be a "
-      "specified shareholder (reading s. 248(1) without paragraphs (a) and "
-      "(d) and excluding small business corporations from related "
-      "corporations), (b) the individual was resident in Canada, and (c) the "
-      "corporation was not a small business corporation, the individual is "
-      "deemed to have received as interest in the year the amount, if any, by "
-      "which (d) interest on the outstanding amount at the prescribed rate "
-      "exceeds the total of (e) actual interest received on the transfer/loan, "
-      "(f) taxable dividends included under s. 82(1) or 90(1) (other than "
-      "s. 84 deemed dividends) on excluded-consideration shares, and (g) "
-      "taxable dividends included in the designated person's split income. "
+      "any period after the loan or transfer throughout which (a) the "
+      "person is a designated person and would be a specified shareholder "
+      "(reading s. 248(1) without paragraphs (a) and (d) and excluding small "
+      "business corporations from related corporations), (b) the individual "
+      "was resident in Canada, and (c) the corporation was not a small "
+      "business corporation, the individual is deemed to have received as "
+      "interest in the year the amount, if any, by which (d) interest on "
+      "the outstanding amount at the prescribed rate exceeds the total of "
+      "(e) actual interest received in the year by the individual on the "
+      "transfer/loan, (f) amounts included in the individual's income for "
+      "the year under s. 82(1) or 90(1) in respect of taxable dividends "
+      "received by the individual in the year (other than s. 84 deemed "
+      "dividends) on shares received from the corporation as transfer "
+      "consideration or loan repayment (or substituted shares) that were "
+      "excluded consideration at receipt, and (g) where the designated "
+      "person is a specified individual in relation to the year, the amount "
+      "required to be included in computing the designated person's income "
+      "for the year in respect of all taxable dividends received by the "
+      "designated person that (i) can reasonably be considered to be part "
+      "of the benefit sought to be conferred and (ii) are included in "
+      "computing the designated person's split income for any taxation year. "
       "The typed formula computes excess(prescribedInterest, interestReceived "
       "+ dividendsIncluded + splitIncomeDividends). 'One of the main "
-      "purposes' is a judgment call; 'specified shareholder', 'small business "
-      "corporation', and 'split income' are named gaps.",
+      "purposes' and 'can reasonably be considered to be part of the "
+      "benefit sought to be conferred' are judgment calls; 'specified "
+      "shareholder', 'small business corporation', 'prescribed rate of "
+      "interest', 'specified individual', and 'split income' are named gaps.",
       ["Individual transferred or lent property to a corporation",
        "One of the main purposes may reasonably be considered to be reducing "
        "the individual's income and benefiting a designated person",
-       "Throughout the period: the designated person is a modified specified "
+       "Throughout a period after the transfer or loan in the year: the "
+       "designated person is a designated person and modified specified "
        "shareholder, the individual is resident in Canada, and the "
-       "corporation is not a small business corporation"],
+       "corporation is not a small business corporation",
+       "Paragraph (g) splitIncomeDividends offset applies only to the "
+       "income-inclusion amount for the year in respect of taxable dividends "
+       "received where the designated person is a specified individual in "
+       "relation to the year and the dividends (i) can reasonably be "
+       "considered to be part of the benefit sought to be conferred and "
+       "(ii) are included in computing the designated person's split income "
+       "for any taxation year"],
       "the individual shall be deemed to have received as interest in the "
       "year the amount, if any, by which",
       overrides=[
@@ -2017,6 +2037,11 @@ GOLDEN = [
     ("golden_74_4_2_positive",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 0)) "
      "(d 12000) = true"),
+    # Only the $4,000 satisfying both paragraph (g) tests is passed as the
+    # split-income dividend offset; the remaining deemed interest is $8,000.
+    ("golden_74_4_2_partial_qualifying_dividends",
+     "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 4000)) "
+     "(d 8000) = true"),
     ("golden_74_4_2_exact_offset_zero",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 10000) (d 10000)) "
      "(d 0) = true"),
@@ -2038,6 +2063,10 @@ INTERACTIONS = [
     ("fp2_corp_attrib_eliminated_by_tosi_dividends",
      "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 15000)) "
      "(d 0) = true"),
+    # $15,000 is split income, but only $4,000 also meets paragraph (g)(i).
+    ("fp2_corp_attrib_partial_qualifying_dividends",
+     "amountEq (corpAttribInterest (d 25000) (d 5000) (d 8000) (d 4000)) "
+     "(d 8000) = true"),
 ]
 
 
