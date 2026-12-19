@@ -44,6 +44,22 @@ National Research Council Canada, 15th edition, 2020, first printing, published 
 - Both subsections address face geometry in .2 and response time in .3. Article 9.10.14.4 addresses unprotected openings, while 9.10.15.4 addresses glazed openings. Their tables are distinct. Each Sentence (1) also includes a route through Subsection 3.2.3 and a conditional calculation route. Retain exceptions and units.
 - Keep the final construction provisions of 9.10.14.5 on EN 885 with the buildings block. The houses block starts partway down that page. Stop before 9.10.16 on FR 932. Carry table notes and cross-references with their parent provisions.
 
+### Fire department response: boundary and exception crosswalk
+
+Read 9.10.14.3.(1) at EN PDF p. 880 / FR p. 922 and 9.10.15.3.(1) at EN p. 886 / FR p. 928. Both first-printing texts distinguish **strictly more than 10 minutes** from **at least 10% of all calls to that building**. The interval starts when the fire department receives notice and ends when its first vehicle arrives at the building. At least one storey must lack sprinkler protection. When both triggers hold, use half the actual limiting distance as input **only** where the respective sentence applies.
+
+| Subsection | Provisions excluded from the half-distance rule |
+| --- | --- |
+| 9.10.14 | 9.10.14.4.(2), (3), (8), (9); 9.10.14.5.(3), (8), (13) |
+| 9.10.15 | 9.10.15.2.(2); 9.10.15.4.(3); 9.10.15.5.(13) |
+
+Useful transcription checks for the later Rules review, not real-building determinations:
+
+- For an in-scope provision, 10 of 100 calls take 11 minutes and at least one storey is unsprinklered: use half the actual limiting distance.
+- If those 10 calls take exactly 10 minutes instead, or only 9 of 100 take longer than 10 minutes, this clause does not halve the distance (assuming all other calls take at most 10 minutes).
+- Even when the call threshold is met, this clause does not halve the distance if all storeys are sprinklered, or when applying a provision in the corresponding exclusion row.
+- The detached-carport exclusion in 9.10.14.1.(2) is conditional: the structure must conform to Section 9.35 and serve at most one dwelling unit or a house with a secondary suite (EN p. 880 / FR p. 921). Do not encode all detached carports as excluded.
+
 ## Reproduction
 
 Download both linked PDFs and run `shasum -a 256` on each. Confirm the printing on the publication page. Use `pdftotext -layout -f N -l N file.pdf -` with the PDF page numbers above to locate each heading. Check column groups, notes and continuation pages visually in the PDF before transcribing any cells. This record indexes the text and tables without reproducing them or evaluating a building plan.
