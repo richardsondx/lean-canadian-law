@@ -1157,6 +1157,7 @@ complete mechanical form; read each condition against its own
 disjunct in both official languages, and ensure it does not narrow
 another branch unless the text carries it across the disjunction.
 
+
 ### 68. A counterfactual rebate baseline and payment-application trigger omitted
 
 A rule summarized repayment of an excess rebate without preserving
@@ -1173,7 +1174,21 @@ with the express counterfactual baseline in the official provision;
 retain whether prior amounts were paid to or applied for the person's
 liability.
 
-### 69. A referring CPP or EI collection provision loses its collection filter
+### 69. Use limitations dropped from eligibility and tie-breaker scope
+
+A rule preserved a geographic predominance test but dropped the
+statute's limitation on where rights could be used, and broadened
+the population counted by a related tie-breaker. Instance: Excise
+Tax Act, Schedule IX, Part III, s. 3(d)(i) and the closing clause
+of (d), in `ETA-SCH9-P3-3`; the source requires Canadian rights
+that cannot be used otherwise than primarily in participating
+provinces and counts only rights usable only there. Check: no
+complete mechanical form; the second reading compares every
+qualifier and the tie-breaker denominator in both official
+language versions against the encoded statement and conditions.
+
+
+### 70. A referring CPP or EI collection provision loses its collection filter
 
 A rule that stays the exercise of rights under a provision referring to
 ITA 224(1.2) described the CPP or EI branch as covering any such referring
@@ -1187,7 +1202,7 @@ the full statutory predicate: the referring provision, collection function,
 specified contribution or premium class, related amounts, and the “in respect
 of” nexus to the insolvent person who is a tax debtor under that provision.
 
-### 70. Enumerated deeming substitutions left without individual edges
+### 71. Enumerated deeming substitutions left without individual edges
 
 A provision with one deeming directive in each listed paragraph
 or subparagraph carried an edge for only one directive, leaving
@@ -1199,8 +1214,7 @@ every `shall be read as` / `vaut mention de` directive in the
 provision against its individual deeming edges; the second reading
 checks that each edge quotes the corresponding substitution.
 
-
-### 71. An unguarded formula omits statutory preconditions or caps
+### 72. An unguarded formula omits statutory preconditions or caps
 
 A typed formula was encoded without the statutory conditions that
 authorize its use, including a cap whose excess triggers a separate
@@ -1214,7 +1228,7 @@ precondition and cap/cliff is represented in `conditions` or named as
 an unencoded limitation in the statement.
 
 
-### 72. A formula rule loses gates inherited from its parent chapeau
+### 73. A formula rule loses gates inherited from its parent chapeau
 
 A nested formula rule was stated for a broad class while its
 `conditions` omitted both the parent subsection's temporal scope and
@@ -1230,8 +1244,7 @@ inherited time limits, status tests, and election carve-outs in the
 conditions. No complete mechanical form.
 
 
-
-### 73. A paired deeming edge omits the shared operation
+### 74. A paired deeming edge omits the shared operation
 
 A single deeming clause with branch-specific target comparators was split into
 separate edges, but a later edge recorded only its alternate target and lost
