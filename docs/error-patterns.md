@@ -612,8 +612,18 @@ verify that every statutory prerequisite, temporal bound, actor
 disjunction, purpose test, and scope limit is explicitly recorded in
 `conditions`.
 
-### 33. A time-indexed proportional deeming flattened into an aggregate statement
+### 46. Bilingual waiting-period divergence omitted
 
+An encoding preserves one language's waiting-period formulation
+without recording a materially different threshold formulation
+in the other official language. Instance: Bankruptcy and
+Insolvency Act, s. 178(1.1), English "after five years" and
+French "depuis au moins cinq ans". Check: no complete
+mechanical form; bilingual rule review compares temporal
+threshold wording in both official texts and records a
+divergence without deciding which version controls.
+
+### 33. A time-indexed proportional deeming flattened into an aggregate statement
 A rule paraphrases a statutory look-through or attribution deeming as a
 general proportional relationship, dropping the time at which the deemed
 ownership is measured, the statutory quantity being apportioned, or the
