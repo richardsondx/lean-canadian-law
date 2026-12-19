@@ -10115,7 +10115,6 @@ def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
   match r.ccMaidCond with
   | some k => evalCcMaidCond c k
   | none => false
-
 /-- Evaluate a rule's typed `csfaLaCond` against a `CsfaLaCase`; returns `false`
     when the rule has no lifted `csfaLaCond`. -/
 def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=

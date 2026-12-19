@@ -827,7 +827,19 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 46. Penalty rules naming the sentencing court as actor instead of the person liable
+### 46. Enumerated proxyholders omitted from the actor field
+
+A prohibition names several people whose acts are covered, but the
+`actor` field records only the principal officeholder, making the
+other regulated actors invisible to actor-based lookup. Instance:
+Bankruptcy and Insolvency Act `s. 113(2)` (`BIA-113-2`, Finding
+#467): the text covers the trustee, the trustee's partner, clerk or
+legal counsel, and the clerk of that legal counsel; the original
+actor recorded only `"the trustee"`. Check: compare the actor field
+against every person named in the operative statutory clause in both
+official language versions.
+
+### 47. Penalty rules naming the sentencing court as actor instead of the person liable
 
 A penalty rule records the court that imposes the sentence as its `actor`,
 although the statute places the liability on the offender. Instance:
