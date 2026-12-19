@@ -276,8 +276,12 @@ DATA = [
         "inclusion-rate-adjusted claimed net capital losses (A x B/C using "
         "s. 38 fractions for claim year B and loss year C; variable "
         "denominator C carried in prose); (b) for an individual, the least "
-        "of $2,000, the pre-1986 capital loss balance, and the unclaimed "
-        "portion of paragraph (a); and (c) any reasonable Ministerial "
+        "of $2,000, the pre-1986 capital loss balance, and the amount, if "
+        "any, by which the taxpayer's net capital losses claimed under "
+        "paragraph 111(1)(b) for the particular year exceed the total of "
+        "the net capital loss amounts that would be required to be claimed "
+        "under the formula in subparagraph (a)(ii) to produce the amount "
+        "determined under paragraph (a); and (c) any reasonable Ministerial "
         "adjustment. Section 3(b) and s. 38 fractions are named gaps "
         "(ita-capital-gains / pilot-ita).",
         [],
