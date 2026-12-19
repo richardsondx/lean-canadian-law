@@ -22,7 +22,8 @@ def rule_CC_798 : Rule :=
     overrides := [],
     amounts := [],
     quote := "in the territorial division over which the person who constitutes that court has jurisdiction",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-2-PERSON"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-2-PERSON"],
+    summaryTrialCond := some .territorialJurisdiction }
 
 def rule_CC_799_DISMISS : Rule :=
   { id := "CC-799-DISMISS",
@@ -35,7 +36,8 @@ def rule_CC_799_DISMISS : Rule :=
     overrides := [],
     amounts := [],
     quote := "the summary conviction court may dismiss the information",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-TRIAL"],
+    summaryTrialCond := some .prosecutorDefault }
 
 def rule_CC_799_ADJOURN : Rule :=
   { id := "CC-799-ADJOURN",
@@ -48,7 +50,8 @@ def rule_CC_799_ADJOURN : Rule :=
     overrides := [],
     amounts := [],
     quote := "may adjourn the trial to some other time on such terms as it considers proper",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-TRIAL"],
+    summaryTrialCond := some .prosecutorDefault }
 
 def rule_CC_800_1 : Rule :=
   { id := "CC-800-1",
@@ -61,7 +64,8 @@ def rule_CC_800_1 : Rule :=
     overrides := [],
     amounts := [],
     quote := "the summary conviction court shall proceed to hold the trial",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-TRIAL"],
+    summaryTrialCond := some .bothAppear }
 
 def rule_CC_800_2_PERSONAL : Rule :=
   { id := "CC-800-2-PERSONAL",
@@ -74,7 +78,8 @@ def rule_CC_800_2_PERSONAL : Rule :=
     overrides := [],
     amounts := [],
     quote := "A defendant may appear personally or by counsel or agent",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .part }
 
 def rule_CC_800_2_COUNSEL : Rule :=
   { id := "CC-800-2-COUNSEL",
@@ -87,7 +92,8 @@ def rule_CC_800_2_COUNSEL : Rule :=
     overrides := [],
     amounts := [],
     quote := "A defendant may appear personally or by counsel or agent",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .part }
 
 def rule_CC_800_2_AGENT : Rule :=
   { id := "CC-800-2-AGENT",
@@ -100,7 +106,8 @@ def rule_CC_800_2_AGENT : Rule :=
     overrides := [],
     amounts := [],
     quote := "A defendant may appear personally or by counsel or agent",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .part }
 
 def rule_CC_800_2_REQUIRE : Rule :=
   { id := "CC-800-2-REQUIRE",
@@ -113,7 +120,8 @@ def rule_CC_800_2_REQUIRE : Rule :=
     overrides := [{ kind := .exception, target := "the ordinary option of appearance by counsel or agent under subsection 800(2)", targetEncoded := false, words := "but the summary conviction court may require the defendant to appear personally", note := "The court’s power displaces the option of representation for the required personal appearance." }],
     amounts := [],
     quote := "but the summary conviction court may require the defendant to appear personally",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .part }
 
 def rule_CC_800_2_WARRANT : Rule :=
   { id := "CC-800-2-WARRANT",
@@ -126,7 +134,8 @@ def rule_CC_800_2_WARRANT : Rule :=
     overrides := [],
     amounts := [],
     quote := "may, if it thinks fit, issue a warrant in Form 7 for the arrest of the defendant and adjourn the trial",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .personalAppearanceWarrant }
 
 def rule_CC_800_3_REPRESENTATION : Rule :=
   { id := "CC-800-3-REPRESENTATION",
@@ -139,7 +148,8 @@ def rule_CC_800_3_REPRESENTATION : Rule :=
     overrides := [],
     amounts := [],
     quote := "Where the defendant is an organization, it shall appear by counsel or agent",
-    defLinks := ["CC-2-ORGANIZATION", "CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-2-ORGANIZATION", "CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .organizationRepresentation }
 
 def rule_CC_800_3_ABSENT : Rule :=
   { id := "CC-800-3-ABSENT",
@@ -152,7 +162,8 @@ def rule_CC_800_3_ABSENT : Rule :=
     overrides := [],
     amounts := [],
     quote := "on proof of service of the summons, proceed ex parte to hold the trial",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-2-ORGANIZATION", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-2-ORGANIZATION", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .organizationAbsent }
 
 def rule_CC_801_1_INFORMATION : Rule :=
   { id := "CC-801-1-INFORMATION",
@@ -165,7 +176,8 @@ def rule_CC_801_1_INFORMATION : Rule :=
     overrides := [],
     amounts := [],
     quote := "the substance of the information laid against him shall be stated to him",
-    defLinks := ["CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .inquiry }
 
 def rule_CC_801_1_a : Rule :=
   { id := "CC-801-1-a",
@@ -178,7 +190,8 @@ def rule_CC_801_1_a : Rule :=
     overrides := [],
     amounts := [],
     quote := "whether he pleads guilty or not guilty to the information",
-    defLinks := ["CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .offenceInquiry }
 
 def rule_CC_801_1_b : Rule :=
   { id := "CC-801-1-b",
@@ -191,7 +204,8 @@ def rule_CC_801_1_b : Rule :=
     overrides := [],
     amounts := [],
     quote := "whether he has cause to show why an order should not be made against him",
-    defLinks := ["CC-785-ORDER", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-ORDER", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .orderInquiry }
 
 def rule_CC_801_2_GUILTY : Rule :=
   { id := "CC-801-2-GUILTY",
@@ -204,7 +218,8 @@ def rule_CC_801_2_GUILTY : Rule :=
     overrides := [],
     amounts := [],
     quote := "the summary conviction court shall convict the defendant, discharge the defendant under section 730",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .guiltyPlea }
 
 def rule_CC_801_2_ORDER : Rule :=
   { id := "CC-801-2-ORDER",
@@ -217,7 +232,8 @@ def rule_CC_801_2_ORDER : Rule :=
     overrides := [],
     amounts := [],
     quote := "or make an order against the defendant accordingly",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-ORDER", "CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-ORDER", "CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .insufficientCause }
 
 def rule_CC_801_3_TRIAL : Rule :=
   { id := "CC-801-3-TRIAL",
@@ -230,7 +246,8 @@ def rule_CC_801_3_TRIAL : Rule :=
     overrides := [],
     amounts := [],
     quote := "the summary conviction court shall proceed with the trial",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-ORDER", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-ORDER", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .disputedTrial }
 
 def rule_CC_801_3_EVIDENCE : Rule :=
   { id := "CC-801-3-EVIDENCE",
@@ -243,7 +260,8 @@ def rule_CC_801_3_EVIDENCE : Rule :=
     overrides := [],
     amounts := [],
     quote := "shall take the evidence of witnesses for the prosecutor and the defendant in accordance with the provisions of Part XVIII relating to preliminary inquiries",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-ORDER", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-ORDER", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR"],
+    summaryTrialCond := some .disputedTrial }
 
 def rule_CC_802_1_PROSECUTOR : Rule :=
   { id := "CC-802-1-PROSECUTOR",
@@ -256,7 +274,8 @@ def rule_CC_802_1_PROSECUTOR : Rule :=
     overrides := [],
     amounts := [],
     quote := "The prosecutor is entitled personally to conduct his case",
-    defLinks := ["CC-785-PROCEEDINGS", "CC-785-PROSECUTOR"] }
+    defLinks := ["CC-785-PROCEEDINGS", "CC-785-PROSECUTOR"],
+    summaryTrialCond := some .part }
 
 def rule_CC_802_1_DEFENCE : Rule :=
   { id := "CC-802-1-DEFENCE",
@@ -269,7 +288,8 @@ def rule_CC_802_1_DEFENCE : Rule :=
     overrides := [],
     amounts := [],
     quote := "the defendant is entitled to make his full answer and defence",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .part }
 
 def rule_CC_802_2_PROSECUTOR : Rule :=
   { id := "CC-802-2-PROSECUTOR",
@@ -282,7 +302,8 @@ def rule_CC_802_2_PROSECUTOR : Rule :=
     overrides := [],
     amounts := [],
     quote := "may examine and cross-examine witnesses personally or by counsel or agent",
-    defLinks := ["CC-785-PROCEEDINGS", "CC-785-PROSECUTOR"] }
+    defLinks := ["CC-785-PROCEEDINGS", "CC-785-PROSECUTOR"],
+    summaryTrialCond := some .part }
 
 def rule_CC_802_2_PERSONAL_OR_COUNSEL : Rule :=
   { id := "CC-802-2-PERSONAL-OR-COUNSEL",
@@ -295,7 +316,8 @@ def rule_CC_802_2_PERSONAL_OR_COUNSEL : Rule :=
     overrides := [],
     amounts := [],
     quote := "may examine and cross-examine witnesses personally or by counsel or agent",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .part }
 
 def rule_CC_802_2_AGENT : Rule :=
   { id := "CC-802-2-AGENT",
@@ -308,7 +330,8 @@ def rule_CC_802_2_AGENT : Rule :=
     overrides := [],
     amounts := [],
     quote := "may examine and cross-examine witnesses personally or by counsel or agent",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .part }
 
 def rule_CC_802_3 : Rule :=
   { id := "CC-802-3",
@@ -321,7 +344,8 @@ def rule_CC_802_3 : Rule :=
     overrides := [],
     amounts := [],
     quote := "Every witness at a trial in proceedings to which this Part applies shall be examined under oath",
-    defLinks := ["CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .witnessOath }
 
 def rule_CC_802_dot_1 : Rule :=
   { id := "CC-802.1",
@@ -334,7 +358,8 @@ def rule_CC_802_dot_1 : Rule :=
     overrides := [{ kind := .notwithstanding, target := "800(2)", targetEncoded := true, words := "Despite subsections 800(2) and 802(2)", note := "The restriction concerns only the defendant’s appearance by agent under subsection 800(2) and examination or cross-examination by agent under subsection 802(2)." }, { kind := .notwithstanding, target := "802(2)", targetEncoded := true, words := "Despite subsections 800(2) and 802(2)", note := "" }, { kind := .exception, target := "the default restriction on using an agent under section 802.1", targetEncoded := false, words := "unless", note := "Paragraphs (a), (b) and (c) supply three alternative exceptions for organization, appearance to seek an adjournment or provincial authorization." }],
     amounts := [("imprisonment threshold in months", ⟨6, 1⟩)],
     quote := "a defendant may not appear or examine or cross-examine witnesses by agent",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .restrictedAgent }
 
 def rule_CC_802_dot_1_a : Rule :=
   { id := "CC-802.1-a",
@@ -347,7 +372,8 @@ def rule_CC_802_dot_1_a : Rule :=
     overrides := [],
     amounts := [],
     quote := "the defendant is an organization",
-    defLinks := ["CC-2-ORGANIZATION", "CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-2-ORGANIZATION", "CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .organizationException }
 
 def rule_CC_802_dot_1_b : Rule :=
   { id := "CC-802.1-b",
@@ -360,7 +386,8 @@ def rule_CC_802_dot_1_b : Rule :=
     overrides := [],
     amounts := [],
     quote := "the defendant is appearing to request an adjournment of the proceedings",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .adjournmentAppearanceException }
 
 def rule_CC_802_dot_1_c : Rule :=
   { id := "CC-802.1-c",
@@ -373,7 +400,8 @@ def rule_CC_802_dot_1_c : Rule :=
     overrides := [],
     amounts := [],
     quote := "the agent is authorized to do so under a program approved — or criteria established — by the lieutenant governor in council of the province",
-    defLinks := ["CC-785-PROCEEDINGS"] }
+    defLinks := ["CC-785-PROCEEDINGS"],
+    summaryTrialCond := some .provincialAuthorizationException }
 
 def rule_CC_803_1 : Rule :=
   { id := "CC-803-1",
@@ -386,7 +414,8 @@ def rule_CC_803_1 : Rule :=
     overrides := [],
     amounts := [],
     quote := "adjourn the trial to a time and place to be appointed and stated in the presence of the parties or their counsel or agents",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .adjournTrial }
 
 def rule_CC_803_1_dot_1_JUSTICE : Rule :=
   { id := "CC-803-1.1-JUSTICE",
@@ -399,7 +428,8 @@ def rule_CC_803_1_dot_1_JUSTICE : Rule :=
     overrides := [],
     amounts := [],
     quote := "the summary conviction court shall consider the interests of justice",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .justiceInterests }
 
 def rule_CC_803_1_dot_1_VICTIM : Rule :=
   { id := "CC-803-1.1-VICTIM",
@@ -412,7 +442,8 @@ def rule_CC_803_1_dot_1_VICTIM : Rule :=
     overrides := [],
     amounts := [],
     quote := "the interests of any victim of the offence in question if information related to the victim’s interests is readily available",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL", "CC-2-VICTIM"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL", "CC-2-VICTIM"],
+    summaryTrialCond := some .victimInterests }
 
 def rule_CC_803_2_a : Rule :=
   { id := "CC-803-2-a",
@@ -425,7 +456,8 @@ def rule_CC_803_2_a : Rule :=
     overrides := [{ kind := .deeming, target := "the absent defendant as having appeared for ex parte determination under paragraph 803(2)(a)", targetEncoded := false, words := "as if they had appeared", note := "" }],
     amounts := [],
     quote := "may proceed ex parte to hear and determine the proceedings in the absence of that defendant as if they had appeared",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .defendantDefault }
 
 def rule_CC_803_2_b : Rule :=
   { id := "CC-803-2-b",
@@ -438,7 +470,8 @@ def rule_CC_803_2_b : Rule :=
     overrides := [],
     amounts := [],
     quote := "may, if it thinks fit, issue a warrant in Form 7 for the arrest of that defendant and adjourn the trial",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL"],
+    summaryTrialCond := some .defaultWarrant }
 
 def rule_CC_803_3 : Rule :=
   { id := "CC-803-3",
@@ -451,7 +484,8 @@ def rule_CC_803_3 : Rule :=
     overrides := [{ kind := .exception, target := "the bar on instituting or continuing the specified section 145 proceedings", targetEncoded := false, words := "without the consent of the Attorney General", note := "The consent gate attaches to the absence that led to the ex parte route in paragraph 803(2)(a)." }],
     amounts := [],
     quote := "no proceedings under section 145 arising out of the defendant’s failure to appear at the time and place appointed for the trial or for the resumption of the trial shall, without the consent of the Attorney General, be instituted or be proceeded with",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL", "CC-2-AG", "CC-2-PERSON"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-PROCEEDINGS", "CC-785-TRIAL", "CC-2-AG", "CC-2-PERSON"],
+    summaryTrialCond := some .section145Bar }
 
 def rule_CC_803_4 : Rule :=
   { id := "CC-803-4",
@@ -464,11 +498,16 @@ def rule_CC_803_4 : Rule :=
     overrides := [],
     amounts := [],
     quote := "the summary conviction court may dismiss the information with or without costs",
-    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-TRIAL"] }
+    defLinks := ["CC-785-SUMMARY-CONVICTION-COURT", "CC-785-INFORMATION", "CC-785-PROCEEDINGS", "CC-785-PROSECUTOR", "CC-785-TRIAL"],
+    summaryTrialCond := some .resumptionProsecutorDefault }
 
 def sectionLabels : List String := ["798", "799", "800", "801", "802", "802.1", "803"]
 def rules : List Rule := [rule_CC_798, rule_CC_799_DISMISS, rule_CC_799_ADJOURN, rule_CC_800_1, rule_CC_800_2_PERSONAL, rule_CC_800_2_COUNSEL, rule_CC_800_2_AGENT, rule_CC_800_2_REQUIRE, rule_CC_800_2_WARRANT, rule_CC_800_3_REPRESENTATION, rule_CC_800_3_ABSENT, rule_CC_801_1_INFORMATION, rule_CC_801_1_a, rule_CC_801_1_b, rule_CC_801_2_GUILTY, rule_CC_801_2_ORDER, rule_CC_801_3_TRIAL, rule_CC_801_3_EVIDENCE, rule_CC_802_1_PROSECUTOR, rule_CC_802_1_DEFENCE, rule_CC_802_2_PROSECUTOR, rule_CC_802_2_PERSONAL_OR_COUNSEL, rule_CC_802_2_AGENT, rule_CC_802_3, rule_CC_802_dot_1, rule_CC_802_dot_1_a, rule_CC_802_dot_1_b, rule_CC_802_dot_1_c, rule_CC_803_1, rule_CC_803_1_dot_1_JUSTICE, rule_CC_803_1_dot_1_VICTIM, rule_CC_803_2_a, rule_CC_803_2_b, rule_CC_803_3, rule_CC_803_4]
 
+def evalSummaryTrialGate (r : Rule) (c : SummaryTrialCase) : Bool :=
+  r.summaryTrialCond.any (SummaryTrialCond.eval c)
+
+theorem all_trial_gates_present : rules.all (fun r => r.summaryTrialCond.isSome) = true := by decide
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
 theorem provisions_match_sections : provisionsMatchSections rules = true := by decide
@@ -502,5 +541,190 @@ theorem golden_readily_available_victim_information : "Information about the int
 theorem golden_section_145_gate_begins_with_actual_ex_parte : "The summary conviction court has proceeded in the manner described in paragraph 803(2)(a)." ∈ rule_CC_803_3.conditions := by decide
 theorem golden_resumption_uses_its_own_absence_rule : "The prosecutor does not appear at the appointed time and place for resumption of an adjourned trial." ∈ rule_CC_803_4.conditions := by decide
 theorem golden_agent_threshold : amountEq ((rule_CC_802_dot_1.amounts.find? (fun pair => pair.1 == "imprisonment threshold in months")).getD ("", Amount.ofInt 0)).2 ⟨6, 1⟩ = true := by decide
+
+theorem lift_rule_CC_798_applies :
+    evalSummaryTrialGate rule_CC_798 { partApplies := true, territorialJurisdiction := true } = true := by decide
+theorem lift_rule_CC_798_missing_predicate :
+    evalSummaryTrialGate rule_CC_798 { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_799_DISMISS_applies :
+    evalSummaryTrialGate rule_CC_799_DISMISS { partApplies := true, defendantAppears := some true, prosecutorHadDueNotice := true, prosecutorAppears := some false } = true := by decide
+theorem lift_rule_CC_799_DISMISS_missing_predicate :
+    evalSummaryTrialGate rule_CC_799_DISMISS { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_800_1_applies :
+    evalSummaryTrialGate rule_CC_800_1 { partApplies := true, defendantAppears := some true, prosecutorAppears := some true } = true := by decide
+theorem lift_rule_CC_800_1_missing_predicate :
+    evalSummaryTrialGate rule_CC_800_1 { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_800_2_PERSONAL_applies :
+    evalSummaryTrialGate rule_CC_800_2_PERSONAL { partApplies := true } = true := by decide
+theorem lift_rule_CC_800_2_PERSONAL_missing_predicate :
+    evalSummaryTrialGate rule_CC_800_2_PERSONAL {} = false := by decide
+
+theorem lift_rule_CC_800_2_WARRANT_applies :
+    evalSummaryTrialGate rule_CC_800_2_WARRANT { partApplies := true, personalAppearanceWarrantAndAdjournmentAppropriate := true } = true := by decide
+theorem lift_rule_CC_800_2_WARRANT_missing_predicate :
+    evalSummaryTrialGate rule_CC_800_2_WARRANT { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_800_3_REPRESENTATION_applies :
+    evalSummaryTrialGate rule_CC_800_3_REPRESENTATION { partApplies := true, defendantIsOrganization := some true } = true := by decide
+theorem lift_rule_CC_800_3_REPRESENTATION_missing_predicate :
+    evalSummaryTrialGate rule_CC_800_3_REPRESENTATION { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_800_3_ABSENT_applies :
+    evalSummaryTrialGate rule_CC_800_3_ABSENT { partApplies := true, defendantIsOrganization := some true, defendantAppears := some false, summonsServiceProved := true } = true := by decide
+theorem lift_rule_CC_800_3_ABSENT_missing_predicate :
+    evalSummaryTrialGate rule_CC_800_3_ABSENT { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_801_1_INFORMATION_applies :
+    evalSummaryTrialGate rule_CC_801_1_INFORMATION { partApplies := true, defendantAppears := some true } = true := by decide
+theorem lift_rule_CC_801_1_INFORMATION_missing_predicate :
+    evalSummaryTrialGate rule_CC_801_1_INFORMATION { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_801_1_a_applies :
+    evalSummaryTrialGate rule_CC_801_1_a { partApplies := true, defendantAppears := some true, summaryOffenceProceeding := true } = true := by decide
+theorem lift_rule_CC_801_1_a_missing_predicate :
+    evalSummaryTrialGate rule_CC_801_1_a { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_801_1_b_applies :
+    evalSummaryTrialGate rule_CC_801_1_b { partApplies := true, defendantAppears := some true, justiceAuthorizedToOrder := true } = true := by decide
+theorem lift_rule_CC_801_1_b_missing_predicate :
+    evalSummaryTrialGate rule_CC_801_1_b { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_801_2_GUILTY_applies :
+    evalSummaryTrialGate rule_CC_801_2_GUILTY { partApplies := true, summaryOffenceProceeding := true, guiltyPlea := some true } = true := by decide
+theorem lift_rule_CC_801_2_GUILTY_missing_predicate :
+    evalSummaryTrialGate rule_CC_801_2_GUILTY { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_801_2_ORDER_applies :
+    evalSummaryTrialGate rule_CC_801_2_ORDER { partApplies := true, justiceAuthorizedToOrder := true, sufficientCauseShown := some false } = true := by decide
+theorem lift_rule_CC_801_2_ORDER_missing_predicate :
+    evalSummaryTrialGate rule_CC_801_2_ORDER { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_801_3_TRIAL_applies :
+    evalSummaryTrialGate rule_CC_801_3_TRIAL { partApplies := true, summaryOffenceProceeding := true, guiltyPlea := some false } = true := by decide
+theorem lift_rule_CC_801_3_TRIAL_missing_predicate :
+    evalSummaryTrialGate rule_CC_801_3_TRIAL { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_802_3_applies :
+    evalSummaryTrialGate rule_CC_802_3 { partApplies := true, trialWitness := true } = true := by decide
+theorem lift_rule_CC_802_3_missing_predicate :
+    evalSummaryTrialGate rule_CC_802_3 { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_802_dot_1_applies :
+    evalSummaryTrialGate rule_CC_802_dot_1 { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .crossExamination, defendantIsOrganization := some false, provincialAuthorizationForProposedAct := some false } = true := by decide
+theorem lift_rule_CC_802_dot_1_missing_predicate :
+    evalSummaryTrialGate rule_CC_802_dot_1 { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_802_dot_1_a_applies :
+    evalSummaryTrialGate rule_CC_802_dot_1_a { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, defendantIsOrganization := some true } = true := by decide
+theorem lift_rule_CC_802_dot_1_a_missing_predicate :
+    evalSummaryTrialGate rule_CC_802_dot_1_a { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_802_dot_1_b_applies :
+    evalSummaryTrialGate rule_CC_802_dot_1_b { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .appearanceToRequestAdjournment } = true := by decide
+theorem lift_rule_CC_802_dot_1_b_missing_predicate :
+    evalSummaryTrialGate rule_CC_802_dot_1_b { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_802_dot_1_c_applies :
+    evalSummaryTrialGate rule_CC_802_dot_1_c { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, provincialAuthorizationForProposedAct := some true } = true := by decide
+theorem lift_rule_CC_802_dot_1_c_missing_predicate :
+    evalSummaryTrialGate rule_CC_802_dot_1_c { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_803_1_applies :
+    evalSummaryTrialGate rule_CC_803_1 { partApplies := true, beforeOrDuringTrial := true } = true := by decide
+theorem lift_rule_CC_803_1_missing_predicate :
+    evalSummaryTrialGate rule_CC_803_1 { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_803_1_dot_1_JUSTICE_applies :
+    evalSummaryTrialGate rule_CC_803_1_dot_1_JUSTICE { partApplies := true, eventDate := some 20260718, decidingAdjournmentUnder8031 := true } = true := by decide
+theorem lift_rule_CC_803_1_dot_1_JUSTICE_missing_predicate :
+    evalSummaryTrialGate rule_CC_803_1_dot_1_JUSTICE { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_803_1_dot_1_VICTIM_applies :
+    evalSummaryTrialGate rule_CC_803_1_dot_1_VICTIM { partApplies := true, eventDate := some 20260718, decidingAdjournmentUnder8031 := true, victimInterestInformationReadilyAvailable := true } = true := by decide
+theorem lift_rule_CC_803_1_dot_1_VICTIM_missing_predicate :
+    evalSummaryTrialGate rule_CC_803_1_dot_1_VICTIM { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_803_2_a_applies :
+    evalSummaryTrialGate rule_CC_803_2_a { partApplies := true, notifiedOfTrialTimeAndPlace := true, failedToAppearAtAppointedTrial := true } = true := by decide
+theorem lift_rule_CC_803_2_a_missing_predicate :
+    evalSummaryTrialGate rule_CC_803_2_a { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_803_2_b_applies :
+    evalSummaryTrialGate rule_CC_803_2_b { partApplies := true, failedToAppearAtResumptionAfter803Adjournment := true, defaultWarrantAndAdjournmentFit := true } = true := by decide
+theorem lift_rule_CC_803_2_b_missing_predicate :
+    evalSummaryTrialGate rule_CC_803_2_b { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_803_3_applies :
+    evalSummaryTrialGate rule_CC_803_3 { partApplies := true, trialProceededUnder8032a := true, section145ProceedingForSameFailure := true, attorneyGeneralConsented := some false } = true := by decide
+theorem lift_rule_CC_803_3_missing_predicate :
+    evalSummaryTrialGate rule_CC_803_3 { partApplies := true } = false := by decide
+
+theorem lift_rule_CC_803_4_applies :
+    evalSummaryTrialGate rule_CC_803_4 { partApplies := true, prosecutorAbsentAtAppointedResumption := true } = true := by decide
+theorem lift_rule_CC_803_4_missing_predicate :
+    evalSummaryTrialGate rule_CC_803_4 { partApplies := true } = false := by decide
+
+theorem trial_unknown_prosecutor_appearance :
+    evalSummaryTrialGate rule_CC_799_DISMISS
+      { partApplies := true, defendantAppears := some true, prosecutorHadDueNotice := true } = false := by decide
+
+theorem trial_unknown_organization_appearance :
+    evalSummaryTrialGate rule_CC_800_3_ABSENT
+      { partApplies := true, defendantIsOrganization := some true, summonsServiceProved := true } = false := by decide
+
+theorem trial_stated_cause_opens_disputed_order_route :
+    evalSummaryTrialGate rule_CC_801_3_EVIDENCE
+      { partApplies := true, justiceAuthorizedToOrder := true, defendantStatesCause := true } = true := by decide
+
+theorem trial_no_agent_bar_at_six_months :
+    evalSummaryTrialGate rule_CC_802_dot_1
+      { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .eq, agentUse := some .crossExamination,
+        defendantIsOrganization := some false, provincialAuthorizationForProposedAct := some false } = false := by decide
+
+theorem trial_unknown_provincial_authorization_does_not_establish_agent_bar :
+    evalSummaryTrialGate rule_CC_802_dot_1
+      { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .appearance,
+        defendantIsOrganization := some false } = false := by decide
+
+theorem trial_adjournment_exception_does_not_cover_examination :
+    evalSummaryTrialGate rule_CC_802_dot_1_b
+      { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .examination } = false := by decide
+
+theorem trial_adjournment_request_defeats_agent_bar :
+    evalSummaryTrialGate rule_CC_802_dot_1
+      { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .appearanceToRequestAdjournment,
+        defendantIsOrganization := some false, provincialAuthorizationForProposedAct := some false } = false := by decide
+
+theorem trial_agent_restriction_starts_on_effective_date :
+    evalSummaryTrialGate rule_CC_802_dot_1
+      { partApplies := true, eventDate := some 20190918, summaryMaximumComparedToSixMonths := some .gt,
+        agentUse := some .examination, defendantIsOrganization := some false,
+        provincialAuthorizationForProposedAct := some false } = false := by decide
+
+theorem trial_adjournment_interests_duty_starts_on_effective_date :
+    evalSummaryTrialGate rule_CC_803_1_dot_1_JUSTICE
+      { partApplies := true, eventDate := some 20260717, decidingAdjournmentUnder8031 := true } = false := by decide
+
+theorem trial_default_requires_notice_at_initial_trial :
+    evalSummaryTrialGate rule_CC_803_2_a
+      { partApplies := true, failedToAppearAtAppointedTrial := true } = false := by decide
+
+theorem trial_resumption_default_is_separate :
+    evalSummaryTrialGate rule_CC_803_2_a
+      { partApplies := true, failedToAppearAtResumptionAfter803Adjournment := true } = true := by decide
+
+theorem trial_organization_default_does_not_establish_section145_bar :
+    evalSummaryTrialGate rule_CC_803_3
+      { partApplies := true, defendantIsOrganization := some true, defendantAppears := some false,
+        summonsServiceProved := true, section145ProceedingForSameFailure := true,
+        attorneyGeneralConsented := some false } = false := by decide
+
+theorem trial_attorney_general_consent_defeats_section145_bar :
+    evalSummaryTrialGate rule_CC_803_3
+      { partApplies := true, trialProceededUnder8032a := true, section145ProceedingForSameFailure := true,
+        attorneyGeneralConsented := some true } = false := by decide
 
 end CaLaw.Rules.CcSummaryConvictionTrials

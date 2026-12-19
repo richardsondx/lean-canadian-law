@@ -422,6 +422,140 @@ def lean_name(rule_id):
     return "rule_" + re.sub(r"[^a-zA-Z0-9_]", "_", rule_id.replace(".", "_dot_"))
 
 
+TRIAL_GATES = {
+    "CC-798": "territorialJurisdiction",
+    "CC-799-DISMISS": "prosecutorDefault",
+    "CC-799-ADJOURN": "prosecutorDefault",
+    "CC-800-1": "bothAppear",
+    "CC-800-2-PERSONAL": "part",
+    "CC-800-2-COUNSEL": "part",
+    "CC-800-2-AGENT": "part",
+    "CC-800-2-REQUIRE": "part",
+    "CC-802-1-PROSECUTOR": "part",
+    "CC-802-1-DEFENCE": "part",
+    "CC-802-2-PROSECUTOR": "part",
+    "CC-802-2-PERSONAL-OR-COUNSEL": "part",
+    "CC-802-2-AGENT": "part",
+    "CC-800-2-WARRANT": "personalAppearanceWarrant",
+    "CC-800-3-REPRESENTATION": "organizationRepresentation",
+    "CC-800-3-ABSENT": "organizationAbsent",
+    "CC-801-1-INFORMATION": "inquiry",
+    "CC-801-1-a": "offenceInquiry",
+    "CC-801-1-b": "orderInquiry",
+    "CC-801-2-GUILTY": "guiltyPlea",
+    "CC-801-2-ORDER": "insufficientCause",
+    "CC-801-3-TRIAL": "disputedTrial",
+    "CC-801-3-EVIDENCE": "disputedTrial",
+    "CC-802-3": "witnessOath",
+    "CC-802.1": "restrictedAgent",
+    "CC-802.1-a": "organizationException",
+    "CC-802.1-b": "adjournmentAppearanceException",
+    "CC-802.1-c": "provincialAuthorizationException",
+    "CC-803-1": "adjournTrial",
+    "CC-803-1.1-JUSTICE": "justiceInterests",
+    "CC-803-1.1-VICTIM": "victimInterests",
+    "CC-803-2-a": "defendantDefault",
+    "CC-803-2-b": "defaultWarrant",
+    "CC-803-3": "section145Bar",
+    "CC-803-4": "resumptionProsecutorDefault",
+}
+
+
+# One true case per distinct gate, using independently established findings.
+TRIAL_WITNESSES = {
+    "CC-798": "territorialJurisdiction := true",
+    "CC-799-DISMISS": "defendantAppears := some true, prosecutorHadDueNotice := true, prosecutorAppears := some false",
+    "CC-800-1": "defendantAppears := some true, prosecutorAppears := some true",
+    "CC-800-2-PERSONAL": "",
+    "CC-800-2-WARRANT": "personalAppearanceWarrantAndAdjournmentAppropriate := true",
+    "CC-800-3-REPRESENTATION": "defendantIsOrganization := some true",
+    "CC-800-3-ABSENT": "defendantIsOrganization := some true, defendantAppears := some false, summonsServiceProved := true",
+    "CC-801-1-INFORMATION": "defendantAppears := some true",
+    "CC-801-1-a": "defendantAppears := some true, summaryOffenceProceeding := true",
+    "CC-801-1-b": "defendantAppears := some true, justiceAuthorizedToOrder := true",
+    "CC-801-2-GUILTY": "summaryOffenceProceeding := true, guiltyPlea := some true",
+    "CC-801-2-ORDER": "justiceAuthorizedToOrder := true, sufficientCauseShown := some false",
+    "CC-801-3-TRIAL": "summaryOffenceProceeding := true, guiltyPlea := some false",
+    "CC-802-3": "trialWitness := true",
+    "CC-802.1": (
+        "eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .crossExamination, "
+        "defendantIsOrganization := some false, provincialAuthorizationForProposedAct := some false"
+    ),
+    "CC-802.1-a": "eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, defendantIsOrganization := some true",
+    "CC-802.1-b": "eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .appearanceToRequestAdjournment",
+    "CC-802.1-c": "eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, provincialAuthorizationForProposedAct := some true",
+    "CC-803-1": "beforeOrDuringTrial := true",
+    "CC-803-1.1-JUSTICE": "eventDate := some 20260718, decidingAdjournmentUnder8031 := true",
+    "CC-803-1.1-VICTIM": "eventDate := some 20260718, decidingAdjournmentUnder8031 := true, victimInterestInformationReadilyAvailable := true",
+    "CC-803-2-a": "notifiedOfTrialTimeAndPlace := true, failedToAppearAtAppointedTrial := true",
+    "CC-803-2-b": "failedToAppearAtResumptionAfter803Adjournment := true, defaultWarrantAndAdjournmentFit := true",
+    "CC-803-3": "trialProceededUnder8032a := true, section145ProceedingForSameFailure := true, attorneyGeneralConsented := some false",
+    "CC-803-4": "prosecutorAbsentAtAppointedResumption := true",
+}
+
+TRIAL_BOUNDARIES = """
+theorem trial_unknown_prosecutor_appearance :
+    evalSummaryTrialGate rule_CC_799_DISMISS
+      { partApplies := true, defendantAppears := some true, prosecutorHadDueNotice := true } = false := by decide
+
+theorem trial_unknown_organization_appearance :
+    evalSummaryTrialGate rule_CC_800_3_ABSENT
+      { partApplies := true, defendantIsOrganization := some true, summonsServiceProved := true } = false := by decide
+
+theorem trial_stated_cause_opens_disputed_order_route :
+    evalSummaryTrialGate rule_CC_801_3_EVIDENCE
+      { partApplies := true, justiceAuthorizedToOrder := true, defendantStatesCause := true } = true := by decide
+
+theorem trial_no_agent_bar_at_six_months :
+    evalSummaryTrialGate rule_CC_802_dot_1
+      { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .eq, agentUse := some .crossExamination,
+        defendantIsOrganization := some false, provincialAuthorizationForProposedAct := some false } = false := by decide
+
+theorem trial_unknown_provincial_authorization_does_not_establish_agent_bar :
+    evalSummaryTrialGate rule_CC_802_dot_1
+      { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .appearance,
+        defendantIsOrganization := some false } = false := by decide
+
+theorem trial_adjournment_exception_does_not_cover_examination :
+    evalSummaryTrialGate rule_CC_802_dot_1_b
+      { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .examination } = false := by decide
+
+theorem trial_adjournment_request_defeats_agent_bar :
+    evalSummaryTrialGate rule_CC_802_dot_1
+      { partApplies := true, eventDate := some 20190919, summaryMaximumComparedToSixMonths := some .gt, agentUse := some .appearanceToRequestAdjournment,
+        defendantIsOrganization := some false, provincialAuthorizationForProposedAct := some false } = false := by decide
+
+theorem trial_agent_restriction_starts_on_effective_date :
+    evalSummaryTrialGate rule_CC_802_dot_1
+      { partApplies := true, eventDate := some 20190918, summaryMaximumComparedToSixMonths := some .gt,
+        agentUse := some .examination, defendantIsOrganization := some false,
+        provincialAuthorizationForProposedAct := some false } = false := by decide
+
+theorem trial_adjournment_interests_duty_starts_on_effective_date :
+    evalSummaryTrialGate rule_CC_803_1_dot_1_JUSTICE
+      { partApplies := true, eventDate := some 20260717, decidingAdjournmentUnder8031 := true } = false := by decide
+
+theorem trial_default_requires_notice_at_initial_trial :
+    evalSummaryTrialGate rule_CC_803_2_a
+      { partApplies := true, failedToAppearAtAppointedTrial := true } = false := by decide
+
+theorem trial_resumption_default_is_separate :
+    evalSummaryTrialGate rule_CC_803_2_a
+      { partApplies := true, failedToAppearAtResumptionAfter803Adjournment := true } = true := by decide
+
+theorem trial_organization_default_does_not_establish_section145_bar :
+    evalSummaryTrialGate rule_CC_803_3
+      { partApplies := true, defendantIsOrganization := some true, defendantAppears := some false,
+        summonsServiceProved := true, section145ProceedingForSameFailure := true,
+        attorneyGeneralConsented := some false } = false := by decide
+
+theorem trial_attorney_general_consent_defeats_section145_bar :
+    evalSummaryTrialGate rule_CC_803_3
+      { partApplies := true, trialProceededUnder8032a := true, section145ProceedingForSameFailure := true,
+        attorneyGeneralConsented := some true } = false := by decide
+"""
+
+
 def render(rules):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py. Do not edit by hand.",
@@ -461,12 +595,17 @@ def render(rules):
         lines.append(f"    amounts := [{amounts}],")
         lines.append(f"    quote := {lean_str(item['quote'])},")
         links = ", ".join(map(lean_str, item["defLinks"]))
-        lines.extend([f"    defLinks := [{links}] }}", ""])
+        lines.extend([f"    defLinks := [{links}],",
+                      f"    summaryTrialCond := some .{item['summaryTrialCond']} }}", ""])
     names = ", ".join(lean_name(item["id"]) for item in rules)
     lines.extend([
         f"def sectionLabels : List String := [{', '.join(map(lean_str, SCOPE))}]",
         f"def rules : List Rule := [{names}]",
         "",
+        "def evalSummaryTrialGate (r : Rule) (c : SummaryTrialCase) : Bool :=",
+        "  r.summaryTrialCond.any (SummaryTrialCond.eval c)",
+        "",
+        "theorem all_trial_gates_present : rules.all (fun r => r.summaryTrialCond.isSome) = true := by decide",
         "theorem ids_unique : idsUnique rules = true := by decide",
         "theorem sections_exist : sectionsExist sectionLabels rules = true := by decide",
         "theorem provisions_match_sections : provisionsMatchSections rules = true := by decide",
@@ -492,7 +631,19 @@ def render(rules):
             f"(({lean_name(rule_id)}.amounts.find? (fun pair => pair.1 == {lean_str(name)})).getD "
             f'("", Amount.ofInt 0)).2 ⟨{value}, {denominator}⟩ = true := by decide'
         )
-    lines.extend(["", f"end CaLaw.Rules.{MODULE}", ""])
+    for rule_id, fields in TRIAL_WITNESSES.items():
+        name = lean_name(rule_id)
+        applicable_fields = ", ".join(filter(None, ("partApplies := true", fields)))
+        lines.extend([
+            "",
+            f"theorem lift_{name}_applies :",
+            f"    evalSummaryTrialGate {name} {{ {applicable_fields} }} = true := by decide",
+            f"theorem lift_{name}_missing_predicate :",
+            f"    evalSummaryTrialGate {name} "
+            + ("{ partApplies := true }" if fields else "{}")
+            + " = false := by decide",
+        ])
+    lines.extend([TRIAL_BOUNDARIES, f"end CaLaw.Rules.{MODULE}", ""])
     LEAN.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -530,6 +681,13 @@ def main():
             )
         if set(item["defLinks"]) - definitions:
             raise ValueError(f"Unresolved definition for {item['id']}")
+    conditional_ids = {item["id"] for item in DATA if item["conditions"]}
+    if TRIAL_GATES.keys() != conditional_ids:
+        raise ValueError("Trial gate inventory must match every conditional rule")
+    if {TRIAL_GATES[rule_id] for rule_id in TRIAL_WITNESSES} != set(TRIAL_GATES.values()):
+        raise ValueError("Provide a justified witness for every distinct trial gate")
+    for item in DATA:
+        item["summaryTrialCond"] = TRIAL_GATES[item["id"]]
     render(DATA)
     RULE_JSON.write_text(json.dumps(DATA, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     edges = [o for item in DATA for o in item["overrides"]]

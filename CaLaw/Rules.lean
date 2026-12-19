@@ -9782,6 +9782,104 @@ def SummaryCommencementCond.eval (c : SummaryCommencementCase) :
   | .identityOfTrialJustice => c.justiceReceivedCommencementOrIssuedProcess
   | .jointTrial => c.justicesWithJurisdiction ≥ 2
   | .singleJusticeAfterTrial => c.justicesWithJurisdiction ≥ 2 && c.trialHasTakenPlace
+/-- The proposed use of a defendant's agent under s. 802.1. -/
+inductive SummaryTrialAgentUse where
+  | appearance | appearanceToRequestAdjournment | examination | crossExamination
+  deriving DecidableEq, Repr
+
+/-- Findings about the same Part XXVII trial or proposed trial. -/
+structure SummaryTrialCase where
+  partApplies : Bool := false
+  /-- Date of the proposed act or adjournment decision, encoded as YYYYMMDD. -/
+  eventDate : Option Nat := none
+  territorialJurisdiction : Bool := false
+  /-- Appearance at the trial. -/
+  defendantAppears : Option Bool := none
+  /-- Appearance at the trial. -/
+  prosecutorAppears : Option Bool := none
+  prosecutorHadDueNotice : Bool := false
+  personalAppearanceWarrantAndAdjournmentAppropriate : Bool := false
+  defendantIsOrganization : Option Bool := none
+  summonsServiceProved : Bool := false
+  summaryOffenceProceeding : Bool := false
+  justiceAuthorizedToOrder : Bool := false
+  guiltyPlea : Option Bool := none
+  sufficientCauseShown : Option Bool := none
+  defendantStatesCause : Bool := false
+  trialWitness : Bool := false
+  /-- The statutory maximum on summary conviction compared with six months. -/
+  summaryMaximumComparedToSixMonths : Option Ordering := none
+  agentUse : Option SummaryTrialAgentUse := none
+  provincialAuthorizationForProposedAct : Option Bool := none
+  beforeOrDuringTrial : Bool := false
+  decidingAdjournmentUnder8031 : Bool := false
+  victimInterestInformationReadilyAvailable : Bool := false
+  notifiedOfTrialTimeAndPlace : Bool := false
+  failedToAppearAtAppointedTrial : Bool := false
+  /-- Default at the resumption of a trial adjourned in accordance with s. 803(1). -/
+  failedToAppearAtResumptionAfter803Adjournment : Bool := false
+  defaultWarrantAndAdjournmentFit : Bool := false
+  trialProceededUnder8032a : Bool := false
+  section145ProceedingForSameFailure : Bool := false
+  attorneyGeneralConsented : Option Bool := none
+  prosecutorAbsentAtAppointedResumption : Bool := false
+  deriving DecidableEq, Repr
+
+inductive SummaryTrialCond where
+  | part | territorialJurisdiction | prosecutorDefault | bothAppear
+  | personalAppearanceWarrant | organizationRepresentation | organizationAbsent
+  | inquiry | offenceInquiry | orderInquiry | guiltyPlea | insufficientCause
+  | disputedTrial | witnessOath | restrictedAgent | organizationException
+  | adjournmentAppearanceException | provincialAuthorizationException
+  | adjournTrial | justiceInterests | victimInterests | defendantDefault
+  | defaultWarrant | section145Bar | resumptionProsecutorDefault
+  deriving DecidableEq, Repr
+
+/-- The local application gate for each trial rule. Legal findings are inputs. -/
+def SummaryTrialCond.eval (c : SummaryTrialCase) (cond : SummaryTrialCond) : Bool :=
+  let agentRestrictionApplies := c.eventDate.any (fun date => 20190919 ≤ date) &&
+    c.summaryMaximumComparedToSixMonths == some .gt
+  let decidingAdjournmentWithInterestsDuty :=
+    c.eventDate.any (fun date => 20260718 ≤ date) && c.decidingAdjournmentUnder8031
+  let organization := c.defendantIsOrganization == some true
+  let adjournmentAppearance := c.agentUse == some .appearanceToRequestAdjournment
+  let authorizedAgent := c.provincialAuthorizationForProposedAct == some true
+  let defendantDefault :=
+    (c.notifiedOfTrialTimeAndPlace && c.failedToAppearAtAppointedTrial) ||
+      c.failedToAppearAtResumptionAfter803Adjournment
+  c.partApplies && (match cond with
+  | .part => true
+  | .territorialJurisdiction => c.territorialJurisdiction
+  | .prosecutorDefault =>
+      c.defendantAppears == some true && c.prosecutorHadDueNotice && c.prosecutorAppears == some false
+  | .bothAppear => c.defendantAppears == some true && c.prosecutorAppears == some true
+  | .personalAppearanceWarrant => c.personalAppearanceWarrantAndAdjournmentAppropriate
+  | .organizationRepresentation => organization
+  | .organizationAbsent => organization && c.defendantAppears == some false && c.summonsServiceProved
+  | .inquiry => c.defendantAppears == some true
+  | .offenceInquiry => c.defendantAppears == some true && c.summaryOffenceProceeding
+  | .orderInquiry => c.defendantAppears == some true && c.justiceAuthorizedToOrder
+  | .guiltyPlea => c.summaryOffenceProceeding && c.guiltyPlea == some true
+  | .insufficientCause => c.justiceAuthorizedToOrder && c.sufficientCauseShown == some false
+  | .disputedTrial =>
+      (c.summaryOffenceProceeding && c.guiltyPlea == some false) ||
+        (c.justiceAuthorizedToOrder && c.defendantStatesCause)
+  | .witnessOath => c.trialWitness
+  | .restrictedAgent =>
+      agentRestrictionApplies && c.agentUse.isSome && c.defendantIsOrganization == some false &&
+        !adjournmentAppearance && c.provincialAuthorizationForProposedAct == some false
+  | .organizationException => agentRestrictionApplies && organization
+  | .adjournmentAppearanceException => agentRestrictionApplies && adjournmentAppearance
+  | .provincialAuthorizationException => agentRestrictionApplies && authorizedAgent
+  | .adjournTrial => c.beforeOrDuringTrial
+  | .justiceInterests => decidingAdjournmentWithInterestsDuty
+  | .victimInterests => decidingAdjournmentWithInterestsDuty && c.victimInterestInformationReadilyAvailable
+  | .defendantDefault => defendantDefault
+  | .defaultWarrant => defendantDefault && c.defaultWarrantAndAdjournmentFit
+  | .section145Bar =>
+      c.trialProceededUnder8032a && c.section145ProceedingForSameFailure &&
+        c.attorneyGeneralConsented == some false
+  | .resumptionProsecutorDefault => c.prosecutorAbsentAtAppointedResumption)
 
 /-- One hand-encoded rule. `provision` is the designation of
     the provision encoded (for example `"25(3)"`); `sectionLabel` is
@@ -9930,6 +10028,7 @@ structure Rule where
   remoteAccusedCond : Option RemoteAccusedCond := none
   remoteProceedingCond : Option RemoteProceedingCond := none
   assaultCond : Option AssaultCond := none
+  summaryTrialCond : Option SummaryTrialCond := none
   summaryAdjudicationCond : Option SummaryAdjudicationCond := none
   summaryCommencementCond : Option SummaryCommencementCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
