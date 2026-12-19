@@ -1,0 +1,67 @@
+{
+  "run": {
+    "agentRole": "independent federal Criminal Code rules-block reviewer",
+    "modelFamilyAndVersion": "OpenAI Codex GPT-6",
+    "date": "2026-12-19",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR, pit-date 2026-07-18, current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "packet": ["results/cc-jury-prior-convictions-jurisdiction-rules.json", "src-data/laws-lois-xml/eng/acts/C-46.xml", "src-data/laws-lois-xml/fra/lois/C-46.xml", "docs/rule-shape.md", "docs/error-patterns.md"],
+    "applicableInterval": "Point-in-time consolidation 2026-07-18; section 667 reflects its 2012-10-23 in-force text and s. 669.2 reflects its 2023-01-14 amendment. Repeal markers 665 and 668–669 have no operative rule.",
+    "layerChecks": {
+      "golden": "PASS — committed-file expectations reproduced, 0 faults moved to table class.",
+      "counts": "PASS — counts.json agrees with every recountable CSV.",
+      "blockChecker": "PASS — 25 rules, 7 edges (2 internal), 52 definition links, 51 prose conditions, 6 golden checks; designation, commencement, repeal, quote, override-words and section checks pass.",
+      "accounting": "1 known D1 false positive: CC-667-1-a detects ‘justice’ in the title ‘Youth Criminal Justice Act’; the block registry documents this exact false positive and says the rule does not rely on the s. 2 term.",
+      "lean": "PASS — lake build CaLaw completed (251 jobs); targeted lake env lean CaLaw/Rules/CcJuryPriorConvictionsJurisdiction.lean exited clean; no sorry or native_decide matches in CaLaw or Rules.",
+      "formulas": "Not applicable; no formulas or amounts in the block."
+    }
+  },
+  "fieldOrder": ["kind", "actor", "statement", "conditions", "amounts", "formula", "overrides", "quote", "defLinks"],
+  "fieldAssessment": "For each listed rule, all nine fields were compared against its rule record and the full provision in the paired English/French XML. A status of ok means the field matched its statutory scope; amounts and formula are marked ok as not applicable because the block encodes neither. Rule-specific contestable reasons are provided below; each points to an exact source phrase.",
+  "rules": [
+    {"rule":"CC-2-OFFENDER","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-2-JUSTICE","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-664","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-666","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-1-a","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-1-b","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-1-c","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-1-d","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-2","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-2.1","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-3","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-4","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-667-5-FINGERPRINT-EXAMINER","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-669.1-1","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"contestable"},"reasons":{"defLinks":"The link to CC-2-JUSTICE is unsupported: s. 669.1(1) names ‘any judge, court or provincial court judge’ / ‘tout juge de la cour provinciale, juge ou tribunal’; it does not name a justice or juge de paix."}},
+    {"rule":"CC-669.1-2","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-669.2-1","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-669.2-2","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-669.2-3","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-669.2-4","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"contestable"},"reasons":{"defLinks":"The link to CC-2-JUSTICE is unsupported: s. 669.2(4) refers to ‘the judge’ / ‘le juge’ and does not refer to a justice or juge de paix."}},
+    {"rule":"CC-669.2-5","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"contestable","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"},"reasons":{"conditions":"The condition records the English test ‘if the prosecutor and the accused consent, any part of that evidence may be adduced again’; French instead says ‘à moins que les parties ne consentent à la présenter de nouveau, en tout ou en partie.’ The statement flags the divergence, but conditions still encode only the English affirmative test, so outcomes under the French wording remain unresolved."},"escalations":[{"question":"What consent event controls whether previously adduced evidence may be presented again?","readingA":"English s. 669.2(5): ‘if the prosecutor and the accused consent, any part of that evidence may be adduced again.’","readingB":"French s. 669.2(5): ‘à moins que les parties ne consentent à la présenter de nouveau, en tout ou en partie.’","whatTurnsOnIt":"Whether the French formulation changes when and to what extent prior evidence may be presented again; text-only packet does not resolve the discrepancy."}]},
+    {"rule":"CC-669.3","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"},"notes":"Statement appropriately reserves the bilingual scope divergence. EN s. 669.3 has ‘Where a court composed of a judge and a jury, a judge or a provincial court judge is conducting a trial’; FR says ‘en présence d’un jury ou non’. Outcomes depending on the divergent jury scope are unresolved."},
+    {"rule":"CC-670-a-JURY-IRREGULARITY","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-670-b-UNRETURNED-JUROR","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-671","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}},
+    {"rule":"CC-672","fields":{"kind":"ok","actor":"ok","statement":"ok","conditions":"ok","amounts":"ok","formula":"ok","overrides":"ok","quote":"ok","defLinks":"ok"}}
+  ],
+  "aggregate": {
+    "rules": 25,
+    "fieldOccurrences": 225,
+    "ok": 222,
+    "contestable": 3,
+    "wrong": 0,
+    "missing": 0,
+    "notApplicable": "Amounts and formula fields were reviewed and are marked ok; neither is encoded in this block.",
+    "gapCalls": [
+      {"what":"Whether 669.2(5)'s French consent wording changes the scope or timing of re-presenting evidence.","where":"Paired official French and English texts of Criminal Code s. 669.2(5).","fields":["conditions","statement"]},
+      {"what":"Whether any unencoded meaning of ‘justice’ is necessary in CC-669.1-1 or CC-669.2-4 despite the absence of ‘justice’ / ‘juge de paix’ in those provisions.","where":"Definition CC-2-JUSTICE and the full text of Criminal Code ss. 669.1(1), 669.2(4).","fields":["defLinks"]}
+    ],
+    "guidanceNotes": [],
+    "disagreementsWithPriorRuns": [
+      {"rule":"CC-669.1-1","field":"defLinks","thisVerdict":"contestable: CC-2-JUSTICE link unsupported by the provision's ‘any judge, court or provincial court judge’ / ‘tout juge de la cour provinciale, juge ou tribunal’ wording.","priorVerdict":"ok in the recorded 2026-12-18 final second-reading matrix."},
+      {"rule":"CC-669.2-4","field":"defLinks","thisVerdict":"contestable: CC-2-JUSTICE link unsupported by ‘the judge’ / ‘le juge’ in s. 669.2(4).","priorVerdict":"ok in the recorded 2026-12-18 final second-reading matrix."},
+      {"rule":"CC-669.2-5","field":"conditions","thisVerdict":"contestable; condition still encodes the English consent test, and French uses a different unless formulation.","priorVerdict":"contestable in the recorded 2026-12-18 final second-reading matrix; agreement."}
+    ],
+    "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  }
+}
