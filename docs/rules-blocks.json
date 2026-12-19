@@ -5362,6 +5362,24 @@
           ],
           "statementHash": "stmt-1ef89170",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "Independent bilingual cross-family judge (Layer 4), Google Gemini (Gemini Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor), blind to drafter and prior second-reading reasoning",
+          "date": "2026-12-19",
+          "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, XML current-date 2026-07-21, consolidation 2026-07-22",
+          "scope": "15 of 15 rules and 120 of 120 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), active bilingual C-46 Part XX.1 s. 672.1(1)–(2), point-in-time 2026-07-18, with verbatim XML anchors and Layer 0–2 checks",
+          "found": "9 of 15 rules ok on all 8 fields (111 ok, 2 wrong, 2 missing, 5 contestable across 120 fields; 5 gap calls, 2 Layer 6 escalations; 0 anchor failures). Wrong (2): CC-672.1-HOSPITAL.conditions (converts class-wide Ministerial designation purpose into case-specific precondition 'The accused is subject to...' and drops 'in a province' / 'custody, treatment or assessment', Patterns 23/89/102); CC-672.1-AG-REFERENCE.statement (falsely claims 'wider French designation' for unparagraphed FR s. 672.86(1), attaches 'lawful deputy' to the consent sentence instead of all 7 subsections, and injects Pattern 95 s. 2 'with its own conditions' commentary). Missing (2): CC-672.1-COURT.statement (omits marked-gap disclosures for unencoded s. 2 'justice'/'juge de paix' and s. 785 'summary conviction court'); CC-672.1-NCR-VERDICT.defLinks (Pattern 17 / confirmed accounting D1: omits load-bearing CC-672.1-ACCUSED). Contestable (5): CC-672.1-ASSESSMENT.conditions (Pattern 89 truncation to 'as qualified' and implicit set-union); CC-672.1-COURT.defLinks (closure scope escalation for s. 2 'justice' and s. 785); CC-672.1-DUAL-STATUS.conditions ('has a sentence' and omitted 'The offender is subject to' in conditions[1]); CC-672.1-NCR-VERDICT.conditions (asserts underlying facts directly rather than 'The verdict finds that...'); CC-672.1-AG-REFERENCE.overrides (note directs applying s. 2 context limits contrary to s. 672.1(2)'s self-contained trigger). Accounting DUAL-STATUS T1 and PARTY D1 confirmed false positives. No rules were modified by this run.",
+          "artifact": "verifications/cc-mental-disorder-definitions/google-gemini-2026-12-19.json",
+          "artifactSha256": "f5b23b6213a923c49ac1ba69ca5126f87f53ae996dfb82ba31ba3e57f7e62c80",
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ],
+          "statementHash": "stmt-1ef89170",
+          "clearsJudgementQueue": false
         }
       ],
       "dependsOn": [

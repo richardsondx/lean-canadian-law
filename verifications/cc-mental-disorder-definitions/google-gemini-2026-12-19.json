@@ -1,0 +1,728 @@
+{
+  "run": {
+    "role": "cross-family judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor)",
+    "date": "2026-12-19",
+    "block": "cc-mental-disorder-definitions",
+    "claimIssue": 1404,
+    "statementHash": "stmt-1ef89170",
+    "childBriefStatementHash": "stmt-274539da",
+    "drafterFamily": "OpenAI Codex GPT-6 family, as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518, FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, EN/FR lims:pit-date 2026-07-18, lims:current-date 2026-07-21, consolidation date 2026-07-22, Body s. 672.1 (inforce-start-date 2014-07-11, lastAmendedDate 2014-07-11; HistoricalNote 1991, c. 43, s. 4; 2005, c. 22, s. 1; 2014, c. 6, s. 2)",
+    "applicableInterval": "[2014-07-11, open) at pinned pit-date 2026-07-18 (no RelatedProvisions, AmendmentsNotInForce, or RecentAmendments entries alter s. 672.1; Schedule mention of 2014, c. 6, s. 20.1 is a 5-year parliamentary review clause only; pre-2014-07-11 matters remain governed by prior versions under Interpretation Act s. 43)",
+    "packetPath": "results/cc-mental-disorder-definitions-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/{C-46,I-21}.xml + results/{cc-foundations-general,cc-appeals-supreme-court}-rules.json",
+    "scope": "All 15 rules (120 rule-fields: 15 x 8) in results/cc-mental-disorder-definitions-rules.json across C-46 Part XX.1 s. 672.1(1)–(2), judged field-by-field in EN and FR, with hard statutory and rule-shape questions escalated to an isolated Gemini Pro Orchestrator Neon statutory advisor subagent."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here))",
+    "blockChecker": "PASSED (C-46 cc-mental-disorder-definitions: 15 rules; 14 statutory terms; 1 external deeming edge; 29 definition links; 17 prose conditions; 1 combination theorem; 7 Lean golden checks; all quote, override-words and section checks pass)",
+    "accounting": "3 flagged items documented in docs/rules-blocks.json (CC-672.1-DUAL-STATUS [overrides/T1] 'subject to'; CC-672.1-PARTY [defLinks/D1] 'assessment'; CC-672.1-NCR-VERDICT [defLinks/D1] 'accused'); adjudicated in this run as 2 false positives (DUAL-STATUS T1, PARTY D1) and 1 genuine Pattern 17 defect (NCR-VERDICT D1 missing CC-672.1-ACCUSED)",
+    "comparators": "not-applicable (comparator accounting: 0 formula rules, 0 unaccounted items)",
+    "boundarySuite": "not-applicable (prose slice; 0 typed formulas)",
+    "properties": "not-applicable (prose slice; 0 typed formulas)",
+    "leanBuild": "PASSED (lake env lean CaLaw/Rules/CcMentalDisorderDefinitions.lean exited 0; 0 sorry, 0 native_decide in CaLaw/ or Rules/)"
+  },
+  "totals": {
+    "rulesJudged": 15,
+    "rulesTotal": 15,
+    "fieldsJudged": 120,
+    "ok": 111,
+    "wrong": 2,
+    "missing": 2,
+    "contestable": 5,
+    "nonOkTotal": 9,
+    "byField": {
+      "kind": { "ok": 15, "wrong": 0, "missing": 0, "contestable": 0 },
+      "actor": { "ok": 15, "wrong": 0, "missing": 0, "contestable": 0 },
+      "statement": { "ok": 13, "wrong": 1, "missing": 1, "contestable": 0 },
+      "conditions": { "ok": 11, "wrong": 1, "missing": 0, "contestable": 3 },
+      "amounts": { "ok": 15, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 15, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 1 },
+      "defLinks": { "ok": 13, "wrong": 0, "missing": 1, "contestable": 1 }
+    },
+    "bilingualPass": {
+      "agree": 13,
+      "divergeSharedMeaning": 1,
+      "divergeEscalate": 1,
+      "englishOnlyNoted": 1
+    }
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "Unencoded Criminal Code definitions relied on by s. 672.1(1) that are absent from dependsOn (pilot-cc, cc-foundations-general, cc-appeals-supreme-court): s. 2 'justice' / 'juge de paix' (CC-672.1-COURT), s. 785 'summary conviction court' / 'cour des poursuites sommaires' (CC-672.1-COURT), and s. 2 'offender' / 'contrevenant' (CC-672.1-DUAL-STATUS, already noted in statement), as well as undefined Act-wide 'judge' and Part XXVII summary conviction proceedings.",
+      "whereItLives": "C-46 s. 2 ('justice', 'offender') and s. 785 ('summary conviction court') in EN/FR C-46.xml (subsequently encoded in other blocks outside dependsOn).",
+      "ruleFieldsLimited": [
+        "CC-672.1-COURT.statement",
+        "CC-672.1-COURT.defLinks",
+        "CC-672.1-DUAL-STATUS.defLinks",
+        "CC-672.1-ACCUSED.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "Operative Part XX.1 provisions cross-referenced by s. 672.1 definitions and by s. 672.1(2): ss. 672.11, 672.121, 672.13 (assessment orders), 672.34 (verdict of NCRMD), 672.38(1) (establishment/designation of Review Boards), 672.5(3)–(5) (party designations & notice, including s. 672.5(3)'s interaction with s. 672.1(2)), 672.54 (dispositions), 672.58 (treatment dispositions), 672.64(1) (high-risk accused findings), 672.68(2) (placement decisions), 672.86(1)–(2.1), 672.88(2), 672.89(2) (interprovincial transfers/agreements), and 672.95 (regulations).",
+      "whereItLives": "C-46 Part XX.1 (other child blocks of cc-mental-disorder) and s. 16(1) (NCRMD exemption, in cc-foundations-general).",
+      "ruleFieldsLimited": [
+        "CC-672.1-ASSESSMENT.statement",
+        "CC-672.1-DISPOSITION.statement",
+        "CC-672.1-HIGH-RISK.statement",
+        "CC-672.1-HOSPITAL.statement",
+        "CC-672.1-PARTY.statement",
+        "CC-672.1-PLACEMENT.statement",
+        "CC-672.1-PRESCRIBED.statement",
+        "CC-672.1-REVIEW-BOARD.statement",
+        "CC-672.1-NCR-VERDICT.statement",
+        "CC-672.1-AG-REFERENCE.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "Interpretation Act (I-21) definitions and implied officer/deputy powers: s. 35(1) 'province' (includes Yukon, Northwest Territories, and Nunavut), s. 35(1) 'Governor in Council', and s. 24(2)(c)–(d) & (4) (ministerial/officer deputy authority relevant to s. 672.1(2) FR 'substitut légitime').",
+      "whereItLives": "Interpretation Act (R.S.C., 1985, c. I-21), ss. 24 and 35(1).",
+      "ruleFieldsLimited": [
+        "CC-672.1-HOSPITAL.conditions",
+        "CC-672.1-MEDICAL-PRACTITIONER.statement",
+        "CC-672.1-PRESCRIBED.statement",
+        "CC-672.1-REVIEW-BOARD.statement",
+        "CC-672.1-AG-REFERENCE.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "Provincial executive and statutory frameworks outside the federal Criminal Code: provincial Minister of Health hospital designations, provincial medical-practice licensing statutes, provincial Review Board establishment/designation under s. 672.38(1)–(2), and federal/provincial prosecutorial/AG delegation arrangements.",
+      "whereItLives": "Provincial legislation and executive designations; federal/provincial Part XX.1 regulations under s. 672.95.",
+      "ruleFieldsLimited": [
+        "CC-672.1-HOSPITAL.conditions",
+        "CC-672.1-MEDICAL-PRACTITIONER.statement",
+        "CC-672.1-REVIEW-BOARD.statement",
+        "CC-672.1-PRESCRIBED.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "Scope tension on s. 673 'court of appeal' incorporated into CC-672.1-COURT: s. 673 defines 'court of appeal' for Part XXI as the court of appeal 'for the province or territory in which the trial of a person by indictment is held', whereas Part XX.1 s. 672.1(1) also covers summary conviction defendants; plus case-law meaning of 'disease of the mind' (s. 2) and lawful-deputy standing under s. 672.1(2).",
+      "whereItLives": "C-46 s. 673 and Canadian criminal case law.",
+      "ruleFieldsLimited": [
+        "CC-672.1-COURT.defLinks",
+        "CC-672.1-NCR-VERDICT.defLinks",
+        "CC-672.1-AG-REFERENCE.statement"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-672.1-AG-REFERENCE",
+      "question": "Under R. v. Daoust, does s. 672.1(2) substitute 'the Attorney General of Canada or his or her lawful deputy' across the seven listed provisions, or only 'the Attorney General of Canada'?",
+      "readingA": "Narrower EN reading (Daoust Step 1): EN s. 672.1(2) states 'a reference to the Attorney General of a province shall be read as a reference to the Attorney General of Canada' without mentioning a lawful deputy, whereas Part XX.1 expressly names 'an officer authorized by that Attorney General' in ss. 672.86(1)(b), 672.86(2), and 672.86(2.1)(b) when delegation is intended.",
+      "readingB": "FR text + statutory-scheme reading (Daoust Step 2): FR s. 672.1(2) expressly states 'la mention du procureur général d’une province vaut mention du procureur général du Canada ou de son substitut légitime', aligning with C-46 s. 2 'Attorney General' (which includes 'his or her lawful deputy' in paragraphs (a) and (b)) and Interpretation Act s. 24(2)(c)–(d) and (4).",
+      "whatTurnsOnIt": "Whether a lawful deputy of the Attorney General of Canada may validly exercise the provincial Attorney General's functions in territorial or federally conducted proceedings under ss. 672.5(3) (designation as party), 672.5(5) (notice), 672.86(1)–(2.1) (transfer consent/warrant), 672.88(2), and 672.89(2) (Review Board jurisdiction agreements)."
+    },
+    {
+      "rule": "CC-672.1-COURT",
+      "question": "Under docs/rule-shape.md ('closed over the definitions it uses') versus the Steward-approved split for #1404 ('Part XX.1, s. 672.1 only'), must unencoded C-46 definitions absent from dependsOn (s. 2 'justice', s. 2 'offender', s. 785 'summary conviction court') be encoded in-slice or deferred as marked gaps in statement?",
+      "readingA": "Strict closure reading (docs/rule-shape.md): every block covers its scope 'closed over the definitions it uses' (as cc-appeals-supreme-court encoded its 8 s. 2/s. 673 closure definitions); omitting s. 2 'justice', s. 2 'offender', and s. 785 'summary conviction court' leaves defLinks incomplete.",
+      "readingB": "Split-scope reading (claim #1404 's. 672.1 only' and Marked Gaps): external definitions not present in dependsOn ('pilot-cc', 'cc-foundations-general', 'cc-appeals-supreme-court') are excluded from this single-section slice and must be explicitly flagged as named gaps in statement (which CC-672.1-DUAL-STATUS does for 'offender', while CC-672.1-COURT fails to do for 'justice' and 'summary conviction court').",
+      "whatTurnsOnIt": "Whether CC-672.1-COURT.defLinks (and CC-672.1-DUAL-STATUS.defLinks) requires adding closure definitions from ss. 2 and 785 or is cured once CC-672.1-COURT.statement adds marked-gap disclosures."
+    }
+  ],
+  "guidanceNotes": [
+    {
+      "rule": "CC-672.1-AG-REFERENCE",
+      "field": "overrides",
+      "note": "No CRA/administrative guidance divergence; note that overrides[0].note directs 'Apply the separate context limits of the Code's section 2 Attorney General definition', which is an interpretive gloss not in s. 672.1(2) and conflicts with s. 672.1(2)'s self-contained trigger (no s. 2(b)(ii) 'other than this Act' carve-out)."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "perRule": {
+    "CC-672.1-ACCUSED": {
+      "rule": "CC-672.1-ACCUSED",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'accused includes a defendant in summary conviction proceedings and an accused in respect of whom a verdict of not criminally responsible on account of mental disorder has been rendered;' matches FR 'accusé S’entend notamment d’un défendeur dans des poursuites par voie de procédure sommaire et d’un accusé à l’égard duquel un verdict de non-responsabilité criminelle pour cause de troubles mentaux a été rendu.'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'accused includes a defendant in summary conviction proceedings and an accused in respect of whom a verdict of not criminally responsible on account of mental disorder has been rendered'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves Part XX.1 scope ('In this Part'), non-exhaustive 'includes' ('S’entend notamment'), summary conviction defendant, and post-NCRMD-verdict accused."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty list is appropriate for an unconditional inclusive lexical definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-NCR-VERDICT' for 'verdict of not criminally responsible on account of mental disorder'."
+        }
+      }
+    },
+    "CC-672.1-ASSESSMENT": {
+      "rule": "CC-672.1-ASSESSMENT",
+      "provision": "672.1(1)",
+      "bilingual": "Versions diverge slightly in surface syntax; shared meaning agrees: FR feminine singular 'toute autre personne désignée par le procureur général comme qualifiée' confirms AG qualification applies only to 'any other person', not 'a medical practitioner', and EN 'any incidental observation or examination of the accused' matches FR 'y compris l’observation et l’examen qui s’y rapportent'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'assessment means an assessment by a medical practitioner or any other person who has been designated by the Attorney General as being qualified to conduct an assessment of the mental condition of the accused under an assessment order made under section 672.11 or 672.121, and any incidental observation or examination of the accused'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures assessment under a s. 672.11 or 672.121 assessment order, limits AG designation to 'another person', and includes incidental observation and examination."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Anchored to EN 'qualified to conduct an assessment of the mental condition of the accused' (FR: 'qualifiée pour faire l’évaluation de l’état mental de l’accusé') and 'and any incidental observation or examination of the accused' (FR: 'y compris l’observation et l’examen qui s’y rapportent'): while conditions[1] is conditional ('For an incidental observation or examination...'), conditions[0] truncates the statutory qualification standard to bare 'as qualified' (Pattern 89) and the two plain strings leave the inclusive set-union relationship between the ordered assessment and incidental observation/examination implicit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-ACCUSED', 'CC-672.1-MEDICAL-PRACTITIONER', 'CC-2-AG' (bare 'the Attorney General', not provincial AG under s. 672.1(2)), and 'CC-2-PERSON'."
+        }
+      }
+    },
+    "CC-672.1-CHAIRPERSON": {
+      "rule": "CC-672.1-CHAIRPERSON",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'chairperson includes any alternate that the chairperson of a Review Board may designate to act on the chairperson’s behalf;' and FR 'président S’entend également du président-délégué que le président désigne pour le remplacer.' carry the same inclusive meaning within Part XX.1 Review Boards.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'chairperson includes any alternate that the chairperson of a Review Board may designate to act on the chairperson’s behalf'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the inclusive Review Board alternate definition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty list is appropriate for an unconditional inclusive lexical definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-REVIEW-BOARD' for 'Review Board'."
+        }
+      }
+    },
+    "CC-672.1-COURT": {
+      "rule": "CC-672.1-COURT",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'court includes a summary conviction court as defined in section 785, a judge, a justice and a judge of the court of appeal as defined in section 673;' matches FR 'tribunal S’entend notamment d’une cour des poursuites sommaires au sens de l’article 785, d’un juge, d’un juge de paix et d’un juge de la cour d’appel au sens de l’article 673.'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'court includes a summary conviction court as defined in section 785, a judge, a justice and a judge of the court of appeal as defined in section 673'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Anchored to EN 'a summary conviction court as defined in section 785, a judge, a justice' (FR: 'une cour des poursuites sommaires au sens de l’article 785, d’un juge, d’un juge de paix'): while repeating the included list, statement omits the marked-gap disclosure required by docs/rule-shape.md ('Nothing is silently dropped... A statement that names what is not encoded') for unencoded C-46 s. 2 'justice' ('juge de paix', which encompasses a provincial court judge and two or more justices) and unencoded s. 785 'summary conviction court', unlike sibling CC-672.1-DUAL-STATUS which explicitly flags unencoded s. 2 'offender'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty list is appropriate for an unconditional inclusive lexical definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Anchored to EN 'a summary conviction court as defined in section 785, a judge, a justice and a judge of the court of appeal as defined in section 673' (FR: 'une cour des poursuites sommaires au sens de l’article 785, d’un juge, d’un juge de paix et d’un juge de la cour d’appel au sens de l’article 673'): linking 'CC-673-1-A' is supported because s. 672.1(1) expressly incorporates 'as defined in section 673' despite s. 673's Part XXI opening, but s. 2 'justice' and s. 785 'summary conviction court' are neither encoded in-slice nor linked (not in dependsOn), raising a Layer 6 escalation between strict docs/rule-shape.md definition closure and Steward's 's. 672.1 only' split."
+        }
+      }
+    },
+    "CC-672.1-DISPOSITION": {
+      "rule": "CC-672.1-DISPOSITION",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'disposition means an order made by a court or Review Board under section 672.54, an order made by a court under section 672.58 or a finding made by a court under subsection 672.64(1);' matches FR 'décision Décision rendue par un tribunal ou une commission d’examen en vertu de l’article 672.54, décision rendue par un tribunal en vertu de l’article 672.58 ou déclaration faite par un tribunal en application du paragraphe 672.64(1).'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'disposition means...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves all three statutory branches, section citations (672.54, 672.58, 672.64(1)), and the court vs Review Board authority split."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty list is consistent with unconditional disjunctive lexical definitions in this slice."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-COURT' and 'CC-672.1-REVIEW-BOARD'."
+        }
+      }
+    },
+    "CC-672.1-DUAL-STATUS": {
+      "rule": "CC-672.1-DUAL-STATUS",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'dual status offender means an offender who is subject to a sentence of imprisonment in respect of one offence and a custodial disposition under paragraph 672.54(c) in respect of another offence;' matches FR 'contrevenant à double statut Contrevenant qui doit purger une peine d’emprisonnement à l’égard d’une infraction et fait l’objet d’une décision de détention rendue en vertu de l’alinéa 672.54c) à l’égard d’une autre.'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'dual status offender means...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both branches and explicitly marks unencoded C-46 s. 2 'offender' as an external dependency gap."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Anchored to EN 'an offender who is subject to a sentence of imprisonment in respect of one offence and a custodial disposition under paragraph 672.54(c) in respect of another offence' (FR: 'Contrevenant qui doit purger une peine d’emprisonnement à l’égard d’une infraction et fait l’objet d’une décision de détention rendue en vertu de l’alinéa 672.54c) à l’égard d’une autre'): conditions[0] replaces 'is subject to' / 'doit purger' with 'has a sentence of imprisonment', and conditions[1] ('A custodial disposition under paragraph 672.54(c) relates to a different offence.') omits 'The offender is subject to' ('fait l’objet'), detaching the custodial disposition from the offender."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty overrides is correct: accounting [overrides/T1] flag on 'subject to' is a confirmed false positive because 'subject to a sentence of imprisonment' ('qui doit purger une peine d’emprisonnement') states a factual/legal status, not a statutory priority or subordination edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-DISPOSITION'; unencoded s. 2 'offender' is absent from dependsOn and explicitly marked as an external gap in statement (subject to the slice-wide closure escalation noted on CC-672.1-COURT)."
+        }
+      }
+    },
+    "CC-672.1-HIGH-RISK": {
+      "rule": "CC-672.1-HIGH-RISK",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'high-risk accused means an accused who is found to be a high-risk accused by a court under subsection 672.64(1);' matches FR 'accusé à haut risque Accusé déclaré tel par un tribunal en vertu du paragraphe 672.64(1).'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'high-risk accused means...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states court finding of high-risk accused status under s. 672.64(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the single statutory prerequisite ('A court has made the finding under subsection 672.64(1).')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-ACCUSED' and 'CC-672.1-COURT'."
+        }
+      }
+    },
+    "CC-672.1-HOSPITAL": {
+      "rule": "CC-672.1-HOSPITAL",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'hospital means a place in a province that is designated by the Minister of Health for the province for the custody, treatment or assessment of an accused in respect of whom an assessment order, a disposition or a placement decision is made;' matches FR 'hôpital Lieu d’une province désigné par le ministre de la santé de la province en vue de la garde, du traitement ou de l’évaluation d’un accusé visé par une décision ou une ordonnance d’évaluation ou de placement.'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'hospital means...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves place in a province, provincial Minister of Health designation, custody/treatment/assessment purpose, and target class of accused."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Error Patterns 23, 89, 102 — anchored to EN 'designated by the Minister of Health for the province for the custody, treatment or assessment of an accused in respect of whom an assessment order, a disposition or a placement decision is made' (FR: 'Lieu d’une province désigné par le ministre de la santé de la province en vue de la garde, du traitement ou de l’évaluation d’un accusé visé par une décision ou une ordonnance d’évaluation ou de placement.'): conditions[1] ('The accused is subject to an assessment order, a disposition or a placement decision.') detaches the class-wide Ministerial designation purpose ('for the custody, treatment or assessment of an accused...') and turns it into a case-specific precondition that a particular 'The accused' already be subject to an order, disposition, or placement decision, which would fail whenever a court is making an initial assessment order or custodial disposition to a 'hospital'; additionally, conditions[0] omits 'a place in a province' and compresses 'custody, treatment or assessment' to 'the stated purposes'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-ASSESSMENT' (genuinely used standalone in 'custody, treatment or assessment' / 'de la garde, du traitement ou de l’évaluation', not Pattern 19 surplus), 'CC-672.1-ACCUSED', 'CC-672.1-DISPOSITION', and 'CC-672.1-PLACEMENT'."
+        }
+      }
+    },
+    "CC-672.1-MEDICAL-PRACTITIONER": {
+      "rule": "CC-672.1-MEDICAL-PRACTITIONER",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'medical practitioner means a person who is entitled to practise medicine by the laws of a province;' matches FR 'médecin Personne autorisée par le droit d’une province à exercer la médecine.'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'medical practitioner means...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states entitlement to practise medicine under provincial law."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty list is appropriate for a simple lexical definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-PERSON' for 'person' / 'Personne'."
+        }
+      }
+    },
+    "CC-672.1-PARTY": {
+      "rule": "CC-672.1-PARTY",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'party, in relation to proceedings of a court or Review Board to make or review a disposition, means (a) the accused, (b) the person in charge of the hospital where the accused is detained or is to attend pursuant to an assessment order or a disposition, (c) an Attorney General designated by the court or Review Board under subsection 672.5(3), (d) any interested person designated by the court or Review Board under subsection 672.5(4), or (e) where the disposition is to be made by a court, the prosecutor of the charge against the accused;' aligns in shared meaning with FR 'parties ... (a)–(e)' (minor non-substantive differences: singular 'party' vs plural 'parties', 'any interested person' vs 'toute autre personne intéressée').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'party ... means ...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the disposition-proceeding scope and all five disjunctive branches (a)–(e)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Cleanly separates the shared proceeding scope [0] from explicitly labelled disjunctive alternatives (a)–(e), preserving 'where the disposition is to be made by a court' strictly on Alternative (e) (Pattern 67 clean)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-COURT', 'CC-672.1-REVIEW-BOARD', 'CC-672.1-DISPOSITION', 'CC-672.1-ACCUSED', 'CC-672.1-HOSPITAL', 'CC-2-AG', 'CC-2-PERSON', and 'CC-2-PROSECUTOR'. Accounting [defLinks/D1] flag on 'assessment' is a confirmed false positive because paragraph (b) uses only the compound instrument phrase 'pursuant to an assessment order' ('en conformité avec une ordonnance d’évaluation') under ss. 672.11/672.121/672.13, not the defined term 'assessment' (which is itself defined via 'assessment order')."
+        }
+      }
+    },
+    "CC-672.1-PLACEMENT": {
+      "rule": "CC-672.1-PLACEMENT",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'placement decision means a decision by a Review Board under subsection 672.68(2) as to the place of custody of a dual status offender;' matches FR 'ordonnance de placement Ordonnance d’une commission d’examen rendue en vertu du paragraphe 672.68(2) portant sur le lieu de détention d’un contrevenant à double statut.'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'placement decision means...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states Review Board subsection 672.68(2) custody placement decision for a dual status offender."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty list is consistent with unconditional lexical definitions in this slice."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-672.1-REVIEW-BOARD' and 'CC-672.1-DUAL-STATUS'."
+        }
+      }
+    },
+    "CC-672.1-PRESCRIBED": {
+      "rule": "CC-672.1-PRESCRIBED",
+      "provision": "672.1(1)",
+      "bilingual": "English-only statutory definition (<DefinitionEnOnly>Version anglaise seulement</DefinitionEnOnly> in C-46.xml): EN 'prescribed means prescribed by regulations made by the Governor in Council under section 672.95;' has no separate defined counterpart in FR s. 672.1(1), where Part XX.1 provisions express the same meaning directly via 'réglementaire' / 'par règlement' under s. 672.95.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'prescribed means prescribed by regulations made by the Governor in Council under section 672.95'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 672.95 Governor in Council regulation meaning and explicitly records the XML English-only status."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty list is appropriate for an unconditional lexical definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No C-46 defined terms appear ('Governor in Council' is defined externally in Interpretation Act s. 35(1))."
+        }
+      }
+    },
+    "CC-672.1-REVIEW-BOARD": {
+      "rule": "CC-672.1-REVIEW-BOARD",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree: EN 'Review Board means the Review Board established or designated for a province pursuant to subsection 672.38(1);' matches FR 'commission d’examen À l’égard d’une province, la commission d’examen constituée ou désignée en vertu du paragraphe 672.38(1).'",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'Review Board means...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states Review Board established or designated for a province under s. 672.38(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty list is consistent with unconditional lexical definitions in this slice."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No C-46 defined terms appear ('province' is defined externally in Interpretation Act s. 35(1))."
+        }
+      }
+    },
+    "CC-672.1-NCR-VERDICT": {
+      "rule": "CC-672.1-NCR-VERDICT",
+      "provision": "672.1(1)",
+      "bilingual": "Versions agree in shared meaning: EN 'verdict of not criminally responsible on account of mental disorder means a verdict that the accused committed the act or made the omission that formed the basis of the offence with which the accused is charged but is not criminally responsible on account of mental disorder.' matches FR 'verdict de non-responsabilité criminelle pour cause de troubles mentaux Verdict à l’effet que l’accusé a commis l’acte ou l’omission qui a donné lieu à l’accusation mais était atteint de troubles mentaux dégageant sa responsabilité criminelle.' (FR expressly states past-tense 'était atteint de troubles mentaux', aligning with s. 16(1)).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches s. 672.1(1) 'verdict of not criminally responsible on account of mental disorder means...'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both elements of the verdict definition."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Anchored to EN 'means a verdict that the accused committed the act or made the omission that formed the basis of the offence with which the accused is charged but is not criminally responsible on account of mental disorder' (FR: 'Verdict à l’effet que l’accusé a commis l’acte ou l’omission qui a donné lieu à l’accusation mais était atteint de troubles mentaux dégageant sa responsabilité criminelle.'): conditions[0] and [1] assert the underlying factual/legal propositions ('The accused committed...', 'The accused is not criminally responsible...') directly rather than that the verdict finds them ('The verdict finds that...'), conflating the definition of the verdict with the substantive s. 16(1)/s. 672.34 elements."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in this definition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition; no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this definition."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Error Pattern 17 (confirmed accounting [defLinks/D1] finding) — anchored to EN 'that the accused committed the act or made the omission that formed the basis of the offence with which the accused is charged' (FR: 'que l’accusé a commis l’acte ou l’omission'): defLinks links 'CC-2-MENTAL-DISORDER' but omits 'CC-672.1-ACCUSED', which is substantively load-bearing because CC-672.1-ACCUSED extends 'accused' in Part XX.1 to include a defendant in summary conviction proceedings; mutual defLinks are valid in defLinksResolve and already used in dependency block cc-appeals-supreme-court."
+        }
+      }
+    },
+    "CC-672.1-AG-REFERENCE": {
+      "rule": "CC-672.1-AG-REFERENCE",
+      "provision": "672.1(2)",
+      "bilingual": "Two bilingual differences: (1) EN 'paragraph 672.86(1)(b)' vs FR 'paragraphe 672.86(1)' — versions diverge in citation form only and shared meaning agrees, because FR s. 672.86(1) is unparagraphed and contains the identical sole AG consent clause ('à la condition que le procureur général de la province d’origine et celui de la province d’arrivée — ou le fonctionnaire que désigne l’un ou l’autre — y consentent'); (2) EN 'the Attorney General of Canada' vs FR 'du procureur général du Canada ou de son substitut légitime' — versions diverge and shared meaning is contestable (escalated for Layer 6 adjudication).",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition matches docs/rule-shape.md convention that deeming/read-as rules ('shall be read as' / 'vaut mention') take kind = definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Error Patterns 95 and 97 — anchored to EN s. 672.1(2) ('For the purposes of subsections 672.5(3) and (5), paragraph 672.86(1)(b) and subsections 672.86(2) and (2.1), 672.88(2) and 672.89(2), in respect of a territory or proceedings commenced at the instance of the Government of Canada and conducted by or on behalf of that Government, a reference to the Attorney General of a province shall be read as a reference to the Attorney General of Canada.'), FR s. 672.1(2) ('Pour l’application des paragraphes 672.5(3) et (5), 672.86(1), (2) et (2.1), 672.88(2) et 672.89(2), la mention du procureur général d’une province vaut mention du procureur général du Canada ou de son substitut légitime...'), and EN/FR s. 672.86(1): statement commits three errors: (1) falsely characterizes FR s. 672.86(1) as a 'wider French designation', when FR s. 672.86(1) is simply unparagraphed and contains the exact same AG consent clause as EN 672.86(1)(b); (2) places 'and expressly includes the lawful deputy' inside the 'For the remaining consent reference' sentence, obscuring that FR 'ou de son substitut légitime' governs all seven listed subsections; and (3) injects Pattern 95 commentary ('The Code's section 2 Attorney General definition remains relevant with its own conditions.') that risks importing s. 2(b)(ii)'s 'other than this Act' restriction into s. 672.1(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records both territorial/federal-proceedings triggers and all seven cited provisions (including EN 672.86(1)(b) vs FR 672.86(1))."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in s. 672.1(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule; no formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Anchored to EN 'a reference to the Attorney General of a province shall be read as a reference to the Attorney General of Canada' and FR 'vaut mention du procureur général du Canada ou de son substitut légitime': the deeming edge (kind 'deeming', target, targetEncoded: false, verbatim words) is valid under docs/rule-shape.md, but overrides[0].note instructs 'Apply the separate context limits of the Code's section 2 Attorney General definition', which has no textual basis in s. 672.1(2) and conflicts with s. 672.1(2)'s self-contained trigger (since C-46 s. 2(b)(ii) applies only to federal Acts 'other than this Act or the Canada Elections Act')."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links 'CC-2-AG' as statutory context for 'Attorney General' and lawful-deputy framing (provided statement/note do not import s. 2(b)(ii)'s separate context limits)."
+        }
+      }
+    }
+  }
+}
