@@ -1049,57 +1049,87 @@ theorem correct (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_
 
 end CC_683_2_3
 
-namespace CC_683_3
+namespace CC_683_3_CIVIL
 
 structure Findings where
   p1 : Bool -- the powers are exercised in relation to proceedings in the court
-  p2 : Bool -- the powers are not mentioned in s. 683(1) and may be exercised by the court on appeals in civil matters
-  p3 : Bool -- the process issued is necessary to enforce the orders or sentences of the court
-  p4 : Bool -- the powers do not extend to allowing costs to the appellant or respondent on the hearing and determination of an appeal or on proceedings preliminary or incidental to it
+  p2 : Bool -- the powers are not mentioned in s. 683(1)
+  p3 : Bool -- the powers may be exercised by the court on appeals in civil matters
+  p4 : Bool -- the proceeding is governed by s. 683(3) under the applicable appeal route
 
 def lookup (x : Findings) (label : String) : Bool :=
   if label = "the powers are exercised in relation to proceedings in the court" then x.p1 else
-  if label = "the powers are not mentioned in s. 683(1) and may be exercised by the court on appeals in civil matters" then x.p2 else
-  if label = "the process issued is necessary to enforce the orders or sentences of the court" then x.p3 else
-  if label = "the powers do not extend to allowing costs to the appellant or respondent on the hearing and determination of an appeal or on proceedings preliminary or incidental to it" then x.p4 else
+  if label = "the powers are not mentioned in s. 683(1)" then x.p2 else
+  if label = "the powers may be exercised by the court on appeals in civil matters" then x.p3 else
+  if label = "the proceeding is governed by s. 683(3) under the applicable appeal route" then x.p4 else
   false
 
 def evaluate (x : Findings) : Bool :=
-  if CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3.statement =
-      "A court of appeal may exercise, in relation to proceedings in the court, any powers not mentioned in s. 683(1) that may be exercised by the court on appeals in civil matters, and may issue any process that is necessary to enforce the orders or sentences of the court." then
-    match CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3.kind with
-    | .power => CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3.conditions.all (lookup x)
+  if CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_CIVIL.statement =
+      "A court of appeal may exercise, in relation to proceedings in the court, any powers not mentioned in s. 683(1) that may be exercised by the court on appeals in civil matters. This residual power does not authorize an award of costs barred by s. 683(3)." then
+    match CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_CIVIL.kind with
+    | .power => CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_CIVIL.conditions.all (lookup x)
     | _ => false
   else false
 
-def reference (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.Findings) : Prop :=
+def reference (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.Findings) : Prop :=
   (x.p1 = true) ∧ (x.p2 = true) ∧ (x.p3 = true) ∧ (x.p4 = true)
 
-theorem correct (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.Findings) :
-    reference x ↔ CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3.evaluate x = true := by
-  simp [reference, evaluate, CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3, lookup] <;> grind
+theorem correct (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.Findings) :
+    reference x ↔ CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_CIVIL.evaluate x = true := by
+  simp [reference, evaluate, CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_CIVIL, lookup] <;> grind
 
-end CC_683_3
+end CC_683_3_CIVIL
+
+namespace CC_683_3_PROCESS
+
+structure Findings where
+  p1 : Bool -- the process is necessary to enforce the orders or sentences of the court
+  p2 : Bool -- the proceeding is governed by s. 683(3) under the applicable appeal route
+
+def lookup (x : Findings) (label : String) : Bool :=
+  if label = "the process is necessary to enforce the orders or sentences of the court" then x.p1 else
+  if label = "the proceeding is governed by s. 683(3) under the applicable appeal route" then x.p2 else
+  false
+
+def evaluate (x : Findings) : Bool :=
+  if CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_PROCESS.statement =
+      "A court of appeal may issue any process that is necessary to enforce the orders or sentences of the court." then
+    match CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_PROCESS.kind with
+    | .power => CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_PROCESS.conditions.all (lookup x)
+    | _ => false
+  else false
+
+def reference (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.Findings) : Prop :=
+  (x.p1 = true) ∧ (x.p2 = true)
+
+theorem correct (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.Findings) :
+    reference x ↔ CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_PROCESS.evaluate x = true := by
+  simp [reference, evaluate, CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_PROCESS, lookup] <;> grind
+
+end CC_683_3_PROCESS
 
 namespace CC_683_3_COSTS
 
 structure Findings where
-  p1 : Bool -- the proceedings are the hearing and determination of an appeal under Part XXI, or proceedings preliminary or incidental to it
+  p1 : Bool -- the proceedings are the hearing and determination of an appeal to which s. 683(3) applies, or proceedings preliminary or incidental to that appeal
+  p2 : Bool -- the contrary costs authority in s. 839(3) does not apply to the appeal
 
 def lookup (x : Findings) (label : String) : Bool :=
-  if label = "the proceedings are the hearing and determination of an appeal under Part XXI, or proceedings preliminary or incidental to it" then x.p1 else
+  if label = "the proceedings are the hearing and determination of an appeal to which s. 683(3) applies, or proceedings preliminary or incidental to that appeal" then x.p1 else
+  if label = "the contrary costs authority in s. 839(3) does not apply to the appeal" then x.p2 else
   false
 
 def evaluate (x : Findings) : Bool :=
   if CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_COSTS.statement =
-      "No costs may be allowed to the appellant or respondent on the hearing and determination of an appeal under Part XXI or on any proceedings preliminary or incidental to it." then
+      "Where s. 683(3) applies, a court of appeal may not award costs to the appellant or respondent on the hearing and determination of the appeal or in proceedings preliminary or incidental to it. The prohibition does not apply to an appeal governed by the contrary costs authority in s. 839(3)." then
     match CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_COSTS.kind with
     | .prohibition => CaLaw.Rules.CcAppealsIndictableProcedure.rule_CC_683_3_COSTS.conditions.all (lookup x)
     | _ => false
   else false
 
 def reference (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.Findings) : Prop :=
-  (x.p1 = true)
+  (x.p1 = true) ∧ (x.p2 = true)
 
 theorem correct (x : CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.Findings) :
     reference x ↔ CaLaw.Semantics.CcAppealsIndictableProcedureMeaning.CC_683_3_COSTS.evaluate x = true := by

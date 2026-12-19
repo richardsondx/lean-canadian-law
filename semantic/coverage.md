@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**2,799 of 9,528 encoded rules** have a proof at the stated scope across 2801 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**2,800 of 9,529 encoded rules** have a proof at the stated scope across 2802 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 2683 | 3222 |
+| Criminal Code (C-46) | 2684 | 3223 |
 | Employment Insurance Act (E-5.6) | 22 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 42 | 1966 |
@@ -36,7 +36,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-appeals-commission-establishment | 28 | 28 |
 | cc-appeals-commission-operations | 22 | 22 |
 | cc-appeals-indictable-powers | 48 | 48 |
-| cc-appeals-indictable-procedure | 52 | 52 |
+| cc-appeals-indictable-procedure | 53 | 53 |
 | cc-appeals-indictable-rights | 32 | 32 |
 | cc-appeals-miscarriages | 17 | 17 |
 | cc-appeals-supreme-court | 25 | 25 |

@@ -1,0 +1,48 @@
+{
+  "scope": "Round 6: all 9 fields of CC-683-3-CIVIL, CC-683-3-PROCESS and CC-683-3-COSTS; the defLinks field of CC-679-1-c, CC-682-2 and CC-683-5. Read against the English and French texts of s. 683(3), 679(1), 682(2) and 683(5), rule-shape.md, error-patterns.md and linked-definitions.json.",
+  "rules_judged": 6,
+  "fields_judged": 30,
+  "findings": [
+    {
+      "id": "CC-683-3-COSTS",
+      "field": "actor",
+      "verdict": "defensible",
+      "reason": "The costs bar is passive in both languages ('no costs shall be allowed' / 'aucuns frais ne peuvent être accordés'). It also reaches 'any proceedings preliminary or incidental thereto' / 'procédures préliminaires ou accessoires à cet appel', some of which come before a single judge of the court of appeal (for example s. 679 release applications, s. 684 assignment of counsel). Using 'a court of appeal' as the actor follows the sentence's grammatical subject, but it does not show that a judge of that court sitting alone is barred too.",
+      "suggested_fix": "Optional: actor 'a court of appeal or a judge of that court (no costs may be allowed)', or leave the actor and add to the statement that the bar applies whoever hears the appeal or the preliminary or incidental proceeding."
+    },
+    {
+      "id": "CC-683-3-COSTS",
+      "field": "statement",
+      "verdict": "defensible",
+      "reason": "The statement says 'an appeal under Part XXI'. The text of s. 683(3) says only 'an appeal' / 'un appel'. By contrast, s. 683(1) says expressly 'For the purposes of an appeal under this Part' / 'Aux fins d'un appel prévu par la présente partie'. Scoping to Part XXI is a reasonable reading, because 'court of appeal' is defined 'In this Part' and the section sits in Part XXI. It still adds a limit the subsection does not state, and other Parts that import ss. 673 to 689 bring the bar along with them.",
+      "suggested_fix": "Say 'an appeal (in the court of appeal, in proceedings to which s. 683(3) applies)', or keep 'under Part XXI' and add 'or under another provision that applies this Part'."
+    },
+    {
+      "id": "CC-683-3-COSTS",
+      "field": "conditions",
+      "verdict": "defensible",
+      "reason": "Same point as the statement: the condition 'an appeal under Part XXI' takes the 'under this Part' limit from s. 683(1). Section 683(3) does not carry that limit in either language.",
+      "suggested_fix": "'the proceedings are the hearing and determination of an appeal in the court of appeal, or proceedings preliminary or incidental to it', or say in the condition that the Part XXI scoping is inferred from context."
+    },
+    {
+      "id": "CC-683-3-COSTS",
+      "field": "overrides",
+      "verdict": "defensible",
+      "reason": "The closing proviso ('but no costs shall be allowed' / 'mais aucuns frais ne peuvent être accordés') cuts back what the same sentence grants. Awarding costs is a power that a court has on appeals in civil matters, so without the proviso CC-683-3-CIVIL would carry it. No record shows this interaction. CC-683-3-CIVIL has no condition excluding costs, and COSTS has no edge. An exception edge targeting '683(3)' would resolve to all three rules for that provision, including COSTS itself, which may be why it was left out. The bar also stands as its own prohibition, so the law itself is encoded.",
+      "suggested_fix": "Either add an exception edge on CC-683-3-COSTS (words 'but no costs shall be allowed', target '683(3)', note: 'cuts back the civil-matters powers borrowed in CC-683-3-CIVIL; awarding costs is excluded'), or add to CC-683-3-CIVIL's conditions 'the power is not one to allow costs to the appellant or respondent (barred by the closing words of s. 683(3), CC-683-3-COSTS)'."
+    }
+  ],
+  "coverage_gaps": [
+    "CC-683-3-CIVIL, -PROCESS and -COSTS rely on terms the Code does not define for this Part ('appeals in civil matters', 'process', 'costs', 'appellant', 'respondent'). Their meaning comes from provincial civil appellate practice and rules of court, which lie outside the statute book. That gap is of the second kind and could be named in CC-683-3-CIVIL's statement: the borrowed civil powers are not listed.",
+    "CC-673-1A, linked by all six rules in scope, itself refers to the s. 2 definition of court of appeal, which is still an unencoded named gap.",
+    "CC-683-5 uses 'fine', 'victim surcharge', 'probation order' and 'conditional sentence order'. None of these has a landed definition in linked-definitions.json, so none can be linked. Not linking CC-673-1D on the compound term 'conditional sentence order' is right: the defined word 'sentence' is not used there as a free-standing term."
+  ],
+  "french_notes": [
+    "s. 683(3): the French matches the English on all three limbs. 'peut exercer, relativement aux procédures devant elle, tout pouvoir non mentionné au paragraphe (1) qui peut être exercé par elle lors d’appels en matière civile' (CIVIL); 'elle peut décerner tout acte judiciaire nécessaire pour l’exécution de ses ordonnances ou sentences' (PROCESS); 'mais aucuns frais ne peuvent être accordés à l’appelant ou à l’intimé sur l’audition et la décision d’un appel, ou à l’occasion de procédures préliminaires ou accessoires à cet appel' (COSTS). In both languages 'relativement aux procédures devant elle' attaches only to the civil-powers limb, so PROCESS rightly does not carry it.",
+    "s. 683(3) PROCESS: French uses 'sentences' ('ses ordonnances ou sentences'), not 'peines'. The packet does not include the French s. 673 definition, so I could not confirm that the French defined term covers 'sentence'. The CC-673-1D link stands on the English.",
+    "s. 679(1)(c): 'Un juge de la cour d’appel ... c) si, dans le cas d’un appel ou d’une demande d’autorisation d’appel devant la Cour suprême du Canada' agrees with the English. The CC-673-1A link holds in both languages.",
+    "s. 682(2): 'est fournie à la cour d’appel, sauf dans la mesure où dispense en est accordée par ordonnance d’un juge de ce tribunal' agrees with the English. The French (d) 'des exposés et des plaidoiries du poursuivant et de l’accusé' uses poursuivant, which belongs to CC-682-2-d, not CC-682-2. Not linking CC-2-PROSECUTOR on CC-682-2 is right.",
+    "OUTSIDE SCOPE, for the drafter (CC-683-5 conditions and statement): the French chapeau reads 'Lorsqu’un appel ou une demande d’autorisation d’appel ont été déposés, la cour d’appel ou l’un de ses juges peut' and does not include the English 'in the court of appeal'. The context (the court of appeal or one of its judges acts) suggests the shared meaning is a filing in that court, but the rule does not record the difference (patterns 24 and 76). French 'jusqu’à décision définitive sur l’appel' is close to the English 'until the appeal has been determined'. French 's’il estime que l’intérêt de la justice l’exige' is close to 'considers it to be in the interests of justice'."
+  ],
+  "summary": "Out of 30 fields: 0 wrong, 4 defensible, all on CC-683-3-COSTS. (1) The actor follows the sentence's subject, but the passive bar also covers a single judge hearing preliminary or incidental proceedings. (2, 3) The statement and conditions say 'an appeal under Part XXI', a limit s. 683(3) does not state; s. 683(1) states it expressly. (4) No record links the costs bar to the civil-powers grant it cuts back. CC-683-3-CIVIL and CC-683-3-PROCESS are right in every field, including the CC-673-1A and CC-673-1D links. The revised defLinks of CC-679-1-c (CC-673-1A), CC-682-2 (CC-673-1A, rightly without CC-2-PROSECUTOR, which belongs to CC-682-2-d) and CC-683-5 (CC-673-1A, CC-2-PROP) are all right. Outside scope: the French s. 683(5) chapeau omits 'in the court of appeal', and CC-683-5 does not record that difference."
+}

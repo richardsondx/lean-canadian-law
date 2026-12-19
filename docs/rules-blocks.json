@@ -5989,9 +5989,11 @@
       "updated": "2026-12-17",
       "dependsOn": [
         "pilot-cc",
-        "cc-foundations-general"
+        "cc-foundations-general",
+        "cc-appeals-indictable-rights",
+        "cc-appeals-supreme-court"
       ],
-      "notes": "Child of the split approved on claim issue #1218 (the parent claim remains open). Claimed as issue #1378. Encoded ss. 679, 680 and 682 to 685 (s. 681 is repealed) of the Criminal Code in CaLaw/Rules/CcAppealsIndictableProcedure.lean from tools/rules_cc-appeals-indictable-procedure.py (data-driven), importing CaLaw.Rules. 52 rules (30 power, 8 duty, 6 applicationGate, 5 permission, 2 definition, 1 prohibition), no typed formulas (no provision computes an amount). 22 override edges (7 resolved inside the block; 15 marked unencoded), 0 definition links, 108 prose conditions on 52 rules recorded as marked debt under Design Plan v2. Definition closure: no term is defined inside ss. 679 to 685. Relied on by reference: the s. 673 definitions of court of appeal, indictment, registrar, sentence and trial court (cc-appeals-indictable-rights); the s. 2 terms Attorney General, prosecutor, justice and counsel; the s. 515 release order and s. 522 (Part XVI); and the provisions the block borrows (ss. 495.1, 512.3, 524, 714.1 to 714.8, 715.25, 715.26, 696.3, 731, 737, 738, 739 and 742.1). Named gaps: interests of justice, public interest, frivolous or vexatious, sufficient merit and unnecessary hardship, substantial ground of appeal, sufficient means, rules of court, and anything that lives in case law. French: s. 685(1) is limited to appeals against a conviction in French ('un avis d'appel d'une condamnation') and s. 679(7.1) has no 'pending the new trial or new hearing' in French; both are encoded on the shared meaning and recorded in the rules. Accounting (tools/accounting.py): 52 rules, 1 item adjudicated, not a defect: 'subject to' in s. 683(7) describes an offender who is subject to a release order, not an override. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 468 fields, 6 wrong, 17 defensible; round 2: 54 fields, 4 wrong, 5 defensible; round 3: 27 fields, 2 wrong, 2 defensible; round 4: 18 fields, 0 wrong, 1 defensible); every wrong finding applied; record in verifications/cc-appeals-indictable-procedure/second-reading-2026-12-17.md. Statement hash: stmt-e0f39e28, from claim issue 1378.",
+      "notes": "Child of the split approved on claim issue #1218 (the parent claim remains open). Claimed as issue #1378. Encoded ss. 679, 680 and 682 to 685 (s. 681 is repealed) of the Criminal Code in CaLaw/Rules/CcAppealsIndictableProcedure.lean from tools/rules_cc-appeals-indictable-procedure.py (data-driven), importing CaLaw.Rules and the modules of the blocks whose definitions it links (cc-appeals-indictable-rights, cc-appeals-supreme-court, cc-foundations-general). 53 rules (31 power, 8 duty, 6 applicationGate, 5 permission, 2 definition, 1 prohibition), no typed formulas (no provision computes an amount). 22 override edges (7 resolved inside the block; 15 marked unencoded), 57 definition links on 42 rules, to definitions landed in those blocks, 111 prose conditions on 53 rules recorded as marked debt under Design Plan v2. Definition closure: no term is defined inside ss. 679 to 685. Linked: the s. 673 definitions of court of appeal, indictment, registrar and sentence (cc-appeals-indictable-rights, which governs Part XXI); the s. 2 definitions of prosecutor and provincial court judge (cc-appeals-supreme-court) and Attorney General and property (cc-foundations-general). Gaps, each with its reason: the s. 2 definitions of counsel, justice, offender, release order (Form 11) and recognizance (Form 32) have no exact landed link here; Part XXIII’s s. 716 definition of accused does not govern Part XXI; s. 515, s. 522 and the provisions the block borrows (ss. 495.1, 512.3, 524, 714.1 to 714.8, 715.25, 715.26, 696.3, 731, 737, 738, 739 and 742.1) are provisions, not definitions, recorded as override edges; interests of justice, public interest, frivolous or vexatious, sufficient merit, unnecessary hardship, substantial ground of appeal and sufficient means have no statutory definition (case law); rules of court are made by each court of appeal, outside the Code. After Steward's review on PR #1380 (which landed before these changes): s. 683(3) is split into two powers, other civil-appeal powers (CC-683-3-CIVIL) and process to enforce orders or sentences (CC-683-3-PROCESS), each with only its own limits, and the costs prohibition stays its own rule (CC-683-3-COSTS). French: s. 685(1) is limited to appeals against a conviction in French ('un avis d'appel d'une condamnation') and s. 679(7.1) has no 'pending the new trial or new hearing' in French; both are encoded on the shared meaning and recorded in the rules. Accounting (tools/accounting.py): 53 rules, 1 item adjudicated, not a defect: 'subject to' in s. 683(7) describes an offender who is subject to a release order, not an override. Second reading: same-family, fresh Anthropic Claude readers with the English and French text (round 1: 468 fields, 6 wrong, 17 defensible; round 2: 54 fields, 4 wrong, 5 defensible; round 3: 27 fields, 2 wrong, 2 defensible; round 4: 18 fields, 0 wrong, 1 defensible; after the review, round 5: 77 fields, 1 wrong, 6 defensible; round 6: 30 fields, 0 wrong, 4 defensible); every wrong finding applied; record in verifications/cc-appeals-indictable-procedure/second-reading-2026-12-17.md. Statement hash: stmt-e0f39e28, from claim issue 1378. Corrective #1396 preserves the independent costs prohibition and the residual civil power’s costs limitation. Its source record identifies the operative definition providers, the s. 822(1) exclusion, and suppression of the no-costs rule where the contrary authority under s. 839(3) applies. The semantic power gates independently require the applicable s. 683(3) appeal route in addition to their distinct substantive findings.",
       "comparators": "not-applicable",
       "boundary": "not-applicable",
       "properties": "not-applicable",
@@ -6001,15 +6003,16 @@
           "who": "lawyer agent run as fresh sub-agents, same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter",
           "date": "2026-12-17",
           "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
-          "scope": "all 52 rules, 9 fields each, English and French, in round 1 by two readers; revised rules in later rounds",
-          "found": "Round 1: 6 wrong (2 statement or conditions on s. 685(1), 1 conditions, 1 kind, 1 actor, 1 overrides), 17 defensible; round 2: 4 wrong (the s. 685(1) language difference unrecorded), 5 defensible; round 3: 2 wrong (the s. 679(7.1) language difference unrecorded), 2 defensible; round 4: 0 wrong, 1 defensible. All wrong findings applied.",
-          "artifact": "verifications/cc-appeals-indictable-procedure/second-reading-2026-12-17.md and the verdict files beside it",
+          "scope": "all 52 original rules (468 fields), English and French, in round 1 by two readers; revised rules in later rounds; after the maintainer review, the revised rules again and the definition links of every rule",
+          "found": "Round 1: 6 wrong (2 statement or conditions on s. 685(1), 1 conditions, 1 kind, 1 actor, 1 overrides), 17 defensible; round 2: 4 wrong (the s. 685(1) language difference unrecorded), 5 defensible; round 3: 2 wrong (the s. 679(7.1) language difference unrecorded), 2 defensible; round 4: 0 wrong, 1 defensible; after the maintainer review, round 5: 1 wrong (defLinks: 'sentence' linked through 'conditional sentence order' in s. 683(5)), 6 defensible; round 6: 0 wrong, 4 defensible. All wrong findings applied.",
+          "artifact": "verifications/cc-appeals-indictable-procedure/second-reading-2026-12-17.md",
           "notChecked": [
             "case law",
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
-          ]
+          ],
+          "artifactSha256": "a5811669e1a0214f12adf8943bf96e3116087031423c0d9fe6049a82f6196ca8"
         },
         {
           "layer": "adversarial",
@@ -6018,13 +6021,30 @@
           "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml and French fra/lois/C-46.xml, lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
           "scope": "All 52 rules, all 8 fields, official English and French ss. 679-685; screened all 102 numbered error patterns.",
           "found": "No wrong, missing or contestable rule fields. Adjudicated prior CC-679-7.1-JUDGE statement disagreement on quoted evidence; current shared meaning stands and the wording divergence is recorded in the override note. Reviewed one accounting flag on CC-683-7 as non-defect: “subject to” is a factual status, corroborated by French “est visé par une ordonnance”.",
-          "artifact": "verifications/cc-appeals-indictable-procedure/openai-codex-gpt-6-luna-2026-12-17.md and .json",
+          "artifact": "verifications/cc-appeals-indictable-procedure/openai-codex-gpt-6-luna-2026-12-17.md",
           "notChecked": [
             "case law",
             "guidance divergence",
             "provisions outside the closure",
             "versions after the pinned date"
-          ]
+          ],
+          "artifactSha256": "74994fd8eadea4b35ae5627f2dc2e66aae43a8167f08e0d3ee62ab9b3eadce91"
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent Steward, OpenAI Codex GPT-6, separate implementation context and same family as corrective author",
+          "date": "2026-12-17",
+          "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+          "scope": "The three corrected CC-683-3-CIVIL, CC-683-3-PROCESS and CC-683-3-COSTS records, their semantic declarations and associated English/French source closure as of July 18, 2026.",
+          "found": "All seven legal fields on each of three records passed. The reread confirmed independent powers with separate false-route cases, the limited s. 839(3) costs exclusion, bilingual source pins, definition links and the updated generated Lean assertion.",
+          "artifact": "verifications/cc-appeals-indictable-procedure/corrective-683-3-reread.md",
+          "artifactSha256": "5ac29ca9308924848a0945db1276b53ee6d0532706f7193c28062f42e397f3b8",
+          "notChecked": [
+            "Execution of the Lean kernel or fresh certificate replay",
+            "Unchanged provisions, case-law outcomes and particular proceedings under external appeal regimes"
+          ],
+          "statementHash": "stmt-e0f39e28",
+          "clearsJudgementQueue": false
         }
       ]
     },
