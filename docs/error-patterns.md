@@ -1010,6 +1010,16 @@ only the edge to s. 112(2.2), omitting encoded
 named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
+### 65. A bilingual statutory divergence omitted from a rule
+
+A rule recorded one language's operative threshold without recording
+that the other official language uses a distinct statutory term and
+cutoff. Instance: BIA s. 110(1) uses “after the date of bankruptcy” in
+English and “après l’ouverture de la faillite” in French; s. 2 defines
+the latter by the initial bankruptcy event, which can precede the
+bankruptcy date. Check: compare the rule against both official language
+texts and their definitions, and record a substantive divergence in the
+rule statement where the cutoffs differ.
 
 ## Statutory rate versions
 
