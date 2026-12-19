@@ -1,0 +1,1952 @@
+{
+  "run": {
+    "role": "cross-family judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon advisor)",
+    "date": "2026-12-19",
+    "block": "cc-jury-indictment-preferral",
+    "statementHash": "stmt-fac3c78f",
+    "childBriefHash": "stmt-164d3854",
+    "drafterFamily": "OpenAI Codex (GPT-6 family), as recorded in docs/rules-blocks.json on main",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21, applicable interval [2019-12-18, 2026-07-18]",
+    "scope": "All 36 rules (288 rule-fields) in results/cc-jury-indictment-preferral-rules.json across Criminal Code Part XX ss. 574 to 580 (including 579.001, 579.01, 579.1, and s. 575 repealed marker), judged field-by-field in English and French."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (0 faults moved to table class)",
+    "countsCheck": "PASSED",
+    "blockChecker": "PASSED (36 rules, 11 edges with 2 internal, 38 defLinks, 51 prose conditions, 3 exact literals, 6 combo and 10 Lean golden checks; all bilingual designation, commencement, repeal, quote, override-words and section checks pass)",
+    "leanBuild": "CaLaw/Rules/CcJuryIndictmentPreferral.lean exited clean under lake env lean (0 sorry, 0 native_decide in CaLaw/ and Rules/)",
+    "comparators": "0 formula rules, 0 unaccounted items (not-applicable)",
+    "accountingWithoutVars": "36 rules, 2 unaccounted items (CC-579-2 [overrides/T1] 'deemed', CC-579.001-3 [defLinks/D1] 'agreement') — both confirmed as the split-record false positives explicitly documented in docs/rules-blocks.json"
+  },
+  "totals": {
+    "rulesJudged": 36,
+    "rulesTotal": 36,
+    "fieldsJudged": 288,
+    "ok": 238,
+    "wrong": 19,
+    "missing": 14,
+    "contestable": 17,
+    "nonOkTotal": 50,
+    "byField": {
+      "kind": {
+        "ok": 27,
+        "contestable": 4,
+        "wrong": 5
+      },
+      "actor": {
+        "ok": 28,
+        "wrong": 6,
+        "contestable": 2
+      },
+      "statement": {
+        "ok": 29,
+        "contestable": 4,
+        "wrong": 3
+      },
+      "conditions": {
+        "ok": 28,
+        "contestable": 1,
+        "missing": 6,
+        "wrong": 1
+      },
+      "amounts": {
+        "ok": 36
+      },
+      "formula": {
+        "ok": 36
+      },
+      "overrides": {
+        "ok": 24,
+        "wrong": 4,
+        "missing": 5,
+        "contestable": 3
+      },
+      "defLinks": {
+        "ok": 30,
+        "contestable": 3,
+        "missing": 3
+      }
+    }
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "Criminal Code s. 2 definitions of 'clerk of the court', 'counsel', 'recognizance', 'release order', and 'undertaking' (and Part XVI s. 493 'judge'/'warrant' where incorporated)",
+      "whereItLives": "Criminal Code, R.S.C. 1985, c. C-46, ss. 2 and 493 (outside dependsOn slices pilot-cc, cc-foundations-general, cc-appeals-supreme-court)",
+      "whichRuleFieldsItLimits": [
+        "CC-574-3.statement",
+        "CC-578-1.statement",
+        "CC-579-1.actor",
+        "CC-579-1-ENTRY.actor",
+        "CC-579-1-EFFECT.statement",
+        "CC-579-2.actor",
+        "CC-579.001-1.actor",
+        "CC-579.001-2.actor",
+        "CC-579.001-2-EFFECT.statement",
+        "CC-579.001-3.actor",
+        "CC-579.1-1.actor"
+      ]
+    },
+    {
+      "whatIsMissing": "Out-of-slice Criminal Code provisions referenced by Part XX preferral/stay rules: s. 478(3) (out-of-province guilty-plea transfer), ss. 536(4) and 536.1(3) (preliminary inquiry request/entitlement), Part XVI (compelling appearance), Form 4 and s. 849(1) (indictment form sufficiency)",
+      "whereItLives": "Criminal Code, R.S.C. 1985, c. C-46, ss. 478(3), 536(4), 536.1(3), Part XVI, s. 849(1), Form 4",
+      "whichRuleFieldsItLimits": [
+        "CC-574-1.1.conditions",
+        "CC-574-2-OTHER-PROVINCE.statement",
+        "CC-578-2.statement",
+        "CC-580.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "External statutes and treaty provisions: Preclearance Act, 2016 (P-19.32) s. 5 ('preclearance officer'); Canada-U.S. Preclearance Agreement (Washington, March 16, 2015) Art. X(14)-(15); Director of Public Prosecutions Act (D-2.5) s. 3(1); Interpretation Act (I-21) ss. 26-28 time-limit rules",
+      "whereItLives": "S.C. 2017, c. 27 (P-19.32) s. 5; Treaty Art. X(14)-(15); S.C. 2006, c. 9, s. 121 (D-2.5) s. 3(1); R.S.C. 1985, c. I-21 ss. 26-28",
+      "whichRuleFieldsItLimits": [
+        "CC-579-2.conditions",
+        "CC-579.001-1.conditions",
+        "CC-579.001-3-a.conditions",
+        "CC-579.001-4.conditions",
+        "CC-579.1-1.statement"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-574-1-b",
+      "question": "Does s. 574(1)(b) require facts founding a charge (EN) or offences whose existence was disclosed by the preliminary inquiry evidence (FR), and does the second limb reference 'any charge' (EN) or 'toute infraction' (FR)?",
+      "readingA": "EN: 'any charge founded on the facts disclosed by the evidence taken on the preliminary inquiry, in addition to or in substitution for any charge on which that person was ordered to stand trial'.",
+      "readingB": "FR: 'n’importe quel chef d’accusation se rapportant aux infractions dont l’existence a été révélée par la preuve recueillie lors de l’enquête préliminaire, en plus ou en remplacement de toute infraction pour laquelle cette personne a été renvoyée pour subir son procès'.",
+      "whatTurnsOnIt": "Whether the added/substituted charge must track offences already apparent from the inquiry evidence or any charge supportable by the disclosed facts; recorded under Pattern 40/bilingual pass without resolving legal effect."
+    },
+    {
+      "rule": "CC-574-1.1",
+      "question": "Under s. 574(1.1), is the preliminary-inquiry no-request/no-entitlement condition tested solely against the accused person (EN) or against neither party having requested or had the right to request (FR)?",
+      "readingA": "EN: 'If a person has not requested a preliminary inquiry under subsection 536(4) or 536.1(3) into the charge or was not entitled to make such a request'.",
+      "readingB": "FR: 'Si aucune des parties n’a demandé la tenue d’une enquête préliminaire au titre des paragraphes 536(4) ou 536.1(3) ou n’avait droit de faire une telle demande'.",
+      "whatTurnsOnIt": "Whether a prosecutor's own request or entitlement under s. 536(4)/536.1(3) bars preferral under s. 574(1.1) when the accused made no request."
+    },
+    {
+      "rule": "CC-574-2-OTHER-PROVINCE",
+      "question": "In the second sentence of s. 574(2), is the comparator province the province where the accused appears before the court (EN) or where the trial takes place (FR)?",
+      "readingA": "EN: 'in a province other than that in which the accused is before the court'.",
+      "readingB": "FR: 'dans une province autre que celle où se déroule le procès'.",
+      "whatTurnsOnIt": "Potential divergence if pre-trial proceedings and trial venue differ across provincial boundaries; already reserved in statement and conditions."
+    },
+    {
+      "rule": "CC-574-3",
+      "question": "Under s. 574(3), must a private prosecutor obtain a written order from a judge of that court (EN), or may the order come from either the court itself or a judge of that court (FR)?",
+      "readingA": "EN: 'without the written order of a judge of that court'.",
+      "readingB": "FR: 'sans une ordonnance écrite de ce tribunal ou d’un juge de ce tribunal'.",
+      "whatTurnsOnIt": "Validity of a written preferral order issued by the court rather than an individual judge in a non-intervened private prosecution; already reserved in statement."
+    },
+    {
+      "rule": "CC-577-a",
+      "question": "Should s. 577(a) and s. 577(b) be encoded as applicationGate rules linked to 577 with both preconditions in conditions, or as branch power rules carrying the s. 574 notwithstanding edges?",
+      "readingA": "Current encoding: applicationGate with actor 'the Attorney General or Deputy Attorney General' / 'a judge of the court' and 'must be filed' / 'must order'.",
+      "readingB": "Textual reading of EN 'an indictment may be preferred ... if (a) ... consent ... is filed in court; or (b) ... a judge of the court so orders': optional preconditions for direct preferral, not mandatory duties on the AG or judge.",
+      "whatTurnsOnIt": "Deontic accuracy (avoiding false duties on the AG/judge) and graph connectivity to CC-577."
+    },
+    {
+      "rule": "CC-579.01",
+      "question": "Under s. 579.01, are witness-examination and evidence/submission powers conjunctive/cumulative (EN 'and') or alternative (FR 'ou')?",
+      "readingA": "EN: 'call witnesses, examine and cross-examine witnesses, present evidence and make submissions'.",
+      "readingB": "FR: 'appeler des témoins, les interroger et contre-interroger ou présenter des éléments de preuve et des observations'.",
+      "whatTurnsOnIt": "Whether the intervening AG can exercise all listed steps together or only one branch; both likely confer a list of permissive powers, and the nuance is already reserved in statement."
+    },
+    {
+      "rule": "CC-580",
+      "question": "Under s. 580, is an electronic indictment in Form 4 sufficient under FR 'rédigé par écrit' or excluded by EN 'on paper'?",
+      "readingA": "EN: 'An indictment is sufficient if it is on paper and is in Form 4.'",
+      "readingB": "FR: 'Un acte d’accusation est suffisant s’il est rédigé par écrit selon la formule 4.'",
+      "whatTurnsOnIt": "Validity/sufficiency of non-paper electronic indictments under s. 580 (leaving aside general s. 849(1) forms); already reserved in statement and conditions."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "earlierNotCheckedCovered": [
+    "French version (R. v. Daoust bilingual pass completed across all 36 rules against fra/lois/C-46.xml)"
+  ],
+  "perRule": {
+    "CC-574-1": {
+      "rule": "CC-574-1",
+      "provision": "574(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the prosecutor may ... prefer an indictment' and FR 'le poursuivant peut présenter un acte d’accusation' as a statutory prosecutorial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the prosecutor' and FR 'le poursuivant' as the bearer of the preferral power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the s. 574(1) power, paragraph (a)/(b) charge scope, 'whether the charges were included in one information or not' ('il importe peu que ces chefs d’accusation aient été ou non compris dans une dénonciation'), and cross-references s. 577."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records 'The person has been ordered to stand trial.' matching EN 'against any person who has been ordered to stand trial' and FR 'contre toute personne qui a été renvoyée pour subir son procès'; charge branches (a) and (b) are encoded in CC-574-1-a and CC-574-1-b."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold or dollar amount; 'one information' ('une dénonciation') is a non-threshold contrast between single and multiple informations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose procedural rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to '574(3)' (targetEncoded=true) matching EN 'Subject to subsection (3)' and FR 'Sous réserve du paragraphe (3)'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROSECUTOR, CC-2-PERSON, and CC-2-IND for 'prosecutor', 'person', and 'indictment'."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-574-1-a": {
+      "rule": "CC-574-1-a",
+      "provision": "574(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches paragraph 574(1)(a) under EN 'the prosecutor may ... prefer an indictment ... in respect of (a) any charge on which that person was ordered to stand trial'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits EN 'the prosecutor' and FR 'le poursuivant' from the 574(1) chapeau."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "States 'Under subsection (1), the prosecutor may include any charge on which the person was ordered to stand trial', omitting the chapeau limitation 'Subject to subsection (3)' ('Sous réserve du paragraphe (3)') from the standalone statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both 'ordered to stand trial' from the 574(1) chapeau and 'any charge on which that person was ordered to stand trial' ('n’importe quel chef d’accusation pour lequel cette personne a été renvoyée pour subir son procès')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or counts in 574(1)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph 574(1)(a) contains no override words of its own; the chapeau's 'Subject to subsection (3)' sits on CC-574-1 per docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Inherits CC-2-PROSECUTOR and CC-2-PERSON from the 574(1) chapeau but omits CC-2-IND even though the preferral power is 'prefer an indictment' ('présenter un acte d’accusation')."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-574-1-b": {
+      "rule": "CC-574-1-b",
+      "provision": "574(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches paragraph 574(1)(b) under EN 'the prosecutor may ... prefer an indictment ... in respect of ... (b) any charge founded on the facts disclosed by the evidence taken on the preliminary inquiry'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits EN 'the prosecutor' and FR 'le poursuivant' from the 574(1) chapeau."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Omits both the chapeau's 'Subject to subsection (3)' limit and a bilingual note for EN 'any charge founded on the facts disclosed by the evidence' versus FR 'n’importe quel chef d’accusation se rapportant aux infractions dont l’existence a été révélée par la preuve' (and EN 'any charge' vs FR 'toute infraction' in the second limb)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Captures the preliminary-inquiry evidence trigger from 'facts disclosed by the evidence taken on the preliminary inquiry', but omits the branch qualifier 'in addition to or in substitution for any charge on which that person was ordered to stand trial' ('en plus ou en remplacement de toute infraction pour laquelle cette personne a été renvoyée pour subir son procès') from structured conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or counts in 574(1)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Paragraph 574(1)(b) contains no override words of its own; 'Subject to subsection (3)' sits on CC-574-1 per docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Inherits CC-2-PROSECUTOR and CC-2-PERSON from the 574(1) chapeau but omits CC-2-IND for 'prefer an indictment'."
+        }
+      },
+      "bilingualPass": "versions diverge, shared meaning is contestable (EN 'charge founded on the facts disclosed by the evidence' vs FR 'chef d'accusation se rapportant aux infractions dont l'existence a été révélée par la preuve')",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 574(1)(b) require facts founding a charge (EN) or offences whose existence was disclosed by the preliminary inquiry evidence (FR), and does the second limb reference 'any charge' (EN) or 'toute infraction' (FR)?",
+          "readingA": "EN: 'any charge founded on the facts disclosed by the evidence taken on the preliminary inquiry, in addition to or in substitution for any charge on which that person was ordered to stand trial'.",
+          "readingB": "FR: 'n’importe quel chef d’accusation se rapportant aux infractions dont l’existence a été révélée par la preuve recueillie lors de l’enquête préliminaire, en plus ou en remplacement de toute infraction pour laquelle cette personne a été renvoyée pour subir son procès'.",
+          "whatTurnsOnIt": "Whether the added/substituted charge must track offences already apparent from the inquiry evidence or any charge supportable by the disclosed facts; recorded under Pattern 40/bilingual pass without resolving legal effect."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-574-1.1": {
+      "rule": "CC-574-1.1",
+      "provision": "574(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the prosecutor may, subject to subsection (3), prefer an indictment' and FR 'le poursuivant peut, sous réserve du paragraphe (3), présenter un acte d’accusation'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the prosecutor' and FR 'le poursuivant'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the preferral power and explicitly records and reserves the R. v. Daoust divergence between EN 'If a person has not requested ... or was not entitled to make such a request' and FR 'Si aucune des parties n’a demandé ... ou n’avait droit de faire une telle demande'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the election/re-election/deemed election timing, the information/included-charge scope, and both EN ('a person') and FR ('aucune des parties') preliminary-inquiry conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold or dollar amount in 574(1.1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to '574(3)' (targetEncoded=true) matching EN 'subject to subsection (3)' and FR 'sous réserve du paragraphe (3)'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROSECUTOR, CC-2-PERSON, and CC-2-IND for 'prosecutor', 'person', and 'indictment'/'information'."
+        }
+      },
+      "bilingualPass": "versions diverge and the shared meaning is contestable, escalate (EN 'If a person has not requested ... or was not entitled' vs FR 'Si aucune des parties n’a demandé ... ou n’avait droit')",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under s. 574(1.1), is the preliminary-inquiry no-request/no-entitlement condition tested solely against the accused person (EN) or against neither party having requested or had the right to request (FR)?",
+          "readingA": "EN: 'If a person has not requested a preliminary inquiry under subsection 536(4) or 536.1(3) into the charge or was not entitled to make such a request'.",
+          "readingB": "FR: 'Si aucune des parties n’a demandé la tenue d’une enquête préliminaire au titre des paragraphes 536(4) ou 536.1(3) ou n’avait droit de faire une telle demande'.",
+          "whatTurnsOnIt": "Whether a prosecutor's own request or entitlement under s. 536(4)/536.1(3) bars preferral under s. 574(1.1) when the accused made no request."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-574-1.2": {
+      "rule": "CC-574-1.2",
+      "provision": "574(1.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the prosecutor may prefer a single indictment' and FR 'le poursuivant peut présenter un seul acte d’accusation'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the prosecutor' and FR 'le poursuivant'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states combination preferral across ss. (1) and (1.1) and notes s. (3); EN ('one or more ... combined with one or more ... or included charges') and FR ('tout ou partie des chefs d’accusation visés à ces paragraphes') align substantively because combining charges from both routes requires eligibility under both."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures EN 'If indictments may be preferred under both subsections (1) and (1.1)' and FR 'Dans le cas où des actes d’accusation peuvent être présentés au titre des paragraphes (1) et (1.1)'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold; 'single indictment' / 'one or more' express combination scope rather than a numeric limit."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Section 574(1.2) contains no override words of its own; the s. 574(3) restriction sits on s. 574(3) per docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROSECUTOR and CC-2-IND for 'prosecutor' and 'indictment'."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-574-2": {
+      "rule": "CC-574-2",
+      "provision": "574(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'may, if the accused consents, include a charge' and FR 'peut, avec le consentement de l’accusé, comprendre un chef d’accusation' as a permission."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Pattern 39: collapses two distinct actors' norms into 'the prosecutor' — the prosecutor's permission to include a charge and the court's trial/punishment authority ('and the offence charged may be dealt with, tried and determined and punished in all respects as if...'; FR explicitly names 'par le tribunal')."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurate on the consent-based addition and deeming, but merges the court's trial/punishment limb without naming the court ('par le tribunal') and omits 'in all respects' ('à tous égards') from 'dealt with, tried and determined and punished in all respects'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures EN 'preferred under any of subsections (1) to (1.2)' and 'if the accused consents, include a charge that is not referred to in those subsections'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 574(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge correctly quotes 'as if it were an offence in respect of which the accused had been ordered to stand trial' ('comme si elle en était une pour laquelle l’accusé avait été renvoyé pour subir son procès') with targetEncoded=false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND for 'indictment'; 'accused' has no Part XX or s. 2 definition (s. 493 applies only to Part XVI and s. 672.1(1) only to Part XX.1)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-574-2-OTHER-PROVINCE": {
+      "rule": "CC-574-2-OTHER-PROVINCE",
+      "provision": "574(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'However, if the offence was committed wholly in a province other than that in which the accused is before the court, subsection 478(3) applies' as an applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses 'the authority applying the provision' for an applicationGate directing that s. 478(3) applies."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states s. 478(3)'s application and explicitly records and reserves EN 'in which the accused is before the court' vs FR 'où se déroule le procès'; note that the rule's quote truncates before ', subsection 478(3) applies'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the 574(2) predicate and the wholly-other-province territorial trigger while preserving the EN/FR forum wording difference."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 574(2) sentence 2."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Patterns 36, 54, 101: targets unencoded prose 'ordinary treatment of the added offence under subsection 574(2)' instead of encoded '574(2)' (targetEncoded=true) for the 'However' qualification, and omits any subjectTo edge to external '478(3)' (targetEncoded=false) for 'subsection 478(3) applies'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice defined terms appear in the second sentence of 574(2); CC-2-IND sits on CC-574-2."
+        }
+      },
+      "bilingualPass": "versions diverge and the shared meaning is contestable, escalate (EN 'in which the accused is before the court' vs FR 'où se déroule le procès')",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In the second sentence of s. 574(2), is the comparator province the province where the accused appears before the court (EN) or where the trial takes place (FR)?",
+          "readingA": "EN: 'in a province other than that in which the accused is before the court'.",
+          "readingB": "FR: 'dans une province autre que celle où se déroule le procès'.",
+          "whatTurnsOnIt": "Potential divergence if pre-trial proceedings and trial venue differ across provincial boundaries; already reserved in statement and conditions."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-574-3": {
+      "rule": "CC-574-3",
+      "provision": "574(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'an indictment may not be preferred under any of subsections (1) to (1.2) before a court without the written order of a judge of that court' as a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'a prosecutor other than the Attorney General' and FR 'un poursuivant autre que le procureur général'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurately states the private-prosecutor prohibition and reserves EN 'a judge of that court' vs FR 'de ce tribunal ou d’un juge de ce tribunal', though FR also uses 'déposé' ('filed') rather than 'présenté' ('preferred') used in 574(1)-(2), and quote omits the operative prohibition text 'an indictment may not be preferred under any of subsections (1) to (1.2) before a court'."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Patterns 30, 32: records the non-AG prosecution and (1)-(1.2) scope conditions, but omits the internal carve-out condition that no written order has been obtained ('without the written order of a judge of that court' / FR 'sans une ordonnance écrite de ce tribunal ou d’un juge de ce tribunal')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 574(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Patterns 52, 75: carries a self-referential exception edge to 'private non-intervened indictment preferral bar' (targetEncoded=false) instead of targeting the encoded subsections named in 'under any of subsections (1) to (1.2)' ('574(1)', '574(1.1)', and especially '574(1.2)', which carries no override edge of its own and is left disconnected from 574(3))."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROSECUTOR, CC-2-AG, and CC-2-IND for 'prosecutor', 'Attorney General', and 'indictment'."
+        }
+      },
+      "bilingualPass": "versions diverge and the shared meaning is contestable, escalate (EN 'a judge of that court' vs FR 'de ce tribunal ou d’un juge de ce tribunal'; also EN 'preferred' vs FR 'déposé')",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under s. 574(3), must a private prosecutor obtain a written order from a judge of that court (EN), or may the order come from either the court itself or a judge of that court (FR)?",
+          "readingA": "EN: 'without the written order of a judge of that court'.",
+          "readingB": "FR: 'sans une ordonnance écrite de ce tribunal ou d’un juge de ce tribunal'.",
+          "whatTurnsOnIt": "Validity of a written preferral order issued by the court rather than an individual judge in a non-intervened private prosecution; already reserved in statement."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-576-1": {
+      "rule": "CC-576-1",
+      "provision": "576(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'no indictment shall be preferred' and FR 'aucun acte d’accusation ne peut être présenté' as a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately captures the impersonal passive prohibition with 'anyone proposing to prefer an indictment'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases 'Except as provided in this Act, no indictment shall be preferred' ('Sauf dans les cas prévus par la présente loi, aucun acte d’accusation ne peut être présenté')."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Patterns 30, 32: leaves conditions=[] despite the express statutory carve-out 'Except as provided in this Act' ('Sauf dans les cas prévus par la présente loi'), making the prohibition appear unconditional in structured conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 576(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Pattern 75: encodes 'Except as provided in this Act' as an exception edge targeting 'prohibition on preferring an indictment' (itself) rather than a subjectTo edge pointing outward to 'this Act' (or authorizations elsewhere in the Code such as ss. 574 and 577) to which s. 576(1) yields."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND for 'indictment'."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-576-2-CRIMINAL-INFORMATION": {
+      "rule": "CC-576-2-CRIMINAL-INFORMATION",
+      "provision": "576(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'No criminal information shall be laid or granted' and FR 'Aucune dénonciation dite criminal information ne peut être déposée ni décernée' as a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately captures the passive prohibition with 'anyone proposing to lay or grant a criminal information'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the prohibition and notes FR's explicit retention of 'dite criminal information'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional prohibition; conditions=[] matches both EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 576(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 576(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 definition applies to 'criminal information' (distinct from 'information' in CC-2-IND, as FR 'dénonciation dite criminal information' confirms)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-576-2-GRAND-JURY": {
+      "rule": "CC-576-2-GRAND-JURY",
+      "provision": "576(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'no bill of indictment shall be preferred before a grand jury' and FR 'aucun projet d’acte d’accusation ne peut être présenté devant un grand jury' as a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately captures the passive prohibition with 'anyone proposing to prefer a bill of indictment before a grand jury'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the grand jury bill of indictment prohibition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional prohibition; conditions=[] matches both EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 576(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 576(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND for 'bill of indictment' ('projet d’acte d’accusation')."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-576-3": {
+      "rule": "CC-576-3",
+      "provision": "576(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'No person shall be tried on a coroner’s inquisition' and FR 'Nul ne peut subir de procès sur une enquête de coroner' as a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accurately identifies 'the authority conducting the trial' as the party barred from trying a person on a coroner's inquisition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the prohibition on trial upon a coroner's inquisition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional prohibition; conditions=[] matches both EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 576(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 576(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'person' ('Nul')."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-577": {
+      "rule": "CC-577",
+      "provision": "577",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Despite section 574, an indictment may be preferred' and FR 'un acte d’accusation peut, malgré l’article 574, être présenté' as a statutory power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Identifies 'the prosecutor preferring the direct indictment' appropriately for the passive 'may be preferred'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the direct-indictment power, paragraph (a)/(b) precondition, and non-exclusive 'even if' ('Malgré le fait que') scenarios."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the 'if (a) ... or (b) ...' gate as 'The authorization in paragraph (a) or (b) for this prosecution is met.'"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold or dollar amount in s. 577."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Pattern 52: targets unencoded section string '574' (targetEncoded=false) for 'Despite section 574' ('malgré l’article 574') even though all subsections of s. 574 ('574(1)', '574(1.1)', '574(1.2)', '574(2)', '574(3)') are encoded in this slice, leaving CC-577 disconnected from every encoded s. 574 rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND for 'indictment'; 'Attorney General' sits in 577(a) and is linked on CC-577-a/b."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-577-a": {
+      "rule": "CC-577-a",
+      "provision": "577(a)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Paragraph 577(a) is an alternative precondition ('an indictment may be preferred ... if (a) in the case of a prosecution conducted by the Attorney General or one in which the Attorney General intervenes, the personal consent in writing of the Attorney General or Deputy Attorney General is filed in court') inside s. 577's single sentence rather than a standalone gating rule; encoding it as applicationGate is borderline unless linked to '577' without duty language."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Attributes the gate to 'the Attorney General or Deputy Attorney General' paired with 'must be filed in court', whereas EN 'is filed in court' and FR 'est déposé au tribunal' are passive preconditions."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Deontic inversion: states 'the personal written consent of the Attorney General or Deputy Attorney General must be filed in court', turning a permissive 'if (a) ... is filed in court' ('si, selon le cas : a) ... est déposé au tribunal') precondition for direct indictment into a mandatory duty."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Patterns 31, 32: records only 'The Attorney General conducts the prosecution or intervenes in it.', omitting the core statutory prerequisite that 'the personal consent in writing of the Attorney General or Deputy Attorney General is filed in court'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 577(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Patterns 36, 101: encoded as applicationGate for section 577 ('an indictment may be preferred ... if (a) ... the personal consent in writing of the Attorney General or Deputy Attorney General is filed in court') with overrides=[] and no subjectTo edge to encoded '577'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG for 'Attorney General'."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should s. 577(a) and s. 577(b) be encoded as applicationGate rules linked to 577 with both preconditions in conditions, or as branch power rules carrying the s. 574 notwithstanding edges?",
+          "readingA": "Current encoding: applicationGate with actor 'the Attorney General or Deputy Attorney General' / 'a judge of the court' and 'must be filed' / 'must order'.",
+          "readingB": "Textual reading of EN 'an indictment may be preferred ... if (a) ... consent ... is filed in court; or (b) ... a judge of the court so orders': optional preconditions for direct preferral, not mandatory duties on the AG or judge.",
+          "whatTurnsOnIt": "Deontic accuracy (avoiding false duties on the AG/judge) and graph connectivity to CC-577."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-577-b": {
+      "rule": "CC-577-b",
+      "provision": "577(b)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Paragraph 577(b) is an alternative precondition ('an indictment may be preferred ... if ... (b) in any other case, a judge of the court so orders') inside s. 577 rather than a standalone gating rule; encoding it as applicationGate is borderline."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Attributes 'must order the direct preferral' to 'a judge of the court', misstating judicial discretion under EN 'if ... (b) in any other case, a judge of the court so orders' and FR 'si ... b) dans les autres cas, le juge du tribunal l’ordonne'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Deontic inversion: states 'a judge of the court must order the direct preferral', turning a discretionary judicial authorization precondition ('if ... a judge of the court so orders') into a mandatory judicial duty."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Patterns 31, 32: records only 'The Attorney General neither conducts the prosecution nor intervenes in it.', omitting the core statutory prerequisite that 'a judge of the court so orders' ('le juge du tribunal l’ordonne')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 577(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Patterns 36, 101: encoded as applicationGate for section 577 ('an indictment may be preferred ... if ... (b) in any other case, a judge of the court so orders') with overrides=[] and no subjectTo edge to encoded '577'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG for the residual 'in any other case' exclusion of s. 577(a) AG prosecutions."
+        }
+      },
+      "bilingualPass": "versions agree (EN 'a judge of the court' vs FR generic 'le juge du tribunal')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-578-1": {
+      "rule": "CC-578-1",
+      "provision": "578(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the court, if it considers it necessary, may issue' and FR 'ce dernier, s’il l’estime nécessaire, peut émettre' as a judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the court before which the proceedings are to commence or recommence' and FR 'le tribunal qui est saisi des procédures'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's discretionary power to issue a summons or warrant to compel attendance to answer the indictment charge."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the disjunctive trigger (s. 579(2) notice of recommencement or filing the indictment) and necessity ('if it considers it necessary' / 's’il l’estime nécessaire')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 578(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 578(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND for 'indictment' (which under s. 2 includes an information, matching recommencement on an information)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-578-1-a": {
+      "rule": "CC-578-1-a",
+      "provision": "578(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches s. 578(1)(a) summons power under the 578(1) chapeau."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits 'the court before which proceedings commence or recommence' from 578(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the summons power under s. 578(1)(a) and preserves the subsection (1) prerequisites."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries both inherited 578(1) conditions (COURT_ATTENDANCE)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 578(1)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 578(1)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND inherited from 'charge described in the indictment' in 578(1)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-578-1-b": {
+      "rule": "CC-578-1-b",
+      "provision": "578(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches s. 578(1)(b) arrest warrant power under the 578(1) chapeau."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits 'the court before which proceedings commence or recommence' from 578(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the arrest warrant power under s. 578(1)(b) and preserves the subsection (1) prerequisites."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries both inherited 578(1) conditions (COURT_ATTENDANCE)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 578(1)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 578(1)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND inherited from 'charge described in the indictment' in 578(1)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-578-2": {
+      "rule": "CC-578-2",
+      "provision": "578(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The provisions of Part XVI apply with such modifications as the circumstances require' and FR 'La partie XVI s’applique, compte tenu des adaptations de circonstance' as an applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses 'the authority applying the provision' appropriately for an applicationGate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that Part XVI applies with necessary modifications when a s. 578(1) summons or warrant is issued."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures EN 'where a summons or warrant is issued under subsection (1)' and FR 'lorsque sommations ou mandats sont délivrés conformément au paragraphe (1)'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 578(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Carries overrides=[] without an external subjectTo edge targeting 'Part XVI' (targetEncoded=false) for 'The provisions of Part XVI apply with such modifications as the circumstances require' (Patterns 36/54)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice defined terms appear in 578(2)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579-1": {
+      "rule": "CC-579-1",
+      "provision": "579(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'may ... direct the clerk or other proper officer of the court to make an entry on the record' and FR 'peut ... ordonner au greffier ou à tout autre fonctionnaire compétent du tribunal de mentionner au dossier' as a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The Attorney General or counsel instructed by the Attorney General for that purpose' and FR 'Le procureur général ou le procureur mandaté par lui à cette fin'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Pattern 95: opens with non-statutory provenance commentary ('For the December 18, 2019 text in force at the source pin, ...') and omits 'on the record' ('make an entry on the record' / 'mentionner au dossier')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'after any proceedings in relation to an accused or a defendant are commenced and before judgment' ('après le début des procédures à l’égard d’un prévenu ou d’un défendeur et avant jugement')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 579(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in the first clause of 579(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG for 'Attorney General'."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579-1-ENTRY": {
+      "rule": "CC-579-1-ENTRY",
+      "provision": "579(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'and the entry shall then be made' and FR 'et cette mention doit être faite séance tenante' as a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the clerk or other proper officer of the court' and FR 'le greffier ou ... tout autre fonctionnaire compétent du tribunal' from the 579(1) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the entry duty and explicitly notes FR 'séance tenante' ('immediately')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the preceding direction predicate from 579(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in this clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG inherited from the direction trigger in 579(1)."
+        }
+      },
+      "bilingualPass": "versions agree (FR 'séance tenante' noted in statement)",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579-1-EFFECT": {
+      "rule": "CC-579-1-EFFECT",
+      "provision": "579(1)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Classifies 'the proceedings shall be stayed accordingly and any undertaking or release order relating to the proceedings is vacated' ('dès lors, les procédures sont suspendues en conséquence et toute promesse ou ordonnance de mise en liberté afférente est annulée') as applicationGate; this clause states automatic legal effects upon stay entry rather than fixing when another statutory rule applies, and belongs under 'definition' (with Marked Gaps #3 strain note per docs/rule-shape.md)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Uses 'the authority applying the provision', whereas the stay and vacation occur automatically by operation of law ('at which time' / 'dès lors'); should be 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that upon the subsection (1) entry, proceedings stay and any relating undertaking or release order is vacated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'The stay direction under subsection (1) is entered on the record.'"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Uses kind='exception' on 'is vacated' targeting a prose class ('undertaking or release order relating to the stayed proceedings'), whereas 'is vacated' extinguishes an instrument rather than stating a statutory override exception."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice defined terms in this clause ('undertaking' and 'release order' in s. 2 are outside dependencies and recorded as gaps)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579-2": {
+      "rule": "CC-579-2",
+      "provision": "579(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Proceedings stayed in accordance with subsection (1) may be recommenced' and FR 'Les procédures arrêtées conformément au paragraphe (1) peuvent être reprises' as a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the Attorney General or counsel instructed by him for that purpose' and FR 'le procureur général ou le procureur mandaté par lui à cette fin'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states recommencement without a new information or indictment and the earlier-of-one-year-or-limitation deadline."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the prior s. 579(1) stay and the notice-to-clerk deadline ('within one year after the entry of the stay of proceedings, or before the expiration of the time within which the proceedings could have been commenced, whichever is the earlier')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures ('outer notice time (years after stay entry)', 1, 1) matching 'within one year' / 'dans l’année'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no typed rational formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The first clause contains no override or deeming edge; the Layer 1 accounting T1 flag on 'deemed' is a documented split-record false positive because CC-579-2-LATE-NOTICE carries the deeming edge on '579(2)'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG and CC-2-IND for 'Attorney General' and 'information'/'indictment'."
+        }
+      },
+      "bilingualPass": "versions agree (EN 'after the entry of the stay' and FR 'qui suit l’arrêt des procédures' coincide under 579(1))",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579-2-LATE-NOTICE": {
+      "rule": "CC-579-2-LATE-NOTICE",
+      "provision": "579(2)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Classifies a statutory deeming rule ('the proceedings shall be deemed never to have been commenced' / 'les procédures sont réputées n’avoir jamais été engagées') as applicationGate; docs/rule-shape.md specifies that 'Deeming rules themselves are ordinary rules (usually kind definition) whose overrides carry the deeming edges'."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Uses 'the authority applying the provision' for an automatic statutory deeming; under docs/rule-shape.md, definition/deeming rules carry 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the deemed-never-commenced rule upon expiry of the earlier deadline without notice."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the prior s. 579(1) stay and passage of the earlier applicable notice limit without subsection (2) notice."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures ('outer notice time (years after stay entry)', 1, 1) matching 'within one year' / 'dans l’année'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no typed rational formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries deeming edge quoting 'shall be deemed never to have been commenced' ('sont réputées n’avoir jamais été engagées') with targetEncoded=false."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Carries defLinks=[] even though 'where no such notice is given' refers back to notice by 'the Attorney General or counsel' in the same subsection (CC-2-AG is linked only on CC-579-2)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.001-1": {
+      "rule": "CC-579.001-1",
+      "provision": "579.001(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'shall ... direct the clerk' and FR 'ordonne au greffier' as a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The Attorney General or counsel instructed by him or her for that purpose' and FR 'Le procureur général ou le procureur mandaté par lui à cette fin'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the mandatory stay direction for proceedings relating to a preclearance officer's act or omission upon U.S. Article X(14) notice."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the Preclearance Act, 2016 s. 5 preclearance-officer nexus, pre-judgment procedural window, and U.S. Article X(14) primary criminal jurisdiction notice."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold or dollar amount in 579.001(1) (Article X(14) and s. 5 are citations)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No express override words in 579.001(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG and local CC-579.001-5 ('Agreement')."
+        }
+      },
+      "bilingualPass": "versions agree (minor wording: EN 'by direction of the Attorney General' vs FR 'sur son ordre')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.001-2": {
+      "rule": "CC-579.001-2",
+      "provision": "579.001(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'shall make the entry immediately after being so directed' and FR 'fait cette mention séance tenante' as a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses 'the clerk or other proper officer of the court', matching FR 'Le greffier ou l’autre fonctionnaire compétent du tribunal' (EN omits 'proper', saying 'other officer of the court')."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the clerk's immediate stay-entry duty upon direction under subsection (1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'immediately after being so directed' under subsection (1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in this clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice defined term appears in 579.001(2)."
+        }
+      },
+      "bilingualPass": "versions agree (FR 'fonctionnaire compétent' vs EN 'other officer')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.001-2-EFFECT": {
+      "rule": "CC-579.001-2-EFFECT",
+      "provision": "579.001(2)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Classifies 'the proceedings are stayed and any recognizance relating to the proceedings is vacated' ('dès lors, les procédures sont suspendues en conséquence et tout engagement qui s’y rapporte est annulé') as applicationGate; states an automatic legal effect upon entry, not when another rule applies, and belongs under 'definition' (with Marked Gaps #3 strain note per docs/rule-shape.md)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Uses 'the authority applying the provision', whereas stay and vacation occur automatically by operation of law ('on the entry being made' / 'dès lors'); should be 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the preclearance stay and vacation of any relating recognizance upon entry."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the stay entry predicate ('on the entry being made')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Uses kind='exception' on 'is vacated' targeting a prose class ('recognizance relating to the preclearance proceedings'), whereas 'is vacated' extinguishes a bail instrument rather than overriding a statutory rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-slice defined term in this clause ('recognizance' in s. 2 is outside dependencies and recorded as a gap)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.001-3": {
+      "rule": "CC-579.001-3",
+      "provision": "579.001(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The proceedings may be recommenced' and FR 'Les procédures peuvent être reprises' as a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the Attorney General or counsel instructed by him or her' and FR 'le procureur général ou le procureur mandaté par lui à cette fin'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states recommencement without a new information or indictment upon paragraph (a)/(b) notice and notes subsection (4)'s first-anniversary limit."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Pattern 66: imports 'on or before the first anniversary of the stay entry' from neighbouring subsection 579.001(4) into CC-579.001-3's own conditions, whereas EN 579.001(3) ('The proceedings may be recommenced without laying a new information or preferring a new indictment, if the Attorney General or counsel instructed by him or her gives notice to the clerk or other officer of the court that') states no time limit of its own."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount in 579.001(3) itself; the 1-year anniversary sits on 579.001(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 579.001(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG and CC-2-IND; Layer 1 accounting D1 flag on 'agreement' is a documented split-record false positive because 'Agreement' sits in 579.001(3)(a) (CC-579.001-3-a links CC-579.001-5)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.001-3-a": {
+      "rule": "CC-579.001-3-a",
+      "provision": "579.001(3)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Paragraph 579.001(3)(a) is an alternative notice-content limb ('if the Attorney General or counsel instructed by him or her gives notice ... that (a) the Government of the United States has provided notice of waiver under paragraph 15 of Article X of the Agreement') inside s. 579.001(3) rather than a standalone applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the Attorney General or counsel instructed for that purpose' from the 579.001(3) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes the Article X(15) waiver notice route under s. 579.001(3)(a)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Patterns 31, 32: records only the U.S. Article X(15) waiver notice, omitting the chapeau prerequisite that 'the Attorney General or counsel instructed by him or her gives notice to the clerk or other officer of the court' ('donne au greffier ou à l’autre fonctionnaire du tribunal un avis')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold in 579.001(3)(a) (Article X(15) is a citation)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Patterns 36, 101: encoded as applicationGate for s. 579.001(3) ('The proceedings may be recommenced ... if ... (a) the Government of the United States has provided notice of waiver') with overrides=[] and no subjectTo edge to encoded '579.001(3)'."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: links CC-579.001-5 ('Agreement') but omits CC-2-AG even though its own actor field and the 579.001(3) chapeau ('if the Attorney General or counsel instructed by him or her gives notice') name 'the Attorney General'."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.001-3-b": {
+      "rule": "CC-579.001-3-b",
+      "provision": "579.001(3)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Paragraph 579.001(3)(b) is an alternative notice-content limb ('that ... (b) the Government of the United States has declined, or is unable, to prosecute the accused and the accused has returned to Canada') inside s. 579.001(3) rather than a standalone applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the Attorney General or counsel instructed for that purpose' from the 579.001(3) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states both cumulative components (U.S. declination/inability to prosecute and the accused's return to Canada)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Patterns 31, 32: records the U.S. declination/inability and return to Canada, but omits the chapeau prerequisite that 'the Attorney General or counsel instructed by him or her gives notice to the clerk or other officer of the court' ('donne au greffier ou à l’autre fonctionnaire du tribunal un avis')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 579.001(3)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Patterns 36, 101: encoded as applicationGate for s. 579.001(3) ('The proceedings may be recommenced ... if ... (b) the Government of the United States has declined, or is unable, to prosecute the accused') with overrides=[] and no subjectTo edge to encoded '579.001(3)'."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: omits CC-2-AG even though its own actor field and the 579.001(3) chapeau ('if the Attorney General or counsel instructed by him or her gives notice') name 'the Attorney General'."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.001-4": {
+      "rule": "CC-579.001-4",
+      "provision": "579.001(4)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Classifies a statutory deeming rule ('the proceedings are deemed never to have been commenced' / 'les procédures sont réputées n’avoir jamais été engagées') as applicationGate; docs/rule-shape.md requires deeming rules to carry kind 'definition'."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Uses 'the authority applying the provision' for an automatic statutory deeming; under docs/rule-shape.md, definition/deeming rules carry 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the first-anniversary deemed-never-commenced cutoff (note: rule's quote stops before 'the proceedings are deemed never to have been commenced')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the prior preclearance stay and absence of s. 579.001(3) notice on or before the first anniversary."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Captures ('inclusive stay-entry anniversary (years)', 1, 1) matching 'on or before the first anniversary' / 'au premier anniversaire ... ou à une date antérieure'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no typed rational formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries deeming edge quoting 'the proceedings are deemed never to have been commenced' ('les procédures sont réputées n’avoir jamais été engagées') with targetEncoded=false."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 17: defLinks=[] omits CC-2-AG even though EN 579.001(4) explicitly states 'if the Attorney General or counsel does not give notice under subsection (3)' (FR says 'par un procureur ... au titre du paragraphe (3)')."
+        }
+      },
+      "bilingualPass": "versions agree (EN 'the Attorney General or counsel' vs FR 'par un procureur ... au titre du paragraphe (3)' harmonizes via subsection (3); EN entry-day and FR stay-day coincide under 579.001(2))",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.001-5": {
+      "rule": "CC-579.001-5",
+      "provision": "579.001(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'In this section, Agreement means...' and FR 'Au présent article, Accord s’entend de...' as a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses 'the Criminal Code' (equivalent to 'the Act' under docs/rule-shape.md)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the full treaty title, parties, place, and date ('March 16, 2015')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the statutory scope limit 'In this section' ('Au présent article') as 'The term Agreement is used in section 579.001.'"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "'March 16, 2015' is a treaty execution date, not a statutory threshold or quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose definition with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 579.001(5)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No further in-slice defined term used inside 579.001(5)."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.01": {
+      "rule": "CC-579.01",
+      "provision": "579.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'he or she may ... call witnesses...' and FR 'le procureur général peut ... appeler des témoins...' as a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the Attorney General' (intervening) and FR 'le procureur général'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the participation powers without assuming conduct and explicitly notes and reserves EN 'and present evidence and make submissions' vs FR 'ou présenter des éléments de preuve et des observations'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'If the Attorney General intervenes in proceedings and does not stay them under section 579'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 579.01."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 579.01."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG for 'Attorney General'."
+        }
+      },
+      "bilingualPass": "versions diverge and the shared meaning is contestable, escalate (EN 'examine and cross-examine witnesses, present evidence and make submissions' vs FR 'les interroger et contre-interroger ou présenter des éléments de preuve et des observations')",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under s. 579.01, are witness-examination and evidence/submission powers conjunctive/cumulative (EN 'and') or alternative (FR 'ou')?",
+          "readingA": "EN: 'call witnesses, examine and cross-examine witnesses, present evidence and make submissions'.",
+          "readingB": "FR: 'appeler des témoins, les interroger et contre-interroger ou présenter des éléments de preuve et des observations'.",
+          "whatTurnsOnIt": "Whether the intervening AG can exercise all listed steps together or only one branch; both likely confer a list of permissive powers, and the nuance is already reserved in statement."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.1-1": {
+      "rule": "CC-579.1-1",
+      "provision": "579.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'may intervene in proceedings' and FR 'peut ... intervenir dans toute poursuite ou procédure' as a statutory power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The Attorney General of Canada or the Director of Public Prosecutions appointed under subsection 3(1) of the Director of Public Prosecutions Act, or counsel instructed by him or her for that purpose'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the four cumulative intervention conditions ('si les circonstances ci-après sont réunies') and notes FR 'dispose d’un pouvoir de poursuite' vs EN 'has the power to commence or to conduct a proceeding'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all four cumulative paragraphs (a)-(d) accurately."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold or dollar amount in 579.1(1) (subsection 3(1) is a statutory citation)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in 579.1(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG for 'Attorney General' in paragraphs (b) and (d)."
+        }
+      },
+      "bilingualPass": "versions agree (minor wording: EN 'power to commence or to conduct a proceeding' vs FR 'pouvoir de poursuite' noted in statement)",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-579.1-2": {
+      "rule": "CC-579.1-2",
+      "provision": "579.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Sections 579 and 579.01 apply, with any modifications that the circumstances require' and FR 'Les articles 579 et 579.01 s’appliquent, avec les adaptations nécessaires' as an applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses 'the authority applying the provision' appropriately for an applicationGate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that ss. 579 and 579.01 apply mutatis mutandis to federal s. 579.1 interventions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures EN 'to proceedings in which the Attorney General of Canada or the Director of Public Prosecutions intervenes under this section'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts in 579.1(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Patterns 36, 52, 101: encoded as applicationGate with quote 'Sections 579 and 579.01 apply, with any modifications that the circumstances require' and overrides=[], omitting subjectTo edges to encoded '579(1)', '579(2)', and '579.01' (targetEncoded=true)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG for 'Attorney General'."
+        }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    "CC-580": {
+      "rule": "CC-580",
+      "provision": "580",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Classifies 'An indictment is sufficient if it is on paper and is in Form 4' ('Un acte d’accusation est suffisant s’il est rédigé par écrit selon la formule 4') as applicationGate; s. 580 fixes a legal sufficiency/validity standard rather than when another rule applies, and belongs under 'definition' (with Marked Gaps #3 strain note per docs/rule-shape.md)."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Uses 'the authority applying the provision', whereas neither EN nor FR names an actor; under docs/rule-shape.md, definition/status rules carry 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the Form 4 sufficiency rule and explicitly reserves EN 'on paper' vs FR 'rédigé par écrit' and the alternative sufficiency route in s. 849(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'on paper and is in Form 4' while reserving the FR 'rédigé par écrit' distinction."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Form 4 is a form identifier, not a numeric quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose rule with no mathematical formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming clause in s. 580."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND for 'indictment'."
+        }
+      },
+      "bilingualPass": "versions diverge and the shared meaning is contestable, escalate (EN 'on paper' vs FR 'rédigé par écrit')",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under s. 580, is an electronic indictment in Form 4 sufficient under FR 'rédigé par écrit' or excluded by EN 'on paper'?",
+          "readingA": "EN: 'An indictment is sufficient if it is on paper and is in Form 4.'",
+          "readingB": "FR: 'Un acte d’accusation est suffisant s’il est rédigé par écrit selon la formule 4.'",
+          "whatTurnsOnIt": "Validity/sufficiency of non-paper electronic indictments under s. 580 (leaving aside general s. 849(1) forms); already reserved in statement and conditions."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  }
+}
