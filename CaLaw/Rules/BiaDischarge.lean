@@ -1569,11 +1569,10 @@ def rule_BIA_178_1_1 : Rule :=
     sectionLabel := "178",
     kind := .power,
     actor := "the court",
-    statement := "More than five years after a bankrupt with a student or apprentice loan debt ceases to be a student or eligible apprentice, the court may, on application, order that subsection 178(1) does not apply to the debt, if satisfied that the bankrupt has acted in good faith in connection with the debt and has and will continue to experience financial difficulty to the extent of being unable to pay it. The student and apprentice loan statutes are not encoded.",
-    conditions := ["At any time after five years after the bankrupt ceases to be a full- or part-time student or an eligible apprentice", "On application", "(a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and", "(b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt"],
+    statement := "For a debt referred to in paragraph 178(1)(g) or (g.1), the court may, on application, order that subsection 178(1) does not apply to the debt if satisfied that the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt and has and will continue to experience financial difficulty such that the bankrupt will be unable to pay the debt. The applicable student or apprentice loan statutes are not encoded.",
+    conditions := ["EN: At any time after five years after the day on which a bankrupt with a debt referred to in paragraph (1)(g) or (g.1) ceases to be a full- or part-time student or eligible apprentice under the applicable Act or enactment. FR: The bankrupt with a debt referred to in paragraph (1)(g) or (g.1) has ceased to be a full- or part-time student or eligible apprentice under the applicable law for at least five years; the EN and FR time-threshold wording differs.", "On application", "The court is satisfied that (a) the bankrupt has acted in good faith in connection with the bankrupt's liabilities under the debt; and (b) the bankrupt has and will continue to experience financial difficulty to such an extent that the bankrupt will be unable to pay the debt."],
     overrides := [
-      { kind := .exception, target := "178(1)(g)", targetEncoded := true, words := "order that subsection (1) does not apply to the debt", note := "The order lifts the non-release for a student or apprentice loan debt." },
-      { kind := .exception, target := "178(1)(g.1)", targetEncoded := true, words := "order that subsection (1) does not apply to the debt", note := "" },
+      { kind := .exception, target := "178(1)", targetEncoded := true, words := "order that subsection (1) does not apply to the debt", note := "The order lifts the subsection 178(1) non-release prohibition for a student or apprentice loan debt under (g) or (g.1)." },
     ],
     quote := "the court may, on application, order that subsection (1) does not apply to the debt if the court is satisfied that",
     formula := none,
@@ -1615,10 +1614,9 @@ theorem combo_edge_6 : edgeExists rules "BIA-173-2" "173(1)(b)" .exception = tru
 theorem combo_edge_7 : edgeExists rules "BIA-173-2" "173(1)(c)" .exception = true := by decide
 theorem combo_edge_8 : edgeExists rules "BIA-171-4" "171(3)" .notwithstanding = true := by decide
 theorem combo_edge_9 : edgeExists rules "BIA-178-2" "178(1)" .subjectTo = true := by decide
-theorem combo_edge_10 : edgeExists rules "BIA-178-1.1" "178(1)(g)" .exception = true := by decide
-theorem combo_edge_11 : edgeExists rules "BIA-178-1.1" "178(1)(g.1)" .exception = true := by decide
-theorem combo_edge_12 : edgeExists rules "BIA-168.1-6" "178(1)" .exception = true := by decide
-theorem combo_edge_13 : edgeExists rules "BIA-168.2-2" "170.1(1)" .exception = true := by decide
+theorem combo_edge_10 : edgeExists rules "BIA-178-1.1" "178(1)" .exception = true := by decide
+theorem combo_edge_11 : edgeExists rules "BIA-168.1-6" "178(1)" .exception = true := by decide
+theorem combo_edge_12 : edgeExists rules "BIA-168.2-2" "170.1(1)" .exception = true := by decide
 
 
 

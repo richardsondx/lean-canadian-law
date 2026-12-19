@@ -841,6 +841,21 @@ mechanical form. Compare the `actor` field to the provision's grammatical
 and legal subject of liability, distinguishing that person from the court
 authorized to impose the punishment.
 
+### 48. Subsection non-application narrowed to child paragraphs
+
+A provision that expressly makes a subsection inapplicable was
+encoded only as exceptions targeting selected child paragraphs,
+so the direct subsection-level displacement was missing. Instance:
+BIA s. 178(1.1) authorizes an order that subsection (1) does not
+apply to the debt, but the draft represented only exceptions to
+paragraphs 178(1)(g) and (g.1). The corrected encoding carries the
+exception edge to subsection 178(1), with the eligible-debt scope
+retained in its note. Check: compare the grammatical target of
+non-application wording with the encoded provision targets; the
+statutory reference controls, and eligibility paragraphs should not
+replace an explicit subsection target. No complete mechanical form;
+the second reading checks the target level against the full text.
+
 ### 47. A required agreement term recast as an actual performance condition
 
 A rule governing permission to enter an agreement recasts a required
