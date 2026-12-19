@@ -580,39 +580,21 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
-### 42. Conditional definition or deeming rules leaving `conditions` empty
+### 46. A counterfactual restatement left circular
 
-A rule classified as `kind = definition` (including statutory deeming
-or fictional-computation rules) leaves `conditions` empty (`[]`) even
-though the provision attaches explicit statutory triggers, conjunctive
-prerequisites, purpose tests, or scope limits (`"Where ..."`, `"if ..."`,
-`"for the purposes of ..."` / `"dans le cas où ..."`, `"si ..."`,
-`"s’il ..."`, `"Pour l’application du présent article"`). Because
-`statement` narrates those prerequisites in prose and `overrides` holds
-the deeming edge, Layer 0 quote/override checks and Layer 1 trigger and
-number accounting pass while structured `conditions` remains empty.
-Instance: Income Tax Act `s. 125(6)` (`ITA-125-6` in `ita-corp-basics`,
-Finding #728, Fix `fix-ita-125-6-conditions`), where `ITA-125-6`
-initially carried `conditions = []` while `s. 125(6)` (EN `I-3.3.xml`
-`fid="300066"`, FR `fid="292547"`, `lims:pit-date="2026-06-18"`)
-attaches `"for the purposes of this section"` / `"in respect of those
-partnerships"` scope limits, membership of the corporation in a
-particular partnership in a taxation year, membership of it or an
-associated corporation in one or more other partnerships in the year,
-and the `"one of the main reasons for the separate existence of the
-partnerships is to increase the amount of a deduction of any
-corporation under subsection 125(1)"` purpose prerequisite. Check: no
-complete mechanical form; Layer 0–1 checks (`tools/accounting.py`,
-`tools/comparators.py`) do not flag `kind = definition` rules with
-`conditions = []` when conditional or scope phrases appear in the
-provision text. Second-reading checks inspect every conditional
-`definition` and deeming rule against both official English and French
-XML — never treating `definition` as unconditional by default — and
-verify that every statutory prerequisite, temporal bound, actor
-disjunction, purpose test, and scope limit is explicitly recorded in
-`conditions`.
-
-### 33. A time-indexed proportional deeming flattened into an aggregate statement
+A rule said another definition applies "as" a subsection
+restates it, without stating the operative changes made by that
+restatement. The pointer looked complete but concealed the
+substance. Instance: Income Tax Act s. 125(7),
+`ITA-125-7-AAII`, originally referred to paragraphs (a),
+(b)(iii) and the income-or-loss definition "as subsection 125(7)
+restates them", omitting the active-asset capital gain/loss
+exclusions, connected-corporation dividends, specified investment
+business income or loss, and qualifying life insurance amounts.
+Check: when a provision substitutes or restates statutory text,
+compare each substituted paragraph with the official source and
+state the operative changes; a pointer to the restatement alone
+does not encode those changes.
 
 A rule paraphrases a statutory look-through or attribution deeming as a
 general proportional relationship, dropping the time at which the deemed
