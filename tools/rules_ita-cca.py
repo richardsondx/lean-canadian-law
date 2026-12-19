@@ -13,10 +13,10 @@ Statement hash: stmt-264e53ef.
 
 Design Plan v2 (docs/design-plan.md) notice:
 - Stage: logic-lifted (Lift claim issue #822).
-- Typed predicates: all 27 conditional rules across both the Income Tax Act
+- Typed predicates: all 28 conditional rules across both the Income Tax Act
   (I-3.3) and Income Tax Regulations (C.R.C., c. 945) carry typed `CcaCond`
   predicates over `CcaCase` (0 conditional rules remaining as prose debt;
-  the 6 unconditional definition rules carry `conditions: []` and
+  the 5 unconditional definition rules carry `conditions: []` and
   `ccaCond: none`).
 
 Depends on: pilot-ita (which encoded the s. 20(1) chapeau and s. 18(1)(b)
@@ -1183,11 +1183,23 @@ DATA = [
         "the Act without ss. 66–66.4), (a.1) Canadian renewable and "
         "conservation expense (Reg 1219), (b) inventory, (c) property not "
         "acquired for gaining or producing income, (d) SR&ED expenditure "
-        "property under s. 37, (e) non-Canadian art/tapestries/antiques "
-        "meeting cost/age thresholds ($200 art, $215/sq m tapestry, pre-1900 "
-        "engraving, >100-year antique costing >= $1,000), and remaining "
-        "specialized exclusions in paragraphs (f)-(l) (summarized in prose).",
-        [],
+        "property under s. 37, (e) property acquired after November 12, 1981 "
+        "(other than non-arm's-length acquisitions ignoring s. 251(5)(b) "
+        "rights where Reg 1102(14) applies) that is (i) artwork >= $200, "
+        "(ii) hand-woven tapestry/carpet or handmade appliqué >= $215/sq m "
+        "(other than (i) or (ii) created by a Canadian within Reg 1104(10)(a) "
+        "at creation time), (iii) pre-1900 engraving/etching/lithograph/"
+        "woodcut/map/chart, or (iv) >100-year antique >= $1,000, and "
+        "remaining specialized exclusions in paragraphs (f)-(l) (summarized "
+        "in prose).",
+        [
+            "Paragraph (e) applies only to property acquired after November 12, "
+            "1981 and excludes non-arm's-length acquisitions (ignoring "
+            "s. 251(5)(b) rights) to which subsection 1102(14) applies",
+            "The Canadian-creator carve-out in paragraph (e) applies only to "
+            "subparagraphs (e)(i) and (e)(ii), not subparagraphs (e)(iii) or "
+            "(e)(iv)",
+        ],
         "The classes of property described in this Part and in Schedule II "
         "shall be deemed not to include property",
         overrides=[
@@ -1517,9 +1529,9 @@ INTERACTIONS = [
 
 # ----------------------------------------------------------------
 # Lift: ita-cca (Claim #822, Design Plan v2 Stage 4a / Stage 7)
-# Typed CcaCond AST for all 27 conditional rules across ITA (I-3.3)
+# Typed CcaCond AST for all 28 conditional rules across ITA (I-3.3)
 # and ITR (C.R.C., c. 945) (0 conditional rules remaining as prose
-# debt; the 6 unconditional definition rules carry conditions: []
+# debt; the 5 unconditional definition rules carry conditions: []
 # and ccaCond: none).
 # ----------------------------------------------------------------
 
@@ -1643,6 +1655,33 @@ CCA_CONDS = {
         cf("multiplePropertiesInSameScheduleIIClass"),
         cf("oneAcquiredForABusiness"),
         cf("anotherAcquiredForDifferentBusinessOrProperty"),
+    ),
+    # ITR s. 1102(1): property deemed excluded from Part XI / Schedule II CCA classes:
+    # paras (a)-(d), para (e) (post-Nov 12, 1981, excluding non-arm's-length acquisitions where
+    # s. 1102(14) applies, matching (i)|(ii)|(iii)|(iv) and carving out any property in (i) or (ii)
+    # created by a Canadian under Reg 1104(10)(a) at creation time), or paras (f)-(l)
+    "ITR-1102-1": cor(
+        cf("propertyExcludedUnder1102_1_a_to_d"),
+        cand(
+            cf("acquiredAfterNov12_1981"),
+            cnot(cf("nonArmsLengthAcquisitionWhere1102_14Applies")),
+            cor(
+                cf("isArtworkCostingAtLeast200"),
+                cf("isHandWovenTapestryAtLeast215PerSqM"),
+                cf("isPre1900EngravingOrMap"),
+                cf("isOver100YearAntiqueCostingAtLeast1000"),
+            ),
+            cnot(
+                cand(
+                    cor(
+                        cf("isArtworkCostingAtLeast200"),
+                        cf("isHandWovenTapestryAtLeast215PerSqM"),
+                    ),
+                    cf("createdByCanadianUnder1104_10_a"),
+                )
+            ),
+        ),
+        cf("propertyExcludedUnder1102_1_f_to_l"),
     ),
 }
 
@@ -2028,6 +2067,56 @@ theorem cond_cca_1101_1_no_business_property :
 
 theorem cond_cca_1101_1_same_business_only :
     ccaCondHolds rule_ITR_1101_1 { facts := [.multiplePropertiesInSameScheduleIIClass, .oneAcquiredForABusiness] } = false := by
+  decide
+
+-- 28. ITR-1102-1 (Reg 1102(1)): excluded property categories including para (e)
+-- post-Nov 12, 1981 cutoff, s. 1102(14) carve-out, and (e)(i)-(ii) Canadian-creator scope
+theorem cond_cca_1102_1_para_e_i_non_canadian_artwork_post_1981_excluded :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.acquiredAfterNov12_1981, .isArtworkCostingAtLeast200] } = true := by
+  decide
+
+theorem cond_cca_1102_1_para_e_i_pre_nov13_1981_not_excluded :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.isArtworkCostingAtLeast200] } = false := by
+  decide
+
+theorem cond_cca_1102_1_para_e_s1102_14_non_arms_length_carveout :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.acquiredAfterNov12_1981, .nonArmsLengthAcquisitionWhere1102_14Applies, .isArtworkCostingAtLeast200] } = false := by
+  decide
+
+theorem cond_cca_1102_1_para_e_i_canadian_creator_carveout :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.acquiredAfterNov12_1981, .isArtworkCostingAtLeast200, .createdByCanadianUnder1104_10_a] } = false := by
+  decide
+
+theorem cond_cca_1102_1_para_e_ii_non_canadian_tapestry_excluded :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.acquiredAfterNov12_1981, .isHandWovenTapestryAtLeast215PerSqM] } = true := by
+  decide
+
+theorem cond_cca_1102_1_para_e_ii_canadian_tapestry_carveout :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.acquiredAfterNov12_1981, .isHandWovenTapestryAtLeast215PerSqM, .createdByCanadianUnder1104_10_a] } = false := by
+  decide
+
+theorem cond_cca_1102_1_para_e_iii_canadian_pre1900_engraving_still_excluded :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.acquiredAfterNov12_1981, .isPre1900EngravingOrMap, .createdByCanadianUnder1104_10_a] } = true := by
+  decide
+
+theorem cond_cca_1102_1_para_e_i_and_iii_canadian_overlap_carved_out :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.acquiredAfterNov12_1981, .isArtworkCostingAtLeast200, .isPre1900EngravingOrMap, .createdByCanadianUnder1104_10_a] } = false := by
+  decide
+
+theorem cond_cca_1102_1_para_e_iv_canadian_antique_still_excluded :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.acquiredAfterNov12_1981, .isOver100YearAntiqueCostingAtLeast1000, .createdByCanadianUnder1104_10_a] } = true := by
+  decide
+
+theorem cond_cca_1102_1_paras_a_to_d_excluded :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.propertyExcludedUnder1102_1_a_to_d] } = true := by
+  decide
+
+theorem cond_cca_1102_1_paras_f_to_l_excluded :
+    ccaCondHolds rule_ITR_1102_1 { facts := [.propertyExcludedUnder1102_1_f_to_l] } = true := by
+  decide
+
+theorem cond_cca_1102_1_empty_not_excluded :
+    ccaCondHolds rule_ITR_1102_1 {} = false := by
   decide
 """
 
