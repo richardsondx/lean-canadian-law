@@ -9,6 +9,12 @@ else:
     from regional_merges import PILOTS, destination
 
 
+def public_receipt(value):
+    if isinstance(value, str):
+        return {"digest": value}
+    return dict(value, reviewer=value["reviewers"][0])
+
+
 def snapshot(issues):
     registry = Registry()
     sources = load("docs/regional-sources.json")
@@ -29,7 +35,7 @@ def snapshot(issues):
     gates = {}
     for key, task in registry.catalog.items():
         receipts = registry.reviews.get(key,{})
-        accepted = [dict(layer=l, digest=receipts[l]) for l in LAYERS if l in receipts]
+        accepted = [dict(layer=l, **public_receipt(receipts[l])) for l in LAYERS if l in receipts]
         layer = LAYERS[len(accepted)] if len(accepted)<4 else None
         blockers = [dep for dep in task["requires"] if registry.regional(dep,"meaning","")!="Already accepted."]
         if task["missing"]:

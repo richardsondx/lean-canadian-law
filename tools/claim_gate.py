@@ -14,6 +14,24 @@ LAYERS = ("text", "rules", "logic", "meaning")
 PREFIX = {"review":"rules", "text":"text", "claim":"rules", "lift":"logic", "meaning":"meaning"}
 CHAPTERS = {"B-3","C-46","C-8","E-5.6","E-15","I-3.3","O-9","P-24.501","S-22.7","L-2"}
 
+def valid_receipt(value):
+    # Original source pins and pre-attribution merges were plain digests.
+    if isinstance(value, str):
+        return bool(re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", value))
+    if not isinstance(value, dict):
+        return False
+    try:
+        return (bool(re.fullmatch(r"[0-9a-f]{40}", value["digest"]))
+                and bool(re.fullmatch(r"[0-9a-f]{40}", value["head"]))
+                and bool(re.fullmatch(r"https://github.com/richardsondx/[A-Za-z0-9_.-]+/pull/[1-9][0-9]*", value["pull"]))
+                and value["name"] == value["account"]["login"]
+                and isinstance(value["reviewers"], list) and bool(value["reviewers"])
+                and all(r["id"] != value["account"]["id"] and r["login"]
+                        and r["reviewId"] and r["date"] for r in value["reviewers"]))
+    except (KeyError, TypeError):
+        return False
+
+
 def parse(title):
     hit = re.fullmatch(r"(Review|Text|Claim|Lift|Meaning):\s*`?([a-z0-9_-]+)`?\s*", title, re.I)
     # Federal site-data also reads a Claim title with text after the ID.
@@ -38,7 +56,7 @@ class Registry:
         for key, entries in self.reviews.items():
             if key not in self.catalog or set(entries) != set(LAYERS[:len(entries)]):
                 raise ValueError("Unknown or non-contiguous regional review")
-            if not all(re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", v) for v in entries.values()):
+            if not all(valid_receipt(v) for v in entries.values()):
                 raise ValueError("Invalid review receipt")
         if self.blocks.keys() & self.catalog.keys():
             raise ValueError("Ambiguous claim id")

@@ -64,9 +64,16 @@ def independent(reviews, pr, holder):
             continue
         if review["state"] in ("APPROVED","CHANGES_REQUESTED","DISMISSED"):
             decisions[user["id"]]=review
-    return (not any(r["state"]=="CHANGES_REQUESTED" for r in decisions.values())
-            and any(r["state"]=="APPROVED" and r["commit_id"]==pr["head"]["sha"]
-                    for r in decisions.values()))
+    if any(r["state"] == "CHANGES_REQUESTED" for r in decisions.values()):
+        return []
+    return [r for r in decisions.values()
+            if r["state"] == "APPROVED" and r["commit_id"] == pr["head"]["sha"]]
+
+
+def account(user):
+    return dict(id=user["id"], login=user["login"],
+                avatar=f"https://avatars.githubusercontent.com/u/{user['id']}")
+
 
 def reconcile(registry, repo, number, get=read):
     full = "richardsondx/"+repo
@@ -79,7 +86,8 @@ def reconcile(registry, repo, number, get=read):
             or not SHA.fullmatch(pr["head"]["sha"])):
         return "not a verified merge"
     sha = pr["merge_commit_sha"]
-    if any(sha in entries.values() for entries in registry.reviews.values()):
+    if any(sha == (v["digest"] if isinstance(v, dict) else v)
+           for entries in registry.reviews.values() for v in entries.values()):
         return "already recorded"
     refs = CLAIM.findall(pr["body"] or "")
     if len(refs)!=1:
@@ -102,9 +110,14 @@ def reconcile(registry, repo, number, get=read):
     reason = registry.regional(key,layer,claim["user"]["login"].lower(),review)
     if reason:
         return reason
-    if not independent(get(path+"/reviews?per_page=100",True),pr,task.get("holder")):
+    approvals = independent(get(path+"/reviews?per_page=100",True),pr,task.get("holder"))
+    if not approvals:
         return "no independent approval of final revision"
-    registry.reviews.setdefault(key,{})[layer] = sha
+    registry.reviews.setdefault(key,{})[layer] = dict(
+        digest=sha, account=account(pr["user"]), name=pr["user"]["login"],
+        pull=f"https://github.com/{full}/pull/{number}", head=pr["head"]["sha"],
+        reviewers=[dict(**account(r["user"]), reviewId=r["id"], date=r["submitted_at"])
+                   for r in approvals])
     return "accepted"
 
 def collect(registry, repos, get=read):

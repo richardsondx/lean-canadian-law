@@ -38,6 +38,21 @@ class Regional(unittest.TestCase):
             return [self.data[self.path]] if path.startswith("richardsondx/"+self.repo+"/") else []
         return self.data[path]
 
+    def test_capture_only_current_final_approvals(self):
+        reviews = self.data[self.path + "/reviews?per_page=100"]
+        first = reviews[0]
+        reviews.extend([
+            dict(first, id=2, user=dict(REVIEWER, id=3, login="second")),
+            dict(first, id=3, user=dict(REVIEWER, id=4, login="stale"), commit_id="e"*40),
+            dict(first, id=4, user=OWNER),
+            dict(first, id=5, state="DISMISSED"),
+        ])
+        self.assertEqual(m.reconcile(self.r, self.repo, 1, self.get), "accepted")
+        receipt = self.r.reviews[ON]["rules"]
+        self.assertEqual([r["login"] for r in receipt["reviewers"]], ["second"])
+        self.assertEqual(receipt["reviewers"][0]["reviewId"], 2)
+        self.assertEqual(receipt["pull"], "https://github.com/" + self.path.replace("/pulls/", "/pull/"))
+
     def test_invalid(self):
         for field,value in [("merged",False),("state","open"),("draft",True),("changed_files",2),("body","")]:
             with patch.dict(self.data[self.path],{field:value}):
@@ -75,7 +90,15 @@ class Regional(unittest.TestCase):
             m.run(True,self.get,lambda path,payload:writes.append(payload))
             self.assertEqual(len(writes),1)
             saved=json.loads(base64.b64decode(writes[0]["content"]))
-            self.assertEqual(saved[ON]["rules"],"b"*40)
+            from tools.claim_gate import valid_receipt
+            from tools.regional_feed import public_receipt
+            receipt = saved[ON]["rules"]
+            self.assertTrue(valid_receipt(receipt))
+            self.assertFalse(valid_receipt(dict(receipt, reviewers=[])))
+            self.assertEqual(receipt["digest"],"b"*40)
+            self.assertEqual(receipt["name"], "owner")
+            self.assertEqual(public_receipt(receipt)["reviewer"]["login"], "reader")
+            self.assertEqual(public_receipt(saved[ON]["text"]), {"digest": "a"*64})
             self.assertEqual(saved[TOR],before[TOR])
             self.r.reviews=before
             self.data[ledger]["content"]=writes[0]["content"]
