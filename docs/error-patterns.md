@@ -864,9 +864,24 @@ second reading must verify whether statutory conditions describe
 required terms of an instrument/agreement (`"is to be paid"` /
 `"prévoyant le paiement"`) versus actual performance, and check
 internal coherence with subsequent sentences (such as enforcement upon
-non-payment).
 
-### 48. Shared chapeau override edges omitted from a sibling branch rule
+### 48. Partial refund causation encoded as all-or-nothing
+
+A dividend-refund allocation rule omits the statutory “to the extent
+that” (`"dans la mesure où"`) qualifier and treats a dividend that
+partly caused a refund from a specified tax account as if it caused
+the whole refund. Instance: Income Tax Act s. 129(4)(a)(ii) and (iii)
+(`DIV-129-4-ERDTOH`, Finding #693, PR #695), where both limbs omitted
+the extent qualifier from `statement`, and (a)(iii) also replaced
+receipt in a taxation year that began after 2018 with a post-2018
+dividend shorthand. The timing substitution is covered separately by
+Pattern 23; this entry covers loss of proportional allocation across
+the statement and conditions. Check: no complete mechanical form;
+compare each refund-causation limb in the statement and conditions
+against both official English and French texts for extent qualifiers
+and account-specific allocation.
+
+### 49. Shared chapeau override edges omitted from a sibling branch rule
 
 When a multi-paragraph subsection opens with a shared chapeau
 stating an override (`"Notwithstanding ..."` / `"Malgré ..."`) and
@@ -889,7 +904,7 @@ does not check that every listed target in a compound chapeau phrase
 has its own edge; cross-branch override audits and second readings
 must verify shared chapeau overrides on every split branch rule.
 
-### 49. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause
+### 50. Umbrella paraphrase mislabeling a mixed multi-limb branch and omitting a cross-referenced subclause
 
 A rule's `statement` summarizes an enumerated multi-subclause branch
 under a narrower umbrella phrase generalized from adjacent limbs,
