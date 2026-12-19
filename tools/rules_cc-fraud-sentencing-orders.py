@@ -254,14 +254,14 @@ DATA = [
     # --- Section 380(2): Affecting public market (extending pilot-cc s. 380(1), (1.1)) ---
     rule(
         "380-2", "380(2)", "penalty", TRIAL_COURT,
-        "Every one who, by deceit, falsehood or other fraudulent means, whether or not it is a false pretence within the meaning of the Criminal Code, with intent to defraud, affects the public market price of stocks, shares, merchandise or anything offered for sale to the public is guilty of an indictable offence and liable to imprisonment for a term not exceeding 14 years.",
+        "Every one who, by deceit, falsehood or other fraudulent means, whether or not it is a false pretence within the meaning of the Criminal Code, with intent to defraud, affects the public market price of stocks, shares, merchandise or anything offered for sale to the public is guilty of an indictable offence and liable to imprisonment for a term not exceeding 14 years. The French text uses the Part X term ‘marchandises’ defined in section 379. English subsection 380(2) uses ‘merchandise’, while section 379 defines ‘goods’. The link records the French dependency and leaves the effect of any difference in reach open.",
         "affects the public market price of stocks, shares, merchandise or anything that is offered for sale to the public is guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years",
         conditions=(
             "The accused acts by deceit, falsehood or other fraudulent means, whether or not it is a false pretence within the meaning of the Criminal Code.",
             "The accused acts with intent to defraud.",
             "The conduct affects the public market price of stocks, shares, merchandise or anything offered for sale to the public.",
         ),
-        links=("CC-2-PERSON", "CC-361-1"),
+        links=("CC-2-PERSON", "CC-361-1", "CC-379"),
         amounts=(("maxImprisonmentYears", 14, 1),),
     ),
 
