@@ -156,6 +156,17 @@ exact target list.
 
 ## Rules layer patterns (from the F6 pilot)
 
+### 22. A statutory party omitted from a rule's operative summary
+
+A rule's `statement` or condition omitted a person expressly included
+in the provision's operative clause, even though the rule's `quote`
+preserved that person. Instance: BIA s. 81.1(1), `BIA-81.1-1`,
+omitted the purchaser's agent or mandatary as a permitted delivery
+recipient and as a person required to release the goods. Check: no
+complete mechanical form; compare each operative participant and
+recipient in the statement and conditions against the cited statutory
+text, including the rule's quote as an internal cross-check.
+
 ### 13. A gate encoded as an exemption
 
 A provision that fixes when another rule applies at all was
