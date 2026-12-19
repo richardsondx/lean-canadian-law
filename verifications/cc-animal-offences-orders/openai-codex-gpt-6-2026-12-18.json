@@ -1,0 +1,2831 @@
+{
+  "run": {
+    "agentRole": "independent lawyer agent",
+    "modelFamily": "OpenAI Codex",
+    "modelVersion": "GPT-6",
+    "date": "2026-12-18",
+    "layer": "second-reading",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR; LIMS pit-date 2026-07-18; current-to 2026-07-21",
+    "claimIssue": 1465,
+    "registryStatementHash": "stmt-671411fd",
+    "scopedChildStatementHash": "stmt-f4bd99dd",
+    "scope": "55 rules × 8 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks); Part XI ss. 445–447.1 plus repeal metadata for s.444 and s.447(3)",
+    "packetPaths": [
+      "results/cc-animal-offences-orders-rules.json",
+      "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "docs/rule-shape.md",
+      "docs/error-patterns.md",
+      "CaLaw/Rules/CcAnimalOffencesOrders.lean"
+    ]
+  },
+  "source": {
+    "englishPath": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "englishSha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "englishCurrentTo": "2026-07-21",
+    "frenchPath": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+    "frenchSha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "frenchCurrentTo": "2026-07-21",
+    "pointInTimeDate": "2026-07-18",
+    "reviewDate": "2026-12-18",
+    "applicableInterval": "Snapshot [2026-07-18, 2026-07-19); the rule review makes no claim about proceedings outside this point-in-time window.",
+    "inForceBoundaries": {
+      "445": "2018-12-13",
+      "445.01": "2015-06-23",
+      "445.1": "2008-04-17",
+      "445.2": "2019-06-21",
+      "446": "2008-04-17",
+      "447": "2008-04-17",
+      "447.1": "2018-12-13"
+    },
+    "lastAmendedDateForScopedSections": {
+      "445": "2019-09-19",
+      "445.01": "2019-09-19",
+      "445.1": "2019-09-19",
+      "445.2": "2019-06-21",
+      "446": "2019-09-19",
+      "447": "2019-09-19",
+      "447.1": "2018-12-13"
+    },
+    "transitionAndRepeal": "The XML marks s.444 and s.447(3) repealed; neither has an operative rule. The s.445.2 transitional paragraphs (2.1), (2.2), (3), and (3.1) are represented separately. All scoped operative section dates precede the snapshot date. Proceedings saved by Interpretation Act s.43, case-specific constitutional limits, and facts requiring post-snapshot versions were not assessed.",
+    "amendingAndCommencementEvidence": [
+      {
+        "instrument": "S.C. 2019, c.25, ss.170–174",
+        "evidence": "The amendments affecting summary penalties in ss.445–447; Justice Laws historical version shows the revised text effective 2019-09-19.",
+        "url": "https://laws.justice.gc.ca/eng/AnnualStatutes/2019_25/FullText.html"
+      },
+      {
+        "instrument": "S.C. 2019, c.17, s.3 / Bill C-84",
+        "evidence": "Animal-fighting amendments received Royal Assent and came into force 2019-06-21.",
+        "url": "https://www.canada.ca/en/department-justice/news/2019/06/measures-to-strengthen-legal-protections-for-children-vulnerable-individuals-and-animals-pass-parliament-and-are-now-in-place.html"
+      },
+      {
+        "instrument": "Criminal Code historical section 445.01",
+        "evidence": "The prior version ran from 2015-06-23 to 2019-09-18; its section version boundary matches the current LIMS start date.",
+        "url": "https://laws.justice.gc.ca/eng/acts/C-46/section-445.01-20150623.html"
+      },
+      {
+        "instrument": "Interpretation Act, s.43",
+        "evidence": "Saved proceedings were not tested for individual files; this is retained as an applicability gap.",
+        "url": "https://laws-lois.justice.gc.ca/eng/acts/I-21/section-43.html"
+      }
+    ]
+  },
+  "mechanical": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only; every committed-file expectation reproduced.",
+    "counts": "PASS: python3 tools/check_counts.py; counts.json agrees with every recountable CSV.",
+    "accounting": "13 raw flags, all matching the block’s documented final false positives: ten duplicate source-sampling D1s and three rebuttal-condition T1s; no unaccounted item.",
+    "targetedLean": "PASS: lake env lean CaLaw/Rules/CcAnimalOffencesOrders.lean (the command succeeded and proceeded to the full build).",
+    "fullLakeBuild": "PASS: lake build CaLaw; Build completed successfully (244 jobs).",
+    "sorryNativeDecide": "PASS: no matches in CaLaw/Rules/CcAnimalOffencesOrders.lean.",
+    "comparators": "not-applicable: no typed formulas.",
+    "boundary": "not-applicable: no typed formulas."
+  },
+  "patterns": [
+    {
+      "pattern": 46,
+      "disposition": "Applied to 12 penalty actor fields: statutory liability belongs to the offender, not the sentencing court."
+    },
+    {
+      "pattern": 95,
+      "disposition": "Applied to 11 statements containing reviewer commentary or run notes."
+    },
+    {
+      "pattern": 24,
+      "disposition": "Checked bilingual differences; summary penalty wording is consistent on the full French and English clauses."
+    }
+  ],
+  "goldens": [
+    "golden_service_animal_definition",
+    "golden_consecutive_service",
+    "golden_captivity_offence",
+    "golden_research_exception",
+    "golden_restitution_power",
+    "golden_prohibition_breach",
+    "golden_police_assistance",
+    "golden_military_assistance",
+    "golden_offence_445_1_proof_rebuttable",
+    "golden_neglect_proof_rebuttable",
+    "golden_gestation_commencement",
+    "golden_minimum_order",
+    "golden_caregiver_costs"
+  ],
+  "rules": [
+    {
+      "rule": "CC-445-1-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition matches the wilful offence in 445(1)(a)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“Every one” applies."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures the listed killing or injury of animals kept for a lawful purpose without lawful excuse."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Includes qualifying animal, wilfulness, no lawful excuse, and listed conduct."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "CC-2-PERSON is a valid external definition link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445-1-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition matches 445(1)(b)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“Every one” applies."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures poison placement where it may easily be consumed; actual harm is not required."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Includes qualifying animals, wilfulness, no lawful excuse, and ready-consumption predicate."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "CC-2-PERSON is a valid external definition link."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445-2-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification matches 445(2)(a)."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The encoded actor is wrong: the subsection makes the offender liable to punishment, not the sentencing court the bearer of the rule. Source: “Every one who commits an offence under subsection 445(1) is guilty of” (445(2)); for 445.01 penalties: “Every one who commits an offence under subsection 445.01(1) is guilty of”."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Accurately states the indictable maximum of five years."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Limits penalty to indictment for subsection (1)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Five-year maximum is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445-2-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification matches 445(2)(b)."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The encoded actor is wrong: the subsection makes the offender liable to punishment, not the sentencing court the bearer of the rule. Source: “Every one who commits an offence under subsection 445(1) is guilty of” (445(2)); for 445.01 penalties: “Every one who commits an offence under subsection 445.01(1) is guilty of”."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Accurately states summary maximums and that either or both penalties may be imposed; full French clause allows liability to fine and imprisonment, or to one of those penalties."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Limits penalty to summary conviction for subsection (1)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "$10,000 and two-years-less-a-day maxima are stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-1-LAW-ENFORCEMENT",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition matches 445.01(1)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“Every one” applies."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures wilful listed conduct without lawful excuse against a law enforcement animal while aiding an officer in carrying out duties."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Includes aiding and duty conditions."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Links person, animal and officer definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-1-MILITARY",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition matches 445.01(1)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“Every one” applies."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures wilful listed conduct without lawful excuse against a military animal while aiding a Forces member in carrying out duties."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Includes aiding and duty conditions."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Links person and military-animal definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-1-SERVICE",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition matches the service-animal branch of 445.01(1)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“Every one” applies."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures service-animal branch without adding an aiding-duty requirement."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Includes wilfulness, no lawful excuse, listed conduct, service-animal definition."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Links person and service-animal definitions."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-2-a-MAXIMUM",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification matches 445.01(2)(a)."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The encoded actor is wrong: the subsection makes the offender liable to punishment, not the sentencing court the bearer of the rule. Source: “Every one who commits an offence under subsection 445(1) is guilty of” (445(2)); for 445.01 penalties: “Every one who commits an offence under subsection 445.01(1) is guilty of”."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement adds “The statutory minimum for a specified killing of a law enforcement animal is recorded separately,” which is a review note about the rule split, not statutory language. The source maximum is “liable to imprisonment for a term of not more than five years.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Limits penalty to indictment for subsection (1)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Five-year maximum is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-2-a-MINIMUM",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification matches the minimum in 445.01(2)(a)."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The encoded actor is wrong: the subsection makes the offender liable to punishment, not the sentencing court the bearer of the rule. Source: “Every one who commits an offence under subsection 445(1) is guilty of” (445(2)); for 445.01 penalties: “Every one who commits an offence under subsection 445.01(1) is guilty of”."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement appends “Case-specific constitutional application and the separate section 718.4 sentencing rule are reserved,” which is reviewer commentary, not the subsection’s minimum-punishment rule. The source says “to a minimum punishment of imprisonment for a term of six months.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Includes subsection (1) conviction and specified killing trigger."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Six-month minimum is stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Links law enforcement animal term."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-2-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification matches 445.01(2)(b)."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The encoded actor is wrong: the subsection makes the offender liable to punishment, not the sentencing court the bearer of the rule. Source: “Every one who commits an offence under subsection 445(1) is guilty of” (445(2)); for 445.01 penalties: “Every one who commits an offence under subsection 445.01(1) is guilty of”."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Accurately states summary maximums and that either or both penalties may be imposed; full French clause allows liability to fine and imprisonment, or to one of those penalties."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Limits penalty to summary conviction for subsection (1)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "$10,000 and two-years-less-a-day maxima are stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty classification matches mandatory consecutive service."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Sentencing court is the actor required to order consecutive service."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement appends the reviewer’s bilingual note “English names ‘the same event or series of events’, French ‘les mêmes faits’” and says cases are “reserved.” That commentary is not part of the duty; the enacted duty says the sentence “shall be served consecutively.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Limits rule to offence against law enforcement animal and another offence meeting event/facts connection."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Links person and law enforcement animal."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "How does English “same event or series of events” relate to French “les mêmes faits”?",
+          "readingA": "English includes another offence arising out of the same event or series of events.",
+          "readingB": "French refers to another offence based on the same facts.",
+          "whatTurnsOnIt": "Whether consecutive service applies to outcome-sensitive series cases."
+        }
+      ],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-4-LAW-ENFORCEMENT-ANIMAL",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Definition classification matches 445.01(4)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures dog or horse, training to aid an officer, and carrying out duties."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Application limited to 445.01."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Links law enforcement officer term."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-4-LAW-ENFORCEMENT-OFFICER",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Definition classification matches 445.01(4)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Tracks listed officer categories and section 2 peace-officer cross-reference."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Application limited to 445.01."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "missing",
+          "reason": "Missing link to external CC-2-PO, the section 2 peace-officer definition. Source: “any person referred to in paragraph (b), (c.1), (d), (d.1), (e) or (g) of the definition peace officer in section 2”."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-4-MILITARY-ANIMAL",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Definition classification matches 445.01(4)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures animal trained to aid a Canadian Forces member in carrying out duties."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Application limited to 445.01."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No additional definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-4-SERVICE-ANIMAL",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Definition classification matches 445.01(4)."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The Act supplies the definition."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The definition statement appends “English expressly says ‘in writing’ and French refers to a certificate” and a reserved-case note. Those are reviewer commentary, not definition text; the operative definition begins “service animal means an animal that is required by a person with a disability for assistance.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "States shared case and written-certificate wording, reserving its bilingual limit."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link is consistent with reference to person with disability."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does French certificate wording require the express written form stated in English?",
+          "readingA": "English says “certified, in writing”.",
+          "readingB": "French says “un certificat attestant” without an express written-form phrase.",
+          "whatTurnsOnIt": "Whether written certification is an independent requirement."
+        }
+      ],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-b-i",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-b-ii",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-c-DIRECT",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement appends “The separate owner-permission route is addressed in this paragraph,” a note about how this block splits rules rather than an operative proposition. The statutory route is administering “a poisonous or an injurious drug or substance.”"
+        },
+        "conditions": {
+          "status": "wrong",
+          "reason": "Omits the prohibited substance limit: “a poisonous or an injurious drug or substance.”"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-c-PERMISSION",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement appends “Cases turning on how the reasonable-excuse words extend to owner permission remain reserved,” which is reviewer commentary. The statutory text states the owner-permission limb as “being the owner of such an animal or a bird, wilfully permits” the substance to be administered."
+        },
+        "conditions": {
+          "status": "contestable",
+          "reason": "The condition imports lack of excuse into the owner limb; the provision places “wilfully, without reasonable excuse” before “administers” and then says “or, being the owner ... wilfully permits.”"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Whether “without reasonable excuse” extends to the owner-permission limb.",
+          "whereItLives": "Bilingual syntax of CC-445.1(1)(c).",
+          "fieldsLimited": [
+            "CC-445.1-1-c-PERMISSION.statement",
+            "CC-445.1-1-c-PERMISSION.conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does “without reasonable excuse” qualify the owner-permission limb of CC-445.1(1)(c)?",
+          "readingA": "Yes: qualifier precedes coordinated limbs “administers ... or, being the owner ... wilfully permits.”",
+          "readingB": "No: qualifier immediately modifies “administers”; the owner limb says “wilfully permits” without repeating it.",
+          "whatTurnsOnIt": "Whether that offence route requires absence of reasonable excuse."
+        }
+      ],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-d",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-e",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-2-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The liable actor is the offender: “Every one who commits an offence under subsection (1) is guilty of” an indictable offence, not the sentencing court."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-2-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The liable actor is the offender: “Every one who commits an offence under subsection (1) is guilty of” a summary offence, not the sentencing court."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The project’s Criminal Code convention uses definition for evidentiary presumptions; the operative effect is the source’s “in the absence of any evidence to the contrary, proof that” rule."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The project’s Criminal Code convention uses definition for evidentiary presumptions; the operative effect is the source’s “in the absence of any evidence to the contrary, proof that” rule."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2",
+      "fields": {
+        "kind": {
+          "status": "contestable",
+          "reason": "Two readings remain: prohibition because the chapeau says “every person commits an offence who”; applicationGate because “Subject to subsections (2.1) to (3.1)” qualifies all three encoded offence routes. The record represents both functions in one kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The provision identifies “every person” as the offender, not the court."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should subsection 445.2(2), whose chapeau both creates the offence and makes paragraphs (a)–(c) subject to exceptions, be kind prohibition or applicationGate?",
+          "readingA": "Prohibition: it expressly says every person commits an offence who does the listed conduct.",
+          "basisA": "“Subject to subsections (2.1) to (3.1), every person commits an offence who”",
+          "readingB": "ApplicationGate: the subsection chapeau qualifies all three paragraph-level prohibition rules by the listed exceptions.",
+          "basisB": "“Subject to subsections (2.1) to (3.1)”",
+          "whatTurnsOnIt": "Classification of the shared chapeau record."
+        }
+      ],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement appends “French uses ‘a la garde ou assure la surveillance’” and a reserved-case note. That is reviewer commentary, not the offence proposition; the French operative text says “a la garde ou assure la surveillance.”"
+        },
+        "conditions": {
+          "status": "contestable",
+          "reason": "The custody/control condition does not resolve French “assure la surveillance,” which may affect boundary cases."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Scope equivalence of English “controls” and French “assure la surveillance.”",
+          "whereItLives": "Bilingual meaning of CC-445.2(2)(a).",
+          "fieldsLimited": [
+            "CC-445.2-2-a.statement",
+            "CC-445.2-2-a.conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do “controls” and “assure la surveillance” share scope in CC-445.2(2)(a)?",
+          "readingA": "They correspond as alternatives in the bilingual provision.",
+          "readingB": "French surveillance may extend beyond English control.",
+          "whatTurnsOnIt": "Whether oversight cases fall within paragraph (2)(a)."
+        }
+      ],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2-c",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The actor matches the person or class described by the provision."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2.1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "This exception determines when offence paragraphs do not apply to the person engaging in the conduct; the court is not the person whose conduct the gate covers; the source frames the exception against the persons in the subsection (2) offence chapeau: “every person commits an offence who” and “paragraphs (2)(b) and (c) do not apply in respect of that cetacean”."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2.2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The exception benefits the person whose ownership/custody/control would otherwise fall under paragraph (2)(a); the court is not the exception beneficiary; the source frames the exception against the persons in the subsection (2) offence chapeau: “every person commits an offence who” and “Paragraph (2)(a) does not apply to the offspring of a cetacean”."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The text applies the exception to “a person who” meets its conditions; the court is not the person whose conduct is excepted."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The exception concerns “a person who” meets the listed circumstances, not the court."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The exception concerns “a person who” meets the listed circumstances, not the court."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement appends “Cases turning on whether the final injury-or-distress wording also attaches to the independent assistance or care purposes are reserved,” which is reviewer commentary. The operative exception is “for the purpose of providing it with assistance or care or to rehabilitate it following an injury or another state of distress.”"
+        },
+        "conditions": {
+          "status": "contestable",
+          "reason": "The condition makes injury/distress precede all purposes, while the English syntax may limit it to rehabilitation: “to rehabilitate it following an injury or another state of distress.”"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Whether “following an injury or another state of distress” modifies rehabilitation alone or every listed purpose.",
+          "whereItLives": "Syntax of CC-445.2(3)(b).",
+          "fieldsLimited": [
+            "CC-445.2-3-b.statement",
+            "CC-445.2-3-b.conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "What does the final injury/distress phrase modify in CC-445.2(3)(b)?",
+          "readingA": "Rehabilitation alone, as it immediately follows “to rehabilitate it.”",
+          "readingB": "Assistance, care and rehabilitation, as one trailing qualification on the coordinated purpose series.",
+          "whatTurnsOnIt": "Whether assistance/care without injury or distress qualifies."
+        }
+      ],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3-c",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The exception concerns “a person who” meets the listed circumstances, not the court."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The applicable provincial licence and issuing authority are not contained in the Criminal Code slice.",
+          "whereItLives": "The named province’s licensing law or designation under the Lieutenant Governor in Council; specific province/facts were not supplied.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3.1",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "The provision’s operative function matches the encoded kind."
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The text excepts “a person who is conducting scientific research,” not the court."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "The statement tracks the operative text without an identified material omission."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "The conditions track the operative limits and exceptions without an identified material omission."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No separate amount field is needed for this rule; any applicable amount is stated in prose or none applies."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No typed computation applies to this rule."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The edge set matches the override language, or the provision states no override."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "The definition links are appropriate to the terms relied on, or no link is needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The applicable provincial scientific-research licence and issuing authority are not contained in the Criminal Code slice.",
+          "whereItLives": "The named province’s licensing law or designation under the Lieutenant Governor in Council; specific province/facts were not supplied.",
+          "fieldsLimited": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-4",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: “commits an offence who.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“Every person” is the subject of the offence."
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement adds a “shared domestic” case and bilingual review notes (“English expressly describes” and “French locates”); these are not statutory conditions. The enacted English scope is “captive cetaceans are used, in Canada, for performance for entertainment purposes.”"
+        },
+        "conditions": {
+          "status": "contestable",
+          "reason": "“Shared domestic case” is not a statutory condition. EN allows a licence from “an authority in the province as may be specified by the Lieutenant Governor in Council”; encoded wording “authority in the province it specified” may misstate who specifies the authority."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount in subsection (4)."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation in subsection (4)."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "Exception edge is supported by “unless the performance is authorized under a licence”; target describes the offence excepted from."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person and cetacean links match the actors and defined term."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The provincial licence and any specified alternate authority’s designation are outside the Criminal Code text.",
+          "whereItLives": "The applicable provincial licensing instrument and Lieutenant Governor in Council designation; specific province/facts were not supplied.",
+          "fieldsLimited": [
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do the bilingual texts produce the same event and licensing scope?",
+          "readingA": "EN scope: captive cetaceans used in Canada for an entertainment performance.",
+          "basisA": "“captive cetaceans are used, in Canada, for performance for entertainment purposes”",
+          "readingB": "FR describes cetaceans presented in a show and locates conduct in Canada.",
+          "basisB": "“au Canada” and “des cétacés sont donnés en spectacle”",
+          "whatTurnsOnIt": "Accuracy of the event-scope and alternate-licence conditions."
+        }
+      ],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-5",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification: “punishable on summary conviction.”"
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The rule names the sentencing court, but the statutory liability is placed on the offender: “Every one who commits an offence under subsection (2) or (4) is guilty ... and liable to a fine.” Pattern 46: distinguish the person liable from the court imposing sentence."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Matches “under subsection (2) or (4)” and “fine not exceeding $200,000.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Conviction under subsection (2) or (4) matches “commits an offence under subsection (2) or (4).”"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "$200,000 maximum is stated in prose."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-1-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: “commits an offence who.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“Every one” applies to every person."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Matches “by wilful neglect causes damage or injury” while animals or birds are “being driven or conveyed.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Captures wilful neglect, harm, and driven/conveyed circumstance."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link matches actor."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-1-b-ABANDONMENT",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: “commits an offence.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Matches “the owner or the person having the custody or control.”"
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Matches “abandons it in distress” and the domestic or captive wild animal/bird scope."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Captures owner/custody/control, qualifying animal status, and abandonment in distress."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link matches actor."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-1-b-CARE",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: “commits an offence.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Matches “the owner or the person having the custody or control.”"
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement appends “English says ‘wilfully neglects or fails’ and French ‘volontairement néglige ou omet’” and reserves disputed cases. That is reviewer commentary, not the offence statement; the operative text states “wilfully neglects or fails to provide suitable and adequate food, water, shelter and care.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Tracks EN “wilfully neglects or fails” and FR “volontairement néglige ou omet”; disputed applications are reserved."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link matches actor."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-2-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification: “an indictable offence.”"
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The statutory liable party is the person committing the offence, not the sentencing court: “Every one who commits an offence under subsection (1) is guilty of (a) an indictable offence and liable to imprisonment.” Pattern 46."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Matches imprisonment “for a term of not more than two years.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Indictable conviction for subsection (1) offence matches the chapeau and paragraph (a)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-2-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification: “an offence punishable on summary conviction.”"
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The statutory subject is the offender, not the sentencing court: “Every one who commits an offence under subsection (1) is guilty of ... an offence punishable on summary conviction.” Pattern 46."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Correctly states summary classification; this paragraph sets no specific maximum."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Matches subsection (1) offence and paragraph (b) classification."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated in paragraph (b)."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Definition is the available kind for this evidentiary effect."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Court determines whether the stated proof condition is met."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Matches “proof that the damage or injury was caused by wilful neglect.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Captures paragraph (1)(a), failed reasonable care/supervision causing harm, and no contrary evidence; the contrary-evidence condition has a committed golden."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link matches person named."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447-1-ACTING",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: “commits an offence who.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Matches owner or occupier of premises."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures building, making, maintaining, or keeping the arena on premises owned or occupied by the person."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Tracks “builds, makes, maintains or keeps an arena” and owned/occupied premises."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link matches actor."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447-1-ALLOWING",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: “commits an offence.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Matches owner or occupier of premises."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures separate offence of allowing arena “to be built, made, maintained or kept” there."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Tracks “allows such an arena” on premises owned or occupied by the person."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link matches actor."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447-2-a",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification: “an indictable offence.”"
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The statute places liability on the offender, not the sentencing court: “Every one who commits an offence under subsection (1) is guilty of (a) an indictable offence and liable to imprisonment.” Pattern 46."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Matches imprisonment for “not more than five years.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Matches subsection (1) offence and paragraph (2)(a)."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447-2-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Penalty classification: “punishable on summary conviction.”"
+        },
+        "actor": {
+          "status": "wrong",
+          "reason": "The statute places liability on the offender, not the sentencing court: “Every one who commits an offence under subsection (1) is guilty of ... an offence punishable on summary conviction and liable to a fine ... or to imprisonment.” Pattern 46."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures $10,000 fine maximum, two-years-less-a-day imprisonment maximum, and either or both; EN says “or to both,” and FR states both penalties then “ou de l’une de ces peines.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Matches summary conviction of the subsection (1) offence."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "$10,000 maximum is accurately recorded."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-1-a-ORDER",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Power: “the court may ... make an order.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Matches “the court may.”"
+        },
+        "statement": {
+          "status": "wrong",
+          "reason": "The statement appends “The French residence words name an animal, while English expressly names an animal or bird” and a reserved-case note. This is reviewer commentary, not part of the court’s order power; the operative text says the court may make an order “prohibiting the accused from owning, having the custody or control of or residing in the same premises as an animal or a bird.”"
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Matches the four listed provisions: “under subsection 445(2), 445.1(2), 446(2) or 447(2).”"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No monetary amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link matches the accused."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the residence prohibition reach premises where only a bird is present?",
+          "readingA": "EN says animal or bird.",
+          "basisA": "“residing in the same premises as an animal or a bird”",
+          "readingB": "FR says animal only.",
+          "basisB": "“habiter un lieu où se trouve un animal”",
+          "whatTurnsOnIt": "Whether the court may prohibit residence at premises where only a bird is present."
+        }
+      ],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-1-a-MINIMUM",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Duty reflects mandatory minimum when the condition holds."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Court must set the order period to the statutory minimum."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Matches “for a minimum of five years” on second or subsequent offence."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Captures listed provisions and second/subsequent offence order; this has a committed golden."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "Five-year minimum stated in prose."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link is harmless and relevant to the accused."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-1-b",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Power: “the court may ... order.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "Matches the court empowered to order payment."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Captures AG application/own motion, caregiver payee, reasonable costs, and ready ascertainability."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Matches statutory conditions; cost condition has a committed golden."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No fixed amount; costs are individualized."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No formula stated."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "AG, person, and organization links match the named actors/payees."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-2",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Prohibition: “Every one who contravenes an order ... is guilty of an offence.”"
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "“Every one” applies to every person."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Matches contravention of an order under paragraph (1)(a) and summary conviction."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Captures order source and contravention trigger."
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "No override language."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "Person link matches actor."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-3",
+      "fields": {
+        "kind": {
+          "status": "ok",
+          "reason": "Application gate: “Sections 740 to 741.2 apply” to specified orders."
+        },
+        "actor": {
+          "status": "ok",
+          "reason": "The court applying the restitution provisions is the relevant norm-applying actor; subsection directs application of those provisions to the order."
+        },
+        "statement": {
+          "status": "ok",
+          "reason": "Accurately records ss. 740–741.2 with required modifications for orders under paragraph (1)(b)."
+        },
+        "conditions": {
+          "status": "ok",
+          "reason": "Matches “orders made under paragraph (1)(b).”"
+        },
+        "amounts": {
+          "status": "ok",
+          "reason": "No amount stated."
+        },
+        "formula": {
+          "status": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "status": "ok",
+          "reason": "The cross-reference applies outside-slice provisions; it does not state an override edge under the rule-shape convention."
+        },
+        "defLinks": {
+          "status": "ok",
+          "reason": "No definition link needed."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The operation of incorporated sections 740–741.2 was not re-adjudicated in this block review.",
+          "whereItLives": "Criminal Code ss.740–741.2 and declared restitution dependencies.",
+          "fieldsLimited": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [],
+      "notChecked": [
+        "French version",
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "runNotCheckedMenu": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "applicabilityGapCalls": [
+    {
+      "what": "Saved proceedings and case-specific savings or constitutional limits may change treatment of particular proceedings.",
+      "whereItLives": "Interpretation Act s.43 and case-specific record / constitutional determination, outside this block packet.",
+      "fieldsLimited": [
+        "statement",
+        "conditions"
+      ]
+    },
+    {
+      "what": "Provisions incorporated outside the closure (including sentencing/restitution interfaces) were not independently re-adjudicated beyond the named dependencies.",
+      "whereItLives": "Criminal Code ss.2, 718.3–718.4, 740–741.2, and 787; declared block dependencies.",
+      "fieldsLimited": [
+        "defLinks",
+        "conditions"
+      ]
+    }
+  ],
+  "aggregate": {
+    "totalRules": 55,
+    "totalFields": 440,
+    "fieldStatusCounts": {
+      "ok": 402,
+      "wrong": 32,
+      "missing": 1,
+      "contestable": 5
+    },
+    "defectsByFieldAndClass": {
+      "actor.wrong": 20,
+      "conditions.contestable": 4,
+      "conditions.wrong": 1,
+      "defLinks.missing": 1,
+      "kind.contestable": 1,
+      "statement.wrong": 11
+    },
+    "nonOkFields": 38,
+    "escalations": 8,
+    "ruleGapCalls": 7
+  },
+  "goldenCasesByRule": {
+    "CC-445.01-4-SERVICE-ANIMAL": "golden_service_animal_definition",
+    "CC-445.01-3": "golden_consecutive_service",
+    "CC-445.2-2-a": "golden_captivity_offence",
+    "CC-445.2-3.1": "golden_research_exception",
+    "CC-447.1-1-b": "golden_restitution_power and golden_caregiver_costs",
+    "CC-447.1-2": "golden_prohibition_breach",
+    "CC-445.01-1-LAW-ENFORCEMENT": "golden_police_assistance",
+    "CC-445.01-1-MILITARY": "golden_military_assistance",
+    "CC-445.1-3": "golden_offence_445_1_proof_rebuttable",
+    "CC-446-3": "golden_neglect_proof_rebuttable",
+    "CC-445.2-2.1": "golden_gestation_commencement",
+    "CC-447.1-1-a-MINIMUM": "golden_minimum_order"
+  }
+}
