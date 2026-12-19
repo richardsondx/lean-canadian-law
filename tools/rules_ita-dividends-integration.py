@@ -2369,9 +2369,6 @@ DATA += [
             "notice of assessment for the year has been sent",
             "corporation made a written application for the dividend refund within the period in which the Minister would be allowed (i) under subsection 152(4) (read without paragraph 152(4)(a)) to assess Part I tax for the year, or (ii) under subsection 152(4.31) to assess Part IV tax for the year where the Minister has assessed Part IV tax under subsection 152(4.31)",
         ],
-        overrides=[
-            ov("exception", "152(4)", "if that subsection were read without reference to paragraph 152(4)(a)", "counterfactual reading s. 152(4) without para (a) to include all non-para-(a) assessment periods"),
-        ],
         defLinks=["DIV-248-MINISTER", "DIV-248-ASSESSMENT", "DIV-248-CORPORATION"],
     ),
     rule(

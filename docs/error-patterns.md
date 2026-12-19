@@ -677,6 +677,21 @@ subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
 
+### 37. A borrowed assessment period encoded as an exception override
+
+A provision uses the period in which an authority could assess under a
+cross-referenced provision, sometimes under a stated counterfactual reading,
+only to set a separate application deadline. Recording that reference as an
+`exception` override falsely suggests that the assessment provision or its
+assessment authority is displaced. Instance: Income Tax Act s. 129(1)(b)
+(`DIV-129-1B`, Finding #526), which measures the written dividend-refund
+application period by the time the Minister would be allowed under s. 152(4)
+if read without para. 152(4)(a); the paragraph does not alter s. 152(4).
+Check: for a cross-reference that supplies a borrowed period or meaning,
+identify what legal operation the provision actually changes. Add an override
+edge only where the text displaces or modifies the target rule; otherwise
+preserve the reference in the statement and conditions without an override.
+
 ### 36. An application gate omits its edge to the gated rule
 
 An `applicationGate` states that another encoded provision applies under
@@ -714,7 +729,7 @@ operator from labels or prose such as “total of”.
 
 ## Rules layer patterns (from confirmed findings)
 
-### 38. A defined expenditure class used without its statutory qualifier
+### 39. A defined expenditure class used without its statutory qualifier
 
 A defined category in a reduction was summarized without the narrower
 qualifier attached to that category in the operative provision, making
@@ -729,7 +744,7 @@ operative statutory description, including modifiers and temporal and
 purpose limits, against the official Justice Laws XML; for s. 37(1)(e)
 verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
-### 39. Multiple statutory norms and actors collapsed into one rule
+### 40. Multiple statutory norms and actors collapsed into one rule
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
@@ -749,7 +764,7 @@ clause, actor, and modality in both official languages, then verifies
 that each distinct norm is represented by a separate rule with one
 operative statement and the proper actor under `docs/rule-shape.md`.
 
-### 40. Bilingual property referents silently conflated across parallel limbs
+### 41. Bilingual property referents silently conflated across parallel limbs
 
 A rule compresses parallel English and French limbs into one paraphrase without
 recording a difference in their property referents. Instance: Income Tax Act
@@ -761,7 +776,7 @@ no complete mechanical form. For parallel bilingual limbs, compare the
 referents and antecedents in both official texts, and record textual
 divergences explicitly without resolving legal effect unless the context
 supports that conclusion.
-### 44. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
+### 45. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
 
 An `applicationGate` rule — whose entire normative function is
 restricting when another rule applies to the satisfaction of statutory
@@ -794,7 +809,7 @@ statutory prerequisite, standard of review, and counterfactual test
 from both English and French XML and carries `subjectTo` on its gate
 edge.
 
-### 45. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
+### 46. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
 
 A conditional rule (`prohibition`, `applicationGate`, or conditional
 `definition`/deeming) carries `conditions = []` and narrates or
