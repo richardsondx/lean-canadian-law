@@ -126,7 +126,7 @@ Instance: 1,232 of the first publication's divergence rows were
 this pattern. Check: tagging gaps are filed separately
 (results/tagging-gaps.csv) and never counted as divergences.
 
-### 41. Second-direction exception override edges omitted in a paired carryforward/carryback rule
+### 42. Second-direction exception override edges omitted in a paired carryforward/carryback rule
 
 A single prohibition rule encoding paired directional paragraphs —
 carryforward restrictions in the first paragraph and carryback
@@ -430,7 +430,7 @@ branch (resident vs. non-resident, spouse vs. dependant, earlier vs.
 later paragraph) individually against both official texts for
 repeated parenthetical carve-outs (`"other than..."` / `"sauf..."`).
 
-### 43. Enumerated-paragraph conditional deeming rules leaving `conditions` empty after a chapeau `quote`
+### 44. Enumerated-paragraph conditional deeming rules leaving `conditions` empty after a chapeau `quote`
 
 A rule classified as `kind = definition` carrying a statutory deeming
 (`overrides` containing a `deeming` edge) quotes only the opening
@@ -580,7 +580,30 @@ time limits, and carve-outs against its structured `conditions` field
 in the official English and French texts, even when the statement or
 an override also describes some of them.
 
-### 42. Conditional definition or deeming rules leaving `conditions` empty
+### 33. Proportional "to the extent that" limit omitted from an exclusion
+
+An exclusion or rule omits the statutory extent qualifier `"to the
+extent that"` (`"dans la mesure où"` / `"jusqu’à concurrence de"`),
+converting a pro tanto apportionment into an all-or-nothing bar on the
+entire expenditure or amount. Instance: Income Tax Act s. 127(9)
+`"qualified expenditure"` (`ITA-127-9-QE` in `ita-sred`, Finding #375,
+fixed in PR #385), where paragraph `(f)` excludes an expenditure only
+`"to the extent that it is performed by another person or partnership at
+a time when the taxpayer and the person or partnership to which the
+expenditure is paid or payable do not deal with each other at arm’s
+length"` (`"dans la mesure où ces activités sont exercées par une autre
+personne ou société de personnes à un moment où le contribuable et la
+personne ou la société de personnes à qui la dépense est payée ou
+payable ont entre eux un lien de dépendance"`), while `statement` and
+`conditions` omitted `"to the extent that"` (even as paragraph `(h)` in
+the same rule kept `"to the extent of"`). Check: no complete mechanical
+form; phrase-level accounting (`docs/lawyer-agent.md` step 4) and
+`docs/rule-shape.md` require every extent limit in the official English
+and French texts to be recorded explicitly in both `statement` and
+`conditions`.
+
+### 34. A time-indexed proportional deeming flattened into an aggregate statement
+### 43. Conditional definition or deeming rules leaving `conditions` empty
 
 A rule classified as `kind = definition` (including statutory deeming
 or fictional-computation rules) leaves `conditions` empty (`[]`) even
@@ -612,8 +635,6 @@ verify that every statutory prerequisite, temporal bound, actor
 disjunction, purpose test, and scope limit is explicitly recorded in
 `conditions`.
 
-### 33. A time-indexed proportional deeming flattened into an aggregate statement
-
 A rule paraphrases a statutory look-through or attribution deeming as a
 general proportional relationship, dropping the time at which the deemed
 ownership is measured, the statutory quantity being apportioned, or the
@@ -637,7 +658,7 @@ verify that phrases such as “at any time,” “at that time,” and “the pe
 that includes that time” retain the same temporal anchor throughout the
 calculation.
 
-### 34. A numeric eligibility threshold omitted from a typed rule's amounts
+### 35. A numeric eligibility threshold omitted from a typed rule's amounts
 
 A typed rule preserves the calculation operator but omits a numeric
 threshold that limits when the calculation applies, so the recorded rule
@@ -652,7 +673,7 @@ mechanical form. In a typed rule, the second reading checks numeric
 eligibility thresholds in the official text against `amounts` even when
 the same number is absent from the formula operands and the comparator
 matches.
-### 35. A closing carve-out omitted inside a "read-as" replacement provision
+### 36. A closing carve-out omitted inside a "read-as" replacement provision
 
 A provision that directs another provision to be "read as" or replaced
 for a special case (`"shall be read as"` / `"est remplacé par ce qui
@@ -677,7 +698,7 @@ subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
 
-### 36. An application gate omits its edge to the gated rule
+### 37. An application gate omits its edge to the gated rule
 
 An `applicationGate` states that another encoded provision applies under
 specified circumstances but carries no override edge to that provision,
@@ -692,7 +713,7 @@ declared by a gate. Check: no complete mechanical form. For each
 applying in the operative English and French text and verifies that each
 encoded target has the corresponding override edge on the gate, quoting the
 operative words.
-### 37. An enacted disjunction between nested alternatives encoded as a sum
+### 38. An enacted disjunction between nested alternatives encoded as a sum
 
 When a statutory amount is stated as “equal to (iii) ... or (iv) ...” (or
 the French equivalent “égal : (iii) soit ... (iv) soit ...”), an encoding
@@ -714,7 +735,7 @@ operator from labels or prose such as “total of”.
 
 ## Rules layer patterns (from confirmed findings)
 
-### 38. A defined expenditure class used without its statutory qualifier
+### 39. A defined expenditure class used without its statutory qualifier
 
 A defined category in a reduction was summarized without the narrower
 qualifier attached to that category in the operative provision, making
@@ -729,7 +750,7 @@ operative statutory description, including modifiers and temporal and
 purpose limits, against the official Justice Laws XML; for s. 37(1)(e)
 verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
-### 39. Multiple statutory norms and actors collapsed into one rule
+### 40. Multiple statutory norms and actors collapsed into one rule
 
 A provision's separate operative clauses are encoded as one rule
 with a combined actor or statement, merging distinct legal effects
@@ -749,7 +770,7 @@ clause, actor, and modality in both official languages, then verifies
 that each distinct norm is represented by a separate rule with one
 operative statement and the proper actor under `docs/rule-shape.md`.
 
-### 40. Bilingual property referents silently conflated across parallel limbs
+### 41. Bilingual property referents silently conflated across parallel limbs
 
 A rule compresses parallel English and French limbs into one paraphrase without
 recording a difference in their property referents. Instance: Income Tax Act
@@ -761,7 +782,7 @@ no complete mechanical form. For parallel bilingual limbs, compare the
 referents and antecedents in both official texts, and record textual
 divergences explicitly without resolving legal effect unless the context
 supports that conclusion.
-### 44. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
+### 45. Application-gate rules leaving `conditions` empty and encoding their gate edge as `exception`
 
 An `applicationGate` rule — whose entire normative function is
 restricting when another rule applies to the satisfaction of statutory
@@ -794,7 +815,7 @@ statutory prerequisite, standard of review, and counterfactual test
 from both English and French XML and carries `subjectTo` on its gate
 edge.
 
-### 45. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
+### 46. Conditional rules leaving `conditions` empty while compressing prerequisites in `statement`
 
 A conditional rule (`prohibition`, `applicationGate`, or conditional
 `definition`/deeming) carries `conditions = []` and narrates or
