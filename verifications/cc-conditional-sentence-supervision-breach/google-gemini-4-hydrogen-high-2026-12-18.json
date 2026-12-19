@@ -1,0 +1,1062 @@
+{
+  "run": {
+    "role": "cross-family judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini 4 Hydrogen High runner + Gemini Pro Orchestrator Neon isolated statutory advisor)",
+    "date": "2026-12-18",
+    "block": "cc-conditional-sentence-supervision-breach",
+    "claimIssue": 1466,
+    "statementHash": "stmt-eaea42af",
+    "childBriefStatementHash": "stmt-8893b06e",
+    "drafterFamily": "OpenAI Codex GPT-6 family, as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518, FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, EN/FR lims:pit-date 2026-07-18, lims:current-date 2026-07-21; s. 742.6 inforce-start-date 2008-05-29 (except 742.6(1)(e) 2019-12-18 per 2019, c. 25, s. 304; 742.6(1)(f) and 742.6(1.1) 2023-01-14 per 2022, c. 17, s. 49; 742.6(6)-(7) repealed 2008, c. 18, s. 41); s. 742.7 inforce-start-date 2004-04-22 (2004, c. 12, s. 16(E))",
+    "applicableInterval": "[2023-01-14, open) for full current consolidated ss. 742.6–742.7 at pit-date 2026-07-18 (with pre-2023-01-14 versions governing 742.6(1)(f)/(1.1) prior to S.C. 2022, c. 17, s. 49 and pre-2019-12-18 version governing 742.6(1)(e) prior to S.C. 2019, c. 25, s. 304; 0 Schedule NifProvs entries for ss. 742.6–742.7)",
+    "packetPath": "results/cc-conditional-sentence-supervision-breach-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+    "scope": "All 41 rules (328 rule-fields: 41 x 8) in results/cc-conditional-sentence-supervision-breach-rules.json across C-46 Part XXIII ss. 742.6 and 742.7, judged field-by-field in EN and FR, with hard statutory/rule-shape calls independently reviewed by an isolated Gemini Pro Orchestrator Neon statutory advisor subagent."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV)",
+    "blockChecker": "PASSED (C-46 cc-conditional-sentence-supervision-breach: 41 rules {'applicationGate': 11, 'definition': 7, 'duty': 9, 'permission': 1, 'power': 12, 'prohibition': 1}; 13 edges with 3 internal; 29 definition links; 59 prose conditions; one typed arithmetic expression; five Lean golden checks; all bilingual designation, threshold, commencement, repeal, quote, override-words and scope checks pass)",
+    "leanSliceAndProperties": "PASSED (lake env lean CaLaw/Rules/CcConditionalSentenceSupervisionBreach.lean and CaLaw/Rules/CcConditionalSentenceSupervisionBreachProperties.lean both exited 0; 0 sorry, 0 native_decide in CaLaw/)",
+    "accounting": "EN: 41 rules, 3 unaccounted T1 items (CC-742.6-17 and CC-742.6-17-c 'subject to conditions'; CC-742.7-1 'subject to a conditional sentence order') — all 3 confirmed status-phrase false positives as documented in docs/rules-blocks.json (FR accounting: 41 rules, 0 unaccounted items).",
+    "comparators": "PASSED (comparator accounting: 1 formula rules, 0 unaccounted items)",
+    "boundarySuite": "2 boundary theorems generated over 1 formula rule (CC-742.6-15) via tools/boundary.py; discrimination report lists no flipped comparators (only add and rate nodes)."
+  },
+  "totals": {
+    "rulesJudged": 41,
+    "rulesTotal": 41,
+    "fieldsJudged": 328,
+    "ok": 294,
+    "wrong": 13,
+    "missing": 4,
+    "contestable": 17,
+    "nonOkTotal": 34,
+    "byField": {
+      "kind": { "ok": 39, "wrong": 2, "missing": 0, "contestable": 0 },
+      "actor": { "ok": 39, "wrong": 2, "missing": 0, "contestable": 0 },
+      "statement": { "ok": 36, "wrong": 0, "missing": 0, "contestable": 5 },
+      "conditions": { "ok": 28, "wrong": 8, "missing": 1, "contestable": 4 },
+      "amounts": { "ok": 41, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 41, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 34, "wrong": 0, "missing": 0, "contestable": 7 },
+      "defLinks": { "ok": 36, "wrong": 1, "missing": 3, "contestable": 1 }
+    }
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "Unencoded Criminal Code general and Part XVI definitions used in ss. 742.6–742.7: s. 2 ('offender'/'contrevenant' vs Part XXIII 'délinquant', 'justice'/'juge de paix', 'superior court of criminal jurisdiction', 'court of criminal jurisdiction', 'prison') and s. 493 ('accused'/'prévenu', 'judge', 'warrant').",
+      "whereItLives": "C-46.xml Body ss. 2 and 493 (outside this block and its four dependency slices).",
+      "ruleFieldsLimited": [
+        "CC-742.6-1-a.defLinks",
+        "CC-742.6-1-e-RELEASE.defLinks",
+        "CC-742.6-1-f.defLinks",
+        "CC-742.6-3.3.defLinks",
+        "CC-742.6-9-c-i.statement",
+        "CC-742.6-9-d.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "External referenced Criminal Code and federal statutes governing breach procedure and custody: Parts XVI and XVIII, ss. 487.1, 495(2), 515(6), 742.4, 743.1; Prisons and Reformatories Act (P-20) s. 6; Corrections and Conditional Release Act (C-44.6) ss. 99, 127, 128, 139.",
+      "whereItLives": "C-46.xml ss. 487.1, 495, 515, 742.4, 743.1, Parts XVI/XVIII; P-20.xml s. 6; C-44.6.xml ss. 99, 127, 128, 139.",
+      "ruleFieldsLimited": [
+        "CC-742.6-1-a.statement",
+        "CC-742.6-1-b.overrides",
+        "CC-742.6-1.1.statement",
+        "CC-742.6-2.statement",
+        "CC-742.6-11.statement",
+        "CC-742.6-12.statement",
+        "CC-742.6-13.overrides",
+        "CC-742.7-3.conditions"
+      ]
+    },
+    {
+      "whatIsMissing": "Amending-Act transitional provisions and prior point-in-time statutory wording not contained in C-46.xml Body/RelatedProvisions: S.C. 2022, c. 17, ss. 76–78 (cited in CC-742.6-1.1), pre-2023-01-14 s. 742.6(1)(f), and pre-2019-12-18 s. 742.6(1)(e) under S.C. 2019, c. 25, s. 304.",
+      "whereItLives": "S.C. 2022, c. 17, ss. 49, 76–78; S.C. 2019, c. 25, s. 304; prior Justice Canada consolidations.",
+      "ruleFieldsLimited": [
+        "CC-742.6-1-e-RELEASE.conditions",
+        "CC-742.6-1-e-APPEARANCE.conditions",
+        "CC-742.6-1-f.statement",
+        "CC-742.6-1-f.conditions",
+        "CC-742.6-1.1.statement",
+        "CC-742.6-1.1.conditions"
+      ]
+    },
+    {
+      "whatIsMissing": "Calendar-boundary, day-counting, and fractional-day rounding rules for the 30-day hearing deadline (s. 742.6(3)) and the s. 742.6(15)(b) half-credit calculation.",
+      "whereItLives": "Interpretation Act (I-21) ss. 26–28, 35; Criminal Code s. 2 ('day') and sentence-calculation jurisprudence.",
+      "ruleFieldsLimited": [
+        "CC-742.6-3.amounts",
+        "CC-742.6-15.formula",
+        "CC-742.6-15.statement"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-742.6-1-a",
+      "question": "Contrary-intention definition check (Step 6): Should CC-742.6-1-a link Part XXIII CC-716-ACCUSED ('accused includes a defendant' / 'accusé S’entend notamment d’un défendeur') when s. 742.6(1)(a) refers to 'compelling the appearance of an accused before a justice' under Parts XVI and XVIII ('la comparution forcée d’un prévenu devant un juge de paix')?",
+      "readingA": "Retain CC-716-ACCUSED because s. 742.6 sits in Part XXIII where s. 716 declares 'In this Part' ('Dans la présente partie') and the English text uses 'accused'.",
+      "readingB": "Remove CC-716-ACCUSED (Error Pattern 19) and mark Part XVI s. 493 ('prévenu') as an external definition gap because FR uses 'prévenu' rather than 'accusé' and Parts XVI/XVIII govern indictable/compelling-appearance procedure for an 'offender' already convicted, not a Part XXIII 'defendant'.",
+      "whatTurnsOnIt": "Accuracy of defLinks under Step 6 contrary-intention and bilingual terminology matching."
+    },
+    {
+      "rule": "CC-742.6-9",
+      "question": "Should CC-742.6-9 (encoded as kind 'applicationGate' with overrides: []) carry subjectTo edges to the encoded disposition rules 742.6(9)(a)–(d), or remain an edge-free chapeau rule?",
+      "readingA": "Under Error Patterns 36 and 101 and docs/rule-shape.md, an applicationGate whose gated provisions (742.6(9)(a)–(d)) are encoded in the slice should carry subjectTo edges targeting '742.6(9)(a)', '742.6(9)(b)', '742.6(9)(c)', and '742.6(9)(d)' (or be reclassified as a chapeau power/summary).",
+      "readingB": "Keep overrides: [] because s. 742.6(9) is the parent subsection chapeau rather than a cross-reference stating 'Paragraphs (a)–(d) apply', and each child rule already duplicates the s. 742.6(9) proof condition.",
+      "whatTurnsOnIt": "Graph connectivity of the slice's central breach-disposition gate under Patterns 36/101."
+    },
+    {
+      "rule": "CC-742.6-1-f / CC-742.6-1.1 / CC-742.6-1-e-*",
+      "question": "Under Error Pattern 106, should amending-Act commencement dates (2019-12-18; 2023-01-14) and external transitional clauses (S.C. 2022, c. 17, ss. 76–78) be encoded uniformly in conditions across all amended rules in the slice?",
+      "readingA": "Encode commencement/transitional conditions uniformly in conditions for CC-742.6-1-f (enacted alongside 742.6(1.1) by S.C. 2022, c. 17, s. 49 on 2023-01-14) and verify S.C. 2022, c. 17, ss. 76–78 in an official source outside C-46.xml.",
+      "readingB": "Keep the current-law rule text unencumbered by external amending-Act transitional clauses in conditions, recording temporal scope only in statement/run applicability metadata.",
+      "whatTurnsOnIt": "Intra-slice consistency between CC-742.6-1-f and CC-742.6-1.1 and compliance with Pattern 106 and packet-only authority."
+    },
+    {
+      "rule": "CC-742.6-2",
+      "question": "Should applicationGate rule CC-742.6-2 ('For the purpose of the application of section 515, ... shall be governed by subsection 515(6)') carry an external subjectTo edge (targetEncoded = false) to '515(6)' / '515' and state the s. 515 scope in conditions?",
+      "readingA": "Add an external subjectTo edge targeting '515(6)' (consistent with external exception edges on CC-742.6-1-b and CC-742.6-13) and add 'For the purpose of the application of section 515' to conditions.",
+      "readingB": "Leave overrides: [] for affirmative external application directives (like CC-742.6-1-a and CC-742.6-1.1) and treat 'governed by subsection 515(6)' as sufficiently stated in statement.",
+      "whatTurnsOnIt": "Consistency of external gate edges across the slice's applicationGate rules."
+    },
+    {
+      "rule": "CC-742.6-3.2 / CC-742.7-2",
+      "question": "Should in-provision 'without' / 'unless' carve-outs be represented solely in conditions (overrides: []) or as self-referential prose exception edges (or, for s. 742.6(3.2), as an exception edge targeting encoded s. 742.6(3.1))?",
+      "readingA": "In-provision carve-outs ('unless the court considers that it would not be in the interests of justice' in 742.7(2); 'without' consent in 742.6(3.2)) belong in conditions per docs/rule-shape.md; and 742.6(3.2) either has overrides: [] or targets encoded 742.6(3.1) (especially given FR 'on ne peut procéder devant le tribunal de ce lieu').",
+      "readingB": "Keep prose exception edges on CC-742.6-3.2 and CC-742.7-2 to satisfy Layer 1 T1 accounting triggers ('unless').",
+      "whatTurnsOnIt": "Correct edge semantics and avoiding self-referential prose edges in overrides."
+    },
+    {
+      "rule": "CC-742.6-12",
+      "question": "Should CC-742.6-12's 'unless section 742.7 applies' ('sauf application de l’article 742.7') edge be encoded as subjectTo targeting encoded '742.7(1)' rather than exception targeting unencoded whole-section '742.7'?",
+      "readingA": "Because s. 742.7(1) is encoded in this slice and governs suspension during imprisonment for another offence, link subjectTo -> '742.7(1)' (Patterns 52 and 75) so the graph connects internally.",
+      "readingB": "Retain exception -> '742.7' (targetEncoded = false) because the statute literally cites whole section '742.7' and the edge note already explains the mapping to s. 742.7(1).",
+      "whatTurnsOnIt": "Internal graph connectivity between s. 742.6(12) and s. 742.7(1) and priority direction under Pattern 75."
+    }
+  ],
+  "guidanceNotes": [
+    {
+      "rule": "CC-742.6-1-f / CC-742.6-1.1",
+      "field": "statement / conditions",
+      "note": "Both rules describe prior s. 742.6(1)(f) wording and S.C. 2022, c. 17, ss. 76–78 transitional provisions that do not appear in C-46.xml Body or RelatedProvisions; verified from C-46.xml only as HistoricalNote '2022, c. 17, s. 49' and lims:inforce-start-date='2023-01-14'."
+    },
+    {
+      "rule": "CC-742.6-3.2",
+      "field": "statement",
+      "note": "Properly flags the bilingual divergence between EN ('or' between (a)/(b); 'instituted in that place') and FR (no explicit 'ou' between a)/b); 'procéder devant le tribunal de ce lieu')."
+    },
+    {
+      "rule": "CC-742.6-4",
+      "field": "statement",
+      "note": "Properly notes FR 'est établi sur le fondement du rapport écrit' versus EN 'must be supported by a written report', reserving the s. 742.6(9) proof standard."
+    },
+    {
+      "rule": "CC-742.6-5",
+      "field": "statement",
+      "note": "Notes EN 'the offender' / 'if' vs FR 'la partie adverse' / 'n’est recevable en preuve que si' and 'préavis de son intention de produire', though omits FR 'dans un délai raisonnable avant l’audience'."
+    },
+    {
+      "rule": "CC-742.6-11",
+      "field": "statement",
+      "note": "Properly notes FR 'prétendu manquement subséquent' (subsequent alleged breach) versus EN 'subsequent breach'."
+    },
+    {
+      "rule": "CC-742.7-3",
+      "field": "statement",
+      "note": "Properly notes FR directly joins the two periods in the deeming clause ('La période de détention visée au paragraphe (2) et toute autre période d’emprisonnement sont réputées...') without repeating the 'If an offender is serving both' conditional clause."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "perRule": {
+    "CC-742.6-1-a": {
+      "rule": "CC-742.6-1-a",
+      "provision": "742.6(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Applies Parts XVI and XVIII appearance-compulsion provisions to s. 742.6 proceedings ('the provisions of Parts XVI and XVIII with respect to compelling the appearance of an accused before a justice apply' / 's’appliquent'), fitting 'applicationGate'." },
+        "actor": { "verdict": "ok", "reason": "Neutral procedural actor ('the authority applying the conditional sentence breach procedure') matches the passive statutory instruction." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures Parts XVI/XVIII application with necessary modifications, the offence-to-breach deeming, and paragraph (c)'s commencement exception." },
+        "conditions": { "verdict": "ok", "reason": "Captures the s. 742.6(1) chapeau scope 'For the purpose of proceedings under this section' ('En ce qui touche les procédures visées au présent article')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts or deadlines appear in s. 742.6(1)(a)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(a)." },
+        "overrides": { "verdict": "ok", "reason": "Carries the deeming edge ('shall be read as a reference to breaching a condition of a conditional sentence order' / 'valant mention d’un manquement aux conditions d’une ordonnance de sursis') with targetEncoded=false." },
+        "defLinks": { "verdict": "contestable", "reason": "Links 'CC-716-ACCUSED' (Part XXIII s. 716: 'accused includes a defendant' / 'accusé S’entend notamment d’un défendeur'), whereas s. 742.6(1)(a) refers to 'compelling the appearance of an accused before a justice' under Parts XVI and XVIII and the French text uses 'la comparution forcée d’un prévenu devant un juge de paix' (matching Part XVI s. 493 'prévenu', not s. 716 'accusé'; Step 6 contrary-intention escalation)." }
+      },
+      "bilingualPass": "versions agree in effect; French uses 'prévenu' (s. 493) rather than Part XXIII 'accusé' (s. 716) and plural 'aux conditions' vs EN singular 'a condition'",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-742.6-1-a link CC-716-ACCUSED ('accusé') given FR 'd’un prévenu' and the reference to Parts XVI and XVIII?",
+          "readingA": "Retain CC-716-ACCUSED under s. 716 ('In this Part' + EN 'accused').",
+          "readingB": "Remove CC-716-ACCUSED (Error Pattern 19) and treat s. 493 'accused'/'prévenu' as an external definition gap.",
+          "whatTurnsOnIt": "Definition-link accuracy under Step 6 contrary-intention review."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-b": {
+      "rule": "CC-742.6-1-b",
+      "provision": "742.6(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Imports indictable arrest powers with necessary modifications while excluding s. 495(2) ('the powers of arrest for breach of a condition are those that apply to an indictable offence... and subsection 495(2) does not apply'), fitting 'applicationGate'." },
+        "actor": { "verdict": "ok", "reason": "'the authority exercising breach arrest powers' accurately represents who applies the arrest powers." },
+        "statement": { "verdict": "ok", "reason": "Accurately states both the indictable arrest-power incorporation with necessary modifications and the exclusion of s. 495(2)." },
+        "conditions": { "verdict": "ok", "reason": "Captures the alleged CSO-condition breach context (incorporating FR 'en cas de manquement à une condition d’une ordonnance de sursis')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(b)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(b)." },
+        "overrides": { "verdict": "ok", "reason": "Carries the external exception edge targeting '495(2)' ('subsection 495(2) does not apply' / 'le paragraphe 495(2) étant inapplicable')." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition term is used in s. 742.6(1)(b)." }
+      },
+      "bilingualPass": "versions agree (French expressly includes 'd’une ordonnance de sursis', implied from context in English)",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-c": {
+      "rule": "CC-742.6-1-c",
+      "provision": "742.6(1)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes how s. 742.6 proceedings commence notwithstanding paragraph (a) ('despite paragraph (a), if an allegation of breach of condition is made, the proceeding is commenced by'), fitting 'applicationGate'." },
+        "actor": { "verdict": "ok", "reason": "'the authority applying the conditional sentence breach procedure' fits the commencement-mode rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately summarizes the override of paragraph (a) and the three commencement triggers in (i)–(iii)." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the allegation trigger and the disjunction of subparagraphs (i) to (iii)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(c)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(c)." },
+        "overrides": { "verdict": "ok", "reason": "Carries internal 'notwithstanding' edge to '742.6(1)(a)' ('despite paragraph (a)' / 'malgré l’alinéa a)'), targetEncoded=true." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition term is used; 'offender' (s. 2) is an unencoded closure gap." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-c-i": {
+      "rule": "CC-742.6-1-c-i",
+      "provision": "742.6(1)(c)(i)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Encodes the first disjunctive commencement branch of 'applicationGate' parent 742.6(1)(c)." },
+        "actor": { "verdict": "ok", "reason": "Matches parent CC-742.6-1-c actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states warrant issuance for the alleged breach commences the proceeding." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the alleged breach and issuance of the arrest warrant." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(c)(i)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(c)(i)." },
+        "overrides": { "verdict": "ok", "reason": "Parent CC-742.6-1-c already holds the 'despite paragraph (a)' edge." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition term is used in s. 742.6(1)(c)(i)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-c-ii": {
+      "rule": "CC-742.6-1-c-ii",
+      "provision": "742.6(1)(c)(ii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Encodes the second disjunctive commencement branch of 'applicationGate' parent 742.6(1)(c)." },
+        "actor": { "verdict": "ok", "reason": "Matches parent CC-742.6-1-c actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states arrest without warrant for the alleged breach commences the proceeding." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the alleged breach and warrantless arrest." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(c)(ii)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(c)(ii)." },
+        "overrides": { "verdict": "ok", "reason": "Parent CC-742.6-1-c carries the 'despite paragraph (a)' edge." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition term is used in s. 742.6(1)(c)(ii)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-c-iii": {
+      "rule": "CC-742.6-1-c-iii",
+      "provision": "742.6(1)(c)(iii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Encodes the third disjunctive commencement branch of 'applicationGate' parent 742.6(1)(c)." },
+        "actor": { "verdict": "ok", "reason": "Matches parent CC-742.6-1-c actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states compelling appearance under paragraph (d) commences the proceeding." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the alleged breach and compelling appearance under paragraph (d)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(c)(iii)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(c)(iii)." },
+        "overrides": { "verdict": "ok", "reason": "'in accordance with paragraph (d)' ('au titre de l’alinéa d)') is a cross-reference, not an override." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition term is used in s. 742.6(1)(c)(iii)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-d": {
+      "rule": "CC-742.6-1-d",
+      "provision": "742.6(1)(d)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive compulsion authority ('the offender’s appearance may be compelled' / 'sa comparution peut être obtenue') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "'the authority who can compel appearance under the adapted provisions' properly reflects the passive 'may be compelled'." },
+        "statement": { "verdict": "contestable", "reason": "Omits the governing 742.6(1) chapeau scope 'For the purpose of proceedings under this section' ('En ce qui touche les procédures visées au présent article') and any explicit mention of a conditional sentence order or alleged breach (Error Patterns 28 and 65), mentioning only 'the provisions identified by paragraph (a)'." },
+        "conditions": { "verdict": "wrong", "reason": "Carries only 'The offender is already detained or before a court.' and omits the shared subsection (1) chapeau prerequisite 'For the purpose of proceedings under this section' ('En ce qui touche les procédures visées au présent article'), leaving the rule standalone as a general appearance-compulsion power for any offender (Error Patterns 28 and 65)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(d)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(d)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(1)(d)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT' matching 'before a court' ('devant le tribunal')." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-e-RELEASE": {
+      "rule": "CC-742.6-1-e-RELEASE",
+      "provision": "742.6(1)(e)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary release authority ('may release the offender' / 'peut le mettre en liberté') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "Exactly names 'the arresting peace officer, a judge or a justice' ('l’agent de la paix qui a procédé à l’arrestation, un juge ou un juge de paix')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the release power, notes s. 742.6(2)'s role for detained offenders, and records the 2019-12-18 inforce-start-date." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'if an offender is arrested for the alleged breach' ('si le délinquant a été arrêté pour le prétendu manquement'); note that 2019-12-18 commencement is noted in statement rather than conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(e)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(e)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(1)(e)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-2-PO' for 'peace officer'; 'judge' (s. 493) and 'justice' (s. 2) are external closure gaps." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-e-APPEARANCE": {
+      "rule": "CC-742.6-1-e-APPEARANCE",
+      "provision": "742.6(1)(e)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive compulsion authority ('the offender’s appearance may be compelled' / 'sa comparution peut être obtenue') is properly 'power', cleanly split from the release norm." },
+        "actor": { "verdict": "ok", "reason": "'the authority who can compel appearance under the adapted provisions' matches the passive 'may be compelled'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states post-arrest appearance compulsion under paragraph (a) provisions and the 2019-12-18 inforce-start-date." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'if an offender is arrested for the alleged breach' ('si le délinquant a été arrêté pour le prétendu manquement')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(e)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(e)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in the appearance clause of s. 742.6(1)(e)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no encoded definition term in the appearance clause ('peace officer' belongs to sibling -RELEASE)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1-f": {
+      "rule": "CC-742.6-1-f",
+      "provision": "742.6(1)(f)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Warrant-issuance authority ('may issue a warrant to arrest' / 'peut être délivré') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "Accurately names all three issuer classes ('any judge of a superior court of criminal jurisdiction or of a court of criminal jurisdiction or any justice of the peace')." },
+        "statement": { "verdict": "contestable", "reason": "Correctly summarizes the issuer rule for 'may issue a warrant to arrest no matter which court, judge or justice sentenced the offender', but embeds unverified prior-law summary ('Earlier paragraph (f) named the same issuer classes...') and editorial advice ('Consult the prior version where it is applicable'; Error Pattern 95) outside C-46.xml." },
+        "conditions": { "verdict": "contestable", "reason": "Omits the 2023-01-14 commencement boundary and S.C. 2022, c. 17 transitional applicability ('2022, c. 17, s. 49', lims:inforce-start-date='2023-01-14') from conditions while sibling CC-742.6-1.1—enacted by the same section—records it in conditions[1] (Error Pattern 106 consistency)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1)(f)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1)(f)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(1)(f)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT' for 'court' ('quel que soit par ailleurs le juge, tribunal ou juge de paix qui a prononcé la peine'); s. 2 definitions of superior/criminal jurisdiction courts are external gaps." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Prior version of s. 742.6(1)(f) before S.C. 2022, c. 17, s. 49(1) (2023-01-14) and transitional provisions in S.C. 2022, c. 17.",
+          "whereItLives": "S.C. 2022, c. 17, ss. 49(1), 76–78; earlier C-46 consolidation.",
+          "ruleFieldsLimited": ["statement", "conditions"]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-742.6-1-f carry the 2023-01-14 commencement/transitional condition in conditions consistently with sibling CC-742.6-1.1?",
+          "readingA": "Apply Pattern 106 uniformly across ss. 742.6(1)(f) and 742.6(1.1) and verify S.C. 2022, c. 17, ss. 76–78 outside C-46.xml.",
+          "readingB": "Keep current consolidated rule conditions free of external amending-Act transitional clauses.",
+          "whatTurnsOnIt": "Intra-slice consistency and Pattern 106 compliance."
+        }
+      ],
+      "guidanceNotes": [
+        {
+          "rule": "CC-742.6-1-f",
+          "field": "statement",
+          "note": "Summarizes prior s. 742.6(1)(f) wording not contained in C-46.xml (which has only HistoricalNote '2022, c. 17, s. 49' and lims:inforce-start-date='2023-01-14')."
+        }
+      ],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-1.1": {
+      "rule": "CC-742.6-1.1",
+      "provision": "742.6(1.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive telewarrant authority ('A warrant may be issued under paragraph (1)(f) by a means of telecommunication' / 'peut être délivré par un moyen de télécommunication') supports 'power', though the second clause gates s. 487.1." },
+        "actor": { "verdict": "ok", "reason": "'an issuer authorized under paragraph 742.6(1)(f)' accurately identifies the warrant issuer." },
+        "statement": { "verdict": "ok", "reason": "Accurately states telewarrant issuance and s. 487.1 application with necessary modifications, while noting S.C. 2022, c. 17, ss. 76–78 transitions (flagged as external gap)." },
+        "conditions": { "verdict": "ok", "reason": "Records the paragraph (1)(f) nexus and the 2023-01-14 / S.C. 2022, c. 17 transitional applicability boundary (external statutory text flagged as gap)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(1.1)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(1.1)." },
+        "overrides": { "verdict": "contestable", "reason": "Carries overrides: [], omitting any external gate/subjectTo edge for 'and the provisions in section 487.1 on the issuance of a warrant apply for those purposes, with any necessary modifications' ('les dispositions en la matière prévues à l’article 487.1 s’appliquent alors avec les adaptations nécessaires')." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no encoded definition term in s. 742.6(1.1)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Text of S.C. 2022, c. 17, ss. 76, 77, and 78 transitional rules cited in statement and conditions[1], and C-46 s. 487.1 telewarrant procedures.",
+          "whereItLives": "S.C. 2022, c. 17, ss. 76–78 (outside C-46.xml); C-46.xml s. 487.1.",
+          "ruleFieldsLimited": ["statement", "conditions", "overrides"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "rule": "CC-742.6-1.1",
+          "field": "statement / conditions",
+          "note": "Cites S.C. 2022, c. 17, ss. 76–78 transitional provisions which are not present in C-46.xml Body or RelatedProvisions."
+        }
+      ],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-2": {
+      "rule": "CC-742.6-2",
+      "provision": "742.6(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Directs that s. 515(6) governs interim release under s. 515 ('For the purpose of the application of section 515... shall be governed by subsection 515(6)' / 'Pour l’application de l’article 515, le paragraphe 515(6) s’applique'), fitting 'applicationGate'." },
+        "actor": { "verdict": "ok", "reason": "'the authority determining interim release under section 515' properly reflects who applies s. 515(6)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that s. 515(6) governs interim release of an offender detained on an alleged breach." },
+        "conditions": { "verdict": "contestable", "reason": "Omits the opening applicability scope 'For the purpose of the application of section 515' ('Pour l’application de l’article 515') from structured conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(2)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(2)." },
+        "overrides": { "verdict": "contestable", "reason": "Carries overrides: [] despite being an applicationGate whose text states 'the release from custody ... shall be governed by subsection 515(6)' ('Pour l’application de l’article 515, le paragraphe 515(6) s’applique'), omitting an external subjectTo edge (targetEncoded=false) to '515(6)' / '515' (unlike external exception edges on CC-742.6-1-b and CC-742.6-13)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no encoded definition term in s. 742.6(2)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-742.6-2 carry an external subjectTo edge to '515(6)' and include 'For the purpose of the application of section 515' in conditions?",
+          "readingA": "Add external subjectTo edge -> '515(6)' (targetEncoded=false) and include s. 515 scope in conditions.",
+          "readingB": "Keep overrides: [] for external affirmative application rules (matching CC-742.6-1-a and CC-742.6-1.1).",
+          "whatTurnsOnIt": "Consistency of applicationGate override edges and scope conditions."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-3": {
+      "rule": "CC-742.6-3",
+      "provision": "742.6(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory deadline ('shall be commenced within thirty days, or as soon thereafter as is practicable' / 'commence dans les trente jours... ou dans les plus brefs délais par la suite') is properly 'duty'." },
+        "actor": { "verdict": "ok", "reason": "'the court hearing the alleged breach' is a reasonable actor assignment for the hearing deadline." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the 30-day / as-soon-as-practicable deadline from arrest or (1)(d) compulsion and notes the FR non-paragraphed structure." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the alleged breach and the two alternative triggers (arrest or paragraph (1)(d) appearance compulsion)." },
+        "amounts": { "verdict": "ok", "reason": "Records ('ordinary hearing commencement deadline in days', 30, 1), matching 'thirty days' / 'trente jours'." },
+        "formula": { "verdict": "ok", "reason": "Prose deadline rule; no typed formula required." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(3)." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link to 'CC-716-COURT' (Error Pattern 19): neither the English text ('The hearing of an allegation of a breach of condition shall be commenced within thirty days, or as soon thereafter as is practicable, after (a) the offender’s arrest; or (b) the compelling of the offender’s appearance in accordance with paragraph (1)(d).') nor the French text ('L’audience sur le prétendu manquement commence dans les trente jours suivant soit l’arrestation du délinquant, soit le fait de l’obliger à comparaître au titre de l’alinéa (1)d), ou dans les plus brefs délais par la suite.') contains 'court' or 'tribunal'." }
+      },
+      "bilingualPass": "versions agree (EN uses paragraphs (a)–(b); FR uses 'soit ... soit ...' inline)",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-3.1": {
+      "rule": "CC-742.6-3.1",
+      "provision": "742.6(3.1)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Encoded as 'applicationGate' with overrides: [], whereas 'The allegation may be heard by any court having jurisdiction to hear that allegation in the place where the breach is alleged to have been committed or the offender is found, arrested or in custody' ('Peut être saisi du prétendu manquement tout tribunal compétent au lieu où...', FR marginal note 'Compétence du tribunal') confers territorial hearing authority ('power') on a competent court rather than fixing when another rule applies (docs/rule-shape.md)." },
+        "actor": { "verdict": "ok", "reason": "'a court having jurisdiction to hear the allegation' matches 'any court having jurisdiction to hear that allegation' ('tout tribunal compétent')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the two territorial venue options and notes s. 742.6(3.2)'s out-of-province consent restriction." },
+        "conditions": { "verdict": "wrong", "reason": "conditions[1] ('The court has jurisdiction to hear the allegation in one of the specified places.') compresses and omits the two statutory venue predicates 'where the breach is alleged to have been committed or the offender is found, arrested or in custody' ('au lieu où le manquement est présumé avoir été commis, ou au lieu où le délinquant est trouvé, arrêté ou sous garde') (Error Patterns 32 and 86)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(3.1)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(3.1)." },
+        "overrides": { "verdict": "ok", "reason": "Substantively contains no override or deeming words (the misclassification is in 'kind')." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT' matching 'court' / 'tribunal'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-3.2": {
+      "rule": "CC-742.6-3.2",
+      "provision": "742.6(3.2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibitory bar ('no proceedings in respect of that breach shall be instituted in that place without' / 'on ne peut procéder devant le tribunal de ce lieu') is properly 'prohibition'." },
+        "actor": { "verdict": "ok", "reason": "'the authority instituting the breach proceeding in the other province' accurately reflects who is barred from instituting/proceeding." },
+        "statement": { "verdict": "ok", "reason": "Accurately states both consent paths and transparently records the EN ('or'; 'instituted') vs FR (no explicit 'ou'; 'procéder devant le tribunal de ce lieu') divergence." },
+        "conditions": { "verdict": "wrong", "reason": "conditions[2] ('No consent meeting the applicable provincial or qualified federal route has been obtained.') omits both consent actors and the paragraph (b)-specific condition 'the consent of the Attorney General of Canada, if the proceedings that led to the issuance of the conditional sentence order were instituted by or on behalf of the Attorney General of Canada' (Error Patterns 32, 50, and 91), and conditions[1] omits FR 'procéder devant le tribunal de ce lieu'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(3.2)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(3.2)." },
+        "overrides": { "verdict": "contestable", "reason": "Encodes the prohibition words 'no proceedings in respect of that breach shall be instituted in that place without' as an 'exception' edge targeting prose 'institution of the alleged-breach proceeding in the out-of-province venue' (targetEncoded=false), rather than either omitting self-referential edges (overrides: []) or targeting encoded s. 742.6(3.1) ('on ne peut procéder devant le tribunal de ce lieu')." },
+        "defLinks": { "verdict": "missing", "reason": "Omits 'CC-716-COURT' (Error Pattern 17) despite the official French text expressly stating 'on ne peut procéder devant le tribunal de ce lieu'." }
+      },
+      "bilingualPass": "versions diverge in connective and verb: EN joins (a)/(b) with 'or' and bars 'instituted'; FR omits 'ou' between a)/b) and bars 'procéder devant le tribunal de ce lieu' (properly flagged in statement)",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-742.6-3.2's 'without' clause sit solely in conditions (overrides: []) or target encoded s. 742.6(3.1) instead of a prose self-target?",
+          "readingA": "In-provision 'without' conditions belong in conditions (overrides: []), or an exception edge should target encoded '742.6(3.1)' ('on ne peut procéder devant le tribunal de ce lieu').",
+          "readingB": "Retain the prose exception edge to account for the statutory carve-out phrase.",
+          "whatTurnsOnIt": "Graph linkage to s. 742.6(3.1) and avoiding self-referential prose edges."
+        }
+      ],
+      "guidanceNotes": [
+        {
+          "rule": "CC-742.6-3.2",
+          "field": "statement",
+          "note": "Records EN ('or', 'instituted') vs FR (missing explicit 'ou', 'procéder devant le tribunal de ce lieu') divergence."
+        }
+      ],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-3.3": {
+      "rule": "CC-742.6-3.3",
+      "provision": "742.6(3.3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary adjournment authority ('A judge may, at any time during a hearing..., adjourn the hearing for a reasonable period' / 'Un juge peut, à tout moment au cours de l’audience, ajourner celle-ci') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "'the judge hearing the allegation' matches 'A judge' / 'Un juge'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the judge's power to adjourn for a reasonable period at any time during the hearing." },
+        "conditions": { "verdict": "ok", "reason": "Captures the hearing-underway prerequisite ('at any time during a hearing of an allegation of breach of condition')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(3.3)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(3.3)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(3.3)." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition term is used ('judge' in s. 493 is an external closure gap)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-4": {
+      "rule": "CC-742.6-4",
+      "provision": "742.6(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory evidentiary requirement ('must be supported by a written report of the supervisor' / 'est établi sur le fondement du rapport écrit de l’agent de surveillance') is properly 'duty'." },
+        "actor": { "verdict": "ok", "reason": "'the party advancing an allegation of breach' reasonably supplies the actor for the passive 'must be supported by'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the written report requirement, signed witness statements 'where appropriate' ('le cas échéant'), and FR 'est établi sur le fondement du rapport écrit'." },
+        "conditions": { "verdict": "ok", "reason": "Captures the alleged breach of a conditional sentence order condition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(4)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(4)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(4)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-742-SUPERVISOR' matching 'supervisor' / 'agent de surveillance'." }
+      },
+      "bilingualPass": "versions differ in phrasing (EN 'must be supported by' vs FR 'est établi sur le fondement du'); statement properly preserves s. 742.6(9) proof standard",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "rule": "CC-742.6-4",
+          "field": "statement",
+          "note": "Properly notes FR 'est établi sur le fondement du rapport écrit' while preserving s. 742.6(9)'s balance-of-probabilities burden."
+        }
+      ],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-5": {
+      "rule": "CC-742.6-5",
+      "provision": "742.6(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Admissibility prerequisite ('The report is admissible in evidence if...' / 'Le rapport n’est recevable en preuve que si...') functions as an 'applicationGate' for admitting the report." },
+        "actor": { "verdict": "wrong", "reason": "Names 'the party intending to produce the supervisor's report' as actor, importing the party from the 'if' clause into an evidentiary admissibility rule ('The report is admissible in evidence if' / 'Le rapport n’est recevable en preuve que si') governed by the court or 'the Act'." },
+        "statement": { "verdict": "contestable", "reason": "Records EN 'the offender'/'if' vs FR 'la partie adverse'/'n’est recevable en preuve que si' and 'préavis de son intention de produire', but omits FR's temporal modifier 'dans un délai raisonnable avant l’audience' (within a reasonable time before the hearing)." },
+        "conditions": { "verdict": "wrong", "reason": "Uses an opaque pointer 'read with the French recipient and notice wording' instead of stating the French conditions directly: 'n’est recevable en preuve que si' (necessary condition 'only if'), 'la partie adverse' (opposing party vs EN 'the offender'), 'dans un délai raisonnable avant l’audience' (within a reasonable time before the hearing), and 'un préavis de son intention de produire celui-ci' (notice of intention to produce) (Error Patterns 32, 74, and 76)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(5)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(5)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(5)." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition term appears in s. 742.6(5)." }
+      },
+      "bilingualPass": "versions diverge in conditionality, recipient, and notice phrasing: EN 'is admissible in evidence if ... given the offender reasonable notice and a copy' vs FR 'n’est recevable en preuve que si ... donne à la partie adverse, dans un délai raisonnable avant l’audience, une copie du rapport et un préavis de son intention de produire celui-ci'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "rule": "CC-742.6-5",
+          "field": "statement",
+          "note": "Notes EN vs FR recipient and necessary-condition wording, omitting FR 'dans un délai raisonnable avant l’audience'."
+        }
+      ],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-8": {
+      "rule": "CC-742.6-8",
+      "provision": "742.6(8)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Offender entitlement with court leave ('The offender may, with leave of the court, require the attendance' / 'Le délinquant peut, avec l’autorisation du tribunal, exiger la comparution') is properly 'permission'." },
+        "actor": { "verdict": "ok", "reason": "'the offender' matches 'The offender' / 'Le délinquant'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures cross-examination attendance for the supervisor or any witness with a signed statement in the report, subject to court leave." },
+        "conditions": { "verdict": "ok", "reason": "Captures both court leave and the witness/supervisor scope." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(8)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(8)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(8)." },
+        "defLinks": { "verdict": "ok", "reason": "Links both 'CC-716-COURT' and 'CC-742-SUPERVISOR'." }
+      },
+      "bilingualPass": "versions agree (note ss. 742.6(6) and (7) are repealed placeholders [Repealed, 2008, c. 18, s. 41] / [Abrogés, 2008, ch. 18, art. 41] and properly excluded)",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-9": {
+      "rule": "CC-742.6-9",
+      "provision": "742.6(9)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Chapeau condition governing paragraphs (a)–(d) disposition powers ('Where the court is satisfied, on a balance of probabilities...' / 'Le tribunal peut, s’il est convaincu, par une preuve prépondérante...') fits 'applicationGate'." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches 'the court' / 'Le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures balance-of-probabilities satisfaction, breach without reasonable excuse, offender's burden of proof, and discretionary access to (a)–(d)." },
+        "conditions": { "verdict": "contestable", "reason": "Writes 'breached a condition' without specifying 'of the conditional sentence order' ('breached a condition of the conditional sentence order' / 'une condition de l’ordonnance de sursis')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(9)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(9)." },
+        "overrides": { "verdict": "contestable", "reason": "Encoded as kind='applicationGate' with overrides: [] even though the gated disposition paragraphs '742.6(9)(a)', '742.6(9)(b)', '742.6(9)(c)', and '742.6(9)(d)' are encoded in this slice and statement says 'The court's disposition powers under paragraphs (a) to (d) require satisfaction...' (Error Patterns 36 and 101; escalated)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT' matching 'the court' / 'Le tribunal'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-742.6-9 (applicationGate) carry subjectTo edges to encoded paragraphs 742.6(9)(a)–(d)?",
+          "readingA": "Attach subjectTo edges to '742.6(9)(a)'–'742.6(9)(d)' (Error Patterns 36 and 101) so the gate connects in the Lean graph.",
+          "readingB": "Retain overrides: [] because s. 742.6(9) is the parent chapeau whose child rules repeat the threshold condition.",
+          "whatTurnsOnIt": "Graph connectivity of the slice's disposition gate."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-9-a": {
+      "rule": "CC-742.6-9-a",
+      "provision": "742.6(9)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary disposition ('may (a) take no action' / 'peut ... a) ne pas agir') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(9)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the 'take no action' power upon the s. 742.6(9) finding." },
+        "conditions": { "verdict": "ok", "reason": "Carries the shared s. 742.6(9) proof condition (inheriting CSO context from parent s. 742.6(9))." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(9)(a)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(9)(a)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(9)(a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-9-b": {
+      "rule": "CC-742.6-9-b",
+      "provision": "742.6(9)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary disposition ('may ... (b) change the optional conditions' / 'peut ... b) modifier les conditions facultatives') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(9)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the power to change optional conditions upon the s. 742.6(9) finding." },
+        "conditions": { "verdict": "ok", "reason": "Carries the shared s. 742.6(9) proof condition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(9)(b)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(9)(b)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(9)(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT', 'CC-742-CHANGE', and 'CC-742-OPTIONAL-CONDITIONS'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-9-c": {
+      "rule": "CC-742.6-9-c",
+      "provision": "742.6(9)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary disposition ('may ... (c) suspend the conditional sentence order and direct' / 'peut ... c) suspendre l’ordonnance et ordonner') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(9)." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures suspending the CSO and giving both conjunctive directions in (i) and (ii)." },
+        "conditions": { "verdict": "ok", "reason": "Carries the shared s. 742.6(9) proof condition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(9)(c)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(9)(c)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(9)(c)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-9-c-i": {
+      "rule": "CC-742.6-9-c-i",
+      "provision": "742.6(9)(c)(i)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defensible as 'duty': once the court chooses the discretionary (9)(c) disposition, it must include both conjunctive directions ('and' / 'd’une part ... d’autre part'), including serving a portion of the unexpired sentence in custody." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(9)(c)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the custodial-portion direction conditioned on choosing s. 742.6(9)(c)." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The court chooses the suspension-and-custody disposition in paragraph 742.6(9)(c).'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(9)(c)(i)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(9)(c)(i)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(9)(c)(i)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT' (s. 2 'prison' from FR 'en prison' is an external closure gap)." }
+      },
+      "bilingualPass": "versions agree in effect (EN 'in custody' vs FR 'en prison')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-9-c-ii": {
+      "rule": "CC-742.6-9-c-ii",
+      "provision": "742.6(9)(c)(ii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defensible as 'duty': mandatory second conjunctive direction ('d’autre part') when s. 742.6(9)(c) is chosen, even though it preserves discretion on whether to change optional conditions." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(9)(c)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states resumption on release from custody with or without changes to optional conditions." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The court chooses the suspension-and-custody disposition in paragraph 742.6(9)(c).'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(9)(c)(ii)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(9)(c)(ii)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(9)(c)(ii)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT', 'CC-742-CHANGE', and 'CC-742-OPTIONAL-CONDITIONS'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-9-d": {
+      "rule": "CC-742.6-9-d",
+      "provision": "742.6(9)(d)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary termination and committal disposition ('may ... (d) terminate the conditional sentence order and direct...' / 'mettre fin à l’ordonnance de sursis et ordonner...') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(9)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states termination of the CSO and committal to custody until sentence expiration." },
+        "conditions": { "verdict": "ok", "reason": "Carries the shared s. 742.6(9) proof condition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(9)(d)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(9)(d)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(9)(d)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT'." }
+      },
+      "bilingualPass": "versions agree (EN 'expiration of the sentence' vs FR 'fin de la peine d’emprisonnement')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-10": {
+      "rule": "CC-742.6-10",
+      "provision": "742.6(10)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory operation-of-law suspension period ('The running of a conditional sentence order ... is suspended during the period...' / 'L’exécution de l’ordonnance de sursis en ce qui touche sa durée est suspendue...') fits 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md for statutory operation/definition rules." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the start (earliest of warrant issuance, warrantless arrest, or (1)(d) compulsion), end (breach determination), and s. 742.6(12) resumption cross-reference." },
+        "conditions": { "verdict": "ok", "reason": "Captures the alleged breach and occurrence of at least one of the three statutory events (a)–(c)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(10)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(10)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(10)." },
+        "defLinks": { "verdict": "missing", "reason": "Omits 'CC-716-COURT' (Error Pattern 17) despite the official French text expressly referencing 'la décision du tribunal sur le prétendu manquement' (whereas EN uses passive 'the determination')." }
+      },
+      "bilingualPass": "versions agree in substance; FR specifies 'la décision du tribunal' where EN uses 'the determination'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-11": {
+      "rule": "CC-742.6-11",
+      "provision": "742.6(11)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Encoded as 'definition' ('actor': 'the Act') while bundling two distinct non-definition norms (Error Pattern 39; docs/rule-shape.md): (1) preserving CSO condition obligations during (10) suspension ('the conditions of the order continue to apply, with any changes made to them under section 742.4', a 'saving' or 'applicationGate'), and (2) applying s. 742.6 / conferring authority over subsequent alleged breaches ('and any subsequent breach of those conditions may be dealt with in accordance with this section' / 'le présent article s’appliquant par ailleurs à tout prétendu manquement subséquent', an 'applicationGate' or 'power' omitted from quote)." },
+        "actor": { "verdict": "ok", "reason": "Matches 'kind: definition' as encoded (though splitting the bundled norms would give 'the Act' / 'the authority applying s. 742.6' on the gate/power rule)." },
+        "statement": { "verdict": "ok", "reason": "Accurately summarizes both clauses and properly flags the FR 'prétendu manquement subséquent' (alleged breach) distinction." },
+        "conditions": { "verdict": "missing", "reason": "Captures only non-detention during the subsection (10) period and omits the trigger required by the second bundled clause 'and any subsequent breach of those conditions may be dealt with in accordance with this section' ('à tout prétendu manquement subséquent') (Error Patterns 32 and 39)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(11)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(11)." },
+        "overrides": { "verdict": "contestable", "reason": "Carries overrides: [], omitting any saving edge for continuing conditions ('the conditions of the order continue to apply') despite subsection (10) suspension or an application-gate edge for 'le présent article s’appliquant par ailleurs à tout prétendu manquement subséquent'." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-742-CHANGE' matching 'changes made to them under section 742.4' ('modifications apportées au titre de l’article 742.4')." }
+      },
+      "bilingualPass": "versions diverge slightly: EN 'subsequent breach' vs FR 'prétendu manquement subséquent' (properly flagged in statement); FR uses 'le présent article s’appliquant' (gate) vs EN 'may be dealt with in accordance with this section'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "rule": "CC-742.6-11",
+          "field": "statement",
+          "note": "Properly notes FR 'prétendu manquement subséquent' (alleged breach) vs EN 'subsequent breach'."
+        }
+      ],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-12": {
+      "rule": "CC-742.6-12",
+      "provision": "742.6(12)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory clock-resumption rule ('starts running again on the making of an order to detain the offender in custody under subsection 515(6)' / 'La suspension visée au paragraphe (10) cesse...') fits 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately states resumption on a s. 515(6) detention order and continuation during detention unless s. 742.7 applies." },
+        "conditions": { "verdict": "wrong", "reason": "Omits both the statutory carve-out 'unless section 742.7 applies' ('sauf application de l’article 742.7') and the continuing-detention temporal bound 'while the offender is detained under the order' ('pendant la période où le délinquant est détenu au titre de l’ordonnance') from structured conditions (Error Pattern 32; docs/rule-shape.md)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(12)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(12)." },
+        "overrides": { "verdict": "contestable", "reason": "Encodes 'unless section 742.7 applies' as 'exception' targeting unencoded whole section '742.7' (targetEncoded=false), even though s. 742.7(1) is encoded in this slice and s. 742.6(12) yields to ('subjectTo') s. 742.7(1) (Error Patterns 52 and 75; escalated, noting the edge note transparently explains the whole-section citation)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no encoded definition term in s. 742.6(12)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-742.6-12's 'unless section 742.7 applies' edge use subjectTo targeting encoded '742.7(1)' instead of exception targeting unencoded '742.7'?",
+          "readingA": "Use subjectTo -> '742.7(1)' (Patterns 52 and 75) because s. 742.7(1) is encoded in the slice and overrides running during imprisonment for another offence.",
+          "readingB": "Retain exception -> '742.7' (targetEncoded=false) matching the literal whole-section reference, with the explanatory edge note.",
+          "whatTurnsOnIt": "Internal override graph resolution and priority direction."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-13": {
+      "rule": "CC-742.6-13",
+      "provision": "742.6(13)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Exclusion of external statutory remission ('Section 6 of the Prisons and Reformatories Act does not apply' / 'L’article 6 de la Loi sur les prisons et les maisons de correction ne s’applique pas') is textbook 'applicationGate'." },
+        "actor": { "verdict": "ok", "reason": "'the authority determining earned remission eligibility' accurately identifies the relevant actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states non-application of Prisons and Reformatories Act s. 6 to s. 515(6) detention." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'detained in custody under subsection 515(6)'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(13)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(13)." },
+        "overrides": { "verdict": "ok", "reason": "Carries external 'exception' edge targeting 'section 6 of the Prisons and Reformatories Act' ('does not apply')." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition term appears in s. 742.6(13)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-14": {
+      "rule": "CC-742.6-14",
+      "provision": "742.6(14)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial power to deem delayed warrant period served ('the court may, at any time, order...' / 'le tribunal peut, à tout moment, ordonner...') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches 'the court' / 'le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 'Despite subsection (10)', unreasonable execution delay, 'at any time', 'in the interests of justice', and the s. 742.6(15) carve-out." },
+        "conditions": { "verdict": "ok", "reason": "Properly captures all three prerequisites: unreasonable delay, court interests-of-justice determination, and non-duplication with subsection (15)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(14)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(14)." },
+        "overrides": { "verdict": "ok", "reason": "Accurately carries all three edges: notwithstanding -> '742.6(10)' (targetEncoded=true), deeming -> 'time served under the conditional sentence order', and exception -> '742.6(15)' (targetEncoded=true)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT' matching 'the court' / 'le tribunal'." }
+      },
+      "bilingualPass": "versions agree (EN 'any period between the issuance and execution' vs FR 'tout ou partie de la période comprise entre la délivrance du mandat et son exécution', matching statement 'an appropriate part or all')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-15": {
+      "rule": "CC-742.6-15",
+      "provision": "742.6(15)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory deeming and arithmetic calculation of time served ('the sum of the following periods is deemed to be time served under the conditional sentence order' / 'sont réputées valoir comme temps écoulé au titre de l’ordonnance') is properly 'definition'." },
+        "actor": { "verdict": "wrong", "reason": "Carries 'the authority calculating time served under the conditional sentence order' on a rule with kind='definition', violating docs/rule-shape.md ('Definition rules carry \"the Act\".') and inconsistent with all six other definition rules in this slice (which use 'the Act')." },
+        "statement": { "verdict": "ok", "reason": "Accurately explains the sum of (a) suspended duration and (b) half of s. 742.6(12) running-detention duration as additional deemed time, with zero when s. 742.6(12) does not apply, and marks calendar-boundary/rounding debt." },
+        "conditions": { "verdict": "contestable", "reason": "Omits the paragraph (b)-specific condition 'if subsection (12) applies' ('et il y avait exécution de l’ordonnance en ce qui touche sa durée' while detained under s. 515(6)) from structured conditions, even though the typed formula consumes runningDetentionDaysUnder5156 (Error Patterns 50 and 71, noting Pattern 67 bars making it a rule-wide prerequisite that blocks (15)(a))." },
+        "amounts": { "verdict": "ok", "reason": "Records ('share of running detention additionally deemed served', 1, 2), matching 'one half' / 'la moitié'." },
+        "formula": { "verdict": "ok", "reason": "Expr.add (Expr.var 'suspendedDurationDays') (Expr.rate (1/2) (Expr.var 'runningDetentionDaysUnder5156')) accurately models (15)(a) + 1/2 * (15)(b), passes comparator accounting (0 flags), passes boundary checks (0+0=0; 100000 + 1/2*100000 = 150000), and satisfies all four full-domain Lean property proofs in CcConditionalSentenceSupervisionBreachProperties.lean." },
+        "overrides": { "verdict": "ok", "reason": "Carries 'deeming' edge ('is deemed to be time served under the conditional sentence order' / 'sont réputées valoir comme temps écoulé au titre de l’ordonnance')." },
+        "defLinks": { "verdict": "missing", "reason": "Omits 'CC-716-COURT' (Error Pattern 17) despite the official French text expressly stating 'si le tribunal conclut que le délinquant avait une excuse raisonnable' (where EN uses passive 'or the offender is found')." }
+      },
+      "bilingualPass": "versions agree in effect; FR specifies 'si le tribunal conclut' and embeds 'et il y avait exécution de l’ordonnance' inside paragraph b) rather than 'if subsection (12) applies'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-16": {
+      "rule": "CC-742.6-16",
+      "provision": "742.6(16)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary deeming order ('the court may, in exceptional cases and in the interests of justice, order...' / 'le tribunal peut, dans les cas exceptionnels et dans l’intérêt de la justice, ordonner...') is properly 'power'." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches 'a court' / 'le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures breach-without-reasonable-excuse finding, offender's burden, exceptional-cases and interests-of-justice limits, and s. 742.6(17) cross-reference." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the s. 742.6(9)-style breach proof condition and 'The case is exceptional and the order would serve the interests of justice.'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(16)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(16)." },
+        "overrides": { "verdict": "ok", "reason": "Carries 'deeming' edge ('is deemed to be time served under the conditional sentence order')." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT' matching 'a court' / 'le tribunal'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-17": {
+      "rule": "CC-742.6-17",
+      "provision": "742.6(17)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory consideration directive ('a court shall consider' / 'le tribunal tient compte') is properly 'duty'." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches 'a court' / 'le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the mandatory consideration of (a)–(c) without dictating outcome." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'In exercising its discretion under subsection (16)' ('Pour l’application du paragraphe (16)')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(17)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(17)." },
+        "overrides": { "verdict": "ok", "reason": "Confirmed non-defect for Layer 1 English accounting T1 flag ('subject to conditions' in child paragraph (c) is a status phrase meaning 'bound by conditions', FR 'les conditions ... ont continué de s’appliquer', not an override edge; FR accounting=0)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-17-a": {
+      "rule": "CC-742.6-17-a",
+      "provision": "742.6(17)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits mandatory 'shall consider' / 'tient compte' duty from s. 742.6(17)." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(17)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states consideration of circumstances and seriousness of the breach." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The court exercises discretion under subsection (16).'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(17)(a)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(17)(a)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(17)(a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-17-b": {
+      "rule": "CC-742.6-17-b",
+      "provision": "742.6(17)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits mandatory 'shall consider' / 'tient compte' duty from s. 742.6(17)." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(17)." },
+        "statement": { "verdict": "contestable", "reason": "Paraphrases 'whether not making the order would cause the offender undue hardship based on the offender’s individual circumstances' ('si le fait de ne pas rendre l’ordonnance causerait un préjudice injustifié au délinquant, compte tenu de sa situation') as 'whether refusing the order', which narrows the passive statutory framing to refusal of a request/application." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The court exercises discretion under subsection (16).'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(17)(b)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(17)(b)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.6(17)(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT'." }
+      },
+      "bilingualPass": "versions agree (EN 'based on the offender’s individual circumstances' vs FR 'compte tenu de sa situation', both covered by statement 'based on the person's circumstances')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.6-17-c": {
+      "rule": "CC-742.6-17-c",
+      "provision": "742.6(17)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits mandatory 'shall consider' / 'tient compte' duty from s. 742.6(17)." },
+        "actor": { "verdict": "ok", "reason": "'the court determining the alleged breach' matches parent s. 742.6(17)." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both the duration subject to conditions during suspension and compliance during that period." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The court exercises discretion under subsection (16).'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.6(17)(c)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.6(17)(c)." },
+        "overrides": { "verdict": "ok", "reason": "Confirmed non-defect for Layer 1 English accounting T1 flag ('subject to conditions' means bound by conditions, FR 'les conditions ... ont continué de s’appliquer', not an override edge; FR accounting=0)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.7-1": {
+      "rule": "CC-742.7-1",
+      "provision": "742.7(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory operation-of-law suspension rule ('the running of the conditional sentence order is suspended during the period of imprisonment for that other offence' / 'l’exécution de l’ordonnance en ce qui touche sa durée est suspendue') fits 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately states suspension during imprisonment for another offence regardless of when committed ('whenever committed' / 'quelle que soit l’époque de la perpétration de celle-ci')." },
+        "conditions": { "verdict": "ok", "reason": "Captures both being subject to a conditional sentence order and imprisonment as a result of a sentence for another offence." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.7(1)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.7(1)." },
+        "overrides": { "verdict": "ok", "reason": "Confirmed non-defect for Layer 1 English accounting T1 flag ('subject to a conditional sentence order' is a status phrase, FR 'faisant l’objet d’une ordonnance de sursis', not an override edge; FR accounting=0)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no encoded definition term ('prison' / 'imprisonment' is outside this slice)." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.7-2": {
+      "rule": "CC-742.7-2",
+      "provision": "742.7(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory consecutive-service rule ('shall, unless the court considers that it would not be in the interests of justice, be served consecutively' / 'est purgée consécutivement') is properly 'duty'." },
+        "actor": { "verdict": "ok", "reason": "'the authority determining how the custody is to be served' reasonably reflects the passive 'shall ... be served'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states consecutive service of s. 742.6(9)(c)/(d) custody unless the court considers it contrary to the interests of justice." },
+        "conditions": { "verdict": "wrong", "reason": "Omits the express statutory carve-out 'unless the court considers that it would not be in the interests of justice' ('sauf si le tribunal est d’avis que cela ne serait pas dans l’intérêt de la justice') from structured conditions (Error Pattern 32; docs/rule-shape.md; inconsistent with CC-742.6-14)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.7(2)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.7(2)." },
+        "overrides": { "verdict": "contestable", "reason": "Encodes the internal carve-out 'unless the court considers that it would not be in the interests of justice' as an 'exception' edge targeting prose 'consecutive service of the breach custody' (targetEncoded=false) rather than recording the carve-out solely in conditions (escalated)." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'CC-716-COURT' matching 'the court' / 'le tribunal'." }
+      },
+      "bilingualPass": "versions agree",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-742.7-2's 'unless' carve-out sit in conditions (overrides: []) rather than as a self-referential prose exception edge?",
+          "readingA": "Place the 'unless the court considers that it would not be in the interests of justice' exception in conditions per docs/rule-shape.md and drop the self-referential prose edge.",
+          "readingB": "Keep the prose exception edge for Layer 1 accounting T1 ('unless').",
+          "whatTurnsOnIt": "Completeness of structured conditions and clean override graph semantics."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.7-3": {
+      "rule": "CC-742.7-3",
+      "provision": "742.7(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory single-sentence deeming rule ('be deemed to constitute one sentence of imprisonment' / 'sont réputées... être une seule peine d’emprisonnement') is properly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the limited deeming for Criminal Code s. 743.1 and CCRA s. 139 and flags the FR direct-joining wording." },
+        "conditions": { "verdict": "wrong", "reason": "Omits the express statutory purpose limitation 'for the purpose of section 743.1 and section 139 of the Corrections and Conditional Release Act' ('pour l’application de l’article 743.1 et de l’article 139 de la Loi sur le système correctionnel et la mise en liberté sous condition') from structured conditions (Error Patterns 42 and 43)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.7(3)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.7(3)." },
+        "overrides": { "verdict": "ok", "reason": "Carries 'deeming' edge ('be deemed to constitute one sentence of imprisonment') with the s. 743.1 and CCRA s. 139 purpose stated in target." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no encoded definition term in s. 742.7(3)." }
+      },
+      "bilingualPass": "versions agree in effect; FR directly joins the periods without repeating 'If an offender is serving both' (flagged in statement)",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        {
+          "rule": "CC-742.7-3",
+          "field": "statement",
+          "note": "Properly notes FR directly joins the two periods in the deeming clause."
+        }
+      ],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    "CC-742.7-4": {
+      "rule": "CC-742.7-4",
+      "provision": "742.7(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory resumption/end-of-suspension rule ('The running of any period of the conditional sentence order ... resumes' / 'La suspension de l’exécution de l’ordonnance de sursis en ce qui touche sa durée cesse') fits 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "contestable", "reason": "Writes 'sentence expiry' without recording the French clarification 'à l’expiration de sa peine d’emprisonnement' (that it is the sentence of imprisonment expiring, not the conditional sentence order) or the French framing ('La suspension de l’exécution de l’ordonnance de sursis en ce qui touche sa durée cesse' when 'le délinquant soumis à une surveillance au sein de la collectivité' is released; Error Patterns 57 and 76)." },
+        "conditions": { "verdict": "wrong", "reason": "conditions[1] writes 'sentence expiry' without specifying the French disambiguation 'à l’expiration de sa peine d’emprisonnement' (expiration of the sentence of imprisonment, as opposed to the conditional sentence order), and conditions[0] reflects only EN's period attachment without FR's offender-status phrasing 'le délinquant soumis à une surveillance au sein de la collectivité' (Error Patterns 57 and 76)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.7(4)." },
+        "formula": { "verdict": "ok", "reason": "No computation in s. 742.7(4)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words in s. 742.7(4)." },
+        "defLinks": { "verdict": "ok", "reason": "Uses no encoded definition term in s. 742.7(4)." }
+      },
+      "bilingualPass": "versions differ in precision and attachment: EN 'at the expiration of the sentence' is ambiguous, whereas FR 'à l’expiration de sa peine d’emprisonnement' specifies the imprisonment sentence; EN attaches 'to be served in the community' to 'any period of the conditional sentence order', whereas FR attaches 'soumis à une surveillance au sein de la collectivité' to 'le délinquant' and ends the suspension",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  }
+}
