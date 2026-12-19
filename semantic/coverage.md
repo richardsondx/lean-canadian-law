@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**2,799 of 9,528 encoded rules** have a proof at the stated scope across 2801 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**2,799 of 9,737 encoded rules** have a proof at the stated scope across 2801 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 0 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 0 | 161 |
-| Criminal Code (C-46) | 2683 | 3222 |
+| Criminal Code (C-46) | 2683 | 3431 |
 | Employment Insurance Act (E-5.6) | 22 | 693 |
 | Excise Tax Act (E-15) | 0 | 1599 |
 | Income Tax Act (I-3.3) | 42 | 1966 |
@@ -98,12 +98,15 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-mental-disorder-verdicts-boards | 26 | 26 |
 | cc-mischief-general | 44 | 44 |
 | cc-murder-manslaughter | 39 | 39 |
+| cc-nunavut-court-of-justice | 0 | 37 |
 | cc-parole-ineligibility-orders | 0 | 27 |
 | cc-parole-ineligibility-review-application | 34 | 34 |
 | cc-parole-ineligibility-review-hearing | 18 | 18 |
 | cc-part-xi-protected-premises-recording | 23 | 23 |
 | cc-parties-defences | 22 | 22 |
+| cc-preliminary-inquiry-conclusion | 0 | 15 |
 | cc-preliminary-inquiry-jurisdiction | 0 | 25 |
+| cc-preliminary-inquiry-preparation | 0 | 26 |
 | cc-recognizances-default-enforcement | 23 | 23 |
 | cc-records-admissibility | 36 | 36 |
 | cc-records-production | 65 | 65 |
@@ -128,13 +131,17 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-special-theft-rules | 21 | 21 |
 | cc-summary-appeal-initiation-release | 0 | 34 |
 | cc-summary-appeal-law-fees | 0 | 10 |
+| cc-summary-appeal-transcript | 0 | 24 |
 | cc-summary-conviction-adjudication | 0 | 17 |
 | cc-summary-conviction-commencement | 25 | 25 |
 | cc-summary-conviction-information-defects | 0 | 7 |
 | cc-summary-conviction-trials | 0 | 35 |
 | cc-summary-peace-bond-general | 0 | 42 |
+| cc-summary-peace-bond-personal-injury | 0 | 49 |
+| cc-summary-recognizance-administration | 0 | 46 |
 | cc-theft-devices-misappropriation | 60 | 60 |
 | cc-theft-robbery | 43 | 43 |
+| cc-trial-re-election-consequences | 0 | 12 |
 | cc-undertakings-continuity | 40 | 40 |
 | clc-termination | 4 | 4 |
 | cpp-admin-core | 0 | 47 |
