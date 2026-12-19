@@ -637,7 +637,20 @@ verify that phrases such as “at any time,” “at that time,” and “the pe
 that includes that time” retain the same temporal anchor throughout the
 calculation.
 
-### 34. A numeric eligibility threshold omitted from a typed rule's amounts
+### 34. A statutory application list replaced by an incomplete shorthand
+
+A rule's statement summarized a closed list of statutory applications
+without carrying every application named in the text. Instance:
+Income Tax Act s. 125(7), definition of Canadian-controlled private
+corporation, paragraph (d), omitted the application to subsection
+125(1) and paragraphs 87(2)(vv) and (ww), including their application
+under paragraph 88(1)(e.2), using "in the stated applications" instead.
+Check: for a provision that enumerates the applications of a definition,
+compare every listed application and qualification in both official
+language texts with the rule statement; a summary must not silently
+narrow the set. There is no complete mechanical check; second reading
+against the enacted text catches it.
+### 35. A numeric eligibility threshold omitted from a typed rule's amounts
 
 A typed rule preserves the calculation operator but omits a numeric
 threshold that limits when the calculation applies, so the recorded rule
@@ -652,7 +665,7 @@ mechanical form. In a typed rule, the second reading checks numeric
 eligibility thresholds in the official text against `amounts` even when
 the same number is absent from the formula operands and the comparator
 matches.
-### 35. A closing carve-out omitted inside a "read-as" replacement provision
+### 36. A closing carve-out omitted inside a "read-as" replacement provision
 
 A provision that directs another provision to be "read as" or replaced
 for a special case (`"shall be read as"` / `"est remplacé par ce qui
