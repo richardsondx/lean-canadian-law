@@ -1,0 +1,2325 @@
+{
+  "header": {
+    "block": "cc-sentencing-dispositions-probation-administration",
+    "title": "Probation administration",
+    "act": "Criminal Code (C-46)",
+    "statementHash": "stmt-8d3e744c",
+    "layer": "cross-family-judge",
+    "role": "independent cross-family lawyer agent (blind bilingual verification run)",
+    "modelFamilyAndVersion": "Google Gemini (Gemini 4 Hydrogen, High runner; isolated Gemini Pro statutory advisor on escalated/borderline calls)",
+    "sameFamilyAsDrafter": "no (docs/rules-blocks.json on main and tools/rules_cc-sentencing-dispositions-probation-administration.py record OpenAI Codex GPT-6 family as drafter)",
+    "date": "2026-12-17",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356. Criminal Code (C-46) EN (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679) pit-date 2026-07-18, current-to 2026-07-21. Interpretation Act (I-21) EN/FR pit-date 2024-11-27, current-to 2025-07-24. Youth Criminal Justice Act (Y-1.5) EN/FR pit-date 2026-07-18, current-to 2026-07-21. Samples of Bodily Substances Regulations (SOR/2014-304) EN/FR pit-date 2018-11-23, current-to 2025-07-24.",
+    "packetPath": "src-data/laws-lois-xml/eng/acts/C-46.xml, src-data/laws-lois-xml/fra/lois/C-46.xml, src-data/laws-lois-xml/eng/acts/I-21.xml, src-data/laws-lois-xml/fra/lois/I-21.xml, src-data/laws-lois-xml/eng/acts/Y-1.5.xml, src-data/laws-lois-xml/fra/lois/Y-1.5.xml, src-data/laws-lois-xml/eng/regulations/SOR-2014-304.xml, src-data/laws-lois-xml/fra/reglements/DORS-2014-304.xml, results/cc-sentencing-dispositions-probation-administration-rules.json, docs/error-patterns.md",
+    "scope": "42 of 42 rules, 336 of 336 fields (kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French bilingual pass across two bounded batches (rules 1-21 and 22-42)",
+    "applicabilityPreflight": {
+      "applicableInterval": "[2019-09-19, 2026-07-21] (open upper bound only up to pinned consolidation current-to date; s. 732.11 inforce-start-date 2015-03-31, s. 732.2 inforce-start-date 2004-04-22, s. 733 inforce-start-date 2003-01-01, s. 733.1 inforce-start-date 2015-07-17 with s. 733.1(1)(b) amended effective 2019-09-19 by 2019, c. 25, s. 298)",
+      "repealsOrPlaceholders": "none in ss. 732.11-733.1",
+      "youthBoundary": "YCJA (Y-1.5) s. 50(1) excludes Part XXIII from YCJA proceedings except listed provisions (none of ss. 732.11-733.1), while s. 74(1) applies Parts XXIII and XXIV to adult sentences; youth probation is separately governed by Y-1.5 ss. 42(2)(k), 55, 56."
+    }
+  },
+  "mechanicalLayers": {
+    "rules_block_checker": "C-46 cc-sentencing-dispositions-probation-administration: 42 rules (0 definitions; kinds: {'applicationGate': 13, 'duty': 4, 'penalty': 4, 'permission': 3, 'power': 13, 'prohibition': 4, 'saving': 1}), 15 override edges (8 resolved inside the block, 7 marked unencoded), 39 defLinks, 103 prose conditions, 4 combination theorems, 7 golden theorems; all quote, override-words and section checks pass",
+    "check_golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "check_counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+    "accounting": "accounting: 42 rules, 0 unaccounted items",
+    "comparators": "not-applicable (0 typed formulas)",
+    "boundary": "not-applicable (0 typed formulas)",
+    "properties": "not-applicable (0 typed formulas)",
+    "lake_env_lean": "lake env lean CaLaw/Rules/ProbationAdministration.lean exited 0",
+    "sorry_native_decide_grep": "0 matches for sorry or native_decide in CaLaw/ and Rules/"
+  },
+  "summary": {
+    "rulesTotal": 42,
+    "rulesAllEightFieldsOk": 31,
+    "fieldsTotal": 336,
+    "totals": {
+      "ok": 317,
+      "wrong": 7,
+      "missing": 1,
+      "contestable": 11
+    },
+    "byField": {
+      "kind": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 37,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 5
+      },
+      "conditions": {
+        "ok": 36,
+        "wrong": 2,
+        "missing": 1,
+        "contestable": 3
+      },
+      "amounts": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 42,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 38,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 2
+      },
+      "defLinks": {
+        "ok": 38,
+        "wrong": 3,
+        "missing": 0,
+        "contestable": 1
+      }
+    },
+    "gapCallsTotal": 24,
+    "escalationsTotal": 5,
+    "anchorFailures": 0
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-732.11-1",
+      "provision": "732.11(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"No person shall use a bodily substance... except for the purpose of determining...\" and FR \"Il est interdit d'utiliser les substances corporelles..., si ce n'est pour vérifier...\" impose a statutory prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"any person\" matches EN \"No person shall use\" and FR impersonal prohibition \"Il est interdit d'utiliser\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN \"No person shall use a bodily substance provided under a probation order except for the purpose of determining whether an offender is complying with a condition of the order\" (FR \"Il est interdit d'utiliser les substances corporelles... si ce n'est pour vérifier le respect d'une condition de l'ordonnance\") states a prohibition, whereas statement writes positively \"A person may use the bodily substance only to determine...\" and narrows \"a condition of the order\" to \"the probation condition\", creating tension with s. 732.1(10) restrictions on authorized samplers/analysts."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions record both the factual trigger (\"provided under a probation order\") and the internal sole-purpose carve-out (\"determining whether an offender is complying with a condition of the order that they abstain from the consumption of drugs, alcohol or any other intoxicating substance\"), though phrasing [1] negatively as an \"unless\" carve-out would better match kind=prohibition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric thresholds, periods, or rates appear in EN or FR s. 732.11(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "S. 732.11(1) states a qualitative use prohibition with no arithmetic computation."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "overrides[0].words \"except for the purpose of determining whether an offender is complying\" truncates mid-clause before \"with a condition of the order that they abstain from the consumption of drugs, alcohol or any other intoxicating substance\", and target \"checking compliance with the order's abstinence condition\" names the excepted purpose rather than the 732.11(1) prohibition (whereas internal \"except\" carve-outs in unsplit rules belong in conditions with overrides: [])."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition in EXTERNAL_DEFINITIONS is used in s. 732.11(1); unencoded C-46 s. 2 terms (\"person\", \"offender\") and s. 732.1/SOR-2014-304 terms (\"bodily substance\") are recorded as closure gaps."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definitions of 'every one, person and owner' and 'offender' (FR 'contrevenant' in s. 2 vs 'délinquant' in s. 732.11(1)); Interpretation Act s. 35(1) definition of 'person'",
+          "whereItLives": "C-46 s. 2; I-21 s. 35(1) (unencoded in EXTERNAL_DEFINITIONS)",
+          "whichRuleFieldsItLimits": [
+            "actor",
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        },
+        {
+          "whatIsMissing": "Prescribed bodily substances and authorized collection/analysis rules under s. 732.1(3)(c.1)-(c.2), (8)-(10) and SOR/2014-304 ss. 2-7",
+          "whereItLives": "C-46 s. 732.1(3)(c.1)-(c.2), (8)-(10); Samples of Bodily Substances Regulations, SOR/2014-304",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.11-2",
+      "provision": "732.11(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"no person shall use, disclose or allow the disclosure\" and FR \"il est interdit d'utiliser ou de communiquer ou laisser communiquer\" state a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"any person\" matches EN \"no person\" and FR impersonal \"il est interdit\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states \"must not use, disclose or allow disclosure of the analysis results, subject to subsection (3)\". Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the nexus to \"analysis of a bodily substance provided under a probation order\" and the \"Subject to subsection (3)\" qualification."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.11(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "S. 732.11(2) contains no arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge targeting \"732.11(3)\" (targetEncoded: true) accurately quotes \"Subject to subsection (3)\" (FR \"Sous réserve du paragraphe (3)\")."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in s. 732.11(2)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of 'every one, person and owner' and I-21 s. 35(1) 'person'; SOR/2014-304 s. 4 prescribed bodily substances",
+          "whereItLives": "C-46 s. 2; I-21 s. 35(1); SOR/2014-304 s. 4",
+          "whichRuleFieldsItLimits": [
+            "actor",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.11-3-OFFENDER",
+      "provision": "732.11(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"may be disclosed to the offender\" and FR \"peuvent être communiqués au délinquant\" state a statutory permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Because the statute uses passive \"may be disclosed\", \"a person disclosing probation sample results\" properly identifies the actor exercising the permission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states \"The analysis results may be disclosed to the offender they concern.\" Bilingual pass: EN \"to whom they relate\" and FR \"au délinquant en cause\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the source-of-results prerequisite and the \"offender to whom the results relate\" recipient condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this branch of s. 732.11(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.11(3)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "exception edge targeting \"732.11(2)\" (targetEncoded: true) quotes \"may be disclosed to the offender to whom they relate\" and points from the permissive exception to the s. 732.11(2) prohibition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in this branch."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of 'offender'",
+          "whereItLives": "C-46 s. 2",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.11-3-PROCEEDING",
+      "provision": "732.11(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"may also be used or disclosed\" and FR \"peuvent aussi être utilisés ou communiqués\" state a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a person using or disclosing probation sample results\" properly supplies the agent of the passive statutory verb."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures use or disclosure \"in a s. 733.1 investigation or proceeding concerning a s. 733.1 offence\". Bilingual pass: EN \"in the course of an investigation of, or in a proceeding for, an offence under section 733.1\" and FR \"dans le cadre d'une enquête relative à l'infraction prévue à l'article 733.1 ou lors de poursuites intentées à l'égard d'une telle infraction\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the bodily-substance-analysis nexus and the s. 733.1 investigation/proceeding context."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this branch."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in this branch."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "exception edge targeting \"732.11(2)\" (targetEncoded: true) quotes the investigative/proceeding limb and correctly displaces the s. 732.11(2) prohibition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in this branch."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.11-3-RESEARCH",
+      "provision": "732.11(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"may also be used or disclosed\" / \"peuvent aussi être utilisés ou communiqués\", matching permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a person using or disclosing probation sample results\" fits the passive statutory clause."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states anonymous results may be used or disclosed for statistical or other research purposes. Bilingual pass: EN \"if the results are made anonymous, for statistical or other research purposes\" and FR \"s'ils sont dépersonnalisés, aux fins de recherche ou d'établissement de statistiques\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the results nexus, anonymization requirement, and statistical or other research purpose."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this branch."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in this branch."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "exception edge targeting \"732.11(2)\" (targetEncoded: true) quotes \"if the results are made anonymous, for statistical or other research purposes\" and points to the overridden prohibition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in this branch."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.11-4",
+      "provision": "732.11(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"is guilty of an offence punishable on summary conviction\" and FR \"est coupable d'une infraction punissable sur déclaration de culpabilité par procédure sommaire\" establish offence liability (kind=penalty)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a person who contravenes subsection (1) or (2)\" names the person liable rather than the court (consistent with Error Pattern 46)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states summary conviction offence liability for contravening s. 732.11(1) or (2) and properly flags s. 787(1) as an external dependency. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition \"The person contravenes s. 732.11(1) or (2).\" matches the statutory predicate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric penalty appears in s. 732.11(4); general summary penalty limits reside in s. 787(1) outside this slice."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.11(4)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.11(4)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in s. 732.11(4)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "General summary conviction penalty ceiling ($5,000 fine / 2 years less a day imprisonment) in C-46 s. 787(1), plus I-21 s. 35(1) 'contravene' and C-46 s. 2 'every one, person and owner'",
+          "whereItLives": "C-46 ss. 2, 787(1); I-21 s. 35(1)",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "amounts"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-1",
+      "provision": "732.2(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"A probation order comes into force\" (FR \"L'ordonnance de probation entre en vigueur :\") governs when probation orders take effect (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a probation order\" matches the grammatical subject of \"comes into force\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that a probation order comes into force at the applicable event under paragraph (a), (b), or (c). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records existence of a probation order and explicitly marks the interaction of overlapping delayed branches (b) and (c) as outside this slice."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in the s. 732.2(1) chapeau."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(1)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in the chapeau."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in the s. 732.2(1) chapeau."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Resolution of priority when an offender is simultaneously subject to qualifying imprisonment under (1)(b) and a conditional sentence order under (1)(c)",
+          "whereItLives": "C-46 s. 732.2(1)(b)-(c) and sentencing case law",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-1-A",
+      "provision": "732.2(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the default date on which a probation order takes effect (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits \"a probation order\" from the s. 732.2(1) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the ordinary commencement date is the date the order is made while noting delayed commencement in (b) and (c). Bilingual pass: EN \"on the date on which the order is made\" and FR \"à la date à laquelle elle est rendue\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records that a probation order is made and neither delayed commencement case in (b) or (c) applies."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(1)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(1)(a)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(1)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in s. 732.2(1)(a) (C-46 s. 3.1(1) is a general effective-time rule, not a term definition)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-1-B-RELEASE",
+      "provision": "732.2(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when a probation order linked to qualifying imprisonment comes into force (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits \"a probation order\" qualified by the paragraph (b) imprisonment trigger."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states commencement upon release from prison with the separate expiry rule for conditional release. Bilingual pass: EN \"as soon as the offender is released from prison\" and FR \"dès sa sortie de prison\" agree."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[1] states \"The release from prison is unconditional.\", whereas EN \"as soon as the offender is released from prison or, if released from prison on conditional release, at the expiration of the sentence of imprisonment\" (FR \"dès sa sortie de prison, ou, s'il est libéré sous condition, à la fin de sa période d'emprisonnement\") excludes only release \"on conditional release\" (\"libéré sous condition\"); e.g. release on judicial interim release pending appeal is not \"unconditional\" yet is not statutory conditional release."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(1)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(1)(b)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "Under docs/rule-shape.md (\"The edge sits on the provision whose text contains the words, never on the provision they describe\"), this rule quotes the sibling branch's words \"if released from prison on conditional release\" (which belong to CC-732.2-1-B-EXPIRY) and attaches an exception edge targeting itself (\"immediate commencement on prison release under 732.2(1)(b)\", targetEncoded: false)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in s. 732.2(1)(b)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definitions of 'offender' and 'prison', plus external meaning of 'conditional release' (Corrections and Conditional Release Act) and s. 731(1)(b) imprisonment rules",
+          "whereItLives": "C-46 ss. 2, 731(1)(b); Corrections and Conditional Release Act",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-1-B-EXPIRY",
+      "provision": "732.2(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes commencement at expiration of the imprisonment sentence upon conditional release (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a probation order linked to qualifying imprisonment\" accurately identifies the governed order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states delayed commencement at expiration of the imprisonment sentence when released on conditional release. Bilingual pass: EN \"if released from prison on conditional release, at the expiration of the sentence of imprisonment\" and FR \"s'il est libéré sous condition, à la fin de sa période d'emprisonnement\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the qualifying imprisonment trigger (s. 731(1)(b) or prior imprisonment for another offence) and conditional release."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(1)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(1)(b)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Disjunctive \"or, if released from prison on conditional release\" / \"ou, s'il est libéré sous condition\" states an alternative statutory branch rather than an express override keyword, so overrides: [] is appropriate alongside removing the mis-sited edge from CC-732.2-1-B-RELEASE."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in s. 732.2(1)(b)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definitions of 'offender' and 'prison'; Corrections and Conditional Release Act meaning of 'conditional release'",
+          "whereItLives": "C-46 s. 2; Corrections and Conditional Release Act",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-1-C",
+      "provision": "732.2(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes commencement at expiration of a conditional sentence order (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a probation order linked to a conditional sentence order\" accurately identifies the governed order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states commencement at expiration of the conditional sentence order. Bilingual pass: EN \"where the offender is under a conditional sentence order, at the expiration of the conditional sentence order\" and FR \"lorsque le délinquant a été condamné avec sursis, à la fin de la période de sursis\" share the meaning of an unexpired conditional sentence order under s. 742.1."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition \"The offender is under a conditional sentence order.\" matches the enacted prerequisite."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(1)(c)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(1)(c)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(1)(c)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in s. 732.2(1)(c)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of 'offender' and s. 742.1 conditional sentence order regime",
+          "whereItLives": "C-46 ss. 2, 742.1",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-2",
+      "provision": "732.2(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Shared chapeau \"Subject to subsection (5),\" (FR \"Sous réserve du paragraphe (5) :\") subordinates paragraphs (a) and (b) to subsection (5) (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a probation order\" matches the subject governed by paragraphs (a) and (b)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that paragraphs (a) and (b) govern continuing force and ordinary duration limit subject to subsection (5). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records applicability to continued force or duration under subsection (2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities sit in the chapeau itself (the 3-year cap sits in paragraph (2)(b))."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in the chapeau."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge targeting \"732.2(5)\" (targetEncoded: true) accurately quotes \"Subject to subsection (5)\"."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in the chapeau."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-2-A",
+      "provision": "732.2(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Preserves continued force of the probation order upon subsequent conviction or fine-default imprisonment (kind=saving per docs/rule-shape.md)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the existing probation order\" matches \"the order continues in force\" / \"l'ordonnance reste en vigueur\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the saving subject to s. (5) and the impossibility carve-out, while conditions[0] supplies the triggering conviction/fine-default imprisonment prerequisite. Bilingual pass: EN \"for the time being\" and FR \"temporairement\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the conviction (including s. 733.1) or s. 731(1)(b) fine-default imprisonment trigger, the impossibility extent/duration limit, and s. (5) qualification."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(2)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(2)(a)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries both the shared chapeau subjectTo edge to \"732.2(5)\" (targetEncoded: true, per Error Pattern 48) and the internal exception edge quoting \"except in so far as the sentence renders it impossible for the offender for the time being to comply with the order\" with explanatory note."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-FINE for \"default of payment of a fine\" (\"défaut de paiement d'une amende\")."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of 'offender' and interplay with s. 734(4) fine-default imprisonment mechanism",
+          "whereItLives": "C-46 ss. 2, 734(4)",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-2-B",
+      "provision": "732.2(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"no probation order shall continue in force for more than three years\" (FR \"la durée d'application maximale d'une ordonnance de probation est de trois ans\") states a prohibition ceiling."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a probation order\" matches the statutory subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the three-year maximum duration from commencement subject to s. (5). Bilingual pass: EN \"after the date on which the order came into force\" explicitly supplies the commencement anchor implied by FR \"durée d'application maximale\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the commencement-date anchor and s. (5) qualification."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records [[\"ordinary duration maximum (years from commencement)\", 3, 1]], matching \"three years\" / \"trois ans\"."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Duration cap is recorded in amounts; no algebraic formula is required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries shared chapeau subjectTo edge targeting \"732.2(5)\" (targetEncoded: true), reflecting that s. 732.2(5)(e) permits a 1-year extension."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in s. 732.2(2)(b)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-3-APPEAR",
+      "provision": "732.2(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"A court... may at any time... require the offender to appear before it\" and FR \"Le tribunal... peut, à tout moment... ordonner au délinquant de comparaître devant lui\" confer a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches EN \"A court that makes a probation order\" and FR \"Le tribunal qui a rendu une ordonnance de probation\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's power at any time to require appearance on application by the offender, probation officer, or prosecutor. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the application prerequisite by offender, probation officer, or prosecutor (while rightly reserving \"after hearing\" for the dispositive paragraphs (a)-(c))."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(3)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in this clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT for \"court\" / \"tribunal\"."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definitions of 'offender' and 'prosecutor', and statutory meaning of 'probation officer'",
+          "whereItLives": "C-46 s. 2; provincial correctional legislation",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-3-A",
+      "provision": "732.2(3)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"may... make any changes\" / \"peut... apporter... les modifications\", matching power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches the s. 732.2(3) chapeau."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Surfaces the genuine EN/FR divergence between \"since those conditions were prescribed\" and \"depuis qu'elle a été rendue\" (the order), but leaves intermediate cases as \"require further review\" without a Layer 6 adjudication or settled Daoust shared-meaning call."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[3] asserts \"including a simultaneous change\", which has no textual basis in EN \"since those conditions were prescribed\" or FR \"depuis qu'elle a été rendue\" (the divergence turns on two distinct historical reference dates when conditions were modified after the original order, not simultaneity), and leaves the divergence reserved in conditions without escalation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(3)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(3)(a)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(3)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT, CC-732.1-1-CHANGE, and CC-732.1-1-OPTIONAL."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In s. 732.2(3)(a), when optional conditions were prescribed or changed after the original probation order was made, is the change in circumstances measured since those conditions were prescribed (EN) or since the probation order was made (FR)?",
+          "readingA": "Common/narrower meaning under R. v. Daoust: change in circumstances occurring after both the making of the order and the prescription of those conditions ('since those conditions were prescribed').",
+          "readingB": "French text ('depuis qu'elle a été rendue', where 'elle' refers to 'une ordonnance de probation'): measures from the making of the probation order (or the order as last endorsed).",
+          "whatTurnsOnIt": "Whether a change in circumstances occurring after the original probation order was made, but before an intervening optional-condition modification, supports a further change under s. 732.2(3)(a)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-3-B",
+      "provision": "732.2(3)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"may... relieve the offender\" / \"peut... relever le délinquant\", matching power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches the s. 732.2(3) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures relief from compliance with any optional condition absolutely or on terms/period the court considers desirable. Bilingual pass: EN \"deems desirable\" and FR \"estime souhaitables\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records application and hearing prerequisites from the shared chapeau while statement carries the discretionary \"terms or period it considers desirable\" scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(3)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(3)(b)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(3)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT and CC-732.1-1-OPTIONAL."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-3-C",
+      "provision": "732.2(3)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"may... decrease the period\" / \"peut... abréger la durée\", matching power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches the s. 732.2(3) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court may decrease the period for which the order remains in force. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the application and hearing prerequisites from s. 732.2(3)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(3)(c)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(3)(c)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(3)(c)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT (and rightly omits CHANGE/OPTIONAL)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-3-ENDORSE",
+      "provision": "732.2(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"the court shall thereupon endorse the probation order accordingly\" and FR \"Dès lors, le tribunal vise l'ordonnance de probation en conséquence\" state a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches \"the court\" / \"le tribunal\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to endorse the order after acting under paragraph (a), (b), or (c). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately records the trigger \"The court acts under s. 732.2(3)(a), (b) or (c).\""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in this clause."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in this clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-3-INFORM",
+      "provision": "732.2(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"the court shall... inform... and give...\", matching duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches \"the court\" / \"le tribunal\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to inform the offender and give a copy of the endorsed order when changing optional conditions under s. (3). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records \"The court changes the optional conditions under s. 732.2(3).\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in this clause."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in this clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT, CC-732.1-1-CHANGE, and CC-732.1-1-OPTIONAL."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-4",
+      "provision": "732.2(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"may be exercised in chambers\" and FR \"peuvent être exercées par le juge en chambre\" confer a permissive judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the judge sitting in chambers\" is explicitly grounded in the enacted FR text \"par le juge en chambre\" (consistent with EN \"exercised in chambers\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states all subsection (3) court functions may be exercised in chambers. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition \"The function is conferred on the court by s. 732.2(3).\" matches the scope of s. 732.2(4)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(4)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(4)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT for \"the court\" / \"au tribunal\"."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-APPEAR",
+      "provision": "732.2(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"the court that made the probation order may, on application by the prosecutor, require the offender to appear before it\" and FR \"le tribunal qui a rendu l'ordonnance de probation peut, à la demande du poursuivant, ordonner au délinquant de comparaître devant lui\" confer a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches the statutory subject verbatim."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's power on the prosecutor's application after a qualifying conviction, and notes \"in addition to any punishment that may be imposed for that offence\". Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records bound offender + subsequent conviction (including s. 733.1), satisfaction of one of (5)(a)-(c), and prosecutor's application (with the (5)(a)/(5)(c) bilingual reservations cross-referenced here and evaluated on those paragraph rules)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(5)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override words appear in this clause (incoming subjectTo edges from s. 732.2(2), (2)(a), and (2)(b) resolve to provision 732.2(5))."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT for \"the court\" / \"le tribunal\"."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definitions of 'offender' and 'prosecutor'",
+          "whereItLives": "C-46 s. 2",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-A",
+      "provision": "732.2(5)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes an appellate-finality condition precedent for s. 732.2(5) to apply (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"an offender bound by a probation order\" accurately identifies the subject of the conviction and appeal status."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN \"the time within which an appeal may be taken against that conviction has expired and the offender has not taken an appeal\" vs FR \"le délai durant lequel un appel de cette déclaration de culpabilité peut être interjeté est expiré ou le délinquant n'a pas interjeté appel\" resolves under R. v. Daoust to the conjunctive shared meaning (expired and no appeal taken, preventing (5)(a) from gutting (5)(b) and (5)(c)), yet statement keeps single-predicate cases \"reserved\" without a formal Layer 6 adjudication."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[2]-[3] embed alternative \"English route:\" and \"French route:\" meta-instructions (\"reserve the result pending shared-meaning adjudication\") inside the structured conditions list instead of settling or formally escalating the Daoust shared-meaning call."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric appeal period is stated in s. 732.2(5)(a) (appeal periods live in Parts XXI/XXVII outside this slice)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(5)(a)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(5)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS appears in s. 732.2(5)(a) (\"court\" sits only in the trailing s. 732.2(5) main clause)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Appeal limitation periods under C-46 Parts XXI and XXVII (ss. 678, 813, 815) and C-46 s. 2 'offender'",
+          "whereItLives": "C-46 ss. 2, 678, 813, 815",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 732.2(5)(a) require both expiry of the appeal period and no appeal taken (EN 'and'), or is either condition sufficient (FR 'ou'), and should the rule state the R. v. Daoust shared meaning without reservation?",
+          "readingA": "R. v. Daoust shared meaning + statutory coherence: 'expired and no appeal taken' (EN 'the time... has expired and the offender has not taken an appeal' is strictly narrower than FR 'ou', and prevents s. 732.2(5)(a) from applying immediately upon conviction before expiry or while a timely appeal is pending, preserving s. 732.2(5)(b) and (c)).",
+          "readingB": "Literal French disjunctive 'ou' ('est expiré ou le délinquant n'a pas interjeté appel'), which would leave single-predicate cases unresolved between EN and FR.",
+          "whatTurnsOnIt": "Whether the court may exercise s. 732.2(5) revocation/modification powers during an unexpired appeal period before any appeal is filed, or after expiry while a timely appeal remains pending."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-B",
+      "provision": "732.2(5)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the dismissed-appeal gate for s. 732.2(5) (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"an offender bound by a probation order\" matches the statutory subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the dismissed-appeal route to s. 732.2(5). Bilingual pass: EN \"the offender has taken an appeal against that conviction and the appeal has been dismissed\" and FR \"il a interjeté appel de cette déclaration de culpabilité et l'appel a été rejeté\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the bound-offender conviction trigger and dismissed-appeal prerequisite."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(5)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(5)(b)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(5)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS appears in s. 732.2(5)(b)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-C",
+      "provision": "732.2(5)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the written-notice waiver/abandonment gate for s. 732.2(5) (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"an offender bound by a probation order\" matches the statutory subject."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurately notes the EN/FR divergence between EN \"has abandoned the appeal\" and FR \"a choisi ... d'abandonner son appel\", but leaves a case turning on written notice of choice before effective abandonment \"reserved\" without a Layer 6 escalation."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[1] (\"or of abandonment as applicable\") and conditions[2] (\"The legal effect if those acts do not coincide is reserved.\") leave the abandonment-limb divergence in an unadjudicated reserved state inside conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(5)(c)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(5)(c)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 732.2(5)(c)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT for \"the court that convicted the offender\" / \"au tribunal qui l'a déclaré coupable\"."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of 'writing' and I-21 s. 35(1) 'writing' (noted in conditions[3]), plus appellate abandonment rules",
+          "whereItLives": "C-46 s. 2; I-21 s. 35(1); Parts XXI/XXVII",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under s. 732.2(5)(c), does the abandonment limb require written notice to the convicting court that the offender has already abandoned the appeal (EN), or is written notice of the offender's choice to abandon it sufficient (FR)?",
+          "readingA": "English text ('that the offender elects not to appeal the conviction or has abandoned the appeal') and R. v. Daoust narrower common meaning: completed abandonment is required before notice triggers s. 732.2(5).",
+          "readingB": "French text ('qu'il a choisi de ne pas interjeter appel de cette déclaration de culpabilité ou d'abandonner son appel'): 'a choisi' governs both limbs, so written notice of the election/choice to abandon suffices.",
+          "whatTurnsOnIt": "Whether s. 732.2(5) is triggered when an offender delivers written notice to the convicting court of a choice to abandon an appeal before formal appellate abandonment takes effect."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-D",
+      "provision": "732.2(5)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"the court... may... revoke the order and impose any sentence\" / \"le tribunal... peut... révoquer l'ordonnance et infliger toute peine\", matching power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches the s. 732.2(5) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the revocation and original-sentencing power for suspended-sentence orders under s. 731(1)(a), in addition to punishment for the new offence. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries all POST_HEARING prerequisites plus the \"probation order was made under paragraph 731(1)(a)\" gate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(5)(d)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(5)(d)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override words appear in s. 732.2(5)(d) (subordination of s. 732.2(2)(a) is recorded on s. 732.2(2) and (2)(a))."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 731(1)(a) suspended sentence rules",
+          "whereItLives": "C-46 s. 731(1)(a)",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-E-CHANGE",
+      "provision": "732.2(5)(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"may... make such changes\" / \"peut... apporter aux conditions facultatives les modifications\", matching power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches the s. 732.2(5) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the power to change optional conditions as the court considers desirable, in addition to punishment for the new offence. Bilingual pass: EN \"deems desirable\" and FR \"estime souhaitables\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries all POST_HEARING prerequisites plus the court's desirability judgment."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this branch of s. 732.2(5)(e)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in this branch."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in this branch."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT, CC-732.1-1-CHANGE, and CC-732.1-1-OPTIONAL."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-E-EXTEND",
+      "provision": "732.2(5)(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"may... extend the period\" / \"peut... prolonger la durée\", matching power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches the s. 732.2(5) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the power to extend the order for a desirable period up to one year, in addition to punishment for the new offence. Bilingual pass: EN \"not exceeding one year\" and FR \"d'au plus un an\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries all POST_HEARING prerequisites, desirability judgment, and the one-year maximum extension limit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records [[\"maximum extension (years)\", 1, 1]], matching \"one year\" / \"un an\"."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Extension cap is carried in amounts; no algebraic formula is required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override words appear in this branch (subordination of s. 732.2(2)(b)'s three-year limit is recorded on s. 732.2(2) and (2)(b))."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT (and rightly omits CHANGE/OPTIONAL)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-ENDORSE",
+      "provision": "732.2(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"the court shall thereupon endorse the probation order accordingly\" and FR \"Dès lors, le tribunal vise l'ordonnance de probation en conséquence\" impose a mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches \"the court\" / \"le tribunal\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to endorse the order after acting under paragraph (d) or (e). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition \"The court acts under s. 732.2(5)(d) or (e).\" matches the statutory trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in this clause."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in this clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-5-INFORM",
+      "provision": "732.2(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Inherits \"the court shall... inform... and give...\", matching duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches \"the court\" / \"le tribunal\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to inform the offender and provide a copy of the endorsed order upon changing optional conditions or extending the order under s. (5). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition \"The court changes the optional conditions or extends the order under s. 732.2(5).\" matches the statutory trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in this clause."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in this clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT, CC-732.1-1-CHANGE, and CC-732.1-1-OPTIONAL."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-732.2-6",
+      "provision": "732.2(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"The provisions of Parts XVI and XVIII... apply... to proceedings under subsections (3) and (5)\" gates the application of external appearance-compulsion provisions (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"proceedings under subsection (3) or (5)\" matches the procedural domain to which Parts XVI and XVIII are applied."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the mutatis mutandis application of Parts XVI and XVIII appearance-compulsion provisions to s. 732.2(3) and (5) proceedings. Bilingual pass: EN \"with such modifications as the circumstances require\" and FR \"avec les adaptations nécessaires\" agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the s. 732.2(3)/(5) proceeding requirement and scopes the incorporation strictly to appearance compulsion."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 732.2(6)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 732.2(6)."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Uses subjectTo targeting Parts XVI and XVIII for \"The provisions of Parts XVI and XVIII with respect to compelling the appearance of an accused before a justice apply, with such modifications as the circumstances require\", even though s. 732.2(6) contains no \"subject to\" (\"sous réserve de\") subordination words, imports those Parts mutatis mutandis into subsections (3) and (5) rather than yielding to them, and omits the modification qualifier and schema strain from overrides[0].note."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-ACCUSED for \"an accused\" / \"d'un accusé\"."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "Parts XVI and XVIII appearance-compulsion provisions (e.g. ss. 515, 524, 537) and C-46 s. 2 definition of 'justice'",
+          "whereItLives": "C-46 s. 2, Parts XVI and XVIII",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "conditions",
+            "overrides"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should an incorporation-by-reference applicationGate like s. 732.2(6) ('apply, with such modifications as the circumstances require') carry subjectTo edges to the incorporated Parts, or overrides: []?",
+          "readingA": "Under docs/rule-shape.md ('Choose the edge from the operative words'; cf. ITA-9-2 in pilot), incorporation by reference does not override or subordinate s. 732.2(6) to Parts XVI/XVIII and carries overrides: [] (or at minimum notes the mutatis mutandis modification and schema strain).",
+          "readingB": "Under docs/rule-shape.md ('A gate can also have a subjectTo edge') and Pattern 101, affirmative 'provisions ... apply' gates use subjectTo targeting the applied Parts because OverrideKind has no 'applies'/'incorporates' kind.",
+          "whatTurnsOnIt": "Whether the override graph treats s. 732.2(6) as subordinated to Parts XVI and XVIII without modification, or as a mutatis mutandis incorporation gate."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733-1-TRANSFER",
+      "provision": "733(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"the court that made the order may, subject to subsection (1.1), transfer the order\" and FR \"le tribunal qui a rendu l'ordonnance peut, sous réserve du paragraphe (1.1)... transférer l'ordonnance\" confer a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" matches the statutory subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the court's power to transfer a probation order to a qualifying court in another territorial division on a probation officer's application, subject to s. 733(1.1). Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Faithfully captures bound status, relocation/conviction/s. 730 discharge (including s. 733.1) in another territorial division, probation officer application, counterfactual mode-of-trial jurisdiction test on the recipient court, and s. (1.1) consent."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 733(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733(1)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge targeting \"733(1.1)\" (targetEncoded: true) accurately quotes \"subject to subsection (1.1)\"."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT (CC-730-3 is a non-conviction deeming rule rather than a definition of 'discharged under section 730')."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definitions of 'offender' and 'territorial division', s. 730 discharge rules, mode-of-trial court jurisdiction rules, and meaning of 'probation officer'",
+          "whereItLives": "C-46 ss. 2, 730, Parts XIX/XXVII; provincial correctional law",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733-1-ENFORCE",
+      "provision": "733(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"the order may thereafter be dealt with and enforced by the court to which it is so transferred\" and FR \"le tribunal auquel l'ordonnance a été transférée peut, dès lors, statuer sur l'ordonnance et l'appliquer\" confer a power on the transferee court."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court to which the probation order is transferred\" matches the statutory subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the transferee court's power to deal with and enforce the order in all respects as if it had made the order. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition \"The probation order was transferred to the recipient court under subsection (1).\" matches \"so transferred\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in this clause."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "deeming edge (targetEncoded: false) accurately quotes \"as if that court had made the order\" and captures the legal fiction."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733-11",
+      "provision": "733(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"The transfer may be granted only with\" (FR \"L'ordonnance ne peut être transférée :\") gates when a s. 733(1) transfer may be granted (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"the court that made the probation order\" supplies the transferring court from s. 733(1) because s. 733(1.1) uses passive \"may be granted\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Accurately identifies the divergence between EN \"only with (a) ..., if ...; or (b) ..., if ...\" and FR \"L'ordonnance ne peut être transférée : a) qu'avec ..., si ...; b) qu'avec ..., si ...\" when both triggers apply, but leaves that joint-trigger case \"reserved\" without a Layer 6 adjudication."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[1] directs \"If both apply, reserve the result\" rather than settling or escalating the bilingual joint-trigger question for Layer 6 adjudication."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 733(1.1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733(1.1)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No outgoing override words appear in the s. 733(1.1) chapeau (incoming subjectTo edge sits on CC-733-1-TRANSFER)."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-716-COURT even though neither \"court\" nor \"tribunal\" appears anywhere in s. 733(1.1)'s enacted XML text (\"The transfer may be granted only with\" / \"L'ordonnance ne peut être transférée :\"), reflecting actor supplied from s. 733(1) rather than s. 733(1.1)'s text (Error Pattern 19 tension; CC-2-AG matches statement's summary of (a)-(b))."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "I-21 s. 35(1) definition of 'province' (noted in conditions[2])",
+          "whereItLives": "I-21 s. 35(1)",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under s. 733(1.1), when a probation order from a prosecution instituted by or on behalf of the Attorney General of Canada is proposed to be transferred between different provinces (both triggers in (a) and (b) satisfied), is consent required from both Attorneys General or only one?",
+          "readingA": "Cumulative consents (R. v. Daoust common narrower rule + FR syntax): FR 'ne peut être transférée : a) qu'avec ..., si ...; b) qu'avec ..., si ...' omits 'ou' and imposes two independent restrictions, so when both 'si' clauses hold, both consents are required (consistent with distributive reading of EN 'only with (a) if X or (b) if Y').",
+          "readingB": "Disjunctive EN 'or' ('The transfer may be granted only with (a) ...; or (b) ...'): literally satisfied if either consent is obtained when both triggers hold.",
+          "whatTurnsOnIt": "Whether an interprovincial transfer of a federally prosecuted probation order requires both the provincial Attorney General's consent and the Attorney General of Canada's consent."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733-11-A",
+      "provision": "733(1.1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the interprovincial Attorney General consent gate under s. 733(1.1) (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits \"the court that made the probation order\" as the actor proposing the transfer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the requirement for consent of the Attorney General of the province where the order was made for interprovincial transfers. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the different-province territorial-division trigger, notes I-21 s. 35(1) and C-46 s. 2 AG territorial rules, and cross-references the s. 733(1.1) joint-trigger reservation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 733(1.1)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733(1.1)(a)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 733(1.1)(a)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Links CC-716-COURT even though neither \"court\" nor \"tribunal\" appears anywhere in s. 733(1.1) or s. 733(1.1)(a) (\"the consent of the Attorney General of the province in which the probation order was made, if the two territorial divisions are not in the same province\"), nor in statement or conditions (Error Pattern 19 surplus link; CC-2-AG is ok)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of 'territorial division' and I-21 s. 35(1) 'province'",
+          "whereItLives": "C-46 s. 2; I-21 s. 35(1)",
+          "whichRuleFieldsItLimits": [
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733-11-B",
+      "provision": "733(1.1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the Attorney General of Canada consent gate under s. 733(1.1) (applicationGate)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits \"the court that made the probation order\" as the actor proposing the transfer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the requirement for consent of the Attorney General of Canada when the underlying proceedings were instituted by or on behalf of the AGC. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the proposed transfer and federal-institution trigger, and cross-references the s. 733(1.1) joint-trigger reservation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 733(1.1)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733(1.1)(b)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 733(1.1)(b)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Links CC-716-COURT even though neither \"court\" nor \"tribunal\" appears anywhere in s. 733(1.1) or s. 733(1.1)(b) (\"the consent of the Attorney General of Canada, if the proceedings that led to the issuance of the probation order were instituted by or on behalf of the Attorney General of Canada\"), nor in statement or conditions (Error Pattern 19 surplus link; CC-2-AG is ok noting s. 2 defines 'Attorney General' generally)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733-2",
+      "provision": "733(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"the powers of that court... may be exercised\" and FR \"les pouvoirs de ce tribunal... peuvent être exercés\" confer a substitute judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"any other court of equivalent jurisdiction in the same province\" matches the statutory recipient of power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states a court of equivalent jurisdiction in the same province may exercise the powers of an issuing or transferee court unable to act for any reason. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records inability to act of the issuing or s. 733(1) transferee court and the same-province equivalent-jurisdiction condition (noting I-21 s. 35(1) \"province\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 733(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733(2)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 733(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-716-COURT."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "I-21 s. 35(1) definition of 'province' and provincial court-structure statutes determining 'equivalent jurisdiction'",
+          "whereItLives": "I-21 s. 35(1); provincial courts legislation",
+          "whichRuleFieldsItLimits": [
+            "actor",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733.1-1",
+      "provision": "733.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"is guilty of\" and FR \"est coupable :\" define the hybrid breach offence (kind=penalty)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"an offender bound by a probation order\" names the person liable (consistent with Error Pattern 46)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states breach offence liability where an offender bound by a probation order fails or refuses to comply without reasonable excuse. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records bound status and failure or refusal to comply without reasonable excuse."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric penalties sit in the chapeau (sentencing options sit in paragraphs (a) and (b))."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733.1(1)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 733.1(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS is used in s. 733.1(1)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "C-46 s. 2 definition of 'offender' and common-law mens rea / 'reasonable excuse' jurisprudence",
+          "whereItLives": "C-46 s. 2; case law (outside packet)",
+          "whichRuleFieldsItLimits": [
+            "actor",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733.1-1-A",
+      "provision": "733.1(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"an indictable offence and is liable to imprisonment for a term of not more than four years\" (FR \"soit d'un acte criminel et passible d'un emprisonnement maximal de quatre ans\") states indictable offence liability and maximum penalty (penalty)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"an offender bound by a probation order\" names the person liable (consistent with Error Pattern 46)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states indictable offence liability up to four years imprisonment. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records breach conditions plus proceeding by indictment."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records [[\"maximum imprisonment on indictment (years)\", 4, 1]], matching \"four years\" / \"quatre ans\"."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Penalty ceiling is carried in amounts; no algebraic formula is required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 733.1(1)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS appears in s. 733.1(1)(a)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733.1-1-B",
+      "provision": "733.1(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"an offence punishable on summary conviction\" and FR \"soit d'une infraction punissable sur déclaration de culpabilité par procédure sommaire\" state summary offence liability (penalty)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"an offender bound by a probation order\" names the person liable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states summary conviction liability and properly marks Part XXVII general punishment rules as an external dependency. Bilingual pass: EN and FR agree."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records breach conditions plus summary mode of proceeding."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric penalty appears in s. 733.1(1)(b) (general summary ceiling lives in s. 787(1))."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733.1(1)(b)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases appear in s. 733.1(1)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition from EXTERNAL_DEFINITIONS appears in s. 733.1(1)(b)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "General summary conviction penalty limits in C-46 s. 787(1) and Part XXVII procedure",
+          "whereItLives": "C-46 s. 787(1), Part XXVII",
+          "whichRuleFieldsItLimits": [
+            "statement",
+            "amounts"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733.1-2-VENUE",
+      "provision": "733.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"may be tried and punished by any court\" and FR \"peut être jugé et condamné par tout tribunal compétent\" confer trial and punishment power (power)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor \"a court with jurisdiction to try the offence in a specified place\" matches \"any court having jurisdiction to try that offence in the place...\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states alternative venue jurisdiction and notes the second clause's institution restriction outside the province of alleged commission. Bilingual pass: EN \"An accused who is charged\" and FR \"Le délinquant qui est inculpé\" agree on scope because only an offender can commit s. 733.1(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records s. 733.1(1) charge, listed venue jurisdiction, cross-reference to the consent restriction, and I-21 s. 35(1) province scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 733.1(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733.1(2)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words sit in the first venue clause (the \"but where...\" restriction sits on CC-733.1-2-CONSENT)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Links CC-2-AG even though \"Attorney General\" (\"procureur général\") appears only in the second clause of s. 733.1(2) (\"without the consent of the Attorney General of that province\", encoded as CC-733.1-2-CONSENT), and does not appear in this rule's clause, actor, statement, or conditions (Error Pattern 19 surplus link)."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "I-21 s. 35(1) definition of 'province' and territorial/provincial court trial jurisdiction rules",
+          "whereItLives": "I-21 s. 35(1); C-46 Parts XIX and XXVII",
+          "whichRuleFieldsItLimits": [
+            "actor",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-733.1-2-CONSENT",
+      "provision": "733.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN \"no proceedings in respect of that offence shall be instituted in that place without the consent\" and FR \"aucune poursuite concernant cette infraction ne peut être engagée en ce lieu sans le consentement\" impose a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Because the clause is passive (\"shall be instituted\" / \"ne peut être engagée\"), actor \"the authority instituting proceedings under subsection (1)\" accurately identifies who bears the prohibition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states consent must come from the Attorney General of the province of alleged commission. Bilingual pass (R. v. Daoust): EN \"outside the province in which the offence is alleged to have been committed ... of that province\" explicitly anchors FR \"de la province\" to the province of alleged commission."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Omits the express statutory carve-out \"without the consent of the Attorney General of that province\" (FR \"sans le consentement du procureur général de la province\") from conditions, leaving the four listed conditions without the absence-of-consent predicate required under docs/rule-shape.md and Error Patterns 30/32."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric quantities appear in s. 733.1(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic computation appears in s. 733.1(2)."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Placement and direction of the exception edge on CONSENT quoting \"but where the place where the accused is found, is arrested or is in custody is outside the province in which the offence is alleged to have been committed, no proceedings in respect of that offence shall be instituted in that place without the consent of the Attorney General of that province\" are right, but target \"the alternative-location venue route in the first clause of 733.1(2)\" sets targetEncoded: false even though CC-733.1-2-VENUE is encoded in this slice, without disclosing the schema convention strain in overrides[0].note."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Correctly links CC-2-AG (\"Attorney General\") and CC-716-ACCUSED (\"the accused\" appears in EN clause 2's \"where the accused is found, is arrested or is in custody\", while FR uses \"Le délinquant\" / \"il\")."
+        }
+      },
+      "gapCalls": [
+        {
+          "whatIsMissing": "I-21 s. 35(1) definition of 'province' and C-46 s. 2 'offender' (for FR 'Le délinquant')",
+          "whereItLives": "I-21 s. 35(1); C-46 s. 2",
+          "whichRuleFieldsItLimits": [
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
