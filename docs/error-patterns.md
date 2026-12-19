@@ -827,7 +827,31 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
-### 46. Penalty rules naming the sentencing court as actor instead of the person liable
+### 46. A bar encoded as an exemption
+
+A provision that bars an act unless a condition is met—while
+displacing a general duty—is encoded with `kind` `exemption` instead
+of `prohibition`. Unlike a true exemption (`"shall not be required"`
+/ `"n’est pas requise"`, or `"need not"` / `"il n’est pas nécessaire"`),
+which merely lifts a duty and leaves the actor free to act, a bar
+flips the default to non-performance until a releasing condition is
+satisfied; the displacement belongs on the `exception` override edge,
+leaving `kind` to carry the provision's own operative norm. Instance:
+Bankruptcy and Insolvency Act s. 155(c) (`BIA-155-c` in
+`bia-claims-priorities`, Finding #257, fixed in PR #265), where
+`"a notice of the bankruptcy shall not be published in a local
+newspaper unless..."` / `"avis de la faillite ne peut être publié
+dans un journal local à moins que..."` was encoded as `exemption`
+alongside `BIA-155-b` (`"shall not be required"`) because it displaces
+the s. 102(4) publication duty (`BIA-102-4`). Check: no complete
+mechanical form; trigger and override accounting pass because the
+`exception` edge is already present. A candidate screen is any
+`exemption` rule whose quote contains `"shall not"` without `"be
+required"`, or whose French text reads `"ne peut"`, sent to second
+reading to check `kind` against both English and French operative
+verbs before its override edges.
+
+### 47. Penalty rules naming the sentencing court as actor instead of the person liable
 
 A penalty rule records the court that imposes the sentence as its `actor`,
 although the statute places the liability on the offender. Instance:
@@ -841,7 +865,7 @@ mechanical form. Compare the `actor` field to the provision's grammatical
 and legal subject of liability, distinguishing that person from the court
 authorized to impose the punishment.
 
-### 47. A required agreement term recast as an actual performance condition
+### 48. A required agreement term recast as an actual performance condition
 
 A rule governing permission to enter an agreement recasts a required
 term of the agreement at the time of entry into a condition requiring
