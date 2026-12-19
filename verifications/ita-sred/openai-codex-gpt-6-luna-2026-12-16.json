@@ -1,0 +1,421 @@
+{
+  "block": "ita-sred",
+  "act": "Income Tax Act (I-3.3)",
+  "statementHash": "stmt-92c024c0",
+  "layer": "adversarial",
+  "who": "lawyer agent, Layer 5 adversarial bilingual reviewer; OpenAI Codex (GPT-6 Luna)",
+  "model": "OpenAI Codex (GPT-6 Luna)",
+  "date": "2026-12-16",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Income Tax Act I-3.3, English SHA-256 3d5e4fc578c3784e0fc3793c8ad483258d68db528f3954c89fd68365de11bfec and French SHA-256 ee681d8b267f8a4d0c42d2fb6d5d5991b847a50844096e5b8fc21c8d9b328b9d; lims:pit-date 2026-06-18, lims:current-date 2026-10-29; consolidation 2026-10-30",
+  "scope": "Layer 5 pattern sweep of the 60-rule ita-sred slice against docs/error-patterns.md (patterns 1–100), with source-anchored field review of the flagged provisions and bilingual parity checks on the examined provisions. This supplements prior full-scope verifications; it is not a fresh 480-field recertification. The main registry does not identify the drafter's model family.",
+  "packet": [
+    "results/ita-sred-rules.json",
+    "src-data/laws-lois-xml/eng/acts/I-3.3.xml",
+    "src-data/laws-lois-xml/fra/lois/I-3.3.xml",
+    "docs/rule-shape.md",
+    "docs/error-patterns.md"
+  ],
+  "summary": {
+    "rulesTotal": 60,
+    "allFieldsRecertified": false,
+    "fieldCalls": 18,
+    "countsByVerdict": {
+      "ok": 0,
+      "wrong": 9,
+      "missing": 1,
+      "contestable": 8
+    },
+    "countsByField": {
+      "kind": {
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "wrong": 4,
+        "missing": 0,
+        "contestable": 1
+      },
+      "conditions": {
+        "wrong": 5,
+        "missing": 0,
+        "contestable": 3
+      },
+      "amounts": {
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "overrides": {
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "wrong": 0,
+        "missing": 1,
+        "contestable": 1
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualReviewed": 40,
+    "bilingualDivergences": 1,
+    "escalationsTotal": 2
+  },
+  "patternChecks": [
+    {
+      "pattern": 13,
+      "result": "Checked at ITA-127.1-2-2 and ITA-127.1-2-3; the latter is correctly an application gate. The former directly states non-association and remains a classification question."
+    },
+    {
+      "pattern": 15,
+      "result": "ITA-127-13 carries three deeming edges; no missed deeming was found there."
+    },
+    {
+      "pattern": 17,
+      "result": "Missing ITA-37-8 link recorded on ITA-37-2; the provision relies on s. 37(8)'s reading rules."
+    },
+    {
+      "pattern": 18,
+      "result": "No missing override edge was established in the block's 60 encoded rules during the targeted pattern screen."
+    },
+    {
+      "pattern": 24,
+      "result": "ITA-127.1-2-01 explicitly discloses the English/French divergence in conditions; the English branch choice is still unresolved."
+    },
+    {
+      "pattern": 94,
+      "result": "The s. 78(4) counterfactual in ITA-37-11 is carried as prose and was not misclassified as an override."
+    },
+    {
+      "pattern": 95,
+      "result": "Non-statutory encoding commentary found in ITA-37-2, ITA-127-9-POOL and ITA-127-9-SAB statements. The s. 37(7) repeal note is not a finding: both XML texts mark the SR&ED definition repealed in 1996, and the s. 248(1) named-gap note is permitted by rule-shape."
+    },
+    {
+      "pattern": 96,
+      "result": "Checked the year and prior-year scopes in ITA-127.1-2-01 and ITA-127.1-2-RITC; the current draft retains the year-or-preceding-year wording and the s. 127.1(3) exclusion."
+    },
+    {
+      "pattern": 97,
+      "result": "ITA-127-9-SAB assigns the two rate branches to C, not B; no factor or branch attribution defect found."
+    },
+    {
+      "pattern": 98,
+      "result": "ITA-127-9-ITC retains both closing (l) and (m) triggers in its conditions."
+    },
+    {
+      "pattern": 99,
+      "result": "The checked statutory excess formulas use zero-floored excess operations where required."
+    },
+    {
+      "pattern": 100,
+      "result": "No multi-definition counterfactual in the reviewed rules broadened a single-definition exclusion."
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "ITA-37-2",
+      "bilingual": {
+        "status": "agree",
+        "note": "The reviewed operative s. 37(2) entitlement is aligned: EN ‘provided that the taxpayer is entitled to exploit the results’; FR « seulement dans le cas où le contribuable est en droit d’exploiter les résultats »."
+      },
+      "fields": {
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "there may be deducted expenditures of a current nature",
+          "reason": "The final sentence says the s. 37(8) reading rules are ‘recorded in the subsection 37(8) rule’. That is internal cross-rule bookkeeping, not an operative proposition in s. 37(2) (Pattern 95)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "anchor": "references to expenditures on or in respect of scientific research and experimental development",
+          "reason": "The rule expressly relies on the encoded s. 37(8) interpretation rule for the expenditures in s. 37(2), but does not link ITA-37-8 (Pattern 17)."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-POOL",
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions prescribe the pool formula A + B − C; s. 257's general nil floor is stated separately in the record."
+      },
+      "fields": {
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "means the amount determined by the formula A + B − C",
+          "reason": "‘The formula is encoded as written’ is internal implementation commentary rather than statutory meaning. The following nil-floor statement is a legal scope note and is not included in this finding (Pattern 95)."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-9-SAB",
+      "bilingual": {
+        "status": "agree",
+        "note": "The English and French definition both give (A − B) × C and put the rate branches under C."
+      },
+      "fields": {
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "means the amount determined by the formula",
+          "reason": "The tail beginning ‘The typed formula states the definition’s formula’ describes how the record is encoded and where variable details were stored. That is internal implementation commentary, unlike the separate named gap and statutory nil-floor notes (Pattern 95)."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-7",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ‘the trust may … designate’ and FR « la fiducie peut … attribuer » express the same discretionary designation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "the trust may, in its return of income for its taxation year that ends in that particular taxation year, designate",
+          "reason": "One prior reading treats the trust's designation as a ‘power’ because it changes the allocation of credits; another reads the modal ‘may’ as ‘permission’ under rule-shape. The quoted evidence does not settle this taxonomy boundary, so it remains contestable."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-2",
+      "bilingual": {
+        "status": "agree",
+        "note": "The EN and FR provisions directly state non-association for the specified refundable-credit calculation."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "the particular corporation is not associated with the other corporation for the purpose of calculating that portion",
+          "reason": "The provision directly states the scoped non-association result, supporting a computation/definition classification. Because that result also controls whether the ordinary association treatment applies to the credit calculation, an application-gate classification remains arguable (Pattern 13); the text alone does not settle the project's kind boundary."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-13",
+      "bilingual": {
+        "status": "agree",
+        "note": "The EN and FR clauses both include the transferor-payment condition and the added-pool alternative."
+      },
+      "fields": {
+        "statement": {
+          "verdict": "wrong",
+          "anchor": "is paid by the transferor on or before the day that is 180 days",
+          "reason": "The statement omits the transferor-paid subclause and the alternate amount added to the transferor's pool: EN ‘or (B) an amount added because of this subsection’; FR « soit à un montant ajouté, par l’effet du présent paragraphe ». It also omits the oversubscription deeming trigger in the closing clause."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "is paid by the transferor on or before the day that is 180 days",
+          "reason": "The conditions capture transferee payment only, omitting the distinct transferor-payment limit, the paragraph (B) pool-addition alternative, and the excess-agreement nil trigger. FR confirms the same conditions: « est payée par le cédant au plus tard le cent-quatre-vingtième jour » and « soit à un montant ajouté, par l’effet du présent paragraphe »."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-27",
+      "bilingual": {
+        "status": "agree",
+        "note": "The reviewed acquisition and recapture predicates match in both versions; omitted predicates below appear in conditions, while statement carries them."
+      },
+      "fields": {
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "the cost, or a portion of the cost, of the particular property was a qualified expenditure",
+          "reason": "Conditions omit the qualified-expenditure and investment-tax-credit inclusion predicates: EN ‘is included … in computing the taxpayer’s investment tax credit’; FR « est comprise … dans le calcul du crédit d’impôt à l’investissement »."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-29",
+      "bilingual": {
+        "status": "agree",
+        "note": "The reviewed recapture predicates have corresponding EN and FR clauses."
+      },
+      "fields": {
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "in any of the 10 preceding taxation years",
+          "reason": "Conditions omit the acquisition window, qualified-expenditure status, and subsection (13) agreement trigger. FR similarly says « de l’une des dix années d’imposition précédentes » and « a fait l’objet d’une convention conclue aux termes du paragraphe (13) »."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127-34",
+      "bilingual": {
+        "status": "agree",
+        "note": "The property-acquisition branch is aligned in the checked EN/FR text."
+      },
+      "fields": {
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "acquired by the purchaser in circumstances described in subsection (33)",
+          "reason": "Conditions omit the paragraph (a) acquisition-circumstances predicate. The French text is « acquis par l’acheteur dans les circonstances visées au paragraphe (33) »."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-1",
+      "bilingual": {
+        "status": "agree",
+        "note": "The reviewed return exceptions are present in both official versions."
+      },
+      "fields": {
+        "conditions": {
+          "verdict": "wrong",
+          "anchor": "other than a return filed under subsection 70(2) or 104(23)",
+          "reason": "Conditions omit the listed return exclusions. French gives « à l’exception d’une déclaration de revenu produite en vertu des paragraphes 70(2) ou 104(23), de l’alinéa 128(2)f) ou du paragraphe 150(4) »."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-2-01",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN A excludes current-nature expenditures, yielding the capital branch: ‘other than expenditures of a current nature’. FR A says « sauf une dépense en capital », yielding the non-capital branch. C is non-capital in both versions. No common meaning is apparent from these clauses alone; the context/purpose resolution remains open under R. v. Daoust."
+      },
+      "fields": {
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "other than expenditures of a current nature",
+          "reason": "The statement adopts the English A branch, while the French clause says « sauf une dépense en capital ». The draft discloses this divergence in conditions, but does not resolve the shared meaning; the selected A scope remains contestable."
+        },
+        "formula": {
+          "verdict": "contestable",
+          "anchor": "the amount determined by the formula (40% × (A − B)) + (C − D)",
+          "reason": "The algebra matches the stated formula, but the 40% branch's A input has disjoint EN/FR scope. The arithmetic's legal input class is therefore unresolved, not a mathematical error."
+        }
+      }
+    },
+    {
+      "rule": "ITA-127.1-4",
+      "bilingual": {
+        "status": "agree",
+        "note": "The short-year ratio provision is aligned in the checked EN/FR text."
+      },
+      "fields": {
+        "defLinks": {
+          "verdict": "contestable",
+          "anchor": "For the purpose of the definition of qualifying corporation in subsection (2)",
+          "reason": "The record links the qualifying-income-limit definition indirectly through the qualifying-corporation test. If defLinks are direct-only, that link may be surplus because this provision states its purpose as the qualifying-corporation definition (Pattern 19); the shape guide does not settle transitive-link semantics."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1",
+      "bilingual": {
+        "status": "agree",
+        "note": "The operative ceiling and loss-restriction limits align in EN and FR."
+      },
+      "fields": {
+        "conditions": {
+          "verdict": "contestable",
+          "anchor": "if the taxpayer was subject to a loss restriction event before the end of the year",
+          "reason": "The conditions list does not itemize the filing-due-date assistance limit or the paragraph (h) loss-restriction trigger, although the statement carries them. EN ‘at the filing-due date’ / FR « à la date d’échéance de production » and EN ‘if the taxpayer has been subject to a loss restriction event’ / FR « si le contribuable a été assujetti à un fait lié à la restriction de pertes » support these limits."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-1-5",
+      "bilingual": {
+        "status": "agree",
+        "note": "The outside-Canada salary expenditure and 10% cap align in EN and FR."
+      },
+      "fields": {
+        "conditions": {
+          "verdict": "contestable",
+          "anchor": "directly undertaken by the taxpayer",
+          "reason": "The conditions list does not itemize the direct-performance, business-relation and sole-support limits that the statement carries. EN ‘directly undertaken by the taxpayer’, ‘related to a business’, ‘solely in support’ / FR « menées directement par le contribuable », « en rapport avec son entreprise », « servent uniquement à appuyer » support the omitted conditions."
+        }
+      }
+    },
+    {
+      "rule": "ITA-37-9",
+      "bilingual": {
+        "status": "agree",
+        "note": "The foreign-tax reasonable-belief condition in paragraph (b) is aligned in EN and FR."
+      },
+      "fields": {
+        "conditions": {
+          "verdict": "contestable",
+          "anchor": "only if the taxpayer reasonably believes",
+          "reason": "The conditions list covers paragraph (a), but not paragraph (b)'s reasonable-belief test, which appears in the statement. FR confirms « que si le contribuable a des motifs raisonnables de croire »."
+        }
+      }
+    }
+  ],
+  "gapCalls": [
+    {
+      "what": "The operative period and transition conditions for each historical tax-year application were not reconstructed from amending Acts and commencement evidence.",
+      "where": "Application provisions and historical amendments outside the consolidated XML; named transitional provisions include ITA 127(9.01) and (9.02).",
+      "fieldsLimited": [
+        "statement",
+        "conditions",
+        "formula"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "Which expenditure class does variable A in s. 127.1(2.01) include?",
+      "readingA": "English excludes expenditures of a current nature, leaving capital-nature expenditures at 40%.",
+      "basisA": "EN: ‘qualified expenditures (other than expenditures of a current nature)’.",
+      "readingB": "French excludes a capital expenditure, leaving non-capital expenditures; the C branch is also non-capital.",
+      "basisB": "FR: « dépense admissible (sauf une dépense en capital) ». Both versions use « sauf une dépense en capital » for A and C.",
+      "whatTurnsOnIt": "The expenditure class receiving the 40% refundable-credit treatment and the interaction with the 100% C branch."
+    },
+    {
+      "question": "Is a trust's elective credit designation a power or a permission under the rule-kind taxonomy?",
+      "readingA": "Power: the designation is a legal act that changes the allocation between trust and beneficiary.",
+      "basisA": "Prior quoted interpretation: trust's ‘legal designation reallocating ITC between trust and beneficiary’.",
+      "readingB": "Permission: the text grants the trust an option to make a designation.",
+      "basisB": "Prior quoted interpretation: rule-shape's permission kind covers what ‘may be … done’; source says ‘the trust may … designate’.",
+      "whatTurnsOnIt": "Classification of ITA-127-7.kind only."
+    }
+  ],
+  "guidanceNotes": [],
+  "notChecked": [
+    "French version for fields and rules outside the field-level checks listed above",
+    "case law beyond applying R. v. Daoust's bilingual method",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date",
+    "full current-law applicability interval, commencement, savings, and transition reconstruction"
+  ],
+  "priorRunAdjudication": [
+    {
+      "rule": "ITA-127-7",
+      "field": "kind",
+      "disagreement": "Gemini 4 Hydrogen: contestable power/permission; Google Gemini and Claude Fable: power, ok.",
+      "decision": "contestable; the quoted source word ‘may’ and the legal effect of designation support both taxonomy readings, while rule-shape does not resolve this particular boundary."
+    },
+    {
+      "rule": "ITA-127.1-2-01",
+      "field": "statement",
+      "disagreement": "Earlier Gemini runs called the year scope wrong; Claude called the bilingual choice contestable.",
+      "decision": "The quoted basis in the earlier Gemini records itself says ‘for the year or a preceding taxation year’ and the draft contains that scope and the subsection (3) exclusion. The alleged dropped-year defect is not sustained. Separately, the EN/FR A-branch divergence is confirmed and remains escalated."
+    }
+  ],
+  "mechanicalLayers": {
+    "blockChecker": "PASSED: 60 rules, 25 override edges, 94 definition links; all quote, edge-word, section, definition-link and formula checks pass",
+    "checkGolden": "PASSED (--committed-only)",
+    "checkCounts": "PASSED",
+    "accounting": "23 flags; same 23 were present in the Dec 12 artifact, and the two historical N1 flags are adjudicated there as fraction-format limitations",
+    "comparators": "23 formula rules, 8 currently unaccounted flags; existing registry status remains run-with-findings",
+    "boundary": "61 theorems over 23 formula rules; generator completed; signed-input ITA-127-9-SAB comparator remains reported as a suite gap",
+    "lakeBuild": "PASSED: lake build CaLaw (182 jobs)",
+    "targetedLean": "PASSED: SredCredits.lean, SredCreditsProperties.lean, BoundarySredCredits.lean",
+    "sorryScan": "PASSED: no sorry or native_decide in CaLaw/ or Rules/"
+  },
+  "reviewerRecord": {
+    "agentRole": "Layer 5 adversarial bilingual reviewer",
+    "modelFamilyAndVersion": "OpenAI Codex (GPT-6 Luna)",
+    "date": "2026-12-16",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English and French I-3.3.xml"
+  }
+}
