@@ -7525,21 +7525,55 @@
     },
     {
       "act": "Criminal Code (C-46)",
-      "claimIssue": null,
-      "claimedOn": null,
-      "holder": null,
+      "claimIssue": 1628,
+      "claimedOn": "2026-12-18",
+      "holder": "IntoTheDerk",
       "id": "cc-summary-appeal-procedure",
       "landedOn": null,
-      "notes": "Unclaimed child of Steward-approved split on retained claim #1512, from cc-summary-convictions under #975 (published parent statement hash stmt-972498b6).",
+      "notes": "Completed the full Steward-approved child scope, Criminal Code Part XXVII ss. 821–828, under retained claim #1512 and Ref #975. Encoded in CaLaw/Rules/CcSummaryAppealProcedure.lean from tools/rules_cc-summary-appeal-procedure.py: 29 rules (26 operative scope rules, two s. 2 closure definitions, and the s. 823 repeal marker), 8 override edges (3 resolved inside the slice, 5 marked unencoded), 111 definition links, 39 prose conditions, 6 golden theorems and 9 worked cases. Definition closure: two local definitions, 16 reused definitions and two named external definitions (territorial division and undertaking). The paired Justice Canada C-46 EN/FR pin is commit 855cdfc65207a6906c414e09a77d7f93267c5356 (pit-date 2026-07-18, current-to 2026-07-21). Section 823's 1991 repeal is recorded; s. 824(2), added by 2026, c. 19, s. 83, is in force from 2026-07-18, including matters or proceedings already ongoing on commencement under S.C. 2026, c. 19, s. 108. English “clerk of the court” versus French “clerk of the appeal court” in s. 827(1)–(2) is explicit. Independent blind second reader: OpenAI Codex GPT-6 Luna, 2026-12-18, same model family as drafter; final 29 sustained, 0 sustained with debt, 0 not sustained; 13 corrected rules, 16 sustained without correction. The original verdicts and correction ledger are preserved in verifications/cc-summary-appeal-procedure/openai-codex-gpt-6-luna-round-6-2026-12-18.json. The separate corrective reread cleared all 26 changed records. The original full CaLaw build succeeded (240 jobs), targeted Lean, committed golden, counts, accounting and design-rule checks passed; no sorry/native_decide. No CBCA or provincial Securities Act intersection identified. No typed formulas; comparators, boundary and properties are not applicable. Reviewer of record: independent blind second reader; OpenAI Codex GPT-6 Luna; 2026-12-18; Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356. Statement hash: stmt-c796e0dd, from claim issue #1628.",
       "scope": "Part XXVII, ss. 821–828, including the s. 823 repeal marker; Steward-approved split on retained #1512, Ref #975.",
-      "status": "unclaimed",
+      "status": "done",
       "title": "Summary appeal procedure",
-      "updated": "2026-12-17",
-      "verifications": [],
+      "updated": "2026-12-18",
+      "verifications": [
+        {
+          "layer": "second-reading",
+          "who": "Independent blind second reader, OpenAI Codex GPT-6 Luna",
+          "model": "openai-codex-gpt-6-luna",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, lims:pit-date 2026-07-18/current-date 2026-07-21",
+          "scope": "All 29 rules covering ss. 821–828 and the 18-term definition closure; full EN/FR provision text and linked definition text, judged against docs/rule-shape.md.",
+          "found": "The original round sustained all 29 records before the subsequent Steward corrections. The corrective receipt identifies the revised export.",
+          "artifact": "verifications/cc-summary-appeal-procedure/openai-codex-gpt-6-luna-round-6-2026-12-18.json",
+          "statementHash": "stmt-c796e0dd",
+          "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "Independent OpenAI Codex GPT-6 Steward corrective reader",
+          "model": "openai-codex-gpt-6",
+          "date": "2026-12-18",
+          "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, lims:pit-date 2026-07-18/current-date 2026-07-21",
+          "scope": "All 26 changed records, four added worked cases and both named definition gaps.",
+          "found": "Clear. Corrected the witness gate, ongoing adjournment duty, proof of noncompliance and production of the certificate. Linked the Nunavut definition.",
+          "artifact": "verifications/cc-summary-appeal-procedure/steward-corrective-reread.md",
+          "artifactSha256": "cd24a628dd0eb185d81f86d536f2e65544076d5f2d13276269778a7c8f146dba",
+          "statementHash": "stmt-c796e0dd",
+          "clearsJudgementQueue": false
+        }
+      ],
       "dependsOn": [
         "pilot-cc",
-        "cc-summary-conviction-commencement"
-      ]
+        "cc-summary-conviction-commencement",
+        "cc-summary-appeal-initiation-release",
+        "cc-appeals-supreme-court",
+        "cc-foundations-general",
+        "cc-jury-prior-convictions-jurisdiction",
+        "cc-jury-qualifications-empanelling"
+      ],
+      "comparators": "not-applicable",
+      "boundary": "not-applicable",
+      "properties": "not-applicable"
     },
     {
       "act": "Criminal Code (C-46)",
