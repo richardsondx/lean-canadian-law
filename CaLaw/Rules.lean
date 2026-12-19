@@ -6096,6 +6096,7 @@ inductive EtaRfFact where
   | fiscalMonthIsFirstInFiscalYear
   | groupRegisteredUnderSubdivD
   | hasPermanentEstablishmentInCanada
+  | hasMadeElectionUnderCurrentSection
   | hasSalesTaxHarmonizationAgreement
   | hypotheticalS248ElectionAtYearStartWouldBeEffective
   | interimNetTaxIsNegative
@@ -6259,6 +6260,8 @@ inductive EtaRfFact where
   | residentOnlyBecauseOfS132_2
   | returnFiledAfterAppointmentForPreAppointmentPeriod
   | revenueRecognizedUnderAccountingMethodOrItaForYear
+  | revocationEffectiveOnFirstDayOfFiscalYear
+  | prescribedRevocationNoticeFiledByEffectiveDateOrLaterMinisterAllowed
   | s178_2_3DirectSellerApprovalInEffect
   | s178_5NetworkSellerApprovalInEffect
   | s225_4aiOr4aiiApplies
