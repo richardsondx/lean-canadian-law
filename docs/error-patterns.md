@@ -729,6 +729,19 @@ operative statutory description, including modifiers and temporal and
 purpose limits, against the official Justice Laws XML; for s. 37(1)(e)
 verify the current-nature, preceding-year, and s. 127 SR&ED limits.
 
+### 38. A statutory purpose limitation dropped from a category
+
+A category in the encoded statement was broader than the statutory
+category because the text limiting it by purpose was omitted.
+Instance: Bankruptcy and Insolvency Act s. 152(1)(a)(iv), where
+"money paid to persons related to the trustee" omitted that the
+disbursements must be "for services provided by" those persons.
+Check: compare every enumerated item and its qualifying phrases in
+the official English and French provision texts against the rule's
+statement; there is no complete mechanical form for checking that
+each qualifier survives the paraphrase, so the second reading is
+required.
+
 ### 39. Multiple statutory norms and actors collapsed into one rule
 
 A provision's separate operative clauses are encoded as one rule
