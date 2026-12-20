@@ -210,6 +210,7 @@ import CaLaw.Rules.CcSummaryRecognizanceAdministration
 import CaLaw.Rules.CcSummaryPeaceBondGeneral
 import CaLaw.Rules.CcSummaryPeaceBondPersonalInjury
 import CaLaw.Rules.CcSummaryPeaceBondForcedMarriage
+import CaLaw.Rules.CcSummaryPeaceBondTerrorism
 import CaLaw.Rules.CcSummaryAppealTranscript
 import CaLaw.Rules.CcSummaryAppealLawFees
 import CaLaw.Rules.CcAppealsCommissionEstablishment

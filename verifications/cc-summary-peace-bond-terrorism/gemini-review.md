@@ -1,0 +1,9 @@
+# Google Gemini 4 Neon review
+
+The full bilingual review covered all 25 rules at export SHA-256 1e14159975f1ea1db3ff615733e1cf7b04342f8cbc1e9b65d6caac1d58cf994a. The [full input](gemini-full-input.txt) and [public response](gemini-full-public.json) preserve that scope. The review identified the subsection 6 parent link, subsection 10 wording, and subsection 14 actor. The parent link is retained for whole-subsection accounting, with the chapeau distinction documented. “Individual” replaces “person” in subsection 10, and the definition actor is “the Act”.
+
+The [target input](gemini-target-input.txt) and [public response](gemini-target-public.json) cover the resulting subsection 10 and 14 changes at intermediate export 5c458c4962b97789bc1fb7153e4c8063490f27f95e138b96f6b26151d8a558fd. The final revisions add framing to the consideration rules, remove the general Attorney General link from subsection 14 and preserve “individual” without a link to the distinct “person” definition. Subsection 9 consideration is not conditioned on the defendant possessing a travel document.
+
+The [final input](gemini-final-input.txt) and [public response](gemini-final-public.json) cover subsections 9, 10 and 14 at final export f290c2b03b7b8fc08c03f7b93b4549a56a9a384bb0d55d334dce828ca508d12f. The optional suggestion to mention French “doit décider” in subsection 9 was recorded here. The statement retains the English consideration duty and its conditions. Subsections 7 and 10 explicitly record the French decision wording. The response also records the limits of reviewing external providers and the distinct French use of “individu” in section 2.
+
+The model did not run Lean or mechanical checks, verify case-specific determinations or assess post-pin changes. Public responses omit provider reasoning metadata.
