@@ -1,0 +1,538 @@
+[
+  {
+    "id": "CC-810.03-1",
+    "provision": "810.03(1)",
+    "section": "810.03",
+    "kind": "permission",
+    "actor": "a person who fears an offence causing personal injury",
+    "statement": "A person who reasonably fears another person will commit an offence causing personal injury to that other person's intimate partner or child, or to a child of that other person's intimate partner, may lay an information before a justice. Section 2 defines intimate partner inclusively.",
+    "conditions": [
+      "The fear is based on reasonable grounds and concerns an offence that will cause personal injury to one of the persons described in subsection 810.03(1)."
+    ],
+    "overrides": [],
+    "quote": "may lay an information before a justice",
+    "defLinks": [
+      "CC-2-PERSON",
+      "CC-785-INFORMATION",
+      "CC-2-JUSTICE"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-2",
+    "provision": "810.03(2)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice receiving the information may cause the parties to appear before a justice.",
+    "conditions": [
+      "The justice receives information under subsection 810.03(1)."
+    ],
+    "overrides": [],
+    "quote": "may cause the parties to appear before a justice",
+    "defLinks": [
+      "CC-785-INFORMATION",
+      "CC-2-JUSTICE"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-3",
+    "provision": "810.03(3)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "On the required evidentiary finding, the justice hearing the parties may order the defendant to enter a recognizance to keep the peace and be of good behaviour for at most twelve months. The separate youth justice jurisdiction under YCJA subsection 14(2) remains applicable.",
+    "conditions": [
+      "The parties appear before a justice under section 810.03.",
+      "The hearing justice is satisfied by the evidence adduced that the informant has reasonable grounds for the fear."
+    ],
+    "overrides": [],
+    "quote": "to keep the peace and be of good behaviour for a period of not more than 12 months",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-INFORMANT",
+      "CC-785-ORDER"
+    ],
+    "amounts": [
+      [
+        "ordinary recognizance maximum months",
+        12,
+        1
+      ]
+    ],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-4",
+    "provision": "810.03(4)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "With the subsection 810.03(3) evidentiary finding and an additional finding of a previous conviction for an offence involving violence used, threatened or attempted against a person in the listed intimate-partner or child categories, the justice may order a recognizance for at most two years. The categories include any intimate partner of the defendant, any child of any intimate partner and any child of the defendant.",
+    "conditions": [
+      "The parties appear before a justice under section 810.03.",
+      "The hearing justice is satisfied by the evidence adduced that the informant has reasonable grounds for the fear.",
+      "The justice is also satisfied that the defendant was previously convicted of an offence involving violence used, threatened or attempted against any intimate partner of the defendant, any child of any intimate partner, or any child of the defendant."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "810.03(3)",
+        "words": "However, if the justice is also satisfied",
+        "note": "The additional prior-conviction finding permits the longer maximum.",
+        "targetEncoded": true
+      }
+    ],
+    "quote": "for a period of not more than two years",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-INFORMANT",
+      "CC-785-ORDER"
+    ],
+    "amounts": [
+      [
+        "extended recognizance maximum years",
+        2,
+        1
+      ]
+    ],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-4.1",
+    "provision": "810.03(4.1)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "If the defendant or the person on whose behalf the information is laid is Indigenous, the justice must consider whether it would be more appropriate to recommend provision of Indigenous support services, if available, instead of making an order under subsection (3) or (4). The recommendation itself is not mandatory. The French directs the justice to decide whether it is more appropriate.",
+    "conditions": [
+      "The defendant or the person on whose behalf the information is laid is Indigenous."
+    ],
+    "overrides": [],
+    "quote": "the justice shall consider whether, instead of making an order under subsection (3) or (4), it would be more appropriate to recommend that Indigenous support services, if any are available, be provided",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-INFORMATION",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-5",
+    "provision": "810.03(5)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may commit the defendant to prison for at most twelve months on failure or refusal to enter the recognizance. YCJA subsection 14(2) directs the youth justice court to the separate sanctions regime for a young person. Section 811 concerns subsequent breach after entry.",
+    "conditions": [
+      "The defendant fails or refuses to enter the ordered recognizance."
+    ],
+    "overrides": [],
+    "quote": "may commit the defendant to prison for a term not exceeding 12 months",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [
+      [
+        "non-entry committal maximum months",
+        12,
+        1
+      ]
+    ],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6",
+    "provision": "810.03(6)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may add any reasonable conditions considered desirable for the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner. The paragraphs give examples.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [],
+    "quote": "may add any reasonable conditions to the recognizance that the justice considers desirable",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-a",
+    "provision": "810.03(6)(a)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require attendance at a treatment program, such as an addiction treatment program or domestic violence counselling program.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [],
+    "quote": "to attend a treatment program, such as an addiction treatment program or a domestic violence counselling program",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-b",
+    "provision": "810.03(6)(b)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require the defendant to remain in a specified geographic area unless the justice gives written permission to leave.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "the geographic-area restriction",
+        "words": "unless written permission to leave that area is obtained from the justice",
+        "note": "Written permission qualifies the restriction once imposed.",
+        "targetEncoded": false
+      }
+    ],
+    "quote": "unless written permission to leave that area is obtained from the justice",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-c",
+    "provision": "810.03(6)(c)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require the defendant to refrain from going to a specified place or being within a specified distance of it, except in accordance with specified conditions the justice considers necessary.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "the place or distance restriction",
+        "words": "except in accordance with any specified conditions that the justice considers necessary",
+        "note": "Specified conditions qualify the restriction.",
+        "targetEncoded": false
+      }
+    ],
+    "quote": "to refrain from going to any specified place or being within a specified distance of any specified place",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-d",
+    "provision": "810.03(6)(d)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require electronic monitoring with the consent of the Attorney General. A request alone does not supply the required consent.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner.",
+      "The Attorney General consents to the condition."
+    ],
+    "overrides": [],
+    "quote": "to wear an electronic monitoring device, with the consent of the Attorney General",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER",
+      "CC-2-AG"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-e",
+    "provision": "810.03(6)(e)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require the defendant to abstain from direct or indirect communication with the intimate partner, a child of the intimate partner or of the defendant, or any relative or close friend of the intimate partner, except in accordance with specified conditions the justice considers necessary. The French uses pronouns for these relationships. Outcomes depending on any broader reading are reserved.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "the communication restriction",
+        "words": "except in accordance with any specified conditions that the justice considers necessary",
+        "note": "Specified conditions qualify the restriction.",
+        "targetEncoded": false
+      }
+    ],
+    "quote": "to abstain from communicating, directly or indirectly, with the intimate partner",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-f",
+    "provision": "810.03(6)(f)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require abstention from drugs except in accordance with a medical prescription, alcohol or any other intoxicating substance.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "the drug-abstention condition",
+        "words": "except in accordance with a medical prescription",
+        "note": "The prescription exception applies to drugs.",
+        "targetEncoded": false
+      }
+    ],
+    "quote": "to abstain from the consumption of drugs — except in accordance with a medical prescription — of alcohol or of any other intoxicating substance",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-g",
+    "provision": "810.03(6)(g)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require a prescribed bodily-substance sample for analysis on demand by a peace officer, probation officer or person designated under paragraph 810.3(2)(a). The demander specifies the date, time and place and must have reasonable grounds to believe the defendant breached an abstention condition concerning drugs, alcohol or other intoxicating substances. Section 810.3(2)(a) still refers to paragraph 810.03(7)(g), while the current demand condition is in (6)(g). The effect of the stale reference is reserved.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner.",
+      "The recognizance requires abstention from drugs, alcohol or another intoxicating substance."
+    ],
+    "overrides": [],
+    "quote": "if that person has reasonable grounds to believe that the defendant has breached a condition of the recognizance",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-h",
+    "provision": "810.03(6)(h)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require a prescribed bodily-substance sample for analysis at regular intervals specified by a probation officer or person designated under paragraph 810.3(2)(b) in a Form 51 notice served on the defendant, where the recognizance requires abstention from drugs, alcohol or other intoxicating substances. Sections 810.3(2)(b) and (6) still refer to paragraph 810.03(7)(h), while the current condition is in (6)(h). The effect of the stale reference is reserved.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner.",
+      "The recognizance requires abstention from drugs, alcohol or another intoxicating substance."
+    ],
+    "overrides": [],
+    "quote": "in a notice in Form 51 served on the defendant",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-7-CONSIDER",
+    "provision": "810.03(7)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "The justice must consider whether a possession prohibition covering any or all of the classes specified in subsection 810.03(7) is desirable for the safety of the intimate partner or another person. The French requires the justice to decide whether it is desirable. Sections 2 and 2.1 and subsection 84(1) supply external definitions. Classification of particular things is outside this record.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance."
+    ],
+    "overrides": [],
+    "quote": "shall consider whether it is desirable, in the interests of the intimate partner’s safety or that of any other person",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-7-ADD",
+    "provision": "810.03(7)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "If the justice decides the subsection 810.03(7) prohibition is desirable, the justice must add the condition and specify its period.",
+    "conditions": [
+      "The justice decides the subsection 810.03(7) possession prohibition is desirable for the safety of the intimate partner or another person."
+    ],
+    "overrides": [],
+    "quote": "shall add that condition to the recognizance and specify the period during which the condition applies",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-8-THINGS",
+    "provision": "810.03(8)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "After adding a subsection 810.03(7) condition, the justice must specify in the recognizance how the things referred to there in the defendant's possession are to be surrendered, disposed of, detained, stored or dealt with. The French lists surrender, detention, storage and disposal. Outcomes depending on the additional general handling language in English are reserved.",
+    "conditions": [
+      "The justice adds a condition described in subsection 810.03(7)."
+    ],
+    "overrides": [],
+    "quote": "in the defendant’s possession shall be surrendered, disposed of, detained, stored or dealt with",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-8-DOCUMENTS",
+    "provision": "810.03(8)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "After adding a subsection 810.03(7) condition, the justice must specify in the recognizance how the authorizations, licences and registration certificates held by the defendant are to be surrendered. The French directs the recognizance to specify surrender by the holder. Sections 2.1 and 84(1) supply applicable external instrument definitions.",
+    "conditions": [
+      "The justice adds a condition described in subsection 810.03(7)."
+    ],
+    "overrides": [],
+    "quote": "how the authorizations, licences and registration certificates held by the defendant shall be surrendered",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-9",
+    "provision": "810.03(9)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "If the justice does not add the condition described in subsection (7), the justice must include in the record reasons for not adding it.",
+    "conditions": [
+      "The justice does not add the subsection 810.03(7) condition."
+    ],
+    "overrides": [],
+    "quote": "shall include in the record a statement of the reasons for not adding the condition",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-10",
+    "provision": "810.03(10)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "A justice may vary conditions fixed in the recognizance on application by the Attorney General, informant, person on whose behalf the information is laid, or defendant.",
+    "conditions": [
+      "One of the listed persons applies to vary a fixed condition."
+    ],
+    "overrides": [],
+    "quote": "on application of the Attorney General, the informant, the person on whose behalf the information is laid or the defendant",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-2-AG",
+      "CC-785-INFORMANT",
+      "CC-785-INFORMATION",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-11",
+    "provision": "810.03(11)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "If the defendant applies under subsection (10), the justice must consider the safety and security needs of the person on whose behalf the information is laid before varying any conditions. The express duty is triggered by the defendant's application.",
+    "conditions": [
+      "The defendant makes an application under subsection 810.03(10)."
+    ],
+    "overrides": [],
+    "quote": "the justice shall, before varying any conditions, consider the safety and security needs of the person on whose behalf the information is laid",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-INFORMATION",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-12",
+    "provision": "810.03(12)",
+    "section": "810.03",
+    "kind": "permission",
+    "actor": "the authority issuing a warrant of committal",
+    "statement": "A warrant of committal to prison for failure or refusal to enter the subsection (3) recognizance may be in Form 23.",
+    "conditions": [
+      "The warrant concerns failure or refusal to enter the subsection 810.03(3) recognizance."
+    ],
+    "overrides": [],
+    "quote": "may be in Form 23",
+    "defLinks": [
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-13",
+    "provision": "810.03(13)",
+    "section": "810.03",
+    "kind": "applicationGate",
+    "actor": "the authority conducting the proceeding",
+    "statement": "Part XXVII applies to proceedings under section 810.03 with necessary modifications. Section 117 of the Protecting Victims Act, 2026 c. 19, applies the section as amended to matters or proceedings ongoing on the commencement day.",
+    "conditions": [
+      "The proceeding is under section 810.03."
+    ],
+    "overrides": [],
+    "quote": "The provisions of this Part apply, with any modifications that the circumstances require, to proceedings under this section",
+    "defLinks": [
+      "CC-785-PROCEEDINGS"
+    ],
+    "amounts": [],
+    "formula": null
+  }
+]

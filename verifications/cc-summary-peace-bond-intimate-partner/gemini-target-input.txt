@@ -1,0 +1,941 @@
+Targeted final review. §4.1 notes French decision language. §6(f) adds the prescription exception edge. §6(g)/(h) record stale §810.3 references without resolving their effect. §13 links the existing §785 proceedings definition and drops unnecessary links. Verify changed fields against source.
+
+Independent bilingual review of Criminal Code §810.03. Check all rule fields, source coverage, exceptions, timing and definition links. Report IDs and source-supported findings.
+
+Export SHA256 8852808c1705c7750e62c3a78bf6e4451d67890789df6a232f6ccd3a9297f53d
+
+RULE EXPORT
+
+[
+  {
+    "id": "CC-810.03-1",
+    "provision": "810.03(1)",
+    "section": "810.03",
+    "kind": "permission",
+    "actor": "a person who fears an offence causing personal injury",
+    "statement": "A person who reasonably fears another person will commit an offence causing personal injury to that other person's intimate partner or child, or to a child of that other person's intimate partner, may lay an information before a justice. Section 2 defines intimate partner inclusively.",
+    "conditions": [
+      "The fear is based on reasonable grounds and concerns an offence that will cause personal injury to one of the persons described in subsection 810.03(1)."
+    ],
+    "overrides": [],
+    "quote": "may lay an information before a justice",
+    "defLinks": [
+      "CC-2-PERSON",
+      "CC-785-INFORMATION",
+      "CC-2-JUSTICE"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-2",
+    "provision": "810.03(2)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice receiving the information may cause the parties to appear before a justice.",
+    "conditions": [
+      "The justice receives information under subsection 810.03(1)."
+    ],
+    "overrides": [],
+    "quote": "may cause the parties to appear before a justice",
+    "defLinks": [
+      "CC-785-INFORMATION",
+      "CC-2-JUSTICE"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-3",
+    "provision": "810.03(3)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "On the required evidentiary finding, the justice hearing the parties may order the defendant to enter a recognizance to keep the peace and be of good behaviour for at most twelve months. The separate youth justice jurisdiction under YCJA subsection 14(2) remains applicable.",
+    "conditions": [
+      "The parties appear before a justice under section 810.03.",
+      "The hearing justice is satisfied by the evidence adduced that the informant has reasonable grounds for the fear."
+    ],
+    "overrides": [],
+    "quote": "to keep the peace and be of good behaviour for a period of not more than 12 months",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-INFORMANT",
+      "CC-785-ORDER"
+    ],
+    "amounts": [
+      [
+        "ordinary recognizance maximum months",
+        12,
+        1
+      ]
+    ],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-4",
+    "provision": "810.03(4)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "With the subsection 810.03(3) evidentiary finding and an additional finding of a previous conviction for an offence involving violence used, threatened or attempted against a person in the listed intimate-partner or child categories, the justice may order a recognizance for at most two years. The categories include any intimate partner of the defendant, any child of any intimate partner and any child of the defendant.",
+    "conditions": [
+      "The parties appear before a justice under section 810.03.",
+      "The hearing justice is satisfied by the evidence adduced that the informant has reasonable grounds for the fear.",
+      "The justice is also satisfied that the defendant was previously convicted of an offence involving violence used, threatened or attempted against any intimate partner of the defendant, any child of any intimate partner, or any child of the defendant."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "810.03(3)",
+        "words": "However, if the justice is also satisfied",
+        "note": "The additional prior-conviction finding permits the longer maximum.",
+        "targetEncoded": true
+      }
+    ],
+    "quote": "for a period of not more than two years",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-INFORMANT",
+      "CC-785-ORDER"
+    ],
+    "amounts": [
+      [
+        "extended recognizance maximum years",
+        2,
+        1
+      ]
+    ],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-4.1",
+    "provision": "810.03(4.1)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "If the defendant or the person on whose behalf the information is laid is Indigenous, the justice must consider whether it would be more appropriate to recommend provision of Indigenous support services, if available, instead of making an order under subsection (3) or (4). The recommendation itself is not mandatory. The French directs the justice to decide whether it is more appropriate.",
+    "conditions": [
+      "The defendant or the person on whose behalf the information is laid is Indigenous."
+    ],
+    "overrides": [],
+    "quote": "the justice shall consider whether, instead of making an order under subsection (3) or (4), it would be more appropriate to recommend that Indigenous support services, if any are available, be provided",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-INFORMATION",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-5",
+    "provision": "810.03(5)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may commit the defendant to prison for at most twelve months on failure or refusal to enter the recognizance. YCJA subsection 14(2) directs the youth justice court to the separate sanctions regime for a young person. Section 811 concerns subsequent breach after entry.",
+    "conditions": [
+      "The defendant fails or refuses to enter the ordered recognizance."
+    ],
+    "overrides": [],
+    "quote": "may commit the defendant to prison for a term not exceeding 12 months",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [
+      [
+        "non-entry committal maximum months",
+        12,
+        1
+      ]
+    ],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6",
+    "provision": "810.03(6)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may add any reasonable conditions considered desirable for the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner. The paragraphs give examples.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [],
+    "quote": "may add any reasonable conditions to the recognizance that the justice considers desirable",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-a",
+    "provision": "810.03(6)(a)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require attendance at a treatment program, such as an addiction treatment program or domestic violence counselling program.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [],
+    "quote": "to attend a treatment program, such as an addiction treatment program or a domestic violence counselling program",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-b",
+    "provision": "810.03(6)(b)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require the defendant to remain in a specified geographic area unless the justice gives written permission to leave.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "the geographic-area restriction",
+        "words": "unless written permission to leave that area is obtained from the justice",
+        "note": "Written permission qualifies the restriction once imposed.",
+        "targetEncoded": false
+      }
+    ],
+    "quote": "unless written permission to leave that area is obtained from the justice",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-c",
+    "provision": "810.03(6)(c)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require the defendant to refrain from going to a specified place or being within a specified distance of it, except in accordance with specified conditions the justice considers necessary.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "the place or distance restriction",
+        "words": "except in accordance with any specified conditions that the justice considers necessary",
+        "note": "Specified conditions qualify the restriction.",
+        "targetEncoded": false
+      }
+    ],
+    "quote": "to refrain from going to any specified place or being within a specified distance of any specified place",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-d",
+    "provision": "810.03(6)(d)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require electronic monitoring with the consent of the Attorney General. A request alone does not supply the required consent.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner.",
+      "The Attorney General consents to the condition."
+    ],
+    "overrides": [],
+    "quote": "to wear an electronic monitoring device, with the consent of the Attorney General",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER",
+      "CC-2-AG"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-e",
+    "provision": "810.03(6)(e)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require the defendant to abstain from direct or indirect communication with the intimate partner, a child of the intimate partner or of the defendant, or any relative or close friend of the intimate partner, except in accordance with specified conditions the justice considers necessary. The French uses pronouns for these relationships. Outcomes depending on any broader reading are reserved.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "the communication restriction",
+        "words": "except in accordance with any specified conditions that the justice considers necessary",
+        "note": "Specified conditions qualify the restriction.",
+        "targetEncoded": false
+      }
+    ],
+    "quote": "to abstain from communicating, directly or indirectly, with the intimate partner",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-f",
+    "provision": "810.03(6)(f)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require abstention from drugs except in accordance with a medical prescription, alcohol or any other intoxicating substance.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner."
+    ],
+    "overrides": [
+      {
+        "kind": "exception",
+        "target": "the drug-abstention condition",
+        "words": "except in accordance with a medical prescription",
+        "note": "The prescription exception applies to drugs.",
+        "targetEncoded": false
+      }
+    ],
+    "quote": "to abstain from the consumption of drugs — except in accordance with a medical prescription — of alcohol or of any other intoxicating substance",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-g",
+    "provision": "810.03(6)(g)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require a prescribed bodily-substance sample for analysis on demand by a peace officer, probation officer or person designated under paragraph 810.3(2)(a). The demander specifies the date, time and place and must have reasonable grounds to believe the defendant breached an abstention condition concerning drugs, alcohol or other intoxicating substances. Section 810.3(2)(a) still refers to subsection 810.03(7)(g), while the current demand condition is in (6)(g). The effect of the stale reference is reserved.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner.",
+      "The recognizance requires abstention from drugs, alcohol or another intoxicating substance."
+    ],
+    "overrides": [],
+    "quote": "if that person has reasonable grounds to believe that the defendant has breached a condition of the recognizance",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-6-h",
+    "provision": "810.03(6)(h)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "The justice may require a prescribed bodily-substance sample for analysis at regular intervals specified by a probation officer or person designated under paragraph 810.3(2)(b) in a Form 51 notice served on the defendant, where the recognizance requires abstention from drugs, alcohol or other intoxicating substances. Sections 810.3(2)(b) and (6) still refer to subsection 810.03(7)(h), while the current condition is in (6)(h). The effect of the stale reference is reserved.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance.",
+      "The proposed condition is reasonable and the justice considers it desirable to secure the defendant's good conduct or the safety and security of the intimate partner, a child of the defendant or a child of the defendant's intimate partner.",
+      "The recognizance requires abstention from drugs, alcohol or another intoxicating substance."
+    ],
+    "overrides": [],
+    "quote": "in a notice in Form 51 served on the defendant",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-7-CONSIDER",
+    "provision": "810.03(7)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "The justice must consider whether a possession prohibition covering any or all of the classes specified in subsection 810.03(7) is desirable for the safety of the intimate partner or another person. The French requires the justice to decide whether it is desirable. Sections 2 and 2.1 and subsection 84(1) supply external definitions. Classification of particular things is outside this record.",
+    "conditions": [
+      "The justice is deciding what conditions to include in the section 810.03 recognizance."
+    ],
+    "overrides": [],
+    "quote": "shall consider whether it is desirable, in the interests of the intimate partner’s safety or that of any other person",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-7-ADD",
+    "provision": "810.03(7)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "If the justice decides the subsection 810.03(7) prohibition is desirable, the justice must add the condition and specify its period.",
+    "conditions": [
+      "The justice decides the subsection 810.03(7) possession prohibition is desirable for the safety of the intimate partner or another person."
+    ],
+    "overrides": [],
+    "quote": "shall add that condition to the recognizance and specify the period during which the condition applies",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-8-THINGS",
+    "provision": "810.03(8)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "After adding a subsection 810.03(7) condition, the justice must specify in the recognizance how the things referred to there in the defendant's possession are to be surrendered, disposed of, detained, stored or dealt with. The French lists surrender, detention, storage and disposal. Outcomes depending on the additional general handling language in English are reserved.",
+    "conditions": [
+      "The justice adds a condition described in subsection 810.03(7)."
+    ],
+    "overrides": [],
+    "quote": "in the defendant’s possession shall be surrendered, disposed of, detained, stored or dealt with",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-8-DOCUMENTS",
+    "provision": "810.03(8)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "After adding a subsection 810.03(7) condition, the justice must specify in the recognizance how the authorizations, licences and registration certificates held by the defendant are to be surrendered. The French directs the recognizance to specify surrender by the holder. Sections 2.1 and 84(1) supply applicable external instrument definitions.",
+    "conditions": [
+      "The justice adds a condition described in subsection 810.03(7)."
+    ],
+    "overrides": [],
+    "quote": "how the authorizations, licences and registration certificates held by the defendant shall be surrendered",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-9",
+    "provision": "810.03(9)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "If the justice does not add the condition described in subsection (7), the justice must include in the record reasons for not adding it.",
+    "conditions": [
+      "The justice does not add the subsection 810.03(7) condition."
+    ],
+    "overrides": [],
+    "quote": "shall include in the record a statement of the reasons for not adding the condition",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-10",
+    "provision": "810.03(10)",
+    "section": "810.03",
+    "kind": "power",
+    "actor": "the justice",
+    "statement": "A justice may vary conditions fixed in the recognizance on application by the Attorney General, informant, person on whose behalf the information is laid, or defendant.",
+    "conditions": [
+      "One of the listed persons applies to vary a fixed condition."
+    ],
+    "overrides": [],
+    "quote": "on application of the Attorney General, the informant, the person on whose behalf the information is laid or the defendant",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-2-AG",
+      "CC-785-INFORMANT",
+      "CC-785-INFORMATION",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-11",
+    "provision": "810.03(11)",
+    "section": "810.03",
+    "kind": "duty",
+    "actor": "the justice",
+    "statement": "If the defendant applies under subsection (10), the justice must consider the safety and security needs of the person on whose behalf the information is laid before varying any conditions. The express duty is triggered by the defendant's application.",
+    "conditions": [
+      "The defendant makes an application under subsection 810.03(10)."
+    ],
+    "overrides": [],
+    "quote": "the justice shall, before varying any conditions, consider the safety and security needs of the person on whose behalf the information is laid",
+    "defLinks": [
+      "CC-2-JUSTICE",
+      "CC-785-INFORMATION",
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-12",
+    "provision": "810.03(12)",
+    "section": "810.03",
+    "kind": "permission",
+    "actor": "the authority issuing a warrant of committal",
+    "statement": "A warrant of committal to prison for failure or refusal to enter the subsection (3) recognizance may be in Form 23.",
+    "conditions": [
+      "The warrant concerns failure or refusal to enter the subsection 810.03(3) recognizance."
+    ],
+    "overrides": [],
+    "quote": "may be in Form 23",
+    "defLinks": [
+      "CC-785-ORDER"
+    ],
+    "amounts": [],
+    "formula": null
+  },
+  {
+    "id": "CC-810.03-13",
+    "provision": "810.03(13)",
+    "section": "810.03",
+    "kind": "applicationGate",
+    "actor": "the authority conducting the proceeding",
+    "statement": "Part XXVII applies to proceedings under section 810.03 with necessary modifications. Section 117 of the Protecting Victims Act, 2026 c. 19, applies the section as amended to matters or proceedings ongoing on the commencement day.",
+    "conditions": [
+      "The proceeding is under section 810.03."
+    ],
+    "overrides": [],
+    "quote": "The provisions of this Part apply, with any modifications that the circumstances require, to proceedings under this section",
+    "defLinks": [
+      "CC-785-PROCEEDINGS"
+    ],
+    "amounts": [],
+    "formula": null
+  }
+]
+
+
+RULE SHAPE
+
+# The rule shape: the encoding contract for the rules layer
+
+One page that states what a contributed rule must look like. It is
+derived from the F6 pilot as it stands: the core types in
+CaLaw/Rules.lean, the encodings in tools/rules_pilot.py, rendered
+to Rules/CriminalCode.lean and Rules/IncomeTaxAct.lean. Where the
+pilot is silent, this document says so instead of inventing a
+convention. New machinery (a field, a kind, a checker) starts as a
+one-page proposal under CONTRIBUTING.md, never as a silent
+extension inside a block.
+
+## Where a rule lives
+
+A rule is data, not a formula. The encoding is a record in a
+Python data file under tools/, in the pattern of
+tools/rules_pilot.py: the tool checks the data mechanically and
+renders it to a slice file under Rules/, which the Lean kernel
+then checks. Never edit a rendered Rules/*.lean file by hand; edit
+the data and re-render. The slice file is the unit of publication:
+one block, one slice.
+
+## One block means the whole block
+
+A landing pull request covers the whole registry scope of its
+block ID: every provision in the block's `scope` field in
+docs/rules-blocks.json, closed over the definitions it uses.
+A slice that covers part of a block's scope is work in progress,
+not a landing pull request: keep it as a draft, or split the
+block first. Splitting is a registry act, not a pull request
+shape: the original block is replaced in docs/rules-blocks.json
+by named sub-blocks, each with its own scope, and each sub-block
+is then claimed, encoded, and landed whole, one block, one
+slice. If a block looks too large to land whole, the time to
+say so is at the claim, before drafting, under the sizing rule
+in docs/block-sizing.md. Steward decides splits on the claim
+issue; a contributor never has to guess, and never discovers
+the question at pull request time.
+
+## The record
+
+Each `CaLaw.Rules.Rule` has these core fields. The record also
+has defaulted fields for formulas, amounts, definition links and
+typed conditions.
+
+- **id**: unique in the slice. Form: the Act prefix (`ITA` or
+  `CC`), a hyphen, the provision designation flattened with
+  hyphens, and a suffix letter when one provision yields several
+  rules. Examples: `ITA-2-1`, `ITA-18-1A`, `CC-25-3`, `CC-2-MD`
+  (a suffix may name the defined term).
+- **provision**: the provision designation as cited, for example
+  `"18(1)(a)"` or `"2"`. Must be the section label itself or the
+  section label followed by a parenthesised subdivision; the
+  kernel checks this (`provisionsMatchSections`).
+- **sectionLabel**: the provision's section label in the
+  structural layer, for example `"18"`. The kernel checks the
+  section exists (`sectionsExist`).
+- **kind**: one of the nine rule kinds below.
+- **actor**: who bears the norm, in plain words ("a taxpayer
+  computing income from a business or property", "the Minister").
+  Definition rules carry `"the Act"`.
+- **statement**: the rule in our words, one operative statement.
+  It may, and where true must, record partial coverage in words
+  (see Marked gaps).
+- **conditions**: the conditions the provision attaches, as plain
+  strings, including extent limits ("to the extent that...") and
+  carve-outs written inside the provision's own text.
+- **overrides**: the override edges, below. Empty list when the
+  provision states none.
+- **quote**: the source's words, verbatim from the official XML
+  text layer, whitespace normalised. A quote must be a verbatim
+  substring of the provision's section text; the checker tool
+  verifies this mechanically, and verifies every override edge's
+  `words` the same way. Take quotes from runs of operative text
+  that do not cross a marginal note: marginal notes interleave in
+  the text layer and are not part of the provision.
+
+## The nine rule kinds
+
+[`RuleKind`](../CaLaw/Rules.lean) has the seven pilot kinds and
+two added in stage 1. The rule's kind describes what the
+provision does. Each override edge has its own `OverrideKind`.
+
+- **duty**: someone must do something (pay the tax, s. 2(1); keep
+  records, s. 230(1)).
+- **prohibition**: something must not be done or may not happen
+  (no deduction for capital outlays, s. 18(1)(b); no conviction
+  for a common-law offence, CC s. 9).
+- **permission**: something may be deducted, done, or allowed
+  (the deduction chapeaux of ss. 8(1) and 20(1)).
+- **power**: someone is authorised to act on the world (inspect
+  and enter, s. 231.1(1)).
+- **definition**: the provision fixes what a term or a computed
+  amount means. By the pilot's stated convention this kind also
+  carries computation provisions (the definition of taxable
+  income, s. 2(2); the rate schedule, s. 117(2)), purpose and
+  principle statements, and scope provisions (CC s. 8(1)-(2)).
+- **penalty**: liability to a penalty and its measure (s. 163).
+- **exemption**: a class is taken out of a charge or a duty
+  (s. 241(3), taking proceedings out of the confidentiality
+  prohibitions).
+- **applicationGate**: the provision fixes when another rule
+  applies. For example, `DIV-83-2.2` gates the application of
+  subsection 83(2.1). Its `exception` edge points to that
+  subsection. A gate can also have a `subjectTo` edge, as in
+  the pilot's `ITA-245-4`. Choose the edge from the operative
+  words. The pilot used `definition` for that gate before
+  `applicationGate` existed.
+- **saving**: the provision preserves a right, power, status or
+  liability that another rule would otherwise affect. For
+  example, `BIA-68-16-S` preserves a court power. The rule has
+  kind `saving` and carries an `exception` edge naming the
+  preserved power as its target. Record the saving in the edge
+  note. The pilot's `CC-9` illustrates the edge convention.
+
+See [error patterns 13 and 14](error-patterns.md) for the checks
+against misclassifying a gate as an exemption or treating a
+saving as a condition.
+
+## Override edges
+
+An override is an edge, never a deletion: the overridden rule
+keeps its own record, and the edge names the target and quotes
+the override words. Each edge is an `OverrideEdge`:
+
+- **kind**: one of five. `subjectTo` ("subject to X"),
+  `notwithstanding` ("notwithstanding Y"), `forGreaterCertainty`,
+  `exception` ("except...", "does not apply"), `deeming` (the
+  provision directs that one thing be treated as another).
+- **target**: the provision designation overridden (for example
+  `"18(1)(a)"`), or, when the override aims outside the slice,
+  the words that name the target (for example `"this Part"`,
+  `"any other Act of Parliament or other law"`).
+- **targetEncoded**: whether the target is the provision of
+  another rule in the same slice. The checker computes this flag
+  from the slice; do not hand-tune it. The kernel then proves
+  every edge marked encoded resolves (`overridesResolve`).
+- **words**: the override words, verbatim, substring-checked
+  like the quote. The edge sits on the provision whose text
+  contains the words, never on the provision they describe.
+- **note**: anything the second reader needs about the edge; may
+  be empty. One quoted phrase that carries several edges gets
+  the full note on the first edge and empty notes on the rest.
+
+Deeming edges are the special case: their target is a subject
+matter, not a provision ("a trust, deemed an individual in
+respect of the trust property"), so a deeming edge is never
+marked encoded. Deeming rules themselves are ordinary rules
+(usually kind **definition**) whose overrides carry the deeming
+edges; a provision can deem more than once, and every deeming in
+it needs its own edge. The pilot missed a whole second deeming
+on its first pass (ITA-104-2); read for them.
+
+## Definitions and definition links
+
+- Every defined term a block relies on gets its own rule, kind
+  **definition**, one rule per term (CC s. 2, ITA s. 248(1) are
+  encoded term by term).
+- A definition by cross-reference ("taxable capital gain has the
+  meaning assigned by section 38") records the reference in its
+  **statement**, not as an override edge: nothing is overridden
+  (the pilot's ITA-248-TCG is the worked example).
+- A block's definition closure (every term its provisions use,
+  traced to a definition in the Act or the Regulations) is
+  counted before drafting starts; definitions a block uses but
+  does not encode are named in the block's pull request as gaps.
+
+## Formulas and thresholds
+
+The pilot carries computation in words: a rate schedule inside
+the **statement** (ITA-117-2), a measure inside the
+**conditions** ("the greater of $100 and 50 percent of...",
+ITA-163-2). That is still the form of the pilot slices, and it
+is recorded here as debt: the pilot's 63 rules carry
+prose formulas, and every check in this section applies only
+where a formula is typed. The pilot is not re-encoded to fix
+this; new blocks that compute amounts use the typed form.
+
+The typed form exists since stage 1 of the benefit regimes:
+a rule may carry a **formula**, a `CaLaw.Rules.Expr` over exact
+rational amounts (literals, variables, addition, subtraction,
+multiplication, rates, lesser, greater, and the excess
+operation, which is a subtraction floored at zero), evaluated
+by the kernel against named inputs. The Canada Workers Benefit
+slice (ss. 122.7 to 122.72) is the worked example: 41 rules,
+8 with typed formulas. A contribution must not invent a
+private representation beyond this expression type; where the
+expression type cannot state a computation, the computation
+stays in prose and the statement says so.
+
+Thresholds, day counts, deadlines, and dollar amounts that a
+typed formula uses live in the formula as literals. Amounts a
+prose rule uses still live in **conditions** or the
+**statement** as text.
+
+### What a block with typed formulas must also ship
+
+Three requirements, added 2026-12-09 with the verification
+upgrades recorded in docs/lawyer-agent.md:
+
+1. **Comparator accounting run.** tools/comparators.py over the
+   block's rules, English and French: every amount in the
+   provision text carries its comparator phrase, and the scan
+   checks each phrase against the comparator in the encoded
+   formula, in both directions, plus the statutory floor
+   phrase against the formula's floor. The run is recorded in
+   the block's registry entry, with its flags adjudicated.
+2. **A generated boundary suite, passing.** tools/boundary.py
+   generates Lean checks from the block's encoded thresholds
+   and comparators (threshold, one unit below, one unit above,
+   cap-crossing points), evaluated by `decide` against the
+   slice's own rule formulas. The suite lives under tests/,
+   outside the shipped slices, and must pass in full on the
+   block as published. The generator's discrimination report
+   (which comparator flips and threshold shifts its points can
+   and cannot detect) is part of the block's record; a flip
+   the suite cannot detect is stated, not hidden.
+3. **Properties stated, and proved or limited in writing.**
+   For each combination claim the block makes (phase-outs
+   meeting, a band existing, an exemption's direction, two
+   computations never netting), a property in the sense of
+   CaLaw/Rules/Properties.lean, proved over the full input
+   ranges of the typed formulas. Where a property cannot be
+   proved over the full range with the current machinery, the
+   property file states exactly where the proof stops, and
+   any sampled evidence (a grid) is labelled as sampled. A
+   property that fails on the encoding as written is a
+   finding: it is recorded, and the rule is not quietly
+   changed to make it pass.
+
+## The three checking layers and their registry fields
+
+The three requirements above are the block's checking layers.
+Each layer is recorded per block in the block's registry entry
+in docs/rules-blocks.json, in its own field. The field holds
+the recorded status only; a layer with no run recorded shows
+its starting value, and nothing is inferred from the block's
+other fields.
+
+- **Comparator accounting** (field `comparators`): whether
+  tools/comparators.py has run over the block's typed formulas,
+  in English and in French, and what it found. Values:
+  `not-run`, `run-clean`, `run-with-findings`,
+  `not-applicable` (the block carries no typed formulas).
+- **Boundary suites** (field `boundary`): whether
+  tools/boundary.py has generated a suite from the block's
+  encoded thresholds and comparators, and whether the suite
+  passes in full on the block as published. Values: `no-suite`,
+  `suite-generated`, `suite-passing`, `not-applicable`.
+- **Combination properties** (field `properties`): how far the
+  block's combination claims, stated as properties in the sense
+  of CaLaw/Rules/Properties.lean, have been carried. Values:
+  `no-candidates`, `candidates-listed`, `grid-tested`,
+  `proved`, `limits-recorded`, `not-applicable`. A block may
+  hold `proved` and `limits-recorded` at once only as two lines
+  in its properties note; the field value takes the weaker one,
+  `limits-recorded`.
+
+The closing rule: a block with typed formulas cannot be marked
+done until all three layers are recorded. Comparator accounting
+has run, the boundary suite passes, and every candidate
+property is either proved over the full input range or has its
+limit recorded in the property file. A block whose formulas are
+prose only records all three fields as `not-applicable`, with
+the prose formula debt named in the block's notes, as the
+pilots record it today.
+
+## Marked gaps
+
+Nothing is silently dropped. A gap is marked in one of three
+ways, all visible in the published slice:
+
+1. An override edge with `targetEncoded = false`: the target is
+   outside the slice (another Act, a whole Part, a fact or a
+   subject matter rather than a provision). 16 of the pilot's 29
+   edges are marked this way.
+2. A **statement** that names what is not encoded: "Only the
+   chapeau is encoded; the listed amounts are not" (ITA-8-1,
+   ITA-20-1); "the penalty amount is set by subsection (1.1),
+   which is not encoded" (ITA-163-1).
+3. A provision carried under a convention, with the strain
+   recorded in the statement or the edge note. For example,
+   the pilot carried a gate as a **definition**. New rules use
+   **applicationGate** for that case.
+
+Meaning that lives outside the statute book (a mental element
+fixed by case law, an amount set by ministerial publication) is
+a gap of the second kind: state what the text states, name what
+it does not.
+
+## What the kernel proves about a slice
+
+Every slice file ends with these theorems, all proved by
+`decide`, no `sorry`, no `native_decide` anywhere:
+
+- `ids_unique`: rule ids are distinct.
+- `sections_exist`: every rule's section exists in the Act's
+  structural section list (the slice carries the list as
+  `sectionLabels`).
+- `provisions_match_sections`: every provision designation is
+  its section label or the label plus a subdivision.
+- `quotes_present`: every rule carries a non-empty quote.
+- `overrides_resolve`: every edge marked encoded resolves to an
+  encoded provision.
+- Combination theorems (`combo_N`): `edgeExists` facts for the
+  block's load-bearing interactions, the edges a reader would
+  combine first. These are facts about the encoding, proved over
+  it, not legal conclusions.
+
+The checker tool additionally verifies, outside the kernel, that
+every quote and every edge's words are verbatim substrings of
+the provision's official XML text, and that every section label
+is in the structural layer. Both layers must pass: the tool run
+prints its counts and failures, and `lake env lean` on the slice
+file must exit clean.
+
+## Design Plan v2 additions (Dec 10, 2026)
+
+docs/design-plan.md sets the rules for the upgrade stages. Three of
+its rules extend this contract now, for work opened after it lands:
+
+- New fields arrive optional, with defaults, in the stage 1 pattern.
+  No existing field is removed or renamed outside a named migration
+  stage.
+- When the Cond type lands (stage 4a), conditions are typed Lean
+  predicates over typed domain structures. A string atom is not an
+  encoding. Until a block is lifted, prose conditions remain
+  acceptable and are recorded as marked debt under Marked gaps.
+- A finding that rests on a Lean counterexample names how it was
+  found (decide, M2, or M3). The finding template carries a field
+  for it.
+
+Work opened before Dec 10, 2026 is exempt from these additions.
+
+
+EN section 2 definition
+
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="115024" ns0:id="1201711"><Text><DefinedTermEn>Attorney General</DefinedTermEn></Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201712" ns0:id="1201712"><Label>(a)</Label><Text>with respect to proceedings to which this Act applies, means the Attorney General or Solicitor General of the province in which those proceedings are taken and includes his or her lawful deputy or, if those proceedings are referred to in subsection 2.3(1), the Attorney General of Canada or the Attorney General or Solicitor General of the province in which those proceedings are taken and includes the lawful deputy of any of them,</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201713" ns0:id="1201713"><Label>(b)</Label><Text>means the Attorney General of Canada and includes his or her lawful deputy with respect to</Text><Subparagraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201714" ns0:id="1201714"><Label>(i)</Label><Text>Yukon, the Northwest Territories and Nunavut, or</Text></Subparagraph><Subparagraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201715" ns0:id="1201715"><Label>(ii)</Label><Text>proceedings commenced at the instance of the Government of Canada and conducted by or on behalf of that Government in respect of an offence under any Act of Parliament — other than this Act or the <XRefExternal reference-type="act" link="E-2.01">Canada Elections Act</XRefExternal> — or any regulation made under such an Act, and</Text></Subparagraph></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1201716" ns0:id="1201716"><Label>(c)</Label><Text>means the Director of Public Prosecutions appointed under subsection 3(1) of the <XRefExternal reference-type="act" link="D-2.5">Director of Public Prosecutions Act</XRefExternal> with respect to proceedings in relation to an offence under the <XRefExternal reference-type="act" link="E-2.01">Canada Elections Act</XRefExternal>; (<DefinedTermFr>procureur général</DefinedTermFr>)</Text></Paragraph></Definition>
+
+EN section 2 definition
+
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="115069" ns0:id="115069"><Text><DefinedTermEn>every one</DefinedTermEn>, <DefinedTermEn>person</DefinedTermEn> and <DefinedTermEn>owner</DefinedTermEn>, and similar expressions, include Her Majesty and an organization; (<DefinedTermFr>quiconque</DefinedTermFr>, <DefinedTermFr>individu</DefinedTermFr>, <DefinedTermFr>personne</DefinedTermFr> et <DefinedTermFr>propriétaire</DefinedTermFr>)</Text></Definition>
+
+EN section 2 definition
+
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-12-18" ns0:enacted-date="2019-06-21" ns0:fid="1212494" ns0:id="1212494"><Text><DefinedTermEn>intimate partner</DefinedTermEn> with respect to a person, includes their current or former spouse, common-law partner and dating partner; (<DefinedTermFr>partenaire intime</DefinedTermFr>)</Text></Definition>
+
+EN section 2 definition
+
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="115088" ns0:id="115088"><Text><DefinedTermEn>justice</DefinedTermEn> means a justice of the peace or a provincial court judge, and includes two or more justices where two or more justices are, by law, required to act or, by law, act or have jurisdiction; (<DefinedTermFr>juge de paix</DefinedTermFr>)</Text></Definition>
+
+EN section 785
+
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:lastAmendedDate="2023-01-14" ns0:fid="132631" ns0:id="132631"><MarginalNote ns0:inforce-start-date="2018-12-18" ns0:fid="132632" ns0:id="132632">Definitions</MarginalNote><Label>785</Label><Text>In this Part,</Text><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132633" ns0:id="132633"><Text><DefinedTermEn>clerk of the appeal court</DefinedTermEn> includes a local clerk of the appeal court; (<DefinedTermFr>greffier de la cour d’appel</DefinedTermFr>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132634" ns0:id="132634"><Text><DefinedTermEn>informant</DefinedTermEn> means a person who lays an information; (<DefinedTermFr>dénonciateur</DefinedTermFr>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132635" ns0:id="132635"><Text><DefinedTermEn>information</DefinedTermEn> includes</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132636" ns0:id="132636"><Label>(a)</Label><Text>a count in an information, and</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132637" ns0:id="132637"><Label>(b)</Label><Text>a complaint in respect of which a justice is authorized by an Act of Parliament or an enactment made thereunder to make an order; (<DefinedTermFr>dénonciation</DefinedTermFr>)</Text></Paragraph></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132638" ns0:id="132638"><Text><DefinedTermEn>order</DefinedTermEn> means any order, including an order for the payment of money; (<DefinedTermFr>ordonnance</DefinedTermFr>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132639" ns0:id="132639"><Text><DefinedTermEn>proceedings</DefinedTermEn> means</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132640" ns0:id="132640"><Label>(a)</Label><Text>proceedings in respect of offences that are declared by an Act of Parliament or an enactment made thereunder to be punishable on summary conviction, and</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132641" ns0:id="132641"><Label>(b)</Label><Text>proceedings where a justice is authorized by an Act of Parliament or an enactment made thereunder to make an order; (<DefinedTermFr>procédures</DefinedTermFr>)</Text></Paragraph></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132642" ns0:id="132642"><Text><DefinedTermEn>prosecutor</DefinedTermEn> means the Attorney General or, where the Attorney General does not intervene, the informant, and includes counsel or an agent acting on behalf of either of them; (<DefinedTermFr>poursuivant</DefinedTermFr>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132643" ns0:id="132643"><Text><DefinedTermEn>sentence</DefinedTermEn> includes</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132644" ns0:id="132644"><Label>(a)</Label><Text>a declaration made under subsection 199(3),</Text></Paragraph><Paragraph ns0:inforce-start-date="2023-01-14" ns0:enacted-date="2022-12-15" ns0:fid="132645" ns0:id="1390190"><Label>(b)</Label><Text>an order made under subsection 109(1) or 110(1), section 320.24, subsection 730(1) or 737(2.1) or (3) or section 738, 739, 742.1 or 742.3,</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132646" ns0:id="132646"><Label>(c)</Label><Text>a disposition made under section 731 or 732 or subsection 732.2(3) or (5), 742.4(3) or 742.6(9),</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132647" ns0:id="132647"><Label>(d)</Label><Text>an order made under subsection 16(1) of the <XRefExternal reference-type="act" link="C-38.8">Controlled Drugs and Substances Act</XRefExternal>, and</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132648" ns0:id="132648"><Label>(e)</Label><Text>an order made under subsection 94(1) of the <XRefExternal reference-type="act" link="C-24.5">Cannabis Act</XRefExternal>; (<DefinedTermFr>sentence</DefinedTermFr>, <DefinedTermFr>peine</DefinedTermFr> ou <DefinedTermFr>condamnation</DefinedTermFr>)</Text></Paragraph></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132649" ns0:id="132649"><Text><DefinedTermEn>summary conviction court</DefinedTermEn> means a person who has jurisdiction in the territorial division where the subject-matter of the proceedings is alleged to have arisen and who</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132650" ns0:id="132650"><Label>(a)</Label><Text>is given jurisdiction over the proceedings by the enactment under which the proceedings are taken,</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132651" ns0:id="132651"><Label>(b)</Label><Text>is a justice or provincial court judge, where the enactment under which the proceedings are taken does not expressly give jurisdiction to any person or class of persons, or</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="132652" ns0:id="132652"><Label>(c)</Label><Text>is a provincial court judge, where the enactment under which the proceedings are taken gives jurisdiction in respect thereof to two or more justices; (<DefinedTermFr>cour des poursuites sommaires</DefinedTermFr>)</Text></Paragraph></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="132653" ns0:id="132653"><Text><DefinedTermEn>trial</DefinedTermEn> includes the hearing of a complaint. (<DefinedTermFr>procès</DefinedTermFr> ou <DefinedTermFr>instruction</DefinedTermFr>)</Text></Definition><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2018-12-18" ns0:fid="132655" ns0:id="132655">R.S., 1985, c. C-46, s. 785; R.S., 1985, c. 27 (1st Supp.), ss. 170, 203; 1992, c. 1, s. 58; 1995, c. 22, s. 7, c. 39, s. 156; 1996, c. 19, s. 76; 1999, c. 25, s. 23(Preamble); 2002, c. 13, s. 78; 2006, c. 14, s. 7; 2013, c. 11, s. 4; 2018, c. 16, s. 223, c. 21, s. 26</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-07-21" ns0:enacted-date="2019-06-21" ns0:fid="1192349" ns0:id="1192349" ns0:enactId="1147764">2019, c. 25, s. 314</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2023-01-14" ns0:enacted-date="2022-12-15" ns0:fid="1390191" ns0:id="1390191" ns0:enactId="1384497">2022, c. 17, s. 51</HistoricalNoteSubItem></HistoricalNote></Section>
+
+EN section 810.03
+
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:lastAmendedDate="2026-07-18" ns0:fid="1528476" ns0:id="1528476"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528477" ns0:id="1528477">Fear of domestic violence</MarginalNote><Label>810.03</Label><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528478" ns0:id="1595431"><Label>(1)</Label><Text>Any person who fears on reasonable grounds that another person will commit an offence that will cause personal injury to the intimate partner or a child of the other person, or to a child of the other person’s intimate partner, may lay an information before a justice.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528479" ns0:id="1595432"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595433" ns0:id="1595433">Appearances</MarginalNote><Label>(2)</Label><Text>The justice who receives an information under subsection (1) may cause the parties to appear before a justice.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528481" ns0:id="1595434"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595435" ns0:id="1595435">Recognizance order</MarginalNote><Label>(3)</Label><Text>If the justice before whom the parties appear is satisfied by the evidence adduced that the informant has reasonable grounds for the fear, the justice may order the defendant to enter into a recognizance to keep the peace and be of good behaviour for a period of not more than 12 months.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528483" ns0:id="1595436"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595437" ns0:id="1595437">Duration extended</MarginalNote><Label>(4)</Label><Text>However, if the justice is also satisfied that the defendant was previously convicted of an offence in the commission of which violence was used, threatened or attempted against any intimate partner of the defendant or any child of any intimate partner or of the defendant, the justice may order the defendant to enter into the recognizance for a period of not more than two years.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528485" ns0:id="1595438"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595439" ns0:id="1595439">Indigenous support services</MarginalNote><Label>(4.1)</Label><Text>If the defendant or the person on whose behalf the information is laid is Indigenous, the justice shall consider whether, instead of making an order under subsection (3) or (4), it would be more appropriate to recommend that Indigenous support services, if any are available, be provided.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528487" ns0:id="1595440"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595441" ns0:id="1595441">Refusal to enter into recognizance</MarginalNote><Label>(5)</Label><Text>The justice may commit the defendant to prison for a term not exceeding 12 months if the defendant fails or refuses to enter into the recognizance.</Text></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528489" ns0:id="1528489"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528490" ns0:id="1528490">Conditions in recognizance</MarginalNote><Label>(6)</Label><Text ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1588514" ns0:id="1595442">The justice may add any reasonable conditions to the recognizance that the justice considers desirable to ensure the good conduct of the defendant or to secure the safety and security of the intimate partner or a child of the defendant, or a child of the defendant’s intimate partner, including conditions requiring the defendant</Text><Paragraph ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528491" ns0:id="1595443"><Label>(a)</Label><Text>to attend a treatment program, such as an addiction treatment program or a domestic violence counselling program;</Text></Paragraph><Paragraph ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528492" ns0:id="1595444"><Label>(b)</Label><Text>to remain within a specified geographic area unless written permission to leave that area is obtained from the justice;</Text></Paragraph><Paragraph ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528493" ns0:id="1595445"><Label>(c)</Label><Text>to refrain from going to any specified place or being within a specified distance of any specified place, except in accordance with any specified conditions that the justice considers necessary;</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528494" ns0:id="1528494"><Label>(d)</Label><Text>to wear an electronic monitoring device, with the consent of the Attorney General;</Text></Paragraph><Paragraph ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528495" ns0:id="1595446"><Label>(e)</Label><Text>to abstain from communicating, directly or indirectly, with the intimate partner, a child of the intimate partner or of the defendant or any relative or close friend of the intimate partner, except in accordance with any specified conditions that the justice considers necessary;</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528496" ns0:id="1528496"><Label>(f)</Label><Text>to abstain from the consumption of drugs — except in accordance with a medical prescription — of alcohol or of any other intoxicating substance;</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528497" ns0:id="1528497"><Label>(g)</Label><Text>to provide, for the purpose of analysis, a sample of a bodily substance prescribed by regulation on the demand of a peace officer, a probation officer or someone designated under paragraph 810.3(2)(a) to make a demand, at the place and time and on the day specified by the person making the demand, if that person has reasonable grounds to believe that the defendant has breached a condition of the recognizance requiring them to abstain from the consumption of drugs, alcohol or any other intoxicating substance; or</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528498" ns0:id="1528498"><Label>(h)</Label><Text>to provide, for the purpose of analysis, a sample of a bodily substance prescribed by regulation at regular intervals that are specified, in a notice in Form 51 served on the defendant, by a probation officer or a person designated under paragraph 810.3(2)(b) to specify them, if a condition of the recognizance requires the defendant to abstain from the consumption of drugs, alcohol or any other intoxicating substance.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528499" ns0:id="1595447"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595448" ns0:id="1595448">Conditions — firearms</MarginalNote><Label>(7)</Label><Text>The justice shall consider whether it is desirable, in the interests of the intimate partner’s safety or that of any other person, to prohibit the defendant from possessing any firearm, crossbow, prohibited weapon, restricted weapon, prohibited device, firearm part, ammunition, prohibited ammunition or explosive substance, or all of those things. If the justice decides that it is desirable to do so, the justice shall add that condition to the recognizance and specify the period during which the condition applies.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528501" ns0:id="1595449"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595450" ns0:id="1595450">Surrender, etc.</MarginalNote><Label>(8)</Label><Text>If the justice adds a condition described in subsection (7) to a recognizance, the justice shall specify in the recognizance how the things referred to in that subsection that are in the defendant’s possession shall be surrendered, disposed of, detained, stored or dealt with and how the authorizations, licences and registration certificates held by the defendant shall be surrendered.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528503" ns0:id="1595451"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595452" ns0:id="1595452">Reasons</MarginalNote><Label>(9)</Label><Text>If the justice does not add a condition described in subsection (7) to a recognizance, the justice shall include in the record a statement of the reasons for not adding the condition.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528505" ns0:id="1595453"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595454" ns0:id="1595454">Variance of conditions</MarginalNote><Label>(10)</Label><Text>A justice may, on application of the Attorney General, the informant, the person on whose behalf the information is laid or the defendant, vary the conditions fixed in the recognizance.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1528507" ns0:id="1595455"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595456" ns0:id="1595456">Consideration of safety and security needs</MarginalNote><Label>(11)</Label><Text>If the defendant makes an application under subsection (10), the justice shall, before varying any conditions, consider the safety and security needs of the person on whose behalf the information is laid.</Text></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528509" ns0:id="1528509"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528510" ns0:id="1528510">Form — warrant of committal</MarginalNote><Label>(12)</Label><Text>A warrant of committal to prison for failure or refusal to enter into the recognizance under subsection (3) may be in Form 23.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595457" ns0:id="1595457"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595458" ns0:id="1595458">Provisions of this Part to apply</MarginalNote><Label>(13)</Label><Text>The provisions of this Part apply, with any modifications that the circumstances require, to proceedings under this section.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528512" ns0:id="1528512" ns0:enactId="1489550">2024, c. 22, s. 2</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528548" ns0:id="1528548" ns0:enactId="1489589">2024, c. 22, s. 11</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1595459" ns0:id="1595459" ns0:enactId="1588053">2026, c. 19, s. 81</HistoricalNoteSubItem></HistoricalNote></Section>
+
+EN section 810.3
+
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2015-07-19" ns0:lastAmendedDate="2025-04-08" ns0:fid="133037" ns0:id="133037"><MarginalNote ns0:inforce-start-date="2015-07-19" ns0:fid="133038" ns0:id="133038">Samples — designations and specifications</MarginalNote><Label>810.3</Label><Subsection ns0:inforce-start-date="2015-07-19" ns0:fid="133039" ns0:id="133039"><Label>(1)</Label><Text ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1489599" ns0:id="1528513">For the purposes of sections 810, 810.01, 810.03, 810.011, 810.1 and 810.2 and subject to the regulations, the Attorney General of a province or the minister of justice of a territory shall, with respect to the province or territory,</Text><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133040" ns0:id="133040"><Label>(a)</Label><Text>designate the persons or classes of persons that may take samples of bodily substances;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133041" ns0:id="133041"><Label>(b)</Label><Text>designate the places or classes of places at which the samples are to be taken;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133042" ns0:id="133042"><Label>(c)</Label><Text>specify the manner in which the samples are to be taken;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133043" ns0:id="133043"><Label>(d)</Label><Text>specify the manner in which the samples are to be analyzed;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133044" ns0:id="133044"><Label>(e)</Label><Text>specify the manner in which the samples are to be stored, handled and destroyed;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133045" ns0:id="133045"><Label>(f)</Label><Text>specify the manner in which the records of the results of the analysis of the samples are to be protected and destroyed;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133046" ns0:id="133046"><Label>(g)</Label><Text>designate the persons or classes of persons that may destroy the samples; and</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133047" ns0:id="133047"><Label>(h)</Label><Text>designate the persons or classes of persons that may destroy the records of the results of the analysis of the samples.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2015-07-19" ns0:fid="133048" ns0:id="133048"><MarginalNote ns0:inforce-start-date="2015-07-19" ns0:fid="133049" ns0:id="133049">Further designations</MarginalNote><Label>(2)</Label><Text>Subject to the regulations, the Attorney General of a province or the minister of justice of a territory may, with respect to the province or territory, designate the persons or classes of persons</Text><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="133050" ns0:id="1528514"><Label>(a)</Label><Text>to make a demand for a sample of a bodily substance for the purposes of paragraphs 810(3.02)(b), 810.01(4.1)(f), 810.011(6)(e), 810.03(7)(g), 810.1(3.02)(h) and 810.2(4.1)(f); and</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="133051" ns0:id="1528515"><Label>(b)</Label><Text>to specify the regular intervals at which a defendant must provide a sample of a bodily substance for the purposes of paragraphs 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) and 810.2(4.1)(g).</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="133052" ns0:id="1528516"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528517" ns0:id="1528517">Restriction</MarginalNote><Label>(3)</Label><Text>Samples of bodily substances referred to in sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2 may not be taken, analyzed, stored, handled or destroyed, and the records of the results of the analysis of the samples may not be protected or destroyed, except in accordance with the designations and specifications made under subsection (1).</Text></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="133054" ns0:id="1528518"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528519" ns0:id="1528519">Destruction of samples</MarginalNote><Label>(4)</Label><Text>The Attorney General of a province or the minister of justice of a territory, or a person authorized by the Attorney General or minister, shall cause all samples of bodily substances provided under a recognizance under section 810, 810.01, 810.011, 810.03, 810.1 or 810.2 to be destroyed within the period prescribed by regulation unless the samples are reasonably expected to be used as evidence in a proceeding for an offence under section 811.</Text></Subsection><Subsection ns0:inforce-start-date="2015-07-19" ns0:fid="133056" ns0:id="133056"><MarginalNote ns0:inforce-start-date="2015-07-19" ns0:fid="133057" ns0:id="133057">Regulations</MarginalNote><Label>(5)</Label><Text>The Governor in Council may make regulations</Text><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="133058" ns0:id="1528520"><Label>(a)</Label><Text>prescribing bodily substances for the purposes of sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133059" ns0:id="133059"><Label>(b)</Label><Text>respecting the designations and specifications referred to in subsections (1) and (2);</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133060" ns0:id="133060"><Label>(c)</Label><Text>prescribing the periods within which samples of bodily substances are to be destroyed under subsection (4); and</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="133061" ns0:id="133061"><Label>(d)</Label><Text>respecting any other matters relating to the samples of bodily substances.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="133062" ns0:id="1528521"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528522" ns0:id="1528522">Notice — samples at regular intervals</MarginalNote><Label>(6)</Label><Text>The notice referred to in paragraph 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) or 810.2(4.1)(g) must specify the places and times at which and the days on which the defendant must provide samples of a bodily substance under a condition described in that paragraph. The first sample may not be taken earlier than 24 hours after the defendant is served with the notice, and subsequent samples must be taken at regular intervals of at least seven days.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2015-07-19" ns0:fid="133065" ns0:id="133065">2011, c. 7, s. 11; 2015, c. 20, s. 34</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1528523" ns0:id="1528523" ns0:enactId="1489552">2024, c. 22, s. 3</HistoricalNoteSubItem></HistoricalNote></Section>
+
+FR section 2 definition
+
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="112046" ns0:id="112046"><Text><DefinedTermFr>juge de paix</DefinedTermFr> Juge de paix ou juge de la cour provinciale, y compris deux ou plusieurs juges de paix lorsque la loi exige qu’il y ait deux ou plusieurs juges de paix pour agir ou quand, en vertu de la loi, ils agissent ou ont juridiction. (<DefinedTermEn>justice</DefinedTermEn>)</Text></Definition>
+
+FR section 2 definition
+
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-12-18" ns0:enacted-date="2019-06-21" ns0:fid="1199312" ns0:id="1199312"><Text><DefinedTermFr>partenaire intime</DefinedTermFr> S’entend notamment de l’époux, du conjoint de fait ou du partenaire amoureux, actuels ou anciens, d’une personne. (<DefinedTermEn>intimate partner</DefinedTermEn>)</Text></Definition>
+
+FR section 2 definition
+
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="112112" ns0:id="1188063"><Text><DefinedTermFr>procureur général</DefinedTermFr></Text><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188064" ns0:id="1188064"><Label>a)</Label><Text>À l’égard des poursuites ou procédures visées par la présente loi, le procureur général ou le solliciteur général de la province où ces poursuites ou procédures sont engagées ou leur substitut légitime ou, lorsque ces poursuites ou procédures sont visées au paragraphe 2.3(1), le procureur général ou le solliciteur général de la province où ces poursuites ou procédures sont engagées ou le procureur général du Canada ou leur substitut légitime;</Text></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188065" ns0:id="1188065"><Label>b)</Label><Text>le procureur général du Canada ou son substitut légitime, à l’égard :</Text><Subparagraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188066" ns0:id="1188066"><Label>(i)</Label><Text>du Yukon, des Territoires du Nord-Ouest et du Nunavut,</Text></Subparagraph><Subparagraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188067" ns0:id="1188067"><Label>(ii)</Label><Text>des poursuites ou procédures engagées à la demande du gouvernement du Canada et menées par ce dernier ou en son nom relativement à une infraction à une loi fédérale — autre que la présente loi ou la <XRefExternal reference-type="act" link="E-2.01">Loi électorale du Canada</XRefExternal> — ou à ses règlements d’application;</Text></Subparagraph></Paragraph><Paragraph ns0:inforce-start-date="2019-09-19" ns0:enacted-date="2019-06-21" ns0:fid="1188068" ns0:id="1188068"><Label>c)</Label><Text>le directeur des poursuites pénales nommé en vertu du paragraphe 3(1) de la <XRefExternal reference-type="act" link="D-2.5">Loi sur le directeur des poursuites pénales</XRefExternal>, à l’égard des poursuites ou procédures relatives à une infraction à la <XRefExternal reference-type="act" link="E-2.01">Loi électorale du Canada</XRefExternal>. (<DefinedTermEn>Attorney General</DefinedTermEn>)</Text></Paragraph></Definition>
+
+FR section 2 definition
+
+<Definition xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:fid="112123" ns0:id="112123"><Text><DefinedTermFr>quiconque</DefinedTermFr>, <DefinedTermFr>individu</DefinedTermFr>, <DefinedTermFr>personne</DefinedTermFr> et <DefinedTermFr>propriétaire</DefinedTermFr> Sont notamment visées par ces expressions et autres expressions semblables Sa Majesté et les organisations. (<DefinedTermEn>every one</DefinedTermEn>, <DefinedTermEn>person</DefinedTermEn> and <DefinedTermEn>owner</DefinedTermEn>)</Text></Definition>
+
+FR section 785
+
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2018-12-18" ns0:lastAmendedDate="2023-01-14" ns0:fid="129185" ns0:id="129185"><MarginalNote ns0:inforce-start-date="2018-12-18" ns0:fid="129186" ns0:id="129186">Définitions</MarginalNote><Label>785</Label><Text>Les définitions qui suivent s’appliquent à la présente partie.</Text><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129187" ns0:id="129187"><Text><DefinedTermFr>cour des poursuites sommaires</DefinedTermFr> Personne qui a juridiction dans la circonscription territoriale où le sujet des procédures a pris naissance, d’après ce qui est allégué, et, selon le cas :</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129188" ns0:id="129188"><Label>a)</Label><Text>à qui la disposition en vertu de laquelle les procédures sont intentées confère une juridiction à leur égard;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129189" ns0:id="129189"><Label>b)</Label><Text>qui est un juge de paix ou un juge de la cour provinciale, lorsque la disposition en vertu de laquelle les procédures sont intentées ne confère pas expressément juridiction à une personne ou catégorie de personnes;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129190" ns0:id="129190"><Label>c)</Label><Text>qui est un juge de la cour provinciale, lorsque la disposition en vertu de laquelle les procédures sont intentées confère juridiction, en l’espèce, à deux ou plusieurs juges de paix. (<DefinedTermEn>summary conviction court</DefinedTermEn>)</Text></Paragraph></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129191" ns0:id="129191"><Text><DefinedTermFr>dénonciateur</DefinedTermFr> Personne qui dépose une dénonciation. (<DefinedTermEn>informant</DefinedTermEn>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129192" ns0:id="129192"><Text><DefinedTermFr>dénonciation</DefinedTermFr> Sont assimilés à une dénonciation :</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129193" ns0:id="129193"><Label>a)</Label><Text>un chef dans une dénonciation;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129194" ns0:id="129194"><Label>b)</Label><Text>une plainte à l’égard de laquelle un juge de paix est autorisé, par une loi fédérale ou une disposition établie sous son régime, à rendre une ordonnance. (<DefinedTermEn>information</DefinedTermEn>)</Text></Paragraph></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129195" ns0:id="129195"><Text><DefinedTermFr>greffier de la cour d’appel</DefinedTermFr> S’entend notamment d’un greffier local de la cour d’appel. (<DefinedTermEn>clerk of the appeal court</DefinedTermEn>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129196" ns0:id="129196"><Text><DefinedTermFr>ordonnance</DefinedTermFr> Toute ordonnance, y compris une ordonnance pour le paiement d’une somme d’argent. (<DefinedTermEn>order</DefinedTermEn>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129197" ns0:id="129197"><Text><DefinedTermFr>poursuivant</DefinedTermFr> Le procureur général ou le dénonciateur lorsque le procureur général n’intervient pas, y compris un avocat ou un mandataire agissant pour le compte de l’un ou de l’autre. (<DefinedTermEn>prosecutor</DefinedTermEn>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129198" ns0:id="129198"><Text><DefinedTermFr>procédures</DefinedTermFr></Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129199" ns0:id="129199"><Label>a)</Label><Text>Procédures à l’égard d’infractions qu’une loi fédérale, ou toute disposition établie sous son régime, déclare punissables sur déclaration de culpabilité par procédure sommaire;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129200" ns0:id="129200"><Label>b)</Label><Text>procédures où un juge de paix est autorisé, par une loi fédérale ou une disposition établie sous son régime, à rendre une ordonnance. (<DefinedTermEn>proceedings</DefinedTermEn>)</Text></Paragraph></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129201" ns0:id="129201"><Text><DefinedTermFr>procès</DefinedTermFr> ou <DefinedTermFr>instruction</DefinedTermFr> S’entend notamment de l’audition d’une plainte. (<DefinedTermEn>trial</DefinedTermEn>)</Text></Definition><Definition ns0:inforce-start-date="2018-12-18" ns0:fid="129202" ns0:id="129202"><Text><DefinedTermFr>sentence</DefinedTermFr>, <DefinedTermFr>peine</DefinedTermFr> ou <DefinedTermFr>condamnation</DefinedTermFr> Y est assimilée :</Text><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129203" ns0:id="129203"><Label>a)</Label><Text>la déclaration faite en vertu du paragraphe 199(3);</Text></Paragraph><Paragraph ns0:inforce-start-date="2023-01-14" ns0:enacted-date="2022-12-15" ns0:fid="129204" ns0:id="1379503"><Label>b)</Label><Text>l’ordonnance rendue en vertu des paragraphes 109(1) ou 110(1), de l’article 320.24, des paragraphes 730(1) ou 737(2.1) ou (3) ou des articles 738, 739, 742.1 ou 742.3;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129205" ns0:id="129205"><Label>c)</Label><Text>la décision prise en vertu des articles 731 ou 732 ou des paragraphes 732.2(3) ou (5), 742.4(3) ou 742.6(9);</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129206" ns0:id="129206"><Label>d)</Label><Text>d’une ordonnance rendue en vertu du paragraphe 16(1) de la <XRefExternal reference-type="act" link="C-38.8">Loi réglementant certaines drogues et autres substances</XRefExternal>;</Text></Paragraph><Paragraph ns0:inforce-start-date="2018-12-18" ns0:fid="129207" ns0:id="129207"><Label>e)</Label><Text>l’ordonnance rendue en vertu du paragraphe 94(1) de la <XRefExternal reference-type="act" link="C-24.5">Loi sur le cannabis</XRefExternal>. (<DefinedTermEn>sentence</DefinedTermEn>)</Text></Paragraph></Definition><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2018-12-18" ns0:fid="129209" ns0:id="129209">L.R. (1985), ch. C-46, art. 785; L.R. (1985), ch. 27 (1<Sup>er</Sup> suppl.), art. 170 et 203; 1992, ch. 1, art. 58; 1995, ch. 22, art. 7, ch. 39, art. 156; 1996, ch. 19, art. 76; 1999, ch. 25, art. 23(préambule); 2002, ch. 13, art. 78; 2006, ch. 14, art. 7; 2013, ch. 11, art. 4; 2018, ch. 16, art. 223, ch. 21, art. 26</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2019-07-21" ns0:enacted-date="2019-06-21" ns0:fid="1178256" ns0:id="1178256" ns0:enactId="1134240">2019, ch. 25, art. 314</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2023-01-14" ns0:enacted-date="2022-12-15" ns0:fid="1379504" ns0:id="1379504" ns0:enactId="1373553">2022, ch. 17, art. 51</HistoricalNoteSubItem></HistoricalNote></Section>
+
+FR section 810.03
+
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:lastAmendedDate="2026-07-18" ns0:fid="1514891" ns0:id="1514891"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514892" ns0:id="1514892">Crainte de violence familiale</MarginalNote><Label>810.03</Label><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514893" ns0:id="1583610"><Label>(1)</Label><Text>Quiconque a des motifs raisonnables de craindre qu’une personne commette contre son propre partenaire intime ou enfant, ou contre l’enfant de ce partenaire intime, une infraction qui causerait des lésions personnelles peut déposer une dénonciation devant un juge de paix.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514894" ns0:id="1583611"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583612" ns0:id="1583612">Comparution des parties</MarginalNote><Label>(2)</Label><Text>Le juge de paix qui reçoit la dénonciation peut faire comparaître les parties devant un juge de paix.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514896" ns0:id="1583613"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583614" ns0:id="1583614">Ordonnance d’engagement</MarginalNote><Label>(3)</Label><Text>Le juge de paix devant lequel les parties comparaissent peut, s’il est convaincu par la preuve apportée que les craintes du dénonciateur sont fondées sur des motifs raisonnables, ordonner que le défendeur contracte l’engagement de ne pas troubler l’ordre public et d’avoir une bonne conduite pour une période maximale de douze mois.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514898" ns0:id="1583615"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583616" ns0:id="1583616">Prolongation</MarginalNote><Label>(4)</Label><Text>Toutefois, s’il est convaincu en outre que le défendeur a déjà été condamné pour une infraction perpétrée avec usage, tentative ou menace de violence contre un partenaire intime ou l’enfant de celui-ci, ou contre son propre enfant, le juge de paix peut lui ordonner de contracter l’engagement pour une période maximale de deux ans.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514900" ns0:id="1583617"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583618" ns0:id="1583618">Services de soutien aux Autochtones</MarginalNote><Label>(4.1)</Label><Text>Dans le cas où le défendeur ou la personne pour qui la dénonciation est déposée est autochtone, le juge de paix décide s’il est plus indiqué — au lieu de rendre une ordonnance en vertu des paragraphes (3) ou (4) — de recommander que des services de soutien aux Autochtones soient fournis, s’il en existe.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514902" ns0:id="1583619"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583620" ns0:id="1583620">Refus de contracter un engagement</MarginalNote><Label>(5)</Label><Text>Le juge de paix peut infliger au défendeur qui omet ou refuse de contracter l’engagement une peine d’emprisonnement maximale de douze mois.</Text></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514904" ns0:id="1514904"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514905" ns0:id="1514905">Conditions de l’engagement</MarginalNote><Label>(6)</Label><Text ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1576601" ns0:id="1583621">S’il l’estime souhaitable pour garantir la bonne conduite du défendeur ou pour assurer la sécurité du partenaire intime ou de l’enfant du défendeur ou de l’enfant de ce partenaire intime, le juge de paix peut assortir l’engagement de conditions raisonnables intimant notamment au défendeur :</Text><Paragraph ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514906" ns0:id="1583634"><Label>a)</Label><Text>de participer à un programme de traitement, notamment un programme d’aide en matière de toxicomanie ou de violence familiale;</Text></Paragraph><Paragraph ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514907" ns0:id="1583635"><Label>b)</Label><Text>de rester dans une région donnée, sauf permission écrite que le juge de paix pourrait lui accorder;</Text></Paragraph><Paragraph ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514908" ns0:id="1583636"><Label>c)</Label><Text>de s’abstenir d’aller dans un lieu précisé, ou de se trouver dans un certain rayon de celui-ci, sauf en conformité avec les conditions prévues que le juge de paix estime nécessaires;</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514909" ns0:id="1514909"><Label>d)</Label><Text>de porter un dispositif de surveillance à distance, avec le consentement du procureur général;</Text></Paragraph><Paragraph ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514910" ns0:id="1583622"><Label>e)</Label><Text>sauf en conformité avec les conditions prévues que le juge de paix estime nécessaires, de s’abstenir de communiquer, directement ou indirectement, avec son enfant ou avec son partenaire intime ou l’enfant, le parent ou tout proche de celui-ci;</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514911" ns0:id="1514911"><Label>f)</Label><Text>de s’abstenir de consommer des drogues — sauf sur ordonnance médicale —, de l’alcool ou d’autres substances intoxicantes;</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514912" ns0:id="1514912"><Label>g)</Label><Text>de fournir à des fins d’analyse un échantillon d’une substance corporelle désignée par règlement, à la demande d’un agent de la paix, d’un agent de probation ou d’une personne désignée en vertu de l’alinéa 810.3(2)a) pour faire la demande, aux date, heure et lieu précisés par l’agent ou la personne désignée, si celui-ci a des motifs raisonnables de croire que le défendeur a enfreint une condition de l’engagement lui intimant de s’abstenir de consommer des drogues, de l’alcool ou d’autres substances intoxicantes;</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514913" ns0:id="1514913"><Label>h)</Label><Text>de fournir à des fins d’analyse un échantillon d’une substance corporelle désignée par règlement, à intervalles réguliers précisés, dans un avis rédigé selon la formule 51 qui est signifié au défendeur, par un agent de probation ou par une personne désignée en vertu de l’alinéa 810.3(2)b) pour préciser ceux-ci, si l’engagement est assorti d’une condition lui intimant de s’abstenir de consommer des drogues, de l’alcool ou d’autres substances intoxicantes.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514914" ns0:id="1583623"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583624" ns0:id="1583624">Conditions — armes à feu</MarginalNote><Label>(7)</Label><Text>Le juge de paix doit décider s’il est souhaitable d’interdire au défendeur, pour la sécurité du partenaire intime ou de toute autre personne, d’avoir en sa possession des armes à feu, arbalètes, armes prohibées, armes à autorisation restreinte, dispositifs prohibés, pièces d’arme à feu, munitions, munitions prohibées et substances explosives, ou l’un ou plusieurs de ces objets, et, dans l’affirmative, il doit assortir l’engagement d’une condition à cet effet et y préciser la période d’application de celle-ci.</Text></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514916" ns0:id="1514916"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514917" ns0:id="1514917">Remise</MarginalNote><Label>(8)</Label><Text>Le cas échéant, l’engagement prévoit la façon de remettre, de détenir ou d’entreposer les objets visés au paragraphe (7) qui sont en la possession du défendeur, ou d’en disposer, et de remettre les autorisations, permis et certificats d’enregistrement dont celui-ci est titulaire.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514918" ns0:id="1583625"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583626" ns0:id="1583626">Motifs</MarginalNote><Label>(9)</Label><Text>Le juge de paix qui n’assortit pas l’engagement de la condition prévue au paragraphe (7) est tenu de donner ses motifs, qui sont consignés au dossier de l’instance.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514920" ns0:id="1583627"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583628" ns0:id="1583628">Modification des conditions</MarginalNote><Label>(10)</Label><Text>Tout juge de paix peut, sur demande du procureur général, du dénonciateur, de la personne pour qui la dénonciation est déposée ou du défendeur, modifier les conditions fixées dans l’engagement.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1514922" ns0:id="1583629"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583630" ns0:id="1583630">Prise en considération des besoins en matière de sécurité</MarginalNote><Label>(11)</Label><Text>Aucune condition ne peut être modifiée à la demande du défendeur sans que le juge de paix n’ait pris en considération les besoins en matière de sécurité de la personne pour qui la dénonciation est déposée.</Text></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514924" ns0:id="1514924"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514925" ns0:id="1514925">Formule pour mandat de dépôt</MarginalNote><Label>(12)</Label><Text>Tout mandat de dépôt pour omission ou refus de fournir l’engagement visé au paragraphe (3) peut être rédigé selon la formule 23.</Text></Subsection><Subsection ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583631" ns0:id="1583631"><MarginalNote ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583632" ns0:id="1583632">Application de la présente partie</MarginalNote><Label>(13)</Label><Text>La présente partie s’applique, compte tenu des adaptations nécessaires, aux procédures relevant du présent article.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514927" ns0:id="1514927" ns0:enactId="1478742">2024, ch. 22, art. 2</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514930" ns0:id="1514930" ns0:enactId="1478781">2024, ch. 22, art. 11</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2026-07-18" ns0:enacted-date="2026-06-18" ns0:fid="1583633" ns0:id="1583633" ns0:enactId="1576140">2026, ch. 19, art. 81</HistoricalNoteSubItem></HistoricalNote></Section>
+
+FR section 810.3
+
+<Section xmlns:ns0="http://justice.gc.ca/lims" ns0:inforce-start-date="2015-07-19" ns0:lastAmendedDate="2025-04-08" ns0:fid="129589" ns0:id="129589"><MarginalNote ns0:inforce-start-date="2015-07-19" ns0:fid="129590" ns0:id="129590">Échantillons : désignations et précisions</MarginalNote><Label>810.3</Label><Subsection ns0:inforce-start-date="2015-07-19" ns0:fid="129591" ns0:id="129591"><Label>(1)</Label><Text ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1478961" ns0:id="1514931">Pour l’application des articles 810, 810.01, 810.03, 810.011, 810.1 et 810.2 et sous réserve des règlements, à l’égard d’une province ou d’un territoire donné, le procureur général de la province ou le ministre de la justice du territoire :</Text><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129592" ns0:id="129592"><Label>a)</Label><Text>désigne les personnes ou les catégories de personnes qui peuvent prélever des échantillons de substances corporelles;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129593" ns0:id="129593"><Label>b)</Label><Text>désigne les lieux ou les catégories de lieux de prélèvement des échantillons;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129594" ns0:id="129594"><Label>c)</Label><Text>précise les modalités de prélèvement des échantillons;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129595" ns0:id="129595"><Label>d)</Label><Text>précise les modalités d’analyse des échantillons;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129596" ns0:id="129596"><Label>e)</Label><Text>précise les modalités d’entreposage, de manipulation et de destruction des échantillons;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129597" ns0:id="129597"><Label>f)</Label><Text>précise les modalités de protection et de destruction de tout document faisant état des résultats de l’analyse des échantillons;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129598" ns0:id="129598"><Label>g)</Label><Text>désigne les personnes ou les catégories de personnes qui peuvent détruire des échantillons;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129599" ns0:id="129599"><Label>h)</Label><Text>désigne les personnes ou les catégories de personnes qui peuvent détruire des documents faisant état des résultats de l’analyse des échantillons.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2015-07-19" ns0:fid="129600" ns0:id="129600"><MarginalNote ns0:inforce-start-date="2015-07-19" ns0:fid="129601" ns0:id="129601">Autres désignations</MarginalNote><Label>(2)</Label><Text>Sous réserve des règlements, à l’égard d’une province ou d’un territoire donné, le procureur général de la province ou le ministre de la justice du territoire peut désigner les personnes ou les catégories de personnes qui peuvent :</Text><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="129602" ns0:id="1514932"><Label>a)</Label><Text>faire la demande d’échantillons de substances corporelles pour l’application des alinéas 810(3.02)b), 810.01(4.1)f), 810.011(6)e), 810.03(7)g), 810.1(3.02)h) ou 810.2(4.1)f);</Text></Paragraph><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="129603" ns0:id="1514933"><Label>b)</Label><Text>préciser les intervalles réguliers auxquels le défendeur doit fournir les échantillons de substances corporelles pour l’application des alinéas 810(3.02)c), 810.01(4.1)g), 810.011(6)f), 810.03(7)h), 810.1(3.02)i) ou 810.2(4.1)g).</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="129604" ns0:id="1514934"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514935" ns0:id="1514935">Restriction</MarginalNote><Label>(3)</Label><Text>Les échantillons de substances corporelles visés aux articles 810, 810.01, 810.011, 810.03, 810.1 et 810.2 ne peuvent être prélevés, analysés, entreposés, manipulés ou détruits qu’en conformité avec les désignations et les précisions faites au titre du paragraphe (1). De même, les documents faisant état des résultats de l’analyse des échantillons ne peuvent être protégés ou détruits qu’en conformité avec les désignations et les précisions faites au titre de ce paragraphe.</Text></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="129606" ns0:id="1514936"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514937" ns0:id="1514937">Destruction des échantillons</MarginalNote><Label>(4)</Label><Text>Le procureur général d’une province ou le ministre de la justice d’un territoire, ou la personne autorisée par l’un ou l’autre, fait détruire, dans les délais prévus par règlement, les échantillons de substances corporelles fournis en application d’un engagement prévu aux articles 810, 810.01, 810.011, 810.03, 810.1 ou 810.2, sauf s’il est raisonnable de s’attendre à ce qu’ils soient utilisés en preuve lors de poursuites intentées à l’égard de l’infraction prévue à l’article 811.</Text></Subsection><Subsection ns0:inforce-start-date="2015-07-19" ns0:fid="129608" ns0:id="129608"><MarginalNote ns0:inforce-start-date="2015-07-19" ns0:fid="129609" ns0:id="129609">Règlements</MarginalNote><Label>(5)</Label><Text>Le gouverneur en conseil peut, par règlement :</Text><Paragraph ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="129610" ns0:id="1514938"><Label>a)</Label><Text>désigner des substances corporelles pour l’application des articles 810, 810.01, 810.011, 810.03, 810.1 et 810.2;</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129611" ns0:id="129611"><Label>b)</Label><Text>régir les désignations et les précisions visées aux paragraphes (1) ou (2);</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129612" ns0:id="129612"><Label>c)</Label><Text>prévoir les délais de destruction des échantillons de substances corporelles pour l’application du paragraphe (4);</Text></Paragraph><Paragraph ns0:inforce-start-date="2015-07-19" ns0:fid="129613" ns0:id="129613"><Label>d)</Label><Text>régir toute question relative aux échantillons de substances corporelles.</Text></Paragraph></Subsection><Subsection ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="129614" ns0:id="1514939"><MarginalNote ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514940" ns0:id="1514940">Avis — échantillons à intervalles réguliers</MarginalNote><Label>(6)</Label><Text>L’avis visé aux alinéas 810(3.02)c), 810.01(4.1)g), 810.011(6)f), 810.03(7)h), 810.1(3.02)i) ou 810.2(4.1)g) précise les dates, heures et lieux où le défendeur doit fournir les échantillons de substances corporelles au titre de la condition prévue à l’alinéa en cause. Le premier échantillon ne peut être prélevé moins de vingt-quatre heures après la signification de l’avis et les échantillons subséquents sont prélevés à intervalles réguliers d’au moins sept jours.</Text></Subsection><HistoricalNote><HistoricalNoteSubItem ns0:inforce-start-date="2015-07-19" ns0:fid="129617" ns0:id="129617">2011, ch. 7, art. 11; 2015, ch. 20, art. 34</HistoricalNoteSubItem><HistoricalNoteSubItem ns0:inforce-start-date="2025-04-08" ns0:enacted-date="2024-10-10" ns0:fid="1514941" ns0:id="1514941" ns0:enactId="1478744">2024, ch. 22, art. 3</HistoricalNoteSubItem></HistoricalNote></Section>
+
+Source pin 855cdfc65207a6906c414e09a77d7f93267c5356. §810.03 was created by 2024 c.22 s.2, in force April 8 2025. The Protecting Victims Act 2026 c.19 s.81 changed the provision effective July 18 2026, and s.117 applies it as amended to matters or proceedings ongoing on commencement day. Source https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2026_19/page-9.html . §2 intimate partner definition, instrument classifications, YCJA 14(2) and Forms 23/51 remain external. §810.3(2)(a)/(b) designation powers are referenced. Review French pronouns in (6)(e), and French handling language in (8).
