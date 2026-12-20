@@ -1,0 +1,8 @@
+# Independent bilingual reading — cc-secret-commissions-related-offences
+
+Reader: OpenAI Codex GPT-6, independent of the drafting agent.
+Source: Justice Canada C-46 English and French XML at 855cdfc65207a6906c414e09a77d7f93267c5356, sections 424, 424.1, 425, 425.1 and 426, with section 427 repeal history.
+
+Compared the 25-rule export 4d9937d0de491622412d7640de573d148327dafca4c48cadca18a12fd1349607 with both editions. Sections 424 and 424.1 have distinct protected-person and cross-referenced offence routes, penalty maxima and intent requirements. Section 424.1 records the English compel and French inciter wording. Section 425 retains the employer or agent, wrongfulness, absence of lawful authority, distinct membership and coercion routes, and agreement route. Section 425.1 distinguishes suppression of disclosure from retaliation, with the same belief and enforcement-recipient requirements.
+
+Section 426 distinguishes the giver and agent routes, the deception and materiality requirements for writings, knowing privity, penalty modes, and the locally scoped inclusive definitions. The French contribution wording in subsection (2) is noted. The review corrected the section 425 penalty quote, clarified the threat and enforcement-recipient conditions, and linked the person definition where used. Sections 431 and 431.1 remain statutory references without definition links to offence rules. The section 426 definitions do not apply to the employer's agent in section 425. The lexical D1 flags for that use are recorded as scoped accounting limits. No further substantive discrepancy was identified in this reading.
