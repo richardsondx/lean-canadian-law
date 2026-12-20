@@ -72,7 +72,7 @@ def rule_CC_408_B : Rule :=
     conditions := ["A description is used in association with wares or services.", "It is materially false regarding a listed attribute, origin or mode.", "The person intends to deceive or defraud the public or any person, ascertained or not."],
     amounts := [],
     overrides := [],
-    quote := "makes use, in association with wares or services, of any description that is false in a material respect regarding",
+    quote := "makes use, in association with wares or services, of any description that is false in a material respect regarding (i) the kind, quality, quantity or composition, (ii) the geographical origin, or (iii) the mode of the manufacture, production or performance of those wares or services.",
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_409_1 : Rule :=
@@ -171,13 +171,13 @@ def rule_CC_412_2 : Rule :=
     provision := "412(2)",
     sectionLabel := "412",
     kind := .penalty,
-    actor := "the court",
+    actor := "the Act",
     statement := "On conviction under sections 407 to 411, anything by means of or in relation to which the offence was committed is forfeited unless the court otherwise orders.",
     conditions := ["The person is convicted of an offence under sections 407 to 411.", "The thing was used in or related to the offence."],
     amounts := [],
     overrides := [{ kind := .exception, target := "forfeiture under 412(2)", targetEncoded := false, words := "unless the court otherwise orders", note := "Court may otherwise order." }],
     quote := "Anything by means of or in relation to which a person commits an offence under section 407, 408, 409, 410 or 411 is, unless the court otherwise orders, forfeited on the conviction of that person for that offence.",
-    defLinks := [] }
+    defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_414 : Rule :=
   { id := "CC-414",
@@ -188,7 +188,7 @@ def rule_CC_414 : Rule :=
     statement := "In Part X proceedings concerning an alleged offence relating to imported goods, evidence that the goods were shipped to Canada from outside Canada is, absent contrary evidence, proof that the goods were made or produced in the country of shipment.",
     conditions := ["The proceedings are under Part X and the alleged offence relates to imported goods.", "There is evidence that the goods were shipped to Canada from outside Canada.", "There is no evidence to the contrary."],
     amounts := [],
-    overrides := [{ kind := .deeming, target := "country of production", targetEncoded := false, words := "in the absence of any evidence to the contrary, proof", note := "Rebuttable evidentiary rule, not conclusive proof." }],
+    overrides := [],
     quote := "Where, in proceedings under this Part, the alleged offence relates to imported goods, evidence that the goods were shipped to Canada from a place outside Canada is, in the absence of any evidence to the contrary, proof that the goods were made or produced in the country from which they were shipped.",
     defLinks := [] }
 
@@ -213,7 +213,7 @@ def rule_CC_415_B : Rule :=
     actor := "every person",
     statement := "A person commits an offence by knowingly receiving wreck from someone other than its owner or a receiver of wreck and failing to inform the receiver of wreck within 48 hours thereafter.",
     conditions := ["The person receives wreck knowing it is wreck.", "The source is neither its owner nor a receiver of wreck.", "The person does not inform the receiver within 48 hours after receipt."],
-    amounts := [],
+    amounts := [("deadline to inform receiver of wreck, hours", Amount.ofInt 48)],
     overrides := [],
     quote := "receives wreck, knowing that it is wreck, from a person other than the owner thereof or a receiver of wreck, and does not within forty-eight hours thereafter inform the receiver of wreck thereof,",
     defLinks := ["CC-2-PERSON"] }

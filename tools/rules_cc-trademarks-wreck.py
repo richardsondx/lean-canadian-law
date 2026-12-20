@@ -59,7 +59,7 @@ add("408-A","408(a)","prohibition","every person",
     ["Other wares or services are passed off as those ordered or required.","The person intends to deceive or defraud the public or any person, ascertained or not."], [PERSON])
 add("408-B","408(b)","prohibition","every person",
     "A person commits an offence by using in association with wares or services a description materially false as to kind, quality, quantity, composition, geographical origin, or mode of manufacture, production or performance, with intent to deceive or defraud the public or any person, ascertained or not.",
-    ["A description is used in association with wares or services.","It is materially false regarding a listed attribute, origin or mode.","The person intends to deceive or defraud the public or any person, ascertained or not."], [PERSON])
+    ["A description is used in association with wares or services.","It is materially false regarding a listed attribute, origin or mode.","The person intends to deceive or defraud the public or any person, ascertained or not."], [PERSON], q=" ".join(" ".join(unit("408(b)").itertext()).split()).removeprefix("(b) "))
 add("409-1","409(1)","prohibition","every person",
     "A person commits an offence by making, possessing or disposing of a die, block, machine or other instrument designed or intended for forging a trademark.",
     ["The person makes, possesses or disposes of the instrument.","The instrument is designed or intended for forging a trademark."], [PERSON,LOCAL,"CC-406-B"])
@@ -82,20 +82,23 @@ for letter, text, amounts in [
     add("412-1-"+letter,"412(1)("+letter.lower()+")","penalty","the Act",
         "For an offence under sections 407 to 411, "+text[0].lower()+text[1:],
         ["An offence under section 407, 408, 409, 410 or 411 is committed."], amounts=amounts)
-add("412-2","412(2)","penalty","the court",
+add("412-2","412(2)","penalty","the Act",
     "On conviction under sections 407 to 411, anything by means of or in relation to which the offence was committed is forfeited unless the court otherwise orders.",
-    ["The person is convicted of an offence under sections 407 to 411.","The thing was used in or related to the offence."], 
+    ["The person is convicted of an offence under sections 407 to 411.","The thing was used in or related to the offence."], [PERSON],
     overrides=[edge("exception","forfeiture under 412(2)","unless the court otherwise orders","Court may otherwise order.")])
+# Section 414 is a rebuttable proof rule. applicationGate is the closest
+# available kind; the absence-of-contrary-evidence qualifier is a condition,
+# not a statutory fiction or an override of another provision.
 add("414","414","applicationGate","the court",
     "In Part X proceedings concerning an alleged offence relating to imported goods, evidence that the goods were shipped to Canada from outside Canada is, absent contrary evidence, proof that the goods were made or produced in the country of shipment.",
     ["The proceedings are under Part X and the alleged offence relates to imported goods.","There is evidence that the goods were shipped to Canada from outside Canada.","There is no evidence to the contrary."],
-    overrides=[edge("deeming","country of production","in the absence of any evidence to the contrary, proof","Rebuttable evidentiary rule, not conclusive proof.")])
+    )
 add("415-A","415(a)","prohibition","every person",
     "A person commits an offence by secreting wreck, defacing or obliterating its marks, disguising or concealing that anything is wreck, or otherwise concealing its character from a person entitled to inquire into it.",
     ["The person engages in one of the listed acts of concealment.","The person from whom the character of wreck is concealed is entitled to inquire into the wreck."], [PERSON])
 add("415-B","415(b)","prohibition","every person",
     "A person commits an offence by knowingly receiving wreck from someone other than its owner or a receiver of wreck and failing to inform the receiver of wreck within 48 hours thereafter.",
-    ["The person receives wreck knowing it is wreck.","The source is neither its owner nor a receiver of wreck.","The person does not inform the receiver within 48 hours after receipt."], [PERSON])
+    ["The person receives wreck knowing it is wreck.","The source is neither its owner nor a receiver of wreck.","The person does not inform the receiver within 48 hours after receipt."], [PERSON], amounts=[["deadline to inform receiver of wreck, hours",48,1]])
 add("415-C","415(c)","prohibition","every person",
     "A person commits an offence by offering wreck for sale or otherwise dealing with it, knowing it is wreck and lacking lawful authority to sell or deal with it.",
     ["The person offers wreck for sale or otherwise deals with it.","The person knows it is wreck and lacks lawful authority to sell or deal with it."], [PERSON],
@@ -121,7 +124,7 @@ def verify_source_pins():
     for path, expected in [(EN_XML,EXPECTED_EN_SHA256),(FR_XML,EXPECTED_FR_SHA256)]:
         raw = path.read_bytes().replace(b"\r\n", b"\n")
         assert hashlib.sha256(raw).hexdigest() == expected, path
-    bodies = {s: " ".join(" ".join("".join(c.itertext()).split()) for c in node
+    bodies = {s: " ".join(" ".join(" ".join(c.itertext()).split()) for c in node
         if c.tag not in ("HistoricalNote","MarginalNote","Label")) for s,node in sections.items()}
     for rule in RULES:
         body = bodies[rule["section"]]
