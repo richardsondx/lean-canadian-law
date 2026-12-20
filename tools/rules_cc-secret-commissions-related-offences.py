@@ -55,11 +55,11 @@ for letter,text,amounts in [
     add(f"424({letter})","penalty","the Act",text,["An offence under section 424 is committed."],amounts=amounts)
 compel="The person intends to compel a person, group of persons, state or international or intergovernmental organization to do or refrain from doing an act."
 add("424.1","prohibition","every person",
-    f"A person commits an offence by threatening to commit an offence under section {offences} against a member of United Nations personnel or associated personnel, with intent to compel a person, group, state or international or intergovernmental organization to do or refrain from an act.",
-    [compel,"The French text describes an intention to incite (inciter).","The person threatens to commit a listed offence against a member of United Nations personnel or associated personnel."],[PERSON,ORG],suffix="-UN")
+    f"A person commits an offence by threatening to commit an offence under section {offences} against a member of United Nations personnel or associated personnel, with intent to compel a person, group, state or international or intergovernmental organization to do or refrain from an act. The French text describes an intention to incite (inciter).",
+    [compel,"The person threatens to commit a listed offence against a member of United Nations personnel or associated personnel."],[PERSON,ORG],suffix="-UN")
 add("424.1","prohibition","every person",
-    "A person commits an offence by threatening to commit an offence under section 431.1 with intent to compel a person, group, state or international or intergovernmental organization to do or refrain from an act.",
-    [compel,"The French text describes an intention to incite (inciter).","The person threatens to commit an offence under section 431.1."],[PERSON,ORG],suffix="-431.1")
+    "A person commits an offence by threatening to commit an offence under section 431.1 with intent to compel a person, group, state or international or intergovernmental organization to do or refrain from an act. The French text describes an intention to incite (inciter).",
+    [compel,"The person threatens to commit an offence under section 431.1."],[PERSON,ORG],suffix="-431.1")
 for letter,text,amounts in [
     ("a","An offence under section 424.1 is indictable and punishable by imprisonment for up to ten years.",[["maximum imprisonment on indictment, years",10,1]]),
     ("b","An offence under section 424.1 is also punishable on summary conviction.",[])]:
