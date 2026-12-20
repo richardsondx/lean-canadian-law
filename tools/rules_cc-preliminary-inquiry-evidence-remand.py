@@ -395,9 +395,9 @@ _BY_ID["CC-543-2-RELEASE"].update(
     conditions=["The justice makes an order or issues a warrant under subsection 543(1).", "An appearance notice, undertaking or release order was issued to, given or entered into by the accused."],
     defLinks=["CC-2-RELEASE-ORDER"])
 _BY_ID["CC-543-2-APPEAR"].update(
-    statement="An appearance notice, undertaking or release order issued to, given or entered into by the accused is deemed to require the accused to appear before the justice receiving the transcript and documents at the time provided in the order made in respect of the accused under paragraph 543(1)(a). The current subsection (1) contains no paragraph (a); the printed reference is retained and its reach remains unresolved.",
+    statement="An appearance notice, undertaking or release order issued to, given or entered into by the accused is deemed to require the accused to appear before the justice receiving the transcript and documents at the time provided in the order made in respect of the accused under paragraph 543(1)(a). The current subsection (1) contains no paragraph (a); the printed reference is retained and its reach remains unresolved. Appearance notice and undertaking remain unencoded section 2 definition gaps.",
     conditions=["The justice makes an order or issues a warrant under subsection 543(1).", "An appearance notice, undertaking or release order was issued to, given or entered into by the accused; the order under the printed §543(1)(a) reference specifies appearance time, though its reach is unresolved because current subsection (1) has no paragraph (a)."],
-    defLinks=["CC-2-JUSTICE", "CC-2-PERSON", "CC-2-RELEASE-ORDER"])
+    defLinks=["CC-2-JUSTICE", "CC-2-RELEASE-ORDER"])
 _BY_ID["CC-544-5"].update(
     actor="English: the person responsible for giving counsel an opportunity (the passive text does not identify the bearer)",
     statement="At the conclusion of prosecution evidence in an inquiry continued under subsection 544(1), if the accused is absent and counsel is present, the English text requires counsel to be given an opportunity to call witnesses on the accused's behalf, without naming who must give it. Subsection 541(5) applies with the modifications the circumstances require, subject to subsection 537(1.01). The English duty is not harmonized with the separate French permission.",
