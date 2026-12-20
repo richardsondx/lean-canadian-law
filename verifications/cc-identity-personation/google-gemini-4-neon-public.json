@@ -1,0 +1,45 @@
+{
+  "id": "gen-1797727220-vrsqE3xd45C7zNYZFUPZ",
+  "object": "chat.completion",
+  "created": 1797727220,
+  "model": "google/gemini-4-neon",
+  "provider": "Google",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "STOP",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"rules\": [\n    {\n      \"id\": \"CC-403-1-A\",\n      \"verdicts\": {\n        \"kind\": \"ok\",\n        \"actor\": \"ok\",\n        \"statement\": \"ok\",\n        \"conditions\": \"ok\",\n        \"amounts/formula\": \"ok\",\n        \"overrides\": \"ok\",\n        \"defLinks\": \"ok\",\n        \"quote\": \"ok\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"limit\",\n          \"reason\": \"Links to CC-2-PERSON (s. 2 'every one'/'person') and CC-403-2-PERSONATING (s. 403(2), which in turn links to CC-402.1-IDENTITY-INFORMATION) are appropriate against EN/FR s. 403(1)(a). Limit: CC-2-PERSON is not included in the packet's RULES array, so its exact ID and encoding in the slice cannot be verified here.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"CC-403-1-B\",\n      \"verdicts\": {\n        \"kind\": \"ok\",\n        \"actor\": \"ok\",\n        \"statement\": \"ok\",\n        \"conditions\": \"ok\",\n        \"amounts/formula\": \"ok\",\n        \"overrides\": \"ok\",\n        \"defLinks\": \"ok\",\n        \"quote\": \"ok\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"limit\",\n          \"reason\": \"Links to CC-2-PERSON (s. 2 'every one'/'person'), CC-2-PROP (s. 2 'property'/'biens' ou 'propriété'), and CC-403-2-PERSONATING (s. 403(2)) match all defined terms used in EN/FR s. 403(1)(b). Limit: CC-2-PERSON and CC-2-PROP are not included in the packet's RULES array, so their exact IDs and encodings in the slice cannot be verified here.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"CC-403-1-C\",\n      \"verdicts\": {\n        \"kind\": \"ok\",\n        \"actor\": \"ok\",\n        \"statement\": \"ok\",\n        \"conditions\": \"ok\",\n        \"amounts/formula\": \"ok\",\n        \"overrides\": \"ok\",\n        \"defLinks\": \"ok\",\n        \"quote\": \"ok\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"limit\",\n          \"reason\": \"Links to CC-2-PERSON and CC-403-2-PERSONATING match all defined terms used in EN/FR s. 403(1)(c). Limit: CC-2-PERSON is not included in the packet's RULES array, so its exact ID and encoding in the slice cannot be verified here.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"CC-403-1-D\",\n      \"verdicts\": {\n        \"kind\": \"ok\",\n        \"actor\": \"ok\",\n        \"statement\": \"ok\",\n        \"conditions\": \"ok\",\n        \"amounts/formula\": \"ok\",\n        \"overrides\": \"ok\",\n        \"defLinks\": \"ok\",\n        \"quote\": \"ok\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"limit\",\n          \"reason\": \"Links to CC-2-PERSON and CC-403-2-PERSONATING match all defined terms used in EN/FR s. 403(1)(d). Limit: CC-2-PERSON is not included in the packet's RULES array, so its exact ID and encoding in the slice cannot be verified here.\"\n        }\n      ]\n    },\n    {\n      \"id\": \"CC-405\",\n      \"verdicts\": {\n        \"kind\": \"ok\",\n        \"actor\": \"ok\",\n        \"statement\": \"ok\",\n        \"conditions\": \"ok\",\n        \"amounts/formula\": \"ok\",\n        \"overrides\": \"ok\",\n        \"defLinks\": \"wrong\",\n        \"quote\": \"ok\"\n      },\n      \"issues\": [\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"wrong\",\n          \"reason\": \"Section 405 enumerates 'undertaking' (FR: 'promesse') alongside 'recognizance' ('engagement') and 'release order' ('ordonnance de mise en liberté'). Section 2 defines 'undertaking' (EN: 'undertaking means, unless a contrary intention appears, an undertaking in Form 10 given to a peace officer'; FR: 'promesse À moins d’indication contraire, s’entend d’une promesse remise à un agent de la paix et rédigée selon la formule 10.'), just as it defines 'recognizance' and 'release order'. CC-405 links CC-2-PERSON, CC-2-RECOGNIZANCE, and CC-2-RELEASE-ORDER, but omits the s. 2 definition link for 'undertaking'.\",\n          \"correction\": \"Add the s. 2 definition rule for 'undertaking' (e.g., 'CC-2-UNDERTAKING') to defLinks (and encode that s. 2 definition rule in the slice if not already present).\"\n        },\n        {\n          \"field\": \"defLinks\",\n          \"severity\": \"limit\",\n          \"reason\": \"CC-2-PERSON, CC-2-RECOGNIZANCE, and CC-2-RELEASE-ORDER are not included in the packet's RULES array, so their exact IDs and encodings in the slice cannot be verified here.\"\n        }\n      ]\n    }\n  ]\n}\n```",
+        "refusal": null
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 64009,
+    "completion_tokens": 4825,
+    "total_tokens": 68834,
+    "cost": 0.264402,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.264402,
+      "upstream_inference_prompt_cost": 0.192027,
+      "upstream_inference_completions_cost": 0.072375
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3456,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  }
+}

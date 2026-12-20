@@ -1,0 +1,13 @@
+# Source and temporal notes: cc-identity-personation
+
+Reviewer-of-record metadata: agent role: drafting agent and reviewer of record; model family and version: OpenAI Codex (GPT-6 Luna); date: 2026-12-19; source version: Justice Canada `laws-lois-xml` commit `855cdfc65207a6906c414e09a77d7f93267c5356`, Criminal Code C-46, English `eng/acts/C-46.xml` (SHA-256 `acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518`) and French `fra/lois/C-46.xml` (SHA-256 `b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679`).
+
+## Section 402.2(1)
+
+The current intent wording (“with intent to use it to commit”) was enacted by S.C. 2018, c. 29, s. 45 and is effective from December 13, 2018, the Act's assent date. The prior wording is not used for later facts. The paired English and French consolidation records the provision's in-force start as 2018-12-13. See [the amending Act, s. 45](https://laws-lois.justice.gc.ca/eng/annualstatutes/2018_29/page-20.html) and [the paired pinned XML](https://github.com/justicecanada/laws-lois-xml/tree/855cdfc65207a6906c414e09a77d7f93267c5356).
+
+## Section 405
+
+Section 405 has a staged transition, so the present instrument list must not be back-projected. S.C. 2019, c. 25, s. 157(1) came into force on September 19, 2019 under s. 406, first replacing the section with a list beginning “recognizance of bail” and omitting “undertaking” and “release order.” S.C. 2018, c. 29, s. 46 then came into force on December 18, 2019; the conditional transition in S.C. 2019, c. 25, ss. 157(16)–(19), with s. 157(2) and s. 407, produced the current list beginning “recognizance, undertaking, release order.” Accordingly, the period from September 19 through December 17, 2019 has the intermediate text, while the current list applies from December 18, 2019. The official archived page dates the present section version from 2019-12-18. The French text concludes its corresponding list with the umbrella wording “un acte”; the English counterpart reads “deed or other instrument or act.” See [S.C. 2019, c. 25, s. 157](https://laws-lois.justice.gc.ca/eng/annualstatutes/2019_25/page-30.html), [S.C. 2019, c. 25, ss. 406–407](https://laws-lois.justice.gc.ca/eng/annualstatutes/2019_25/page-43.html), [the archived current section](https://laws-lois.justice.gc.ca/eng/acts/C-46/section-405-20191218.html), and [the paired pinned XML](https://github.com/justicecanada/laws-lois-xml/tree/855cdfc65207a6906c414e09a77d7f93267c5356).
+
+Section 404 was repealed by S.C. 2018, c. 29, s. 46; it supplies no operative rule. Section 402.2(2)'s English recklessness and French “ne se souciant pas de savoir” formulations remain reserved as noted in the rule statement.
