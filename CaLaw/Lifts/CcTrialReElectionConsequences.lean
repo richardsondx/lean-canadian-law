@@ -76,5 +76,55 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-563-a").map (evaluate { reelectedProvincialJudge561 := true, applicableInquiryHeld := true, informationBeforeJustice := true }) =
+    some true := by decide
+example : (gateFor "CC-563-a").map (evaluate { reelectedProvincialJudge561 := true, applicableInquiryHeld := true }) =
+    some false := by decide
+example : (gateFor "CC-563-b").map (evaluate { reelectedProvincialJudge561 := true }) =
+    some true := by decide
+example : (gateFor "CC-563-b").map (evaluate { applicableInquiryHeld := true, informationBeforeJustice := true }) =
+    some false := by decide
+example : (gateFor "CC-563.1-1-a").map (evaluate { nunavut := true, reelectedJudgeAlone5611 := true, noInquiryRequested5361 := true, applicableInquiryHeld := true, informationBeforeJusticeOrJudge := true }) =
+    some true := by decide
+example : (gateFor "CC-563.1-1-a").map (evaluate { reelectedJudgeAlone5611 := true, noInquiryRequested5361 := true, applicableInquiryHeld := true, informationBeforeJusticeOrJudge := true }) =
+    some false := by decide
+example : (gateFor "CC-563.1-1-b").map (evaluate { nunavut := true, reelectedJudgeAlone5611 := true, notEntitled5361 := true }) =
+    some true := by decide
+example : (gateFor "CC-563.1-1-b").map (evaluate { nunavut := true, reelectedJudgeAlone5611 := true }) =
+    some false := by decide
+example : (gateFor "CC-563.1-2").map (evaluate { nunavut := true }) =
+    some true := by decide
+example : (gateFor "CC-563.1-2").map (evaluate { reelectedJudgeAlone5611 := true }) =
+    some false := by decide
+example : (gateFor "CC-565-1").map (evaluate { orderedToStandTrial := true, judgeAloneAvailablePartXIX := true, recordingDeclined5671 := true }) =
+    some true := by decide
+example : (gateFor "CC-565-1").map (evaluate { orderedToStandTrial := true, judgeAloneAvailablePartXIX := true, noElectionWhenPut536Or5361 := true }) =
+    some true := by decide
+example : (gateFor "CC-565-1").map (evaluate { orderedToStandTrial := true, judgeAloneAvailablePartXIX := true }) =
+    some false := by decide
+example : (gateFor "CC-565-2-deem").map (evaluate { trialAfterIndictment := true, consent577 := true }) =
+    some true := by decide
+example : (gateFor "CC-565-2-deem").map (evaluate { trialAfterIndictment := true }) =
+    some false := by decide
+example : (gateFor "CC-565-2-deem-inquiry").map (evaluate { trialAfterIndictment := true, order577 := true, entitled5361sub3 := true }) =
+    some true := by decide
+example : (gateFor "CC-565-2-deem-inquiry").map (evaluate { trialAfterIndictment := true, order577 := true }) =
+    some false := by decide
+example : (gateFor "CC-565-2-reelect").map (evaluate { trialAfterIndictment := true, order577 := true }) =
+    some true := by decide
+example : (gateFor "CC-565-2-reelect").map (evaluate { order577 := true }) =
+    some false := by decide
+example : (gateFor "CC-565-3-notice").map (evaluate { intendsReelection565sub2 := true }) =
+    some true := by decide
+example : (gateFor "CC-565-3-notice").map (evaluate { reelected565sub3 := true }) =
+    some false := by decide
+example : (gateFor "CC-565-3-transmit").map (evaluate { writtenReelectionNotice := true, receivedByFilingCourtJudgeOrClerk := true }) =
+    some true := by decide
+example : (gateFor "CC-565-3-transmit").map (evaluate { writtenReelectionNotice := true }) =
+    some false := by decide
+example : (gateFor "CC-565-4").map (evaluate { reelected565sub3 := true }) =
+    some true := by decide
+example : (gateFor "CC-565-4").map (evaluate { intendsReelection565sub2 := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcTrialReElectionConsequences

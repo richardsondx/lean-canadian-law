@@ -10,3 +10,28 @@ CC-565-2-reelect	c.trialAfterIndictment && (c.consent577 || c.order577)
 CC-565-3-notice	c.intendsReelection565sub2
 CC-565-3-transmit	c.writtenReelectionNotice && c.receivedByFilingCourtJudgeOrClerk
 CC-565-4	c.reelected565sub3
+#test	CC-563-a	true	reelectedProvincialJudge561=true,applicableInquiryHeld=true,informationBeforeJustice=true
+#test	CC-563-a	false	reelectedProvincialJudge561=true,applicableInquiryHeld=true
+#test	CC-563-b	true	reelectedProvincialJudge561=true
+#test	CC-563-b	false	applicableInquiryHeld=true,informationBeforeJustice=true
+#test	CC-563.1-1-a	true	nunavut=true,reelectedJudgeAlone5611=true,noInquiryRequested5361=true,applicableInquiryHeld=true,informationBeforeJusticeOrJudge=true
+#test	CC-563.1-1-a	false	reelectedJudgeAlone5611=true,noInquiryRequested5361=true,applicableInquiryHeld=true,informationBeforeJusticeOrJudge=true
+#test	CC-563.1-1-b	true	nunavut=true,reelectedJudgeAlone5611=true,notEntitled5361=true
+#test	CC-563.1-1-b	false	nunavut=true,reelectedJudgeAlone5611=true
+#test	CC-563.1-2	true	nunavut=true
+#test	CC-563.1-2	false	reelectedJudgeAlone5611=true
+#test	CC-565-1	true	orderedToStandTrial=true,judgeAloneAvailablePartXIX=true,recordingDeclined5671=true
+#test	CC-565-1	true	orderedToStandTrial=true,judgeAloneAvailablePartXIX=true,noElectionWhenPut536Or5361=true
+#test	CC-565-1	false	orderedToStandTrial=true,judgeAloneAvailablePartXIX=true
+#test	CC-565-2-deem	true	trialAfterIndictment=true,consent577=true
+#test	CC-565-2-deem	false	trialAfterIndictment=true
+#test	CC-565-2-deem-inquiry	true	trialAfterIndictment=true,order577=true,entitled5361sub3=true
+#test	CC-565-2-deem-inquiry	false	trialAfterIndictment=true,order577=true
+#test	CC-565-2-reelect	true	trialAfterIndictment=true,order577=true
+#test	CC-565-2-reelect	false	order577=true
+#test	CC-565-3-notice	true	intendsReelection565sub2=true
+#test	CC-565-3-notice	false	reelected565sub3=true
+#test	CC-565-3-transmit	true	writtenReelectionNotice=true,receivedByFilingCourtJudgeOrClerk=true
+#test	CC-565-3-transmit	false	writtenReelectionNotice=true
+#test	CC-565-4	true	reelected565sub3=true
+#test	CC-565-4	false	intendsReelection565sub2=true
