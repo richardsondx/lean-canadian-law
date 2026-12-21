@@ -1,13 +1,15 @@
-# Section 230(3) checks whether the local model has the facts to evaluate deeming.
-# Apply CaLaw.Labour.covered to determine whether the prescribed exception defeats it.
+# Section 230(3) covers the layoff deeming route. A missing exception finding withholds a match.
+# Independent termination remains available to sections 230(1) and 230(2.2).
 # Pilot scope. Route validity uses the adjudicated notice, wages or combination schedule.
 CLC-230-1	(c.terminated || (c.laidOff && c.exceptionResolved && !c.exceptionApplies)) && decide (c.serviceMonths ≥ 3)
 CLC-230-1.1	decide (c.serviceMonths ≥ 3)
 CLC-230-2.2	(c.terminated || (c.laidOff && c.exceptionResolved && !c.exceptionApplies)) && decide (c.serviceMonths ≥ 3) && (c.validNotice || c.validWages || c.validCombination)
-CLC-230-3	c.terminated || (c.laidOff && c.exceptionResolved)
+CLC-230-3	c.laidOff && c.exceptionResolved && !c.exceptionApplies
 #test	CLC-230-1	false	laidOff=true,serviceMonths=3
 #test	CLC-230-1	true	laidOff=true,exceptionResolved=true,serviceMonths=3
 #test	CLC-230-1.1	false	serviceMonths=2
 #test	CLC-230-3	false	laidOff=true
-#test	CLC-230-3	true	laidOff=true,exceptionResolved=true,exceptionApplies=true
+#test	CLC-230-3	false	laidOff=true,exceptionResolved=true,exceptionApplies=true
+#test	CLC-230-3	true	laidOff=true,exceptionResolved=true
+#test	CLC-230-3	false	terminated=true
 #test	CLC-230-1	false	laidOff=true,exceptionResolved=true,exceptionApplies=true,serviceMonths=3

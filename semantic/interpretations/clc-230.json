@@ -56,7 +56,7 @@
     "230(1)": {
       "kind": "duty",
       "actor": "employer",
-      "statement": "A covered termination falls short if credited written notice and regular wages in lieu together fall below the applicable whole-week minimum.",
+      "statement": "The employer must give the applicable minimum weeks of written notice, pay wages in lieu at the employee’s regular wage rate for regular hours of work, or provide a combination that meets the minimum.",
       "conditions": [
         "Termination established under the pilot",
         "A service tier applies"
@@ -73,7 +73,7 @@
     "230(2.2)": {
       "kind": "duty",
       "actor": "employer",
-      "statement": "Check the outer deadline for the written benefits statement by route, using the notice day for combined notice shorter than two weeks.",
+      "statement": "The employer must give the employee a written statement of benefits and pay. For notice, give it as soon as possible and at least two weeks before termination. For wages in lieu, give it by termination. For a combination, give it as soon as possible and at least two weeks before termination, or on the day notice is given if the notice period is shorter.",
       "conditions": [
         "Covered termination and a supplied valid route"
       ]
@@ -81,9 +81,18 @@
     "230(3)": {
       "kind": "applicationGate",
       "actor": "the Code",
-      "statement": "A layoff establishes termination for this Division if the prescribed exception is known to be absent. Independent termination remains sufficient.",
+      "statement": "For this Division, a layoff is deemed a termination of employment except where otherwise prescribed by regulation.",
       "conditions": [
-        "Independent termination or a layoff with a resolved exception finding"
+        "The employer lays off the employee and no prescribed regulatory exception applies."
+      ],
+      "overrides": [
+        {
+          "kind": "deeming",
+          "target": "termination of employment for this Division",
+          "targetEncoded": false,
+          "words": "be deemed to have terminated the employment of an employee when the employer lays off that employee",
+          "note": "The deeming is subject to the prescribed regulatory exception."
+        }
       ]
     }
   },

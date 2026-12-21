@@ -18,14 +18,30 @@ def render():
         names.append(name)
         row = dict(id="CLC-230-" + key.replace("_", "."), provision=label, section="230",
                    kind=reading["kind"], actor=reading["actor"], statement=reading["statement"],
-                   conditions=reading["conditions"], overrides=[], quote=quotes[label],
+                   conditions=reading["conditions"], overrides=reading.get("overrides", []),
+                   quote=quotes[label],
                    formula=None, amounts=[], defLinks=[])
         rows.append(row)
         fields = []
         for field, value in row.items():
             if field in ("formula", "amounts", "defLinks"):
                 continue
-            literal = "." + value if field == "kind" else json.dumps(value, ensure_ascii=False)
+            if field == "kind":
+                literal = "." + value
+            elif field == "overrides":
+                edges = []
+                for edge in value:
+                    entries = [
+                        "kind := ." + edge["kind"],
+                        "target := " + json.dumps(edge["target"], ensure_ascii=False),
+                        "targetEncoded := " + json.dumps(edge["targetEncoded"]),
+                        "words := " + json.dumps(edge["words"], ensure_ascii=False),
+                        "note := " + json.dumps(edge["note"], ensure_ascii=False),
+                    ]
+                    edges.append("{ " + ", ".join(entries) + " }")
+                literal = "[" + ", ".join(edges) + "]"
+            else:
+                literal = json.dumps(value, ensure_ascii=False)
             fields.append(("sectionLabel" if field == "section" else field) + " := " + literal)
         lean += [f"def {name} : Rule :=", "  { " + ",\n    ".join(fields) + " }", ""]
     lean += ['def sectionLabels : List String := ["230"]',
