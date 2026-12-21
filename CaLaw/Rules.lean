@@ -2254,7 +2254,7 @@ inductive CcaScheduleIIClass where
   deriving DecidableEq, Repr
 
 /-- Typed statutory facts for Capital Cost Allowance across the Income Tax Act
-    (I-3.3, ss. 13, 20) and Income Tax Regulations (C.R.C., c. 945, ss. 1100-1101).
+    (I-3.3, ss. 13, 20) and Income Tax Regulations (C.R.C., c. 945, ss. 1100-1102).
     No string atoms: every fact is an explicit constructor grounded in both
     English and French statutory and regulatory text. -/
 inductive CcaFact where
@@ -2296,7 +2296,7 @@ inductive CcaFact where
   | propertyPartOfProject
   | electsS13_29InPrescribedForm
   | carriesOnParticularBusiness
-  -- ITR ss. 1100, 1101
+  -- ITR ss. 1100, 1101, 1102
   | propertyInScheduleIIClassEnumeratedIn1100_1_a
   | deductionUnderExcludedShortYearProvision
   | classIncludesRentalPropertyOwnedByTaxpayer
@@ -2304,6 +2304,15 @@ inductive CcaFact where
   | multiplePropertiesInSameScheduleIIClass
   | oneAcquiredForABusiness
   | anotherAcquiredForDifferentBusinessOrProperty
+  | propertyExcludedUnder1102_1_a_to_d
+  | acquiredAfterNov12_1981
+  | nonArmsLengthAcquisitionWhere1102_14Applies
+  | isArtworkCostingAtLeast200
+  | isHandWovenTapestryAtLeast215PerSqM
+  | createdByCanadianUnder1104_10_a
+  | isPre1900EngravingOrMap
+  | isOver100YearAntiqueCostingAtLeast1000
+  | propertyExcludedUnder1102_1_f_to_l
   deriving DecidableEq, Repr
 
 /-- Typed case fixture for evaluating Capital Cost Allowance conditions across
@@ -2322,7 +2331,7 @@ def ccaFactHolds (c : CcaCase) (f : CcaFact) : Bool :=
   c.facts.contains f
 
 /-- Typed condition AST for Capital Cost Allowance (`ita-cca`, I-3.3 ss. 13, 20
-    and C.R.C., c. 945 ss. 1100-1101). Additive to `Cond`; existing blocks are
+    and C.R.C., c. 945 ss. 1100-1102). Additive to `Cond`; existing blocks are
     unchanged. -/
 inductive CcaCond where
   | scheduleIIClassIs : CcaScheduleIIClass → CcaCond
@@ -11538,7 +11547,6 @@ def evalRuleCcMaidCond (r : Rule) (c : CcMaidCase) : Bool :=
   match r.ccMaidCond with
   | some k => evalCcMaidCond c k
   | none => false
-
 /-- Evaluate a rule's typed `csfaLaCond` against a `CsfaLaCase`; returns `false`
     when the rule has no lifted `csfaLaCond`. -/
 def evalRuleCsfaLaCond (r : Rule) (c : CsfaLaCase) : Bool :=

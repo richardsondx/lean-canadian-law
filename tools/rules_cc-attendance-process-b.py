@@ -12,7 +12,9 @@ of electronically transmitted copies (s. 708.1).
 
 Block id: cc-attendance-process-b. Claim issue #1335 (Ref #1221, Ref #975).
 Statement hash: stmt-bb984339.
-Source: C-46.xml (EN and FR), lims:pit-date 2026-10-29.
+Regeneration source: Justice Canada laws-lois-xml 855cdfc, C-46.xml (EN and FR),
+lims:pit-date 2026-07-18, lims:current-date 2026-07-21. The original reading's
+2026-10-29 claim is preserved in the registry. See the source review on #1459.
 
 Inventory: 7 live sections in ss. 704-708.1 (0 repealed), yielding 25 live
 operative rules. No local definition sections and no closed-form arithmetic
@@ -23,6 +25,7 @@ Run: python3 tools/rules_cc-attendance-process-b.py
 Then: lake build CaLaw.Rules.CcAttendanceProcessB
 """
 
+import hashlib
 import html
 import json
 import os
@@ -32,7 +35,9 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "src-data", "cache.json")
-XML_PATH = os.path.join(ROOT, "src-data", "laws-lois-xml", "eng", "acts", "C-46.xml")
+XML_ROOT = os.path.join(ROOT, "src-data", "laws-lois-xml")
+EN_SHA256 = "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518"
+FR_SHA256 = "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
 CHAPTER = "C-46"
 BLOCK = "cc-attendance-process-b"
 SLICE = os.path.join(ROOT, "CaLaw", "Rules", "CcAttendanceProcessB.lean")
@@ -56,9 +61,19 @@ def norm_text(s: str) -> str:
     return s
 
 
+def checked_xml(relative_path, expected):
+    with open(os.path.join(XML_ROOT, relative_path), "rb") as source:
+        data = source.read()
+    actual = hashlib.sha256(data).hexdigest()
+    if actual != expected:
+        raise ValueError(f"source digest mismatch for {relative_path}: {actual}")
+    return data
+
+
 def load_section_texts():
-    tree = ET.parse(XML_PATH)
-    root = tree.getroot()
+    # Quotes below are English. Require the complete reviewed source pair.
+    checked_xml("fra/lois/C-46.xml", FR_SHA256)
+    root = ET.fromstring(checked_xml("eng/acts/C-46.xml", EN_SHA256))
     body = root.find("Body")
     texts = {}
     for sec in body.findall(".//Section"):
