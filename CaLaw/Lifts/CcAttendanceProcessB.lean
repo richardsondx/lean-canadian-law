@@ -85,5 +85,53 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "APB-704-1").map (evaluate { recognizanceToGiveEvidence := true, writtenInformation := true, underOath := true, justiceSatisfiedWillAbscond := true }) =
+    some true := by decide
+example : (gateFor "APB-704-1").map (evaluate { recognizanceToGiveEvidence := true, writtenInformation := true, justiceSatisfiedWillAbscond := true }) =
+    some false := by decide
+example : (gateFor "APB-704-3").map (evaluate { arrest704 := true, requestsInformationCopy := true }) =
+    some true := by decide
+example : (gateFor "APB-704-3").map (evaluate { arrest704 := true }) =
+    some false := by decide
+example : (gateFor "APB-705-1").map (evaluate { evidenceSubpoena := true, failedToRemain := true, partXXIIServiceEstablished := true, likelyMaterialEvidenceEstablished := true }) =
+    some true := by decide
+example : (gateFor "APB-705-1").map (evaluate { evidenceSubpoena := true, failedToRemain := true, likelyMaterialEvidenceEstablished := true }) =
+    some false := by decide
+example : (gateFor "APB-705-2").map (evaluate { recognizanceToGiveEvidence := true, failedAttendance := true }) =
+    some true := by decide
+example : (gateFor "APB-705-2").map (evaluate { failedAttendance := true }) =
+    some false := by decide
+example : (gateFor "APB-705.1-1").map (evaluate { peaceOfficerArrest := true, warrant705sub2 := true, endorsed705sub4 := true, form10p1Undertaking := true }) =
+    some true := by decide
+example : (gateFor "APB-705.1-1").map (evaluate { peaceOfficerArrest := true, warrant705sub2 := true, form10p1Undertaking := true }) =
+    some false := by decide
+example : (gateFor "APB-705.1-6").map (evaluate { failedToSign := true }) =
+    some true := by decide
+example : (gateFor "APB-705.1-6").map (evaluate { refusedToSign := true }) =
+    some true := by decide
+example : (gateFor "APB-705.1-6").map (evaluate { form10p1Undertaking := true }) =
+    some false := by decide
+example : (gateFor "APB-706").map (evaluate { beforeProvincialJudge := true, warrant698sub2 := true }) =
+    some true := by decide
+example : (gateFor "APB-706").map (evaluate { beforeProvincialJudge := true }) =
+    some false := by decide
+example : (gateFor "APB-707-1").map (evaluate { codeDetention := true, soleWitnessPurpose := true }) =
+    some true := by decide
+example : (gateFor "APB-707-1").map (evaluate { codeDetention := true }) =
+    some false := by decide
+example : (gateFor "APB-707-2").map (evaluate { detainedWitness := true, appliesToSuperiorCriminalJudge := true, durationKnown := true, elapsedDays := 29 }) =
+    some true := by decide
+example : (gateFor "APB-707-2").map (evaluate { detainedWitness := true, appliesToSuperiorCriminalJudge := true, durationKnown := true, elapsedDays := 30 }) =
+    some false := by decide
+example : (gateFor "APB-707-2").map (evaluate { detainedWitness := true, appliesToSuperiorCriminalJudge := true }) =
+    some false := by decide
+example : (gateFor "APB-708-1").map (evaluate { legalDutyToAttendOrRemainAsWitness := true, failedToRemain := true }) =
+    some true := by decide
+example : (gateFor "APB-708-1").map (evaluate { failedToRemain := true }) =
+    some false := by decide
+example : (gateFor "APB-708-2").map (evaluate { contemptFinding708 := true }) =
+    some true := by decide
+example : (gateFor "APB-708-2").map (evaluate { legalDutyToAttendOrRemainAsWitness := true, failedToRemain := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcAttendanceProcessB

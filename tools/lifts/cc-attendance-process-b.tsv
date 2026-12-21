@@ -9,3 +9,27 @@ APB-707-1	c.codeDetention && c.soleWitnessPurpose
 APB-707-2	c.detainedWitness && c.appliesToSuperiorCriminalJudge && c.durationKnown && decide (c.elapsedDays < 30)
 APB-708-1	c.legalDutyToAttendOrRemainAsWitness && (c.failedAttendance || c.failedToRemain)
 APB-708-2	c.contemptFinding708
+#test	APB-704-1	true	recognizanceToGiveEvidence=true,writtenInformation=true,underOath=true,justiceSatisfiedWillAbscond=true
+#test	APB-704-1	false	recognizanceToGiveEvidence=true,writtenInformation=true,justiceSatisfiedWillAbscond=true
+#test	APB-704-3	true	arrest704=true,requestsInformationCopy=true
+#test	APB-704-3	false	arrest704=true
+#test	APB-705-1	true	evidenceSubpoena=true,failedToRemain=true,partXXIIServiceEstablished=true,likelyMaterialEvidenceEstablished=true
+#test	APB-705-1	false	evidenceSubpoena=true,failedToRemain=true,likelyMaterialEvidenceEstablished=true
+#test	APB-705-2	true	recognizanceToGiveEvidence=true,failedAttendance=true
+#test	APB-705-2	false	failedAttendance=true
+#test	APB-705.1-1	true	peaceOfficerArrest=true,warrant705sub2=true,endorsed705sub4=true,form10p1Undertaking=true
+#test	APB-705.1-1	false	peaceOfficerArrest=true,warrant705sub2=true,form10p1Undertaking=true
+#test	APB-705.1-6	true	failedToSign=true
+#test	APB-705.1-6	true	refusedToSign=true
+#test	APB-705.1-6	false	form10p1Undertaking=true
+#test	APB-706	true	beforeProvincialJudge=true,warrant698sub2=true
+#test	APB-706	false	beforeProvincialJudge=true
+#test	APB-707-1	true	codeDetention=true,soleWitnessPurpose=true
+#test	APB-707-1	false	codeDetention=true
+#test	APB-707-2	true	detainedWitness=true,appliesToSuperiorCriminalJudge=true,durationKnown=true,elapsedDays=29
+#test	APB-707-2	false	detainedWitness=true,appliesToSuperiorCriminalJudge=true,durationKnown=true,elapsedDays=30
+#test	APB-707-2	false	detainedWitness=true,appliesToSuperiorCriminalJudge=true
+#test	APB-708-1	true	legalDutyToAttendOrRemainAsWitness=true,failedToRemain=true
+#test	APB-708-1	false	failedToRemain=true
+#test	APB-708-2	true	contemptFinding708=true
+#test	APB-708-2	false	legalDutyToAttendOrRemainAsWitness=true,failedToRemain=true
