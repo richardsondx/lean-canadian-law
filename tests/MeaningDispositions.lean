@@ -1,3 +1,4 @@
+import CaLaw.Semantics.NextOtherBiaClaimsPriorities
 import CaLaw.Semantics.NextOtherOasPensionPayment
 import CaLaw.Rules.CppAdminReview
 import CaLaw.Rules.EtaRebates
@@ -27,6 +28,18 @@ example : disposition r_CPP_113_1_11_15 base = true := by decide
 example : disposition r_CPP_113_1_11_15 doneCase = false := by decide
 example : disposition r_CPP_113_1_11_145 base = false := by decide
 example : disposition r_CPP_113_1_11_145 doneCase = true := by decide
+
+-- Summary administration prohibits publication unless the trustee or court permits it.
+private def publicationRule := CaLaw.Rules.BiaClaimsPriorities.rule_BIA_155_c
+private def publicationTest := CaLaw.Semantics.NextOtherBiaClaimsPriorities.rule_BIA_155_c.evaluate
+
+example : publicationTest base = false := by decide
+example : publicationTest { base with candidate := (· == publicationRule.statement) } = false := by decide
+example : publicationTest { base with performed := (· == publicationRule.statement) } = true := by decide
+example : publicationTest
+    { base with
+      performed := (· == publicationRule.statement)
+      premise := (· == "Summary administration") } = false := by decide
 
 -- Powers and permissions depend on invocation of the specific statement.
 private def powerCase : Findings Unit :=
