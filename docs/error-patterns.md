@@ -2010,7 +2010,29 @@ new or amended section to its amending Act, inspect commencement and
 transitional clauses in both languages, and compare their effective event
 date with the rule's `conditions`. No complete mechanical form.
 
-### 107. Subsection non-application narrowed to child paragraphs
+### 107. Proportional "to the extent that" limit omitted from an exclusion
+
+An exclusion or rule omits the statutory extent qualifier `"to the
+extent that"` (`"dans la mesure où"` / `"jusqu’à concurrence de"`),
+converting a pro tanto apportionment into an all-or-nothing bar on the
+entire expenditure or amount. Instance: Income Tax Act s. 127(9)
+`"qualified expenditure"` (`ITA-127-9-QE` in `ita-sred`, Finding #375,
+fixed in PR #385), where paragraph `(f)` excludes an expenditure only
+`"to the extent that it is performed by another person or partnership at
+a time when the taxpayer and the person or partnership to which the
+expenditure is paid or payable do not deal with each other at arm’s
+length"` (`"dans la mesure où ces activités sont exercées par une autre
+personne ou société de personnes à un moment où le contribuable et la
+personne ou la société de personnes à qui la dépense est payée ou
+payable ont entre eux un lien de dépendance"`), while `statement` and
+`conditions` omitted `"to the extent that"` (even as paragraph `(h)` in
+the same rule kept `"to the extent of"`). Check: no complete mechanical
+form; phrase-level accounting (`docs/lawyer-agent.md` step 4) and
+`docs/rule-shape.md` require every extent limit in the official English
+and French texts to be recorded explicitly in both `statement` and
+`conditions`.
+
+### 108. Subsection non-application narrowed to child paragraphs
 
 A provision that expressly makes a subsection inapplicable was
 encoded only as exceptions targeting selected child paragraphs,
@@ -2025,7 +2047,7 @@ statutory reference controls, and eligibility paragraphs should not
 replace an explicit subsection target. No complete mechanical form;
 the second reading checks the target level against the full text.
 
-### 108. A statutory excess calculation paraphrased as an unclaimed remainder
+### 109. A statutory excess calculation paraphrased as an unclaimed remainder
 
 A rule describes an amount as the unclaimed portion of an earlier paragraph
 when the statute instead defines it as the amount, if any, by which one
@@ -2041,7 +2063,7 @@ exceeds [B]," verify both operands and the comparison against the official
 English and French texts; do not reduce the expression to a remainder of a
 related paragraph unless the source defines it that way.
 
-### 109. Partial refund causation encoded as all-or-nothing
+### 110. Partial refund causation encoded as all-or-nothing
 
 A dividend-refund allocation rule omits the statutory “to the extent
 that” (`"dans la mesure où"`) qualifier and treats a dividend that
@@ -2056,7 +2078,7 @@ compare each refund-causation limb in the statement and conditions
 against both official English and French texts for extent qualifiers
 and account-specific allocation.
 
-### 110. A universal condition erases a statutory alternative
+### 111. A universal condition erases a statutory alternative
 
 A condition attached to a statutory paragraph was applied to every
 limb even though the provision separately includes alternatives that
@@ -2091,7 +2113,7 @@ mechanical form; trigger and override accounting pass because the
 required"`, or whose French text reads `"ne peut"`, sent to second
 reading to check `kind` against both English and French operative
 verbs before its override edges.
-### 109. Continuing threshold collapsed into recurrence shorthand
+### 112. Continuing threshold collapsed into recurrence shorthand
 
 A provision's ongoing test was shortened to whether a breach
 "remains" or "recurs," dropping a duration that still governs
@@ -2105,7 +2127,30 @@ compares each continuing condition separately with the official
 English and French text, preserving both the threshold and any
 different tests for distinct kinds of defaults.
 
-### 110. An application gate missing subjectTo edges to its gated provisions
+### 112. False indeterminacy asserted when the other official language resolves syntactic scope
+
+A rule's `statement` or `conditions` asserts that the statutory text
+does not settle a syntactic scope or modifier-attachment ambiguity
+visible in one official language, overlooking that the equally
+authoritative text in the other official language resolves the ambiguity
+unambiguously under Canada's bilingual shared-meaning rule (*R. v.
+Daoust*). Instance: Bankruptcy and Insolvency Act `s. 68(11)`
+(`BIA-68-11` in `bia-surplus-income`, Finding #378, PR #388), where
+English `s. 68(11)` places "where the person is related to the
+bankrupt" after `(a) ... for a person employing the bankrupt, or (b)
+... for a person`, leaving attachment to paragraph `(a)` syntactically
+ambiguous in English alone, and the initial encoding asserted in both
+`statement` and `conditions[1]` that "the text does not settle"
+whether the condition governs the employment branch (attributing
+both-branch coverage only to the non-enacted marginal note), whereas
+the enacted French text explicitly covers both with the plural "à un
+employeur ou à titre de paiement ou de commission pour services rendus à
+un tiers si ces personnes sont liées au failli". Check: no mechanical
+form. Step 7 of `docs/lawyer-agent.md` (*R. v. Daoust* bilingual pass)
+requires checking the other enacted language version whenever syntactic
+scope, antecedent attachment, or branch coverage appears ambiguous in
+one language before recording an indeterminacy note.
+### 113. An application gate missing subjectTo edges to its gated provisions
 
 An `applicationGate` rule carries a `deeming` edge (or no edges)
 for the clause extending another rule, while omitting `subjectTo`
@@ -2136,3 +2181,149 @@ verify that every provision applied or gated by the clause carries
 a `subjectTo` (or `exception` when disapplying) edge and that
 encoded targets are wired in `COMBOS`, rather than relying on
 `T1` trigger coverage.
+
+### 111. A mandatory official act carried as `power` instead of `duty`
+
+A provision that commands a statutory official (such as the Minister)
+to act when a trigger occurs — using imperative `shall` and `must` in
+English and present-indicative obligation (`attribue`, `doit`) in French
+under *Interpretation Act* s. 11 — is encoded as kind `power` (authorised
+to act on the world) rather than kind `duty` (must do something). Even
+where the official chooses how to carry out the mandate, an obligation
+over whether to act and the required total is a `duty`. Instance: Income
+Tax Act s. 125(4) (`ITA-125-4` in `ita-corp-basics`, Finding #252,
+PR #260), where the Minister shall allocate an amount and the total
+amount allocated must equal the specified amount, in English and French.
+Check: no complete mechanical form in Layer 0–1 (substring and accounting
+checks do not classify deontic `kind`). Second-reading checks compare
+`kind` against the operative verb in both official languages
+(`shall`/`must` and French present indicative vs. `may`/`peut`) before
+accepting `power` on an official actor; scanning `power` rules whose
+quotes pair an official actor with `shall` or `must` surfaces candidate
+rows for bilingual verification.
+
+### 114. Actor scope narrowed or misattributed across statutory limbs
+
+An actor field omitted an expressly named class and assigned a separate
+entity's personnel to the principal subject. Instance: Bankruptcy and
+Insolvency Act s. 113(3)(a)–(c) (`BIA-113-3`, Finding #514): the original
+record ("relatives, officers, directors and employees of the bankrupt")
+omitted the bankrupt's spouse or common-law partner in paragraph (a), the
+corporate-bankrupt qualifier in paragraph (b), and wholly owned subsidiary
+corporations in paragraph (c), while misattributing subsidiary personnel
+to the bankrupt. Check: compare every coordinated actor limb and
+relationship phrase in the rule with both official texts; preserve
+separately named entities, corporate qualifiers, and their personnel as
+distinct classes.
+
+### 115. Associated-corporation conjunctive limbs omitted from a computational definition's conditions
+
+Pattern 42 covers the general case of conditional definition or deeming
+rules with empty `conditions`; this narrower pattern records loss of
+separate conjunctive limbs in an associated-corporation computational
+definition. A rule encoded with `kind = "definition"` can leave the
+distinct paragraph requirements unstructured while paraphrasing them
+only in `statement`. Instance: Income Tax Act s. 125(10) (`ITA-125-10` in
+`ita-corp-basics`, Finding #588), whose empty `conditions` omitted
+both the active-business service or property income requirement in
+paragraph (a) and the associated-corporation non-deductibility
+alternatives in paragraphs (b)(i)–(ii). Check: no complete mechanical
+check exists. `tools/accounting.py` scans triggers, definition links,
+and numbers, and does not check condition completeness; a manual bilingual
+second reading must compare each conjunctive or disjunctive statutory
+limb in a computational `definition` rule against its structured
+`conditions` field, including exclusions and carve-outs.
+
+### 116. A counterfactual restatement left circular
+
+A rule said another definition applies "as" a subsection
+restates it, without stating the operative changes made by that
+restatement. The pointer looked complete but concealed the
+substance. Instance: Income Tax Act s. 125(7),
+`ITA-125-7-AAII`, originally referred to paragraphs (a),
+(b)(iii) and the income-or-loss definition "as subsection 125(7)
+restates them", omitting the active-asset capital gain/loss
+exclusions, connected-corporation dividends, specified investment
+business income or loss, and qualifying life insurance amounts.
+Check: when a provision substitutes or restates statutory text,
+compare each substituted paragraph with the official source and
+state the operative changes; a pointer to the restatement alone
+does not encode those changes.
+
+### 117. Paragraph chapeau cutoff and carve-out omitted from a compressed multi-paragraph definition
+
+A `definition` rule summarizing a multi-paragraph enumeration drops a
+paragraph chapeau's temporal acquisition gate and internal
+non-arm's-length carve-out from both its `statement` and its
+structured `conditions` list (`conditions = []`), while retaining the
+paragraph's dollar and age thresholds in `statement` and `amounts`.
+Because the chapeau limits do not appear in `statement`, neither
+prose-vs-conditions consistency nor number accounting flags the
+omission. Instance: Income Tax Regulations (`C.R.C., c. 945`)
+paragraph `1102(1)(e)` (`ITR-1102-1` in `ita-cca`, Finding #562),
+whose summary carried the `$200`, `$215/sq m`, `pre-1900`, and
+`100-year / $1,000` thresholds but omitted the chapeau requirement that
+the property be acquired `"after November 12, 1981"` (`"après le 12
+novembre 1981"`) and the carve-out for non-arm's-length acquisitions
+(ignoring `s. 251(5)(b)` rights) where `subsection 1102(14)` applies.
+Check: no complete mechanical form; when auditing compressed
+multi-paragraph definitions, check each paragraph's own chapeau
+individually in English and French for temporal cutoffs and internal
+carve-outs, not only its inner subparagraph thresholds.
+
+### 118. Trailing subparagraph-scoped exception generalized across sibling subparagraphs
+
+A statutory exception placed after a multi-subparagraph list and
+expressly limited to named subparagraphs (`"other than any property
+described in subparagraph (i) or (ii) where..."` / `"à l'exception des
+biens visés aux sous-alinéas (i) ou (ii)..."`) is paraphrased at the
+top of the summary as governing the entire paragraph, overbroadly
+extending the exception to sibling subparagraphs outside its text.
+Instance: Income Tax Regulations (`C.R.C., c. 945`) paragraph
+`1102(1)(e)` (`ITR-1102-1` in `ita-cca`, Finding #563), where the
+statement wrote `"(e) non-Canadian art/tapestries/antiques..."`,
+improperly extending the `Reg 1104(10)(a)` Canadian-creator carve-out
+to subparagraph `(e)(iii)` (pre-1900 engravings/maps) and subparagraph
+`(e)(iv)` (`>100-year` antiques costing `>= $1,000`) when the enacted
+text limits it strictly to `(e)(i)` and `(e)(ii)`. Check: no complete
+mechanical form; second-reading checks must verify the exact
+subparagraph scope (`(i) or (ii)` vs. `(i)–(iv)`) of every trailing
+exception in both English and French XML.
+
+### 119. Extent limits, accessory amounts, and conjunctive external-Act predicates dropped in prose paraphrase
+
+A prose `statement` and `conditions` compress a multi-clause
+provision by dropping `"to the extent that"` (`"dans la mesure où"`)
+extent limits, accessory-amount clauses (`"and of any related
+interest, penalties or other amounts"`), relational actor/payment
+qualifiers, or conjunctive external-Act predicates—widening or
+distorting the rule's scope even when the `quote` and override
+edges pass Layer 0–1 checks—and may reuse shared gap-boilerplate
+constants citing external Acts not invoked by that paragraph.
+Instance: Bankruptcy and Insolvency Act `s. 69(1)(d)` (`BIA-69-1-d`
+in `bia-property-exemptions`, Finding #279, PR #285), which dropped
+`"to the extent that it provides for the collection of a sum"`
+(`"dans la mesure où elle prévoit la perception d’une somme"`),
+`"and of any related interest, penalties or other amounts"`
+(`"et des intérêts, pénalités ou autres montants y afférents"`),
+`"by a person from a payment to another person"`, `"on individuals"`
+in `conditions`, and the twin `Canada Pension Plan` `s. 3(1)`
+predicates (`"providing a comprehensive pension plan"` and
+`"establishes a provincial pension plan"`), while reusing the
+sibling `CROWN` boilerplate citing EI Act collection provisions.
+Check: no complete mechanical form. Second reading against both
+official texts must verify every extent limit (`docs/rule-shape.md`),
+accessory-amount clause, relational qualifier, conjunctive
+external-Act predicate, and shared gap-note reference in both
+`statement` and `conditions`.
+
+### 120. Bilingual waiting-period divergence omitted
+
+An encoding preserves one language's waiting-period formulation
+without recording a materially different threshold formulation
+in the other official language. Instance: Bankruptcy and
+Insolvency Act, s. 178(1.1), English "after five years" and
+French "depuis au moins cinq ans". Check: no complete
+mechanical form; bilingual rule review compares temporal
+threshold wording in both official texts and records a
+divergence without deciding which version controls.

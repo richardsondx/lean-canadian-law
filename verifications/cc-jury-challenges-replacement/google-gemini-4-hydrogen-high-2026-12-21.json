@@ -1,0 +1,644 @@
+{
+  "run": {
+    "role": "cross-family-judge lawyer agent (Layer 4; docs/rules-blocks.json on upstream/main records the drafter's model family as OpenAI Codex (GPT-6 Luna) in verifications[0].who and verifications[1].who)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini 4 Hydrogen High runner; hard statutory calls, borderline rule kinds, and independent second reading escalated to an isolated Gemini Pro Orchestrator Neon advisor subagent)",
+    "date": "2026-12-21",
+    "block": "cc-jury-challenges-replacement",
+    "claimIssue": 1536,
+    "parentClaimIssue": 1510,
+    "statementHash": "stmt-bd64a6c2",
+    "parentFallbackStatementHash": "stmt-fac3c78f",
+    "statementHashNote": "The block brief at https://law.nshipyard.com/b/cc-jury-challenges-replacement/agent.txt and docs/rules-blocks.json notes record registered child statement hash stmt-bd64a6c2, whereas docs/rules-blocks.json verifications[0..1] and tools/rules_cc-jury-challenges-replacement.py record parent fallback hash stmt-fac3c78f from claim #1536 / #1510.",
+    "drafterFamily": "OpenAI Codex (GPT-6 Luna), recorded in docs/rules-blocks.json on upstream/main in verifications[0].who ('Separate blind second-reading agent, OpenAI Codex (GPT-6 Luna), same model family as drafter') and verifications[1].who ('Independent Steward, OpenAI Codex GPT-6, same family and separate implementation context').",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French fra/lois/C-46.xml (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+    "applicableInterval": "Criminal Code Part XX ss. 638–644 (including s. 642.1) are in force at pinned lims:pit-date 2026-07-18 / lims:current-date 2026-07-21 (section lims:inforce-start-date values: ss. 638(1)(a),(e),(f),(2), 639, 642, 644(1)–(2) 2003-01-01; ss. 641, 642.1 2011-08-15; s. 643 2011-10-24; ss. 638(1)(b)–(d), 640, 644(3) 2019-09-19 per S.C. 2019, c. 25, ss. 271–273), open-ended at the pinned date [2019-09-19, 2026-07-18+]. Repealed placeholders ss. 636 and 637 ('[Repealed, 1992, c. 41, s. 2]' / '[Abrogés, 1992, ch. 41, art. 2]'), s. 638(3) and (4) ('[Repealed, 1997, c. 18, s. 74]'), and s. 638(5) ('[Repealed, R.S., 1985, c. 31 (4th Supp.), s. 96]') supply no operative rules and are properly omitted (with Interpretation Act s. 43 savings for prior proceedings noted). Applicable interval prior to 2019-09-19 (peremptory challenges / former ss. 638, 640, 644) is outside this consolidation's operative text.",
+    "packetPath": "results/cc-jury-challenges-replacement-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+    "scope": "All 37 rules (296 rule-fields: 37 x 8) across Criminal Code Part XX ss. 636–644 (live ss. 638–644 including 642.1, plus repeal checks on ss. 636–637 and 638(3)–(5)) in results/cc-jury-challenges-replacement-rules.json, judged field-by-field in EN and FR while blind to prior verification runs."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV)",
+    "blockChecker": "PASSED (C-46 cc-jury-challenges-replacement: 37 rules {'definition': 2, 'duty': 13, 'permission': 11, 'power': 8, 'prohibition': 2, 'saving': 1}; 6 edges with 1 internal; 24 definition links; 64 prose conditions; 9 golden cases; all bilingual designation, quote, override-words and section checks pass)",
+    "leanSlice": "PASSED (lake env lean CaLaw/Rules/CcJuryChallengesReplacement.lean exited 0; 0 sorry, 0 native_decide in CaLaw/ or Rules/)",
+    "accountingEN": "5 raw English T1 notices documented in docs/rules-blocks.json notes and independently verified as false positives: CC-642-1 ('notwithstanding that the relevant provisions of this Part have been complied with' is a concessive factual precondition, not an override), CC-643-2 & CC-643-2-RECONSTITUTE ('subject to' sits on sibling rule CC-643-2-RECONSTITUTE-SWEAR in shared subsection 643(2)), and CC-644-2-CONTINUE & CC-644-2-VERDICT ('deemed' sits on sibling rule CC-644-2 in shared subsection 644(2)).",
+    "accountingFR": "PASSED (accounting: 37 rules, 0 unaccounted items)",
+    "comparators": "not-applicable (prose slice; 0 typed formulas, 0 amounts)",
+    "boundarySuite": "not-applicable (prose slice; 0 typed formulas)",
+    "properties": "not-applicable (prose slice; 0 typed formulas)"
+  },
+  "totals": {
+    "rulesJudged": 37,
+    "rulesTotal": 37,
+    "fieldsJudged": 296,
+    "ok": 280,
+    "wrong": 5,
+    "missing": 2,
+    "contestable": 9,
+    "nonOkTotal": 16,
+    "rulesWithFindings": 12,
+    "byField": {
+      "kind": { "ok": 36, "wrong": 1, "missing": 0, "contestable": 0 },
+      "actor": { "ok": 34, "wrong": 0, "missing": 0, "contestable": 3 },
+      "statement": { "ok": 32, "wrong": 2, "missing": 0, "contestable": 3 },
+      "conditions": { "ok": 35, "wrong": 0, "missing": 1, "contestable": 1 },
+      "amounts": { "ok": 37, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 37, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 33, "wrong": 2, "missing": 0, "contestable": 2 },
+      "defLinks": { "ok": 36, "wrong": 0, "missing": 1, "contestable": 0 }
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-638-1",
+      "provision": "638(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Entitlement to challenge for cause ('is entitled to any number of challenges' / 'a droit à n’importe quel nombre de récusations') is properly encoded as permission." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor or accused' matches 'A prosecutor or an accused' / 'Un poursuivant ou un accusé'." },
+        "statement": { "verdict": "wrong", "reason": "Quantifier shift in statement: EN 'A prosecutor or an accused is entitled to any number of challenges on the ground that' and FR 'Un poursuivant ou un accusé a droit à n’importe quel nombre de récusations pour l’un ou l’autre des motifs suivants' confer an unlimited total number of challenges across prospective jurors, whereas encoded statement 'may challenge a juror any number of times' restricts the unlimited count to repeated challenges of a single juror." },
+        "conditions": { "verdict": "ok", "reason": "Captures the exhaustive link to paragraphs 638(1)(a) to (f) ('on the ground that' / 'pour l’un ou l’autre des motifs suivants')." },
+        "amounts": { "verdict": "ok", "reason": "Empty list matches the provision; 'any number' is an absence of a numerical cap." },
+        "formula": { "verdict": "ok", "reason": "Null formula is proper; no numerical calculation appears." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides list matches the chapeau text." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR for 'prosecutor'; 'accused' has no applicable Part XX or s. 2 definition (s. 493 'accused' is scoped to Part XVI)." }
+      }
+    },
+    {
+      "rule": "CC-638-1-a-PANEL-NAME",
+      "provision": "638(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits permission from the s. 638(1) chapeau ('is entitled to any number of challenges')." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor or accused' matches the s. 638(1) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the challenge ground ('the name of a juror does not appear on the panel' / 'le nom d’un juré ne figure pas sur la liste'), with the misnomer proviso separated into CC-638-1-a-MISNOMER." },
+        "conditions": { "verdict": "ok", "reason": "Accurately records 'The juror's name does not appear on the panel.'" },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Null formula is proper; prose rule." },
+        "overrides": { "verdict": "ok", "reason": "Incoming exception edge from CC-638-1-a-MISNOMER targets 638(1)(a) on that sibling rule." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR inherited from the s. 638(1) chapeau." }
+      }
+    },
+    {
+      "rule": "CC-638-1-a-MISNOMER",
+      "provision": "638(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Barring misnomer or misdescription as a challenge ground ('no misnomer or misdescription is a ground of challenge' / 'aucune erreur de nom ou de désignation ne peut être un motif de récusation') is properly encoded as prohibition (also confirmed in GOLDEN)." },
+        "actor": { "verdict": "contestable", "reason": "Encoded actor 'the court' reflects 'where it appears to the court' / 'lorsque le tribunal est d’avis' (and s. 638(2)'s allowance bar), but the text 'no misnomer or misdescription is a ground of challenge' ('aucune erreur de nom ou de désignation ne peut être un motif de récusation') directly bars reliance by 'the prosecutor or accused' as a ground of challenge while making sufficiency turn on what 'appears to the court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the misnomer/misdescription bar when the panel description sufficiently designates the person referred to (using 'finds' as a minor paraphrase of 'appears to the court' / 'est d’avis')." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the misnomer/misdescription premise and the sufficient-designation condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Null formula is proper; prose rule." },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge targeting encoded '638(1)(a)' (targetEncoded: true) with verbatim words 'but no misnomer or misdescription is a ground of challenge where it appears to the court that the description given on the panel sufficiently designates the person referred to'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'the person referred to' / 'la personne en question'." }
+      }
+    },
+    {
+      "rule": "CC-638-1-b-IMPARTIALITY",
+      "provision": "638(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits permission from s. 638(1) chapeau." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor or accused' matches s. 638(1) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'a juror is not impartial' and FR 'un juré n’est pas impartial'." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The juror is not impartial.'" },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR from s. 638(1) chapeau." }
+      }
+    },
+    {
+      "rule": "CC-638-1-c-CONVICTION",
+      "provision": "638(1)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits permission from s. 638(1) chapeau (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor or accused' matches s. 638(1) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures conviction, sentence of two years or more ('term of imprisonment of two years or more' / 'emprisonnement d’au moins deux ans'), and absence of a pardon or record suspension in effect ('no pardon or record suspension is in effect' / 'il n’y a ni pardon ni suspension du casier')." },
+        "conditions": { "verdict": "ok", "reason": "Records all three conjunctive elements: conviction, imprisonment for at least two years, and no pardon or record suspension in effect." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; under docs/rule-shape.md ('Amounts a prose rule uses still live in conditions or the statement as text'), carrying 'at least two years' in statement and conditions with amounts: [] is acceptable." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR; s. 490.011(1) definitions of 'pardon' and 'record suspension' are explicitly scoped to ss. 490.011–490.07 and do not apply to s. 638(1)(c) (external Criminal Records Act / royal prerogative gap)." }
+      }
+    },
+    {
+      "rule": "CC-638-1-d-CITIZENSHIP",
+      "provision": "638(1)(d)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits permission from s. 638(1) chapeau." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor or accused' matches s. 638(1) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'a juror is not a Canadian citizen' and FR 'un juré n’est pas citoyen canadien'." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The juror is not a Canadian citizen.'" },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR; 'Canadian citizen' is an external Citizenship Act gap." }
+      }
+    },
+    {
+      "rule": "CC-638-1-e-PHYSICAL-ABILITY",
+      "provision": "638(1)(e)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits permission from s. 638(1) chapeau." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor or accused' matches s. 638(1) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures physical inability to perform duties properly even with technical, personal, interpretative or other support services under s. 627 (EN 'provided to the juror' and FR 'qui pourraient lui être fournis' agree operationally under s. 627)." },
+        "conditions": { "verdict": "ok", "reason": "Captures physical inability assessed with s. 627 support services." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR; 'personal' does not trigger CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-638-1-f-LANGUAGE",
+      "provision": "638(1)(f)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits permission from s. 638(1) chapeau." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor or accused' matches s. 638(1) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves all three language alternatives (accused's language, language in which accused can best testify, or both official languages) and the correspondence ('as required by' / 'selon le cas') to a s. 530 order." },
+        "conditions": { "verdict": "ok", "reason": "Records both the juror's language inability ('as applicable') and the governing s. 530 trial-language order." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR from s. 638(1) chapeau." }
+      }
+    },
+    {
+      "rule": "CC-638-2",
+      "provision": "638(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition ('No challenge for cause shall be allowed' / 'Nulle récusation motivée n’est admise') matches text." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches the authority disallowing a challenge (read with s. 640(1))." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'No challenge for cause shall be allowed on a ground not mentioned in subsection (1)' and FR 'Nulle récusation motivée n’est admise pour une raison non mentionnée au paragraphe (1)'." },
+        "conditions": { "verdict": "ok", "reason": "Captures the non-enumerated-ground condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text; no defined terms in s. 2 or dependsOn appear." }
+      }
+    },
+    {
+      "rule": "CC-639-1",
+      "provision": "639(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary procedural power ('the court may, in its discretion, require' / 'le tribunal peut, à sa discrétion, exiger') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches EN 'the court' and FR 'le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the discretionary power to require a s. 638 challenge to be put in writing." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'Where a challenge is made on a ground mentioned in section 638' / 'Lorsqu’une récusation est faite pour un motif mentionné à l’article 638'." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "missing", "reason": "Definition-closure omission (Pattern 18 / docs/rule-shape.md): EN 'put the challenge in writing' and FR 'la présente par écrit' use Criminal Code s. 2 defined term 'writing' ('écrit'), which is neither encoded/linked from dependsOn nor named as a definition gap in statement." }
+      }
+    },
+    {
+      "rule": "CC-639-2",
+      "provision": "639(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive form provision ('A challenge may be in Form 41' / 'peut être rédigée selon la formule 41') is properly permission." },
+        "actor": { "verdict": "ok", "reason": "'a party making a challenge' properly supplies the active subject of the passive rule." },
+        "statement": { "verdict": "ok", "reason": "Verbatim match to 'A challenge may be in Form 41.'" },
+        "conditions": { "verdict": "ok", "reason": "Empty conditions matches the unconditional phrasing of s. 639(2)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear (Form 41 is a form identifier)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches s. 639(2) text; Form 41 itself lives in the Schedule outside this slice." }
+      }
+    },
+    {
+      "rule": "CC-639-3",
+      "provision": "639(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive procedural entitlement ('may be denied by the other party' / 'peut être repoussée par l’autre partie') is properly permission." },
+        "actor": { "verdict": "ok", "reason": "'the other party to the proceedings' matches EN and FR ('l’autre partie dans les procédures')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states denial on the ground that the challenge is not true (FR 'qu’elle n’est pas fondée')." },
+        "conditions": { "verdict": "ok", "reason": "Implicit prerequisite 'A challenge has been made.' is accurate." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches s. 639(3) text." }
+      }
+    },
+    {
+      "rule": "CC-640-1",
+      "provision": "640(1)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Bundles two distinct deontic modalities into one duty rule (Patterns 43 and 93): EN 'the judge shall determine whether the alleged ground is true or not' (FR 'le juge détermine si le motif de récusation allégué est fondé ou non') is a mandatory duty on every s. 638 challenge, whereas 'and, if the judge is satisfied that it is true, the juror shall not be sworn' ('et s’il est convaincu que le motif est fondé, le juré n’est pas assermenté') is a conditional prohibition triggered only upon finding the ground true." },
+        "actor": { "verdict": "contestable", "reason": "Actor 'the judge' governs determination ('the judge shall determine'), whereas the second limb uses passive 'the juror shall not be sworn' ('le juré n’est pas assermenté'), and under s. 631(4) 'the clerk of the court' swears jurors while sibling swearing rules (CC-641-1-SWEAR, CC-643-2-RECONSTITUTE-SWEAR) use 'the court'." },
+        "statement": { "verdict": "contestable", "reason": "Statement 'must not swear the juror' actively attributes swearing to 'the judge', whereas EN 'the juror shall not be sworn' and FR 'le juré n’est pas assermenté' are passive (with swearing performed by the clerk of the court under s. 631(4) on the judge's ruling)." },
+        "conditions": { "verdict": "missing", "reason": "Structured conditions list only 'A challenge is made on a ground mentioned in section 638.', omitting the second limb's statutory condition 'if the judge is satisfied that it is true' ('s’il est convaincu que le motif est fondé') (Patterns 33 and 35; cannot be added without splitting the bundled rule)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches s. 640(1) text." }
+      }
+    },
+    {
+      "rule": "CC-640-2",
+      "provision": "640(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary exclusion order ('the judge may order' / 'Le juge peut ... ordonner') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the judge' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures application/own-motion trigger, exclusion of all sworn and unsworn jurors until determination, and opinion necessity test; EN 'impartiality of the jurors' and FR 'impartialité du jury' converge operationally under R. v. Daoust." },
+        "conditions": { "verdict": "ok", "reason": "Records challenge awaiting determination, application or own-motion initiation, and necessity opinion." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR for 'prosecutor' / 'poursuivant' in s. 640(2)." }
+      }
+    },
+    {
+      "rule": "CC-641-1",
+      "provision": "641(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory recall ('shall be called again' / 'sont de nouveau appelées') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' properly identifies the institutional actor for the passive duty." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures shortage of full jury and alternates (FR 's’il en est'), exhausted box, and recall of stand-bys in card-draw order." },
+        "conditions": { "verdict": "ok", "reason": "Captures the three recall prerequisites accurately." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "The 'unless...' clause sits on sibling rule CC-641-1-SWEAR." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'persons' / 'personnes' in s. 641(1)." }
+      }
+    },
+    {
+      "rule": "CC-641-1-SWEAR",
+      "provision": "641(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory swearing ('shall be sworn' / 'sont assermentées') is properly duty (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches the institutional swearing actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures mandatory swearing unless excused by the judge or challenged by the accused or prosecutor." },
+        "conditions": { "verdict": "ok", "reason": "Records shortage, recall, and non-excusal/non-challenge prerequisites." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "wrong", "reason": "Violates docs/rule-shape.md target encoding: overrides[0] uses prose target 'duty to swear the recalled stand-by person' with targetEncoded: false for words 'unless excused by the judge or challenged by the accused or the prosecutor', even though that swearing duty is encoded in-slice at provision '641(1)' (CC-641-1-SWEAR itself) and the 'unless' proviso qualifies swearing via external s. 632 excusal and encoded ss. 638(1)/640(1) challenges (already in conditions[4])." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-2-PROSECUTOR from s. 641(1)." }
+      }
+    },
+    {
+      "rule": "CC-641-2",
+      "provision": "641(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prosecutorial authority to require card insertion and drawing ('may require' / 'peut demander') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states prosecutor's power before a person is sworn under s. 641(1) to require cards of newly available panel persons to be put into and drawn from the box under s. 631." },
+        "conditions": { "verdict": "ok", "reason": "Captures both timing ('before a person is sworn under subsection (1)') and availability ('other persons in the panel become available')." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-2-PROSECUTOR." }
+      }
+    },
+    {
+      "rule": "CC-641-2-PRIORITY",
+      "provision": "641(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory sequencing ('shall be challenged, directed to stand by, excused or sworn ... before' / 'sont dispensées, récusées, mises à l’écart ou assermentées ... avant') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court and jury-selection participants' accurately covers the court, clerk, prosecutor, and accused involved in the four listed actions." },
+        "statement": { "verdict": "ok", "reason": "Accurately states priority of newly available panel persons over recalling original stand-bys (EN/FR action list ordering differs harmlessly)." },
+        "conditions": { "verdict": "ok", "reason": "Captures availability before s. 641(1) swearing and prosecutorial election of the s. 641(2) card process." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-2-PROSECUTOR from s. 641(2)." }
+      }
+    },
+    {
+      "rule": "CC-642-1",
+      "provision": "642(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary talesman-summoning order ('the court may ... order' / 'le tribunal peut ... ordonner') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches EN 'the court' and FR 'le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures Part XX compliance, shortfall of full jury and alternates (FR 'le cas échéant' aligns with EN 'considered advisable'), prosecutor's request, sheriff/officer direction, 'without delay', and 'whether or not qualified as jurors'." },
+        "conditions": { "verdict": "ok", "reason": "Records compliance with relevant Part XX provisions, shortfall, and prosecutor's request." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "contestable", "reason": "Omitting a notwithstanding edge for 'notwithstanding that the relevant provisions of this Part have been complied with' ('malgré l’observation des dispositions pertinentes de la présente partie') is correct because it is a concessive factual precondition (accounting.py EN T1 notice is a false positive); however, 'whether qualified jurors or not' ('habiles à agir comme jurés ou non') substantively creates an external exception to provincial juror qualification under s. 626(1) at the summoning stage without an external exception edge." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-2-PROSECUTOR." }
+      }
+    },
+    {
+      "rule": "CC-642-2",
+      "provision": "642(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive mode of summons ('may be summoned ... by word of mouth' / 'peuvent être assignés ... de vive voix') is properly permission." },
+        "actor": { "verdict": "ok", "reason": "'the authority summoning jurors' accurately identifies the sheriff or proper officer acting under s. 642(1)." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'by word of mouth, if necessary' and FR 'de vive voix, si c’est nécessaire'." },
+        "conditions": { "verdict": "ok", "reason": "Captures both s. 642(1) summoning and necessity." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-642-3",
+      "provision": "642(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory panel addition and application of Part XX procedures ('shall be added ... and the same proceedings shall be taken' / 'sont ajoutés ... et les mêmes procédures ont lieu') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court and trial officials' matches the institutional actors carrying out addition and selection procedures." },
+        "statement": { "verdict": "contestable", "reason": "Statement paraphrases EN 'directing them to stand by' (FR 'leur mise à l’écart') as 'standing aside', which uses pre-1992 Crown stand-aside terminology instead of the enacted judicial stand-by direction under s. 633. (Note also quote ends at 'for the purposes of the trial' before the second clause summarized in statement.)" },
+        "conditions": { "verdict": "ok", "reason": "Captures 'Persons are summoned under section 642.'" },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear; 'the same proceedings shall be taken ... as are provided in this Part' extends Part XX procedures rather than overriding them." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'persons' / 'personnes'." }
+      }
+    },
+    {
+      "rule": "CC-642.1-1",
+      "provision": "642.1(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory attendance ('shall attend' / 'sont tenus de se présenter') is properly duty (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'alternate jurors' matches EN and FR ('Les jurés suppléants')." },
+        "statement": { "verdict": "contestable", "reason": "Pattern 74 bilingual timing nuance: statement silently encodes EN 'at the commencement of the presentation of the evidence on the merits' without noting FR 'le jour où débute la présentation de la preuve sur le fond' ('on the day on which the presentation of the evidence on the merits begins'). Under R. v. Daoust and adjacent s. 643(1) (FR 'au début de la présentation de la preuve sur le fond'), the narrower EN timing is the shared operational meaning, so the substance is sound, but the FR day-level phrasing should be noted." },
+        "conditions": { "verdict": "ok", "reason": "Captures the shared commencement trigger (confirmed in GOLDEN_CASES)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text; FR 'le jour où' refers to calendar day, not s. 2 'day'/'jour' (6 a.m.–9 p.m.)." }
+      }
+    },
+    {
+      "rule": "CC-642.1-1-SUBSTITUTE",
+      "provision": "642.1(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory substitution ('shall replace' / 'prennent la place') is properly duty (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'alternate jurors' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures replacement of absent jurors in s. 631(3) card-draw order when the jury is not full." },
+        "conditions": { "verdict": "ok", "reason": "Captures both commencement of merits evidence and non-full jury (EN 'if there is not a full jury present' / FR 'si le jury n’est pas complet')." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-642.1-2",
+      "provision": "642.1(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory excusal ('shall be excused' / 'Est dispensé') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches the institutional actor excusing unneeded alternates." },
+        "statement": { "verdict": "ok", "reason": "Accurately matches EN 'not required as a substitute' and FR 'qui ne prend pas alors la place d’un juré'." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The alternate juror is not required as a substitute.'" },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-643-1",
+      "provision": "643(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Constitutive rule fixing who constitutes the merits jury ('shall be the jury' / 'constituent le jury') is properly definition under docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches the docs/rule-shape.md convention for definition rules." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 12, 13 or 14 jurors sworn under Part XX and present at commencement of evidence on the merits." },
+        "conditions": { "verdict": "ok", "reason": "Records both Part XX swearing and presence at commencement of merits evidence." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; juror counts '12, 13 or 14' are carried in statement per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-643-1.1",
+      "provision": "643(1.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory custody of sworn jurors' names ('shall be kept apart' / 'est gardé à part') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches the institutional actor keeping the cards apart." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures keeping each sworn juror's (including alternate's) name apart until excusal, verdict, or discharge." },
+        "conditions": { "verdict": "ok", "reason": "Captures swearing of a juror including an alternate (confirmed in GOLDEN_CASES)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-643-1.1-RETURN",
+      "provision": "643(1.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory return of names to the box ('shall be returned to the box' / 'est replacé dans la boîte') is properly duty (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches the institutional actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures return to the box as often as occasion arises while an issue remains to be tried before a jury." },
+        "conditions": { "verdict": "ok", "reason": "Records both the release trigger (excusal, verdict, or discharge) and the remaining-jury-issue condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-643-2",
+      "provision": "643(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive trial-with-reused-jury authority ('The court may try' / 'Le tribunal peut instruire') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states authority to try an issue with all or part of a previously trying/drawn jury without re-swearing (correctly omitting the un-enacted EN marginal note 'by consent' under Interpretation Act s. 14)." },
+        "conditions": { "verdict": "ok", "reason": "Captures prior trial or drawing for another issue." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "The 'subject to...' phrase modifies replacement swearing in sibling rule CC-643-2-RECONSTITUTE-SWEAR (accounting.py EN T1 notice is a shared-subsection false positive)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches this first limb of s. 643(2)." }
+      }
+    },
+    {
+      "rule": "CC-643-2-RECONSTITUTE",
+      "provision": "643(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory withdrawal order and replacement draw ('shall order ... and shall direct' / 'ordonne ... et demande') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures objection by prosecutor or accused, or excusal by court, order to withdraw, and drawing required cards to make up a full jury." },
+        "conditions": { "verdict": "ok", "reason": "Captures proposed reuse and objection/excusal trigger." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "The 'subject to...' phrase modifies swearing in sibling rule CC-643-2-RECONSTITUTE-SWEAR (accounting.py EN T1 notice is a shared-subsection false positive)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-2-PROSECUTOR." }
+      }
+    },
+    {
+      "rule": "CC-643-2-RECONSTITUTE-SWEAR",
+      "provision": "643(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory swearing of replacement jurors ('shall be sworn' / 'sont assermentées') is properly duty (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches the institutional swearing actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures swearing replacements subject to Part XX challenge, excusal, and stand-by provisions." },
+        "conditions": { "verdict": "ok", "reason": "Captures proposed reuse, objection/excusal, and card draw." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "contestable", "reason": "Pattern 80 / graph-wiring issue: overrides[0] uses a single subjectTo edge with target 'Part XX challenge, excusal and stand-by provisions' (targetEncoded: false) for words 'subject to the provisions of this Part relating to challenges, orders to excuse and directions to stand by', subsuming encoded in-slice provisions (ss. 638–640 on challenges and s. 641 on stand-bys) alongside out-of-slice provisions (ss. 629–630, 632, 633, 635) without encoded edges or target enumeration." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-2-PROSECUTOR from s. 643(2)." }
+      }
+    },
+    {
+      "rule": "CC-643-3",
+      "provision": "643(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Directory validity-preservation clause ('does not affect the validity of a proceeding' / 'n’atteint pas la validité d’une procédure') is properly saving under docs/rule-shape.md." },
+        "actor": { "verdict": "contestable", "reason": "Encoded actor 'the court' does not appear in s. 643(3) ('Failure to comply with the directions of this section or section 631, 635 or 641 does not affect the validity of a proceeding' / 'Le non-respect du présent article ou des articles 631, 635 ou 641 n’atteint pas la validité d’une procédure'); 'the Act' better reflects a statutory validity-saving provision binding trial courts, appellate courts, and parties." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures non-invalidation of proceedings despite non-compliance with ss. 643, 631, 635, or 641 (minor wording hybrid of EN 'directions of this section' and FR 'du présent article')." },
+        "conditions": { "verdict": "contestable", "reason": "Conditions is [], omitting the nominalized precondition 'Failure to comply with the directions of this section or section 631, 635 or 641' / 'Le non-respect du présent article ou des articles 631, 635 ou 641' (contrast nominalized-trigger conditions in CC-638-2, CC-642-3, CC-642.1-2)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge targeting 'validity of a proceeding' (targetEncoded: false) with verbatim words 'does not affect the validity of a proceeding', matching docs/rule-shape.md's saving convention (cf. CC-9)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-644-1",
+      "provision": "644(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary discharge authority ('the judge may discharge' / 'il peut le libérer') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the judge' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures discharge during trial upon judge's satisfaction of illness or other reasonable cause." },
+        "conditions": { "verdict": "ok", "reason": "Captures trial timing and judge's satisfaction of illness or other reasonable cause." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-644-1.1",
+      "provision": "644(1.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary replacement authority ('A judge may select' / 'Il peut le remplacer') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the judge' matches EN 'A judge' and FR 'Il' (referring to s. 644(1) 'le juge')." },
+        "statement": { "verdict": "wrong", "reason": "Silent single-language encoding of a substantive procedural EN/FR divergence (Patterns 25, 44, 74, 105): statement encodes EN 'by drawing a name from a panel of persons who were summoned to act as jurors and who are available at the court at the time of replacing the juror' without recording FR 'qu’il choisit parmi les personnes dont le nom figure au tableau et qui sont présentes au tribunal' (judicial selection/choice rather than drawing a name, and anaphoric 'Il peut le remplacer' linking to s. 644(1)) or the R. v. Daoust shared-meaning resolution." },
+        "conditions": { "verdict": "ok", "reason": "Captures inability to continue for illness/reasonable cause and pre-evidence timing ('if the jury has not yet begun to hear evidence' / 'si le jury n’a encore rien entendu de la preuve')." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'persons' / 'personnes' in s. 644(1.1)." }
+      }
+    },
+    {
+      "rule": "CC-644-2",
+      "provision": "644(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory deeming ('be deemed to remain properly constituted' / 'est considéré ... comme demeurant régulièrement constitué') is properly definition (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches docs/rule-shape.md convention for definition/deeming rules." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures juror death or s. 644(1) discharge during trial, 10-juror floor, and judicial-direction exception (FR 'un membre du juré' is a Parliament-level typo for 'du jury' with no legal effect)." },
+        "conditions": { "verdict": "ok", "reason": "Captures all three conditions (confirmed in GOLDEN_CASES)." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 'at least ten' is carried in statement and conditions per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "wrong", "reason": "While overrides[0] (deeming edge) is ok, overrides[1] violates docs/rule-shape.md: it records kind 'exception' for 'unless the judge otherwise directs' with prose target 'deemed constitution and continuation of the jury trial under subsection (2)' and targetEncoded: false, even though 'subsection (2)' ('644(2)') is encoded in-slice across CC-644-2, CC-644-2-CONTINUE, and CC-644-2-VERDICT (contrast CC-638-1-a-MISNOMER using target '638(1)(a)', targetEncoded: true) and 'The judge does not direct otherwise.' already sits in conditions[1] on all three 644(2) rules." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-644-2-CONTINUE",
+      "provision": "644(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory continuation ('the trial shall proceed' / 'le procès se continuera') is properly duty (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'the trial court' accurately identifies the institutional actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states mandatory continuation under subsection (2)." },
+        "conditions": { "verdict": "ok", "reason": "Carries all three s. 644(2) conditions, including 'The judge does not direct otherwise.'" },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 'at least ten' carried in conditions." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "The deeming edge sits on sibling rule CC-644-2 in shared subsection 644(2) (accounting.py EN T1 notice is a false positive), and the 'unless' condition is carried in conditions[1]." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-644-2-VERDICT",
+      "provision": "644(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive verdict authority ('a verdict may be given accordingly' / 'un verdict pourra être rendu en conséquence') is properly permission (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'the jury' accurately identifies the verdict-rendering actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states permission to give a verdict under subsection (2)." },
+        "conditions": { "verdict": "ok", "reason": "Carries all three s. 644(2) conditions." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 'at least ten' carried in conditions." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "The deeming edge sits on sibling rule CC-644-2 in shared subsection 644(2) (accounting.py EN T1 notice is a false positive)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    },
+    {
+      "rule": "CC-644-3",
+      "provision": "644(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judge-alone continuation ('the judge may ... discharge the jurors, continue the trial without a jury and render a verdict') is properly power (confirmed in GOLDEN)." },
+        "actor": { "verdict": "ok", "reason": "'the judge' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures below-10 juror threshold during trial, party consent, discharge of jurors, continuation without a jury, and rendering a verdict." },
+        "conditions": { "verdict": "ok", "reason": "Captures both below-ten reduction during trial and consent of the parties (confirmed in GOLDEN_CASES)." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 'below ten' carried in statement and conditions per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "Prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches text." }
+      }
+    }
+  ],
+  "gapCalls": [
+    {
+      "whatIsMissing": "Criminal Code s. 2 definition of 'writing' ('écrit') used in s. 639(1) ('put the challenge in writing' / 'la présente par écrit'), which is absent from dependsOn (pilot-cc and cc-appeals-supreme-court) and neither encoded nor named as a gap in this block.",
+      "whereItLives": "Criminal Code (C-46) s. 2 ('writing' / 'écrit').",
+      "ruleFieldsLimited": [
+        "CC-639-1.defLinks",
+        "CC-639-1.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "Unencoded Criminal Code cross-referenced Part XX / Part XVII provisions and schedule Form 41: s. 530 (official-language trial orders), s. 626(1) (provincial juror qualification), s. 627 (support services for jurors with physical disabilities), ss. 629–630 (challenging jury panel), s. 631 (card box, draw order, alternates, additional jurors, swearing by clerk), s. 632 (excusing jurors), s. 633 (directing jurors to stand by), s. 635 (order of challenges), and Schedule Part XXVIII Form 41 (Challenge for Cause).",
+      "whereItLives": "Criminal Code (C-46) Part XVII s. 530, Part XX ss. 626–635 (encoded in cc-jury-qualifications-empanelling, outside dependsOn), and Schedule Part XXVIII Form 41.",
+      "ruleFieldsLimited": [
+        "CC-638-1-e-PHYSICAL-ABILITY.statement",
+        "CC-638-1-f-LANGUAGE.statement",
+        "CC-639-2.statement",
+        "CC-641-1-SWEAR.overrides",
+        "CC-641-2.statement",
+        "CC-642-1.overrides",
+        "CC-642.1-1-SUBSTITUTE.statement",
+        "CC-643-2-RECONSTITUTE-SWEAR.overrides",
+        "CC-643-3.statement"
+      ]
+    },
+    {
+      "whatIsMissing": "External statutory and case-law standards referenced without Criminal Code definitions applicable to ss. 638–644: provincial juror-qualification statutes (via s. 626(1)), Criminal Records Act / royal prerogative for 'pardon' and 'record suspension' (s. 490.011(1) is scoped only to ss. 490.011–490.07), Citizenship Act ('Canadian citizen'), and case-law standards ('impartial', 'reasonable cause', 'proper officer').",
+      "whereItLives": "Provincial jury legislation, Criminal Records Act, Citizenship Act, and Canadian criminal jurisprudence.",
+      "ruleFieldsLimited": [
+        "CC-638-1-b-IMPARTIALITY.conditions",
+        "CC-638-1-c-CONVICTION.conditions",
+        "CC-638-1-d-CITIZENSHIP.conditions",
+        "CC-642-1.statement",
+        "CC-644-1.conditions",
+        "CC-644-1.1.conditions"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "In s. 644(1.1) (CC-644-1.1), how should the substantive procedural divergence between EN ('by drawing a name from a panel of persons who were summoned to act as jurors and who are available at the court at the time of replacing the juror') and FR ('qu’il choisit parmi les personnes dont le nom figure au tableau et qui sont présentes au tribunal') be reconciled and recorded?",
+      "readingA": "Under R. v. Daoust, the narrower EN random-draw procedure ('by drawing a name') reflects the shared meaning consistent with Part XX random jury selection (ss. 631(3), 631.1), and FR 'Il peut le remplacer' ties back to s. 644(1) discharge; however, CC-644-1.1.statement must explicitly record both the FR judicial-choice wording ('qu’il choisit...') and the Daoust resolution rather than encoding EN silently.",
+      "readingB": "FR 'qu’il choisit parmi les personnes...' permits judicial selection from the available panel without a random draw, creating an unresolved operational conflict until adjudicated or flagged with both readings.",
+      "whatTurnsOnIt": "Whether pre-evidence replacement under s. 644(1.1) requires random name-drawing or permits direct judicial selection, and whether CC-644-1.1.statement passes bilingual judging without an explicit divergence note."
+    },
+    {
+      "question": "In s. 643(2) (CC-643-2-RECONSTITUTE-SWEAR), must the thematic clause 'subject to the provisions of this Part relating to challenges, orders to excuse and directions to stand by' ('sous réserve des autres dispositions de la présente partie relatives aux dispenses, récusations et mises à l’écart') be expanded into individual encoded subjectTo edges for in-slice provisions?",
+      "readingA": "Expand the single quoted phrase into encoded subjectTo edges (targetEncoded: true) pointing to the in-slice challenge and stand-by provisions (ss. 638(1), 638(2), 639(1)–(3), 640(1)–(2), 641(1)–(2), or at minimum operative gates 638(1), 640(1), 641(1)) alongside an unencoded subjectTo edge for out-of-slice Part XX provisions (ss. 629–630, 632, 633, 635), surfacing the slice's core cross-section graph.",
+      "readingB": "Keep a single prose subjectTo edge (target: 'Part XX challenge, excusal and stand-by provisions', targetEncoded: false) because the statute names a thematic class with no section numbers, consistent with umbrella Part targets in pilot rules (CC-8-2).",
+      "whatTurnsOnIt": "Whether CC-643-2-RECONSTITUTE-SWEAR carries internal encoded override edges in overridesResolve and combination theorems."
+    },
+    {
+      "question": "In ss. 641(1) (CC-641-1-SWEAR) and 644(2) (CC-644-2), should inline 'unless...' provisos that qualify an in-slice provision be encoded as targetEncoded: true edges, deference edges, or purely in conditions?",
+      "readingA": "Under docs/rule-shape.md, prose targets with targetEncoded: false are reserved for targets outside the slice; 'unless the judge otherwise directs' in s. 644(2) qualifies encoded '644(2)' (targetEncoded: true) or belongs strictly in conditions[1] across all three 644(2) rules, and s. 641(1)'s 'unless excused by the judge or challenged by the accused or the prosecutor' belongs in conditions[4] (or deference edges to ss. 638(1)/640(1) and external s. 632).",
+      "readingB": "Retain prose exception edges with targetEncoded: false on CC-641-1-SWEAR and CC-644-2 to avoid self-looping on provision '641(1)' or duplicating edges across sibling '644(2)' rules.",
+      "whatTurnsOnIt": "Validity of overrides on CC-641-1-SWEAR and CC-644-2 under docs/rule-shape.md."
+    },
+    {
+      "question": "In s. 640(1) (CC-640-1), should the duty to determine truth and the conditional prohibition on swearing be split into two rules?",
+      "readingA": "Split into CC-640-1 (duty, actor: 'the judge', condition: s. 638 challenge made -> determine truth) and CC-640-1-NO-SWEAR (prohibition, actor: 'the court', conditions: [s. 638 challenge made, judge satisfied ground is true] -> juror shall not be sworn), eliminating Patterns 33, 35, 43, and 93.",
+      "readingB": "Keep CC-640-1 as a single duty rule with the satisfaction trigger embedded only inside statement (requiring an update to GOLDEN_CASES if split).",
+      "whatTurnsOnIt": "Rule granularity, deontic kind accuracy, and completeness of structured conditions on s. 640(1)."
+    }
+  ],
+  "guidanceNotes": [],
+  "notChecked": [
+    "French version: checked across all 37 encoded rules (33 agree, 4 bilingual nuances/divergences identified across CC-644-1.1, CC-642.1-1, CC-640-2, and CC-644-2); French texts of unencoded provisions outside the closure and judicial resolution of EN/FR divergences were not checked",
+    "case law: outside the statutory packet by design",
+    "guidance divergence: none consulted (Criminal Code has no administrative guidance counterpart to CRA folios)",
+    "provisions outside the closure: Criminal Code Part XVII s. 530, Part XX ss. 626–635 (in cc-jury-qualifications-empanelling), Schedule Form 41, and external statutes (provincial jury Acts, Criminal Records Act, Citizenship Act, Interpretation Act s. 43)",
+    "versions after the pinned date: not checked (pinned to lims:pit-date 2026-07-18, lims:current-date 2026-07-21, commit 855cdfc65207a6906c414e09a77d7f93267c5356)"
+  ],
+  "bilingualCheckNote": "French version (fra/lois/C-46.xml, pit-date 2026-07-18, current-date 2026-07-21) WAS checked across all 37 encoded rules."
+}

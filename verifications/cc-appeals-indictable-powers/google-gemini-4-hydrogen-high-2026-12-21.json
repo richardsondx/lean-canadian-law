@@ -1,0 +1,818 @@
+{
+  "run": {
+    "role": "cross-family-judge lawyer agent (Layer 4; docs/rules-blocks.json on upstream/main records the drafter's model family as Anthropic Claude in notes and verifications[0])",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini 4 Hydrogen High runner; hard statutory calls, borderline rule kinds, and independent second reading escalated to an isolated Gemini Pro Orchestrator Neon advisor subagent)",
+    "date": "2026-12-21",
+    "block": "cc-appeals-indictable-powers",
+    "claimIssue": 1379,
+    "parentClaimIssue": 1218,
+    "statementHash": "stmt-e0f39e28",
+    "briefStatementHashNote": "The block brief at https://law.nshipyard.com/b/cc-appeals-indictable-powers/agent.txt prints stmt-f1fc2984, whereas docs/rules-blocks.json (notes) and tools/rules_cc-appeals-indictable-powers.py record stmt-e0f39e28 from Steward's split decision on claim #1218 / child claim #1379.",
+    "drafterFamily": "Anthropic Claude (claude-opus-5-5), recorded in docs/rules-blocks.json on upstream/main in verifications[0].who ('same-family: Anthropic Claude (claude-opus-5-5) in Claude Code, the same model family as the drafter') and notes.",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English eng/acts/C-46.xml (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French fra/lois/C-46.xml (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+    "applicableInterval": "Criminal Code Part XXI ss. 686–689 are in force at pinned lims:pit-date 2026-07-18 / lims:current-date 2026-07-21 (section lims:inforce-start-date values: s. 686 2015-02-26 / lastAmendedDate 2019-09-19; s. 687 2003-01-01; s. 688 2003-01-01 / lastAmendedDate 2023-01-14; s. 689 2005-11-25), open-ended at the pinned date. Section 686(1)(e) (repealed 1991, c. 43, s. 9) and section 690 (repealed 2002, c. 13, s. 70) are repealed placeholders and properly omitted. Neither NifProvs nor RelatedProvisions in EN or FR C-46.xml amends ss. 686–690.",
+    "packetPath": "results/cc-appeals-indictable-powers-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+    "scope": "All 48 rules (384 rule-fields: 48 x 8) across Criminal Code Part XXI ss. 686–689 in results/cc-appeals-indictable-powers-rules.json, judged field-by-field in EN and FR while blind to prior verification runs."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV)",
+    "blockChecker": "PASSED (C-46 cc-appeals-indictable-powers: 48 rules, 37 override edges (29 encoded, 8 unencoded), 101 definition links, 0 typed formulas, rendered CcAppealsIndictablePowers.lean; all quote, override-words, section, defLink, amount, formula and golden-value checks pass)",
+    "leanSlice": "PASSED (lake env lean CaLaw/Rules/CcAppealsIndictablePowers.lean exited 0; 0 sorry, 0 native_decide in CaLaw/ or Rules/)",
+    "accounting": "1 documented shared-subsection false positive (accounting: 48 rules, 1 unaccounted items: CC-686-5.2-ELECT [overrides/T1] trigger 'deemed' in s. 686(5.2), already covered by CC-686-5.2-DEEM and documented in docs/rules-blocks.json notes)",
+    "comparators": "not-applicable (comparator accounting: 0 formula rules, 0 unaccounted items; prose slice)",
+    "boundarySuite": "not-applicable (prose slice; 0 typed formulas)",
+    "properties": "not-applicable (prose slice; 0 typed formulas)"
+  },
+  "totals": {
+    "rulesJudged": 48,
+    "rulesTotal": 48,
+    "fieldsJudged": 384,
+    "ok": 352,
+    "wrong": 13,
+    "missing": 2,
+    "contestable": 17,
+    "nonOkTotal": 32,
+    "byField": {
+      "kind": { "ok": 35, "wrong": 3, "missing": 0, "contestable": 10 },
+      "actor": { "ok": 48, "wrong": 0, "missing": 0, "contestable": 0 },
+      "statement": { "ok": 47, "wrong": 0, "missing": 0, "contestable": 1 },
+      "conditions": { "ok": 43, "wrong": 0, "missing": 2, "contestable": 3 },
+      "amounts": { "ok": 48, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 48, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 47, "wrong": 0, "missing": 0, "contestable": 1 },
+      "defLinks": { "ok": 36, "wrong": 10, "missing": 0, "contestable": 2 }
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-686-1-a-i",
+      "provision": "686(1)(a)(i)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive appellate disposition ('may allow the appeal' / 'peut admettre l’appel') is properly encoded as power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' ('la cour d’appel') matches the statutory actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the hearing chapeau (conviction, unfit to stand trial, or NCRMD verdict) and the unreasonable / unsupported-by-evidence ground in EN and FR ('déraisonnable ou ne peut pas s’appuyer sur la preuve')." },
+        "conditions": { "verdict": "ok", "reason": "Preserves both the s. 686(1) hearing prerequisite and the s. 686(1)(a)(i) opinion ground without omission." },
+        "amounts": { "verdict": "ok", "reason": "Empty list matches the provision; no statutory amounts or durations appear." },
+        "formula": { "verdict": "ok", "reason": "Null formula is proper; s. 686(1)(a)(i) states no numerical computation." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides list matches the text; no override or deeming phrases occur in 686(1)(a)(i)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), CC-2-UNFIT-TO-STAND-TRIAL ('unfit to stand trial'), and CC-2-MENTAL-DISORDER ('mental disorder'); NCRMD (s. 672.1) and 'unreasonable' are documented external/case-law gaps." }
+      }
+    },
+    {
+      "rule": "CC-686-1-a-ii",
+      "provision": "686(1)(a)(ii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive power ('may allow the appeal' / 'peut admettre l’appel') matches the text." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches the grammatical actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the wrong-decision-on-a-question-of-law ground ('décision erronée sur une question de droit') together with the s. 686(1) chapeau." },
+        "conditions": { "verdict": "ok", "reason": "Both the chapeau appeal-type condition and the legal-error opinion condition are faithfully recorded." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in s. 686(1)(a)(ii)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule with no computation." },
+        "overrides": { "verdict": "ok", "reason": "No outgoing override words in (a)(ii); incoming curative-proviso edge from CC-686-1-b-iii sits properly on (b)(iii)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), CC-673-1E ('trial court' in 'judgment of the trial court'), CC-2-UNFIT-TO-STAND-TRIAL, and CC-2-MENTAL-DISORDER; all four terms appear in (1)(a)(ii)." }
+      }
+    },
+    {
+      "rule": "CC-686-1-a-iii",
+      "provision": "686(1)(a)(iii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive appellate disposition ('may allow the appeal') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures 'on any ground there was a miscarriage of justice' ('pour un motif quelconque, il y a eu erreur judiciaire')." },
+        "conditions": { "verdict": "ok", "reason": "Records both the s. 686(1) chapeau and the miscarriage-of-justice opinion prerequisite." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases appear in (a)(iii)." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-673-1E ('trial court') under Error Pattern 20: neither the s. 686(1) chapeau nor subparagraph (a)(iii) ('on any ground there was a miscarriage of justice') contains 'trial court' ('tribunal de première instance'), which leaked from preceding subparagraph '(ii) the judgment of the trial court' in the multi-subparagraph quote." }
+      }
+    },
+    {
+      "rule": "CC-686-1-b-i",
+      "provision": "686(1)(b)(i)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive dismissal power ('may dismiss the appeal' / 'peut rejeter l’appel') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches the chapeau subject." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures improper conviction on one count or part of the indictment alongside proper conviction on another count or part." },
+        "conditions": { "verdict": "ok", "reason": "Records both the s. 686(1) chapeau and the split-count proper-conviction opinion condition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words occur in (b)(i)." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-673-1E ('trial court') under Error Pattern 20: neither the s. 686(1) chapeau nor subparagraph (b)(i) ('although he was not properly convicted on a count or part of the indictment, was properly convicted on another count or part of the indictment') uses 'trial court', which leaked from '(a)(ii)' in the pasted quote. ('count' in s. 2 is not in dependsOn and is a gap.)" }
+      }
+    },
+    {
+      "rule": "CC-686-1-b-ii",
+      "provision": "686(1)(b)(ii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive dismissal ('may dismiss the appeal') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches the text." },
+        "statement": { "verdict": "ok", "reason": "Accurately states dismissal where the appeal is not decided in favour of the appellant on any ground in s. 686(1)(a)." },
+        "conditions": { "verdict": "ok", "reason": "Includes both the chapeau and the negative condition tracking 'not decided in favour of the appellant on any ground mentioned in paragraph (a)'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in (b)(ii)." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-673-1B ('indictment') — and indirect CC-673-1E ('trial court') — under Error Pattern 20: subparagraph '(ii) the appeal is not decided in favour of the appellant on any ground mentioned in paragraph (a)' and paragraph (a) itself never mention 'indictment' ('acte d’accusation'), which leaked from '(b)(i)' in the multi-paragraph quote." }
+      }
+    },
+    {
+      "rule": "CC-686-1-b-iii",
+      "provision": "686(1)(b)(iii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Curative dismissal power ('may dismiss the appeal' / 'peut rejeter l’appel') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Faithfully preserves both the (a)(ii) error-of-law premise and the 'no substantial wrong or miscarriage of justice has occurred' test (matching FR 'aucun tort important ou aucune erreur judiciaire grave')." },
+        "conditions": { "verdict": "contestable", "reason": "Conditions record the chapeau and 'no substantial wrong or miscarriage of justice has occurred', but omit the curative proviso's predicate trigger 'notwithstanding that the court is of the opinion that on any ground mentioned in subparagraph (a)(ii) the appeal might be decided in favour of the appellant' (placed only in overrides and statement), making conditions alone look unanchored to (a)(ii)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries notwithstanding edge pointing from 686(1)(b)(iii) to 686(1)(a)(ii) with verbatim words 'notwithstanding that the court is of the opinion that on any ground mentioned in subparagraph (a)(ii) the appeal might be decided in favour of the appellant'." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-673-1B ('indictment') under Error Pattern 20: neither the s. 686(1) chapeau, subparagraph (b)(iii) ('no substantial wrong or miscarriage of justice has occurred'), nor referenced subparagraph (a)(ii) mentions 'indictment' ('acte d’accusation'), which leaked from '(b)(i)' in the multi-paragraph quote." }
+      }
+    },
+    {
+      "rule": "CC-686-1-b-iv",
+      "provision": "686(1)(b)(iv)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Curative dismissal power ('may dismiss the appeal') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches the text." },
+        "statement": { "verdict": "ok", "reason": "Preserves procedural-irregularity cure, trial-court jurisdiction over the class of offence, and lack of prejudice ('aucun préjudice')." },
+        "conditions": { "verdict": "ok", "reason": "Captures the chapeau, jurisdiction over the class of offence, and absence of prejudice." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Records fact-based notwithstanding edge targeting 'procedural irregularity at trial' with verbatim words 'notwithstanding any procedural irregularity at trial'." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-673-1B ('indictment') under Error Pattern 20: neither the s. 686(1) chapeau nor subparagraph (b)(iv) ('trial court had jurisdiction over the class of offence of which the appellant was convicted') contains 'indictment', which leaked from '(b)(i)' in the pasted quote. (CC-673-1E 'trial court' is properly used in (b)(iv).)" }
+      }
+    },
+    {
+      "rule": "CC-686-1-c",
+      "provision": "686(1)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power ('may refuse to allow... may order... and may pass a sentence') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves all three authorized actions respecting a special verdict: refusing to allow the appeal, ordering the required conclusion recorded, and passing a warranted sentence in substitution." },
+        "conditions": { "verdict": "ok", "reason": "Records both the s. 686(1) chapeau and the wrong-conclusion-respecting-special-verdict condition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No statutory override words appear ('in substitution for the sentence passed by the trial court' replaces a sentence, not a provision)." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-673-1B ('indictment') under Error Pattern 20: neither the s. 686(1) chapeau nor paragraph (c) ('wrong conclusion respecting the effect of a special verdict') contains 'indictment', which leaked from '(b)(i)' in the pasted quote. (CC-673-1D 'sentence' and CC-673-1E 'trial court' are used in (c).)" }
+      }
+    },
+    {
+      "rule": "CC-686-1-d",
+      "provision": "686(1)(d)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power ('may set aside a conviction and find... and may exercise any of the powers...') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states setting aside a conviction, finding unfit/NCRMD, and exercising s. 672.45 trial-court powers as deemed appropriate ('de la façon qu’elle juge indiquée')." },
+        "conditions": { "verdict": "contestable", "reason": "Conditions carry only the broad s. 686(1) chapeau ('appeal against a conviction or against a verdict that the appellant is unfit to stand trial or not criminally responsible...'), even though paragraph (d) ('may set aside a conviction' / 'peut écarter une déclaration de culpabilité') presupposes a conviction appeal (unlike siblings (b)(i) and (b)(iv) which explicitly add conviction conditions)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No statutory override or deeming phrases ('deemed appropriate' / 'qu’elle juge indiquée' is discretionary judgment, not a legal fiction)." },
+        "defLinks": { "verdict": "wrong", "reason": "Two surplus definition links (CC-673-1B 'indictment' and CC-673-1D 'sentence') under Error Pattern 20: neither the s. 686(1) chapeau nor paragraph (d) ('may set aside a conviction and find the appellant unfit to stand trial or not criminally responsible on account of mental disorder and may exercise any of the powers of the trial court conferred by or referred to in section 672.45') uses 'indictment' or 'sentence', which leaked from '(b)(i)' and '(c)' in the pasted quote." }
+      }
+    },
+    {
+      "rule": "CC-686-2",
+      "provision": "686(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory consequence ('it shall quash the conviction and...' / 'elle annule la condamnation et...') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves mandatory quashing and the disjunctive choice between acquittal and new trial." },
+        "conditions": { "verdict": "ok", "reason": "Accurately states the trigger: allowing an appeal under s. 686(1)(a)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear in s. 686(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), the sole encoded definition used." }
+      }
+    },
+    {
+      "rule": "CC-686-3",
+      "provision": "686(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary substitution power ('it may substitute the verdict...' / 'elle peut substituer le verdict...') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches the text." },
+        "statement": { "verdict": "ok", "reason": "Captures substituting the verdict and both sentencing options (affirm sentence, or impose a warranted sentence / remit to trial court with direction)." },
+        "conditions": { "verdict": "ok", "reason": "Accurately states dismissal of an appeal under s. 686(1)(b)(i)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No outgoing override words; incoming saving edge from CC-688-4 targets 686(3) properly." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), CC-673-1D ('sentence'), and CC-673-1E ('trial court'), all present in s. 686(3)." }
+      }
+    },
+    {
+      "rule": "CC-686-4-a",
+      "provision": "686(4)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive dismissal ('may (a) dismiss the appeal') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'appellant or respondent' ('rendu à l’égard de l’appelant ou l’intimé') on acquittal/unfit/NCRMD appeals." },
+        "conditions": { "verdict": "ok", "reason": "Accurately records the s. 686(4) appeal-type condition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear in s. 686(4)(a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A, CC-2-UNFIT-TO-STAND-TRIAL, and CC-2-MENTAL-DISORDER; all three terms are used." }
+      }
+    },
+    {
+      "rule": "CC-686-4-b-i",
+      "provision": "686(4)(b)(i)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive disposition ('may ... allow the appeal, set aside the verdict and (i) order a new trial') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches the text." },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures allowing the appeal, setting aside the verdict, and ordering a new trial." },
+        "conditions": { "verdict": "ok", "reason": "Accurately preserves the s. 686(4) chapeau condition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear in (4)(b)(i)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A, CC-2-UNFIT-TO-STAND-TRIAL, and CC-2-MENTAL-DISORDER; all three appear in (4)(b)(i)." }
+      }
+    },
+    {
+      "rule": "CC-686-4-b-ii",
+      "provision": "686(4)(b)(ii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive disposition ('may ... enter a verdict of guilty ... and pass a sentence ... or remit') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the non-jury restriction, guilty-verdict substitution, and sentence/remittal powers, while properly documenting the R. v. Daoust bilingual divergence (EN 'but for the error in law' absent in FR) per Error Pattern 25." },
+        "conditions": { "verdict": "ok", "reason": "Records the s. 686(4) chapeau, the non-jury exception, and the EN narrower shared-meaning condition ('but for the error in law') with the FR comparison noted." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries exception edge targeting 'verdict of a court composed of a judge and jury' with verbatim words 'except where the verdict is that of a court composed of a judge and jury'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), CC-673-1D ('sentence'), CC-673-1E ('trial court'), CC-2-UNFIT-TO-STAND-TRIAL, and CC-2-MENTAL-DISORDER; all five appear in (4)(b)(ii)." }
+      }
+    },
+    {
+      "rule": "CC-686-5-a",
+      "provision": "686(5)(a)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Passive mandatory mode-of-trial directive ('the new trial shall be held accordingly' / 'le nouveau procès s’instruit en conséquence') is encoded as definition ('actor: the Act') without a Marked Gaps #3 kind-strain note in statement, and statement weakens 'shall be held' to indicative 'is held'; duty (trial court / justice system) or a noted passive-directive convention is at issue." },
+        "actor": { "verdict": "ok", "reason": "Consistent with encoding passive actorless mode-of-trial allocation under 'the Act' (contingent on the kind call)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the Part XIX appeal, Part XXI new-trial order, and accused's notice-of-appeal jury request." },
+        "conditions": { "verdict": "ok", "reason": "All three conjunctive triggers from the chapeau and paragraph (a) are recorded accurately." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries four subjectTo edges targeting 686(5.01)(a)–(d) for 'Subject to subsection (5.01)' per chapeau-distribution practice." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), the sole encoded definition used in 686(5)(a)." }
+      }
+    },
+    {
+      "rule": "CC-686-5-b",
+      "provision": "686(5)(b)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Passive mandatory forum-allocation rule ('the new trial shall, without further election by the accused, be held before a judge or provincial court judge...' / 'le nouveau procès s’instruit...') is encoded as definition ('the Act') without a Marked Gaps #3 strain note, and statement writes 'is ... held' rather than 'must ... be held'." },
+        "actor": { "verdict": "ok", "reason": "Consistent with 'the Act' for passive forum allocation (contingent on kind)." },
+        "statement": { "verdict": "ok", "reason": "Preserves Part XIX acting judge/provincial court judge, 'without further election by the accused', exclusion of first-instance judge, and the court-of-appeal direction carve-out." },
+        "conditions": { "verdict": "ok", "reason": "Captures chapeau triggers, absence of jury request, and absence of court-of-appeal direction to the original trial judge." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries four subjectTo edges targeting 686(5.01)(a)–(d) for 'Subject to subsection (5.01)'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal') and CC-2-PROVINCIAL-COURT-JUDGE ('provincial court judge'); s. 552 'judge' is a documented gap." }
+      }
+    },
+
+    {
+      "rule": "CC-686-5-c",
+      "provision": "686(5)(c)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Mandatory procedural commencement requirement ('the new trial shall be commenced by an indictment in writing setting forth the offence in respect of which the new trial was ordered' / 'le nouveau procès doit commencer par un acte d’accusation écrit') uses express obligation ('shall'/'doit') and is encoded as definition ('the Act') without a Marked Gaps #3 strain note, with statement flattening 'shall be commenced' to 'is commenced'." },
+        "actor": { "verdict": "ok", "reason": "Consistent with 'the Act' for passive originating-process directive (contingent on kind)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states indictment in writing setting forth the offence for which the new trial was ordered." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX appeal, Part XXI new-trial order, and court-of-appeal order for judge and jury." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries four subjectTo edges targeting 686(5.01)(a)–(d) for 'Subject to subsection (5.01)'." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-2-PROVINCIAL-COURT-JUDGE under Error Pattern 20: neither the s. 686(5) chapeau nor paragraph (c) ('if the court of appeal orders that the new trial shall be held before a court composed of a judge and jury, the new trial shall be commenced by an indictment in writing') mentions 'provincial court judge', which leaked from paragraph '(b)' in the pasted quote. (CC-673-1A and CC-673-1B 'indictment' are used in (c); s. 2 'writing' is not in dependsOn.)" }
+      }
+    },
+    {
+      "rule": "CC-686-5-d",
+      "provision": "686(5)(d)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Passive mandatory forum-allocation rule ('the new trial shall be held before a provincial court judge acting under Part XIX' / 'le nouveau procès s’instruit devant un juge de la cour provinciale') is encoded as definition ('the Act') without a Marked Gaps #3 strain note, weakening 'shall be held' to 'is held'." },
+        "actor": { "verdict": "ok", "reason": "Consistent with 'the Act' for passive forum rule (contingent on kind)." },
+        "statement": { "verdict": "ok", "reason": "Preserves s. 553 offence, conviction by provincial court judge, override of s. 686(5)(a), and original-judge exclusion/direction." },
+        "conditions": { "verdict": "ok", "reason": "Captures chapeau triggers, s. 553 offence, conviction by provincial court judge, and absence of direction to original judge." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries four subjectTo edges to 686(5.01)(a)–(d) and one notwithstanding edge to 686(5)(a) quoting 'notwithstanding paragraph (a)'." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-673-1B ('indictment') under Error Pattern 20: neither the s. 686(5) chapeau nor paragraph (d) ('if the conviction against which the accused appealed was for an offence mentioned in section 553 and was made by a provincial court judge') mentions 'indictment', which leaked from '(5)(c)' in the pasted quote." }
+      }
+    },
+    {
+      "rule": "CC-686-5.01-a",
+      "provision": "686(5.01)(a)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Passive mandatory Nunavut mode-of-trial directive ('the new trial shall be held accordingly' / 'le nouveau procès s’instruit en conséquence') is encoded as definition ('the Act') without a Marked Gaps #3 strain note, flattening 'shall be held' to 'is held'." },
+        "actor": { "verdict": "ok", "reason": "Consistent with 'the Act' for passive forum directive (contingent on kind)." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures Part XIX appeal, Court of Appeal of Nunavut Part XXI new-trial order, and jury request in notice of appeal or leave application (FR chapeau 'S’agissant de procédures criminelles au Nunavut' aligns in substance with Court of Appeal of Nunavut Part XIX appeals)." },
+        "conditions": { "verdict": "ok", "reason": "Captures all three conjunctive triggers cleanly." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No outgoing override words in (5.01)(a); incoming subjectTo from 686(5)(a)–(d) and notwithstanding from 686(5.01)(d) sit on those rules." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks is defensible because EN names 'the Court of Appeal of Nunavut' (a specific court) rather than the generic s. 673 'court of appeal' term (FR shortens to 'cour d'appel' anaphorically in (b)–(d))." }
+      }
+    },
+    {
+      "rule": "CC-686-5.01-b",
+      "provision": "686(5.01)(b)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Passive mandatory Nunavut mode-of-trial directive ('the new trial shall ... be held before a judge, acting under Part XIX' / 'le nouveau procès s’instruit...') is encoded as definition ('the Act') without a Marked Gaps #3 strain note, flattening 'shall ... be held' to 'is ... held'." },
+        "actor": { "verdict": "ok", "reason": "Consistent with 'the Act' for passive forum directive (contingent on kind)." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves 'without further election by the accused and without a preliminary inquiry' and records the FR 'sauf ordonnance contraire de la cour d'appel' divergence under R. v. Daoust." },
+        "conditions": { "verdict": "ok", "reason": "Captures all four conditions including the narrower EN original-judge direction exception with the FR comparison explicitly noted." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No outgoing override words; incoming subjectTo edges from 686(5)(a)–(d) sit on s. 686(5)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches EN naming 'Court of Appeal of Nunavut'; s. 552 'judge' is a documented gap." }
+      }
+    },
+    {
+      "rule": "CC-686-5.01-c",
+      "provision": "686(5.01)(c)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Mandatory originating-process directive ('the new trial shall be commenced by an indictment in writing' / 'le nouveau procès doit commencer par un acte d’accusation écrit') uses express obligation ('shall'/'doit') and is encoded as definition ('the Act') without a Marked Gaps #3 strain note, weakening 'shall be commenced' to 'is commenced'." },
+        "actor": { "verdict": "ok", "reason": "Consistent with 'the Act' (contingent on kind)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states commencement by indictment in writing setting forth the offence." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX appeal, Court of Appeal of Nunavut new-trial order, and jury trial order." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No outgoing override words in (5.01)(c)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1B ('indictment' in 'indictment in writing')." }
+      }
+    },
+    {
+      "rule": "CC-686-5.01-d",
+      "provision": "686(5.01)(d)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Passive mandatory Nunavut forum rule ('the new trial shall be held before a judge acting under Part XIX' / 'le nouveau procès s’instruit') is encoded as definition ('the Act') without a Marked Gaps #3 strain note, flattening 'shall be held' to 'is held'." },
+        "actor": { "verdict": "ok", "reason": "Consistent with 'the Act' (contingent on kind)." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'indictable offence mentioned in s. 553', override of (5.01)(a), and the R. v. Daoust note comparing EN original-judge direction with FR 'sauf ordonnance contraire de la Cour d'appel'." },
+        "conditions": { "verdict": "ok", "reason": "Records all four conditions including the narrower EN original-judge direction carve-out with FR noted." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries notwithstanding edge targeting 686(5.01)(a) with verbatim words 'despite paragraph (a)'." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-673-1B ('indictment') under Error Pattern 20: neither the s. 686(5.01) chapeau nor paragraph (d) ('if the conviction against which the accused appealed was for an indictable offence mentioned in section 553') uses 'indictment' ('acte d’accusation')—it uses 'indictable offence' ('acte criminel'), and 'indictment' leaked from '(5.01)(c)' in the pasted quote." }
+      }
+    },
+    {
+      "rule": "CC-686-5.1-a",
+      "provision": "686(5.1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive election ('the accused may, with the consent of the prosecutor, elect...' / 'peut néanmoins, avec le consentement du poursuivant, choisir...') is properly permission." },
+        "actor": { "verdict": "ok", "reason": "'the accused' matches EN and FR ('l’accusé')." },
+        "statement": { "verdict": "contestable", "reason": "Accurately states EN, but silently encodes two unnoted R. v. Daoust bilingual divergences: (1) EN 'before a judge without a jury or a provincial court judge' vs defective FR 'par un juge sans jury ou un juge' (which omits 'de la cour provinciale', unlike s. 686(5)(b)); and (2) EN 'if a new trial ordered by the court of appeal is to be held before a court composed of a judge and jury' vs narrower FR 'l’accusé à qui la Cour d’appel ordonne de subir un nouveau procès devant juge et jury' (omitting notice-of-appeal jury requests)." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the jury new-trial precondition and prosecutor consent." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo edge targeting 686(5.2) with verbatim words 'Subject to subsection (5.2)'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), CC-2-PROSECUTOR ('prosecutor'), and CC-2-PROVINCIAL-COURT-JUDGE ('provincial court judge' in EN)." }
+      }
+    },
+    {
+      "rule": "CC-686-5.1-b",
+      "provision": "686(5.1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory deeming ('the election shall be deemed to be a re-election' / 'Son choix est réputé être un nouveau choix') is properly definition." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches the definition convention." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that an election under s. 686(5.1)(a) is deemed a re-election within s. 561(5)." },
+        "conditions": { "verdict": "ok", "reason": "Cross-referencing 'the accused elects under s. 686(5.1)(a)' accurately incorporates the (5.1) chapeau and (5.1)(a) prerequisites." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries both subjectTo -> 686(5.2) ('Subject to subsection (5.2)' from the chapeau) and deeming -> s. 561(5) re-election ('the election shall be deemed to be a re-election')." },
+        "defLinks": { "verdict": "contestable", "reason": "Rule carries the s. 686(5.1) chapeau override 'Subject to subsection (5.2)' ('if a new trial ordered by the court of appeal...'), yet omits CC-673-1A ('court of appeal') and drops the chapeau from quote/conditions via 'under s. 686(5.1)(a)'." }
+      }
+    },
+    {
+      "rule": "CC-686-5.1-c",
+      "provision": "686(5.1)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Gating application of external subsection 561(5) ('subsection 561(5) applies, with such modifications as the circumstances require, to the election') is properly applicationGate." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches applicationGate convention." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'with such modifications as the circumstances require' ('avec les adaptations nécessaires') and application to an election under s. 686(5.1)(a)." },
+        "conditions": { "verdict": "ok", "reason": "Trigger 'the accused elects under s. 686(5.1)(a)' accurately captures when s. 561(5) is engaged." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo -> 686(5.2) ('Subject to subsection (5.2)') and subjectTo -> 561(5) ('subsection 561(5) applies', targetEncoded: false) per Error Patterns 101 and 113 for applicationGate rules." },
+        "defLinks": { "verdict": "contestable", "reason": "Rule carries the s. 686(5.1) chapeau override 'Subject to subsection (5.2)' ('if a new trial ordered by the court of appeal...'), yet omits CC-673-1A ('court of appeal') and omits the chapeau from quote." }
+      }
+    },
+    {
+      "rule": "CC-686-5.2-ELECT",
+      "provision": "686(5.2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive election ('the accused may, with the consent of the prosecutor, elect...' / 'peut néanmoins, avec le consentement du poursuivant, choisir...') is properly permission." },
+        "actor": { "verdict": "ok", "reason": "'the accused' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures Nunavut jury retrial, prosecutor consent, and election for trial before a judge without a jury." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the Court of Appeal of Nunavut jury-retrial precondition and prosecutor consent." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override words in the first sentence of s. 686(5.2); the Layer 1 accounting T1 flag on 'deemed' is a confirmed shared-subsection false positive covered by sibling CC-686-5.2-DEEM." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROSECUTOR ('prosecutor'); 'Court of Appeal of Nunavut' is a specific proper-noun court rather than generic s. 673 'court of appeal'." }
+      }
+    },
+    {
+      "rule": "CC-686-5.2-DEEM",
+      "provision": "686(5.2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory deeming ('The election shall be deemed to be a re-election within the meaning of subsection 561.1(1)') is properly definition." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches definition convention." },
+        "statement": { "verdict": "ok", "reason": "Accurately states deeming within s. 561.1(1)." },
+        "conditions": { "verdict": "ok", "reason": "Trigger 'the accused elects under s. 686(5.2)' accurately invokes the first sentence's election." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge targeting s. 561.1(1) re-election with verbatim words 'The election shall be deemed to be a re-election'." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition terms appear in the deeming clause." }
+      }
+    },
+    {
+      "rule": "CC-686-5.2-APPLY",
+      "provision": "686(5.2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Gating application of s. 561.1(6) ('subsection 561.1(6) applies, with any modifications that the circumstances require, to the election') is properly applicationGate." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches applicationGate convention." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'with any modifications that the circumstances require' ('avec les adaptations nécessaires') and application to an election under s. 686(5.2)." },
+        "conditions": { "verdict": "ok", "reason": "Trigger 'the accused elects under s. 686(5.2)' accurately reflects when s. 561.1(6) applies." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo edge targeting 561.1(6) ('subsection 561.1(6) applies', targetEncoded: false) per Error Patterns 101 and 113 for applicationGate rules." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition terms appear in the application-gate clause." }
+      }
+    },
+    {
+      "rule": "CC-686-6",
+      "provision": "686(6)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty ('it shall, subject to subsection (7), order a new trial' / 'elle ordonne un nouveau procès, sous réserve du paragraphe (7)') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states mandatory new trial order subject to s. 686(7)." },
+        "conditions": { "verdict": "ok", "reason": "Records allowing an appeal against a verdict that the accused is unfit to stand trial." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo edge targeting 686(7) with verbatim words 'subject to subsection (7)'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal') and CC-2-UNFIT-TO-STAND-TRIAL ('unfit to stand trial')." }
+      }
+    },
+    {
+      "rule": "CC-686-7",
+      "provision": "686(7)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary acquittal power ('the court of appeal may ... allow the appeal, set aside the verdict and direct a judgment or verdict of acquittal to be entered') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves return after close of prosecution's case, 'notwithstanding that the verdict is proper' ('bien que le verdict soit indiqué'), opinion that accused should have been acquitted at close of prosecution's case, and acquittal direction." },
+        "conditions": { "verdict": "ok", "reason": "Records both the post-close-of-prosecution-case timing and the acquittal-at-close opinion." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries fact-based notwithstanding edge targeting 'the propriety of the verdict that the accused is unfit to stand trial' with verbatim words 'notwithstanding that the verdict is proper'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal') and CC-2-UNFIT-TO-STAND-TRIAL ('unfit to stand trial')." }
+      }
+    },
+    {
+      "rule": "CC-686-8",
+      "provision": "686(8)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary ancillary power ('it may make any order, in addition, that justice requires' / 'elle peut en outre rendre toute ordonnance que la justice exige') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures exercise of ss. 686(2), (4), (6), or (7) powers and making any additional order that justice requires." },
+        "conditions": { "verdict": "missing", "reason": "Records only 'the court of appeal exercises a power conferred by s. 686(2), (4), (6) or (7)' and omits the statutory substantive threshold/extent limit 'that justice requires' ('que la justice exige') from structured conditions." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear in s. 686(8)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal')." }
+      }
+    },
+    {
+      "rule": "CC-687-1",
+      "provision": "687(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory review ('the court of appeal shall, unless the sentence is one fixed by law, consider the fitness of the sentence' / 'considère, à moins que la sentence n’en soit une que détermine la loi, la justesse de la sentence') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the duty to consider sentence fitness unless fixed by law." },
+        "conditions": { "verdict": "ok", "reason": "Records both sentence appeal and the 'not one fixed by law' exception." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override words targeting another statutory provision ('unless the sentence is one fixed by law' is an internal condition)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal') and CC-673-1D ('sentence')." }
+      }
+    },
+
+    {
+      "rule": "CC-687-1-a",
+      "provision": "687(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power ('may on such evidence, if any, as it thinks fit to require or to receive, (a) vary the sentence') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves optional evidentiary discretion ('on such evidence, if any, as it thinks fit to require or to receive') and variation within legal limits for the offence of conviction." },
+        "conditions": { "verdict": "contestable", "reason": "Records sentence appeal and 'within the limits prescribed by law for the offence of which the accused was convicted', but omits 'unless the sentence is one fixed by law' (which CC-687-1 treats as attached only to the duty to consider fitness, though varying a lawful fixed sentence outside statutory limits is already barred by conditions[1])." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No outgoing override words; incoming saving edge from CC-688-4 targets 687(1)(a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal') and CC-673-1D ('sentence')." }
+      }
+    },
+    {
+      "rule": "CC-687-1-b",
+      "provision": "687(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary dismissal ('may ... (b) dismiss the appeal') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves evidentiary discretion and dismissal power." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'an appeal is taken against sentence'; properly omits 'unless the sentence is one fixed by law' since dismissal remains available even if a sentence fixed by law is appealed." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear in (1)(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal') and CC-673-1D ('sentence' from the s. 687(1) chapeau)." }
+      }
+    },
+    {
+      "rule": "CC-687-2",
+      "provision": "687(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory legal-effect / equivalence deeming ('has the same force and effect as if it were a sentence passed by the trial court' / 'a la même vigueur et le même effet que s’il était une sentence prononcée par le tribunal de première instance') is properly definition." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches definition convention." },
+        "statement": { "verdict": "ok", "reason": "Accurately states force and effect of an appellate judgment varying the sentence of a convicted accused." },
+        "conditions": { "verdict": "ok", "reason": "Captures the variation-of-sentence condition accurately." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge with verbatim words 'as if it were a sentence passed by the trial court'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), CC-673-1D ('sentence'), and CC-673-1E ('trial court')." }
+      }
+    },
+    {
+      "rule": "CC-688-1",
+      "provision": "688(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory entitlement ('is entitled, if he desires, to be present' / 'a droit, s’il le désire, d’être présent') is properly permission." },
+        "actor": { "verdict": "ok", "reason": "'an appellant who is in custody' matches EN and FR ('un appelant qui est sous garde')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the hearing attendance entitlement and explains the s. 688(2)(a) qualification." },
+        "conditions": { "verdict": "ok", "reason": "Captures custody, desire to be present, and the s. 688(2)(a) rules-of-court / leave / question-of-law conditions." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo edge targeting '688(2)(a)' with verbatim words 'Subject to subsection (2)' and accurately explains why (b) and (c) concern non-hearing proceedings." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks matches s. 688(1)'s own enacted text, which contains no encoded definition term ('court of appeal' does not appear in s. 688(1))." }
+      }
+    },
+    {
+      "rule": "CC-688-2-a",
+      "provision": "688(2)(a)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Under docs/rule-shape.md ('exemption: a class is taken out of a charge or a duty') and Error Pattern 110, denying a right/entitlement ('is not entitled to be present' / 'n’a pas le droit d’être présent') does not relieve anyone from a charge or duty; it negates attendance entitlement (prohibition or applicationGate cutting back s. 688(1))." },
+        "actor": { "verdict": "ok", "reason": "'an appellant who is in custody and who is represented by counsel' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves question-of-law-alone hearing rule and both 'unless rules of court provide... or the court of appeal or a judge thereof gives him leave to be present' exceptions." },
+        "conditions": { "verdict": "ok", "reason": "All five conjunctive conditions accurately encode custody, counsel representation, hearing of the appeal, question of law alone, and absence of rules-of-court or leave." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Carries exception edge targeting '688(1)' with verbatim words 'is not entitled to be present'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'); 'counsel' (s. 2) and rules of court are documented external gaps." }
+      }
+    },
+    {
+      "rule": "CC-688-2-b",
+      "provision": "688(2)(b)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Misclassified as exemption under docs/rule-shape.md ('a class is taken out of a charge or a duty'): 'is not entitled to be present (b) on an application for leave to appeal' ('n’a pas le droit d’être présent : b) lors d’une demande d’autorisation d’appel') denies an entitlement rather than relieving a duty, and has overrides: [] because s. 688(1) never conferred any right to attend leave applications (making prohibition the appropriate kind)." },
+        "actor": { "verdict": "ok", "reason": "'an appellant who is in custody and who is represented by counsel' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states non-entitlement on leave applications subject to rules of court or leave." },
+        "conditions": { "verdict": "ok", "reason": "All four conjunctive conditions match the text." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is correct because s. 688(1) covers only the hearing of the appeal, not leave applications." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal')." }
+      }
+    },
+    {
+      "rule": "CC-688-2-c",
+      "provision": "688(2)(c)",
+      "fields": {
+        "kind": { "verdict": "wrong", "reason": "Misclassified as exemption under docs/rule-shape.md ('a class is taken out of a charge or a duty'): 'is not entitled to be present ... (c) on any proceedings that are preliminary or incidental to an appeal' ('à l’occasion de procédures préliminaires ou accessoires à un appel') denies an entitlement rather than exempting from a charge or duty, with overrides: [] because s. 688(1) covers only the hearing of the appeal (should be prohibition)." },
+        "actor": { "verdict": "ok", "reason": "'an appellant who is in custody and who is represented by counsel' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states non-entitlement on preliminary or incidental proceedings subject to rules of court or leave." },
+        "conditions": { "verdict": "ok", "reason": "All four conjunctive conditions match the text." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides is correct because s. 688(1) covers only the hearing of the appeal." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal')." }
+      }
+    },
+    {
+      "rule": "CC-688-2-LEAVE",
+      "provision": "688(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary judicial leave grant ('the court of appeal or a judge thereof gives him leave to be present' / 'l’autorise à être présent') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal or a judge of that court' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately extracts the leave-granting power across the proceedings listed in s. 688(2)." },
+        "conditions": { "verdict": "ok", "reason": "Captures custody/counsel representation and the three s. 688(2)(a)–(c) proceedings." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases sit on the leave power itself." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal')." }
+      }
+    },
+    {
+      "rule": "CC-688-2.1-a",
+      "provision": "688(2.1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary court order ('the court may order' / 'le tribunal peut ordonner') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches EN ('the court') and FR ('le tribunal')." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures custody and entitlement prerequisite, leave/preliminary/incidental proceedings, audioconference or videoconference instead of in-person appearance, and court satisfaction with technological means (FR omits 'instead of the appellant appearing in person' without changing the operative effect)." },
+        "conditions": { "verdict": "ok", "reason": "All three conjunctive conditions (in custody and entitled to be present, leave or preliminary/incidental proceedings, technological means satisfactory to the court) are faithfully recorded." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No statutory override words appear in s. 688(2.1)(a)." },
+        "defLinks": { "verdict": "ok", "reason": "Text uses 'the court' rather than defined 'court of appeal'; 'audioconference' and 'videoconference' (s. 2) are external gaps not in dependsOn." }
+      }
+    },
+    {
+      "rule": "CC-688-2.1-b",
+      "provision": "688(2.1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary court order ('the court may order') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court' matches EN and FR ('le tribunal')." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures hearing-of-the-appeal scope, access to legal advice ('si celui-ci peut obtenir des conseils juridiques'), and closed-circuit television or videoconference." },
+        "conditions": { "verdict": "ok", "reason": "All three conjunctive conditions (in custody and entitled, hearing of the appeal, access to legal advice) match the text." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No statutory override words appear in s. 688(2.1)(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Text uses 'the court' rather than 'court of appeal'; 'videoconference' (s. 2) is an external gap." }
+      }
+    },
+    {
+      "rule": "CC-688-3-a",
+      "provision": "688(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive right ('An appellant may present' / 'peut présenter') is properly permission." },
+        "actor": { "verdict": "ok", "reason": "'an appellant' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures presenting case on appeal and argument in writing instead of orally." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional permission matches s. 688(3)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear in s. 688(3)." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded definition terms appear in the first clause ('writing' in s. 2 is not in dependsOn)." }
+      }
+    },
+    {
+      "rule": "CC-688-3-b",
+      "provision": "688(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory obligation ('the court of appeal shall consider' / 'la cour d’appel doit prendre en considération') is properly duty." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Properly uses R. v. Daoust shared meaning 'any case or argument' (curing EN typographical error 'any case of argument' via FR 'toute cause ou plaidoirie' and first clause 'his case on appeal and his argument')." },
+        "conditions": { "verdict": "ok", "reason": "Trigger 'the appellant presents the case on appeal or argument in writing instead of orally' matches 'so presented' ('ainsi présentée')." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear in s. 688(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal')." }
+      }
+    },
+    {
+      "rule": "CC-688-4",
+      "provision": "688(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Preserves existing sentencing powers against absence objections ('may exercise its power to impose sentence notwithstanding that the appellant is not present' / 'Le pouvoir ... peut être exercé même si l’appelant n’est pas présent'); properly saving per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches saving-rule convention and passive FR structure ('Le pouvoir ... peut être exercé')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states preservation of sentencing powers including ss. 686(1)(c), 686(3)(b), 686(4)(b)(ii), and 687(1)(a) despite appellant's absence." },
+        "conditions": { "verdict": "ok", "reason": "Records exercising sentencing power and appellant not present." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "contestable", "reason": "Carries four exception edges to preserved sentencing powers (686(1)(c), 686(3), 686(4)(b)(ii), 687(1)(a)), but omits a notwithstanding edge for 'notwithstanding that the appellant is not present' (unlike CC-686-1-b-iv and CC-686-7), and the 686(4)(b)(ii) edge note itself flags the tension that in Crown acquittal appeals the sentenced accused is the respondent rather than 'the appellant'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal') and CC-673-1D ('sentence')." }
+      }
+    },
+    {
+      "rule": "CC-689-1-a",
+      "provision": "689(1)(a)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Statutory suspension of trial-court orders ('the operation of the order is suspended (a) until...' / 'l’application de l’ordonnance est suspendue') governs when orders made under ss. 738, 739, 164.2(1), 462.37(1)/(2.01) apply/operate, fitting applicationGate under docs/rule-shape.md ('the provision fixes when another rule applies') at least as well as definition without a Marked Gaps #3 note." },
+        "actor": { "verdict": "ok", "reason": "'the Act' fits automatic statutory suspension under both definition and applicationGate." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves all listed order provisions (ss. 738, 739, 164.2(1), 462.37(1), 462.37(2.01)), rules-of-court notice period, and accused-waiver exception (FR 'ordonnance de confiscation' omits 'of property', immaterial)." },
+        "conditions": { "verdict": "ok", "reason": "Records both the trial-court order condition and 'the accused has not waived an appeal'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases targeting statutory provisions in s. 689(1)(a) (suspension of order operation, or applicationGate if reclassified)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1E ('trial court') and CC-2-PROP ('property')." }
+      }
+    },
+    {
+      "rule": "CC-689-1-b",
+      "provision": "689(1)(b)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Statutory suspension of trial-court orders pending appeal/leave determination ('the operation of the order is suspended ... (b) until the appeal or application for leave to appeal has been determined' / 'l’application de l’ordonnance est suspendue') governs when orders under ss. 738, 739, 164.2(1), 462.37(1)/(2.01) operate, fitting applicationGate under docs/rule-shape.md rather than unmarked definition." },
+        "actor": { "verdict": "ok", "reason": "'the Act' fits automatic statutory suspension." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves all listed order provisions and pending-appeal/leave suspension." },
+        "conditions": { "verdict": "ok", "reason": "Records both the trial-court order condition and the taking of an appeal or leave application." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 689(1)(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1E ('trial court') and CC-2-PROP ('property')." }
+      }
+    },
+    {
+      "rule": "CC-689-2",
+      "provision": "689(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary appellate order power ('The court of appeal may by order annul or vary' / 'peut par ordonnance annuler ou modifier') is properly power." },
+        "actor": { "verdict": "ok", "reason": "'the court of appeal' matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures annulling or varying compensation/restitution orders within the limits prescribed by the originating provision, whether or not the conviction is quashed." },
+        "conditions": { "verdict": "missing", "reason": "Records only 'the trial court made an order with respect to compensation or the restitution of property', omitting the statutory extent limit 'within the limits prescribed by the provision under which the order was made by the trial court' ('dans les limites prescrites par la disposition d’après laquelle le tribunal de première instance a rendu l’ordonnance') required in conditions by docs/rule-shape.md (contrast sibling CC-687-1-a.conditions[1])." },
+        "amounts": { "verdict": "ok", "reason": "No amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No computation exists." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 689(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-673-1A ('court of appeal'), CC-673-1E ('trial court'), and CC-2-PROP ('property')." }
+      }
+    }
+  ],
+  "gapCalls": [
+    {
+      "whatIsMissing": "Definitions in Criminal Code s. 2, Part XIX (s. 552), Part XX.1 (s. 672.1(1)), and Interpretation Act / rules of court not present in the block's dependsOn slices: 'counsel' (s. 2), 'count' (s. 2), 'writing' (s. 2), 'audioconference' (s. 2), 'videoconference' (s. 2), 'judge' for Part XIX (s. 552), 'verdict of not criminally responsible on account of mental disorder' (s. 672.1(1)), 'indictable offence' (Interpretation Act s. 34), and provincial/territorial appellate 'rules of court' (cf. ss. 482, 482.1).",
+      "whereItLives": "Criminal Code (C-46) ss. 2, 482, 482.1, 552, 672.1(1), Interpretation Act (I-21) s. 34, and provincial/territorial rules of court.",
+      "ruleFieldsLimited": [
+        "CC-686-1-a-i.defLinks",
+        "CC-686-1-b-i.defLinks",
+        "CC-686-5-b.defLinks",
+        "CC-686-5-c.defLinks",
+        "CC-686-5.01-b.defLinks",
+        "CC-686-5.01-c.defLinks",
+        "CC-686-5.01-d.defLinks",
+        "CC-688-2-a.defLinks",
+        "CC-688-2.1-a.defLinks",
+        "CC-688-2.1-b.defLinks",
+        "CC-688-3-a.defLinks",
+        "CC-689-1-a.defLinks"
+      ]
+    },
+    {
+      "whatIsMissing": "Cross-referenced external Criminal Code provisions not encoded in this slice: Part XIX (ss. 535–573), s. 553 (absolute provincial-court-judge jurisdiction), ss. 561(5), 561.1(1) and 561.1(6) (re-election procedures), s. 672.45 (trial-court disposition powers on unfit/NCRMD), ss. 164.2(1), 462.37(1), 462.37(2.01), 738 and 739 (forfeiture, restitution and compensation orders).",
+      "whereItLives": "Criminal Code (C-46) Part XIX, Part XX.1, and sentencing/forfeiture Parts.",
+      "ruleFieldsLimited": [
+        "CC-686-1-d.statement",
+        "CC-686-5-d.conditions",
+        "CC-686-5.01-d.conditions",
+        "CC-686-5.1-b.statement",
+        "CC-686-5.1-c.overrides",
+        "CC-686-5.2-DEEM.statement",
+        "CC-686-5.2-APPLY.overrides",
+        "CC-689-1-a.statement",
+        "CC-689-1-b.statement",
+        "CC-689-2.conditions"
+      ]
+    },
+    {
+      "whatIsMissing": "Case-law standards with no statutory definition in the Criminal Code: 'unreasonable or cannot be supported by the evidence', 'wrong decision on a question of law', 'question of law alone', 'miscarriage of justice', 'no substantial wrong or miscarriage of justice', 'prejudice', 'special verdict', 'fitness of the sentence', 'sentence is one fixed by law', 'in custody', and 'that justice requires'.",
+      "whereItLives": "Canadian appellate criminal jurisprudence (outside the statutory XML packet).",
+      "ruleFieldsLimited": [
+        "CC-686-1-a-i.conditions",
+        "CC-686-1-a-ii.conditions",
+        "CC-686-1-a-iii.conditions",
+        "CC-686-1-b-iii.conditions",
+        "CC-686-1-b-iv.conditions",
+        "CC-686-1-c.conditions",
+        "CC-686-8.conditions",
+        "CC-687-1.statement",
+        "CC-688-1.actor",
+        "CC-688-2-a.conditions"
+      ]
+    }
+  ],
+  "escalations": [
+    {
+      "question": "What RuleKind and actor govern passive mandatory forum-allocation and indictment-commencement rules in s. 686(5)(a)–(d) and s. 686(5.01)(a)–(d), and automatic order-suspension rules in s. 689(1)(a)–(b)?",
+      "readingA": "Current encoding (kind: definition, actor: 'the Act'): docs/rule-shape.md allows definition to carry scope and principle/effectiveness provisions where no specific actor bears a duty (cf. CC-3.1-1), and s. 686(5)/(5.01) use passive 'shall be held' / 'shall be commenced' while s. 689(1) states 'the operation of the order is suspended'.",
+      "readingB": "Alternative encoding: s. 686(5)(c) and (5.01)(c) use express mandatory verbs ('shall be commenced' / 'doit commencer') fitting duty (actor: 'the prosecutor' or 'the trial court'), s. 686(5)(a),(b),(d) and (5.01)(a),(b),(d) impose mandatory forum rules ('duty' or Marked Gaps #3 convention note restoring 'must'), and s. 689(1)(a)–(b) suspend operation of orders under ss. 738, 739, 164.2(1), 462.37(1)/(2.01), fitting applicationGate ('the provision fixes when another rule applies').",
+      "whatTurnsOnIt": "10 rules (CC-686-5-a..d, CC-686-5.01-a..d, CC-689-1-a..b) kind classification and whether Marked Gaps #3 strain notes and 'must' modality are required in statement."
+    },
+    {
+      "question": "In s. 686(5.1)(a), how should the R. v. Daoust bilingual divergence between EN ('before a judge without a jury or a provincial court judge') and FR ('par un juge sans jury ou un juge') — and EN 'is to be held' vs FR 'ordonne de subir' — be recorded?",
+      "readingA": "Follow clearer EN ('before a judge without a jury or a provincial court judge' and 'is to be held'), treating FR 'ou un juge' as a patent drafting omission of 'de la cour provinciale' (confirmed by contrast with Nunavut s. 686(5.2)), while adding an explicit bilingual note in CC-686-5.1-a.statement.",
+      "readingB": "Keep CC-686-5.1-a.statement as currently encoded without a bilingual note, treating the FR phrasing as an inconsequential drafting defect that yields to EN without comment.",
+      "whatTurnsOnIt": "Whether CC-686-5.1-a.statement must carry an explicit bilingual divergence note matching CC-686-4-b-ii, CC-686-5.01-b, and CC-686-5.01-d."
+    },
+    {
+      "question": "In s. 686(5.1)(b) and (c), should CC-673-1A ('court of appeal') be linked in defLinks and the s. 686(5.1) chapeau included in quote/conditions?",
+      "readingA": "Because CC-686-5.1-b and CC-686-5.1-c carry the s. 686(5.1) chapeau's 'Subject to subsection (5.2)' override edge, the chapeau ('if a new trial ordered by the court of appeal...') governs them and CC-673-1A should be linked (with the chapeau in quote).",
+      "readingB": "Keep defLinks: [] because 'the accused elects under s. 686(5.1)(a)' incorporates the chapeau indirectly through paragraph (a), and neither (5.1)(b) nor (5.1)(c) textually contains 'court of appeal'.",
+      "whatTurnsOnIt": "Inclusion of CC-673-1A on CC-686-5.1-b and CC-686-5.1-c and self-contained quote provenance for their Subject to subsection (5.2) edges."
+    },
+    {
+      "question": "Should CC-687-1-a.conditions include 'the sentence is not one fixed by law' from the s. 687(1) chapeau?",
+      "readingA": "Omit from CC-687-1-a.conditions (current encoding): grammatically 'unless the sentence is one fixed by law' modifies only 'shall ... consider the fitness of the sentence' (CC-687-1), and conditions[1] ('within the limits prescribed by law') already prevents varying a fixed sentence outside legal bounds.",
+      "readingB": "Include 'the sentence is not one fixed by law' (or a cross-reference to s. 687(1)'s non-fixed-sentence gate) in CC-687-1-a.conditions because sentence variation presupposes fitness review.",
+      "whatTurnsOnIt": "Whether CC-687-1-a.conditions stands independently on sentence variation for fixed-by-law sentences."
+    },
+    {
+      "question": "In CC-688-4 ('saving'), should 'notwithstanding that the appellant is not present' carry a notwithstanding override edge (as in CC-686-1-b-iv and CC-686-7), and how should the s. 686(4)(b)(ii) edge handle Crown appeals where the accused is respondent?",
+      "readingA": "Keep the four exception edges to preserved sentencing powers (686(1)(c), 686(3), 686(4)(b)(ii), 687(1)(a)) with the existing caveat note on 686(4)(b)(ii), treating absence as an internal condition.",
+      "readingB": "Add a notwithstanding edge for 'notwithstanding that the appellant is not present' (consistent with CC-686-1-b-iv and CC-686-7) and resolve/flag whether 686(4)(b)(ii) applies when the accused is respondent.",
+      "whatTurnsOnIt": "Override-edge parity across notwithstanding rules and scope of CC-688-4's saving edge to CC-686-4-b-ii."
+    }
+  ],
+  "guidanceNotes": [],
+  "notChecked": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "bilingualCheckNote": "French version (fra/lois/C-46.xml, pit-date 2026-07-18, current-date 2026-07-21) WAS checked for all 48 rules and is NOT on the notChecked list."
+}

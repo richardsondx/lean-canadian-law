@@ -1,0 +1,76 @@
+{
+  "block": "bia-claims-priorities",
+  "act": "Bankruptcy and Insolvency Act (B-3)",
+  "layer": "adversarial",
+  "who": "lawyer agent, OpenAI Codex gpt-6-luna (OpenAI Codex family; run version gpt-6-luna)",
+  "model": "OpenAI Codex gpt-6-luna",
+  "date": "2026-12-21",
+  "sourceVersion": "Bankruptcy and Insolvency Act (B-3), lims pit-date 2026-06-20, src-data/laws-lois-xml snapshot 855cdfc (2026-11-16 Laws Site Update), English and French.",
+  "packet": "results/bia-claims-priorities-rules.json; src-data/laws-lois-xml/eng/acts/B-3.xml; src-data/laws-lois-xml/fra/lois/B-3.xml; docs/rule-shape.md; docs/error-patterns.md",
+  "scope": {
+    "rulesJudged": 167,
+    "fieldsJudged": "All eight fields for every draft rule, with adversarial-pattern screening across the error-pattern library; full-block bilingual text pass. Independent reading was run with only the draft rules, statute texts and rule-shape/error-pattern guidance."
+  },
+  "summary": {
+    "findings": 1,
+    "wrong": 0,
+    "missing": 1,
+    "contestable": 0,
+    "allOtherReviewedFields": "ok",
+    "bilingual": "English and French versions read; no additional divergence requiring escalation was identified in this pass."
+  },
+  "findings": [
+    {
+      "rule": "BIA-155",
+      "field": "overrides",
+      "verdict": "missing",
+      "reason": "The gate expressly says the following provisions apply to summary administration, but its override list is empty. The child rules 155(a), (b), (c), (d), (d.1), and (e)–(k) are encoded in this block and need subjectTo edges from this gate; repealed 155(b.1) is excluded.",
+      "englishQuote": "The following provisions apply to the summary administration of estates under this Act",
+      "frenchQuote": "Dans l’administration sommaire des actifs sous l’autorité de la présente loi, les dispositions suivantes s’appliquent",
+      "patterns": [
+        80,
+        101
+      ]
+    }
+  ],
+  "conditionsCheck": {
+    "rule": "BIA-155",
+    "verdict": "ok",
+    "reason": "The current draft already records “The estate is under summary administration”; the independent reader’s initial claim that this list was empty is corrected."
+  },
+  "patternScreen": {
+    "errorPatternsChecked": 126,
+    "applicableFinding": "BIA-155 gate edge omission (patterns 80 and 101; also conditional completeness patterns considered)",
+    "otherApplicablePatterns": "No further concrete defects identified in the independent screen. Patterns that concern unrelated regimes or rule shapes were treated as not applicable."
+  },
+  "priorRunDisagreements": [
+    {
+      "rule": "BIA-155",
+      "field": "overrides",
+      "thisRun": "missing",
+      "googleGemini2026-12-10": "ok",
+      "googleGemini4Hydrogen2026-12-10": "contestable or ok per prior artifact summary; prior reports do not identify this gate-edge issue."
+    },
+    {
+      "rule": "BIA-105-1A/B and BIA-152-4A/B",
+      "thisRun": "reviewed against current rules and official EN/FR texts; split norms pass",
+      "note": "Prior artifacts enumerate 165 rules and do not contain current IDs BIA-105-1A/B and BIA-152-4A/B; current draft has 167 rules. These four current records were checked independently and are not represented as prior-run field verdicts."
+    }
+  ],
+  "mechanical": {
+    "golden": "passed",
+    "counts": "passed",
+    "accounting": "17 findings (trigger/number items; details are deterministic flags, not adopted as legal defects without text review)",
+    "comparators": "4 findings, all C3 floor detection on BIA-127-1 and BIA-128-2 in EN/FR; known registered limits note these floor expressions are not explicit",
+    "boundary": "22 theorems generated; registry records suite-passing",
+    "lake": "Full lake build was requested but remained queued behind the shared single-build throttle for more than five minutes; canceled while still queued. It did not run."
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "corporateIntersections": "Reviewed corporate insolvency priorities including ss. 140 and 140.1 (officer/director wage priority and equity claims), alongside tax priority limbs. CBCA and provincial Securities Act capital/equity intersections are noted; no external corporate or securities statutes were within this run’s checked closure.",
+  "note": "Verdicts and fixes must travel separately. No rule files were changed."
+}
