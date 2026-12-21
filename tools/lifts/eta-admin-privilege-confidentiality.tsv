@@ -20,3 +20,9 @@ APC-295-6.1	c.specifiedInformation && c.onePersonIdentified && c.numberProvided
 APC-295-7	c.courtOrderOrDirection && (c.official || c.governmentRepresentative) && c.confidentialEvidenceRequired && c.allInterestedPartiesServed
 APC-295-9	c.appealUnderSeven
 #test	APC-293-5	true	custody293Three=true,applicationMade=true,noticeGiven=true,clearNoticeDays=3,applicationDays=14,served=true,expensesPaid=true,serviceDays=6,paymentDays=6
+#test	APC-294	true	corporation=true,residentInCanada=true,nonArmLengthNonresidentInYear=true,filed=true,calendarDeadlineKnown=true,filingDays=182,sixMonthDeadlineDays=182
+#test	APC-294	false	corporation=true,residentInCanada=true,nonArmLengthNonresidentInYear=true,filed=true,calendarDeadlineKnown=true,filingDays=183,sixMonthDeadlineDays=182
+#test	APC-294	false	corporation=true,residentInCanada=true,nonArmLengthNonresidentInYear=true,filed=true,filingDays=181,sixMonthDeadlineDays=182
+#test	APC-294	false	corporation=true,businessInCanada=true,nonArmLengthNonresidentInYear=true,calendarDeadlineKnown=true,sixMonthDeadlineDays=182
+#test	APC-294	true	corporation=true,commercialActivityInCanada=true,nonArmLengthNonresidentInYear=true,filed=true,calendarDeadlineKnown=true,filingDays=182,sixMonthDeadlineDays=184
+#test	APC-294	false	corporation=true,residentInCanada=true,filed=true,calendarDeadlineKnown=true,filingDays=182,sixMonthDeadlineDays=184

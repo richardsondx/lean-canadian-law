@@ -152,5 +152,17 @@ def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
 
 example : (gateFor "APC-293-5").map (evaluate { custody293Three := true, applicationMade := true, noticeGiven := true, clearNoticeDays := 3, applicationDays := 14, served := true, expensesPaid := true, serviceDays := 6, paymentDays := 6 }) =
     some true := by decide
+example : (gateFor "APC-294").map (evaluate { corporation := true, residentInCanada := true, nonArmLengthNonresidentInYear := true, filed := true, calendarDeadlineKnown := true, filingDays := 182, sixMonthDeadlineDays := 182 }) =
+    some true := by decide
+example : (gateFor "APC-294").map (evaluate { corporation := true, residentInCanada := true, nonArmLengthNonresidentInYear := true, filed := true, calendarDeadlineKnown := true, filingDays := 183, sixMonthDeadlineDays := 182 }) =
+    some false := by decide
+example : (gateFor "APC-294").map (evaluate { corporation := true, residentInCanada := true, nonArmLengthNonresidentInYear := true, filed := true, filingDays := 181, sixMonthDeadlineDays := 182 }) =
+    some false := by decide
+example : (gateFor "APC-294").map (evaluate { corporation := true, businessInCanada := true, nonArmLengthNonresidentInYear := true, calendarDeadlineKnown := true, sixMonthDeadlineDays := 182 }) =
+    some false := by decide
+example : (gateFor "APC-294").map (evaluate { corporation := true, commercialActivityInCanada := true, nonArmLengthNonresidentInYear := true, filed := true, calendarDeadlineKnown := true, filingDays := 182, sixMonthDeadlineDays := 184 }) =
+    some true := by decide
+example : (gateFor "APC-294").map (evaluate { corporation := true, residentInCanada := true, filed := true, calendarDeadlineKnown := true, filingDays := 182, sixMonthDeadlineDays := 184 }) =
+    some false := by decide
 
 end CaLaw.Lifts.EtaAdminPrivilegeConfidentiality
