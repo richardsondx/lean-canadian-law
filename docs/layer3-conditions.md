@@ -1,8 +1,14 @@
 # Layer 3 condition coverage
 
-The local registry has 212 done blocks. Of these, 85 already had a lift
-stage before this batch. The new modules cover every conditional rule ID
-in the other 127 blocks. The overlay records predicate coverage. See the
+The accepted registry has 217 blocks. Main had 85 lift stages when this
+draft incorporated Mail property. The draft adds 128 stages for a total
+of 213. Four blocks remain outside this draft: Criminal interest, Property
+instruments, Property sentencing gates and Trafficking in stolen property.
+
+The table covers the 127 generated evaluator modules in this draft. Five of
+these blocks already have a lift stage on main. Six other blocks use existing
+typed predicates or gates, bringing the number of added stages to 128.
+The overlay records predicate coverage. See the
 [historical comparison](lift-history.md) for the two observed snapshots,
 [rebate calculations](rebate-calculations.md) for external inputs and
 [shareholder substitutions](../verifications/ita-capital-gains-definitions/section-55-3-4.md)
