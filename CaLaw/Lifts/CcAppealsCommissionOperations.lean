@@ -63,5 +63,51 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-696.82-2").map (evaluate { protectsConfidentialInformation := true, unlikelyToInterfereWithDirectedOrReferredProceedings := true }) =
+    some true := by decide
+example : (gateFor "CC-696.82-2").map (evaluate { protectsConfidentialInformation := true }) =
+    some false := by decide
+example : (gateFor "CC-696.83-2").map (evaluate { covers69683a := true, covers69683b := true, covers69683c := true, covers69683d := true, covers69683e := true }) =
+    some true := by decide
+example : (gateFor "CC-696.83-2").map (evaluate { covers69683a := true, covers69683b := true, covers69683c := true, covers69683d := true }) =
+    some false := by decide
+example : (gateFor "CC-696.84-1-a").map (evaluate { withinCommissionMandate := true }) =
+    some true := by decide
+example : (gateFor "CC-696.84-1-a").map (evaluate { applicantInNeed := true }) =
+    some false := by decide
+example : (gateFor "CC-696.84-1-a.1").map (evaluate { withinCommissionMandate := true }) =
+    some true := by decide
+example : (gateFor "CC-696.84-1-a.1").map (evaluate { applicantInNeed := true }) =
+    some false := by decide
+example : (gateFor "CC-696.84-1-b").map (evaluate { withinCommissionMandate := true }) =
+    some true := by decide
+example : (gateFor "CC-696.84-1-b").map (evaluate { applicantInNeed := true }) =
+    some false := by decide
+example : (gateFor "CC-696.84-1-c").map (evaluate { withinCommissionMandate := true, applicantInNeed := true }) =
+    some true := by decide
+example : (gateFor "CC-696.84-1-c").map (evaluate { withinCommissionMandate := true }) =
+    some false := by decide
+example : (gateFor "CC-696.84-1-c").map (evaluate { applicantInNeed := true }) =
+    some false := by decide
+example : (gateFor "CC-696.84-1-d").map (evaluate { withinCommissionMandate := true }) =
+    some true := by decide
+example : (gateFor "CC-696.84-1-d").map (evaluate { applicantInNeed := true }) =
+    some false := by decide
+example : (gateFor "CC-696.84-2-c").map (evaluate { applicantWithoutMeans := true }) =
+    some true := by decide
+example : (gateFor "CC-696.84-2-c").map (evaluate { applicantInNeed := true }) =
+    some false := by decide
+example : (gateFor "CC-696.84-2-d").map (evaluate { applicantWithoutMeans := true }) =
+    some true := by decide
+example : (gateFor "CC-696.84-2-d").map (evaluate { applicantInNeed := true }) =
+    some false := by decide
+example : (gateFor "CC-696.87-2").map (evaluate { ministerReceivedReport := true }) =
+    some true := by decide
+example : (gateFor "CC-696.87-2").map (evaluate { annualReportTabled := true }) =
+    some false := by decide
+example : (gateFor "CC-696.87-3").map (evaluate { annualReportTabled := true }) =
+    some true := by decide
+example : (gateFor "CC-696.87-3").map (evaluate { ministerReceivedReport := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcAppealsCommissionOperations
