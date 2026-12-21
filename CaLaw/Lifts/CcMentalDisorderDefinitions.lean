@@ -4,7 +4,7 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcMentalDisorderDefinitions
 
--- English paragraph scope for the additional AG reference. French scope reserved.
+-- Section 672.1(2) uses the English paragraph scope unless frenchReading is selected.
 
 structure CaseFacts where
   accused : Bool := false
@@ -23,6 +23,7 @@ structure CaseFacts where
   detainedThere : Bool := false
   differentOffences : Bool := false
   disposition : Bool := false
+  frenchReading : Bool := false
   hospitalHead : Bool := false
   imprisonmentSentence : Bool := false
   incidentalObservationOrExam : Bool := false
@@ -36,6 +37,7 @@ structure CaseFacts where
   provincialHealthMinisterDesignatedForPurpose : Bool := false
   ref6725sub3 : Bool := false
   ref6725sub5 : Bool := false
+  ref67286sub1 : Bool := false
   ref67286sub1b : Bool := false
   ref67286sub2 : Bool := false
   ref67286sub2p1 : Bool := false
@@ -64,7 +66,7 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g3 => c.provincialHealthMinisterDesignatedForPurpose && (c.assessmentOrder || c.disposition || c.placementDecision)
   | .g4 => (c.court || c.reviewBoard) && (c.makingDisposition || c.reviewingDisposition) && (c.accused || (c.hospitalHead && (c.detainedThere || c.requiredAttendanceThere) && (c.assessmentOrder || c.disposition)) || c.agDesignated6725sub3 || c.interestedDesignated6725sub4 || (c.court && c.makingDisposition && c.chargeProsecutor))
   | .g5 => (c.chargedAct || c.chargedOmission) && c.notResponsibleDueToMentalDisorder
-  | .g6 => (c.territory || (c.canadaInitiated && (c.canadaConducts || c.conductedForCanada))) && (c.ref6725sub3 || c.ref6725sub5 || c.ref67286sub2 || c.ref67286sub2p1 || c.ref67288sub2 || c.ref67289sub2 || c.ref67286sub1b)
+  | .g6 => (c.territory || (c.canadaInitiated && (c.canadaConducts || c.conductedForCanada))) && (c.ref6725sub3 || c.ref6725sub5 || c.ref67286sub2 || c.ref67286sub2p1 || c.ref67288sub2 || c.ref67289sub2 || c.ref67286sub1b || (c.frenchReading && c.ref67286sub1))
 
 def gateFor : String → Option Gate
   | "CC-672.1-ASSESSMENT" => some .g0
@@ -80,5 +82,39 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-672.1-ASSESSMENT").map (evaluate { order672121 := true, agDesignatedQualified := true, incidentalObservationOrExam := true, relatedToAssessment := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-ASSESSMENT").map (evaluate { order672121 := true, agDesignatedQualified := true, incidentalObservationOrExam := true }) =
+    some false := by decide
+example : (gateFor "CC-672.1-DUAL-STATUS").map (evaluate { imprisonmentSentence := true, custody67254c := true, differentOffences := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-DUAL-STATUS").map (evaluate { imprisonmentSentence := true, custody67254c := true }) =
+    some false := by decide
+example : (gateFor "CC-672.1-HIGH-RISK").map (evaluate { courtFinding67264 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-HIGH-RISK").map (evaluate { court := true }) =
+    some false := by decide
+example : (gateFor "CC-672.1-HOSPITAL").map (evaluate { provincialHealthMinisterDesignatedForPurpose := true, placementDecision := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-HOSPITAL").map (evaluate { placementDecision := true }) =
+    some false := by decide
+example : (gateFor "CC-672.1-PARTY").map (evaluate { reviewBoard := true, reviewingDisposition := true, accused := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-PARTY").map (evaluate { reviewBoard := true, reviewingDisposition := true, chargeProsecutor := true }) =
+    some false := by decide
+example : (gateFor "CC-672.1-PARTY").map (evaluate { court := true, makingDisposition := true, chargeProsecutor := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-NCR-VERDICT").map (evaluate { chargedOmission := true, notResponsibleDueToMentalDisorder := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-NCR-VERDICT").map (evaluate { chargedOmission := true }) =
+    some false := by decide
+example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { territory := true, ref67286sub1b := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { territory := true, ref67286sub1 := true }) =
+    some false := by decide
+example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { territory := true, ref67286sub1 := true, frenchReading := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { canadaInitiated := true, ref67286sub1 := true, frenchReading := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcMentalDisorderDefinitions

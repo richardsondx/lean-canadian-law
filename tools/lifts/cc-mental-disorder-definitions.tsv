@@ -1,8 +1,25 @@
-# English paragraph scope for the additional AG reference. French scope reserved.
+# Section 672.1(2) uses the English paragraph scope unless frenchReading is selected.
 CC-672.1-ASSESSMENT	(c.order67211 || c.order672121) && (c.medicalPractitioner || c.agDesignatedQualified) && (c.underlyingAssessment || (c.incidentalObservationOrExam && c.relatedToAssessment))
 CC-672.1-DUAL-STATUS	c.imprisonmentSentence && c.custody67254c && c.differentOffences
 CC-672.1-HIGH-RISK	c.courtFinding67264
 CC-672.1-HOSPITAL	c.provincialHealthMinisterDesignatedForPurpose && (c.assessmentOrder || c.disposition || c.placementDecision)
 CC-672.1-PARTY	(c.court || c.reviewBoard) && (c.makingDisposition || c.reviewingDisposition) && (c.accused || (c.hospitalHead && (c.detainedThere || c.requiredAttendanceThere) && (c.assessmentOrder || c.disposition)) || c.agDesignated6725sub3 || c.interestedDesignated6725sub4 || (c.court && c.makingDisposition && c.chargeProsecutor))
 CC-672.1-NCR-VERDICT	(c.chargedAct || c.chargedOmission) && c.notResponsibleDueToMentalDisorder
-CC-672.1-AG-REFERENCE	(c.territory || (c.canadaInitiated && (c.canadaConducts || c.conductedForCanada))) && (c.ref6725sub3 || c.ref6725sub5 || c.ref67286sub2 || c.ref67286sub2p1 || c.ref67288sub2 || c.ref67289sub2 || c.ref67286sub1b)
+CC-672.1-AG-REFERENCE	(c.territory || (c.canadaInitiated && (c.canadaConducts || c.conductedForCanada))) && (c.ref6725sub3 || c.ref6725sub5 || c.ref67286sub2 || c.ref67286sub2p1 || c.ref67288sub2 || c.ref67289sub2 || c.ref67286sub1b || (c.frenchReading && c.ref67286sub1))
+#test	CC-672.1-ASSESSMENT	true	order672121=true,agDesignatedQualified=true,incidentalObservationOrExam=true,relatedToAssessment=true
+#test	CC-672.1-ASSESSMENT	false	order672121=true,agDesignatedQualified=true,incidentalObservationOrExam=true
+#test	CC-672.1-DUAL-STATUS	true	imprisonmentSentence=true,custody67254c=true,differentOffences=true
+#test	CC-672.1-DUAL-STATUS	false	imprisonmentSentence=true,custody67254c=true
+#test	CC-672.1-HIGH-RISK	true	courtFinding67264=true
+#test	CC-672.1-HIGH-RISK	false	court=true
+#test	CC-672.1-HOSPITAL	true	provincialHealthMinisterDesignatedForPurpose=true,placementDecision=true
+#test	CC-672.1-HOSPITAL	false	placementDecision=true
+#test	CC-672.1-PARTY	true	reviewBoard=true,reviewingDisposition=true,accused=true
+#test	CC-672.1-PARTY	false	reviewBoard=true,reviewingDisposition=true,chargeProsecutor=true
+#test	CC-672.1-PARTY	true	court=true,makingDisposition=true,chargeProsecutor=true
+#test	CC-672.1-NCR-VERDICT	true	chargedOmission=true,notResponsibleDueToMentalDisorder=true
+#test	CC-672.1-NCR-VERDICT	false	chargedOmission=true
+#test	CC-672.1-AG-REFERENCE	true	territory=true,ref67286sub1b=true
+#test	CC-672.1-AG-REFERENCE	false	territory=true,ref67286sub1=true
+#test	CC-672.1-AG-REFERENCE	true	territory=true,ref67286sub1=true,frenchReading=true
+#test	CC-672.1-AG-REFERENCE	false	canadaInitiated=true,ref67286sub1=true,frenchReading=true
