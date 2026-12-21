@@ -1,3 +1,4 @@
+# Section 707 timing is supplied at application for continuous detention. An unknown elapsed duration withholds a match.
 APB-704-1	c.recognizanceToGiveEvidence && c.writtenInformation && c.underOath && (c.justiceSatisfiedWillAbscond || c.justiceSatisfiedAbsconded)
 APB-704-3	c.arrest704 && c.requestsInformationCopy
 APB-705-1	c.evidenceSubpoena && (c.failedAttendance || c.failedToRemain) && c.partXXIIServiceEstablished && c.likelyMaterialEvidenceEstablished
@@ -6,7 +7,7 @@ APB-705.1-1	c.peaceOfficerArrest && (c.warrant705sub1 || c.warrant705sub2) && c.
 APB-705.1-6	c.failedToSign || c.refusedToSign
 APB-706	(c.beforeCourt || c.beforeJudge || c.beforeProvincialJudge || c.beforeJustice) && (c.warrant698sub2 || c.warrant704 || c.warrant705)
 APB-707-1	c.codeDetention && c.soleWitnessPurpose
-APB-707-2	c.detainedWitness && c.appliesToSuperiorCriminalJudge && c.durationKnown && decide (c.elapsedDays < 30)
+APB-707-2	c.codeDetention && c.soleWitnessPurpose && c.appliesToSuperiorCriminalJudge && c.judgeInProvinceOfDetention && c.durationKnown && decide (c.elapsedDays < 30)
 APB-708-1	c.legalDutyToAttendOrRemainAsWitness && (c.failedAttendance || c.failedToRemain)
 APB-708-2	c.contemptFinding708
 #test	APB-704-1	true	recognizanceToGiveEvidence=true,writtenInformation=true,underOath=true,justiceSatisfiedWillAbscond=true
@@ -26,10 +27,12 @@ APB-708-2	c.contemptFinding708
 #test	APB-706	false	beforeProvincialJudge=true
 #test	APB-707-1	true	codeDetention=true,soleWitnessPurpose=true
 #test	APB-707-1	false	codeDetention=true
-#test	APB-707-2	true	detainedWitness=true,appliesToSuperiorCriminalJudge=true,durationKnown=true,elapsedDays=29
-#test	APB-707-2	false	detainedWitness=true,appliesToSuperiorCriminalJudge=true,durationKnown=true,elapsedDays=30
-#test	APB-707-2	false	detainedWitness=true,appliesToSuperiorCriminalJudge=true
+#test	APB-707-2	true	codeDetention=true,soleWitnessPurpose=true,appliesToSuperiorCriminalJudge=true,judgeInProvinceOfDetention=true,durationKnown=true,elapsedDays=29
+#test	APB-707-2	false	codeDetention=true,soleWitnessPurpose=true,appliesToSuperiorCriminalJudge=true,judgeInProvinceOfDetention=true,durationKnown=true,elapsedDays=30
+#test	APB-707-2	false	codeDetention=true,soleWitnessPurpose=true,appliesToSuperiorCriminalJudge=true,judgeInProvinceOfDetention=true
 #test	APB-708-1	true	legalDutyToAttendOrRemainAsWitness=true,failedToRemain=true
 #test	APB-708-1	false	failedToRemain=true
 #test	APB-708-2	true	contemptFinding708=true
 #test	APB-708-2	false	legalDutyToAttendOrRemainAsWitness=true,failedToRemain=true
+#test	APB-707-2	false	codeDetention=true,appliesToSuperiorCriminalJudge=true,judgeInProvinceOfDetention=true,durationKnown=true,elapsedDays=29
+#test	APB-707-2	false	codeDetention=true,soleWitnessPurpose=true,appliesToSuperiorCriminalJudge=true,durationKnown=true,elapsedDays=29

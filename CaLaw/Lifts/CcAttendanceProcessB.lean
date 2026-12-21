@@ -4,6 +4,7 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcAttendanceProcessB
 
+-- Section 707 timing is supplied at application for continuous detention. An unknown elapsed duration withholds a match.
 
 structure CaseFacts where
   appliesToSuperiorCriminalJudge : Bool := false
@@ -14,7 +15,6 @@ structure CaseFacts where
   beforeProvincialJudge : Bool := false
   codeDetention : Bool := false
   contemptFinding708 : Bool := false
-  detainedWitness : Bool := false
   durationKnown : Bool := false
   elapsedDays : Nat := 0
   endorsed705sub4 : Bool := false
@@ -23,6 +23,7 @@ structure CaseFacts where
   failedToRemain : Bool := false
   failedToSign : Bool := false
   form10p1Undertaking : Bool := false
+  judgeInProvinceOfDetention : Bool := false
   justiceSatisfiedAbsconded : Bool := false
   justiceSatisfiedWillAbscond : Bool := false
   legalDutyToAttendOrRemainAsWitness : Bool := false
@@ -63,7 +64,7 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g5 => c.failedToSign || c.refusedToSign
   | .g6 => (c.beforeCourt || c.beforeJudge || c.beforeProvincialJudge || c.beforeJustice) && (c.warrant698sub2 || c.warrant704 || c.warrant705)
   | .g7 => c.codeDetention && c.soleWitnessPurpose
-  | .g8 => c.detainedWitness && c.appliesToSuperiorCriminalJudge && c.durationKnown && decide (c.elapsedDays < 30)
+  | .g8 => c.codeDetention && c.soleWitnessPurpose && c.appliesToSuperiorCriminalJudge && c.judgeInProvinceOfDetention && c.durationKnown && decide (c.elapsedDays < 30)
   | .g9 => c.legalDutyToAttendOrRemainAsWitness && (c.failedAttendance || c.failedToRemain)
   | .g10 => c.contemptFinding708
 
@@ -119,11 +120,11 @@ example : (gateFor "APB-707-1").map (evaluate { codeDetention := true, soleWitne
     some true := by decide
 example : (gateFor "APB-707-1").map (evaluate { codeDetention := true }) =
     some false := by decide
-example : (gateFor "APB-707-2").map (evaluate { detainedWitness := true, appliesToSuperiorCriminalJudge := true, durationKnown := true, elapsedDays := 29 }) =
+example : (gateFor "APB-707-2").map (evaluate { codeDetention := true, soleWitnessPurpose := true, appliesToSuperiorCriminalJudge := true, judgeInProvinceOfDetention := true, durationKnown := true, elapsedDays := 29 }) =
     some true := by decide
-example : (gateFor "APB-707-2").map (evaluate { detainedWitness := true, appliesToSuperiorCriminalJudge := true, durationKnown := true, elapsedDays := 30 }) =
+example : (gateFor "APB-707-2").map (evaluate { codeDetention := true, soleWitnessPurpose := true, appliesToSuperiorCriminalJudge := true, judgeInProvinceOfDetention := true, durationKnown := true, elapsedDays := 30 }) =
     some false := by decide
-example : (gateFor "APB-707-2").map (evaluate { detainedWitness := true, appliesToSuperiorCriminalJudge := true }) =
+example : (gateFor "APB-707-2").map (evaluate { codeDetention := true, soleWitnessPurpose := true, appliesToSuperiorCriminalJudge := true, judgeInProvinceOfDetention := true }) =
     some false := by decide
 example : (gateFor "APB-708-1").map (evaluate { legalDutyToAttendOrRemainAsWitness := true, failedToRemain := true }) =
     some true := by decide
@@ -132,6 +133,10 @@ example : (gateFor "APB-708-1").map (evaluate { failedToRemain := true }) =
 example : (gateFor "APB-708-2").map (evaluate { contemptFinding708 := true }) =
     some true := by decide
 example : (gateFor "APB-708-2").map (evaluate { legalDutyToAttendOrRemainAsWitness := true, failedToRemain := true }) =
+    some false := by decide
+example : (gateFor "APB-707-2").map (evaluate { codeDetention := true, appliesToSuperiorCriminalJudge := true, judgeInProvinceOfDetention := true, durationKnown := true, elapsedDays := 29 }) =
+    some false := by decide
+example : (gateFor "APB-707-2").map (evaluate { codeDetention := true, soleWitnessPurpose := true, appliesToSuperiorCriminalJudge := true, durationKnown := true, elapsedDays := 29 }) =
     some false := by decide
 
 end CaLaw.Lifts.CcAttendanceProcessB
