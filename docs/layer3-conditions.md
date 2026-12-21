@@ -6,8 +6,9 @@ of 213. Four blocks remain outside this draft: Criminal interest, Property
 instruments, Property sentencing gates and Trafficking in stolen property.
 
 The table covers the 127 generated evaluator modules in this draft. Five of
-these blocks already have a lift stage on main. Six other blocks use existing
-typed predicates or gates, bringing the number of added stages to 128.
+these blocks already have a lift stage on main. Six other blocks use typed
+predicates from the earlier Criminal Code snapshot work in this draft. That
+brings the number of added stages to 128.
 The overlay records predicate coverage. See the
 [historical comparison](lift-history.md) for the two observed snapshots,
 [rebate calculations](rebate-calculations.md) for external inputs and
