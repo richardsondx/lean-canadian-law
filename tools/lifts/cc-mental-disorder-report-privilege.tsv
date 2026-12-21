@@ -13,3 +13,23 @@ CC-672.21-3-d	c.protectedStatementEvidence && (c.femaleAccused && c.chargeFromOw
 CC-672.21-3-e	c.protectedStatementEvidence && ((c.automatismAtOffence || c.mentalDisorderAtOffence) && c.issue16sub1 && (c.accusedRaisesCapacity || c.prosecutorRaisesAfterVerdict))
 CC-672.21-3-f	c.protectedStatementEvidence && (c.accusedTestifies && c.materialConflict && c.challengeCredibility)
 CC-672.21-3-g	c.protectedStatementEvidence && (c.perjuryChargeForProceedingStatement && c.establishPerjury)
+#test	CC-672.2-3	true	reportFiledCourtSub2=true
+#test	CC-672.2-3	false	reportFiledBoardSub2=true
+#test	CC-672.2-4	true	reportFiledBoardSub2=true
+#test	CC-672.21-1	true	accusedStatement=true,duringAssessment=true,forAssessment=true,underSpecifiedDirection=true
+#test	CC-672.21-1	true	accusedStatement=true,duringTreatment=true,forTreatment=true,directedByDisposition=true,specifiedRecipient=true
+#test	CC-672.21-1	false	accusedStatement=true,duringTreatment=true,forTreatment=true,specifiedRecipient=true
+#test	CC-672.21-2	true	evidenceRefersToProtectedStatement=true,noConsent=true,jurisdictionCompelEvidence=true
+#test	CC-672.21-2	false	accusedProtectedStatement=true,jurisdictionCompelEvidence=true
+#test	CC-672.21-2	false	accusedProtectedStatement=true,noConsent=true
+#test	CC-672.21-3	false	protectedStatementEvidence=true
+#test	CC-672.21-3-c	true	protectedStatementEvidence=true,boardReferral67284=true
+#test	CC-672.21-3-c	true	protectedStatementEvidence=true,superiorCourtRevocation67284=true
+#test	CC-672.21-3-c	false	boardReferral67284=true
+#test	CC-672.21-3-e	true	protectedStatementEvidence=true,automatismAtOffence=true,issue16sub1=true,accusedRaisesCapacity=true
+#test	CC-672.21-3-e	true	protectedStatementEvidence=true,mentalDisorderAtOffence=true,issue16sub1=true,prosecutorRaisesAfterVerdict=true
+#test	CC-672.21-3-e	false	protectedStatementEvidence=true,mentalDisorderAtOffence=true,issue16sub1=true
+#test	CC-672.21-3-f	true	protectedStatementEvidence=true,accusedTestifies=true,materialConflict=true,challengeCredibility=true
+#test	CC-672.21-3-f	false	protectedStatementEvidence=true,accusedTestifies=true,challengeCredibility=true
+#test	CC-672.21-3-g	true	protectedStatementEvidence=true,perjuryChargeForProceedingStatement=true,establishPerjury=true
+#test	CC-672.21-3-g	false	protectedStatementEvidence=true,establishPerjury=true

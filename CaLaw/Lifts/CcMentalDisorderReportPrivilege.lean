@@ -96,5 +96,45 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-672.2-3").map (evaluate { reportFiledCourtSub2 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.2-3").map (evaluate { reportFiledBoardSub2 := true }) =
+    some false := by decide
+example : (gateFor "CC-672.2-4").map (evaluate { reportFiledBoardSub2 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-1").map (evaluate { accusedStatement := true, duringAssessment := true, forAssessment := true, underSpecifiedDirection := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-1").map (evaluate { accusedStatement := true, duringTreatment := true, forTreatment := true, directedByDisposition := true, specifiedRecipient := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-1").map (evaluate { accusedStatement := true, duringTreatment := true, forTreatment := true, specifiedRecipient := true }) =
+    some false := by decide
+example : (gateFor "CC-672.21-2").map (evaluate { evidenceRefersToProtectedStatement := true, noConsent := true, jurisdictionCompelEvidence := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-2").map (evaluate { accusedProtectedStatement := true, jurisdictionCompelEvidence := true }) =
+    some false := by decide
+example : (gateFor "CC-672.21-2").map (evaluate { accusedProtectedStatement := true, noConsent := true }) =
+    some false := by decide
+example : (gateFor "CC-672.21-3").map (evaluate { protectedStatementEvidence := true }) =
+    some false := by decide
+example : (gateFor "CC-672.21-3-c").map (evaluate { protectedStatementEvidence := true, boardReferral67284 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-3-c").map (evaluate { protectedStatementEvidence := true, superiorCourtRevocation67284 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-3-c").map (evaluate { boardReferral67284 := true }) =
+    some false := by decide
+example : (gateFor "CC-672.21-3-e").map (evaluate { protectedStatementEvidence := true, automatismAtOffence := true, issue16sub1 := true, accusedRaisesCapacity := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-3-e").map (evaluate { protectedStatementEvidence := true, mentalDisorderAtOffence := true, issue16sub1 := true, prosecutorRaisesAfterVerdict := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-3-e").map (evaluate { protectedStatementEvidence := true, mentalDisorderAtOffence := true, issue16sub1 := true }) =
+    some false := by decide
+example : (gateFor "CC-672.21-3-f").map (evaluate { protectedStatementEvidence := true, accusedTestifies := true, materialConflict := true, challengeCredibility := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-3-f").map (evaluate { protectedStatementEvidence := true, accusedTestifies := true, challengeCredibility := true }) =
+    some false := by decide
+example : (gateFor "CC-672.21-3-g").map (evaluate { protectedStatementEvidence := true, perjuryChargeForProceedingStatement := true, establishPerjury := true }) =
+    some true := by decide
+example : (gateFor "CC-672.21-3-g").map (evaluate { protectedStatementEvidence := true, establishPerjury := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcMentalDisorderReportPrivilege
