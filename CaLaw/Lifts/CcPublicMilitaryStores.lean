@@ -115,5 +115,49 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-417-1-a").map (evaluate { appliesDistinguishingMark := true, withoutLawfulAuthority := true }) =
+    some true := by decide
+example : (gateFor "CC-417-1-a").map (evaluate { appliesDistinguishingMark := true }) =
+    some false := by decide
+example : (gateFor "CC-417-1-b").map (evaluate { obliteratesMark := true, intentConcealCrownPropertyInPublicStores := true }) =
+    some true := by decide
+example : (gateFor "CC-417-1-b").map (evaluate { removesMark := true, withoutLawfulAuthority := true }) =
+    some false := by decide
+example : (gateFor "CC-417-2").map (evaluate { keepsStores := true, knowsDistinguishingMark := true, withoutLawfulAuthority := true }) =
+    some true := by decide
+example : (gateFor "CC-417-2").map (evaluate { keepsStores := true, withoutLawfulAuthority := true }) =
+    some false := by decide
+example : (gateFor "CC-418-1").map (evaluate { knowinglyDefective := true, deliveryToCrown := true }) =
+    some true := by decide
+example : (gateFor "CC-418-1").map (evaluate { knowinglyDefective := true, leaseToCrown := true }) =
+    some false := by decide
+example : (gateFor "CC-418-1").map (evaluate { fraud := true, leaseToCrown := true }) =
+    some true := by decide
+example : (gateFor "CC-418-2").map (evaluate { representative := true, organizationCommittedFraud418 := true, knowinglyParticipated := true }) =
+    some true := by decide
+example : (gateFor "CC-418-2").map (evaluate { representative := true, organizationCommittedFraud418 := true, reasonToSuspectFraud := true, failedToInformResponsibleGovernmentOrDepartment := true }) =
+    some true := by decide
+example : (gateFor "CC-418-2").map (evaluate { representative := true, organizationCommittedFraud418 := true, reasonToSuspectFraud := true }) =
+    some false := by decide
+example : (gateFor "CC-419-c").map (evaluate { possessesServiceIdentityCard := true, notIssuedToHolder := true, notBelongingToHolder := true, withoutLawfulAuthority := true }) =
+    some true := by decide
+example : (gateFor "CC-419-c").map (evaluate { possessesServiceIdentityCard := true, notIssuedToHolder := true, withoutLawfulAuthority := true }) =
+    some false := by decide
+example : (gateFor "CC-420-1").map (evaluate { detainsStores := true, fromAbsenteeWithoutLeave := true, accountableToCrown := true }) =
+    some true := by decide
+example : (gateFor "CC-420-1").map (evaluate { detainsStores := true, accountableToCrown := true }) =
+    some false := by decide
+example : (gateFor "CC-420-2").map (evaluate { establishesNoKnowledgeOfCrownInterest := true, establishesNoReasonToSuspectCrownInterest := true }) =
+    some true := by decide
+example : (gateFor "CC-420-2").map (evaluate { establishesNoKnowledgeOfCrownInterest := true }) =
+    some false := by decide
+example : (gateFor "CC-421-1").map (evaluate { proceeding417To420 := true, evidenceOfForcesDuties := true, noContraryEvidence := true }) =
+    some true := by decide
+example : (gateFor "CC-421-1").map (evaluate { proceeding417To420 := true, evidenceOfForcesDuties := true }) =
+    some false := by decide
+example : (gateFor "CC-421-2").map (evaluate { charged417sub2 := true, atOffenceOldMetalsDealer := true }) =
+    some true := by decide
+example : (gateFor "CC-421-2").map (evaluate { atOffenceOldMetalsDealer := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcPublicMilitaryStores

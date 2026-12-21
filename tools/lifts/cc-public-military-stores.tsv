@@ -12,3 +12,25 @@ CC-420-1	(c.buysStores || c.receivesStores || c.detainsStores) && (c.fromMember 
 CC-420-2	c.establishesNoKnowledgeOfCrownInterest && c.establishesNoReasonToSuspectCrownInterest
 CC-421-1	c.proceeding417To420 && c.evidenceOfForcesDuties && c.noContraryEvidence
 CC-421-2	c.charged417sub2 && (c.atOffenceCrownService || c.atOffenceCrownEmployment || c.atOffenceMarineStoresDealer || c.atOffenceOldMetalsDealer)
+#test	CC-417-1-a	true	appliesDistinguishingMark=true,withoutLawfulAuthority=true
+#test	CC-417-1-a	false	appliesDistinguishingMark=true
+#test	CC-417-1-b	true	obliteratesMark=true,intentConcealCrownPropertyInPublicStores=true
+#test	CC-417-1-b	false	removesMark=true,withoutLawfulAuthority=true
+#test	CC-417-2	true	keepsStores=true,knowsDistinguishingMark=true,withoutLawfulAuthority=true
+#test	CC-417-2	false	keepsStores=true,withoutLawfulAuthority=true
+#test	CC-418-1	true	knowinglyDefective=true,deliveryToCrown=true
+#test	CC-418-1	false	knowinglyDefective=true,leaseToCrown=true
+#test	CC-418-1	true	fraud=true,leaseToCrown=true
+#test	CC-418-2	true	representative=true,organizationCommittedFraud418=true,knowinglyParticipated=true
+#test	CC-418-2	true	representative=true,organizationCommittedFraud418=true,reasonToSuspectFraud=true,failedToInformResponsibleGovernmentOrDepartment=true
+#test	CC-418-2	false	representative=true,organizationCommittedFraud418=true,reasonToSuspectFraud=true
+#test	CC-419-c	true	possessesServiceIdentityCard=true,notIssuedToHolder=true,notBelongingToHolder=true,withoutLawfulAuthority=true
+#test	CC-419-c	false	possessesServiceIdentityCard=true,notIssuedToHolder=true,withoutLawfulAuthority=true
+#test	CC-420-1	true	detainsStores=true,fromAbsenteeWithoutLeave=true,accountableToCrown=true
+#test	CC-420-1	false	detainsStores=true,accountableToCrown=true
+#test	CC-420-2	true	establishesNoKnowledgeOfCrownInterest=true,establishesNoReasonToSuspectCrownInterest=true
+#test	CC-420-2	false	establishesNoKnowledgeOfCrownInterest=true
+#test	CC-421-1	true	proceeding417To420=true,evidenceOfForcesDuties=true,noContraryEvidence=true
+#test	CC-421-1	false	proceeding417To420=true,evidenceOfForcesDuties=true
+#test	CC-421-2	true	charged417sub2=true,atOffenceOldMetalsDealer=true
+#test	CC-421-2	false	atOffenceOldMetalsDealer=true
