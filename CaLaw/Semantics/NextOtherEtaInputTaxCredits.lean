@@ -4320,6 +4320,9 @@ def evaluate (x : CaseFacts) : Bool :=
 
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "the Act" = true ∧
+    x.defeats "169(4)" = false ∧
+    x.defeats "169(5)" = false ∧
+    x.defeats "223(2)" = false ∧
     x.candidate "For section 225.2, subsections 169(4) and (5) (ITC documentary evidence and Minister's waiver) and 223(2) (supplier disclosure on request, outside this block) apply to any amount included in description F of s. 225.2(2) as if that amount were an input tax credit." = true
 
 theorem correct (x : CaseFacts) :

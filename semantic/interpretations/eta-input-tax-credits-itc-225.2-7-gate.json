@@ -18,12 +18,15 @@
   ],
   "assumptions": [
     "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
-    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established."
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "clear2 excludes defeat by 169(4)",
+    "clear3 excludes defeat by 169(5)",
+    "clear4 excludes defeat by 223(2)"
   ],
   "readings": {
     "encoded_statement": "For section 225.2, subsections 169(4) and (5) (ITC documentary evidence and Minister's waiver) and 223(2) (supplier disclosure on request, outside this block) apply to any amount included in description F of s. 225.2(2) as if that amount were an input tax credit.",
-    "formal_gate": "actor & candidate",
-    "scope": "eta-input-tax-credits 225.2(7) (ITC-225.2-7). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & candidate."
+    "formal_gate": "actor & clear2 & clear3 & clear4 & candidate",
+    "scope": "eta-input-tax-credits 225.2(7) (ITC-225.2-7). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & clear2 & clear3 & clear4 & candidate."
   },
   "unresolved": [
     "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
