@@ -1,4 +1,4 @@
-# Section 672.1(2) uses the English paragraph scope unless frenchReading is selected.
+# Section 672.1(2) returns a language-scoped citation match. The wider French legal effect and lawful deputy are reserved.
 CC-672.1-ASSESSMENT	(c.order67211 || c.order672121) && (c.medicalPractitioner || c.agDesignatedQualified) && (c.underlyingAssessment || (c.incidentalObservationOrExam && c.relatedToAssessment))
 CC-672.1-DUAL-STATUS	c.imprisonmentSentence && c.custody67254c && c.differentOffences
 CC-672.1-HIGH-RISK	c.courtFinding67264
@@ -23,3 +23,6 @@ CC-672.1-AG-REFERENCE	(c.territory || (c.canadaInitiated && (c.canadaConducts ||
 #test	CC-672.1-AG-REFERENCE	false	territory=true,ref67286sub1=true
 #test	CC-672.1-AG-REFERENCE	true	territory=true,ref67286sub1=true,frenchReading=true
 #test	CC-672.1-AG-REFERENCE	false	canadaInitiated=true,ref67286sub1=true,frenchReading=true
+#test	CC-672.1-AG-REFERENCE	true	canadaInitiated=true,conductedForCanada=true,ref67286sub1=true,frenchReading=true
+#test	CC-672.1-AG-REFERENCE	false	ref67286sub1b=true
+#test	CC-672.1-AG-REFERENCE	true	territory=true,ref6725sub3=true

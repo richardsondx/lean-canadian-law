@@ -1,6 +1,7 @@
+# Sections 715.47 and 715.48 cover local appropriateness and public safety. Referral actions and effects are separate.
 CC-715-47-1	c.appropriateInCircumstances && c.noPublicSafetyRisk
 CC-715-48-1	c.appropriateInCircumstances && c.noPublicSafetyRisk
-CC-715-49-1	(c.programAuthorizedByAG || c.programAuthorizedByDelegate || c.programAuthorizedByProvincialDesignee) && c.appropriateConsideringNeedsVictimAndSociety && c.informed && c.fullyAndFreelyConsents && c.advisedOfCounselRightBeforeConsent && c.acceptsResponsibility && c.sufficientEvidencePerAGOrAgent && c.prosecutionNotBarred
+CC-715-49-1	(c.programAuthorizedByAG || c.programAuthorizedByDelegate || c.programAuthorizedByProvincialDesignee) && c.appropriateConsideringPersonNeedsAndVictimSocietyInterests && c.informed && c.fullyAndFreelyConsents && c.advisedOfCounselRightBeforeConsent && c.acceptsResponsibility && c.sufficientEvidencePerAGOrAgent && c.prosecutionNotBarred
 CC-715-51-1	c.acknowledgesResponsibility && c.statementRequiredForAlternativeMeasures
 CC-715-52-2	c.chargedSameOffence && c.totalComplianceOnBalance
 CC-715-52-3	c.chargedSameOffence && c.partialComplianceOnBalance && c.prosecutionUnfairGivenCircumstancesAndCompliance
@@ -8,8 +9,8 @@ CC-715-52-3	c.chargedSameOffence && c.partialComplianceOnBalance && c.prosecutio
 #test	CC-715-47-1	false	appropriateInCircumstances=true
 #test	CC-715-48-1	true	appropriateInCircumstances=true,noPublicSafetyRisk=true
 #test	CC-715-48-1	false	noPublicSafetyRisk=true
-#test	CC-715-49-1	true	programAuthorizedByProvincialDesignee=true,appropriateConsideringNeedsVictimAndSociety=true,informed=true,fullyAndFreelyConsents=true,advisedOfCounselRightBeforeConsent=true,acceptsResponsibility=true,sufficientEvidencePerAGOrAgent=true,prosecutionNotBarred=true
-#test	CC-715-49-1	false	programAuthorizedByProvincialDesignee=true,appropriateConsideringNeedsVictimAndSociety=true,informed=true,fullyAndFreelyConsents=true,acceptsResponsibility=true,sufficientEvidencePerAGOrAgent=true,prosecutionNotBarred=true
+#test	CC-715-49-1	true	programAuthorizedByProvincialDesignee=true,appropriateConsideringPersonNeedsAndVictimSocietyInterests=true,informed=true,fullyAndFreelyConsents=true,advisedOfCounselRightBeforeConsent=true,acceptsResponsibility=true,sufficientEvidencePerAGOrAgent=true,prosecutionNotBarred=true
+#test	CC-715-49-1	false	programAuthorizedByProvincialDesignee=true,appropriateConsideringPersonNeedsAndVictimSocietyInterests=true,informed=true,fullyAndFreelyConsents=true,acceptsResponsibility=true,sufficientEvidencePerAGOrAgent=true,prosecutionNotBarred=true
 #test	CC-715-51-1	true	acknowledgesResponsibility=true,statementRequiredForAlternativeMeasures=true
 #test	CC-715-51-1	false	acknowledgesResponsibility=true
 #test	CC-715-52-2	true	chargedSameOffence=true,totalComplianceOnBalance=true

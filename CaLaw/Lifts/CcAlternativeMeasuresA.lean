@@ -4,12 +4,13 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcAlternativeMeasuresA
 
+-- Sections 715.47 and 715.48 cover local appropriateness and public safety. Referral actions and effects are separate.
 
 structure CaseFacts where
   acceptsResponsibility : Bool := false
   acknowledgesResponsibility : Bool := false
   advisedOfCounselRightBeforeConsent : Bool := false
-  appropriateConsideringNeedsVictimAndSociety : Bool := false
+  appropriateConsideringPersonNeedsAndVictimSocietyInterests : Bool := false
   appropriateInCircumstances : Bool := false
   chargedSameOffence : Bool := false
   fullyAndFreelyConsents : Bool := false
@@ -36,7 +37,7 @@ inductive Gate where
 def evaluate (c : CaseFacts) : Gate → Bool
   | .g0 => c.appropriateInCircumstances && c.noPublicSafetyRisk
   | .g1 => c.appropriateInCircumstances && c.noPublicSafetyRisk
-  | .g2 => (c.programAuthorizedByAG || c.programAuthorizedByDelegate || c.programAuthorizedByProvincialDesignee) && c.appropriateConsideringNeedsVictimAndSociety && c.informed && c.fullyAndFreelyConsents && c.advisedOfCounselRightBeforeConsent && c.acceptsResponsibility && c.sufficientEvidencePerAGOrAgent && c.prosecutionNotBarred
+  | .g2 => (c.programAuthorizedByAG || c.programAuthorizedByDelegate || c.programAuthorizedByProvincialDesignee) && c.appropriateConsideringPersonNeedsAndVictimSocietyInterests && c.informed && c.fullyAndFreelyConsents && c.advisedOfCounselRightBeforeConsent && c.acceptsResponsibility && c.sufficientEvidencePerAGOrAgent && c.prosecutionNotBarred
   | .g3 => c.acknowledgesResponsibility && c.statementRequiredForAlternativeMeasures
   | .g4 => c.chargedSameOffence && c.totalComplianceOnBalance
   | .g5 => c.chargedSameOffence && c.partialComplianceOnBalance && c.prosecutionUnfairGivenCircumstancesAndCompliance
@@ -62,9 +63,9 @@ example : (gateFor "CC-715-48-1").map (evaluate { appropriateInCircumstances := 
     some true := by decide
 example : (gateFor "CC-715-48-1").map (evaluate { noPublicSafetyRisk := true }) =
     some false := by decide
-example : (gateFor "CC-715-49-1").map (evaluate { programAuthorizedByProvincialDesignee := true, appropriateConsideringNeedsVictimAndSociety := true, informed := true, fullyAndFreelyConsents := true, advisedOfCounselRightBeforeConsent := true, acceptsResponsibility := true, sufficientEvidencePerAGOrAgent := true, prosecutionNotBarred := true }) =
+example : (gateFor "CC-715-49-1").map (evaluate { programAuthorizedByProvincialDesignee := true, appropriateConsideringPersonNeedsAndVictimSocietyInterests := true, informed := true, fullyAndFreelyConsents := true, advisedOfCounselRightBeforeConsent := true, acceptsResponsibility := true, sufficientEvidencePerAGOrAgent := true, prosecutionNotBarred := true }) =
     some true := by decide
-example : (gateFor "CC-715-49-1").map (evaluate { programAuthorizedByProvincialDesignee := true, appropriateConsideringNeedsVictimAndSociety := true, informed := true, fullyAndFreelyConsents := true, acceptsResponsibility := true, sufficientEvidencePerAGOrAgent := true, prosecutionNotBarred := true }) =
+example : (gateFor "CC-715-49-1").map (evaluate { programAuthorizedByProvincialDesignee := true, appropriateConsideringPersonNeedsAndVictimSocietyInterests := true, informed := true, fullyAndFreelyConsents := true, acceptsResponsibility := true, sufficientEvidencePerAGOrAgent := true, prosecutionNotBarred := true }) =
     some false := by decide
 example : (gateFor "CC-715-51-1").map (evaluate { acknowledgesResponsibility := true, statementRequiredForAlternativeMeasures := true }) =
     some true := by decide

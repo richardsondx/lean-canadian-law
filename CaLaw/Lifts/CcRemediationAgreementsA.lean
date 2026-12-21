@@ -4,7 +4,8 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcRemediationAgreementsA
 
--- Local conditions only. Actor and conduct are supplied by the cited rule.
+-- Organization accusation means a qualifying allegation. The nexus findings include benefit, direction and association.
+-- Section 715.33(2) assumes a qualifying acknowledgement and proceedings against the organization. The approval exception stays in the rule edge.
 
 structure CaseFacts where
   attorneyGeneralConsent : Bool := false
@@ -15,7 +16,7 @@ structure CaseFacts where
   organizationStatement : Bool := false
   proceedingsSameActOrOmission : Bool := false
   prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury : Bool := false
-  prosecutorExcludesActualAndLikelySeriousHarmOrDeath : Bool := false
+  prosecutorExcludesActualAndLikelySeriousBodilyHarmOrDeath : Bool := false
   prosecutorExcludesCriminalOrganizationNexus : Bool := false
   prosecutorExcludesTerroristGroupNexus : Bool := false
   prosecutorFindsAppropriate : Bool := false
@@ -30,7 +31,7 @@ inductive Gate where
   | g3 -- CC-715.33-2
 
 def evaluate (c : CaseFacts) : Gate → Bool
-  | .g0 => c.organizationAccused && c.prosecutorSeesReasonableProspect && c.prosecutorExcludesActualAndLikelySeriousHarmOrDeath && c.prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury && c.prosecutorExcludesCriminalOrganizationNexus && c.prosecutorExcludesTerroristGroupNexus && c.prosecutorFindsPublicInterest && c.prosecutorFindsAppropriate && c.attorneyGeneralConsent
+  | .g0 => c.organizationAccused && c.prosecutorSeesReasonableProspect && c.prosecutorExcludesActualAndLikelySeriousBodilyHarmOrDeath && c.prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury && c.prosecutorExcludesCriminalOrganizationNexus && c.prosecutorExcludesTerroristGroupNexus && c.prosecutorFindsPublicInterest && c.prosecutorFindsAppropriate && c.attorneyGeneralConsent
   | .g1 => c.organizationAccused && (c.foreignOfficialsActSectionThree || c.foreignOfficialsActSectionFour)
   | .g2 => c.prosecutorWantsNegotiations
   | .g3 => c.organizationStatement && c.duringNegotiations && c.proceedingsSameActOrOmission
@@ -46,9 +47,9 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
-example : (gateFor "CC-715.32-1").map (evaluate { organizationAccused := true, prosecutorSeesReasonableProspect := true, prosecutorExcludesActualAndLikelySeriousHarmOrDeath := true, prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury := true, prosecutorExcludesCriminalOrganizationNexus := true, prosecutorExcludesTerroristGroupNexus := true, prosecutorFindsPublicInterest := true, prosecutorFindsAppropriate := true, attorneyGeneralConsent := true }) =
+example : (gateFor "CC-715.32-1").map (evaluate { organizationAccused := true, prosecutorSeesReasonableProspect := true, prosecutorExcludesActualAndLikelySeriousBodilyHarmOrDeath := true, prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury := true, prosecutorExcludesCriminalOrganizationNexus := true, prosecutorExcludesTerroristGroupNexus := true, prosecutorFindsPublicInterest := true, prosecutorFindsAppropriate := true, attorneyGeneralConsent := true }) =
     some true := by decide
-example : (gateFor "CC-715.32-1").map (evaluate { organizationAccused := true, prosecutorSeesReasonableProspect := true, prosecutorExcludesActualAndLikelySeriousHarmOrDeath := true, prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury := true, prosecutorExcludesCriminalOrganizationNexus := true, prosecutorExcludesTerroristGroupNexus := true, prosecutorFindsPublicInterest := true, prosecutorFindsAppropriate := true }) =
+example : (gateFor "CC-715.32-1").map (evaluate { organizationAccused := true, prosecutorSeesReasonableProspect := true, prosecutorExcludesActualAndLikelySeriousBodilyHarmOrDeath := true, prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury := true, prosecutorExcludesCriminalOrganizationNexus := true, prosecutorExcludesTerroristGroupNexus := true, prosecutorFindsPublicInterest := true, prosecutorFindsAppropriate := true }) =
     some false := by decide
 example : (gateFor "CC-715.32-3").map (evaluate { organizationAccused := true, foreignOfficialsActSectionThree := true }) =
     some true := by decide

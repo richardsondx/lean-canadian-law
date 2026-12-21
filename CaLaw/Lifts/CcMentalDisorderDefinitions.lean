@@ -4,7 +4,7 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcMentalDisorderDefinitions
 
--- Section 672.1(2) uses the English paragraph scope unless frenchReading is selected.
+-- Section 672.1(2) returns a language-scoped citation match. The wider French legal effect and lawful deputy are reserved.
 
 structure CaseFacts where
   accused : Bool := false
@@ -116,5 +116,11 @@ example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { territory := true, r
     some true := by decide
 example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { canadaInitiated := true, ref67286sub1 := true, frenchReading := true }) =
     some false := by decide
+example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { canadaInitiated := true, conductedForCanada := true, ref67286sub1 := true, frenchReading := true }) =
+    some true := by decide
+example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { ref67286sub1b := true }) =
+    some false := by decide
+example : (gateFor "CC-672.1-AG-REFERENCE").map (evaluate { territory := true, ref6725sub3 := true }) =
+    some true := by decide
 
 end CaLaw.Lifts.CcMentalDisorderDefinitions

@@ -79,6 +79,12 @@ included coverage comparisons, targeted rereading and boundary cases.
 They did not independently adjudicate every source reading or verify
 French equivalence. These local stages carry no contribution credit.
 
+## Independent review of three Criminal Code blocks
+
+A separate OpenAI Codex GPT-6 reader checked all 17 lifted rules in the remediation-agreement opening, alternative measures A and mental-disorder definitions blocks against both official languages at revision `855cdfc65207a6906c414e09a77d7f93267c5356`. The drafting and reader sessions used the same model family.
+
+The alternate-measures appropriateness finding now names the alleged person's needs and the victim's and society's interests. The remediation-agreement fields identify serious bodily harm and clarify the scope of the allegation, nexus and statement inputs. The section 672.1(2) referral gate distinguishes the English paragraph from the broader French subsection and requires an applicable territorial or federal-prosecution basis. The legal effect of the wider French reference and lawful-deputy wording remains reserved. The drafting session ran the revised kernel examples for all three modules.
+
 ## Reproduction
 
 1. Edit the corresponding file under tools/lifts. Each row contains a rule
