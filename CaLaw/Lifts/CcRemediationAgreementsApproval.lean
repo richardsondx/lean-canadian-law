@@ -72,5 +72,49 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-715-3-2-THIRD-PARTY").map (evaluate { outsideSectionTwoTwo := true, courtAuthorizes := true, victimRequests := true }) =
+    some true := by decide
+example : (gateFor "CC-715-3-2-THIRD-PARTY").map (evaluate { outsideSectionTwoTwo := true, courtAuthorizes := true, prosecutorFindsAppropriate := true }) =
+    some true := by decide
+example : (gateFor "CC-715-3-2-THIRD-PARTY").map (evaluate { outsideSectionTwoTwo := true, victimRequests := true }) =
+    some false := by decide
+example : (gateFor "CC-715-34-2").map (evaluate { courtApproved := true, resultedFromAgreement := true, relatesToActOrOmission := true }) =
+    some true := by decide
+example : (gateFor "CC-715-34-2").map (evaluate { resultedFromAgreement := true, relatesToActOrOmission := true }) =
+    some false := by decide
+example : (gateFor "CC-715-36-1").map (evaluate { organizationAcceptedOffer := true, compliedWithNotice := true }) =
+    some true := by decide
+example : (gateFor "CC-715-36-1").map (evaluate { organizationAcceptedOffer := true }) =
+    some false := by decide
+example : (gateFor "CC-715-36-3").map (evaluate { prosecutorElectsNoNotice := true, approvalApplication := true }) =
+    some true := by decide
+example : (gateFor "CC-715-36-3").map (evaluate { prosecutorElectsNoNotice := true }) =
+    some false := by decide
+example : (gateFor "CC-715-37-1").map (evaluate { prosecutorAgrees := true, organizationAgrees := true }) =
+    some true := by decide
+example : (gateFor "CC-715-37-1").map (evaluate { prosecutorAgrees := true }) =
+    some false := by decide
+example : (gateFor "CC-715-37-5").map (evaluate { penaltyUnder71534F := true }) =
+    some true := by decide
+example : (gateFor "CC-715-37-5").map (evaluate { penaltyUnder71534F := true, alternativeRateSelected := true, prosecutorDeemsRateAppropriate := true }) =
+    some true := by decide
+example : (gateFor "CC-715-37-5").map (evaluate { penaltyUnder71534F := true, alternativeRateSelected := true }) =
+    some false := by decide
+example : (gateFor "CC-715-37-6").map (evaluate { organizationCharged := true, coveredOffence := true, publicInterest := true, fairTerms := true, reasonableTerms := true, proportionateToGravity := true }) =
+    some true := by decide
+example : (gateFor "CC-715-37-6").map (evaluate { organizationCharged := true, coveredOffence := true, publicInterest := true, fairTerms := true, reasonableTerms := true }) =
+    some false := by decide
+example : (gateFor "CC-715-37-7").map (evaluate { courtApproved := true }) =
+    some true := by decide
+example : (gateFor "CC-715-37-7").map (evaluate { prosecutorAgrees := true }) =
+    some false := by decide
+example : (gateFor "CC-715-37-8").map (evaluate { agreementInForce := true }) =
+    some true := by decide
+example : (gateFor "CC-715-37-8").map (evaluate { courtApproved := true }) =
+    some false := by decide
+example : (gateFor "CC-715-37-9").map (evaluate { agreementInForce := true }) =
+    some true := by decide
+example : (gateFor "CC-715-37-9").map (evaluate { courtApproved := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcRemediationAgreementsApproval
