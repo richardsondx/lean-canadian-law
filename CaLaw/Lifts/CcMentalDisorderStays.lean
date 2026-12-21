@@ -136,5 +136,9 @@ example : (gateFor "CC-672.852-2").map (evaluate { appealAgainstStayAllowedSub1 
     some true := by decide
 example : (gateFor "CC-672.852-2").map (evaluate { appealAgainstStay672851sub7 := true, appealCourtUnreasonable := true }) =
     some false := by decide
+example : (gateFor "CC-672.851-1").map (evaluate { foundUnfit := true, boardHearing67281 := true, boardRelevantInformation := true, boardStillUnfit := true, boardFitnessEverUnlikely := true, boardNoSignificantPublicThreat := true }) =
+    some true := by decide
+example : (gateFor "CC-672.852-1").map (evaluate { appealCourtEvidenceInsufficient := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcMentalDisorderStays
