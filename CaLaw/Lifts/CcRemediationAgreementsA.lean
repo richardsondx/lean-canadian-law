@@ -46,5 +46,23 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-715.32-1").map (evaluate { organizationAccused := true, prosecutorSeesReasonableProspect := true, prosecutorExcludesActualAndLikelySeriousHarmOrDeath := true, prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury := true, prosecutorExcludesCriminalOrganizationNexus := true, prosecutorExcludesTerroristGroupNexus := true, prosecutorFindsPublicInterest := true, prosecutorFindsAppropriate := true, attorneyGeneralConsent := true }) =
+    some true := by decide
+example : (gateFor "CC-715.32-1").map (evaluate { organizationAccused := true, prosecutorSeesReasonableProspect := true, prosecutorExcludesActualAndLikelySeriousHarmOrDeath := true, prosecutorExcludesActualAndLikelyDefenceOrSecurityInjury := true, prosecutorExcludesCriminalOrganizationNexus := true, prosecutorExcludesTerroristGroupNexus := true, prosecutorFindsPublicInterest := true, prosecutorFindsAppropriate := true }) =
+    some false := by decide
+example : (gateFor "CC-715.32-3").map (evaluate { organizationAccused := true, foreignOfficialsActSectionThree := true }) =
+    some true := by decide
+example : (gateFor "CC-715.32-3").map (evaluate { organizationAccused := true, foreignOfficialsActSectionFour := true }) =
+    some true := by decide
+example : (gateFor "CC-715.32-3").map (evaluate { organizationAccused := true }) =
+    some false := by decide
+example : (gateFor "CC-715.33-1").map (evaluate { prosecutorWantsNegotiations := true }) =
+    some true := by decide
+example : (gateFor "CC-715.33-1").map (evaluate { organizationAccused := true }) =
+    some false := by decide
+example : (gateFor "CC-715.33-2").map (evaluate { organizationStatement := true, duringNegotiations := true, proceedingsSameActOrOmission := true }) =
+    some true := by decide
+example : (gateFor "CC-715.33-2").map (evaluate { organizationStatement := true, duringNegotiations := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcRemediationAgreementsA
