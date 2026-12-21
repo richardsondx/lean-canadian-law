@@ -1,10 +1,11 @@
-# The surcharge gate covers the default and discretionary rate branches without computing the amount.
+# The surcharge gate tests the discretionary percentage in the accepted conditional field.
+# Section 715.36(3) uses the English election trigger. The French notice-failure reading remains open.
 CC-715-3-2-THIRD-PARTY	c.outsideSectionTwoTwo && c.courtAuthorizes && (c.victimRequests || c.prosecutorFindsAppropriate)
 CC-715-34-2	c.courtApproved && c.resultedFromAgreement && c.relatesToActOrOmission
 CC-715-36-1	c.organizationAcceptedOffer && c.compliedWithNotice
 CC-715-36-3	c.prosecutorElectsNoNotice && c.approvalApplication
 CC-715-37-1	c.prosecutorAgrees && c.organizationAgrees
-CC-715-37-5	c.penaltyUnder71534F && (!c.alternativeRateSelected || c.prosecutorDeemsRateAppropriate)
+CC-715-37-5	c.penaltyUnder71534F && c.alternativeRateSelected && c.prosecutorDeemsRateAppropriate
 CC-715-37-6	c.organizationCharged && c.coveredOffence && c.publicInterest && c.fairTerms && c.reasonableTerms && c.proportionateToGravity
 CC-715-37-7	c.courtApproved
 CC-715-37-8	c.agreementInForce
@@ -20,7 +21,7 @@ CC-715-37-9	c.agreementInForce
 #test	CC-715-36-3	false	prosecutorElectsNoNotice=true
 #test	CC-715-37-1	true	prosecutorAgrees=true,organizationAgrees=true
 #test	CC-715-37-1	false	prosecutorAgrees=true
-#test	CC-715-37-5	true	penaltyUnder71534F=true
+#test	CC-715-37-5	false	penaltyUnder71534F=true
 #test	CC-715-37-5	true	penaltyUnder71534F=true,alternativeRateSelected=true,prosecutorDeemsRateAppropriate=true
 #test	CC-715-37-5	false	penaltyUnder71534F=true,alternativeRateSelected=true
 #test	CC-715-37-6	true	organizationCharged=true,coveredOffence=true,publicInterest=true,fairTerms=true,reasonableTerms=true,proportionateToGravity=true

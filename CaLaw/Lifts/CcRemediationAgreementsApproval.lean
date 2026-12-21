@@ -4,7 +4,8 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcRemediationAgreementsApproval
 
--- The surcharge gate covers the default and discretionary rate branches without computing the amount.
+-- The surcharge gate tests the discretionary percentage in the accepted conditional field.
+-- Section 715.36(3) uses the English election trigger. The French notice-failure reading remains open.
 
 structure CaseFacts where
   agreementInForce : Bool := false
@@ -49,7 +50,7 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g2 => c.organizationAcceptedOffer && c.compliedWithNotice
   | .g3 => c.prosecutorElectsNoNotice && c.approvalApplication
   | .g4 => c.prosecutorAgrees && c.organizationAgrees
-  | .g5 => c.penaltyUnder71534F && (!c.alternativeRateSelected || c.prosecutorDeemsRateAppropriate)
+  | .g5 => c.penaltyUnder71534F && c.alternativeRateSelected && c.prosecutorDeemsRateAppropriate
   | .g6 => c.organizationCharged && c.coveredOffence && c.publicInterest && c.fairTerms && c.reasonableTerms && c.proportionateToGravity
   | .g7 => c.courtApproved
   | .g8 => c.agreementInForce
@@ -95,7 +96,7 @@ example : (gateFor "CC-715-37-1").map (evaluate { prosecutorAgrees := true, orga
 example : (gateFor "CC-715-37-1").map (evaluate { prosecutorAgrees := true }) =
     some false := by decide
 example : (gateFor "CC-715-37-5").map (evaluate { penaltyUnder71534F := true }) =
-    some true := by decide
+    some false := by decide
 example : (gateFor "CC-715-37-5").map (evaluate { penaltyUnder71534F := true, alternativeRateSelected := true, prosecutorDeemsRateAppropriate := true }) =
     some true := by decide
 example : (gateFor "CC-715-37-5").map (evaluate { penaltyUnder71534F := true, alternativeRateSelected := true }) =

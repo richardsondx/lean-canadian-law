@@ -83,7 +83,13 @@ French equivalence. These local stages carry no contribution credit.
 
 A separate OpenAI Codex GPT-6 reader checked all 17 lifted rules in the remediation-agreement opening, alternative measures A and mental-disorder definitions blocks against both official languages at revision `855cdfc65207a6906c414e09a77d7f93267c5356`. The drafting and reader sessions used the same model family.
 
-The alternate-measures appropriateness finding now names the alleged person's needs and the victim's and society's interests. The remediation-agreement fields identify serious bodily harm and clarify the scope of the allegation, nexus and statement inputs. The section 672.1(2) referral gate distinguishes the English paragraph from the broader French subsection and requires an applicable territorial or federal-prosecution basis. The legal effect of the wider French reference and lawful-deputy wording remains reserved. The drafting session ran the revised kernel examples for all three modules.
+The alternative-measures appropriateness finding now names the alleged person's needs and the victim's and society's interests. The remediation-agreement fields identify serious bodily harm and clarify the scope of the allegation, nexus and statement inputs. The section 672.1(2) referral gate distinguishes the English paragraph from the broader French subsection and requires an applicable territorial or federal-prosecution basis. The legal effect of the wider French reference and lawful-deputy wording remains reserved. The drafting session ran the revised kernel examples for all three modules.
+
+### Remediation approval and Commission operations
+
+A separate same-family reader checked the 21 conditional records in these two blocks against the pinned English and French text. The surcharge gate now tests the discretionary rate. The reader found that the accepted rule for section 715.34(2) attaches court approval to the inadmissibility bar. The approval condition instead qualifies the exception for the specified statements. That source-record finding remains open. Section 715.36(3) uses the English election trigger. The French failure-to-inform wording remains open.
+
+The Commission operations gates match the accepted scope. The means conditions supplement the mandate and in-need requirements of the applicant-support provision. Receipt triggers the Minister's tabling duty. Each House has its own sitting-day window, and publication follows the required tabling. The predicates assume the operative version is supplied.
 
 ## Reproduction
 
