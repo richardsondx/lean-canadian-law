@@ -1,7 +1,7 @@
 # The surcharge gate tests the discretionary percentage in the accepted conditional field.
 # Section 715.36(3) uses the English election trigger. The French notice-failure reading remains open.
 CC-715-3-2-THIRD-PARTY	c.outsideSectionTwoTwo && c.courtAuthorizes && (c.victimRequests || c.prosecutorFindsAppropriate)
-CC-715-34-2	c.courtApproved && c.resultedFromAgreement && c.relatesToActOrOmission
+CC-715-34-2	c.agreementResponsibilityStatement && c.proceedingsAgainstOrganizationForSameConduct
 CC-715-36-1	c.organizationAcceptedOffer && c.compliedWithNotice
 CC-715-36-3	c.prosecutorElectsNoNotice && c.approvalApplication
 CC-715-37-1	c.prosecutorAgrees && c.organizationAgrees
@@ -13,8 +13,8 @@ CC-715-37-9	c.agreementInForce
 #test	CC-715-3-2-THIRD-PARTY	true	outsideSectionTwoTwo=true,courtAuthorizes=true,victimRequests=true
 #test	CC-715-3-2-THIRD-PARTY	true	outsideSectionTwoTwo=true,courtAuthorizes=true,prosecutorFindsAppropriate=true
 #test	CC-715-3-2-THIRD-PARTY	false	outsideSectionTwoTwo=true,victimRequests=true
-#test	CC-715-34-2	true	courtApproved=true,resultedFromAgreement=true,relatesToActOrOmission=true
-#test	CC-715-34-2	false	resultedFromAgreement=true,relatesToActOrOmission=true
+#test	CC-715-34-2	true	agreementResponsibilityStatement=true,proceedingsAgainstOrganizationForSameConduct=true
+#test	CC-715-34-2	false	courtApproved=true,agreementResponsibilityStatement=true
 #test	CC-715-36-1	true	organizationAcceptedOffer=true,compliedWithNotice=true
 #test	CC-715-36-1	false	organizationAcceptedOffer=true
 #test	CC-715-36-3	true	prosecutorElectsNoNotice=true,approvalApplication=true

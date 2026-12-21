@@ -528,17 +528,17 @@ end cc_715_34_1_p
 namespace cc_715_34_2
 
 structure Findings where
-  p1 : Bool -- The agreement is approved by the court
-  p2 : Bool -- The admission, confession or statement resulted from the agreement and relates to the act or omission
+  p1 : Bool -- The admission, confession or statement accepting responsibility was made by the organization as a result of the agreement
+  p2 : Bool -- The civil or criminal proceedings are against the organization and relate to the same act or omission
 
 def lookup (x : Findings) (label : String) : Bool :=
-  if label = "The agreement is approved by the court" then x.p1 else
-  if label = "The admission, confession or statement resulted from the agreement and relates to the act or omission" then x.p2 else
+  if label = "The admission, confession or statement accepting responsibility was made by the organization as a result of the agreement" then x.p1 else
+  if label = "The civil or criminal proceedings are against the organization and relate to the same act or omission" then x.p2 else
   false
 
 def evaluate (x : Findings) : Bool :=
   if CaLaw.Rules.CcRemediationAgreementsApproval.rule_cc_715_34_2.statement =
-      "An admission, confession or statement accepting responsibility made by the organization as a result of an agreement approved by the court is not admissible against it, except for the statement of facts and admission of responsibility specified in paragraphs (1)(a) and (b)." then
+      "An admission, confession or statement accepting responsibility that the organization makes as a result of the agreement is inadmissible against it in related civil or criminal proceedings. If the court approves the agreement, the exception covers material contained in the statement of facts and admission of responsibility specified in paragraphs (1)(a) and (b)." then
     match CaLaw.Rules.CcRemediationAgreementsApproval.rule_cc_715_34_2.kind with
     | .prohibition => CaLaw.Rules.CcRemediationAgreementsApproval.rule_cc_715_34_2.conditions.all (lookup x)
     | _ => false
