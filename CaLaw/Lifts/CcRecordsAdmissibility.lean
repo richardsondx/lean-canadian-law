@@ -100,5 +100,61 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-278.29-1").map (evaluate { federalOffence := true, sexualPurpose := true, record := true, relatesToComplainant := true, accusedControl := true, accusedIntendsToAdduce := true }) =
+    some true := by decide
+example : (gateFor "CC-278.29-1").map (evaluate { federalOffence := true, record := true, relatesToComplainant := true, accusedControl := true, accusedIntendsToAdduce := true }) =
+    some false := by decide
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27831 := true, record := true, relevantAtTrial := true, significantProbativeValue := true, notSubstantiallyOutweighed := true }) =
+    some true := by decide
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27831 := true, record := true, relevantAtTrial := true, significantProbativeValue := true }) =
+    some false := by decide
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27835 := true, therapeuticRecord := true, likelyReasonableDoubt := true, noAlternativeEvidenceCapable := true }) =
+    some true := by decide
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27835 := true, therapeuticRecord := true, likelyReasonableDoubt := true }) =
+    some false := by decide
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27835 := true, therapeuticRecord := true, likelyReasonableDoubt := true, noAlternativeEvidenceCapable := true, subjectTo276 := true, meets276Two := true }) =
+    some false := by decide
+example : (gateFor "CC-278.3-5").map (evaluate { applicationComplies278ThreeTwo := true, copyToProsecutor := true, filedWithClerk := true, intervalKnown := true, noticeDays := 60, capableOfAdmission := true }) =
+    some true := by decide
+example : (gateFor "CC-278.3-5").map (evaluate { applicationComplies278ThreeTwo := true, copyToProsecutor := true, filedWithClerk := true, intervalKnown := true, noticeDays := 59, capableOfAdmission := true }) =
+    some false := by decide
+example : (gateFor "CC-278.3-5").map (evaluate { applicationComplies278ThreeTwo := true, copyToProsecutor := true, filedWithClerk := true, shorterIntervalAuthorizedInJusticeInterests := true, withinAuthorizedInterval := true, capableOfAdmission := true }) =
+    some true := by decide
+example : (gateFor "CC-278.3-6").map (evaluate { applicationGranted := true, hearingAgreed := true }) =
+    some true := by decide
+example : (gateFor "CC-278.3-6").map (evaluate { applicationGranted := true }) =
+    some false := by decide
+example : (gateFor "CC-278.31-3").map (evaluate { complainantParticipates := true }) =
+    some true := by decide
+example : (gateFor "CC-278.31-3").map (evaluate { applicationGranted := true }) =
+    some false := by decide
+example : (gateFor "CC-278.32-2").map (evaluate { contravenes27832One := true }) =
+    some true := by decide
+example : (gateFor "CC-278.32-2").map (evaluate { contravenes27836One := true }) =
+    some false := by decide
+example : (gateFor "CC-278.33").map (evaluate { admittedAtTrial := true, basedOn27831Four := true }) =
+    some true := by decide
+example : (gateFor "CC-278.33").map (evaluate { admittedAtTrial := true, basedOn27835Four := true }) =
+    some false := by decide
+example : (gateFor "CC-278.35-6").map (evaluate { recordOrPart := true, determinedAdmissible := true }) =
+    some true := by decide
+example : (gateFor "CC-278.35-6").map (evaluate { recordOrPart := true }) =
+    some false := by decide
+example : (gateFor "CC-278.36-2").map (evaluate { contravenes27836One := true }) =
+    some true := by decide
+example : (gateFor "CC-278.36-2").map (evaluate { contravenes27832One := true }) =
+    some false := by decide
+example : (gateFor "CC-278.37").map (evaluate { admittedAtTrial := true, basedOn27835Four := true }) =
+    some true := by decide
+example : (gateFor "CC-278.37").map (evaluate { admittedAtTrial := true, basedOn27831Four := true }) =
+    some false := by decide
+example : (gateFor "CC-278.98-1").map (evaluate { proceeding := true, listed27898Offence := true }) =
+    some true := by decide
+example : (gateFor "CC-278.98-1").map (evaluate { proceeding := true }) =
+    some false := by decide
+example : (gateFor "CC-278.98-2").map (evaluate { allegedConduct := true, wouldQualifyAtOrAfterCommencement := true }) =
+    some true := by decide
+example : (gateFor "CC-278.98-2").map (evaluate { allegedConduct := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcRecordsAdmissibility
