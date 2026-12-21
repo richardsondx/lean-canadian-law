@@ -200,5 +200,35 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-745.6-1-b").map (evaluate { lifeSentence := true, ineligibilityKnown := true, ineligibilityMonths := 181 }) =
+    some true := by decide
+example : (gateFor "CC-745.6-1-b").map (evaluate { lifeSentence := true, ineligibilityKnown := true, ineligibilityMonths := 180 }) =
+    some false := by decide
+example : (gateFor "CC-745.6-1-c").map (evaluate { serviceKnown := true, servedYears := 15 }) =
+    some true := by decide
+example : (gateFor "CC-745.6-1-c").map (evaluate { serviceKnown := true, servedYears := 14 }) =
+    some false := by decide
+example : (gateFor "CC-745.6-2").map (evaluate { murderCount := 2, murderAfterCommencement := true }) =
+    some true := by decide
+example : (gateFor "CC-745.6-2").map (evaluate { murderCount := 2 }) =
+    some false := by decide
+example : (gateFor "CC-745.6-2.1").map (evaluate { murderConviction := true, serviceAtCutoffKnown := true, servedAtCutoffYears := 14, fifteenYearTrigger := true, afterTrigger := true, daysKnown := true, filingDays := 90 }) =
+    some true := by decide
+example : (gateFor "CC-745.6-2.1").map (evaluate { murderConviction := true, serviceAtCutoffKnown := true, servedAtCutoffYears := 14, fifteenYearTrigger := true, afterTrigger := true, daysKnown := true, filingDays := 91 }) =
+    some false := by decide
+example : (gateFor "CC-745.6-2.1").map (evaluate { murderConviction := true, serviceAtCutoffKnown := true, servedAtCutoffYears := 14, fifteenYearTrigger := true, afterTrigger := true, daysKnown := true, filingDays := 0 }) =
+    some false := by decide
+example : (gateFor "CC-745.6-2.7").map (evaluate { applicationTwoOneToTwoFive := true, beyondControl := true, preventsTimelyFiling := true }) =
+    some true := by decide
+example : (gateFor "CC-745.6-2.7").map (evaluate { applicationTwoOneToTwoFive := true, beyondControl := true }) =
+    some false := by decide
+example : (gateFor "CC-745.61-4").map (evaluate { printedScreeningGoverns := true, judgeFindsSubstantialLikelihoodNotShown := true, noTimeSet := true, noFutureBar := true, intervalKnown := true, elapsedYears := 5 }) =
+    some true := by decide
+example : (gateFor "CC-745.61-4").map (evaluate { printedScreeningGoverns := true, judgeFindsSubstantialLikelihoodNotShown := true, noTimeSet := true, noFutureBar := true, intervalKnown := true, elapsedYears := 4 }) =
+    some false := by decide
+example : (gateFor "CC-745.61-5").map (evaluate { judgeDetermination := true, applicableStandardMet := true }) =
+    some true := by decide
+example : (gateFor "CC-745.61-5").map (evaluate { applicableStandardMet := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcParoleIneligibilityReviewApplication

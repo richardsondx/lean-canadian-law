@@ -32,3 +32,18 @@ CC-745.61-3-a	c.printedScreeningGoverns && c.judgeFindsSubstantialLikelihoodNotS
 CC-745.61-3-b	c.printedScreeningGoverns && c.judgeFindsSubstantialLikelihoodNotShown
 CC-745.61-4	c.printedScreeningGoverns && c.judgeFindsSubstantialLikelihoodNotShown && c.noTimeSet && c.noFutureBar && c.intervalKnown && decide (c.elapsedYears ≥ 5)
 CC-745.61-5	c.judgeDetermination && c.applicableStandardMet
+#test	CC-745.6-1-b	true	lifeSentence=true,ineligibilityKnown=true,ineligibilityMonths=181
+#test	CC-745.6-1-b	false	lifeSentence=true,ineligibilityKnown=true,ineligibilityMonths=180
+#test	CC-745.6-1-c	true	serviceKnown=true,servedYears=15
+#test	CC-745.6-1-c	false	serviceKnown=true,servedYears=14
+#test	CC-745.6-2	true	murderCount=2,murderAfterCommencement=true
+#test	CC-745.6-2	false	murderCount=2
+#test	CC-745.6-2.1	true	murderConviction=true,serviceAtCutoffKnown=true,servedAtCutoffYears=14,fifteenYearTrigger=true,afterTrigger=true,daysKnown=true,filingDays=90
+#test	CC-745.6-2.1	false	murderConviction=true,serviceAtCutoffKnown=true,servedAtCutoffYears=14,fifteenYearTrigger=true,afterTrigger=true,daysKnown=true,filingDays=91
+#test	CC-745.6-2.1	false	murderConviction=true,serviceAtCutoffKnown=true,servedAtCutoffYears=14,fifteenYearTrigger=true,afterTrigger=true,daysKnown=true,filingDays=0
+#test	CC-745.6-2.7	true	applicationTwoOneToTwoFive=true,beyondControl=true,preventsTimelyFiling=true
+#test	CC-745.6-2.7	false	applicationTwoOneToTwoFive=true,beyondControl=true
+#test	CC-745.61-4	true	printedScreeningGoverns=true,judgeFindsSubstantialLikelihoodNotShown=true,noTimeSet=true,noFutureBar=true,intervalKnown=true,elapsedYears=5
+#test	CC-745.61-4	false	printedScreeningGoverns=true,judgeFindsSubstantialLikelihoodNotShown=true,noTimeSet=true,noFutureBar=true,intervalKnown=true,elapsedYears=4
+#test	CC-745.61-5	true	judgeDetermination=true,applicableStandardMet=true
+#test	CC-745.61-5	false	applicableStandardMet=true
