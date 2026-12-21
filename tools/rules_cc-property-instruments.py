@@ -531,6 +531,36 @@ def lean_name(rid):
     return "rule_" + rid.replace("-", "_").replace(".", "p")
 
 
+LIFTED = {
+    'CC-351-1': 'entryInstrument',
+    'CC-351-1-a': 'penalty .entryInstrument .indictment',
+    'CC-351-1-b': 'penalty .entryInstrument .summaryConviction',
+    'CC-351-2': 'disguise',
+    'CC-351-2-a': 'penalty .disguise .indictment',
+    'CC-351-2-b': 'penalty .disguise .summaryConviction',
+    'CC-352': 'deviceInstrument',
+    'CC-352-a': 'penalty .deviceInstrument .indictment',
+    'CC-352-b': 'penalty .deviceInstrument .summaryConviction',
+    'CC-353-1-IND': 'penalty .masterKey .indictment',
+    'CC-353-1-SUM': 'penalty .masterKey .summaryConviction',
+    'CC-353-1-a': 'unlicensedMasterKeySale',
+    'CC-353-1-b': 'unlicensedMasterKeyAcquisition',
+    'CC-353-1.1': 'policeMasterKeyPossession',
+    'CC-353-2': 'licenceIssue',
+    'CC-353-2.1': 'prescribedLicenceFee',
+    'CC-353-3-a': 'transactionRecord',
+    'CC-353-3-b': 'inspection',
+    'CC-353-4': 'sellerDutyFailure',
+    'CC-353-5-KEY': 'section353Definition',
+    'CC-353-5-LICENCE': 'section353Definition',
+    'CC-353.1-1': 'vehicleIdentifierOffence',
+    'CC-353.1-2': 'vehicleIdentifierDefinition',
+    'CC-353.1-3': 'legitimateVehicleWork',
+    'CC-353.1-4-a': 'penalty .vehicleIdentifier .indictment',
+    'CC-353.1-4-b': 'penalty .vehicleIdentifier .summaryConviction',
+}
+
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append(
@@ -594,7 +624,8 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        lines.append(f"    propertyInstrumentCond := some (.{r['propertyInstrumentCond']}) }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -626,6 +657,120 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.extend("""private def pastDeviceIntention : PropertyInstrumentCase :=
+  { possessesSuitableDeviceInstrument := true
+    withoutLawfulExcuse := true
+    knowsDeviceUseWasIntended := true }
+
+example : PropertyInstrumentCond.eval pastDeviceIntention .english .deviceInstrument = true := by decide
+example : PropertyInstrumentCond.eval pastDeviceIntention .french .deviceInstrument = false := by decide
+example : PropertyInstrumentCond.eval
+    { pastDeviceIntention with knowsDeviceUseOccurred := true } .french .deviceInstrument = true := by decide
+
+private def policeKey : PropertyInstrumentCase :=
+  { policeOfficer := true
+    chiefSpeciallyAuthorizedMasterKeyPossession := true
+    possessesMasterKeyForPoliceDuties := true
+    possessesMasterKey := true }
+
+example : PropertyInstrumentCond.eval policeKey .english .policeMasterKeyPossession = true := by decide
+example : PropertyInstrumentCond.eval policeKey .french .policeMasterKeyPossession = false := by decide
+example : PropertyInstrumentCond.eval
+    { policeKey with chiefAuthorizationForPoliceDuties := true }
+    .french .policeMasterKeyPossession = true := by decide
+
+private def purposeLimitedAuthorization : PropertyInstrumentCase :=
+  { policeKey with
+    chiefAuthorizationForPoliceDuties := true
+    possessesMasterKeyForPoliceDuties := false }
+
+example : PropertyInstrumentCond.eval purposeLimitedAuthorization .french .policeMasterKeyPossession = true := by decide
+example : PropertyInstrumentCond.eval purposeLimitedAuthorization .english .policeMasterKeyPossession = false := by decide
+example : PropertyInstrumentCond.eval
+    { possessesSuitableEntryInstrument := true
+      knowsEntryUseOrIntendedUse := true
+      withoutLawfulExcuse := true }
+    .english .entryInstrument = true := by decide
+example : PropertyInstrumentCond.eval
+    { possessesSuitableEntryInstrument := true, withoutLawfulExcuse := true }
+    .english .entryInstrument = false := by decide
+example : PropertyInstrumentCond.eval
+    { faceMaskedOrColouredOrOtherwiseDisguised := true, intendsIndictableOffence := true }
+    .english .disguise = true := by decide
+example : PropertyInstrumentCond.eval
+    { faceMaskedOrColouredOrOtherwiseDisguised := true }
+    .english .disguise = false := by decide
+
+private def unlicensedSale : PropertyInstrumentCase :=
+  { sellsOffersOrAdvertisesMasterKeyInProvince := true
+    authorizedByLicenceOfThatProvince := some false }
+
+example : PropertyInstrumentCond.eval unlicensedSale .english .unlicensedMasterKeySale = true := by decide
+example : PropertyInstrumentCond.eval
+    { unlicensedSale with authorizedByLicenceOfThatProvince := none }
+    .english .unlicensedMasterKeySale = false := by decide
+example : PropertyInstrumentCond.eval
+    { unlicensedSale with authorizedByLicenceOfThatProvince := some true }
+    .english .unlicensedMasterKeySale = false := by decide
+example : PropertyInstrumentCond.eval unlicensedSale .english .unlicensedMasterKeyAcquisition = false := by decide
+example : PropertyInstrumentCond.eval
+    { purchasesOrPossessesMasterKeyInProvince := true
+      authorizedByLicenceOfThatProvince := some false }
+    .english .unlicensedMasterKeyAcquisition = true := by decide
+
+example : PropertyInstrumentCond.eval
+    { sellsMasterKey := true } .english .transactionRecord = true := by decide
+example : PropertyInstrumentCond.eval
+    { sellsMasterKey := true } .english .inspection = false := by decide
+example : PropertyInstrumentCond.eval
+    { sellsMasterKey := true, peaceOfficerRequestsTransactionRecord := true }
+    .english .inspection = true := by decide
+example : PropertyInstrumentCond.eval
+    { failedInspectionDuty := true } .english .sellerDutyFailure = true := by decide
+example : PropertyInstrumentCond.eval {} .english .sellerDutyFailure = false := by decide
+
+example : PropertyInstrumentCond.eval
+    { provincialAttorneyGeneralIssuesSection353Licence := true }
+    .english .licenceIssue = true := by decide
+example : PropertyInstrumentCond.eval {} .english .licenceIssue = false := by decide
+example : PropertyInstrumentCond.eval
+    { prescribedFeeForSection353LicenceIssueOrRenewal := true }
+    .english .prescribedLicenceFee = true := by decide
+example : PropertyInstrumentCond.eval {} .english .prescribedLicenceFee = false := by decide
+example : PropertyInstrumentCond.eval { withinSection353 := true }
+    .english .section353Definition = true := by decide
+example : PropertyInstrumentCond.eval { withinSection353_1 := true }
+    .english .section353Definition = false := by decide
+example : PropertyInstrumentCond.eval { withinSection353_1 := true }
+    .english .vehicleIdentifierDefinition = true := by decide
+example : PropertyInstrumentCond.eval { withinSection353 := true }
+    .english .vehicleIdentifierDefinition = false := by decide
+example : PropertyInstrumentCond.eval
+    { vehicleIdentifierAlteredRemovedOrObliterated := true, withoutLawfulExcuse := true }
+    .english .vehicleIdentifierOffence = true := by decide
+example : PropertyInstrumentCond.eval
+    { vehicleIdentifierAlteredRemovedOrObliterated := true }
+    .english .vehicleIdentifierOffence = false := by decide
+
+private def vehicleMaintenance : PropertyInstrumentCase :=
+  { vehicleIdentifierAlteredRemovedOrObliterated := true
+    regularVehicleMaintenance := true }
+
+example : PropertyInstrumentCond.eval vehicleMaintenance .english .legitimateVehicleWork = true := by decide
+example : PropertyInstrumentCond.eval
+    { vehicleMaintenance with regularVehicleMaintenance := false }
+    .english .legitimateVehicleWork = false := by decide
+example : PropertyInstrumentCond.eval
+    { offenceEstablished := some .masterKey, prosecution := some .summaryConviction }
+    .english (.penalty .masterKey .summaryConviction) = true := by decide
+example : PropertyInstrumentCond.eval
+    { offenceEstablished := some .masterKey, prosecution := some .summaryConviction }
+    .english (.penalty .masterKey .indictment) = false := by decide
+example : PropertyInstrumentCond.eval
+    { offenceEstablished := some .deviceInstrument, prosecution := some .summaryConviction }
+    .english (.penalty .masterKey .summaryConviction) = false := by decide
+""".splitlines())
     lines.append("")
     lines.append("end CaLaw.Rules.CcPropertyInstruments")
     lines.append("")
@@ -723,6 +868,11 @@ def main():
         sys.exit(1)
 
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
+    conditional_ids = {rule["id"] for rule in rules if rule["conditions"]}
+    if LIFTED.keys() != conditional_ids:
+        raise ValueError(f"Unexpected conditional IDs: {LIFTED.keys() ^ conditional_ids}")
+    for rule in rules:
+        rule["propertyInstrumentCond"] = LIFTED[rule["id"]]
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)

@@ -11165,6 +11165,109 @@ def MailPropertyCond.eval (c : MailPropertyCase) (reading : MailKeyCopyReading) 
   | .fraudulentRedirection => c.fraudulentRedirection
   | .valueNeedNotBeProved => c.proceedingsUnderSection356
 
+inductive PropertyInstrumentReading where
+  | english
+  | french
+  deriving DecidableEq, Repr
+
+inductive PropertyInstrumentOffence where
+  | entryInstrument
+  | disguise
+  | deviceInstrument
+  | masterKey
+  | vehicleIdentifier
+  deriving DecidableEq, Repr
+
+inductive PropertyInstrumentProsecution where
+  | indictment
+  | summaryConviction
+  deriving DecidableEq, Repr
+
+/-- Supplied findings for the scope of Criminal Code sections 351 to 353.1. -/
+structure PropertyInstrumentCase where
+  possessesSuitableEntryInstrument : Bool := false
+  knowsEntryUseOrIntendedUse : Bool := false
+  withoutLawfulExcuse : Bool := false
+  faceMaskedOrColouredOrOtherwiseDisguised : Bool := false
+  intendsIndictableOffence : Bool := false
+  possessesSuitableDeviceInstrument : Bool := false
+  knowsDeviceUseOccurred : Bool := false
+  knowsDeviceUseIsIntended : Bool := false
+  knowsDeviceUseWasIntended : Bool := false
+  sellsOffersOrAdvertisesMasterKeyInProvince : Bool := false
+  purchasesOrPossessesMasterKeyInProvince : Bool := false
+  authorizedByLicenceOfThatProvince : Option Bool := none
+  policeOfficer : Bool := false
+  chiefSpeciallyAuthorizedMasterKeyPossession : Bool := false
+  chiefAuthorizationForPoliceDuties : Bool := false
+  possessesMasterKeyForPoliceDuties : Bool := false
+  possessesMasterKey : Bool := false
+  provincialAttorneyGeneralIssuesSection353Licence : Bool := false
+  prescribedFeeForSection353LicenceIssueOrRenewal : Bool := false
+  sellsMasterKey : Bool := false
+  peaceOfficerRequestsTransactionRecord : Bool := false
+  failedTransactionRecordDuty : Bool := false
+  failedInspectionDuty : Bool := false
+  withinSection353 : Bool := false
+  vehicleIdentifierAlteredRemovedOrObliterated : Bool := false
+  regularVehicleMaintenance : Bool := false
+  legitimateVehicleRepairOrOtherWork : Bool := false
+  withinSection353_1 : Bool := false
+  offenceEstablished : Option PropertyInstrumentOffence := none
+  prosecution : Option PropertyInstrumentProsecution := none
+  deriving Repr
+
+inductive PropertyInstrumentCond where
+  | entryInstrument
+  | disguise
+  | deviceInstrument
+  | unlicensedMasterKeySale
+  | unlicensedMasterKeyAcquisition
+  | policeMasterKeyPossession
+  | licenceIssue
+  | prescribedLicenceFee
+  | transactionRecord
+  | inspection
+  | sellerDutyFailure
+  | section353Definition
+  | vehicleIdentifierOffence
+  | vehicleIdentifierDefinition
+  | legitimateVehicleWork
+  | penalty (offence : PropertyInstrumentOffence) (route : PropertyInstrumentProsecution)
+  deriving DecidableEq, Repr
+
+def PropertyInstrumentCond.eval (c : PropertyInstrumentCase)
+    (reading : PropertyInstrumentReading) : PropertyInstrumentCond → Bool
+  | .entryInstrument =>
+      c.possessesSuitableEntryInstrument && c.knowsEntryUseOrIntendedUse && c.withoutLawfulExcuse
+  | .disguise => c.faceMaskedOrColouredOrOtherwiseDisguised && c.intendsIndictableOffence
+  | .deviceInstrument =>
+      c.possessesSuitableDeviceInstrument && c.withoutLawfulExcuse &&
+        (c.knowsDeviceUseOccurred || c.knowsDeviceUseIsIntended ||
+          (reading == .english && c.knowsDeviceUseWasIntended))
+  | .unlicensedMasterKeySale =>
+      c.sellsOffersOrAdvertisesMasterKeyInProvince && c.authorizedByLicenceOfThatProvince == some false
+  | .unlicensedMasterKeyAcquisition =>
+      c.purchasesOrPossessesMasterKeyInProvince && c.authorizedByLicenceOfThatProvince == some false
+  | .policeMasterKeyPossession =>
+      c.policeOfficer && c.chiefSpeciallyAuthorizedMasterKeyPossession &&
+        (match reading with
+        | .english => c.possessesMasterKeyForPoliceDuties
+        | .french => c.chiefAuthorizationForPoliceDuties && c.possessesMasterKey)
+  | .licenceIssue => c.provincialAttorneyGeneralIssuesSection353Licence
+  | .prescribedLicenceFee => c.prescribedFeeForSection353LicenceIssueOrRenewal
+  | .transactionRecord => c.sellsMasterKey
+  | .inspection => c.sellsMasterKey && c.peaceOfficerRequestsTransactionRecord
+  | .sellerDutyFailure => c.failedTransactionRecordDuty || c.failedInspectionDuty
+  | .section353Definition => c.withinSection353
+  | .vehicleIdentifierOffence =>
+      c.vehicleIdentifierAlteredRemovedOrObliterated && c.withoutLawfulExcuse
+  | .vehicleIdentifierDefinition => c.withinSection353_1
+  | .legitimateVehicleWork =>
+      c.vehicleIdentifierAlteredRemovedOrObliterated &&
+        (c.regularVehicleMaintenance || c.legitimateVehicleRepairOrOtherWork)
+  | .penalty offence route => c.offenceEstablished == some offence && c.prosecution == some route
+
 structure Rule where
   id : String
   provision : String
@@ -11250,6 +11353,7 @@ structure Rule where
   personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
   miscarriageReviewCond : Option MiscarriageReviewCond := none
   mailPropertyCond : Option MailPropertyCond := none
+  propertyInstrumentCond : Option PropertyInstrumentCond := none
   commissionEstablishmentCond : Option CommissionEstablishmentCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
