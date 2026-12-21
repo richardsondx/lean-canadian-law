@@ -409,8 +409,13 @@ def render(rules, labels, definition_ids, path):
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
     lines.extend("""private def earlierReceipt : CriminalInterestCase :=
-  { route := some .receipt, eventDay := some 20250101, agreementDay := some 20241231
-    newRateCriminal := true, formerRateCriminal := some false }
+  {
+    route := some .receipt
+    eventDay := some 20250101
+    agreementDay := some 20241231
+    newRateCriminal := true
+    formerRateCriminal := some false
+  }
 
 example : CriminalInterestCond.eval earlierReceipt .offenceRoute = false := by decide
 example : CriminalInterestCond.eval { earlierReceipt with formerRateCriminal := some true }
@@ -424,8 +429,12 @@ example : CriminalInterestCond.eval { earlierReceipt with eventDay := some 20241
 example : CriminalInterestCond.eval { earlierReceipt with agreementDay := none }
     .offenceRoute = false := by decide
 
-example : CriminalInterestCond.eval { earlierReceipt with route := some .advertisement
-    eventDay := some 20241231, formerRateCriminal := some true } .offenceRoute = false := by decide
+example : CriminalInterestCond.eval
+    { earlierReceipt with
+      route := some .advertisement
+      eventDay := some 20241231
+      formerRateCriminal := some true
+    } .offenceRoute = false := by decide
 example : CriminalInterestCond.eval { earlierReceipt with contraryEvidenceAbsent := true }
     .presumedReceiptKnowledge = true := by decide
 example : CriminalInterestCond.eval { route := some .receipt, hypotheticalProvidedForByRegulation := true }
@@ -434,9 +443,15 @@ example : CriminalInterestCond.eval { route := some .offer, hypotheticalProvided
     .hypotheticalRegulationScope = true := by decide
 
 private def paydayAtLimits : CriminalInterestCase :=
-  { paydayInterestRoute := true, advancedCents := some 150000, termDays := some 62
-    borrowingCostWithinLimit := true, provinciallyAuthorized := true
-    provinceDesignated := true, outsideBankActClasses := true }
+  {
+    paydayInterestRoute := true
+    advancedCents := some 150000
+    termDays := some 62
+    borrowingCostWithinLimit := true
+    provinciallyAuthorized := true
+    provinceDesignated := true
+    outsideBankActClasses := true
+  }
 
 example : CriminalInterestCond.eval paydayAtLimits .paydayExclusion = true := by decide
 example : CriminalInterestCond.eval { paydayAtLimits with advancedCents := some 150001 }
@@ -445,8 +460,12 @@ example : CriminalInterestCond.eval { paydayAtLimits with termDays := some 63 }
     .paydayExclusion = false := by decide
 
 private def savedPaydayReceipt : CriminalInterestCase :=
-  { paydayAtLimits with eventDay := some 20250101, agreementDay := some 20241231
-    receivedInterestUnderPaydayAgreement := true, borrowingCostWithinLimit := false }
+  { paydayAtLimits with
+    eventDay := some 20250101
+    agreementDay := some 20241231
+    receivedInterestUnderPaydayAgreement := true
+    borrowingCostWithinLimit := false
+  }
 
 example : CriminalInterestCond.eval savedPaydayReceipt .paydayExclusion = true := by decide
 example : CriminalInterestCond.eval { savedPaydayReceipt with provinceDesignated := false }
@@ -455,23 +474,37 @@ example : CriminalInterestCond.eval { savedPaydayReceipt with eventDay := some 2
     .paydayExclusion = false := by decide
 example : CriminalInterestCond.eval { savedPaydayReceipt with agreementDay := some 20250101 }
     .paydayExclusion = false := by decide
-example : CriminalInterestCond.eval { exemptImmediatelyBeforeLimitRegulation := true
-    costWithinLimitImmediatelyBeforeRegulation := true } .continuedPaydayExclusion = true := by decide
+example : CriminalInterestCond.eval
+    {
+      exemptImmediatelyBeforeLimitRegulation := true
+      costWithinLimitImmediatelyBeforeRegulation := true
+    } .continuedPaydayExclusion = true := by decide
 private def continued347Only : CriminalInterestCase :=
-  { paydayAtLimits with borrowingCostWithinLimit := false
+  { paydayAtLimits with
+    borrowingCostWithinLimit := false
     exemptImmediatelyBeforeLimitRegulation := true
-    costWithinLimitImmediatelyBeforeRegulation := true }
+    costWithinLimitImmediatelyBeforeRegulation := true
+  }
 
 example : CriminalInterestCond.eval continued347Only .continuedPaydayExclusion = true := by decide
 example : CriminalInterestCond.eval continued347Only .paydayExclusion = false := by decide
 example : CriminalInterestCond.eval continued347Only .paydayCostParagraph = false := by decide
 example : CriminalInterestCond.eval { exemptImmediatelyBeforeLimitRegulation := true }
     .continuedPaydayExclusion = false := by decide
-example : CriminalInterestCond.eval { proceedingUnder347 := true, fellowCertificate := true
-    supportingCalculationsSupplied := true, contraryEvidenceAbsent := true }
+example : CriminalInterestCond.eval
+    {
+      proceedingUnder347 := true
+      fellowCertificate := true
+      supportingCalculationsSupplied := true
+      contraryEvidenceAbsent := true
+    }
     .actuarialCertificate = true := by decide
-example : CriminalInterestCond.eval { proceedingUnder347 := true, fellowCertificate := true
-    supportingCalculationsSupplied := true } .actuarialCertificate = false := by decide
+example : CriminalInterestCond.eval
+    {
+      proceedingUnder347 := true
+      fellowCertificate := true
+      supportingCalculationsSupplied := true
+    } .actuarialCertificate = false := by decide
 example : CriminalInterestCond.eval { provinceRequestsRevocation := true }
     .provinceRevocation = true := by decide
 example : CriminalInterestCond.eval {} .provinceRevocation = false := by decide
