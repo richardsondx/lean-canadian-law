@@ -86,5 +86,65 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-630").map (evaluate { challenge629 := true }) =
+    some true := by decide
+example : (gateFor "CC-630").map (evaluate { judgeSatisfiedGroundTrue := true }) =
+    some false := by decide
+example : (gateFor "CC-630-NEW-PANEL").map (evaluate { challenge629 := true, judgeSatisfiedGroundTrue := true }) =
+    some true := by decide
+example : (gateFor "CC-630-NEW-PANEL").map (evaluate { challenge629 := true }) =
+    some false := by decide
+example : (gateFor "CC-631-2.1").map (evaluate { oneAlternateAdvisableInInterestsOfJustice := true }) =
+    some true := by decide
+example : (gateFor "CC-631-2.1").map (evaluate { twoAlternatesAdvisableInInterestsOfJustice := true }) =
+    some true := by decide
+example : (gateFor "CC-631-2.1").map (evaluate { orderAdvisableInInterestsOfJustice := true }) =
+    some false := by decide
+example : (gateFor "CC-631-2.2").map (evaluate { orderAdvisableInInterestsOfJustice := true }) =
+    some true := by decide
+example : (gateFor "CC-631-2.2").map (evaluate { twoAlternatesAdvisableInInterestsOfJustice := true }) =
+    some false := by decide
+example : (gateFor "CC-631-3").map (evaluate { unchallengedArray := true }) =
+    some true := by decide
+example : (gateFor "CC-631-3").map (evaluate { challengedWithoutNewPanel := true }) =
+    some true := by decide
+example : (gateFor "CC-631-3").map (evaluate { challenge629 := true, judgeSatisfiedGroundTrue := true }) =
+    some false := by decide
+example : (gateFor "CC-631-3.1").map (evaluate { trialJudgeSatisfiedNecessaryForProperAdministration := true }) =
+    some true := by decide
+example : (gateFor "CC-631-3.1").map (evaluate { orderAdvisableInInterestsOfJustice := true }) =
+    some false := by decide
+example : (gateFor "CC-631-5").map (evaluate { countsKnown := true, answeringCount := 13, fullJuryCount := 12, orderedAlternateCount := 2 }) =
+    some true := by decide
+example : (gateFor "CC-631-5").map (evaluate { countsKnown := true, answeringCount := 14, fullJuryCount := 12, orderedAlternateCount := 2 }) =
+    some false := by decide
+example : (gateFor "CC-631-5").map (evaluate { answeringCount := 13, fullJuryCount := 12, orderedAlternateCount := 2 }) =
+    some false := by decide
+example : (gateFor "CC-631-6-a").map (evaluate { prosecutorApplies := true, necessaryForProperAdministration := true }) =
+    some true := by decide
+example : (gateFor "CC-631-6-a").map (evaluate { prosecutorApplies := true }) =
+    some false := by decide
+example : (gateFor "CC-631-6-b").map (evaluate { ownMotion := true, necessaryForProperAdministration := true }) =
+    some true := by decide
+example : (gateFor "CC-631-6-b").map (evaluate { necessaryForProperAdministration := true }) =
+    some false := by decide
+example : (gateFor "CC-631.1").map (evaluate { randomSelectionUnder631 := true }) =
+    some true := by decide
+example : (gateFor "CC-631.1").map (evaluate { unchallengedArray := true }) =
+    some false := by decide
+example : (gateFor "CC-632").map (evaluate { trialNotStarted := true, personalHardship := true, judgeFindsExcusalWarranted := true }) =
+    some true := by decide
+example : (gateFor "CC-632").map (evaluate { trialNotStarted := true, personalHardship := true }) =
+    some false := by decide
+example : (gateFor "CC-632").map (evaluate { personalInterest := true }) =
+    some false := by decide
+example : (gateFor "CC-633").map (evaluate { called631sub3p1 := true, publicConfidenceNeed := true }) =
+    some true := by decide
+example : (gateFor "CC-633").map (evaluate { publicConfidenceNeed := true }) =
+    some false := by decide
+example : (gateFor "CC-635-2").map (evaluate { jointTrial := true, accusedCount := 2, agreedOrder := true }) =
+    some true := by decide
+example : (gateFor "CC-635-2").map (evaluate { jointTrial := true, accusedCount := 1, agreedOrder := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcJuryQualificationsEmpanelling

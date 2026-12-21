@@ -11,3 +11,33 @@ CC-631.1	c.randomSelectionUnder631
 CC-632	c.trialNotStarted && (c.personalInterest || c.relationshipToListedParticipant || ((c.personalHardship || c.otherReasonableCause) && c.judgeFindsExcusalWarranted))
 CC-633	(c.called631sub3 || c.called631sub3p1) && (c.personalHardship || c.publicConfidenceNeed || c.otherReasonableCause)
 CC-635-2	c.jointTrial && decide (c.accusedCount ≥ 2) && (c.indictmentOrder || c.agreedOrder)
+#test	CC-630	true	challenge629=true
+#test	CC-630	false	judgeSatisfiedGroundTrue=true
+#test	CC-630-NEW-PANEL	true	challenge629=true,judgeSatisfiedGroundTrue=true
+#test	CC-630-NEW-PANEL	false	challenge629=true
+#test	CC-631-2.1	true	oneAlternateAdvisableInInterestsOfJustice=true
+#test	CC-631-2.1	true	twoAlternatesAdvisableInInterestsOfJustice=true
+#test	CC-631-2.1	false	orderAdvisableInInterestsOfJustice=true
+#test	CC-631-2.2	true	orderAdvisableInInterestsOfJustice=true
+#test	CC-631-2.2	false	twoAlternatesAdvisableInInterestsOfJustice=true
+#test	CC-631-3	true	unchallengedArray=true
+#test	CC-631-3	true	challengedWithoutNewPanel=true
+#test	CC-631-3	false	challenge629=true,judgeSatisfiedGroundTrue=true
+#test	CC-631-3.1	true	trialJudgeSatisfiedNecessaryForProperAdministration=true
+#test	CC-631-3.1	false	orderAdvisableInInterestsOfJustice=true
+#test	CC-631-5	true	countsKnown=true,answeringCount=13,fullJuryCount=12,orderedAlternateCount=2
+#test	CC-631-5	false	countsKnown=true,answeringCount=14,fullJuryCount=12,orderedAlternateCount=2
+#test	CC-631-5	false	answeringCount=13,fullJuryCount=12,orderedAlternateCount=2
+#test	CC-631-6-a	true	prosecutorApplies=true,necessaryForProperAdministration=true
+#test	CC-631-6-a	false	prosecutorApplies=true
+#test	CC-631-6-b	true	ownMotion=true,necessaryForProperAdministration=true
+#test	CC-631-6-b	false	necessaryForProperAdministration=true
+#test	CC-631.1	true	randomSelectionUnder631=true
+#test	CC-631.1	false	unchallengedArray=true
+#test	CC-632	true	trialNotStarted=true,personalHardship=true,judgeFindsExcusalWarranted=true
+#test	CC-632	false	trialNotStarted=true,personalHardship=true
+#test	CC-632	false	personalInterest=true
+#test	CC-633	true	called631sub3p1=true,publicConfidenceNeed=true
+#test	CC-633	false	publicConfidenceNeed=true
+#test	CC-635-2	true	jointTrial=true,accusedCount=2,agreedOrder=true
+#test	CC-635-2	false	jointTrial=true,accusedCount=1,agreedOrder=true
