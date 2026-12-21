@@ -133,5 +133,39 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-715.6-1-B").map (evaluate { record71558 := true, relatedCaseAdministration := true }) =
+    some true := by decide
+example : (gateFor "CC-715.6-1-B").map (evaluate { record71559 := true, investigating := true, reasonableSuspicion := true }) =
+    some true := by decide
+example : (gateFor "CC-715.6-1-B").map (evaluate { record71559 := true, reasonableSuspicion := true }) =
+    some false := by decide
+example : (gateFor "CC-715.6-1-B").map (evaluate { relatedCaseAdministration := true }) =
+    some false := by decide
+example : (gateFor "CC-715.6-1-D").map (evaluate { judgeFindsValidInterest := true, withinJudicialDirection := true, judgePublicInterest := true, research := true }) =
+    some true := by decide
+example : (gateFor "CC-715.6-1-D").map (evaluate { judgeFindsValidInterest := true, withinJudicialDirection := true, judgeAdministrationOfJustice := true }) =
+    some true := by decide
+example : (gateFor "CC-715.6-1-D").map (evaluate { judgeFindsValidInterest := true, judgePublicInterest := true, statistics := true }) =
+    some false := by decide
+example : (gateFor "CC-715.6-1-D").map (evaluate { judgeFindsValidInterest := true, withinJudicialDirection := true, research := true }) =
+    some false := by decide
+example : (gateFor "CC-715.6-2").map (evaluate { noIdentity := true, assessingUse := true, monitoringUse := true, assessingEffectiveness := true }) =
+    some true := by decide
+example : (gateFor "CC-715.6-2").map (evaluate { assessingUse := true, monitoringUse := true, assessingEffectiveness := true }) =
+    some false := by decide
+example : (gateFor "CC-715.6-3-P").map (evaluate { inspectionGrantedSub1di := true }) =
+    some true := by decide
+example : (gateFor "CC-715.6-3-P").map (evaluate { disclosureReasonablyIdentifying := true }) =
+    some false := by decide
+example : (gateFor "CC-715.6-3-X").map (evaluate { disclosureReasonablyIdentifying := true }) =
+    some true := by decide
+example : (gateFor "CC-715.6-3-X").map (evaluate { inspectionGrantedSub1di := true }) =
+    some false := by decide
+example : (gateFor "CC-715.6-6").map (evaluate { measureEndKnown := true, observationKnown := true, observationDateCount := 101, secondAnniversaryDateCount := 100 }) =
+    some true := by decide
+example : (gateFor "CC-715.6-6").map (evaluate { measureEndKnown := true, observationKnown := true, observationDateCount := 100, secondAnniversaryDateCount := 100 }) =
+    some false := by decide
+example : (gateFor "CC-715.6-6").map (evaluate { measureEndKnown := true, observationDateCount := 101, secondAnniversaryDateCount := 100 }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcAlternativeMeasuresB
