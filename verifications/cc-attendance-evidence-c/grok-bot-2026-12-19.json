@@ -1,0 +1,1023 @@
+{
+ "run": {
+  "role": "lawyer agent, independent verification run (judge only; no fixes, no drafting)",
+  "who": "lawyer agent, independent verification run: Grok Bot. The runner did not declare an underlying model family or version (recorded as unknown). The drafter's family is recorded in the block's registry entry (first verification: OpenAI Codex GPT-6 family), but because this runner's family is undeclared, whether it differs from the drafter's cannot be established, so the run is filed as second-reading, not cross-family-judge.",
+  "modelFamily": "unknown (Grok Bot)",
+  "model": "unknown",
+  "date": "2026-12-19",
+  "block": "cc-attendance-evidence-c",
+  "statementHash": "stmt-8f0e6a1e (as recorded in the registry entry and claim issue #1323; not recomputed)",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "repoCommitJudged": "upstream main ab3277f9c9bde3d0c52c3cf90eddabb45bd6ecbf; results/cc-attendance-evidence-c-rules.json last changed in ec93a1de0 (lift, 2026-12-17) and identical at the branch base efd9a5298",
+  "packets": "Assembled from results/cc-attendance-evidence-c-rules.json and tools/rules_cc-attendance-evidence-c.py, against the full English and French text of ss. 715, 715.01, 715.1 and 715.2 extracted from the pinned XML (eng/acts/C-46.xml, fra/lois/C-46.xml), plus docs/rule-shape.md and docs/error-patterns.md.",
+  "relationToEarlierRuns": "The registry records two earlier readings: the drafter's same-family second reading (second-reading.json, recheck second-reading-recheck.json) and the cross-family judge google-gemini-4-hydrogen-2026-12-17. The .md summaries and registry entries were read before judging; the raw verdict JSON files were opened only after every verdict in perRule was written and frozen (blind verdicts sha256 82071851ea850cc6101d23c39e0f23f5506601edbbf16493225db8fdf7960224).",
+  "applicability": "ss. 715, 715.01, 715.1 and 715.2 are in force in the pinned consolidation. sources.md records the 2006-01-02 boundary for ss. 715.1 and 715.2 and the 2008-05-29 boundary for s. 715(2.1)."
+ },
+ "mechanical": {
+  "tools/rules_cc-attendance-evidence-c.py": "C-46 cc-attendance-evidence-c: 15 rules {'applicationGate': 3, 'definition': 2, 'permission': 7, 'power': 3}; 25 edges (21 resolved, 4 marked unencoded); 2 definition links; 29 prose conditions; 8 combinations; 5 golden kind theorems; all quote, override-words and section checks pass",
+  "quote and override-words anchors": "15 quotes and all override words checked as verbatim substrings of the English section text: 0 failures",
+  "tools/accounting.py": "accounting: 15 rules, 0 unaccounted items",
+  "tools/comparators.py": "comparator accounting: 0 formula rules, 0 unaccounted items",
+  "tools/check_golden.py --committed-only": "GOLDEN CHECK PASSED (committed-only)",
+  "tools/check_golden.py": "GOLDEN CHECK PASSED",
+  "tools/check_counts.py": "COUNTS CHECK PASSED",
+  "tools/check_design_rules.py": "design-rules: 100 warning(s), 0 error(s); 2 warnings concern cc-attendance-evidence-c (its generator declares no drafting family header and no reading family header), pre-existing and unrelated to this run",
+  "tools/test_law_history.py": "Ran 4 tests: OK",
+  "tests/test_semantic_*.py": "test_semantic_ci_verdict, test_semantic_coverage, test_semantic_criminal_meaning, test_semantic_gate_inventory, test_semantic_labour, test_semantic_v2: OK",
+  "tools/regenerate-check.sh": "regeneration check: PASS (every generated file matches a fresh regeneration)",
+  "grep sorry|native_decide in CaLaw/": "no matches",
+  "LEAN_NUM_THREADS=1 lake build CaLaw.Rules.AttendanceEvidence": "Build completed successfully (3 jobs)",
+  "lake build CaLaw": "Full-tree build not run (RAM limits on the shared box); left to GitHub Actions CI. This verification PR modifies no .lean file."
+ },
+ "accounting": {
+  "command": "python3 tools/accounting.py --rules results/cc-attendance-evidence-c-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml",
+  "result": "accounting: 15 rules, 0 unaccounted items"
+ },
+ "totals": {
+  "rulesJudged": 15,
+  "rulesTotal": 15,
+  "fieldsJudged": 120,
+  "ok": 105,
+  "wrong": 1,
+  "contestable": 10,
+  "missing": 4,
+  "byField": {
+   "kind": {
+    "ok": 15
+   },
+   "actor": {
+    "ok": 12,
+    "contestable": 3
+   },
+   "statement": {
+    "wrong": 1,
+    "ok": 12,
+    "contestable": 2
+   },
+   "conditions": {
+    "ok": 10,
+    "missing": 4,
+    "contestable": 1
+   },
+   "amounts": {
+    "ok": 15
+   },
+   "formula": {
+    "ok": 15
+   },
+   "overrides": {
+    "contestable": 4,
+    "ok": 11
+   },
+   "defLinks": {
+    "ok": 15
+   }
+  },
+  "rulesRightOnEveryField": 4,
+  "rulesRightOnEveryFieldIds": [
+   "CC-715.01-3",
+   "CC-715.01-4",
+   "CC-715.1-2",
+   "CC-715.2-2"
+  ]
+ },
+ "defects": [
+  {
+   "id": "D-1",
+   "rules": [
+    "CC-715-1"
+   ],
+   "fields": [
+    "statement"
+   ],
+   "class": "statement presents incomplete conditions as sufficient (omitted carve-out)",
+   "summary": "The statement says the court may receive the earlier evidence \"when the prescribed unavailability and presence conditions are established\", omitting the closing carve-out \"unless the accused proves that the accused did not have full opportunity to cross-examine the witness\" (FR \"à moins que l'accusé n'établisse qu'il n'a pas eu l'occasion voulue de contre-interroger le témoin\"). The conditions and the exception edge carry it."
+  },
+  {
+   "id": "D-2",
+   "rules": [
+    "CC-715-2"
+   ],
+   "fields": [
+    "conditions"
+   ],
+   "class": "conditions omit a statutory trigger",
+   "summary": "Conditions omit \"in the prosecution of the accused for any other offence\" (FR \"lors de la poursuite de l'accusé pour toute autre infraction\"). The statement carries it."
+  },
+  {
+   "id": "D-3",
+   "rules": [
+    "CC-715-2.1"
+   ],
+   "fields": [
+    "conditions"
+   ],
+   "class": "conditions omit a scope limit",
+   "summary": "Conditions omit \"for the purposes referred to in those subsections\" (FR \"aux fins visées à ces paragraphes\"). The statement carries it."
+  },
+  {
+   "id": "D-4",
+   "rules": [
+    "CC-715-3",
+    "CC-715.01-5"
+   ],
+   "fields": [
+    "conditions"
+   ],
+   "class": "deeming rules whose conditions omit the section scope limit (pattern 42, partial)",
+   "summary": "Both conditions carry the absconding absence but not \"For the purposes of this section\" (FR \"Pour l'application du présent article\"). Conditions are not empty, so this is the partial form of pattern 42. Both statements carry the scope."
+  }
+ ],
+ "contestable": [
+  {
+   "rule": "CC-715-1",
+   "field": "overrides",
+   "reason": "The exception edge quotes \"unless the accused proves that the accused did not have full opportunity to cross-examine the witness\" but targets \"715(1)\", the rule's own provision. The carve-out is internal to the subsection and already carried as a condition; a self-targeting edge is a modelling choice."
+  },
+  {
+   "rule": "CC-715.1-1",
+   "field": "overrides",
+   "reason": "The exception edge quotes the \"unless the presiding judge or justice is of the opinion ...\" clause but targets \"715.1(1)\", the rule's own provision; the carve-out is internal and carried as a condition."
+  },
+  {
+   "rule": "CC-715.2-1",
+   "field": "overrides",
+   "reason": "Self-targeting exception edge to \"715.2(1)\" quoting the internal unless clause, which is also carried as a condition."
+  },
+  {
+   "rule": "CC-715-4",
+   "field": "actor",
+   "reason": "The actor is \"the trial court\", but s. 715(4) names no actor: \"Subsections (1) to (3) do not apply in respect of evidence received under subsection 540(7).\" Reading the court applying the exclusion as bearer is defensible; the text itself is impersonal."
+  },
+  {
+   "rule": "CC-715.01-6",
+   "field": "actor",
+   "reason": "The actor is \"the trial court\", but s. 715.01(6) names no actor. Reading the court applying the exclusion as bearer is defensible."
+  },
+  {
+   "rule": "CC-715.01-2",
+   "field": "actor",
+   "reason": "The actor is \"the party intending to produce the transcript\", the party on whom the notice condition falls. s. 715.01(2) is a receivability condition (\"No transcript is to be received in evidence unless\"), so the bearer could also be read as the court deciding receipt."
+  },
+  {
+   "rule": "CC-715.01-2",
+   "field": "overrides",
+   "reason": "One exception edge to 715.01(1). s. 715.01(2) applies to any transcript received under the section, and s. 715.01(4) is a further route by which preliminary-inquiry evidence \"may be received in evidence\". Whether the notice gate also needs an edge to 715.01(4) is arguable; (4) operates \"for the purposes referred to in\" subsection (1)."
+  },
+  {
+   "rule": "CC-715.01-1",
+   "field": "statement",
+   "reason": "\"admissible at the accused's trial under this route when its terms are met\" refers to the conditions rather than stating \"in the presence of an accused during a voir dire or preliminary inquiry held in relation to the accused's trial\"; \"despite section 715\" is carried. The conditions carry the omitted terms."
+  },
+  {
+   "rule": "CC-715.2-1",
+   "field": "statement",
+   "reason": "The statement records the bilingual difference and says \"Cases with only possible difficulty are reserved.\" EN \"may have difficulty doing so\" vs FR \"éprouve de la difficulté à le faire\"; reserving the possible-difficulty case is a disclosed partial-coverage note, which rule-shape allows a statement to record, but whether the shared meaning requires actual difficulty is interpretive."
+  },
+  {
+   "rule": "CC-715.2-1",
+   "field": "conditions",
+   "reason": "\"has difficulty doing so because of a mental or physical disability, satisfying both language texts\" adopts the narrower French reading. On the English text alone, \"may have difficulty\" could reach possible difficulty."
+  }
+ ],
+ "gapCalls": [
+  {
+   "id": "G1",
+   "rules": "CC-715.01-1, CC-715.01-3, CC-715.01-4",
+   "what": "Meaning of \"police officer\" as defined in s. 183 (\"any officer, constable or other person employed for the preservation and maintenance of the public peace\"). No encoded definition rule for it was found, so defLinks has no target.",
+   "where": "C-46 s. 183, outside the block"
+  },
+  {
+   "id": "G2",
+   "rules": "CC-715-1",
+   "what": "\"full opportunity to cross-examine\" and the statutory term \"insane\".",
+   "where": "case law"
+  },
+  {
+   "id": "G3",
+   "rules": "CC-715-2.1, CC-715.01-4",
+   "what": "Scope of a justice's permission under paragraph 537(1)(j.1), and the subsection 537(1.02) warning.",
+   "where": "ss. 537(1)(j.1) and 537(1.02), outside the block"
+  },
+  {
+   "id": "G4",
+   "rules": "CC-715-4, CC-715.01-6",
+   "what": "What counts as evidence \"received under subsection 540(7)\".",
+   "where": "s. 540(7)-(9), outside the block"
+  },
+  {
+   "id": "G5",
+   "rules": "CC-715.1-1, CC-715.2-1",
+   "what": "\"within a reasonable time\", \"describes the acts complained of\", \"adopts the contents\", and \"interfere with the proper administration of justice\".",
+   "where": "case law"
+  },
+  {
+   "id": "G6",
+   "rules": "CC-715.1-1, CC-715.2-1",
+   "what": "Meaning of \"victim\" in s. 2, linked as CC-2-VICTIM.",
+   "where": "s. 2, encoded in cc-foundations-general"
+  }
+ ],
+ "escalations": [
+  {
+   "id": "E-715.2",
+   "rule": "CC-715.2-1",
+   "question": "Does s. 715.2(1) cover a witness who may have difficulty communicating (EN \"may have difficulty doing so\") or only one who actually has difficulty (FR \"éprouve de la difficulté à le faire\")?",
+   "thisRun": "The encoded rule takes the shared narrower reading and reserves possible-difficulty-only cases; statement and conditions marked contestable, not wrong."
+  }
+ ],
+ "guidanceNotes": [],
+ "bilingualNotes": [
+  {
+   "rule": "CC-715-3",
+   "note": "diverge-shared-meaning. FR \"ce dernier est réputé avoir été présent\" does not repeat EN \"during the taking of the evidence\"; the shared meaning is presence when the evidence was taken."
+  },
+  {
+   "rule": "CC-715.01-2",
+   "note": "diverge-shared-meaning. FR \"La recevabilité en preuve de la transcription est subordonnée à la remise\" states the condition positively; EN \"No transcript is to be received in evidence unless\". Same effect."
+  },
+  {
+   "rule": "CC-715.01-4",
+   "note": "diverge-shared-meaning. FR \"le témoignage fourni par un témoin\" speaks of a witness's testimony; EN \"evidence that has been taken\". Read with subsection (1), the shared meaning is the police officer's preliminary-inquiry testimony."
+  },
+  {
+   "rule": "CC-715.01-5",
+   "note": "diverge-shared-meaning. FR \"ce dernier est réputé avoir été présent\" omits EN \"during the taking of the evidence\"; shared meaning unchanged."
+  },
+  {
+   "rule": "CC-715.2-1",
+   "note": "diverge-escalate. EN \"may have difficulty doing so by reason of a mental or physical disability\" vs FR \"éprouve de la difficulté à le faire en raison d'une déficience mentale ou physique\": possible vs actual difficulty."
+  }
+ ],
+ "bilingualPass": {
+  "CC-715-1": "agree. FR \"l'occasion voulue de contre-interroger\" corresponds to EN \"full opportunity to cross-examine\"; same operative content.",
+  "CC-715-2": "agree. Same operative content in both languages.",
+  "CC-715-2.1": "agree. FR \"parce qu'il s'est vu accorder par un juge de paix ... la permission de ne pas comparaître\" matches EN \"further to the permission of a justice\".",
+  "CC-715-3": "diverge-shared-meaning. FR \"ce dernier est réputé avoir été présent\" does not repeat EN \"during the taking of the evidence\"; the shared meaning is presence when the evidence was taken.",
+  "CC-715-4": "agree. FR \"Les paragraphes (1) à (3) ne s'appliquent pas aux éléments de preuve reçus au titre du paragraphe 540(7).\"",
+  "CC-715.01-1": "agree. FR \"Malgré l'article 715\" ... \"est recevable en preuve\".",
+  "CC-715.01-2": "diverge-shared-meaning. FR \"La recevabilité en preuve de la transcription est subordonnée à la remise\" states the condition positively; EN \"No transcript is to be received in evidence unless\". Same effect.",
+  "CC-715.01-3": "agree.",
+  "CC-715.01-4": "diverge-shared-meaning. FR \"le témoignage fourni par un témoin\" speaks of a witness's testimony; EN \"evidence that has been taken\". Read with subsection (1), the shared meaning is the police officer's preliminary-inquiry testimony.",
+  "CC-715.01-5": "diverge-shared-meaning. FR \"ce dernier est réputé avoir été présent\" omits EN \"during the taking of the evidence\"; shared meaning unchanged.",
+  "CC-715.01-6": "agree. FR \"Le présent article ne s'applique toutefois pas\".",
+  "CC-715.1-1": "agree. FR \"sauf si le juge ou le juge de paix qui préside est d'avis\" matches the unless clause.",
+  "CC-715.1-2": "agree.",
+  "CC-715.2-1": "diverge-escalate. EN \"may have difficulty doing so by reason of a mental or physical disability\" vs FR \"éprouve de la difficulté à le faire en raison d'une déficience mentale ou physique\": possible vs actual difficulty.",
+  "CC-715.2-2": "agree."
+ },
+ "bilingualSummary": {
+  "agree": 10,
+  "diverge-shared-meaning": 4,
+  "diverge-escalate": 1
+ },
+ "perRule": {
+  "CC-715-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"it may be admitted as evidence in the proceedings without further proof\" permits admission: permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "\"at the trial of an accused\" ... \"it may be admitted\": the trial court decides admission."
+   },
+   "statement": {
+    "verdict": "wrong",
+    "reason": "\"when the prescribed unavailability and presence conditions are established\" presents those conditions as sufficient, but s. 715(1) ends \"unless the accused proves that the accused did not have full opportunity to cross-examine the witness\" (FR \"à moins que l'accusé n'établisse qu'il n'a pas eu l'occasion voulue de contre-interroger le témoin\"). The statement omits that carve-out, which the conditions and overrides carry."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Four conditions carry the prior-evidence sources, the refusal or sworn-inference grounds (a)-(d) (\"refuses to be sworn or to give evidence\"), \"it is proved that the evidence was taken in the presence of the accused\", and the cross-examination carve-out."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "The exception edge quotes \"unless the accused proves that the accused did not have full opportunity to cross-examine the witness\" but targets \"715(1)\", the rule's own provision. The carve-out is internal to the subsection and already carried as a condition; a self-targeting edge is a modelling choice."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Uses no term defined elsewhere that is encoded as a definition rule."
+   },
+   "bilingual": "agree. FR \"l'occasion voulue de contre-interroger\" corresponds to EN \"full opportunity to cross-examine\"; same operative content.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"may be admitted as evidence in the prosecution of the accused for any other offence\": permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Admission in the prosecution: the trial court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Carries \"in the prosecution of the accused for any other offence\" and \"on the same proof and in the same manner in all respects, as it might, according to law, be admitted\". FR \"pour toute autre infraction, sur la même preuve et de la même manière, à tous égards\"."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "The conditions record the source of the evidence and the same proof and manner, but not the trigger \"in the prosecution of the accused for any other offence\" (FR \"lors de la poursuite de l'accusé pour toute autre infraction\"). The statement carries it; conditions do not."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override, exception or deeming words in s. 715(2)."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "agree. Same operative content in both languages.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715-2.1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"may be admitted as evidence\": permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Admission: the trial court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Carries \"Despite subsections (1) and (2)\", \"taken at a preliminary inquiry in the absence of the accused\", \"for the purposes referred to in those subsections\" and \"absent further to the permission of a justice granted under paragraph 537(1)(j.1)\"."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "Conditions carry the justice's permission under paragraph 537(1)(j.1) and the testimony given in the accused's absence, but not the scope limit \"for the purposes referred to in those subsections\" (FR \"aux fins visées à ces paragraphes\"), i.e. the purposes in ss. 715(1) and (2). The statement carries it."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Two notwithstanding edges to 715(1) and 715(2), quoting \"Despite subsections (1) and (2)\" (FR \"Malgré les paragraphes (1) et (2)\")."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link; justice and paragraph 537(1)(j.1) are external context."
+   },
+   "bilingual": "agree. FR \"parce qu'il s'est vu accorder par un juge de paix ... la permission de ne pas comparaître\" matches EN \"further to the permission of a justice\".",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Statutory deeming (\"the accused is deemed to have been present\"); rule-shape carries deeming rules as definition."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "\"the Act\" for a definition/deeming rule."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Carries \"For the purposes of this section\", absence \"by reason of having absconded\", and both deemings: present during the taking of the evidence and full opportunity to cross-examine."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "The condition carries the absconding absence, but not the scope limit \"For the purposes of this section\" (FR \"Pour l'application du présent article\"). Pattern 42 concerns deeming rules whose conditions omit scope limits; here conditions are not empty, but the scope limit is still absent from them. The statement carries it."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Two deeming edges, one for each deeming (\"deemed to have been present during the taking of the evidence\" and \"to have had full opportunity to cross-examine the witness\"), both targetEncoded false as deeming edges must be."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "diverge-shared-meaning. FR \"ce dernier est réputé avoir été présent\" does not repeat EN \"during the taking of the evidence\"; the shared meaning is presence when the evidence was taken.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715-4": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"Subsections (1) to (3) do not apply in respect of evidence received under subsection 540(7)\" fixes when ss. 715(1)-(3) apply: applicationGate."
+   },
+   "actor": {
+    "verdict": "contestable",
+    "reason": "The actor is \"the trial court\", but s. 715(4) names no actor: \"Subsections (1) to (3) do not apply in respect of evidence received under subsection 540(7).\" Reading the court applying the exclusion as bearer is defensible; the text itself is impersonal."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "States the exclusion and notes that subsections (1) to (3) include (2.1)."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "\"The evidence was received under subsection 540(7).\""
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Exception edges to 715(1), 715(2), 715(2.1) and 715(3), quoting \"Subsections (1) to (3) do not apply\"."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "agree. FR \"Les paragraphes (1) à (3) ne s'appliquent pas aux éléments de preuve reçus au titre du paragraphe 540(7).\"",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.01-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"may be received in evidence at that trial\": permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Admission at trial: the trial court."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "\"admissible at the accused's trial under this route when its terms are met\" refers to the conditions rather than stating \"in the presence of an accused during a voir dire or preliminary inquiry held in relation to the accused's trial\"; \"despite section 715\" is carried. The conditions carry the omitted terms."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Police officer \"as defined in section 183\", testimony \"in the presence of an accused during a voir dire or preliminary inquiry held in relation to the accused's trial\"."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Notwithstanding edges to 715(1), (2), (2.1), (3) and (4), quoting \"Despite section 715\"."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "\"police officer, as defined in section 183\": no encoded definition rule for the s. 183 police officer was found, so there is no link target; recorded as a gap call."
+   },
+   "bilingual": "agree. FR \"Malgré l'article 715\" ... \"est recevable en preuve\".",
+   "gapCalls": [
+    "G-PO"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.01-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"No transcript is to be received in evidence unless\": gates receipt under the section: applicationGate."
+   },
+   "actor": {
+    "verdict": "contestable",
+    "reason": "The actor is \"the party intending to produce the transcript\", the party on whom the notice condition falls. s. 715.01(2) is a receivability condition (\"No transcript is to be received in evidence unless\"), so the bearer could also be read as the court deciding receipt."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Carries reasonable notice of the intention and a copy given to the party against whom it is to be produced."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Notice and copy condition matches the text."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "One exception edge to 715.01(1). s. 715.01(2) applies to any transcript received under the section, and s. 715.01(4) is a further route by which preliminary-inquiry evidence \"may be received in evidence\". Whether the notice gate also needs an edge to 715.01(4) is arguable; (4) operates \"for the purposes referred to in\" subsection (1)."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "diverge-shared-meaning. FR \"La recevabilité en preuve de la transcription est subordonnée à la remise\" states the condition positively; EN \"No transcript is to be received in evidence unless\". Same effect.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.01-3": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"The court may require the attendance of the police officer\": power."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "\"The court\" (FR \"Le tribunal\")."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Attendance \"for the purposes of examination or cross-examination, as the case may be\"."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Links the power to the police officer's testimony in the section; the subsection states no further condition."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "s. 183 police officer definition is not encoded; gap call."
+   },
+   "bilingual": "agree.",
+   "gapCalls": [
+    "G-PO"
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.01-4": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"may be received in evidence\": permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "Admission at trial: the trial court."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Carries \"Despite subsection (1)\", preliminary-inquiry evidence in the accused's absence, \"for the purposes referred to in that subsection\", and absence \"authorized by a justice under paragraph 537(1)(j.1)\"."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "Justice authorization under paragraph 537(1)(j.1) and testimony taken during that absence at the preliminary inquiry held in relation to the trial."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Notwithstanding edge to 715.01(1), quoting \"Despite subsection (1)\"."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "diverge-shared-meaning. FR \"le témoignage fourni par un témoin\" speaks of a witness's testimony; EN \"evidence that has been taken\". Read with subsection (1), the shared meaning is the police officer's preliminary-inquiry testimony.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.01-5": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "Statutory deeming; definition by rule-shape convention."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "\"the Act\"."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Carries \"For the purposes of this section\", absence by absconding during a voir dire or preliminary inquiry, and both deemings."
+   },
+   "conditions": {
+    "verdict": "missing",
+    "reason": "The condition carries the absconding absence, but not the scope limit \"For the purposes of this section\" (FR \"Pour l'application du présent article\"). The statement carries it."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Two deeming edges, one per deeming, targetEncoded false."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "diverge-shared-meaning. FR \"ce dernier est réputé avoir été présent\" omits EN \"during the taking of the evidence\"; shared meaning unchanged.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.01-6": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"This section does not apply to any evidence received under subsection 540(7)\": applicationGate."
+   },
+   "actor": {
+    "verdict": "contestable",
+    "reason": "The actor is \"the trial court\", but s. 715.01(6) names no actor. Reading the court applying the exclusion as bearer is defensible."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Matches the subsection."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "\"The evidence was received under subsection 540(7).\""
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity; amounts empty."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "Exception edges to 715.01(1)-(5), quoting \"This section does not apply\"."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "agree. FR \"Le présent article ne s'applique toutefois pas\".",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.1-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"is admissible in evidence if\": permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "The court hearing the proceeding decides admissibility."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Carries the proceeding against an accused, under eighteen at the time of the alleged offence, recording within a reasonable time describing the acts complained of, adoption while testifying, and the unless clause on the proper administration of justice."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "All four operative conditions are carried."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "\"under the age of eighteen years\" is carried in the conditions; amounts empty is acceptable for a prose age threshold stated in conditions."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed; formula null."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "The exception edge quotes the \"unless the presiding judge or justice is of the opinion ...\" clause but targets \"715.1(1)\", the rule's own provision; the carve-out is internal and carried as a condition."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Links CC-2-VICTIM for \"victim\"."
+   },
+   "bilingual": "agree. FR \"sauf si le juge ou le juge de paix qui préside est d'avis\" matches the unless clause.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.1-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"may prohibit any other use\": power."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "\"The presiding judge or justice\"."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Matches the subsection."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "The recording is one referred to in subsection (1)."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "agree.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.2-1": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"is admissible in evidence if\": permission."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "The court hearing the proceeding."
+   },
+   "statement": {
+    "verdict": "contestable",
+    "reason": "The statement records the bilingual difference and says \"Cases with only possible difficulty are reserved.\" EN \"may have difficulty doing so\" vs FR \"éprouve de la difficulté à le faire\"; reserving the possible-difficulty case is a disclosed partial-coverage note, which rule-shape allows a statement to record, but whether the shared meaning requires actual difficulty is interpretive."
+   },
+   "conditions": {
+    "verdict": "contestable",
+    "reason": "\"has difficulty doing so because of a mental or physical disability, satisfying both language texts\" adopts the narrower French reading. On the English text alone, \"may have difficulty\" could reach possible difficulty."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed."
+   },
+   "overrides": {
+    "verdict": "contestable",
+    "reason": "Self-targeting exception edge to \"715.2(1)\" quoting the internal unless clause, which is also carried as a condition."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "Links CC-2-VICTIM for \"victim\"."
+   },
+   "bilingual": "diverge-escalate. EN \"may have difficulty doing so by reason of a mental or physical disability\" vs FR \"éprouve de la difficulté à le faire en raison d'une déficience mentale ou physique\": possible vs actual difficulty.",
+   "gapCalls": [],
+   "escalations": [
+    "E-715.2"
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-715.2-2": {
+   "kind": {
+    "verdict": "ok",
+    "reason": "\"may prohibit any other use\": power."
+   },
+   "actor": {
+    "verdict": "ok",
+    "reason": "\"The presiding judge or justice\"."
+   },
+   "statement": {
+    "verdict": "ok",
+    "reason": "Matches the subsection."
+   },
+   "conditions": {
+    "verdict": "ok",
+    "reason": "The recording is one referred to in subsection (1)."
+   },
+   "amounts": {
+    "verdict": "ok",
+    "reason": "No quantity."
+   },
+   "formula": {
+    "verdict": "ok",
+    "reason": "Nothing computed."
+   },
+   "overrides": {
+    "verdict": "ok",
+    "reason": "No override words."
+   },
+   "defLinks": {
+    "verdict": "ok",
+    "reason": "No defined term requiring a link."
+   },
+   "bilingual": "agree.",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "versions after the pinned date"
+   ]
+  }
+ },
+ "disagreements": [
+  {
+   "rule": "CC-715-4",
+   "field": "actor",
+   "thisRun": "contestable",
+   "google-gemini-4-hydrogen-2026-12-17": "wrong",
+   "note": "Gemini marks the actor wrong and says a statutory non-application gate carries actor 'the Act'. This run marks it contestable: the subsection names no actor, and reading the court that applies the exclusion as bearer is defensible, though 'the Act' fits the convention better."
+  },
+  {
+   "rule": "CC-715.01-1",
+   "field": "statement",
+   "thisRun": "contestable",
+   "google-gemini-4-hydrogen-2026-12-17": "ok",
+   "note": "Gemini marks the statement ok because it delegates the presence and proceeding-type requirements to the conditions ('when its terms are met'). This run marks it contestable because the statement itself does not state 'in the presence of an accused during a voir dire or preliminary inquiry held in relation to the accused's trial'."
+  },
+  {
+   "rule": "CC-715.01-2",
+   "field": "actor",
+   "thisRun": "contestable",
+   "google-gemini-4-hydrogen-2026-12-17": "wrong",
+   "note": "Gemini marks the actor wrong: the party intending to produce the transcript is the party who meets the notice condition, not necessarily the bearer of a receivability rule. This run marks it contestable for the same reason, short of wrong because that party is the one the subsection addresses."
+  },
+  {
+   "rule": "CC-715.01-2",
+   "field": "overrides",
+   "thisRun": "contestable",
+   "google-gemini-4-hydrogen-2026-12-17": "missing",
+   "note": "Gemini marks overrides missing for want of an exception edge to 715.01(4). This run marks it contestable: s. 715.01(2) applies to any transcript received under the section, but s. 715.01(4) operates 'for the purposes referred to in' subsection (1), so whether a separate edge is required is arguable."
+  },
+  {
+   "rule": "CC-715.01-6",
+   "field": "actor",
+   "thisRun": "contestable",
+   "google-gemini-4-hydrogen-2026-12-17": "wrong",
+   "note": "Gemini marks the actor wrong and says the gate's actor is 'the Act'. This run marks it contestable: the subsection names no actor."
+  }
+ ],
+ "sameFamilyRecheckDifferences": [
+  {
+   "rule": "CC-715-2",
+   "field": "conditions",
+   "thisRun": "missing",
+   "sameFamilyRecheck": "resolved",
+   "list": "findings"
+  },
+  {
+   "rule": "CC-715-2.1",
+   "field": "conditions",
+   "thisRun": "missing",
+   "sameFamilyRecheck": "resolved",
+   "list": "findings"
+  },
+  {
+   "rule": "CC-715-3",
+   "field": "conditions",
+   "thisRun": "missing",
+   "sameFamilyRecheck": "resolved",
+   "list": "findings"
+  },
+  {
+   "rule": "CC-715.01-1",
+   "field": "statement",
+   "thisRun": "contestable",
+   "sameFamilyRecheck": "resolved",
+   "list": "findings"
+  },
+  {
+   "rule": "CC-715.01-5",
+   "field": "conditions",
+   "thisRun": "missing",
+   "sameFamilyRecheck": "resolved",
+   "list": "findings"
+  },
+  {
+   "rule": "CC-715.2-1",
+   "field": "statement",
+   "thisRun": "contestable",
+   "sameFamilyRecheck": "resolved",
+   "list": "findings"
+  },
+  {
+   "rule": "CC-715-1",
+   "field": "statement",
+   "thisRun": "wrong",
+   "sameFamilyRecheck": "pass",
+   "list": "supplemental"
+  }
+ ],
+ "notChecked": [
+  "case law",
+  "guidance divergence",
+  "provisions outside the closure (ss. 183, 537, 540), read only for gap calls",
+  "versions after the pinned date",
+  "statement hash stmt-8f0e6a1e (not recomputed)",
+  "French version: covered; every scoped provision was read in full in English and French"
+ ]
+}
