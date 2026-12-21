@@ -81,6 +81,21 @@ BREAK = ["CC-321-BREAK"]
 PLACE = ["CC-348-3"]
 
 
+LIFTED = {
+    'CC-345': 'stopConveyance',
+    'CC-356-1': 'section356Offence',
+    'CC-356-1-A-I': 'stealPostalItem',
+    'CC-356-1-A-II': 'stealMailContainer',
+    'CC-356-1-A-III': 'stealCanadaPostKey',
+    'CC-356-1-A1': 'keyWithIntent',
+    'CC-356-1-B': 'knowingPossession',
+    'CC-356-1-C': 'fraudulentRedirection',
+    'CC-356-2': 'valueNeedNotBeProved',
+    'CC-356-3-A': 'section356Offence',
+    'CC-356-3-B': 'section356Offence',
+}
+
+
 DATA = [
     R('CC-345', '345', '345', 'penalty', 'the person',
       'A person who stops a mail conveyance with intent to rob or search it is guilty of an indictable offence and liable to imprisonment for life.',
@@ -237,7 +252,8 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        lines.append(f"    mailPropertyCond := some .{r['mailPropertyCond']} }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -270,6 +286,59 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.extend("""private def postalTheft : MailPropertyCase :=
+  { stealsItem := true, itemSentByPost := true, custodyStage := .depositedBeforeDelivery }
+
+example : MailPropertyCond.eval { stopsMailConveyance := true } .english .stopConveyance = false := by decide
+example : MailPropertyCond.eval { stopsMailConveyance := true, intendsToSearchConveyance := true }
+    .english .stopConveyance = true := by decide
+example : MailPropertyCond.eval postalTheft .english .stealPostalItem = true := by decide
+example : MailPropertyCond.eval { postalTheft with custodyStage := .deliveredBeforeReceipt }
+    .english .stealPostalItem = true := by decide
+example : MailPropertyCond.eval { postalTheft with custodyStage := .beforeDeposit }
+    .english .stealPostalItem = false := by decide
+example : MailPropertyCond.eval { postalTheft with custodyStage := .receivedByAddresseeOrAuthorizedPerson }
+    .english .stealPostalItem = false := by decide
+example : MailPropertyCond.eval { stealsItem := true, isMailConveyingContainerOrCovering := true }
+    .english .stealMailContainer = true := by decide
+example : MailPropertyCond.eval { isMailConveyingContainerOrCovering := true }
+    .english .stealMailContainer = false := by decide
+example : MailPropertyCond.eval { stealsItem := true, isKeySuitedToCanadaPostLock := true }
+    .english .stealCanadaPostKey = true := by decide
+example : MailPropertyCond.eval { stealsItem := true, isKeySuitedToMailReceptacleOrDevice := true }
+    .english .stealCanadaPostKey = false := by decide
+
+private def originalReceptacleKey : MailPropertyCase :=
+  { makesPossessesOrUsesKey := true, intendsParagraphAOffence := true
+    isKeySuitedToMailReceptacleOrDevice := true }
+
+example : MailPropertyCond.eval originalReceptacleKey .english .keyWithIntent = true := by decide
+example : MailPropertyCond.eval originalReceptacleKey .french .keyWithIntent = false := by decide
+example : MailPropertyCond.eval { originalReceptacleKey with keyIsCopy := true }
+    .french .keyWithIntent = true := by decide
+example : MailPropertyCond.eval { originalReceptacleKey with intendsParagraphAOffence := false }
+    .english .keyWithIntent = false := by decide
+example : rule_CC_356_1.mailPropertyCond.any
+    (MailPropertyCond.eval originalReceptacleKey .french) = false := by decide
+example : rule_CC_356_3_A.mailPropertyCond.any
+    (MailPropertyCond.eval originalReceptacleKey .english) = true := by decide
+example : rule_CC_356_3_B.mailPropertyCond.any
+    (MailPropertyCond.eval originalReceptacleKey .french) = false := by decide
+example : MailPropertyCond.eval { possessesItem := true, knowsItemUsedInParagraphAOrA1Offence := true }
+    .english .knowingPossession = true := by decide
+example : MailPropertyCond.eval
+    { possessesItem := true, knowsParagraphAOrA1OffenceCommittedInRespectOfItem := true }
+    .english .knowingPossession = true := by decide
+example : MailPropertyCond.eval { possessesItem := true } .english .knowingPossession = false := by decide
+example : MailPropertyCond.eval { itemSentByPost := true, fraudulentlyCausesRedirectionOfItem := true }
+    .english .fraudulentRedirection = true := by decide
+example : MailPropertyCond.eval { fraudulentlyRedirectsItem := true }
+    .english .fraudulentRedirection = false := by decide
+example : MailPropertyCond.eval { proceedingsUnderSection356 := true }
+    .english .valueNeedNotBeProved = true := by decide
+example : MailPropertyCond.eval {} .english .valueNeedNotBeProved = false := by decide
+""".splitlines())
+    lines.append("")
     lines.append("end CaLaw.Rules.CcMailProperty")
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:
@@ -292,7 +361,7 @@ def main():
     labels = [s["label"] for s in inst["sections"] if s["ctx"] == "body" and s["label"] in {"345", "356"}]
     texts = section_texts(os.path.join(XML_DIR, inst["file"]))
     texts = {k: re.sub(r" +([,;:.])", r"\1", v) for k, v in texts.items()}
-    rules = DATA
+    rules = [dict(rule, mailPropertyCond=LIFTED[rule["id"]]) for rule in DATA]
     failures = []
     ids = [r["id"] for r in rules]
     if len(ids) != len(set(ids)):

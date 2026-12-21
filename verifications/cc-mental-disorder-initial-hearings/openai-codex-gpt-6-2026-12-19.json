@@ -1,0 +1,753 @@
+{
+  "run": {
+    "block": "cc-mental-disorder-initial-hearings",
+    "agentRole": "independent lawyer agent; second reading",
+    "modelFamilyVersion": "OpenAI Codex GPT-6",
+    "date": "2026-12-19",
+    "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR; point-in-time 2026-07-18; XML current-date 2026-07-21",
+    "applicableInterval": "[section-specific start dates, 2026-07-19); see source-applicability.md for the paired commencement and transition evidence",
+    "englishXmlSha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "frenchXmlSha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "packet": "Official EN/FR C-46 XML, Body ss. 672.45–672.49; results/cc-mental-disorder-initial-hearings-rules.json; block dependencies and golden corpus; docs/rule-shape.md; docs/error-patterns.md; verifications/cc-mental-disorder-initial-hearings/source-applicability.md (version starts, commencement, transition and dependency evidence)",
+    "layer": "second-reading",
+    "statementHash": "stmt-915bad14",
+    "drafterFamilyRecordedOnMain": true
+  },
+  "rules": [
+    {
+      "rule": "CC-672.45-1-OWN-MOTION",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power is correctly distinguished from the mandatory application route; the text says the court ‘may of its own motion’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the express actor: ‘the court may’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The own-motion hearing power follows either qualifying verdict and is accurately stated: ‘hold a disposition hearing’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition preserves both verdict alternatives: ‘not criminally responsible ... or unfit to stand trial’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or deadline occurs in subsection (1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This discretionary hearing power has no statutory formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or displacement wording applies to this subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked terms track the express accused, court, verdict, unfitness and disposition concepts in subsection (1)."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.45-1-APPLICATION",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is mandatory on application: ‘shall on application’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court must hold the hearing: ‘the court ... shall ... hold’."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The duty is correctly tied to an application by either named applicant: ‘the accused or the prosecutor’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both a qualifying verdict and an application are required by ‘Where a verdict ... is rendered’ and ‘on application’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (1) states no numeric amount or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The hearing duty has no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or displacement phrase appears here."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The links cover the accused, court, qualifying verdict, unfitness, disposition and prosecutor named in the subsection."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.45-1.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision imposes a mandatory transmission duty: ‘it shall send without delay’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the actor in ‘If the court does not hold a hearing’."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN enumerates ‘any transcript’, ‘any other document or information’ and ‘all exhibits’; FR says ‘tout procès-verbal’ and ‘tout autre renseignement ou pièce’. These categories do not establish identical boundaries for transcript/procès-verbal or exhibit/pièce; the rule appropriately reserves material-scope cases."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The duty depends on no subsection (1) hearing and possession of the material: ‘if ... in its possession’; the bilingual category boundary remains reserved."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or deadline is present; ‘without delay’ is a promptness standard, not a number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula is expressed or required."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edge is stated in subsection (1.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked court and Review Board concepts match the named sender and recipient; no missing defined term is apparent in the provision."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.45-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The disposition is mandatory only when both statutory satisfaction points hold: ‘shall make ... if it is satisfied’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the express actor at the disposition hearing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The duty is limited to making a disposition in respect of the accused at the hearing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conjunctive predicates are retained: ‘can readily do so’ and ‘a disposition should be made without delay’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computational formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or displacement language occurs in subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The accused, court and disposition links match the operative text."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.46-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "This is a saving rule continuing existing instruments until Board disposition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule is an Act-imposed continuation, not a discretionary act by a person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It preserves the listed instrument ‘subject to its terms’ until the Review Board makes a disposition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The court must make no disposition at the hearing, and the instrument must be ‘in force at the time’ of the qualifying verdict."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numerical amount or time period appears."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The recorded saving edge reflects ‘continues in force, subject to its terms’; it is correctly marked as an external, unencoded target rather than a target rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to the encoded court, accused, disposition, verdict, hospital and Review Board terms are supported. The separate gap call identifies the unencoded s. 2 definitions of release order, appearance notice, summons and undertaking."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.46-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court ‘may’ exercise this replacement power, so power is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is expressly authorized to vacate and replace the instrument."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Both texts require a demonstrated basis—EN ‘on cause being shown’, FR ‘si la nécessité lui en est démontrée’. FR also expressly limits listed instruments to those ‘qui est toujours en vigueur’, unlike EN. The record properly leaves the shared threshold and this added qualification unresolved."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Pending Board disposition and the listed subsection (1) instruments are common conditions. The exact ‘cause’/‘necessity’ standard and FR’s ‘still in force’ restriction are not textually identical, so the reservation is warranted."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This order-making power has no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The edge is correctly sourced and directed by ‘Despite subsection (1)’ to subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to the encoded court, accused, disposition, verdict, hospital and Review Board terms are supported. The separate gap call identifies the unencoded s. 2 definitions of release order, appearance notice, summons and undertaking."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.47-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Board ‘shall’ hold a hearing and make a disposition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board is the express duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both ‘as soon as is practicable’ and the outer ‘not later than forty-five days’ are retained, with the verdict as trigger."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The qualifying verdict and the court making no disposition are both retained."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 45-day outer deadline is carried from ‘forty-five days after the verdict was rendered’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The time rule is stated as an anchored duration, not an arithmetic formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (1) contains no override; subsection (2)'s separate extension is recorded in its own rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, Review Board, court, disposition and qualifying verdict links match the text."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.47-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court ‘may extend’ the hearing time, a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is expressly the actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The extension is limited to time for the subsection (1) hearing and capped at 90 days after the verdict."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The express predicate is court satisfaction of ‘exceptional circumstances that warrant it’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 90-day maximum and verdict anchor match ‘maximum of ninety days after the verdict was rendered’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "This is an anchored procedural deadline, not a typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The extension edge is on subsection (2), pointing to the subsection (1) hearing it extends, as ‘may extend the time for holding a hearing under subsection (1)’ directs."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The court is the only linked defined actor required by this provision."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.47-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Board ‘shall’ hold the hearing and make a disposition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board is the named duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "EN requires both a hearing and disposition by 90 days; FR says ‘tenir l’audience et rendre sa décision’ by the end of the 90-day period. The stated common duty captures both acts and the deadline."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is a court disposition under s. 672.54 other than an absolute discharge, as the English text states and the French exception confirms."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The amount is 90 days after the court disposition, matching ‘ninety days after the disposition was made’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula is encoded; the statutory event and duration are stated directly."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in subsection (3); the high-risk override is in subsection (4)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The accused, Board, court and disposition concepts are linked as used in the provision."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.47-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Board has a mandatory hearing and disposition duty: ‘shall’."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board is the stated actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule retains the high-risk trigger, 45-day deadline, paragraph 672.54(c) disposition and restrictions in s. 672.64(3)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is a court disposition under s. 672.64(3), not merely high-risk status in the abstract."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The 45 days run ‘after the day on which the disposition is made’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The statutory deadline is event-anchored prose, not a formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "‘Despite subsections (1) to (3)’ correctly points from subsection (4) to each of those three branches; ‘subject to the restrictions’ correctly points to the unencoded subsection 672.64(3) limit."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The accused, Board, court, disposition, verdict and s. 672.54 disposition concepts are linked; the high-risk restriction remains explicitly external."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.47-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court ‘may extend’ the hearing time, so this is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is expressly authorized to extend time."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The extension only changes the subsection (4) hearing time and cannot exceed 90 days after the court disposition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The required predicate is satisfaction that ‘exceptional circumstances ... warrant it’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The maximum is 90 days from the subsection (4) disposition, as the text says ‘after the day on which the disposition is made’."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The deadline is expressed directly and has no typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge correctly targets the hearing duty in subsection (4): ‘extend the time for holding a hearing under subsection (4)’."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court and disposition links match the actor and event anchor."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.48-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Review Board ‘shall determine’ fitness, a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board is the express actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The Board determines its opinion of fitness ‘at the time of the hearing’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule preserves both the prior unfit finding and a hearing to make or review a disposition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies to this determination."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or displacement appears in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, Board, disposition and unfitness links are supported by the provision."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.48-2-BOARD-REFERRAL",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Upon the specified fitness determination, the Board ‘shall order’ return to court."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board is the duty bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The rule ties referral to a fitness determination under subsection (1) at that hearing, consistent with FR ‘au moment de l’audience’."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition requires the Board to determine the accused fit to stand trial at the subsection (1) hearing."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount or duration occurs in subsection (2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The chairperson's separate subsection (3) route is not an override of this duty."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The accused, Board, court and fitness terms are linked to the statutory concepts."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.48-2-COURT-VERDICT",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court ‘shall’ act after return, establishing a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the explicit actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN directs the court to ‘try the issue and render a verdict’; FR says it is referred to the court so it ‘décide de son aptitude’. The shared core is a court determination of fitness. The English specifies trial/verdict procedure that FR does not state in those terms, so retaining that divergence as a reserved point is appropriate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both versions require return to court after a Board finding of fitness; FR expressly ties that finding to ‘au moment de l’audience’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount is stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override is present; the chairperson route is separately encoded in subsection (3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, Board, court and fitness terms are the only linked concepts needed here."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.48-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The chairperson ‘may’ order return, so the provision is a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chairperson of the Review Board is expressly named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The return-to-court power is conditioned on both consents and both chairperson opinions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The accused must be detained in a hospital; both the accused and hospital person in charge consent; and the chairperson holds each opinion in paragraphs (a) and (b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "‘Within a reasonable period’ is qualitative statutory language, not a numeric period."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This separate chairperson power does not displace the Board duty in subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The linked accused, chairperson, Board, hospital and fitness/disposition concepts correspond to the text."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.49-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Board or chairperson ‘may require’ detention, a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both the Review Board and chairperson are named actors."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It states hospital detention until the court determines fitness, only on the stated reasonable-grounds basis."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Both versions say ‘continue to be detained in a hospital’ / ‘continue à être détenu dans un hôpital’, which implies existing detention. Neither expressly states ‘if already detained’; recording prior detention as a separate prerequisite is plausible but not explicit, so this point remains contestable."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or fixed period is stated; detention ends on the court's fitness determination."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or displacement occurs in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, Board, chairperson, court, disposition, hospital and unfitness links correspond to statutory language."
+        }
+      }
+    },
+    {
+      "rule": "CC-672.49-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The Board or chairperson ‘shall send’ a copy, establishing a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Board and chairperson are the stated senders."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN requires a copy of ‘a disposition made pursuant to section 672.47’; FR applies to an ‘ordonnance de renvoi’. Both support prompt copies of a referral order to the two recipients, but whether the broader English category controls where there is no referral order remains unresolved."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The record correctly states the English disposition trigger and reserves the French referral-order scope; do not treat the broader scope as a resolved shared condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "‘Without delay’ is promptness language, not a stated numerical period."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula applies."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override appears in subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The accused, Attorney General, Board, chairperson, court and disposition concepts are linked; the text expressly identifies the provincial Attorney General of trial."
+        }
+      }
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-672.45-1.1",
+      "field": "statement",
+      "question": "Do English and French material categories have identical scope?",
+      "readingA": "EN names ‘any transcript’, any related document or information, and all filed exhibits.",
+      "readingB": "FR names ‘tout procès-verbal’ and other related information or pieces.",
+      "decision": "contestable; preserve exact material-scope reservation."
+    },
+    {
+      "rule": "CC-672.46-2",
+      "field": "statement/conditions",
+      "question": "What shared threshold and in-force condition applies?",
+      "readingA": "EN says ‘on cause being shown’ and lists instruments referred to in subsection (1).",
+      "readingB": "FR says ‘si la nécessité lui en est démontrée’ and limits listed instruments to those ‘qui est toujours en vigueur’. ",
+      "decision": "contestable at the threshold and explicit continuing-force boundary; retain both text descriptions."
+    },
+    {
+      "rule": "CC-672.47-3",
+      "field": "statement",
+      "question": "Does the common duty include both hearing and disposition by the 90-day deadline?",
+      "readingA": "EN expressly requires ‘hold a hearing and make a disposition’ no later than 90 days after the disposition.",
+      "readingB": "FR expressly requires ‘tenir l’audience et rendre sa décision’ by the end of the 90-day period.",
+      "decision": "ok; both languages express the same two acts and deadline."
+    },
+    {
+      "rule": "CC-672.48-2-COURT-VERDICT",
+      "field": "statement",
+      "question": "Is trial-and-verdict procedure common to both versions?",
+      "readingA": "EN: court shall ‘try the issue and render a verdict’.",
+      "readingB": "FR: court decides ‘de son aptitude à subir son procès’.",
+      "decision": "contestable; shared duty is a court fitness determination, while formal procedure wording differs."
+    },
+    {
+      "rule": "CC-672.49-1",
+      "field": "conditions",
+      "question": "Does ‘continue to be detained’ expressly require existing hospital detention?",
+      "readingA": "EN says ‘continue to be detained in a hospital’.",
+      "readingB": "FR says ‘continue à être détenu dans un hôpital’.",
+      "decision": "contestable; continuation implies prior detention but neither text separately states the encoded prerequisite."
+    },
+    {
+      "rule": "CC-672.49-2",
+      "field": "statement/conditions",
+      "question": "Does the copy duty cover every s. 672.47 disposition or only a referral order?",
+      "readingA": "EN: ‘a disposition made pursuant to section 672.47’.",
+      "readingB": "FR: ‘une ordonnance de renvoi en vertu de l’article 672.47’.",
+      "decision": "contestable beyond the shared referral-order core; retain both recipients and promptness."
+    }
+  ],
+  "gapCalls": [
+    {
+      "what": "The precise bilingual boundaries of transcript/procès-verbal and exhibit/pièce in s. 672.45(1.1).",
+      "whereItLives": "Application of the two language versions to particular records and materials; no concrete material facts are supplied.",
+      "limits": "CC-672.45-1.1 statement and conditions."
+    },
+    {
+      "what": "Application of the s. 672.46(2) cause/necessity threshold and whether a listed instrument is still in force.",
+      "whereItLives": "The facts and evidentiary record in an individual variation application.",
+      "limits": "CC-672.46-2 statement and conditions."
+    },
+    {
+      "what": "Whether the English procedural terms in s. 672.48(2) require a formal trial and verdict procedure beyond the shared fitness determination.",
+      "whereItLives": "Case law and procedural law outside this packet.",
+      "limits": "CC-672.48-2-COURT-VERDICT statement."
+    },
+    {
+      "what": "Whether s. 672.49(1) permits an order where the accused was not already detained in hospital, and the scope of the s. 672.49(2) copy duty beyond referral orders.",
+      "whereItLives": "Application to concrete detention status and the bilingual scope of ‘disposition’/‘ordonnance de renvoi’.",
+      "limits": "CC-672.49-1 conditions; CC-672.49-2 statement and conditions."
+    },
+    {
+      "what": "Section 672.46(1)–(2) uses the defined terms “release order”, “appearance notice”, “summons” and “undertaking”, which are not encoded as definition rules in the checked providers; the detention-order category remains distinct.",
+      "whereItLives": "Criminal Code s. 2 definitions and the relevant Part XVI instruments; see source-applicability.md dependency closure note.",
+      "limits": "CC-672.46-1 and CC-672.46-2 defLinks; individual instrument status and terms are fact-dependent."
+    }
+  ],
+  "guidanceNotes": [],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedMenu": {
+    "French version": "checked for all five sections; differences are separately recorded above",
+    "case law": "not checked",
+    "guidance divergence": "not checked",
+    "provisions outside the closure": "not checked beyond the listed dependency closure",
+    "versions after the pinned date": "not checked"
+  },
+  "aggregate": {
+    "rules": 17,
+    "fieldsJudged": 136,
+    "ok": 129,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 7,
+    "gapCalls": 5,
+    "escalations": 6,
+    "formulaRules": 0,
+    "accountingUnaccounted": 0,
+    "comparators": "not-applicable",
+    "boundary": "not-applicable",
+    "priorDisagreements": "No prior reasoning used as evidence. Against the registry's same-family final reading after sealing, field-level verdict labels differ on CC-672.45-1.1 statement, CC-672.46-2 statement and conditions, CC-672.48-2-COURT-VERDICT statement, CC-672.49-1 conditions, and CC-672.49-2 statement and conditions: this run records contestable points, while the prior summary reports all fields passed. The source-text reservations in some earlier notes overlap, but the verdict-label difference is retained. No disagreement on CC-672.47-3."
+  }
+}
