@@ -7,6 +7,7 @@ namespace CaLaw.Lifts.CcRemediationAgreementsB
 -- The one-year anniversary, limitation expiry, observation and notice times share a chronology. The caller supplies the calendar anniversary.
 
 structure CaseFacts where
+  anniversaryKnown : Bool := false
   appliedAfterDeadline71534p : Bool := false
   asSoonAsPracticable : Bool := false
   complianceDeclaration7154 : Bool := false
@@ -21,10 +22,11 @@ structure CaseFacts where
   courtWithholdsOrderInWholeOrPart : Bool := false
   courtWithholdsReasonsInWholeOrPart : Bool := false
   coveredOffence : Bool := false
-  deadlinesKnown : Bool := false
   justiceMinisterRecommendsOrder : Bool := false
   justiceMinisterRecommendsRegulations : Bool := false
+  limitationExpiryKnown : Bool := false
   limitationExpiryMinutes : Nat := 0
+  noLimitationExpiry : Bool := false
   noNotice : Bool := false
   notice71533ToOrganizationForOffence : Bool := false
   noticeBeforeEffectiveDate : Bool := false
@@ -65,7 +67,7 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g0 => c.prosecutorAppliesToCourt && c.courtSatisfiedContinuingCompliance71537sub6
   | .g1 => c.prosecutorAppliesForTermination && c.courtSatisfiedOrganizationBreachedTerm
   | .g2 => c.terminationOrder71539
-  | .g3 => c.terminationOrder71539 && c.deadlinesKnown && ((decide (c.limitationExpiryMinutes < c.oneYearAnniversaryMinutes) && decide (c.nowMinutes ≥ c.limitationExpiryMinutes) && (c.noNotice || (c.noticeGiven && decide (c.noticeMinutes ≥ c.limitationExpiryMinutes)))) || (decide (c.oneYearAnniversaryMinutes ≤ c.limitationExpiryMinutes) && decide (c.nowMinutes > c.oneYearAnniversaryMinutes) && (c.noNotice || (c.noticeGiven && decide (c.noticeMinutes > c.oneYearAnniversaryMinutes)))))
+  | .g3 => c.terminationOrder71539 && c.anniversaryKnown && ((c.limitationExpiryKnown && decide (c.limitationExpiryMinutes < c.oneYearAnniversaryMinutes) && decide (c.nowMinutes ≥ c.limitationExpiryMinutes) && (c.noNotice || (c.noticeGiven && decide (c.noticeMinutes ≥ c.limitationExpiryMinutes)))) || ((c.noLimitationExpiry || (c.limitationExpiryKnown && decide (c.oneYearAnniversaryMinutes ≤ c.limitationExpiryMinutes))) && decide (c.nowMinutes > c.oneYearAnniversaryMinutes) && (c.noNotice || (c.noticeGiven && decide (c.noticeMinutes > c.oneYearAnniversaryMinutes)))))
   | .g4 => c.prosecutorAppliesForDeclaration && c.courtSatisfiedOrganizationComplied
   | .g5 => c.complianceDeclaration7154
   | .g6 => c.complianceDeclaration7154
@@ -106,19 +108,25 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
-example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, deadlinesKnown := true, noticeGiven := true, noticeMinutes := 10, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 20, nowMinutes := 10 }) =
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, limitationExpiryKnown := true, noticeGiven := true, noticeMinutes := 10, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 20, nowMinutes := 10 }) =
     some true := by decide
-example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, deadlinesKnown := true, noticeGiven := true, noticeMinutes := 9, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 20, nowMinutes := 11 }) =
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, limitationExpiryKnown := true, noticeGiven := true, noticeMinutes := 9, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 20, nowMinutes := 11 }) =
     some false := by decide
-example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, deadlinesKnown := true, noNotice := true, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 20, nowMinutes := 9 }) =
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, limitationExpiryKnown := true, noNotice := true, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 20, nowMinutes := 9 }) =
     some false := by decide
-example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, deadlinesKnown := true, noNotice := true, limitationExpiryMinutes := 20, oneYearAnniversaryMinutes := 10, nowMinutes := 10 }) =
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, limitationExpiryKnown := true, noNotice := true, limitationExpiryMinutes := 20, oneYearAnniversaryMinutes := 10, nowMinutes := 10 }) =
     some false := by decide
-example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, deadlinesKnown := true, noticeGiven := true, noticeMinutes := 10, limitationExpiryMinutes := 20, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, limitationExpiryKnown := true, noticeGiven := true, noticeMinutes := 10, limitationExpiryMinutes := 20, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
     some false := by decide
-example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, deadlinesKnown := true, noNotice := true, limitationExpiryMinutes := 20, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, limitationExpiryKnown := true, noNotice := true, limitationExpiryMinutes := 20, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
     some true := by decide
-example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, deadlinesKnown := true, noticeGiven := true, noticeMinutes := 10, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, limitationExpiryKnown := true, noticeGiven := true, noticeMinutes := 10, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
+    some false := by decide
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, limitationExpiryKnown := true, noNotice := true, limitationExpiryMinutes := 10, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
+    some true := by decide
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, noLimitationExpiry := true, noNotice := true, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
+    some true := by decide
+example : (gateFor "CC-715.39-3").map (evaluate { terminationOrder71539 := true, anniversaryKnown := true, noNotice := true, oneYearAnniversaryMinutes := 10, nowMinutes := 11 }) =
     some false := by decide
 
 end CaLaw.Lifts.CcRemediationAgreementsB
