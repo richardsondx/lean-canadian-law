@@ -39,3 +39,21 @@ CC-742.7-1	c.conditionalSentenceOrder && c.imprisonedForOtherOffence
 CC-742.7-2	(c.custodyOrderedUnderC || c.custodyOrderedUnderD) && c.servingOtherImprisonmentAtOrder
 CC-742.7-3	c.servingSub2Custody && c.servingOtherImprisonment
 CC-742.7-4	c.communityPortionRemaining && (c.releasedOnParole || c.statutoryRelease || c.earnedRemission || c.sentenceExpiry)
+#test	CC-742.6-1.1	true	warrantUnderF=true,dateKnown=true,dateCount=20230114,transitionPermits=true
+#test	CC-742.6-1.1	false	warrantUnderF=true,dateKnown=true,dateCount=20230113,transitionPermits=true
+#test	CC-742.6-1.1	false	warrantUnderF=true,dateKnown=true,dateCount=20230114
+#test	CC-742.6-1.1	false	warrantUnderF=true,dateCount=20230114,transitionPermits=true
+#test	CC-742.6-1.1	false	dateKnown=true,dateCount=20230114,transitionPermits=true
+#test	CC-742.6-3.2	true	heldOutsideProvince=true,proceedingsInOtherPlace=true,noProvincialConsent=true,noQualifyingFederalConsent=true
+#test	CC-742.6-3.2	false	heldOutsideProvince=true,proceedingsInOtherPlace=true,noQualifyingFederalConsent=true
+#test	CC-742.6-3.2	false	heldOutsideProvince=true,proceedingsInOtherPlace=true,noProvincialConsent=true
+#test	CC-742.6-5	true	intendsProduceReport=true,reasonableNoticeBeforeHearingToOffender=true,copyBeforeHearingToOffender=true
+#test	CC-742.6-5	false	intendsProduceReport=true,reasonableNoticeBeforeHearingToOffender=true
+#test	CC-742.6-14	true	unreasonableExecutionDelay=true,periodAppropriateForJustice=true,notDeemedServedSub15=true
+#test	CC-742.6-14	false	unreasonableExecutionDelay=true,periodAppropriateForJustice=true
+#test	CC-742.6-15	true	reasonableExcuseFound=true
+#test	CC-742.6-15	false	reasonableExcuseNotProved=true
+#test	CC-742.6-16	true	breachEstablishedOnBalance=true,reasonableExcuseNotProved=true,exceptionalCase=true,servesJustice=true
+#test	CC-742.6-16	false	breachEstablishedOnBalance=true,reasonableExcuseNotProved=true,servesJustice=true
+#test	CC-742.7-4	true	communityPortionRemaining=true,statutoryRelease=true
+#test	CC-742.7-4	false	statutoryRelease=true

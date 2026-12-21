@@ -197,5 +197,41 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-742.6-1.1").map (evaluate { warrantUnderF := true, dateKnown := true, dateCount := 20230114, transitionPermits := true }) =
+    some true := by decide
+example : (gateFor "CC-742.6-1.1").map (evaluate { warrantUnderF := true, dateKnown := true, dateCount := 20230113, transitionPermits := true }) =
+    some false := by decide
+example : (gateFor "CC-742.6-1.1").map (evaluate { warrantUnderF := true, dateKnown := true, dateCount := 20230114 }) =
+    some false := by decide
+example : (gateFor "CC-742.6-1.1").map (evaluate { warrantUnderF := true, dateCount := 20230114, transitionPermits := true }) =
+    some false := by decide
+example : (gateFor "CC-742.6-1.1").map (evaluate { dateKnown := true, dateCount := 20230114, transitionPermits := true }) =
+    some false := by decide
+example : (gateFor "CC-742.6-3.2").map (evaluate { heldOutsideProvince := true, proceedingsInOtherPlace := true, noProvincialConsent := true, noQualifyingFederalConsent := true }) =
+    some true := by decide
+example : (gateFor "CC-742.6-3.2").map (evaluate { heldOutsideProvince := true, proceedingsInOtherPlace := true, noQualifyingFederalConsent := true }) =
+    some false := by decide
+example : (gateFor "CC-742.6-3.2").map (evaluate { heldOutsideProvince := true, proceedingsInOtherPlace := true, noProvincialConsent := true }) =
+    some false := by decide
+example : (gateFor "CC-742.6-5").map (evaluate { intendsProduceReport := true, reasonableNoticeBeforeHearingToOffender := true, copyBeforeHearingToOffender := true }) =
+    some true := by decide
+example : (gateFor "CC-742.6-5").map (evaluate { intendsProduceReport := true, reasonableNoticeBeforeHearingToOffender := true }) =
+    some false := by decide
+example : (gateFor "CC-742.6-14").map (evaluate { unreasonableExecutionDelay := true, periodAppropriateForJustice := true, notDeemedServedSub15 := true }) =
+    some true := by decide
+example : (gateFor "CC-742.6-14").map (evaluate { unreasonableExecutionDelay := true, periodAppropriateForJustice := true }) =
+    some false := by decide
+example : (gateFor "CC-742.6-15").map (evaluate { reasonableExcuseFound := true }) =
+    some true := by decide
+example : (gateFor "CC-742.6-15").map (evaluate { reasonableExcuseNotProved := true }) =
+    some false := by decide
+example : (gateFor "CC-742.6-16").map (evaluate { breachEstablishedOnBalance := true, reasonableExcuseNotProved := true, exceptionalCase := true, servesJustice := true }) =
+    some true := by decide
+example : (gateFor "CC-742.6-16").map (evaluate { breachEstablishedOnBalance := true, reasonableExcuseNotProved := true, servesJustice := true }) =
+    some false := by decide
+example : (gateFor "CC-742.7-4").map (evaluate { communityPortionRemaining := true, statutoryRelease := true }) =
+    some true := by decide
+example : (gateFor "CC-742.7-4").map (evaluate { statutoryRelease := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcConditionalSentenceSupervisionBreach
