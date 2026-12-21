@@ -25,8 +25,8 @@ CC-725-2B	c.factsConsidered725c
 CC-725-2-BAR	(c.offenceInNotableCharge || c.offenceDisclosedByNotableFacts) && c.convictionNotSetAsideOrQuashed
 CC-726-ALLOCUTION	c.beforeSentenceDetermination && c.offenderPresent
 CC-726.1-CONSIDER	c.determiningSentence && c.relevantInformationBeforeCourt
-CC-726.11-ENDORSE	c.guilty2631sub1 && c.dateKnown && decide (c.dateCount ≥ 20260717) && (decide (c.dateCount < 20260718) || c.referenceReadWith301)
-CC-726.11-PROOF	c.guilty2631sub1 && c.dateKnown && decide (c.dateCount ≥ 20260717) && (decide (c.dateCount < 20260718) || c.referenceReadWith301) && c.endorsement72611 && c.noContraryEvidence
+CC-726.11-ENDORSE	c.dateKnown && ((c.guilty2631sub1 && decide (c.dateCount = 20260717)) || (c.guilty2631sub1Under301 && decide (c.dateCount ≥ 20260718)))
+CC-726.11-PROOF	c.dateKnown && ((c.guilty2631sub1 && decide (c.dateCount = 20260717)) || (c.guilty2631sub1Under301 && decide (c.dateCount ≥ 20260718))) && c.endorsement72611 && c.noContraryEvidence
 CC-726.2-STATE	c.imposingSentence
 CC-726.2-RECORD	c.imposingSentence
 CC-726.21-ENDORSE	c.guilty && c.againstIntimatePartner && (c.violence || c.threatenedViolence || c.attemptedViolence || c.sexualNature || c.sexualPurpose || c.criminalHarassment || c.offence27901 || c.offence279011) && c.dateKnown && decide (c.dateCount ≥ 20260718)
@@ -38,8 +38,8 @@ CC-726.3-RECORD	c.imposingSentence && c.dateKnown && decide (c.dateCount ≥ 202
 #test	CC-726.11-ENDORSE	false	guilty2631sub1=true,dateKnown=true,dateCount=20260716
 #test	CC-726.11-ENDORSE	true	guilty2631sub1=true,dateKnown=true,dateCount=20260717
 #test	CC-726.11-ENDORSE	false	guilty2631sub1=true,dateKnown=true,dateCount=20260718
-#test	CC-726.11-ENDORSE	true	guilty2631sub1=true,dateKnown=true,dateCount=20260718,referenceReadWith301=true
-#test	CC-726.11-PROOF	false	guilty2631sub1=true,dateKnown=true,dateCount=20260718,referenceReadWith301=true,endorsement72611=true
+#test	CC-726.11-ENDORSE	true	guilty2631sub1Under301=true,dateKnown=true,dateCount=20260718
+#test	CC-726.11-PROOF	false	guilty2631sub1Under301=true,dateKnown=true,dateCount=20260718,endorsement72611=true
 #test	CC-726.21-ENDORSE	false	guilty=true,againstIntimatePartner=true,threatenedViolence=true,dateKnown=true,dateCount=20260717
 #test	CC-726.21-ENDORSE	true	guilty=true,againstIntimatePartner=true,threatenedViolence=true,dateKnown=true,dateCount=20260718
 #test	CC-726.22-ENDORSE	false	guilty3201001=true,dateKnown=true,dateCount=20260717
@@ -48,3 +48,7 @@ CC-726.3-RECORD	c.imposingSentence && c.dateKnown && decide (c.dateCount ≥ 202
 #test	CC-726.3-INQUIRE	true	imposingSentence=true,dateKnown=true,dateCount=20231026
 #test	CC-726.3-RECORD	false	imposingSentence=true,dateKnown=true,dateCount=20231026
 #test	CC-726.3-RECORD	true	imposingSentence=true,dateKnown=true,dateCount=20231026,victimWishesKnown=true
+#test	CC-726.11-ENDORSE	false	guilty2631sub1Under301=true,dateCount=20260718
+#test	CC-726.11-PROOF	true	guilty2631sub1Under301=true,dateKnown=true,dateCount=20260718,endorsement72611=true,noContraryEvidence=true
+#test	CC-726.21-PROOF	true	guilty=true,againstIntimatePartner=true,threatenedViolence=true,dateKnown=true,dateCount=20260718,endorsement72621=true,noContraryEvidence=true
+#test	CC-726.22-PROOF	true	guilty3201001=true,dateKnown=true,dateCount=20260718,endorsement72622=true,noContraryEvidence=true

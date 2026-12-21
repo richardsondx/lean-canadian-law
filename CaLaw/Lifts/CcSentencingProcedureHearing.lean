@@ -40,6 +40,7 @@ structure CaseFacts where
   factsConsidered725c : Bool := false
   guilty : Bool := false
   guilty2631sub1 : Bool := false
+  guilty2631sub1Under301 : Bool := false
   guilty3201001 : Bool := false
   guiltyPlea : Bool := false
   imposingSentence : Bool := false
@@ -70,7 +71,6 @@ structure CaseFacts where
   prosecutorHeard : Bool := false
   prosecutorPresents : Bool := false
   reasonablyAndNormallyAvailable : Bool := false
-  referenceReadWith301 : Bool := false
   relevantEvidence : Bool := false
   relevantFactDisputed : Bool := false
   relevantInformationBeforeCourt : Bool := false
@@ -150,8 +150,8 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g23 => (c.offenceInNotableCharge || c.offenceDisclosedByNotableFacts) && c.convictionNotSetAsideOrQuashed
   | .g24 => c.beforeSentenceDetermination && c.offenderPresent
   | .g25 => c.determiningSentence && c.relevantInformationBeforeCourt
-  | .g26 => c.guilty2631sub1 && c.dateKnown && decide (c.dateCount ≥ 20260717) && (decide (c.dateCount < 20260718) || c.referenceReadWith301)
-  | .g27 => c.guilty2631sub1 && c.dateKnown && decide (c.dateCount ≥ 20260717) && (decide (c.dateCount < 20260718) || c.referenceReadWith301) && c.endorsement72611 && c.noContraryEvidence
+  | .g26 => c.dateKnown && ((c.guilty2631sub1 && decide (c.dateCount = 20260717)) || (c.guilty2631sub1Under301 && decide (c.dateCount ≥ 20260718)))
+  | .g27 => c.dateKnown && ((c.guilty2631sub1 && decide (c.dateCount = 20260717)) || (c.guilty2631sub1Under301 && decide (c.dateCount ≥ 20260718))) && c.endorsement72611 && c.noContraryEvidence
   | .g28 => c.imposingSentence
   | .g29 => c.imposingSentence
   | .g30 => c.guilty && c.againstIntimatePartner && (c.violence || c.threatenedViolence || c.attemptedViolence || c.sexualNature || c.sexualPurpose || c.criminalHarassment || c.offence27901 || c.offence279011) && c.dateKnown && decide (c.dateCount ≥ 20260718)
@@ -210,9 +210,9 @@ example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1 := true, 
     some true := by decide
 example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1 := true, dateKnown := true, dateCount := 20260718 }) =
     some false := by decide
-example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1 := true, dateKnown := true, dateCount := 20260718, referenceReadWith301 := true }) =
+example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1Under301 := true, dateKnown := true, dateCount := 20260718 }) =
     some true := by decide
-example : (gateFor "CC-726.11-PROOF").map (evaluate { guilty2631sub1 := true, dateKnown := true, dateCount := 20260718, referenceReadWith301 := true, endorsement72611 := true }) =
+example : (gateFor "CC-726.11-PROOF").map (evaluate { guilty2631sub1Under301 := true, dateKnown := true, dateCount := 20260718, endorsement72611 := true }) =
     some false := by decide
 example : (gateFor "CC-726.21-ENDORSE").map (evaluate { guilty := true, againstIntimatePartner := true, threatenedViolence := true, dateKnown := true, dateCount := 20260717 }) =
     some false := by decide
@@ -229,6 +229,14 @@ example : (gateFor "CC-726.3-INQUIRE").map (evaluate { imposingSentence := true,
 example : (gateFor "CC-726.3-RECORD").map (evaluate { imposingSentence := true, dateKnown := true, dateCount := 20231026 }) =
     some false := by decide
 example : (gateFor "CC-726.3-RECORD").map (evaluate { imposingSentence := true, dateKnown := true, dateCount := 20231026, victimWishesKnown := true }) =
+    some true := by decide
+example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1Under301 := true, dateCount := 20260718 }) =
+    some false := by decide
+example : (gateFor "CC-726.11-PROOF").map (evaluate { guilty2631sub1Under301 := true, dateKnown := true, dateCount := 20260718, endorsement72611 := true, noContraryEvidence := true }) =
+    some true := by decide
+example : (gateFor "CC-726.21-PROOF").map (evaluate { guilty := true, againstIntimatePartner := true, threatenedViolence := true, dateKnown := true, dateCount := 20260718, endorsement72621 := true, noContraryEvidence := true }) =
+    some true := by decide
+example : (gateFor "CC-726.22-PROOF").map (evaluate { guilty3201001 := true, dateKnown := true, dateCount := 20260718, endorsement72622 := true, noContraryEvidence := true }) =
     some true := by decide
 
 end CaLaw.Lifts.CcSentencingProcedureHearing
