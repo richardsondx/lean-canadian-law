@@ -1,0 +1,5 @@
+# Notice deadlines after termination of a remediation agreement
+
+The typed gate for Criminal Code subsection 715.39(3) follows the two timing phrases in the pinned English and French XML at revision `855cdfc65207a6906c414e09a77d7f93267c5356`. When the limitation period expires first, the notice must precede expiry. The one-year branch includes the supplied last permissible anniversary time. The French text applies the expiry branch only if that period ends first, so coincident endpoints use the anniversary branch in this evaluator.
+
+The caller supplies the computed anniversary and limitation expiry in one chronology, an observation time, and the notice time where a notice was given. The evaluator begins with an established subsection (1) termination order and known deadlines. It does not compute statutory extensions or resolve contested time-of-day facts. Seven kernel examples exercise notice at and before expiry, observation before expiry, notice and observation at the anniversary, no notice after the anniversary, and coincident endpoints.

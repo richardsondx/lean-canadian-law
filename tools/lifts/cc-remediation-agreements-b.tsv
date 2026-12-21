@@ -2,7 +2,7 @@
 CC-715.38-1	c.prosecutorAppliesToCourt && c.courtSatisfiedContinuingCompliance71537sub6
 CC-715.39-1	c.prosecutorAppliesForTermination && c.courtSatisfiedOrganizationBreachedTerm
 CC-715.39-2	c.terminationOrder71539
-CC-715.39-3	c.terminationOrder71539 && c.deadlinesKnown && (c.noNotice || (c.noticeGiven && decide (c.noticeMinutes > min c.oneYearAnniversaryMinutes c.limitationExpiryMinutes))) && decide (c.nowMinutes > min c.oneYearAnniversaryMinutes c.limitationExpiryMinutes)
+CC-715.39-3	c.terminationOrder71539 && c.deadlinesKnown && ((decide (c.limitationExpiryMinutes < c.oneYearAnniversaryMinutes) && decide (c.nowMinutes ≥ c.limitationExpiryMinutes) && (c.noNotice || (c.noticeGiven && decide (c.noticeMinutes ≥ c.limitationExpiryMinutes)))) || (decide (c.oneYearAnniversaryMinutes ≤ c.limitationExpiryMinutes) && decide (c.nowMinutes > c.oneYearAnniversaryMinutes) && (c.noNotice || (c.noticeGiven && decide (c.noticeMinutes > c.oneYearAnniversaryMinutes)))))
 CC-715.4-1	c.prosecutorAppliesForDeclaration && c.courtSatisfiedOrganizationComplied
 CC-715.4-2A	c.complianceDeclaration7154
 CC-715.4-2B	c.complianceDeclaration7154
@@ -17,3 +17,10 @@ CC-715.42-5B	c.personAppliesForReview71542sub2 && c.courtReviews && c.courtSatis
 CC-715.43-1	c.justiceMinisterRecommendsRegulations
 CC-715.43-2	c.justiceMinisterRecommendsOrder
 CC-715.43-3	c.offenceDeletedByOrder && c.notice71533ToOrganizationForOffence && c.noticeBeforeEffectiveDate
+#test	CC-715.39-3	true	terminationOrder71539=true,deadlinesKnown=true,noticeGiven=true,noticeMinutes=10,limitationExpiryMinutes=10,oneYearAnniversaryMinutes=20,nowMinutes=10
+#test	CC-715.39-3	false	terminationOrder71539=true,deadlinesKnown=true,noticeGiven=true,noticeMinutes=9,limitationExpiryMinutes=10,oneYearAnniversaryMinutes=20,nowMinutes=11
+#test	CC-715.39-3	false	terminationOrder71539=true,deadlinesKnown=true,noNotice=true,limitationExpiryMinutes=10,oneYearAnniversaryMinutes=20,nowMinutes=9
+#test	CC-715.39-3	false	terminationOrder71539=true,deadlinesKnown=true,noNotice=true,limitationExpiryMinutes=20,oneYearAnniversaryMinutes=10,nowMinutes=10
+#test	CC-715.39-3	false	terminationOrder71539=true,deadlinesKnown=true,noticeGiven=true,noticeMinutes=10,limitationExpiryMinutes=20,oneYearAnniversaryMinutes=10,nowMinutes=11
+#test	CC-715.39-3	true	terminationOrder71539=true,deadlinesKnown=true,noNotice=true,limitationExpiryMinutes=20,oneYearAnniversaryMinutes=10,nowMinutes=11
+#test	CC-715.39-3	false	terminationOrder71539=true,deadlinesKnown=true,noticeGiven=true,noticeMinutes=10,limitationExpiryMinutes=10,oneYearAnniversaryMinutes=10,nowMinutes=11
