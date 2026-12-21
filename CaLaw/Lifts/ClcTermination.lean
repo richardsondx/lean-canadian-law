@@ -4,6 +4,8 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.ClcTermination
 
+-- Section 230(3) checks whether the local model has the facts to evaluate deeming.
+-- Apply CaLaw.Labour.covered to determine whether the prescribed exception defeats it.
 -- Pilot scope. Route validity uses the adjudicated notice, wages or combination schedule.
 
 structure CaseFacts where
@@ -44,6 +46,12 @@ example : (gateFor "CLC-230-1").map (evaluate { laidOff := true, serviceMonths :
 example : (gateFor "CLC-230-1").map (evaluate { laidOff := true, exceptionResolved := true, serviceMonths := 3 }) =
     some true := by decide
 example : (gateFor "CLC-230-1.1").map (evaluate { serviceMonths := 2 }) =
+    some false := by decide
+example : (gateFor "CLC-230-3").map (evaluate { laidOff := true }) =
+    some false := by decide
+example : (gateFor "CLC-230-3").map (evaluate { laidOff := true, exceptionResolved := true, exceptionApplies := true }) =
+    some true := by decide
+example : (gateFor "CLC-230-1").map (evaluate { laidOff := true, exceptionResolved := true, exceptionApplies := true, serviceMonths := 3 }) =
     some false := by decide
 
 end CaLaw.Lifts.ClcTermination
