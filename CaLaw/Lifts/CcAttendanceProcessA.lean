@@ -4,7 +4,7 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcAttendanceProcessA
 
--- English court categories in 699(1). The separate appeal court category remains under bilingual review.
+-- Section 699(1) preserves each text’s court categories. The separately named English appeal court is language-scoped.
 
 structure CaseFacts where
   appealCourt : Bool := false
@@ -13,6 +13,7 @@ structure CaseFacts where
   courtOfAppeal : Bool := false
   criminalCourt : Bool := false
   evidenceAttendanceRequired : Bool := false
+  frenchReading : Bool := false
   governedByRecordProductionSections : Bool := false
   issuedUnderThisPart : Bool := false
   justiceHasJurisdiction : Bool := false
@@ -52,7 +53,7 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g1 => c.likelyMaterialEvidence && c.codeProceeding
   | .g2 => c.likelyMaterialEvidence && (c.nonattendanceShown || c.serviceEvasionShown)
   | .g3 => c.outside698TwoA
-  | .g4 => c.evidenceAttendanceRequired && (c.superiorCriminalCourt || c.courtOfAppeal || c.appealCourt || (c.criminalCourt && c.outsideProvincialJudgePartXIX))
+  | .g4 => c.evidenceAttendanceRequired && (c.superiorCriminalCourt || c.courtOfAppeal || (c.appealCourt && !c.frenchReading) || (c.criminalCourt && c.outsideProvincialJudgePartXIX))
   | .g5 => c.evidenceAttendanceRequired && (c.provincialJudgePartXIX || c.summaryCourtPartXXVII || c.justiceHasJurisdiction)
   | .g6 => c.subpoenaIssued && c.under699TwoB
   | .g7 => c.offence27811 && c.bringToCourt && (c.record || c.therapeuticRecord) && c.governedByRecordProductionSections
@@ -80,5 +81,59 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-697").map (evaluate { evidenceAttendanceRequired := true, codeProceeding := true, outside527 := true }) =
+    some true := by decide
+example : (gateFor "CC-697").map (evaluate { evidenceAttendanceRequired := true, codeProceeding := true }) =
+    some false := by decide
+example : (gateFor "CC-698-1").map (evaluate { likelyMaterialEvidence := true, codeProceeding := true }) =
+    some true := by decide
+example : (gateFor "CC-698-1").map (evaluate { likelyMaterialEvidence := true }) =
+    some false := by decide
+example : (gateFor "CC-698-2").map (evaluate { likelyMaterialEvidence := true, serviceEvasionShown := true }) =
+    some true := by decide
+example : (gateFor "CC-698-2").map (evaluate { likelyMaterialEvidence := true, nonattendanceShown := true }) =
+    some true := by decide
+example : (gateFor "CC-698-2").map (evaluate { likelyMaterialEvidence := true }) =
+    some false := by decide
+example : (gateFor "CC-698-3").map (evaluate { outside698TwoA := true }) =
+    some true := by decide
+example : (gateFor "CC-698-3").map (evaluate { nonattendanceShown := true }) =
+    some false := by decide
+example : (gateFor "CC-699-1").map (evaluate { evidenceAttendanceRequired := true, appealCourt := true }) =
+    some true := by decide
+example : (gateFor "CC-699-1").map (evaluate { evidenceAttendanceRequired := true, appealCourt := true, frenchReading := true }) =
+    some false := by decide
+example : (gateFor "CC-699-1").map (evaluate { evidenceAttendanceRequired := true, courtOfAppeal := true, frenchReading := true }) =
+    some true := by decide
+example : (gateFor "CC-699-1").map (evaluate { evidenceAttendanceRequired := true, criminalCourt := true }) =
+    some false := by decide
+example : (gateFor "CC-699-2").map (evaluate { evidenceAttendanceRequired := true, provincialJudgePartXIX := true }) =
+    some true := by decide
+example : (gateFor "CC-699-2").map (evaluate { evidenceAttendanceRequired := true, courtOfAppeal := true }) =
+    some false := by decide
+example : (gateFor "CC-699-3").map (evaluate { subpoenaIssued := true, under699TwoB := true }) =
+    some true := by decide
+example : (gateFor "CC-699-3").map (evaluate { subpoenaIssued := true }) =
+    some false := by decide
+example : (gateFor "CC-699-5.1").map (evaluate { offence27811 := true, bringToCourt := true, therapeuticRecord := true, governedByRecordProductionSections := true }) =
+    some true := by decide
+example : (gateFor "CC-699-5.1").map (evaluate { offence27811 := true, bringToCourt := true, therapeuticRecord := true }) =
+    some false := by decide
+example : (gateFor "CC-699-7").map (evaluate { offence27811 := true, bringToCourt := true }) =
+    some true := by decide
+example : (gateFor "CC-699-7").map (evaluate { offence27811 := true }) =
+    some false := by decide
+example : (gateFor "CC-700-2").map (evaluate { servedSubpoena := true, issuedUnderThisPart := true }) =
+    some true := by decide
+example : (gateFor "CC-700-2").map (evaluate { subpoenaIssued := true, issuedUnderThisPart := true }) =
+    some false := by decide
+example : (gateFor "CC-701-2").map (evaluate { subpoenaIssued := true, under699TwoB := true }) =
+    some true := by decide
+example : (gateFor "CC-701-2").map (evaluate { subpoenaIssued := true }) =
+    some false := by decide
+example : (gateFor "CC-703-2-ORG").map (evaluate { noOtherServiceMethod := true }) =
+    some true := by decide
+example : (gateFor "CC-703-2-ORG").map (evaluate { subpoenaIssued := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcAttendanceProcessA

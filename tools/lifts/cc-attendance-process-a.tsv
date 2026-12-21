@@ -1,9 +1,9 @@
-# English court categories in 699(1). The separate appeal court category remains under bilingual review.
+# Section 699(1) preserves each text’s court categories. The separately named English appeal court is language-scoped.
 CC-697	c.evidenceAttendanceRequired && c.codeProceeding && c.outside527
 CC-698-1	c.likelyMaterialEvidence && c.codeProceeding
 CC-698-2	c.likelyMaterialEvidence && (c.nonattendanceShown || c.serviceEvasionShown)
 CC-698-3	c.outside698TwoA
-CC-699-1	c.evidenceAttendanceRequired && (c.superiorCriminalCourt || c.courtOfAppeal || c.appealCourt || (c.criminalCourt && c.outsideProvincialJudgePartXIX))
+CC-699-1	c.evidenceAttendanceRequired && (c.superiorCriminalCourt || c.courtOfAppeal || (c.appealCourt && !c.frenchReading) || (c.criminalCourt && c.outsideProvincialJudgePartXIX))
 CC-699-2	c.evidenceAttendanceRequired && (c.provincialJudgePartXIX || c.summaryCourtPartXXVII || c.justiceHasJurisdiction)
 CC-699-3	c.subpoenaIssued && c.under699TwoB
 CC-699-5.1	c.offence27811 && c.bringToCourt && (c.record || c.therapeuticRecord) && c.governedByRecordProductionSections
@@ -11,3 +11,30 @@ CC-699-7	c.offence27811 && c.bringToCourt
 CC-700-2	c.servedSubpoena && c.issuedUnderThisPart
 CC-701-2	c.subpoenaIssued && c.under699TwoB
 CC-703-2-ORG	c.noOtherServiceMethod
+#test	CC-697	true	evidenceAttendanceRequired=true,codeProceeding=true,outside527=true
+#test	CC-697	false	evidenceAttendanceRequired=true,codeProceeding=true
+#test	CC-698-1	true	likelyMaterialEvidence=true,codeProceeding=true
+#test	CC-698-1	false	likelyMaterialEvidence=true
+#test	CC-698-2	true	likelyMaterialEvidence=true,serviceEvasionShown=true
+#test	CC-698-2	true	likelyMaterialEvidence=true,nonattendanceShown=true
+#test	CC-698-2	false	likelyMaterialEvidence=true
+#test	CC-698-3	true	outside698TwoA=true
+#test	CC-698-3	false	nonattendanceShown=true
+#test	CC-699-1	true	evidenceAttendanceRequired=true,appealCourt=true
+#test	CC-699-1	false	evidenceAttendanceRequired=true,appealCourt=true,frenchReading=true
+#test	CC-699-1	true	evidenceAttendanceRequired=true,courtOfAppeal=true,frenchReading=true
+#test	CC-699-1	false	evidenceAttendanceRequired=true,criminalCourt=true
+#test	CC-699-2	true	evidenceAttendanceRequired=true,provincialJudgePartXIX=true
+#test	CC-699-2	false	evidenceAttendanceRequired=true,courtOfAppeal=true
+#test	CC-699-3	true	subpoenaIssued=true,under699TwoB=true
+#test	CC-699-3	false	subpoenaIssued=true
+#test	CC-699-5.1	true	offence27811=true,bringToCourt=true,therapeuticRecord=true,governedByRecordProductionSections=true
+#test	CC-699-5.1	false	offence27811=true,bringToCourt=true,therapeuticRecord=true
+#test	CC-699-7	true	offence27811=true,bringToCourt=true
+#test	CC-699-7	false	offence27811=true
+#test	CC-700-2	true	servedSubpoena=true,issuedUnderThisPart=true
+#test	CC-700-2	false	subpoenaIssued=true,issuedUnderThisPart=true
+#test	CC-701-2	true	subpoenaIssued=true,under699TwoB=true
+#test	CC-701-2	false	subpoenaIssued=true
+#test	CC-703-2-ORG	true	noOtherServiceMethod=true
+#test	CC-703-2-ORG	false	subpoenaIssued=true
