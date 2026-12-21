@@ -1,0 +1,5 @@
+# Alternative-measure record and time scope
+
+The [bilingual review](google-gemini-4-hydrogen-2026-12-17.md) identified the record-origin qualifier in Criminal Code subsection 715.6(6). The lift checks whether the record was kept under one of sections 715.57 to 715.59. Both official versions at source revision `855cdfc65207a6906c414e09a77d7f93267c5356` also place the limit after expiry of two years from the end of the alternative measure. The caller supplies the verified second anniversary and the observation date using the same ordered date representation.
+
+The four kernel cases cover a scoped record after expiry, a scoped record on the anniversary, a missing observation date, and a record without the required origin. The 14 companion examples cover other local access and subsequent disclosure predicates. The existing rule record carries the separate paragraph 721(3)(c) exception. The local evaluator tests the underlying prohibition conditions. The semantic certificate for the existing rule record replays its original prose-condition proof contract.
