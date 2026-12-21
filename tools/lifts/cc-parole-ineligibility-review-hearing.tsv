@@ -13,3 +13,21 @@ CC-745-63-6-b	c.periodNotReduced
 CC-745-63-7	c.decisionUnderSixA || c.decisionUnderSixB
 CC-745-63-8	c.periodNotReduced && c.noDateSet && c.noFurtherApplicationBar && c.applicationMade && c.intervalKnown && decide (c.elapsedYears ≥ 5)
 CC-745-64-2	c.appropriateChiefJusticeDesignatesSuperiorCriminalJudge && (c.yukon || c.northwestTerritories || c.nunavut) && (c.judicialScreening || c.empanellingJury)
+#test	CC-745-63-3	true	jurySupportsReduction=true,unanimous=true
+#test	CC-745-63-3	false	jurySupportsReduction=true
+#test	CC-745-63-4-c	true	reasonableDeliberation=true,presidingJudgeFindsNoUnanimity=true
+#test	CC-745-63-4-c	false	presidingJudgeFindsNoUnanimity=true
+#test	CC-745-63-5-a	true	jurySupportsReduction=true,unanimous=true,juryMemberCount=12,substitutionCount=8
+#test	CC-745-63-5-a	false	jurySupportsReduction=true,unanimous=true,juryMemberCount=12,substitutionCount=7
+#test	CC-745-63-5-a	false	jurySupportsReduction=true,unanimous=true,substitutionCount=0
+#test	CC-745-63-5-b	true	jurySupportsReduction=true,unanimous=true,juryMemberCount=12,terminationCount=8
+#test	CC-745-63-5-b	false	jurySupportsReduction=true,unanimous=true,juryMemberCount=12,substitutionCount=8
+#test	CC-745-63-6-a	true	periodNotReduced=true,dateSet=true,intervalKnown=true,elapsedYears=5
+#test	CC-745-63-6-a	false	periodNotReduced=true,dateSet=true,intervalKnown=true,elapsedYears=4
+#test	CC-745-63-7	true	decisionUnderSixB=true
+#test	CC-745-63-7	false	periodNotReduced=true
+#test	CC-745-63-8	true	periodNotReduced=true,noDateSet=true,noFurtherApplicationBar=true,applicationMade=true,intervalKnown=true,elapsedYears=5
+#test	CC-745-63-8	false	periodNotReduced=true,noDateSet=true,noFurtherApplicationBar=true,applicationMade=true,intervalKnown=true,elapsedYears=4
+#test	CC-745-63-8	false	periodNotReduced=true,noDateSet=true,applicationMade=true,intervalKnown=true,elapsedYears=5
+#test	CC-745-64-2	true	appropriateChiefJusticeDesignatesSuperiorCriminalJudge=true,nunavut=true,empanellingJury=true
+#test	CC-745-64-2	false	appropriateChiefJusticeDesignatesSuperiorCriminalJudge=true,empanellingJury=true

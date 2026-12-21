@@ -91,5 +91,41 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-745-63-3").map (evaluate { jurySupportsReduction := true, unanimous := true }) =
+    some true := by decide
+example : (gateFor "CC-745-63-3").map (evaluate { jurySupportsReduction := true }) =
+    some false := by decide
+example : (gateFor "CC-745-63-4-c").map (evaluate { reasonableDeliberation := true, presidingJudgeFindsNoUnanimity := true }) =
+    some true := by decide
+example : (gateFor "CC-745-63-4-c").map (evaluate { presidingJudgeFindsNoUnanimity := true }) =
+    some false := by decide
+example : (gateFor "CC-745-63-5-a").map (evaluate { jurySupportsReduction := true, unanimous := true, juryMemberCount := 12, substitutionCount := 8 }) =
+    some true := by decide
+example : (gateFor "CC-745-63-5-a").map (evaluate { jurySupportsReduction := true, unanimous := true, juryMemberCount := 12, substitutionCount := 7 }) =
+    some false := by decide
+example : (gateFor "CC-745-63-5-a").map (evaluate { jurySupportsReduction := true, unanimous := true, substitutionCount := 0 }) =
+    some false := by decide
+example : (gateFor "CC-745-63-5-b").map (evaluate { jurySupportsReduction := true, unanimous := true, juryMemberCount := 12, terminationCount := 8 }) =
+    some true := by decide
+example : (gateFor "CC-745-63-5-b").map (evaluate { jurySupportsReduction := true, unanimous := true, juryMemberCount := 12, substitutionCount := 8 }) =
+    some false := by decide
+example : (gateFor "CC-745-63-6-a").map (evaluate { periodNotReduced := true, dateSet := true, intervalKnown := true, elapsedYears := 5 }) =
+    some true := by decide
+example : (gateFor "CC-745-63-6-a").map (evaluate { periodNotReduced := true, dateSet := true, intervalKnown := true, elapsedYears := 4 }) =
+    some false := by decide
+example : (gateFor "CC-745-63-7").map (evaluate { decisionUnderSixB := true }) =
+    some true := by decide
+example : (gateFor "CC-745-63-7").map (evaluate { periodNotReduced := true }) =
+    some false := by decide
+example : (gateFor "CC-745-63-8").map (evaluate { periodNotReduced := true, noDateSet := true, noFurtherApplicationBar := true, applicationMade := true, intervalKnown := true, elapsedYears := 5 }) =
+    some true := by decide
+example : (gateFor "CC-745-63-8").map (evaluate { periodNotReduced := true, noDateSet := true, noFurtherApplicationBar := true, applicationMade := true, intervalKnown := true, elapsedYears := 4 }) =
+    some false := by decide
+example : (gateFor "CC-745-63-8").map (evaluate { periodNotReduced := true, noDateSet := true, applicationMade := true, intervalKnown := true, elapsedYears := 5 }) =
+    some false := by decide
+example : (gateFor "CC-745-64-2").map (evaluate { appropriateChiefJusticeDesignatesSuperiorCriminalJudge := true, nunavut := true, empanellingJury := true }) =
+    some true := by decide
+example : (gateFor "CC-745-64-2").map (evaluate { appropriateChiefJusticeDesignatesSuperiorCriminalJudge := true, empanellingJury := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcParoleIneligibilityReviewHearing
