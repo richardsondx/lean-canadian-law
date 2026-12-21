@@ -4,6 +4,7 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcMentalDisorderStays
 
+-- The unfitness information finding is supplied under the selected English or French reading.
 
 structure CaseFacts where
   appealAgainstStay672851sub7 : Bool := false
@@ -17,7 +18,6 @@ structure CaseFacts where
   boardRecommendsInquiry : Bool := false
   boardRelevantInformation : Bool := false
   boardStillUnfit : Bool := false
-  clearInformation : Bool := false
   completedInquiry672851 : Bool := false
   courtFitnessEverUnlikely : Bool := false
   courtNoSignificantPublicThreat : Bool := false
@@ -33,6 +33,7 @@ structure CaseFacts where
   inquirySub4 : Bool := false
   stayNotOrdered : Bool := false
   stayOrdered672851 : Bool := false
+  unfitnessInformationMeetsSelectedLanguageStandard : Bool := false
 
 inductive Gate where
   | g0 -- CC-672.851-1
@@ -55,7 +56,7 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g3 => c.courtRelevantInformation && c.courtStillUnfit && c.courtFitnessEverUnlikely && c.courtNoSignificantPublicThreat
   | .g4 => c.inquirySub3 || c.inquirySub4
   | .g5 => c.inquiry672851
-  | .g6 => c.completedInquiry672851 && c.clearInformation && c.courtStillUnfit && c.courtFitnessEverUnlikely && c.courtNoSignificantPublicThreat && c.courtStayServesJustice
+  | .g6 => c.completedInquiry672851 && c.unfitnessInformationMeetsSelectedLanguageStandard && c.courtStillUnfit && c.courtFitnessEverUnlikely && c.courtNoSignificantPublicThreat && c.courtStayServesJustice
   | .g7 => c.decidingStayAdministrationOfJustice
   | .g8 => c.stayOrdered672851
   | .g9 => c.inquiryDetermined && c.stayNotOrdered
@@ -81,5 +82,59 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-672.851-1").map (evaluate { foundUnfit := true, boardHearing67282 := true, boardRelevantInformation := true, boardStillUnfit := true, boardFitnessEverUnlikely := true, boardNoSignificantPublicThreat := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-1").map (evaluate { foundUnfit := true, boardRelevantInformation := true, boardStillUnfit := true, boardFitnessEverUnlikely := true, boardNoSignificantPublicThreat := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-2").map (evaluate { boardRecommendsInquiry := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-2").map (evaluate { foundUnfit := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-3").map (evaluate { courtReceivedBoardRecommendation := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-3").map (evaluate { boardRecommendsInquiry := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-4").map (evaluate { courtRelevantInformation := true, courtStillUnfit := true, courtFitnessEverUnlikely := true, courtNoSignificantPublicThreat := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-4").map (evaluate { courtRelevantInformation := true, courtStillUnfit := true, courtFitnessEverUnlikely := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-5").map (evaluate { inquirySub3 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-5").map (evaluate { inquirySub4 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-5").map (evaluate { courtReceivedBoardRecommendation := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-6").map (evaluate { inquiry672851 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-6").map (evaluate { boardRecommendsInquiry := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-7").map (evaluate { completedInquiry672851 := true, unfitnessInformationMeetsSelectedLanguageStandard := true, courtStillUnfit := true, courtFitnessEverUnlikely := true, courtNoSignificantPublicThreat := true, courtStayServesJustice := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-7").map (evaluate { unfitnessInformationMeetsSelectedLanguageStandard := true, courtStillUnfit := true, courtFitnessEverUnlikely := true, courtNoSignificantPublicThreat := true, courtStayServesJustice := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-7").map (evaluate { completedInquiry672851 := true, courtStillUnfit := true, courtFitnessEverUnlikely := true, courtNoSignificantPublicThreat := true, courtStayServesJustice := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-8").map (evaluate { decidingStayAdministrationOfJustice := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-8").map (evaluate { boardRecommendsInquiry := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-9-GRANTED").map (evaluate { stayOrdered672851 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-9-GRANTED").map (evaluate { inquiryDetermined := true, stayNotOrdered := true }) =
+    some false := by decide
+example : (gateFor "CC-672.851-9-REFUSED").map (evaluate { inquiryDetermined := true, stayNotOrdered := true }) =
+    some true := by decide
+example : (gateFor "CC-672.851-9-REFUSED").map (evaluate { stayNotOrdered := true }) =
+    some false := by decide
+example : (gateFor "CC-672.852-1").map (evaluate { appealAgainstStay672851sub7 := true, appealCourtEvidenceInsufficient := true }) =
+    some true := by decide
+example : (gateFor "CC-672.852-1").map (evaluate { appealAgainstStay672851sub7 := true, appealCourtUnreasonable := true }) =
+    some true := by decide
+example : (gateFor "CC-672.852-1").map (evaluate { appealAgainstStay672851sub7 := true }) =
+    some false := by decide
+example : (gateFor "CC-672.852-2").map (evaluate { appealAgainstStayAllowedSub1 := true }) =
+    some true := by decide
+example : (gateFor "CC-672.852-2").map (evaluate { appealAgainstStay672851sub7 := true, appealCourtUnreasonable := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcMentalDisorderStays

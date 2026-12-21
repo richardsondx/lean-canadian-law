@@ -1,12 +1,40 @@
+# The unfitness information finding is supplied under the selected English or French reading.
 CC-672.851-1	c.foundUnfit && (c.boardHearing67281 || c.boardHearing67282) && c.boardRelevantInformation && c.boardStillUnfit && c.boardFitnessEverUnlikely && c.boardNoSignificantPublicThreat
 CC-672.851-2	c.boardRecommendsInquiry
 CC-672.851-3	c.courtReceivedBoardRecommendation
 CC-672.851-4	c.courtRelevantInformation && c.courtStillUnfit && c.courtFitnessEverUnlikely && c.courtNoSignificantPublicThreat
 CC-672.851-5	c.inquirySub3 || c.inquirySub4
 CC-672.851-6	c.inquiry672851
-CC-672.851-7	c.completedInquiry672851 && c.clearInformation && c.courtStillUnfit && c.courtFitnessEverUnlikely && c.courtNoSignificantPublicThreat && c.courtStayServesJustice
+CC-672.851-7	c.completedInquiry672851 && c.unfitnessInformationMeetsSelectedLanguageStandard && c.courtStillUnfit && c.courtFitnessEverUnlikely && c.courtNoSignificantPublicThreat && c.courtStayServesJustice
 CC-672.851-8	c.decidingStayAdministrationOfJustice
 CC-672.851-9-GRANTED	c.stayOrdered672851
 CC-672.851-9-REFUSED	c.inquiryDetermined && c.stayNotOrdered
 CC-672.852-1	c.appealAgainstStay672851sub7 && (c.appealCourtUnreasonable || c.appealCourtEvidenceInsufficient)
 CC-672.852-2	c.appealAgainstStayAllowedSub1
+#test	CC-672.851-1	true	foundUnfit=true,boardHearing67282=true,boardRelevantInformation=true,boardStillUnfit=true,boardFitnessEverUnlikely=true,boardNoSignificantPublicThreat=true
+#test	CC-672.851-1	false	foundUnfit=true,boardRelevantInformation=true,boardStillUnfit=true,boardFitnessEverUnlikely=true,boardNoSignificantPublicThreat=true
+#test	CC-672.851-2	true	boardRecommendsInquiry=true
+#test	CC-672.851-2	false	foundUnfit=true
+#test	CC-672.851-3	true	courtReceivedBoardRecommendation=true
+#test	CC-672.851-3	false	boardRecommendsInquiry=true
+#test	CC-672.851-4	true	courtRelevantInformation=true,courtStillUnfit=true,courtFitnessEverUnlikely=true,courtNoSignificantPublicThreat=true
+#test	CC-672.851-4	false	courtRelevantInformation=true,courtStillUnfit=true,courtFitnessEverUnlikely=true
+#test	CC-672.851-5	true	inquirySub3=true
+#test	CC-672.851-5	true	inquirySub4=true
+#test	CC-672.851-5	false	courtReceivedBoardRecommendation=true
+#test	CC-672.851-6	true	inquiry672851=true
+#test	CC-672.851-6	false	boardRecommendsInquiry=true
+#test	CC-672.851-7	true	completedInquiry672851=true,unfitnessInformationMeetsSelectedLanguageStandard=true,courtStillUnfit=true,courtFitnessEverUnlikely=true,courtNoSignificantPublicThreat=true,courtStayServesJustice=true
+#test	CC-672.851-7	false	unfitnessInformationMeetsSelectedLanguageStandard=true,courtStillUnfit=true,courtFitnessEverUnlikely=true,courtNoSignificantPublicThreat=true,courtStayServesJustice=true
+#test	CC-672.851-7	false	completedInquiry672851=true,courtStillUnfit=true,courtFitnessEverUnlikely=true,courtNoSignificantPublicThreat=true,courtStayServesJustice=true
+#test	CC-672.851-8	true	decidingStayAdministrationOfJustice=true
+#test	CC-672.851-8	false	boardRecommendsInquiry=true
+#test	CC-672.851-9-GRANTED	true	stayOrdered672851=true
+#test	CC-672.851-9-GRANTED	false	inquiryDetermined=true,stayNotOrdered=true
+#test	CC-672.851-9-REFUSED	true	inquiryDetermined=true,stayNotOrdered=true
+#test	CC-672.851-9-REFUSED	false	stayNotOrdered=true
+#test	CC-672.852-1	true	appealAgainstStay672851sub7=true,appealCourtEvidenceInsufficient=true
+#test	CC-672.852-1	true	appealAgainstStay672851sub7=true,appealCourtUnreasonable=true
+#test	CC-672.852-1	false	appealAgainstStay672851sub7=true
+#test	CC-672.852-2	true	appealAgainstStayAllowedSub1=true
+#test	CC-672.852-2	false	appealAgainstStay672851sub7=true,appealCourtUnreasonable=true
