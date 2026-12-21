@@ -16,7 +16,7 @@ CC-715.6-2	c.noIdentity && c.assessingUse && c.monitoringUse && c.assessingEffec
 CC-715.6-3-P	c.inspectionGrantedSub1di
 CC-715.6-3-X	c.disclosureReasonablyIdentifying
 CC-715.6-5	c.provePriorOffending && c.courtProceedingsConcerningIndividual
-CC-715.6-6	c.measureEndKnown && c.observationKnown && decide (c.observationDateCount > c.secondAnniversaryDateCount)
+CC-715.6-6	(c.record71557 || c.record71558 || c.record71559) && c.measureEndKnown && c.observationKnown && decide (c.observationDateCount > c.secondAnniversaryDateCount)
 #test	CC-715.6-1-B	true	record71558=true,relatedCaseAdministration=true
 #test	CC-715.6-1-B	true	record71559=true,investigating=true,reasonableSuspicion=true
 #test	CC-715.6-1-B	false	record71559=true,reasonableSuspicion=true
@@ -31,6 +31,7 @@ CC-715.6-6	c.measureEndKnown && c.observationKnown && decide (c.observationDateC
 #test	CC-715.6-3-P	false	disclosureReasonablyIdentifying=true
 #test	CC-715.6-3-X	true	disclosureReasonablyIdentifying=true
 #test	CC-715.6-3-X	false	inspectionGrantedSub1di=true
-#test	CC-715.6-6	true	measureEndKnown=true,observationKnown=true,observationDateCount=101,secondAnniversaryDateCount=100
-#test	CC-715.6-6	false	measureEndKnown=true,observationKnown=true,observationDateCount=100,secondAnniversaryDateCount=100
-#test	CC-715.6-6	false	measureEndKnown=true,observationDateCount=101,secondAnniversaryDateCount=100
+#test	CC-715.6-6	true	record71557=true,measureEndKnown=true,observationKnown=true,observationDateCount=101,secondAnniversaryDateCount=100
+#test	CC-715.6-6	false	record71557=true,measureEndKnown=true,observationKnown=true,observationDateCount=100,secondAnniversaryDateCount=100
+#test	CC-715.6-6	false	record71557=true,measureEndKnown=true,observationDateCount=101,secondAnniversaryDateCount=100
+#test	CC-715.6-6	false	measureEndKnown=true,observationKnown=true,observationDateCount=101,secondAnniversaryDateCount=100

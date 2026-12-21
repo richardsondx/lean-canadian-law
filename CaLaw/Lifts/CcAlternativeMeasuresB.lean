@@ -105,7 +105,7 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g15 => c.inspectionGrantedSub1di
   | .g16 => c.disclosureReasonablyIdentifying
   | .g17 => c.provePriorOffending && c.courtProceedingsConcerningIndividual
-  | .g18 => c.measureEndKnown && c.observationKnown && decide (c.observationDateCount > c.secondAnniversaryDateCount)
+  | .g18 => (c.record71557 || c.record71558 || c.record71559) && c.measureEndKnown && c.observationKnown && decide (c.observationDateCount > c.secondAnniversaryDateCount)
 
 def gateFor : String → Option Gate
   | "CC-715.55-1" => some .g0
@@ -161,11 +161,13 @@ example : (gateFor "CC-715.6-3-X").map (evaluate { disclosureReasonablyIdentifyi
     some true := by decide
 example : (gateFor "CC-715.6-3-X").map (evaluate { inspectionGrantedSub1di := true }) =
     some false := by decide
-example : (gateFor "CC-715.6-6").map (evaluate { measureEndKnown := true, observationKnown := true, observationDateCount := 101, secondAnniversaryDateCount := 100 }) =
+example : (gateFor "CC-715.6-6").map (evaluate { record71557 := true, measureEndKnown := true, observationKnown := true, observationDateCount := 101, secondAnniversaryDateCount := 100 }) =
     some true := by decide
-example : (gateFor "CC-715.6-6").map (evaluate { measureEndKnown := true, observationKnown := true, observationDateCount := 100, secondAnniversaryDateCount := 100 }) =
+example : (gateFor "CC-715.6-6").map (evaluate { record71557 := true, measureEndKnown := true, observationKnown := true, observationDateCount := 100, secondAnniversaryDateCount := 100 }) =
     some false := by decide
-example : (gateFor "CC-715.6-6").map (evaluate { measureEndKnown := true, observationDateCount := 101, secondAnniversaryDateCount := 100 }) =
+example : (gateFor "CC-715.6-6").map (evaluate { record71557 := true, measureEndKnown := true, observationDateCount := 101, secondAnniversaryDateCount := 100 }) =
+    some false := by decide
+example : (gateFor "CC-715.6-6").map (evaluate { measureEndKnown := true, observationKnown := true, observationDateCount := 101, secondAnniversaryDateCount := 100 }) =
     some false := by decide
 
 end CaLaw.Lifts.CcAlternativeMeasuresB
