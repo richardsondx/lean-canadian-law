@@ -27,7 +27,8 @@ def rule_CC_347_1 : Rule :=
     quote := "Despite any other Act of Parliament, every person who enters or offers to enter into an agreement or arrangement to receive interest at a criminal rate, who advertises an offer to enter into an agreement or arrangement that provides for the receipt of interest at a criminal rate or who receives a payment or partial payment of interest at a criminal rate is",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-347-2-CRIMINAL-RATE", "CC-347-2-INTEREST"] }
+    defLinks := ["CC-2-PERSON", "CC-347-2-CRIMINAL-RATE", "CC-347-2-INTEREST"],
+    criminalInterestCond := some .offenceRoute }
 
 def rule_CC_347_1_A : Rule :=
   { id := "CC-347-1-A",
@@ -41,7 +42,8 @@ def rule_CC_347_1_A : Rule :=
     quote := "guilty of an indictable offence and liable to imprisonment for a term not exceeding five years; or",
     formula := none,
     amounts := [("maximum imprisonment, years", ⟨5, 1⟩)],
-    defLinks := ["CC-347-2-CRIMINAL-RATE", "CC-347-2-INTEREST"] }
+    defLinks := ["CC-347-2-CRIMINAL-RATE", "CC-347-2-INTEREST"],
+    criminalInterestCond := some .offenceRoute }
 
 def rule_CC_347_1_B : Rule :=
   { id := "CC-347-1-B",
@@ -55,7 +57,8 @@ def rule_CC_347_1_B : Rule :=
     quote := "guilty of an offence punishable on summary conviction and liable to a fine of not more than $25,000 or to imprisonment for a term of not more than two years less a day, or to both.",
     formula := none,
     amounts := [("maximum fine, dollars", ⟨25000, 1⟩)],
-    defLinks := ["CC-347-2-CRIMINAL-RATE", "CC-347-2-INTEREST"] }
+    defLinks := ["CC-347-2-CRIMINAL-RATE", "CC-347-2-INTEREST"],
+    criminalInterestCond := some .offenceRoute }
 
 def rule_CC_347_2_CREDIT_ADVANCED : Rule :=
   { id := "CC-347-2-CREDIT-ADVANCED",
@@ -169,7 +172,8 @@ def rule_CC_347_3 : Rule :=
     quote := "Where a person receives a payment or partial payment of interest at a criminal rate, he shall, in the absence of evidence to the contrary, be deemed to have knowledge of the nature of the payment and that it was received at a criminal rate.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-347-2-CRIMINAL-RATE", "CC-347-2-INTEREST"] }
+    defLinks := ["CC-347-2-CRIMINAL-RATE", "CC-347-2-INTEREST"],
+    criminalInterestCond := some .presumedReceiptKnowledge }
 
 def rule_CC_347_4 : Rule :=
   { id := "CC-347-4",
@@ -183,7 +187,8 @@ def rule_CC_347_4 : Rule :=
     quote := "In any proceedings under this section, a certificate of a Fellow of the Canadian Institute of Actuaries stating that they have calculated the annual percentage rate of interest on any credit advanced and setting out the calculations and the information on which they are based is, in the absence of evidence to the contrary, proof of the annual percentage rate of interest without proof of the signature or official character of the person appearing to have signed the certificate.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-347-2-CREDIT-ADVANCED", "CC-347-2-INTEREST"] }
+    defLinks := ["CC-347-2-CREDIT-ADVANCED", "CC-347-2-INTEREST"],
+    criminalInterestCond := some .actuarialCertificate }
 
 def rule_CC_347_5 : Rule :=
   { id := "CC-347-5",
@@ -197,7 +202,8 @@ def rule_CC_347_5 : Rule :=
     quote := "A certificate referred to in subsection (4) shall not be received in evidence unless the party intending to produce it has given to the accused or defendant reasonable notice of that intention together with a copy of the certificate.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .noticeFailure }
 
 def rule_CC_347_6 : Rule :=
   { id := "CC-347-6",
@@ -211,7 +217,8 @@ def rule_CC_347_6 : Rule :=
     quote := "An accused or a defendant against whom a certificate referred to in subsection (4) is produced may, with leave of the court, require the attendance of the actuary for the purposes of cross-examination.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .crossExamination }
 
 def rule_CC_347_8 : Rule :=
   { id := "CC-347-8",
@@ -227,7 +234,8 @@ def rule_CC_347_8 : Rule :=
     quote := "This section does not apply to any transaction to which the Tax Rebate Discounting Act applies.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .taxRebateDiscount }
 
 def rule_CC_347_01_1 : Rule :=
   { id := "CC-347.01-1",
@@ -243,7 +251,8 @@ def rule_CC_347_01_1 : Rule :=
     quote := "Section 347 does not apply in respect of agreements or arrangements provided for by regulation or in respect of offers, or advertisements of offers, provided for by regulation, to enter into an agreement or arrangement.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .regulationScope }
 
 def rule_CC_347_01_2 : Rule :=
   { id := "CC-347.01-2",
@@ -259,7 +268,8 @@ def rule_CC_347_01_2 : Rule :=
     quote := "Section 347 also does not apply in respect of offers, or advertisements of offers, to enter into an agreement or arrangement if, had the agreement or arrangement been entered into, it would have been considered to be provided for by regulation.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .hypotheticalRegulationScope }
 
 def rule_CC_347_01_3 : Rule :=
   { id := "CC-347.01-3",
@@ -273,7 +283,8 @@ def rule_CC_347_01_3 : Rule :=
     quote := "The Governor in Council may, by regulation, on the recommendation of the Minister of Justice after consultation with the Minister of Finance, provide for",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .regulationRecommendation }
 
 def rule_CC_347_1_1_INTEREST : Rule :=
   { id := "CC-347.1-1-INTEREST",
@@ -318,7 +329,8 @@ def rule_CC_347_1_2 : Rule :=
     quote := "Section 347 and section 2 of the Interest Act do not apply to a person, other than a financial institution within the meaning of paragraphs (a) to (d) of the definition financial institution in section 2 of the Bank Act, who has entered into or has offered to enter into a payday loan agreement to receive interest, has advertised an offer to enter into a payday loan agreement that provides for the receipt of interest or has received interest under a payday loan agreement, if",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-347.1-1-INTEREST", "CC-347.1-1-PAYDAY"] }
+    defLinks := ["CC-2-PERSON", "CC-347.1-1-INTEREST", "CC-347.1-1-PAYDAY"],
+    criminalInterestCond := some .paydayExclusion }
 
 def rule_CC_347_1_2_A : Rule :=
   { id := "CC-347.1-2-A",
@@ -332,7 +344,8 @@ def rule_CC_347_1_2_A : Rule :=
     quote := "the amount of money that is or would be advanced under the agreement is $1,500 or less and the term of the agreement is or would be 62 days or less;",
     formula := none,
     amounts := [("maximum advance, dollars", ⟨1500, 1⟩), ("maximum term, days", ⟨62, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .paydayAmountAndTerm }
 
 def rule_CC_347_1_2_A1 : Rule :=
   { id := "CC-347.1-2-A1",
@@ -346,7 +359,8 @@ def rule_CC_347_1_2_A1 : Rule :=
     quote := "the total cost of borrowing under the agreement does not or would not exceed the limit fixed by regulation;",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .paydayCostParagraph }
 
 def rule_CC_347_1_2_1 : Rule :=
   { id := "CC-347.1-2.1",
@@ -360,7 +374,8 @@ def rule_CC_347_1_2_1 : Rule :=
     quote := "For the purposes of paragraph (2)(a.1), the Governor in Council may, by regulation, on the recommendation of the Minister of Justice and after that Minister’s consultation with the Minister of Finance, fix the limit.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .regulationRecommendation }
 
 def rule_CC_347_1_2_2 : Rule :=
   { id := "CC-347.1-2.2",
@@ -376,7 +391,8 @@ def rule_CC_347_1_2_2 : Rule :=
     quote := "If section 347 does not apply to a person by reason of subsection (2) immediately before a regulation made under subsection (2.1) comes into force, that section continues not to apply to the person if the total cost of borrowing under the agreement did not exceed the limit that applied immediately before the regulation came into force.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .continuedPaydayExclusion }
 
 def rule_CC_347_1_3 : Rule :=
   { id := "CC-347.1-3",
@@ -390,7 +406,8 @@ def rule_CC_347_1_3 : Rule :=
     quote := "The Governor in Council shall, by order and at the request of the lieutenant governor in council of a province, designate the province for the purposes of this section if the province has legislative measures that protect recipients of payday loans and that provide for limits on the total cost of borrowing under the agreements.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-347.1-1-PAYDAY"] }
+    defLinks := ["CC-347.1-1-PAYDAY"],
+    criminalInterestCond := some .provinceDesignation }
 
 def rule_CC_347_1_4 : Rule :=
   { id := "CC-347.1-4",
@@ -404,7 +421,8 @@ def rule_CC_347_1_4 : Rule :=
     quote := "The Governor in Council shall, by order, revoke the designation made under subsection (3) if requested to do so by the lieutenant governor in council of the province or if the legislative measures described in that subsection are no longer in force in that province.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    criminalInterestCond := some .provinceRevocation }
 
 def rules : List Rule := [rule_CC_347_1, rule_CC_347_1_A, rule_CC_347_1_B, rule_CC_347_2_CREDIT_ADVANCED, rule_CC_347_2_CRIMINAL_RATE, rule_CC_347_2_INSURANCE_CHARGE, rule_CC_347_2_INTEREST, rule_CC_347_2_OFFICIAL_FEE, rule_CC_347_2_OVERDRAFT_CHARGE, rule_CC_347_2_REQUIRED_DEPOSIT_BALANCE, rule_CC_347_3, rule_CC_347_4, rule_CC_347_5, rule_CC_347_6, rule_CC_347_8, rule_CC_347_01_1, rule_CC_347_01_2, rule_CC_347_01_3, rule_CC_347_1_1_INTEREST, rule_CC_347_1_1_PAYDAY, rule_CC_347_1_2, rule_CC_347_1_2_A, rule_CC_347_1_2_A1, rule_CC_347_1_2_1, rule_CC_347_1_2_2, rule_CC_347_1_3, rule_CC_347_1_4]
 
@@ -428,5 +446,73 @@ theorem receipt_presumption : rule_CC_347_3.kind = .definition := by decide
 theorem payday_exemption : rule_CC_347_1_2.kind = .exemption := by decide
 theorem prior_receipt : rule_CC_347_1.kind = .prohibition := by decide
 theorem prior_payday : rule_CC_347_1_2_A1.kind = .applicationGate := by decide
+
+private def earlierReceipt : CriminalInterestCase :=
+  { route := some .receipt, eventDay := some 20250101, agreementDay := some 20241231
+    newRateCriminal := true, formerRateCriminal := some false }
+
+example : CriminalInterestCond.eval earlierReceipt .offenceRoute = false := by decide
+example : CriminalInterestCond.eval { earlierReceipt with formerRateCriminal := some true }
+    .offenceRoute = true := by decide
+example : CriminalInterestCond.eval { earlierReceipt with agreementDay := some 20250101 }
+    .offenceRoute = true := by decide
+example : CriminalInterestCond.eval { earlierReceipt with route := some .offer }
+    .offenceRoute = true := by decide
+example : CriminalInterestCond.eval { earlierReceipt with eventDay := some 20241231 }
+    .offenceRoute = false := by decide
+example : CriminalInterestCond.eval { earlierReceipt with agreementDay := none }
+    .offenceRoute = false := by decide
+
+example : CriminalInterestCond.eval { earlierReceipt with route := some .advertisement
+    eventDay := some 20241231, formerRateCriminal := some true } .offenceRoute = false := by decide
+example : CriminalInterestCond.eval { earlierReceipt with contraryEvidenceAbsent := true }
+    .presumedReceiptKnowledge = true := by decide
+example : CriminalInterestCond.eval { route := some .receipt, hypotheticalProvidedForByRegulation := true }
+    .hypotheticalRegulationScope = false := by decide
+example : CriminalInterestCond.eval { route := some .offer, hypotheticalProvidedForByRegulation := true }
+    .hypotheticalRegulationScope = true := by decide
+
+private def paydayAtLimits : CriminalInterestCase :=
+  { paydayInterestRoute := true, advancedCents := some 150000, termDays := some 62
+    borrowingCostWithinLimit := true, provinciallyAuthorized := true
+    provinceDesignated := true, outsideBankActClasses := true }
+
+example : CriminalInterestCond.eval paydayAtLimits .paydayExclusion = true := by decide
+example : CriminalInterestCond.eval { paydayAtLimits with advancedCents := some 150001 }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { paydayAtLimits with termDays := some 63 }
+    .paydayExclusion = false := by decide
+
+private def savedPaydayReceipt : CriminalInterestCase :=
+  { paydayAtLimits with eventDay := some 20250101, agreementDay := some 20241231
+    receivedInterestUnderPaydayAgreement := true, borrowingCostWithinLimit := false }
+
+example : CriminalInterestCond.eval savedPaydayReceipt .paydayExclusion = true := by decide
+example : CriminalInterestCond.eval { savedPaydayReceipt with provinceDesignated := false }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { savedPaydayReceipt with eventDay := some 20241231 }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { savedPaydayReceipt with agreementDay := some 20250101 }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { exemptImmediatelyBeforeLimitRegulation := true
+    costWithinLimitImmediatelyBeforeRegulation := true } .continuedPaydayExclusion = true := by decide
+private def continued347Only : CriminalInterestCase :=
+  { paydayAtLimits with borrowingCostWithinLimit := false
+    exemptImmediatelyBeforeLimitRegulation := true
+    costWithinLimitImmediatelyBeforeRegulation := true }
+
+example : CriminalInterestCond.eval continued347Only .continuedPaydayExclusion = true := by decide
+example : CriminalInterestCond.eval continued347Only .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval continued347Only .paydayCostParagraph = false := by decide
+example : CriminalInterestCond.eval { exemptImmediatelyBeforeLimitRegulation := true }
+    .continuedPaydayExclusion = false := by decide
+example : CriminalInterestCond.eval { proceedingUnder347 := true, fellowCertificate := true
+    supportingCalculationsSupplied := true, contraryEvidenceAbsent := true }
+    .actuarialCertificate = true := by decide
+example : CriminalInterestCond.eval { proceedingUnder347 := true, fellowCertificate := true
+    supportingCalculationsSupplied := true } .actuarialCertificate = false := by decide
+example : CriminalInterestCond.eval { provinceRequestsRevocation := true }
+    .provinceRevocation = true := by decide
+example : CriminalInterestCond.eval {} .provinceRevocation = false := by decide
 
 end CaLaw.Rules.CcCriminalInterest

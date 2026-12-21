@@ -11086,6 +11086,117 @@ def CommissionEstablishmentCase.termMaximumYears (c : CommissionEstablishmentCas
 def CommissionEstablishmentCase.staggeringRequired (c : CommissionEstablishmentCase) : Bool :=
   c.appointmentWithTermFixed && c.staggeringPossible
 
+/-- Distinct section 347(1) routes. The transitional saving only affects receipt. -/
+inductive CriminalInterestRoute where
+  | agreement
+  | offer
+  | advertisement
+  | receipt
+  deriving DecidableEq, Repr
+
+/-- Dates use comparable YYYYMMDD keys. Rate and regulatory findings are supplied. -/
+structure CriminalInterestCase where
+  route : Option CriminalInterestRoute := none
+  eventDay : Option Nat := none
+  agreementDay : Option Nat := none
+  newRateCriminal : Bool := false
+  formerRateCriminal : Option Bool := none
+  contraryEvidenceAbsent : Bool := false
+  proceedingUnder347 : Bool := false
+  fellowCertificate : Bool := false
+  supportingCalculationsSupplied : Bool := false
+  noticeAndCopyRequirementFailed : Bool := false
+  certificateProducedAgainstParty : Bool := false
+  leaveGranted : Bool := false
+  taxRebateDiscountTransaction : Bool := false
+  providedForByRegulation : Bool := false
+  hypotheticalProvidedForByRegulation : Bool := false
+  justiceRecommendationAfterFinanceConsultation : Bool := false
+  paydayInterestRoute : Bool := false
+  advancedCents : Option Nat := none
+  termDays : Option Nat := none
+  enteredPaydayAgreementToReceiveInterest : Bool := false
+  receivedInterestUnderPaydayAgreement : Bool := false
+  borrowingCostWithinLimit : Bool := false
+  exemptImmediatelyBeforeLimitRegulation : Bool := false
+  costWithinLimitImmediatelyBeforeRegulation : Bool := false
+  provinciallyAuthorized : Bool := false
+  provinceDesignated : Bool := false
+  outsideBankActClasses : Bool := false
+  provinceRequestsDesignation : Bool := false
+  protectiveProvincialMeasures : Bool := false
+  provincialCostLimits : Bool := false
+  provinceRequestsRevocation : Bool := false
+  qualifyingMeasuresNoLongerInForce : Bool := false
+  deriving Repr
+
+def CriminalInterestCase.commencement : Nat := 20250101
+
+def CriminalInterestCase.currentDefinitionRateCriminal (c : CriminalInterestCase) : Bool :=
+  c.eventDay.any (· ≥ commencement) && c.newRateCriminal
+
+def CriminalInterestCase.offenceRateCriminal (c : CriminalInterestCase) : Bool :=
+  c.currentDefinitionRateCriminal &&
+    (c.route != some .receipt ||
+      c.agreementDay.any fun enteredOn =>
+        enteredOn ≥ commencement || c.formerRateCriminal == some true)
+
+def CriminalInterestCase.paydayAmountAndTerm (c : CriminalInterestCase) : Bool :=
+  c.advancedCents.any (· ≤ 150000) && c.termDays.any (· ≤ 62)
+
+def CriminalInterestCase.continuedPaydayExclusion (c : CriminalInterestCase) : Bool :=
+  c.exemptImmediatelyBeforeLimitRegulation && c.costWithinLimitImmediatelyBeforeRegulation
+
+def CriminalInterestCase.paydayCostParagraphDisapplied (c : CriminalInterestCase) : Bool :=
+  c.agreementDay.any (· < commencement) &&
+    (c.enteredPaydayAgreementToReceiveInterest ||
+      (c.receivedInterestUnderPaydayAgreement && c.eventDay.any (· ≥ commencement)))
+
+inductive CriminalInterestCond where
+  | offenceRoute
+  | presumedReceiptKnowledge
+  | actuarialCertificate
+  | noticeFailure
+  | crossExamination
+  | taxRebateDiscount
+  | regulationScope
+  | hypotheticalRegulationScope
+  | regulationRecommendation
+  | paydayExclusion
+  | paydayAmountAndTerm
+  | paydayCostParagraph
+  | continuedPaydayExclusion
+  | provinceDesignation
+  | provinceRevocation
+  deriving DecidableEq, Repr
+
+def CriminalInterestCond.eval (c : CriminalInterestCase) : CriminalInterestCond → Bool
+  | .offenceRoute => c.route.isSome && c.offenceRateCriminal
+  | .presumedReceiptKnowledge =>
+      c.route == some .receipt && c.currentDefinitionRateCriminal && c.contraryEvidenceAbsent
+  | .actuarialCertificate =>
+      c.proceedingUnder347 && c.fellowCertificate &&
+        c.supportingCalculationsSupplied && c.contraryEvidenceAbsent
+  | .noticeFailure => c.noticeAndCopyRequirementFailed
+  | .crossExamination => c.certificateProducedAgainstParty && c.leaveGranted
+  | .taxRebateDiscount => c.taxRebateDiscountTransaction
+  | .regulationScope => c.providedForByRegulation
+  | .hypotheticalRegulationScope =>
+      (c.route == some .offer || c.route == some .advertisement) &&
+        c.hypotheticalProvidedForByRegulation
+  | .regulationRecommendation => c.justiceRecommendationAfterFinanceConsultation
+  | .paydayExclusion =>
+      c.paydayInterestRoute && c.paydayAmountAndTerm &&
+        (c.borrowingCostWithinLimit || c.paydayCostParagraphDisapplied) &&
+        c.provinciallyAuthorized && c.provinceDesignated && c.outsideBankActClasses
+  | .paydayAmountAndTerm => c.paydayAmountAndTerm
+  | .paydayCostParagraph =>
+      !c.paydayCostParagraphDisapplied && c.borrowingCostWithinLimit
+  | .continuedPaydayExclusion => c.continuedPaydayExclusion
+  | .provinceDesignation =>
+      c.provinceRequestsDesignation && c.protectiveProvincialMeasures && c.provincialCostLimits
+  | .provinceRevocation => c.provinceRequestsRevocation || c.qualifyingMeasuresNoLongerInForce
+
 structure Rule where
   id : String
   provision : String
@@ -11171,6 +11282,7 @@ structure Rule where
   personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
   miscarriageReviewCond : Option MiscarriageReviewCond := none
   commissionEstablishmentCond : Option CommissionEstablishmentCond := none
+  criminalInterestCond : Option CriminalInterestCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/
