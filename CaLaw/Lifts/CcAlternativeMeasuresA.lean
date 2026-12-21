@@ -54,5 +54,29 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-715-47-1").map (evaluate { appropriateInCircumstances := true, noPublicSafetyRisk := true }) =
+    some true := by decide
+example : (gateFor "CC-715-47-1").map (evaluate { appropriateInCircumstances := true }) =
+    some false := by decide
+example : (gateFor "CC-715-48-1").map (evaluate { appropriateInCircumstances := true, noPublicSafetyRisk := true }) =
+    some true := by decide
+example : (gateFor "CC-715-48-1").map (evaluate { noPublicSafetyRisk := true }) =
+    some false := by decide
+example : (gateFor "CC-715-49-1").map (evaluate { programAuthorizedByProvincialDesignee := true, appropriateConsideringNeedsVictimAndSociety := true, informed := true, fullyAndFreelyConsents := true, advisedOfCounselRightBeforeConsent := true, acceptsResponsibility := true, sufficientEvidencePerAGOrAgent := true, prosecutionNotBarred := true }) =
+    some true := by decide
+example : (gateFor "CC-715-49-1").map (evaluate { programAuthorizedByProvincialDesignee := true, appropriateConsideringNeedsVictimAndSociety := true, informed := true, fullyAndFreelyConsents := true, acceptsResponsibility := true, sufficientEvidencePerAGOrAgent := true, prosecutionNotBarred := true }) =
+    some false := by decide
+example : (gateFor "CC-715-51-1").map (evaluate { acknowledgesResponsibility := true, statementRequiredForAlternativeMeasures := true }) =
+    some true := by decide
+example : (gateFor "CC-715-51-1").map (evaluate { acknowledgesResponsibility := true }) =
+    some false := by decide
+example : (gateFor "CC-715-52-2").map (evaluate { chargedSameOffence := true, totalComplianceOnBalance := true }) =
+    some true := by decide
+example : (gateFor "CC-715-52-2").map (evaluate { chargedSameOffence := true, partialComplianceOnBalance := true }) =
+    some false := by decide
+example : (gateFor "CC-715-52-3").map (evaluate { chargedSameOffence := true, partialComplianceOnBalance := true, prosecutionUnfairGivenCircumstancesAndCompliance := true }) =
+    some true := by decide
+example : (gateFor "CC-715-52-3").map (evaluate { chargedSameOffence := true, partialComplianceOnBalance := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcAlternativeMeasuresA

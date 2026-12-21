@@ -4,3 +4,15 @@ CC-715-49-1	(c.programAuthorizedByAG || c.programAuthorizedByDelegate || c.progr
 CC-715-51-1	c.acknowledgesResponsibility && c.statementRequiredForAlternativeMeasures
 CC-715-52-2	c.chargedSameOffence && c.totalComplianceOnBalance
 CC-715-52-3	c.chargedSameOffence && c.partialComplianceOnBalance && c.prosecutionUnfairGivenCircumstancesAndCompliance
+#test	CC-715-47-1	true	appropriateInCircumstances=true,noPublicSafetyRisk=true
+#test	CC-715-47-1	false	appropriateInCircumstances=true
+#test	CC-715-48-1	true	appropriateInCircumstances=true,noPublicSafetyRisk=true
+#test	CC-715-48-1	false	noPublicSafetyRisk=true
+#test	CC-715-49-1	true	programAuthorizedByProvincialDesignee=true,appropriateConsideringNeedsVictimAndSociety=true,informed=true,fullyAndFreelyConsents=true,advisedOfCounselRightBeforeConsent=true,acceptsResponsibility=true,sufficientEvidencePerAGOrAgent=true,prosecutionNotBarred=true
+#test	CC-715-49-1	false	programAuthorizedByProvincialDesignee=true,appropriateConsideringNeedsVictimAndSociety=true,informed=true,fullyAndFreelyConsents=true,acceptsResponsibility=true,sufficientEvidencePerAGOrAgent=true,prosecutionNotBarred=true
+#test	CC-715-51-1	true	acknowledgesResponsibility=true,statementRequiredForAlternativeMeasures=true
+#test	CC-715-51-1	false	acknowledgesResponsibility=true
+#test	CC-715-52-2	true	chargedSameOffence=true,totalComplianceOnBalance=true
+#test	CC-715-52-2	false	chargedSameOffence=true,partialComplianceOnBalance=true
+#test	CC-715-52-3	true	chargedSameOffence=true,partialComplianceOnBalance=true,prosecutionUnfairGivenCircumstancesAndCompliance=true
+#test	CC-715-52-3	false	chargedSameOffence=true,partialComplianceOnBalance=true
