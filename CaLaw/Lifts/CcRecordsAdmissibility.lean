@@ -4,7 +4,7 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcRecordsAdmissibility
 
--- Use one qualifying offence in a multi-charge proceeding. Record categories are distinct. Notice interval is measured from the later service or filing.
+-- Use one qualifying offence in a multi-charge proceeding. Record classification and section 276 applicability must be supplied. Notice interval is measured from the later service or filing.
 
 structure CaseFacts where
   accusedControl : Bool := false
@@ -26,8 +26,10 @@ structure CaseFacts where
   federalOffence : Bool := false
   filedWithClerk : Bool := false
   hearingAgreed : Bool := false
+  historicalCodeOffenceProceeding : Bool := false
   historicalEquivalent : Bool := false
   intervalKnown : Bool := false
+  judgeWithoutJury : Bool := false
   judicialDetermination : Bool := false
   likelyReasonableDoubt : Bool := false
   listed27898Offence : Bool := false
@@ -44,6 +46,7 @@ structure CaseFacts where
   recordOrPart : Bool := false
   relatesToComplainant : Bool := false
   relevantAtTrial : Bool := false
+  section276ApplicabilityKnown : Bool := false
   sexualNature : Bool := false
   sexualPurpose : Bool := false
   shorterIntervalAuthorizedInJusticeInterests : Bool := false
@@ -69,7 +72,7 @@ inductive Gate where
 
 def evaluate (c : CaseFacts) : Gate → Bool
   | .g0 => (c.listedOffence || (c.federalOffence && (c.sexualNature || c.sexualPurpose)) || c.historicalEquivalent) && (c.record || c.therapeuticRecord) && c.relatesToComplainant && (c.accusedPossession || c.accusedControl) && c.accusedIntendsToAdduce
-  | .g1 => c.judicialDetermination && (c.procedure2783 || c.procedure27831 || c.procedure27835) && (!c.subjectTo276 || (c.meets276Two && c.factorsConsidered)) && ((c.record && c.relevantAtTrial && c.significantProbativeValue && c.notSubstantiallyOutweighed) || (c.therapeuticRecord && c.likelyReasonableDoubt && c.noAlternativeEvidenceCapable))
+  | .g1 => c.judicialDetermination && c.section276ApplicabilityKnown && (!c.subjectTo276 || (c.meets276Two && c.factorsConsidered)) && ((c.record && !c.therapeuticRecord && (c.procedure2783 || c.procedure27831 || c.procedure27835) && c.relevantAtTrial && c.significantProbativeValue && c.notSubstantiallyOutweighed) || (c.therapeuticRecord && !c.record && (c.procedure2783 || c.procedure27831) && c.likelyReasonableDoubt && c.noAlternativeEvidenceCapable))
   | .g2 => c.applicationComplies278ThreeTwo && c.copyToProsecutor && c.filedWithClerk && ((c.intervalKnown && decide (c.noticeDays ≥ 60)) || (c.shorterIntervalAuthorizedInJusticeInterests && c.withinAuthorizedInterval)) && c.capableOfAdmission
   | .g3 => c.applicationGranted && c.hearingAgreed
   | .g4 => c.complainantParticipates
@@ -78,8 +81,8 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g7 => c.recordOrPart && c.determinedAdmissible
   | .g8 => c.contravenes27836One
   | .g9 => c.admittedAtTrial && c.basedOn27835Four
-  | .g10 => c.proceeding && c.listed27898Offence
-  | .g11 => c.allegedConduct && c.wouldQualifyAtOrAfterCommencement
+  | .g10 => c.proceeding && c.judgeWithoutJury && c.listed27898Offence
+  | .g11 => c.historicalCodeOffenceProceeding && c.judgeWithoutJury && c.allegedConduct && c.wouldQualifyAtOrAfterCommencement
 
 def gateFor : String → Option Gate
   | "CC-278.29-1" => some .g0
@@ -104,15 +107,15 @@ example : (gateFor "CC-278.29-1").map (evaluate { federalOffence := true, sexual
     some true := by decide
 example : (gateFor "CC-278.29-1").map (evaluate { federalOffence := true, record := true, relatesToComplainant := true, accusedControl := true, accusedIntendsToAdduce := true }) =
     some false := by decide
-example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27831 := true, record := true, relevantAtTrial := true, significantProbativeValue := true, notSubstantiallyOutweighed := true }) =
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, section276ApplicabilityKnown := true, procedure27831 := true, record := true, relevantAtTrial := true, significantProbativeValue := true, notSubstantiallyOutweighed := true }) =
     some true := by decide
-example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27831 := true, record := true, relevantAtTrial := true, significantProbativeValue := true }) =
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, section276ApplicabilityKnown := true, procedure27831 := true, record := true, relevantAtTrial := true, significantProbativeValue := true }) =
     some false := by decide
-example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27835 := true, therapeuticRecord := true, likelyReasonableDoubt := true, noAlternativeEvidenceCapable := true }) =
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, section276ApplicabilityKnown := true, procedure27831 := true, therapeuticRecord := true, likelyReasonableDoubt := true, noAlternativeEvidenceCapable := true }) =
     some true := by decide
-example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27835 := true, therapeuticRecord := true, likelyReasonableDoubt := true }) =
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, section276ApplicabilityKnown := true, procedure27831 := true, therapeuticRecord := true, likelyReasonableDoubt := true }) =
     some false := by decide
-example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27835 := true, therapeuticRecord := true, likelyReasonableDoubt := true, noAlternativeEvidenceCapable := true, subjectTo276 := true, meets276Two := true }) =
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, section276ApplicabilityKnown := true, procedure27831 := true, therapeuticRecord := true, likelyReasonableDoubt := true, noAlternativeEvidenceCapable := true, subjectTo276 := true, meets276Two := true }) =
     some false := by decide
 example : (gateFor "CC-278.3-5").map (evaluate { applicationComplies278ThreeTwo := true, copyToProsecutor := true, filedWithClerk := true, intervalKnown := true, noticeDays := 60, capableOfAdmission := true }) =
     some true := by decide
@@ -148,13 +151,21 @@ example : (gateFor "CC-278.37").map (evaluate { admittedAtTrial := true, basedOn
     some true := by decide
 example : (gateFor "CC-278.37").map (evaluate { admittedAtTrial := true, basedOn27831Four := true }) =
     some false := by decide
-example : (gateFor "CC-278.98-1").map (evaluate { proceeding := true, listed27898Offence := true }) =
+example : (gateFor "CC-278.98-1").map (evaluate { proceeding := true, judgeWithoutJury := true, listed27898Offence := true }) =
     some true := by decide
 example : (gateFor "CC-278.98-1").map (evaluate { proceeding := true }) =
     some false := by decide
-example : (gateFor "CC-278.98-2").map (evaluate { allegedConduct := true, wouldQualifyAtOrAfterCommencement := true }) =
+example : (gateFor "CC-278.98-2").map (evaluate { historicalCodeOffenceProceeding := true, judgeWithoutJury := true, allegedConduct := true, wouldQualifyAtOrAfterCommencement := true }) =
     some true := by decide
 example : (gateFor "CC-278.98-2").map (evaluate { allegedConduct := true }) =
+    some false := by decide
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, section276ApplicabilityKnown := true, procedure27835 := true, therapeuticRecord := true, likelyReasonableDoubt := true, noAlternativeEvidenceCapable := true }) =
+    some false := by decide
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, procedure27831 := true, record := true, relevantAtTrial := true, significantProbativeValue := true, notSubstantiallyOutweighed := true }) =
+    some false := by decide
+example : (gateFor "CC-278.29-2").map (evaluate { judicialDetermination := true, section276ApplicabilityKnown := true, procedure27831 := true, record := true, therapeuticRecord := true, likelyReasonableDoubt := true, noAlternativeEvidenceCapable := true }) =
+    some false := by decide
+example : (gateFor "CC-278.98-2").map (evaluate { historicalCodeOffenceProceeding := true, allegedConduct := true, wouldQualifyAtOrAfterCommencement := true }) =
     some false := by decide
 
 end CaLaw.Lifts.CcRecordsAdmissibility

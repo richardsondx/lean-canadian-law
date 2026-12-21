@@ -1,6 +1,6 @@
-# Use one qualifying offence in a multi-charge proceeding. Record categories are distinct. Notice interval is measured from the later service or filing.
+# Use one qualifying offence in a multi-charge proceeding. Record classification and section 276 applicability must be supplied. Notice interval is measured from the later service or filing.
 CC-278.29-1	(c.listedOffence || (c.federalOffence && (c.sexualNature || c.sexualPurpose)) || c.historicalEquivalent) && (c.record || c.therapeuticRecord) && c.relatesToComplainant && (c.accusedPossession || c.accusedControl) && c.accusedIntendsToAdduce
-CC-278.29-2	c.judicialDetermination && (c.procedure2783 || c.procedure27831 || c.procedure27835) && (!c.subjectTo276 || (c.meets276Two && c.factorsConsidered)) && ((c.record && c.relevantAtTrial && c.significantProbativeValue && c.notSubstantiallyOutweighed) || (c.therapeuticRecord && c.likelyReasonableDoubt && c.noAlternativeEvidenceCapable))
+CC-278.29-2	c.judicialDetermination && c.section276ApplicabilityKnown && (!c.subjectTo276 || (c.meets276Two && c.factorsConsidered)) && ((c.record && !c.therapeuticRecord && (c.procedure2783 || c.procedure27831 || c.procedure27835) && c.relevantAtTrial && c.significantProbativeValue && c.notSubstantiallyOutweighed) || (c.therapeuticRecord && !c.record && (c.procedure2783 || c.procedure27831) && c.likelyReasonableDoubt && c.noAlternativeEvidenceCapable))
 CC-278.3-5	c.applicationComplies278ThreeTwo && c.copyToProsecutor && c.filedWithClerk && ((c.intervalKnown && decide (c.noticeDays ≥ 60)) || (c.shorterIntervalAuthorizedInJusticeInterests && c.withinAuthorizedInterval)) && c.capableOfAdmission
 CC-278.3-6	c.applicationGranted && c.hearingAgreed
 CC-278.31-3	c.complainantParticipates
@@ -9,15 +9,15 @@ CC-278.33	c.admittedAtTrial && c.basedOn27831Four
 CC-278.35-6	c.recordOrPart && c.determinedAdmissible
 CC-278.36-2	c.contravenes27836One
 CC-278.37	c.admittedAtTrial && c.basedOn27835Four
-CC-278.98-1	c.proceeding && c.listed27898Offence
-CC-278.98-2	c.allegedConduct && c.wouldQualifyAtOrAfterCommencement
+CC-278.98-1	c.proceeding && c.judgeWithoutJury && c.listed27898Offence
+CC-278.98-2	c.historicalCodeOffenceProceeding && c.judgeWithoutJury && c.allegedConduct && c.wouldQualifyAtOrAfterCommencement
 #test	CC-278.29-1	true	federalOffence=true,sexualPurpose=true,record=true,relatesToComplainant=true,accusedControl=true,accusedIntendsToAdduce=true
 #test	CC-278.29-1	false	federalOffence=true,record=true,relatesToComplainant=true,accusedControl=true,accusedIntendsToAdduce=true
-#test	CC-278.29-2	true	judicialDetermination=true,procedure27831=true,record=true,relevantAtTrial=true,significantProbativeValue=true,notSubstantiallyOutweighed=true
-#test	CC-278.29-2	false	judicialDetermination=true,procedure27831=true,record=true,relevantAtTrial=true,significantProbativeValue=true
-#test	CC-278.29-2	true	judicialDetermination=true,procedure27835=true,therapeuticRecord=true,likelyReasonableDoubt=true,noAlternativeEvidenceCapable=true
-#test	CC-278.29-2	false	judicialDetermination=true,procedure27835=true,therapeuticRecord=true,likelyReasonableDoubt=true
-#test	CC-278.29-2	false	judicialDetermination=true,procedure27835=true,therapeuticRecord=true,likelyReasonableDoubt=true,noAlternativeEvidenceCapable=true,subjectTo276=true,meets276Two=true
+#test	CC-278.29-2	true	judicialDetermination=true,section276ApplicabilityKnown=true,procedure27831=true,record=true,relevantAtTrial=true,significantProbativeValue=true,notSubstantiallyOutweighed=true
+#test	CC-278.29-2	false	judicialDetermination=true,section276ApplicabilityKnown=true,procedure27831=true,record=true,relevantAtTrial=true,significantProbativeValue=true
+#test	CC-278.29-2	true	judicialDetermination=true,section276ApplicabilityKnown=true,procedure27831=true,therapeuticRecord=true,likelyReasonableDoubt=true,noAlternativeEvidenceCapable=true
+#test	CC-278.29-2	false	judicialDetermination=true,section276ApplicabilityKnown=true,procedure27831=true,therapeuticRecord=true,likelyReasonableDoubt=true
+#test	CC-278.29-2	false	judicialDetermination=true,section276ApplicabilityKnown=true,procedure27831=true,therapeuticRecord=true,likelyReasonableDoubt=true,noAlternativeEvidenceCapable=true,subjectTo276=true,meets276Two=true
 #test	CC-278.3-5	true	applicationComplies278ThreeTwo=true,copyToProsecutor=true,filedWithClerk=true,intervalKnown=true,noticeDays=60,capableOfAdmission=true
 #test	CC-278.3-5	false	applicationComplies278ThreeTwo=true,copyToProsecutor=true,filedWithClerk=true,intervalKnown=true,noticeDays=59,capableOfAdmission=true
 #test	CC-278.3-5	true	applicationComplies278ThreeTwo=true,copyToProsecutor=true,filedWithClerk=true,shorterIntervalAuthorizedInJusticeInterests=true,withinAuthorizedInterval=true,capableOfAdmission=true
@@ -35,7 +35,11 @@ CC-278.98-2	c.allegedConduct && c.wouldQualifyAtOrAfterCommencement
 #test	CC-278.36-2	false	contravenes27832One=true
 #test	CC-278.37	true	admittedAtTrial=true,basedOn27835Four=true
 #test	CC-278.37	false	admittedAtTrial=true,basedOn27831Four=true
-#test	CC-278.98-1	true	proceeding=true,listed27898Offence=true
+#test	CC-278.98-1	true	proceeding=true,judgeWithoutJury=true,listed27898Offence=true
 #test	CC-278.98-1	false	proceeding=true
-#test	CC-278.98-2	true	allegedConduct=true,wouldQualifyAtOrAfterCommencement=true
+#test	CC-278.98-2	true	historicalCodeOffenceProceeding=true,judgeWithoutJury=true,allegedConduct=true,wouldQualifyAtOrAfterCommencement=true
 #test	CC-278.98-2	false	allegedConduct=true
+#test	CC-278.29-2	false	judicialDetermination=true,section276ApplicabilityKnown=true,procedure27835=true,therapeuticRecord=true,likelyReasonableDoubt=true,noAlternativeEvidenceCapable=true
+#test	CC-278.29-2	false	judicialDetermination=true,procedure27831=true,record=true,relevantAtTrial=true,significantProbativeValue=true,notSubstantiallyOutweighed=true
+#test	CC-278.29-2	false	judicialDetermination=true,section276ApplicabilityKnown=true,procedure27831=true,record=true,therapeuticRecord=true,likelyReasonableDoubt=true,noAlternativeEvidenceCapable=true
+#test	CC-278.98-2	false	historicalCodeOffenceProceeding=true,allegedConduct=true,wouldQualifyAtOrAfterCommencement=true
