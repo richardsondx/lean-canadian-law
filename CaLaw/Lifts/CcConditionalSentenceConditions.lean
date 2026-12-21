@@ -113,5 +113,41 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-742.3-2-a.2").map (evaluate { conditionalOrderMade := true, otherIntoxicantAbstention := true }) =
+    some true := by decide
+example : (gateFor "CC-742.3-2-a.2").map (evaluate { conditionalOrderMade := true }) =
+    some false := by decide
+example : (gateFor "CC-742.3-2-a.2").map (evaluate { drugAbstention := true }) =
+    some false := by decide
+example : (gateFor "CC-742.3-2-e").map (evaluate { conditionalOrderMade := true, treatmentProvinciallyApproved := true }) =
+    some true := by decide
+example : (gateFor "CC-742.3-2-e").map (evaluate { conditionalOrderMade := true }) =
+    some false := by decide
+example : (gateFor "CC-742.3-5").map (evaluate { form51Notice := true, samplingSub2a2 := true, serviceTimeAnchor := true }) =
+    some true := by decide
+example : (gateFor "CC-742.3-5").map (evaluate { form51Notice := true, samplingSub2a2 := true }) =
+    some false := by decide
+example : (gateFor "CC-742.3-6").map (evaluate { localJurisdiction := true, purposeSub2a2 := true }) =
+    some true := by decide
+example : (gateFor "CC-742.3-7").map (evaluate { localJurisdiction := true, purposeSub2a2 := true }) =
+    some false := by decide
+example : (gateFor "CC-742.3-8").map (evaluate { recordOfThoseResults := true, outsideSub6Designations := true }) =
+    some true := by decide
+example : (gateFor "CC-742.3-8").map (evaluate { recordOfThoseResults := true }) =
+    some false := by decide
+example : (gateFor "CC-742.3-9").map (evaluate { sampleUnderConditionalOrder := true, noReasonableEvidenceExpectation742p6 := true }) =
+    some true := by decide
+example : (gateFor "CC-742.3-9").map (evaluate { sampleUnderConditionalOrder := true }) =
+    some false := by decide
+example : (gateFor "CC-742.31-3").map (evaluate { sampleUnderConditionalOrder := true, analysisResults := true, discloseToSubject := true }) =
+    some true := by decide
+example : (gateFor "CC-742.31-3").map (evaluate { sampleUnderConditionalOrder := true, analysisResults := true, inProceedings742p6 := true }) =
+    some true := by decide
+example : (gateFor "CC-742.31-3").map (evaluate { sampleUnderConditionalOrder := true, analysisResults := true, anonymized := true, otherResearch := true }) =
+    some true := by decide
+example : (gateFor "CC-742.31-3").map (evaluate { sampleUnderConditionalOrder := true, analysisResults := true, statistics := true }) =
+    some false := by decide
+example : (gateFor "CC-742.31-3").map (evaluate { sampleUnderConditionalOrder := true, analysisResults := true, anonymized := true }) =
+    some false := by decide
 
 end CaLaw.Lifts.CcConditionalSentenceConditions
