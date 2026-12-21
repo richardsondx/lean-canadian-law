@@ -25,7 +25,8 @@ def rule_CC_345 : Rule :=
     quote := "Every one who stops a mail conveyance with intent to rob or search it is guilty of an indictable offence and liable to imprisonment for life.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    mailPropertyCond := some .stopConveyance }
 
 def rule_CC_356_1 : Rule :=
   { id := "CC-356-1",
@@ -39,7 +40,8 @@ def rule_CC_356_1 : Rule :=
     quote := "Everyone commits an offence who",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    mailPropertyCond := some .section356Offence }
 
 def rule_CC_356_1_A_I : Rule :=
   { id := "CC-356-1-A-I",
@@ -53,7 +55,8 @@ def rule_CC_356_1_A_I : Rule :=
     quote := "anything sent by post, after it is deposited at a post office and before it is delivered, or after it is delivered but before it is in the possession of the addressee or of a person who may reasonably be considered to be authorized by the addressee to receive mail,",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-322-2"] }
+    defLinks := ["CC-2-PERSON", "CC-322-2"],
+    mailPropertyCond := some .stealPostalItem }
 
 def rule_CC_356_1_A_II : Rule :=
   { id := "CC-356-1-A-II",
@@ -67,7 +70,8 @@ def rule_CC_356_1_A_II : Rule :=
     quote := "a bag, sack or other container or covering in which mail is conveyed, whether or not it contains mail, or",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-322-2"] }
+    defLinks := ["CC-2-PERSON", "CC-322-2"],
+    mailPropertyCond := some .stealMailContainer }
 
 def rule_CC_356_1_A_III : Rule :=
   { id := "CC-356-1-A-III",
@@ -81,7 +85,8 @@ def rule_CC_356_1_A_III : Rule :=
     quote := "a key suited to a lock adopted for use by the Canada Post Corporation;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-322-2"] }
+    defLinks := ["CC-2-PERSON", "CC-322-2"],
+    mailPropertyCond := some .stealCanadaPostKey }
 
 def rule_CC_356_1_A1 : Rule :=
   { id := "CC-356-1-A1",
@@ -95,7 +100,8 @@ def rule_CC_356_1_A1 : Rule :=
     quote := "with intent to commit an offence under paragraph (a), makes, possesses or uses a copy of a key suited to a lock adopted for use by the Canada Post Corporation, or a key suited to obtaining access to a receptacle or device provided for the receipt of mail;",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    mailPropertyCond := some .keyWithIntent }
 
 def rule_CC_356_1_B : Rule :=
   { id := "CC-356-1-B",
@@ -109,7 +115,8 @@ def rule_CC_356_1_B : Rule :=
     quote := "has in their possession anything that they know has been used to commit an offence under paragraph (a) or (a.1) or anything in respect of which they know that such an offence has been committed; or",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    mailPropertyCond := some .knowingPossession }
 
 def rule_CC_356_1_C : Rule :=
   { id := "CC-356-1-C",
@@ -123,7 +130,8 @@ def rule_CC_356_1_C : Rule :=
     quote := "fraudulently redirects, or causes to be redirected, anything sent by post.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    mailPropertyCond := some .fraudulentRedirection }
 
 def rule_CC_356_2 : Rule :=
   { id := "CC-356-2",
@@ -137,7 +145,8 @@ def rule_CC_356_2 : Rule :=
     quote := "In proceedings for an offence under this section it is not necessary to allege in the indictment or to prove on the trial that anything in respect of which the offence was committed had any value.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    mailPropertyCond := some .valueNeedNotBeProved }
 
 def rule_CC_356_3_A : Rule :=
   { id := "CC-356-3-A",
@@ -151,7 +160,8 @@ def rule_CC_356_3_A : Rule :=
     quote := "is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years; or",
     formula := none,
     amounts := [("maximum imprisonment, years", ⟨10, 1⟩)],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    mailPropertyCond := some .section356Offence }
 
 def rule_CC_356_3_B : Rule :=
   { id := "CC-356-3-B",
@@ -165,7 +175,8 @@ def rule_CC_356_3_B : Rule :=
     quote := "is guilty of an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    mailPropertyCond := some .section356Offence }
 
 def rules : List Rule := [rule_CC_345, rule_CC_356_1, rule_CC_356_1_A_I, rule_CC_356_1_A_II, rule_CC_356_1_A_III, rule_CC_356_1_A1, rule_CC_356_1_B, rule_CC_356_1_C, rule_CC_356_2, rule_CC_356_3_A, rule_CC_356_3_B]
 
@@ -180,5 +191,57 @@ theorem mail_conveyance : rule_CC_345.kind = .penalty := by decide
 theorem mail_contents : rule_CC_356_1_A_II.kind = .prohibition := by decide
 theorem knowing_possession : rule_CC_356_1_B.kind = .prohibition := by decide
 theorem indictable : rule_CC_356_3_A.kind = .penalty := by decide
+
+private def postalTheft : MailPropertyCase :=
+  { stealsItem := true, itemSentByPost := true, custodyStage := .depositedBeforeDelivery }
+
+example : MailPropertyCond.eval { stopsMailConveyance := true } .english .stopConveyance = false := by decide
+example : MailPropertyCond.eval { stopsMailConveyance := true, intendsToSearchConveyance := true }
+    .english .stopConveyance = true := by decide
+example : MailPropertyCond.eval postalTheft .english .stealPostalItem = true := by decide
+example : MailPropertyCond.eval { postalTheft with custodyStage := .deliveredBeforeReceipt }
+    .english .stealPostalItem = true := by decide
+example : MailPropertyCond.eval { postalTheft with custodyStage := .beforeDeposit }
+    .english .stealPostalItem = false := by decide
+example : MailPropertyCond.eval { postalTheft with custodyStage := .receivedByAddresseeOrAuthorizedPerson }
+    .english .stealPostalItem = false := by decide
+example : MailPropertyCond.eval { stealsItem := true, isMailConveyingContainerOrCovering := true }
+    .english .stealMailContainer = true := by decide
+example : MailPropertyCond.eval { isMailConveyingContainerOrCovering := true }
+    .english .stealMailContainer = false := by decide
+example : MailPropertyCond.eval { stealsItem := true, isKeySuitedToCanadaPostLock := true }
+    .english .stealCanadaPostKey = true := by decide
+example : MailPropertyCond.eval { stealsItem := true, isKeySuitedToMailReceptacleOrDevice := true }
+    .english .stealCanadaPostKey = false := by decide
+
+private def originalReceptacleKey : MailPropertyCase :=
+  { makesPossessesOrUsesKey := true, intendsParagraphAOffence := true
+    isKeySuitedToMailReceptacleOrDevice := true }
+
+example : MailPropertyCond.eval originalReceptacleKey .english .keyWithIntent = true := by decide
+example : MailPropertyCond.eval originalReceptacleKey .french .keyWithIntent = false := by decide
+example : MailPropertyCond.eval { originalReceptacleKey with keyIsCopy := true }
+    .french .keyWithIntent = true := by decide
+example : MailPropertyCond.eval { originalReceptacleKey with intendsParagraphAOffence := false }
+    .english .keyWithIntent = false := by decide
+example : rule_CC_356_1.mailPropertyCond.any
+    (MailPropertyCond.eval originalReceptacleKey .french) = false := by decide
+example : rule_CC_356_3_A.mailPropertyCond.any
+    (MailPropertyCond.eval originalReceptacleKey .english) = true := by decide
+example : rule_CC_356_3_B.mailPropertyCond.any
+    (MailPropertyCond.eval originalReceptacleKey .french) = false := by decide
+example : MailPropertyCond.eval { possessesItem := true, knowsItemUsedInParagraphAOrA1Offence := true }
+    .english .knowingPossession = true := by decide
+example : MailPropertyCond.eval
+    { possessesItem := true, knowsParagraphAOrA1OffenceCommittedInRespectOfItem := true }
+    .english .knowingPossession = true := by decide
+example : MailPropertyCond.eval { possessesItem := true } .english .knowingPossession = false := by decide
+example : MailPropertyCond.eval { itemSentByPost := true, fraudulentlyCausesRedirectionOfItem := true }
+    .english .fraudulentRedirection = true := by decide
+example : MailPropertyCond.eval { fraudulentlyRedirectsItem := true }
+    .english .fraudulentRedirection = false := by decide
+example : MailPropertyCond.eval { proceedingsUnderSection356 := true }
+    .english .valueNeedNotBeProved = true := by decide
+example : MailPropertyCond.eval {} .english .valueNeedNotBeProved = false := by decide
 
 end CaLaw.Rules.CcMailProperty

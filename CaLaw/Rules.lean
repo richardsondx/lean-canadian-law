@@ -11086,6 +11086,85 @@ def CommissionEstablishmentCase.termMaximumYears (c : CommissionEstablishmentCas
 def CommissionEstablishmentCase.staggeringRequired (c : CommissionEstablishmentCase) : Bool :=
   c.appointmentWithTermFixed && c.staggeringPossible
 
+/-- Deposit occurs at a post office. After delivery the protected stage ends
+when the addressee or someone reasonably considered authorized by the
+addressee to receive mail takes possession. -/
+inductive MailCustodyStage where
+  | unspecified | beforeDeposit | depositedBeforeDelivery
+  | deliveredBeforeReceipt | receivedByAddresseeOrAuthorizedPerson
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Alternative readings of the key-copy qualification in s. 356(1)(a.1). -/
+inductive MailKeyCopyReading where
+  | english | french
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+structure MailPropertyCase where
+  stopsMailConveyance : Bool := false
+  intendsToRobConveyance : Bool := false
+  intendsToSearchConveyance : Bool := false
+  stealsItem : Bool := false
+  itemSentByPost : Bool := false
+  custodyStage : MailCustodyStage := .unspecified
+  isMailConveyingContainerOrCovering : Bool := false
+  /-- Includes a padlock adopted for use by the Canada Post Corporation. -/
+  isKeySuitedToCanadaPostLock : Bool := false
+  isKeySuitedToMailReceptacleOrDevice : Bool := false
+  keyIsCopy : Bool := false
+  makesPossessesOrUsesKey : Bool := false
+  intendsParagraphAOffence : Bool := false
+  possessesItem : Bool := false
+  knowsItemUsedInParagraphAOrA1Offence : Bool := false
+  knowsParagraphAOrA1OffenceCommittedInRespectOfItem : Bool := false
+  fraudulentlyRedirectsItem : Bool := false
+  fraudulentlyCausesRedirectionOfItem : Bool := false
+  proceedingsUnderSection356 : Bool := false
+  deriving Repr, Inhabited
+
+inductive MailPropertyCond where
+  | stopConveyance | section356Offence | stealPostalItem | stealMailContainer | stealCanadaPostKey
+  | keyWithIntent | knowingPossession | fraudulentRedirection | valueNeedNotBeProved
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def MailPropertyCase.stealsPostalItem (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.itemSentByPost &&
+    (c.custodyStage == .depositedBeforeDelivery || c.custodyStage == .deliveredBeforeReceipt)
+
+def MailPropertyCase.stealsMailContainer (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.isMailConveyingContainerOrCovering
+
+def MailPropertyCase.stealsCanadaPostKey (c : MailPropertyCase) : Bool :=
+  c.stealsItem && c.isKeySuitedToCanadaPostLock
+
+/-- The English reading admits an original receptacle key. Both readings
+require a copy for the Canada Post lock alternative. -/
+def MailPropertyCase.keyWithIntent (c : MailPropertyCase) (reading : MailKeyCopyReading) : Bool :=
+  c.makesPossessesOrUsesKey && c.intendsParagraphAOffence &&
+    ((c.keyIsCopy && c.isKeySuitedToCanadaPostLock) ||
+      (c.isKeySuitedToMailReceptacleOrDevice && (c.keyIsCopy || reading == .english)))
+
+def MailPropertyCase.knowingPossession (c : MailPropertyCase) : Bool :=
+  c.possessesItem && (c.knowsItemUsedInParagraphAOrA1Offence ||
+    c.knowsParagraphAOrA1OffenceCommittedInRespectOfItem)
+
+def MailPropertyCase.fraudulentRedirection (c : MailPropertyCase) : Bool :=
+  c.itemSentByPost && (c.fraudulentlyRedirectsItem || c.fraudulentlyCausesRedirectionOfItem)
+
+def MailPropertyCond.eval (c : MailPropertyCase) (reading : MailKeyCopyReading) :
+    MailPropertyCond → Bool
+  | .stopConveyance =>
+    c.stopsMailConveyance && (c.intendsToRobConveyance || c.intendsToSearchConveyance)
+  | .section356Offence =>
+    c.stealsPostalItem || c.stealsMailContainer || c.stealsCanadaPostKey ||
+      c.keyWithIntent reading || c.knowingPossession || c.fraudulentRedirection
+  | .stealPostalItem => c.stealsPostalItem
+  | .stealMailContainer => c.stealsMailContainer
+  | .stealCanadaPostKey => c.stealsCanadaPostKey
+  | .keyWithIntent => c.keyWithIntent reading
+  | .knowingPossession => c.knowingPossession
+  | .fraudulentRedirection => c.fraudulentRedirection
+  | .valueNeedNotBeProved => c.proceedingsUnderSection356
+
 /-- Distinct section 347(1) routes. The transitional saving only affects receipt. -/
 inductive CriminalInterestRoute where
   | agreement
@@ -11281,6 +11360,7 @@ structure Rule where
   generalPeaceBondCond : Option (GeneralPeaceBondSection × GeneralPeaceBondCond) := none
   personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
   miscarriageReviewCond : Option MiscarriageReviewCond := none
+  mailPropertyCond : Option MailPropertyCond := none
   commissionEstablishmentCond : Option CommissionEstablishmentCond := none
   criminalInterestCond : Option CriminalInterestCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
