@@ -2868,7 +2868,7 @@ def reference (x : CaseFacts) : Prop :=
     x.premise "Summary administration" = true ∧
     x.premise "The trustee does not deem publication expedient and the court has not ordered it" = true ∧
     x.defeats "102(4)" = false ∧
-    x.candidate "In a summary administration: notice of the bankruptcy is not published in a local newspaper unless the trustee deems it expedient or the court orders it." = true
+    x.performed "In a summary administration: a notice of the bankruptcy must not be published in a local newspaper unless the trustee deems it expedient or the court orders it." = true
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
