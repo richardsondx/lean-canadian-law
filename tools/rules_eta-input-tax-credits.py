@@ -2428,6 +2428,9 @@ DATA = [
         "For section 225.2, subsections 169(4) and (5) (ITC documentary evidence and Minister's waiver) and 223(2) (supplier disclosure on request, outside this block) apply to any amount included in description F of s. 225.2(2) as if that amount were an input tax credit.",
         overrides=[
             edge("deeming", "s. 225.2(2) element F treated as ITC for ss. 169(4)-(5) and 223(2)", "apply with respect to any amount that is included in the description of F in subsection (2) as if that amount were an input tax credit.", "Extends s. 169(4)-(5) documentary requirements to provincial HST claimed in F of the SLFI SAM formula."),
+            edge("subjectTo", "169(4)", "subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2)", "Gates SLFI element F claims on s. 169(4) documentary evidence requirements and s. 169(5) ministerial waiver authority (plus unencoded s. 223(2) supplier particulars)."),
+            edge("subjectTo", "169(5)", "subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2)"),
+            edge("subjectTo", "223(2)", "subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2)"),
         ],
         quote="For the purposes of this section, subsections 169(4) and (5) and 223(2) apply with respect to any amount that is included in the description of F in subsection (2) as if that amount were an input tax credit.",
         def_links=["ITC-123-AMOUNT"],
@@ -2485,6 +2488,8 @@ COMBOS = [
     ("ITC-225.1-6", "225.1(2)", "exception"),
     ("ITC-225.1-11", "225.1(2)", "exception"),
     ("ITC-225.2-3", "225.2(2)", "exception"),
+    ("ITC-225.2-7", "169(4)", "subjectTo"),
+    ("ITC-225.2-7", "169(5)", "subjectTo"),
 ]
 
 

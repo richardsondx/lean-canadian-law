@@ -11203,6 +11203,101 @@ def MiscarriageReviewCase.newPartXXIVHearingAvailable (c : MiscarriageReviewCase
   c.remedyGate &&
     (c.qualifyingFinding == some .dangerousOffender || c.qualifyingFinding == some .longTermOffender)
 
+inductive CommissionServicePattern where
+  | fullTime | partTime
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+inductive CommissionChiefAvailability where
+  | available | absent | incapacitated | vacant
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+/-- Experience and standing facts at appointment. -/
+structure CommissionAppointmentQualifications where
+  provincialBarMemberInGoodStanding : Bool := false
+  yearsOfCriminalLawPractice : Nat := 0
+  deriving Repr, Inhabited
+
+def CommissionAppointmentQualifications.meetsExperienceClass
+    (q : CommissionAppointmentQualifications) : Bool :=
+  q.provincialBarMemberInGoodStanding && 10 ≤ q.yearsOfCriminalLawPractice
+
+/-- Commencement and appointment facts for the encoded Part XXI.2 version. -/
+structure CommissionEstablishmentCase where
+  miscarriageReviewApplicationMadeToCommission : Bool := false
+  ministerRecommendsAppointment : Bool := false
+  section3SubstitutionInForce : Bool := false
+  partXXI1MiscarriageReviewApplicationAfterCommencement : Bool := false
+  ministerMakingRecommendations : Bool := false
+  appointingOtherCommissioner : Bool := false
+  governorInCouncilFindsRelevantKnowledgeAndExperience : Bool := false
+  chiefQualifications : Option CommissionAppointmentQualifications := none
+  otherQualifications : List CommissionAppointmentQualifications := []
+  outsideClassMinimumPossible : Bool := false
+  chiefAvailability : CommissionChiefAvailability := .available
+  otherCommissionerActingCandidateQualifications : Option CommissionAppointmentQualifications := none
+  actingChiefAuthorized : Bool := false
+  actingPeriodDays : Nat := 0
+  governorInCouncilApprovesExtendedActing : Bool := false
+  appointmentWithTermFixed : Bool := false
+  staggeringPossible : Bool := false
+  removalForCause : Bool := false
+  travelOrLivingExpenseIncurredOnDuty : Bool := false
+  servicePattern : CommissionServicePattern := .fullTime
+  absentFromOrdinaryWorkplace : Bool := false
+  absentFromOrdinaryResidence : Bool := false
+  paymentFollowsTreasuryBoardDirectives : Bool := false
+  expenseReasonable : Bool := false
+  deriving Repr, Inhabited
+
+inductive CommissionEstablishmentCond where
+  | applicant | appoint | reviewMandate | diversityConsideration | otherAppointment
+  | relevantKnowledgeAndExperience | qualifiedRoster | outsideClassTarget
+  | authorizeActing | actingApprovalRequired | termFixed | removeForCause | expensePayment
+  deriving DecidableEq, BEq, Repr, Inhabited
+
+def CommissionEstablishmentCase.roster (c : CommissionEstablishmentCase) :
+    List CommissionAppointmentQualifications :=
+  c.chiefQualifications.toList ++ c.otherQualifications
+
+def CommissionEstablishmentCase.qualifiedRoster (c : CommissionEstablishmentCase) : Bool :=
+  c.chiefQualifications.any CommissionAppointmentQualifications.meetsExperienceClass &&
+    c.roster.length ≤ 3 * (c.roster.filter CommissionAppointmentQualifications.meetsExperienceClass).length
+
+def CommissionEstablishmentCase.outsideClassMinimumMet (c : CommissionEstablishmentCase) : Bool :=
+  c.roster.length ≤ 2 * (c.roster.filter (fun q => !q.meetsExperienceClass)).length
+
+def CommissionEstablishmentCase.calendarYearStaggerMet
+    (calendarTermEnds : List Nat) (year : Nat) : Bool :=
+  2 * (calendarTermEnds.filter (· == year)).length ≤ calendarTermEnds.length
+
+def CommissionEstablishmentCond.eval (c : CommissionEstablishmentCase) :
+    CommissionEstablishmentCond → Bool
+  | .applicant => c.miscarriageReviewApplicationMadeToCommission
+  | .appoint => c.ministerRecommendsAppointment
+  | .reviewMandate => c.section3SubstitutionInForce && c.partXXI1MiscarriageReviewApplicationAfterCommencement
+  | .diversityConsideration => c.ministerMakingRecommendations
+  | .otherAppointment => c.appointingOtherCommissioner
+  | .relevantKnowledgeAndExperience => c.governorInCouncilFindsRelevantKnowledgeAndExperience
+  | .qualifiedRoster => c.qualifiedRoster
+  | .outsideClassTarget => c.outsideClassMinimumPossible
+  | .authorizeActing => c.chiefAvailability != .available &&
+      c.otherCommissionerActingCandidateQualifications.any CommissionAppointmentQualifications.meetsExperienceClass
+  | .actingApprovalRequired =>
+      c.actingChiefAuthorized && 90 < c.actingPeriodDays && !c.governorInCouncilApprovesExtendedActing
+  | .termFixed => c.appointmentWithTermFixed
+  | .removeForCause => c.removalForCause
+  | .expensePayment => c.travelOrLivingExpenseIncurredOnDuty && c.paymentFollowsTreasuryBoardDirectives &&
+      c.expenseReasonable &&
+      match c.servicePattern with
+      | .fullTime => c.absentFromOrdinaryWorkplace
+      | .partTime => c.absentFromOrdinaryResidence
+
+def CommissionEstablishmentCase.termMaximumYears (c : CommissionEstablishmentCase) : Option Nat :=
+  if c.appointmentWithTermFixed then some 7 else none
+
+def CommissionEstablishmentCase.staggeringRequired (c : CommissionEstablishmentCase) : Bool :=
+  c.appointmentWithTermFixed && c.staggeringPossible
+
 structure Rule where
   id : String
   provision : String
@@ -11293,6 +11388,7 @@ structure Rule where
   generalPeaceBondCond : Option (GeneralPeaceBondSection × GeneralPeaceBondCond) := none
   personalInjuryBondCond : Option (PersonalInjuryBondRoute × PersonalInjuryBondCond) := none
   miscarriageReviewCond : Option MiscarriageReviewCond := none
+  commissionEstablishmentCond : Option CommissionEstablishmentCond := none
   commissionEvidenceCond : Option CommissionEvidenceCond := none
   ccBhtCond : Option CcBhtCond := none
   /-- Alternative sets of jointly required facts for Division IV applicability. -/

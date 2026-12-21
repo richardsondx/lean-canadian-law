@@ -1,0 +1,864 @@
+{
+  "run": {
+    "role": "cross-family judge (Layer 4)",
+    "modelFamily": "Google Gemini",
+    "model": "Google Gemini (Gemini 4 Hydrogen High runner + Orchestrator (Neon) isolated advisor)",
+    "date": "2026-12-20",
+    "block": "cc-appeals-indictable-procedure",
+    "claimIssue": 1378,
+    "statementHash": "stmt-e0f39e28",
+    "drafterFamily": "Anthropic Claude (claude-opus-5-5), as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+    "sameFamilyAsDrafter": false,
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; English src-data/laws-lois-xml/eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French src-data/laws-lois-xml/fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+    "applicableInterval": "[2026-07-15, open) at pinned pit-date 2026-07-18 (ss. 679, 682-685 in force across 2003-01-01 to 2019-12-18; s. 680(1) amended by 2026, c. 11, s. 34.1 inforce-start-date 2026-07-15; s. 681 repealed 1991, c. 43, s. 9 and properly unencoded)",
+    "packetPath": "results/cc-appeals-indictable-procedure-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+    "scope": "All 52 rules (416 rule-fields: 52 x 8) in results/cc-appeals-indictable-procedure-rules.json across C-46 Part XXI ss. 679 to 685, judged field-by-field in EN and FR, with 7 hard statutory/rule-shape calls reviewed by an isolated Orchestrator (Neon) advisor subagent."
+  },
+  "mechanicalLayers": {
+    "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+    "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here))",
+    "blockChecker": "PASSED (C-46 cc-appeals-indictable-procedure: 52 rules, 22 override edges (7 encoded, 15 unencoded), 0 definition links, 0 typed formulas, rendered CcAppealsIndictableProcedure.lean; all quote, override-words, section, defLink, amount, formula and golden-value checks pass)",
+    "leanBuild": "PASSED ($LEANLAWBAR_LAKE_SHIM env lean CaLaw/Rules/CcAppealsIndictableProcedure.lean exited 0; 0 sorry, 0 native_decide in CaLaw/ or Rules/)",
+    "comparators": "not-applicable (prose slice; 0 typed formulas)",
+    "boundarySuite": "not-applicable (prose slice; 0 typed formulas)",
+    "properties": "not-applicable (prose slice; 0 typed formulas)",
+    "accountingWithoutVars": "52 rules, 1 flagged item (exit 1): CC-683-7 [overrides/T1] trigger 'subject to' in 'if the offender is subject to a release order under subsection (5.1)'. Confirmed non-defect: 'subject to' describes an offender's factual status under a release order (FR 'est visé par une ordonnance'), not a statutory override, as documented in docs/rules-blocks.json."
+  },
+  "totals": {
+    "rulesJudged": 52,
+    "rulesTotal": 52,
+    "fieldsJudged": 416,
+    "ok": 399,
+    "wrong": 3,
+    "missing": 1,
+    "contestable": 13,
+    "nonOkTotal": 17,
+    "byField": {
+      "kind": { "ok": 52, "wrong": 0, "missing": 0, "contestable": 0 },
+      "actor": { "ok": 52, "wrong": 0, "missing": 0, "contestable": 0 },
+      "statement": { "ok": 48, "wrong": 0, "missing": 0, "contestable": 4 },
+      "conditions": { "ok": 45, "wrong": 1, "missing": 0, "contestable": 6 },
+      "amounts": { "ok": 52, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 52, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 46, "wrong": 2, "missing": 1, "contestable": 3 },
+      "defLinks": { "ok": 52, "wrong": 0, "missing": 0, "contestable": 0 }
+    }
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "Cross-block definitions relied on by Part XXI ss. 679-685 ('court of appeal', 'indictment', 'registrar', 'sentence', 'trial court' in s. 673; 'Attorney General', 'prosecutor', 'justice', 'counsel' in s. 2), which cannot populate defLinks because defLinks only validates against definition rules inside the same slice.",
+      "whereItLives": "C-46 s. 673 (block cc-appeals-indictable-rights) and C-46 s. 2 (blocks cc-foundations-general / pilot-cc).",
+      "ruleFieldsLimited": ["defLinks across all 52 rules"]
+    },
+    {
+      "whatIsMissing": "Unencoded Criminal Code provisions borrowed or incorporated by ss. 679-685: ss. 320.25, 495.1, 512.3, 515, 522, 524, 678, 696.3, 714.1-714.8, 715.25, 715.26, 731, 737, 738, 739, and 742.1.",
+      "whereItLives": "C-46 Parts VIII.1, XVI, XXI, XXI.1, XXII, XXII.01, and XXIII.",
+      "ruleFieldsLimited": ["CC-679-1-a.conditions", "CC-679-5.statement", "CC-679-6.overrides", "CC-679-7.statement", "CC-679-7.1.overrides", "CC-679-7.1-JUDGE.overrides", "CC-680-1-a.conditions", "CC-680-1-b.conditions", "CC-683-2.2.overrides", "CC-683-2.3.overrides", "CC-683-5.statement"]
+    },
+    {
+      "whatIsMissing": "Open-textured statutory standards, provincial rules of court, and provincial legal aid frameworks ('not frivolous', 'public interest', 'sufficient merit', 'unnecessary hardship', 'interests of justice', 'sufficient means', 'substantial ground of appeal', 'frivolous or vexatious', 'rules of court', 'provincial legal aid program').",
+      "whereItLives": "Case law construing Part XXI (including s. 683(6) single-judge revocation and s. 685(1) bilingual scope), provincial/territorial appellate criminal rules of court, and provincial legal aid statutes.",
+      "ruleFieldsLimited": ["CC-679-3.conditions", "CC-679-4.conditions", "CC-682-1.statement", "CC-682-2.actor", "CC-682-4.conditions", "CC-683-1-a..g.conditions", "CC-683-5.conditions", "CC-683-6.statement", "CC-683-6.conditions", "CC-684-1.conditions", "CC-684-2.conditions", "CC-685-1-REFER.statement", "CC-685-1-DISMISS.statement"]
+    },
+    {
+      "whatIsMissing": "External amending statute S.C. 2026, c. 11 (enacted 2026-06-15, s. 34.1 in force 2026-07-15 amending s. 680(1)): C-46.xml records no RelatedProvs or AmendmentsNotInForce entries for s. 680, leaving any standalone transitional rules in S.C. 2026, c. 11 outside the XML packet.",
+      "whereItLives": "S.C. 2026, c. 11 (Bail and Sentencing Reform Act) commencement and transitional provisions.",
+      "ruleFieldsLimited": ["CC-680-1-a.conditions", "CC-680-1-b.conditions"]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-679-7, CC-679-8",
+      "question": "Should applicationGate rules targeting whole section 679 ('this section applies' / 'This section applies') use target '679' (targetEncoded: false) or fan out subjectTo edges to the encoded subsections of s. 679 in this slice?",
+      "readingA": "Keep target '679' because s. 679(7) ('this section applies to the release or detention of that person') and s. 679(8) ('This section applies') name s. 679 as a whole and no rule has provision == '679'; fanning out forces judgment calls on which subsections apply (e.g., whether s. 679(7)'s s. 679(1)(a) deeming excludes (1)(b)-(c) and (4)).",
+      "readingB": "Under docs/rule-shape.md (Marked Gaps #1), targetEncoded = false is for targets outside the slice; because every live subsection of s. 679 (679(1)(a)-679(10)) is encoded in this slice, leaving '679' unresolved leaves CC-679-8 with zero resolved override edges (Pattern 80). Also, CC-679-7's '679(1)(a)' edge quotes the deeming phrase ('as though...') rather than 'this section applies'.",
+      "whatTurnsOnIt": "Override graph connectivity (`overrides_resolve`, override neighbourhood) and compliance with docs/rule-shape.md Marked Gaps #1 / Pattern 80."
+    },
+    {
+      "rule": "CC-682-2, CC-682-2-d, CC-682-2-DISPENSE",
+      "question": "Should the s. 682(2) rules import 'an appeal is taken or an application for leave to appeal is made under Part XXI' from s. 682(1) into conditions?",
+      "readingA": "Contextually implied by s. 682(1) ('Where, under this Part, an appeal is taken or an application for leave to appeal is made') read with 'furnished to the court of appeal' and s. 682(4)-(5) ('prepared under subsections (1) and (2)').",
+      "readingB": "Section 682(2) itself does not repeat s. 682(1)'s opening clause and s. 682(2)(d) says only 'a ground for the appeal' (omitting leave applications), so importing s. 682(1)'s phrase unattributed blurs text vs inference (docs/lawyer-agent.md Step 9).",
+      "whatTurnsOnIt": "Whether s. 682(2) conditions strictly reflect s. 682(2)'s enacted wording or carry an attributed contextual dependency on s. 682(1)."
+    },
+    {
+      "rule": "CC-683-3-COSTS",
+      "question": "Should CC-683-3-COSTS carry an 'exception' override edge targeting '683(3)' for 'but no costs shall be allowed...'?",
+      "readingA": "Keep overrides: [] because docs/rule-shape.md allows internal carve-outs in conditions (already present in CC-683-3 condition 4), 'but no costs...' states a standalone Part XXI prohibition, and targeting '683(3)' creates an intra-provision self-edge.",
+      "readingB": "Add an 'exception' edge to '683(3)' with a note specifying CC-683-3, because 'but no costs shall be allowed' ('mais aucuns frais ne peuvent être accordés') carves civil cost-award powers out of s. 683(3)'s general civil-appeal powers grant.",
+      "whatTurnsOnIt": "Whether the override graph explicitly links the s. 683(3) costs prohibition to the civil-powers grant."
+    },
+    {
+      "rule": "CC-683-6",
+      "question": "Under R. v. Daoust, does s. 683(6) empower the court of appeal to revoke only suspension orders made by the court of appeal itself (EN: 'any order it makes under subsection (5)') or any order made under s. 683(5) including by a single judge (FR: 'une ordonnance rendue en vertu du paragraphe (5)')?",
+      "readingA": "EN 'any order it makes under subsection (5)' is unambiguous and narrower than FR 'une ordonnance rendue en vertu du paragraphe (5)' (Daoust Step 1 shared meaning = orders made by the court of appeal).",
+      "readingB": "Because s. 683(5) empowers 'that court, or a judge of that court' to grant suspension orders, limiting s. 683(6) to panel orders strips the full court of revocation power over single-judge s. 683(5) orders, creating a Daoust Step 2 scheme conflict favouring FR 'une ordonnance rendue'.",
+      "whatTurnsOnIt": "Whether a panel of the court of appeal has s. 683(6) jurisdiction to revoke a single judge's s. 683(5) suspension order."
+    },
+    {
+      "rule": "CC-685-1-REFER, CC-685-1-DISMISS",
+      "question": "Under R. v. Daoust, is s. 685(1) limited to conviction appeals (FR: 'un avis d’appel d’une condamnation') or does it cover any notice of appeal purporting to raise a question of law alone (EN: 'a notice of appeal'), including Crown acquittal appeals under s. 676(1)(a)?",
+      "readingA": "FR 'd’une condamnation' (read in line with s. 675(1) marginal note 'personne condamnée' = 'person convicted') narrows EN 'a notice of appeal' to conviction appeals, which under Daoust Step 1 is the shared narrower meaning.",
+      "readingB": "In Part XXI, s. 673 defines 'sentence, peine ou condamnation' as 'sentence' while s. 675(1)(a) uses 'déclaration de culpabilité' for 'conviction', making FR 'd’une condamnation' ambiguous; moreover, s. 676(1)(a) gives the Attorney General an appeal as of right on a question of law alone and s. 685(1) uses party-neutral 'respondent' / 'intimé', raising a Daoust Step 2 scheme conflict against excluding Crown appeals.",
+      "whatTurnsOnIt": "Whether the registrar and court of appeal can summarily dismiss a frivolous/vexatious Crown appeal against acquittal under s. 676(1)(a) or other non-conviction appeal on a question of law alone."
+    }
+  ],
+  "guidanceNotes": [
+    {
+      "rule": "CC-679-5",
+      "field": "statement",
+      "note": "EN writes 'the accused surrender themselves' while FR writes 'que l’appelant se livre'; in s. 679 custodial release of an appellant, both denote the appellant, so the difference is immaterial."
+    },
+    {
+      "rule": "CC-679-10",
+      "field": "conditions",
+      "note": "FR places the refusal/cancellation 'Lorsque...' clause at the front of the sentence before both judges, but context confirms 'il ne rend pas une ordonnance prévue par le paragraphe (5)' applies only to a judge of the court of appeal, matching EN."
+    },
+    {
+      "rule": "CC-680-3",
+      "field": "statement",
+      "note": "EN writes 'shall have effect and may be enforced in all respects' and 'varied or substituted', whereas FR writes 'telle que modifiée ou rendue' and 'peut être exécutée à tous égards'. Under R. v. Daoust Step 2, an order enforceable in all respects as the original decision necessarily has legal effect, so the doublet asymmetry is immaterial."
+    },
+    {
+      "rule": "CC-683-5",
+      "field": "conditions",
+      "note": "EN writes 'filed in the court of appeal' and 'considers it to be in the interests of justice', whereas FR writes 'ont été déposés' (without naming court of appeal) and 'estime que l’intérêt de la justice l’exige'. Context confirms Part XXI court of appeal filings and standard Canadian bilingual drafting equivalence."
+    }
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "perRule": {
+    "CC-679-1-a": {
+      "rule": "CC-679-1-a",
+      "provision": "679(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'may, in accordance with this section, release an appellant from custody' ('peut ... mettre un appelant en liberté'), conferring discretionary judicial authority." },
+        "actor": { "verdict": "ok", "reason": "Matches 'A judge of the court of appeal' ('Un juge de la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the conviction-appeal release gateway in EN and FR, preserving s. 679 incorporation and s. 678 notice/leave-notice prerequisites." },
+        "conditions": { "verdict": "ok", "reason": "Captures both branch triggers: appeal to court of appeal against conviction, and notice of appeal or (where leave required) notice of application for leave under s. 678 (FR agrees)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; s. 679(1)(a) contains no statutory dollar amounts, percentages, or numeric thresholds." },
+        "formula": { "verdict": "ok", "reason": "Null; s. 679(1)(a) computes no numeric amount." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo -> '679(3)' anchored verbatim to 'in accordance with this section', linking to the governing conviction-appeal release test (notice under 679(2) and order form under 679(5) are separate procedural duties)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined in s. 673 outside this slice (cc-appeals-indictable-rights) and no definitions are encoded in ss. 679-685." }
+      }
+    },
+    "CC-679-1-b": {
+      "rule": "CC-679-1-b",
+      "provision": "679(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'may ... release' ('peut ... mettre un appelant en liberté'), conferring judicial power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'A judge of the court of appeal' ('Un juge de la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the sentence-only appeal release gateway in EN and FR, including 'against sentence only' ('d’une sentence seulement') and granted leave." },
+        "conditions": { "verdict": "ok", "reason": "Captures both statutory prerequisites: appeal to court of appeal against sentence only, and leave to appeal granted (FR: 'l’autorisation d’appel a été accordée à l’appelant')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(1)(b)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(1)(b)." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo -> '679(4)' anchored verbatim to 'in accordance with this section', linking to the sentence-only release criteria." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' and 'sentence' are s. 673 definitions outside this slice." }
+      }
+    },
+    "CC-679-1-c": {
+      "rule": "CC-679-1-c",
+      "provision": "679(1)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'may ... release' ('peut ... mettre un appelant en liberté')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'A judge of the court of appeal' ('Un juge de la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures release pending an appeal or leave application to the Supreme Court of Canada once filed and served in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures Supreme Court of Canada forum and filing/service of notice of appeal or (where leave required) application for leave to appeal (FR: 'déposé et signifié')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(1)(c)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(1)(c)." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo -> '679(3)' anchored verbatim to 'in accordance with this section', linking to the s. 679(3) release test." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined in s. 673 outside this slice." }
+      }
+    },
+    "CC-679-2": {
+      "rule": "CC-679-2",
+      "provision": "679(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches mandatory 'shall give written notice' (FR present-indicative duty 'donne un avis écrit')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'an appellant' applying to a judge of the court of appeal for release pending determination of the appeal." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the duty to give written notice to the prosecutor or such other person as a judge of the court of appeal directs in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'Where an appellant applies to a judge of the court of appeal to be released pending the determination of his appeal' (FR agrees)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(2)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; s. 679(2) states no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'prosecutor' (s. 2) and 'court of appeal' (s. 673) are defined outside this slice." }
+      }
+    },
+    "CC-679-3": {
+      "rule": "CC-679-3",
+      "provision": "679(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the judge of the court of appeal may order' ('peut ordonner')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge of the court of appeal' ('le juge de la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures s. 679(1)(a)/(c) scope, release power, and all three conjunctive burdens ('if the appellant establishes that' / 'établit à la fois')." },
+        "conditions": { "verdict": "ok", "reason": "Lists the s. 679(1)(a)/(c) trigger and all three statutory criteria (a)-(c) verbatim in sense across EN and FR." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(3)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(3)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; incoming subjectTo edges sit on CC-679-1-a and CC-679-1-c." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-679-4": {
+      "rule": "CC-679-4",
+      "provision": "679(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the judge of the court of appeal may order' ('peut ordonner')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge of the court of appeal' ('le juge de la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Preserves both temporal alternatives ('pending the determination of the appeal or until otherwise ordered by a judge of the court of appeal') and all three conjunctive burdens in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Lists the s. 679(1)(b) trigger and all three criteria (a)-(c), including 'sufficient merit ... unnecessary hardship' ('suffisamment justifié ... épreuve non nécessaire')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(4)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(4)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; incoming subjectTo edge sits on CC-679-1-b." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-679-5": {
+      "rule": "CC-679-5",
+      "provision": "679(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches mandatory 'the judge shall make a release order' (FR 'il rend l’ordonnance de mise en liberté')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge of the court of appeal' ('le juge de la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures s. 515 release order, adaptable form, and mandatory surrender condition (minor EN 'the accused' vs FR 'l’appelant' is immaterial)." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'If the judge of the court of appeal does not refuse the appellant’s application' ('Lorsque le juge de la cour d’appel ne refuse pas la demande de l’appelant')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(5)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(5)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; 'referred to in section 515' is an incorporation by reference, not an override." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-679-5.1": {
+      "rule": "CC-679-5.1",
+      "provision": "679(5.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches mandatory 'shall ... immediately release' (FR 'le met immédiatement en liberté')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The person having the custody of the appellant' ('la personne ayant la garde de l’appelant')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the immediate release duty upon compliance with the release order in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures existence of the s. 679(5) release order and compliance with it ('if the appellant complies with the release order' / 'Lorsque l’appelant se conforme à l’ordonnance')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(5.1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(5.1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 679(5.1)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-679-6": {
+      "rule": "CC-679-6",
+      "provision": "679(6)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'Sections 495.1, 512.3 and 524 apply ... in respect of any proceedings under this section' ('s’appliquent'), gating external provisions." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' for an applicationGate rule." },
+        "statement": { "verdict": "ok", "reason": "Preserves all three listed sections and the 'with any modifications that the circumstances require' ('avec les adaptations nécessaires') qualifier." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'in respect of any proceedings under this section'." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(6)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(6)." },
+        "overrides": { "verdict": "ok", "reason": "Carries all three subjectTo edges ('495.1', '512.3', '524') anchored verbatim to 'Sections 495.1, 512.3 and 524 apply'." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-679-7": {
+      "rule": "CC-679-7",
+      "provision": "679(7)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'this section applies to the release or detention of that person' ('le présent article s’applique'), gating s. 679." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' for an applicationGate rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the s. 696.3 direction/reference trigger, scope pending hearing and determination, and s. 679(1)(a) deeming in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'If, with respect to any person, the Minister of Justice gives a direction or makes a reference under section 696.3' (FR agrees)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(7)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(7)." },
+        "overrides": { "verdict": "contestable", "reason": "Anchored to 'this section applies to the release or detention of that person' and 'as though that person were an appellant in an appeal described in paragraph (1)(a)': target '679' is marked targetEncoded: false even though all live subsections of s. 679 are encoded in this slice (docs/rule-shape.md Marked Gaps #1; Pattern 80), and the '679(1)(a)' subjectTo edge quotes the 'as though...' deeming words already carried on the deeming edge." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-679-7.1": {
+      "rule": "CC-679-7.1",
+      "provision": "679(7.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'section 515 or 522, as the case may be, applies' ('le régime ... prévu par les articles 515 et 522 s’applique')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' for an applicationGate rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the shared meaning ('pending the new trial') and explicitly documents the EN ('pending the new trial or new hearing', 'as the case may be') vs FR ('le régime de mise en liberté ou de détention provisoire') wording divergence." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'Where, with respect to any person, the court of appeal or the Supreme Court of Canada orders a new trial' (FR agrees); the 'except that...' carve-out is encoded in CC-679-7.1-JUDGE with an incoming exception edge." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(7.1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(7.1)." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo edges to external '515' and '522' plus the deeming edge ('as though that person were charged with the offence for the first time')." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-679-7.1-JUDGE": {
+      "rule": "CC-679-7.1-JUDGE",
+      "provision": "679(7.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches the grant/transfer of statutory powers ('the powers of a justice ... or of a judge ... are exercised by a judge of the court of appeal' / 'dispose pour l’appliquer des pouvoirs')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the court of appeal' ('le juge de la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the substituted decision-maker rule and explicitly documents the EN/FR wording difference." },
+        "conditions": { "verdict": "ok", "reason": "Captures both prerequisites (new trial ordered; s. 515 or s. 522 applies under s. 679(7.1)) and flags EN 'or new hearing' absence in FR." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(7.1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(7.1)." },
+        "overrides": { "verdict": "ok", "reason": "Carries exception edges to '679(7.1)', '515', and '522', recording in the note that FR frames this as a positive grant of powers rather than 'except' wording." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'justice' (s. 2) and 'court of appeal' (s. 673) are defined outside this slice." }
+      }
+    },
+    "CC-679-8": {
+      "rule": "CC-679-8",
+      "provision": "679(8)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'This section applies to applications for leave to appeal and appeals to the Supreme Court of Canada in summary conviction proceedings' ('Le présent article s’applique')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' for an applicationGate rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately mirrors EN and FR text verbatim in substance." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'to applications for leave to appeal and appeals to the Supreme Court of Canada in summary conviction proceedings' (FR agrees)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(8)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(8)." },
+        "overrides": { "verdict": "contestable", "reason": "Anchored to 'This section applies': target '679' is marked targetEncoded: false, leaving CC-679-8 with zero resolved override edges in overrides_resolve even though all live subsections of s. 679 are encoded in this slice (docs/rule-shape.md Marked Gaps #1; Pattern 80)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-679-10": {
+      "rule": "CC-679-10",
+      "provision": "679(10)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'may give such directions as he thinks necessary' ('peut donner les instructions qu’il estime nécessaires')." },
+        "actor": { "verdict": "ok", "reason": "Accurately pairs both judges ('a judge of the court of appeal, or a judge of the Supreme Court of Canada in an appeal to that Court')." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves the branch-specific prerequisites and all three expediting objects (appeal, new trial or new hearing, reference) in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Properly separates court-of-appeal-judge triggers (refusal on appellant's application, or cancellation of prior order) from SCC-judge trigger (application by appellant in an appeal to that Court), resolving FR front-loaded syntax." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 679(10)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 679(10)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 679(10)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-680-1-a": {
+      "rule": "CC-680-1-a",
+      "provision": "680(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'may ... be reviewed by that court and that court may ... (a) vary the decision' ('peut ... faire l’objet d’une révision ... et celui-ci peut ... modifier la décision')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('ce tribunal' = 'la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately lists all three reviewable decision categories (s. 522, ss. 524(3)-(5)/(6.1)/(6.2) re para. 524(1)(a) as amended 2026-07-15, and s. 320.25 or 679), chief/acting chief justice direction, non-confirmation, and variation power." },
+        "conditions": { "verdict": "ok", "reason": "Captures chief/acting chief justice direction, all three eligible decision classes, and 'if it does not confirm the decision' ('s’il ne confirme pas la décision')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 680(1)(a)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 680(1)(a)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; reviewing/varying another decision under an appellate review power is not an override edge under docs/rule-shape.md." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-680-1-b": {
+      "rule": "CC-680-1-b",
+      "provision": "680(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'that court may, if it does not confirm the decision, ... (b) substitute another decision' ('peut ... y substituer la décision')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the review-and-substitution power ('that, in its opinion, should have been made' / 'qui, à son avis, aurait dû être rendue') in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures chief/acting chief justice direction, all three eligible decision classes, and non-confirmation in EN and FR." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 680(1)(b)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 680(1)(b)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 680(1)(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-680-2": {
+      "rule": "CC-680-2",
+      "provision": "680(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'may be exercised by a judge of that court' ('peuvent être exercés par un juge de cette cour')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of that court' ('un juge de cette cour')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states single-judge exercise of s. 680(1) powers on consent of the parties in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'On consent of the parties' ('si les parties y consentent')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 680(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 680(2)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; conferring s. 680(1) powers on a single judge on consent does not override s. 680(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-680-3": {
+      "rule": "CC-680-3",
+      "provision": "680(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fits docs/rule-shape.md convention: 'Deeming rules themselves are ordinary rules (usually kind definition) whose overrides carry the deeming edges'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' for a definition/deeming rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the deeming rule ('has effect and may be enforced in all respects as though it were the decision originally made'); EN/FR wording asymmetry ('shall have effect' omitted in FR; 'rendue' vs 'substituted') is immaterial under Daoust Step 2." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'as varied or substituted under this section'." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 680(3)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 680(3)." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge anchored verbatim to 'as though it were the decision originally made'." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-682-1": {
+      "rule": "CC-682-1",
+      "provision": "682(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches mandatory 'shall ... furnish' ('doit ... fournir')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge or provincial court judge who presided at the trial' ('le juge ou juge de la cour provinciale qui a présidé au procès')." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures Part XXI appeal/leave trigger, request by court or judge, rules-of-court compliance, and report scope in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both prerequisites: appeal/leave application under Part XXI, and request by court of appeal or judge thereof." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 682(1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 682(1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 682(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-682-2": {
+      "rule": "CC-682-2",
+      "provision": "682(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches mandatory passive 'shall be furnished' ('est fournie')." },
+        "actor": { "verdict": "ok", "reason": "Transparently records passive statutory phrasing ('whoever has charge of the trial record under rules of court (the subsection is passive)')." },
+        "statement": { "verdict": "ok", "reason": "Accurately covers items (a) evidence, (b) jury charge and objections, and (c) reasons for judgment, if any, subject to judicial dispensation (item (d) is split to CC-682-2-d)." },
+        "conditions": { "verdict": "contestable", "reason": "Anchored to 'A copy or transcript of ... shall be furnished to the court of appeal, except in so far as it is dispensed with by order of a judge of that court': condition 1 imports 'an appeal is taken or an application for leave to appeal is made under Part XXI' from s. 682(1) rather than s. 682(2)'s express text (which also omits leave applications in (2)(d)), without noting the contextual attribution." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 682(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 682(2)." },
+        "overrides": { "verdict": "wrong", "reason": "Anchored to 'except in so far as it is dispensed with by order of a judge of that court': under docs/rule-shape.md ('target: the provision designation overridden') and docs/lawyer-agent.md Step 5 ('points the way the words point'), the exception edge belongs on CC-682-2-DISPENSE (the dispensing power that relieves the duty), not on the burdened duty CC-682-2 pointing to itself ('682(2)')." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-682-2-d": {
+      "rule": "CC-682-2-d",
+      "provision": "682(2)(d)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inherits mandatory passive 'shall be furnished' ('est fournie') from s. 682(2) chapeau." },
+        "actor": { "verdict": "ok", "reason": "Consistent with CC-682-2 passive record custodian actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures furnishing of addresses of prosecutor and accused when a ground for the appeal is based on either address, unless dispensed with (FR: 'exposés et des plaidoiries')." },
+        "conditions": { "verdict": "contestable", "reason": "Anchored to '(d) the addresses of the prosecutor and the accused, if a ground for the appeal is based on either of the addresses': condition 1 imports 'or an application for leave to appeal is made' from s. 682(1) whereas s. 682(2)(d) textually refers only to 'a ground for the appeal'." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 682(2)(d)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 682(2)(d)." },
+        "overrides": { "verdict": "wrong", "reason": "Anchored to 'except in so far as it is dispensed with by order of a judge of that court': CC-682-2-d (provision '682(2)(d)') is a burdened duty, not an exception overriding '682(2)', and its edge quotes closing words from s. 682(2) rather than (2)(d). Under docs/rule-shape.md and Step 5, the exception edge points the wrong way and belongs on CC-682-2-DISPENSE targeting '682(2)(d)'." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'prosecutor' and 'court of appeal' are defined outside this slice." }
+      }
+    },
+    "CC-682-2-DISPENSE": {
+      "rule": "CC-682-2-DISPENSE",
+      "provision": "682(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches judicial dispensing authority ('dispensed with by order of a judge of that court' / 'dispense en est accordée par ordonnance d’un juge de ce tribunal')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of that court' ('un juge de ce tribunal' = court of appeal)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states whole-or-part dispensation ('in so far as' / 'dans la mesure où') of the s. 682(2) copy or transcript duty." },
+        "conditions": { "verdict": "contestable", "reason": "Anchored to 'except in so far as it is dispensed with by order of a judge of that court': imports 'an appeal is taken or an application for leave to appeal is made under Part XXI' from s. 682(1) rather than s. 682(2)'s express text without noting the contextual attribution." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 682(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 682(2)." },
+        "overrides": { "verdict": "missing", "reason": "Anchored to 'except in so far as it is dispensed with by order of a judge of that court': CC-682-2-DISPENSE is the dispensing power that overrides/relieves the furnishing duties in CC-682-2 ('682(2)') and CC-682-2-d ('682(2)(d)'), yet its overrides list is empty while the exception edges sit backwards on the duties (docs/rule-shape.md; Pattern 40 / Step 5)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-682-4": {
+      "rule": "CC-682-4",
+      "provision": "682(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches statutory entitlement ('is entitled to receive' / 'a le droit de recevoir')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'A party to an appeal' ('Une partie à l’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states entitlement to a copy or transcript of s. 682(1)-(2) material on payment of charges fixed by rules of court in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both party status and payment of any charges fixed by rules of court." },
+        "amounts": { "verdict": "ok", "reason": "Empty; charges are fixed by external rules of court, not s. 682(4)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 682(4)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 682(4)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-682-5": {
+      "rule": "CC-682-5",
+      "provision": "682(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches statutory entitlement ('is entitled, on request, to receive' / 'a le droit de recevoir, sur demande')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Minister of Justice' ('Le ministre de la Justice')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the Minister's entitlement on request to s. 682(1)-(2) material in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'on request' ('sur demande')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 682(5)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 682(5)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 682(5)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-683-1-a": {
+      "rule": "CC-683-1-a",
+      "provision": "683(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... order' ('peut ... ordonner')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately carries chapeau purpose/interests-of-justice limits and production order over any writing, exhibit or other thing connected with the proceedings in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both chapeau prerequisites (Part XXI appeal; interests of justice)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(1)(a)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(1)(a)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-1-b-i": {
+      "rule": "CC-683-1-b-i",
+      "provision": "683(1)(b)(i)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... order' ('peut ... ordonner')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states power to order attendance and examination before the court of appeal of a trial-compellable witness (called or uncalled) in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both chapeau prerequisites plus 'would have been a compellable witness at the trial, whether or not he was called at the trial'." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(1)(b)(i)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(1)(b)(i)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-1-b-ii": {
+      "rule": "CC-683-1-b-ii",
+      "provision": "683(1)(b)(ii)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... order' ('peut ... ordonner')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately lists all examination delegates (judge of court of appeal, officer of court of appeal, justice of the peace, or other appointed person) and rules-of-court manner in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both chapeau prerequisites plus trial-compellable witness status (called or uncalled)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(1)(b)(ii)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(1)(b)(ii)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-1-c": {
+      "rule": "CC-683-1-c",
+      "provision": "683(1)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... admit, as evidence' ('peut ... admettre, comme preuve')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states power to admit an examination taken under s. 683(1)(b)(ii) as evidence in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both chapeau prerequisites and 'taken under s. 683(1)(b)(ii)'." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(1)(c)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(1)(c)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-1-d": {
+      "rule": "CC-683-1-d",
+      "provision": "683(1)(d)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... receive the evidence' ('peut ... recevoir la déposition')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves 'if tendered', 'including the appellant', and 'competent but not compellable witness' ('habile à témoigner mais non contraignable') in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both chapeau prerequisites, tender of evidence, and competent-but-not-compellable witness status." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(1)(d)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(1)(d)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-1-e": {
+      "rule": "CC-683-1-e",
+      "provision": "683(1)(e)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... order' ('peut ... ordonner')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures reference for inquiry and report in rules-of-court manner to a court-appointed special commissioner and both conjunctive subparagraphs (i)-(ii) ('and' / 'à la fois')." },
+        "conditions": { "verdict": "ok", "reason": "Lists both chapeau prerequisites, question arising on appeal, prolonged/scientific/local investigation (i), and inconvenience of court inquiry (ii)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(1)(e)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(1)(e)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-1-f": {
+      "rule": "CC-683-1-f",
+      "provision": "683(1)(f)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... act on the report' ('peut ... donner suite au rapport')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves 'in so far as it thinks fit to do so' ('dans la mesure où la cour d’appel estime opportun de le faire')." },
+        "conditions": { "verdict": "ok", "reason": "Captures both chapeau prerequisites and appointment of commissioner under s. 683(1)(e)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(1)(f)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(1)(f)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-1-g": {
+      "rule": "CC-683-1-g",
+      "provision": "683(1)(g)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... amend the indictment' ('peut ... modifier l’acte d’accusation')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states indictment-amendment power and the 'unless misled or prejudiced in defence or appeal' limitation in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both chapeau prerequisites and the 'not of the opinion that the accused has been misled or prejudiced' ('à moins qu’elle ne soit d’avis...') proviso." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(1)(g)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(1)(g)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' and 'indictment' are defined outside this slice." }
+      }
+    },
+    "CC-683-2-EXAMINE": {
+      "rule": "CC-683-2-EXAMINE",
+      "provision": "683(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches statutory entitlement ('are entitled to examine or cross-examine witnesses' / 'ont droit d’interroger ou de contre-interroger les témoins')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the parties or their counsel' ('les parties ou leurs avocats')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the examination and cross-examination entitlement in proceedings under s. 683 in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'In proceedings under this section' ('Dans des procédures visées au présent article')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(2)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'counsel' (s. 2) is defined outside this slice." }
+      }
+    },
+    "CC-683-2-INQUIRY": {
+      "rule": "CC-683-2-INQUIRY",
+      "provision": "683(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches statutory entitlement ('are entitled to be present ... to adduce evidence and to be heard' / 'ont droit d’être présents...')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the parties or their counsel' ('les parties ou leurs avocats')." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures all three inquiry rights (presence, adducing evidence, being heard) in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'in an inquiry under paragraph (1)(e)' (which is necessarily under s. 683)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(2)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'counsel' (s. 2) is defined outside this slice." }
+      }
+    },
+    "CC-683-2.1": {
+      "rule": "CC-683-2.1",
+      "provision": "683(2.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may order' ('la cour d’appel peut ordonner')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states remote appearance power by audioconference or videoconference subject to satisfactory technological means in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both 'In proceedings under this section' and 'if the technological means is satisfactory to the court' (FR: 'si elle estime l’un ou l’autre de ces moyens satisfaisants')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(2.1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(2.1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-2.2": {
+      "rule": "CC-683-2.2",
+      "provision": "683(2.2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'Sections 714.1 to 714.8 apply ... to examinations and cross-examinations of witnesses under this section' ('s’appliquent')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' for an applicationGate rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately states application of ss. 714.1-714.8 with necessary modifications in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'to examinations and cross-examinations of witnesses under this section'." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(2.2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(2.2)." },
+        "overrides": { "verdict": "ok", "reason": "Carries subjectTo -> '714.1 to 714.8' (external Part XXII provisions, targetEncoded: false) anchored to 'Sections 714.1 to 714.8 apply'." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-683-2.3": {
+      "rule": "CC-683-2.3",
+      "provision": "683(2.3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'Sections 715.25 and 715.26 apply ... to proceedings under this section' ('s’appliquent')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' for an applicationGate rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately states application of ss. 715.25 and 715.26 with necessary modifications in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'to proceedings under this section'." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(2.3)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(2.3)." },
+        "overrides": { "verdict": "ok", "reason": "Carries two subjectTo edges targeting external '715.25' and '715.26' anchored to 'Sections 715.25 and 715.26 apply'." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; no in-slice definitions." }
+      }
+    },
+    "CC-683-3": {
+      "rule": "CC-683-3",
+      "provision": "683(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Both powers encoded ('may exercise' and 'may issue' / 'peut exercer' and 'peut décerner') are judicial powers." },
+        "actor": { "verdict": "ok", "reason": "Matches 'A court of appeal' ('Une cour d’appel')." },
+        "statement": { "verdict": "contestable", "reason": "Anchored to 'may exercise, in relation to proceedings in the court, any powers not mentioned in subsection (1) that may be exercised by the court on appeals in civil matters, and may issue any process that is necessary to enforce the orders or sentences of the court': bundles two independent powers (FR repeats subject+modal 'et elle peut décerner') in one rule, straining docs/rule-shape.md's 'one operative statement' contract." },
+        "conditions": { "verdict": "wrong", "reason": "Anchored to 'any powers not mentioned in subsection (1) that may be exercised by the court on appeals in civil matters, and may issue any process that is necessary to enforce the orders or sentences of the court': placing both 'the powers are not mentioned in s. 683(1) and may be exercised by the court on appeals in civil matters' and 'the process issued is necessary to enforce the orders or sentences of the court' in one conjunctive conditions list falsely requires both simultaneously (Pattern 67 / Pattern 43)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(3)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(3)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; civil-powers cross-reference borrows powers without overriding civil appeals, and costs carve-out is captured in condition 4 and CC-683-3-COSTS." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-3-COSTS": {
+      "rule": "CC-683-3-COSTS",
+      "provision": "683(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'no costs shall be allowed' ('aucuns frais ne peuvent être accordés')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a court of appeal' ('Une cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the costs prohibition on Part XXI appeals and preliminary/incidental proceedings in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures hearing and determination of a Part XXI appeal or preliminary/incidental proceedings ('sur l’audition et la décision d’un appel, ou à l’occasion de procédures préliminaires ou accessoires à cet appel')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no numeric amounts in s. 683(3)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(3)." },
+        "overrides": { "verdict": "contestable", "reason": "Anchored to 'but no costs shall be allowed to the appellant or respondent on the hearing and determination of an appeal or on any proceedings preliminary or incidental thereto': Reading A keeps overrides: [] as a standalone prohibition and internal condition already on CC-683-3; Reading B treats 'but no costs...' ('mais aucuns frais...') as an exception carving civil cost-award powers out of s. 683(3)'s general civil-powers grant." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-4": {
+      "rule": "CC-683-4",
+      "provision": "683(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fits docs/rule-shape.md scope-provision convention under definition ('scope provisions (CC s. 8(1)-(2))') for actorless passive territorial reach ('may be executed anywhere in Canada' / 'peut être exécuté à tout endroit au Canada')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Act' under the scope-provision definition convention; no executing official is named in s. 683(4)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states Canada-wide territorial reach of any process issued by the court of appeal under s. 683 in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'issued by the court of appeal under this section'." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(4)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(4)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 683(4)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-5": {
+      "rule": "CC-683-5",
+      "provision": "683(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'that court, or a judge of that court, may ... order' ('peut ... ordonner de suspendre')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal or a judge of that court' ('la cour d’appel ou l’un de ses juges')." },
+        "statement": { "verdict": "ok", "reason": "Accurately enumerates all six suspendable items (a)-(f) and 'until the appeal has been determined' ('jusqu’à décision définitive sur l’appel')." },
+        "conditions": { "verdict": "ok", "reason": "Captures filing of appeal or leave application in court of appeal and interests-of-justice standard (minor EN 'considers it to be in the interests of justice' vs FR 'l’exige' is standard bilingual equivalence)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(5)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(5)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; temporary suspension pending appeal does not override the underlying sentencing sections." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-5.1": {
+      "rule": "CC-683-5.1",
+      "provision": "683(5.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal, or a judge of that court, may make a release order or order the offender to enter into a recognizance' ('peut rendre...')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal or a judge of that court' ('la cour d’appel ou l’un de ses juges')." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves both alternatives (release order or recognizance) and the 'Before making an order under paragraph (5)(e) or (f)' trigger in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'Before making an order under paragraph (5)(e) or (f)' ('Avant de rendre une ordonnance de suspension en vertu des alinéas (5)e) ou f)')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(5.1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(5.1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 683(5.1)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-6": {
+      "rule": "CC-683-6",
+      "provision": "683(6)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'The court of appeal may revoke' ('La cour d’appel peut révoquer')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The court of appeal' ('La cour d’appel')." },
+        "statement": { "verdict": "contestable", "reason": "Anchored to EN 'any order it makes under subsection (5)' vs FR 'une ordonnance rendue en vertu du paragraphe (5)': because s. 683(5) permits orders by 'that court, or a judge of that court', EN limits revocation to orders made by the court of appeal itself whereas FR reaches any s. 683(5) order (including single-judge orders). The statement silently encodes EN without noting the FR divergence for Layer 6 adjudication (docs/lawyer-agent.md Steps 7, 11)." },
+        "conditions": { "verdict": "contestable", "reason": "Anchored to EN 'any order it makes under subsection (5)' vs FR 'une ordonnance rendue en vertu du paragraphe (5)': condition 1 encodes 'the order was made by the court of appeal under s. 683(5)', silently resolving the bilingual ambiguity against single-judge orders without flagging the French text." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(6)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(6)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; revoking an earlier s. 683(5) order under a statutory revocation power is not an override edge." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    },
+    "CC-683-7": {
+      "rule": "CC-683-7",
+      "provision": "683(7)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches mandatory 'the court of appeal shall ... take into account' (FR present-indicative duty 'prend en considération')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states mandatory consideration of release-order conditions and duration when determining whether to vary sentence in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both prerequisites: offender subject to a s. 683(5.1) release order, and court of appeal determining whether to vary the sentence." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 683(7)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 683(7)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; accounting T1 flag on 'subject to a release order' is confirmed non-defect because 'subject to' denotes offender status (FR 'visé par une ordonnance'), not an override." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' and 'sentence' are defined outside this slice." }
+      }
+    },
+    "CC-684-1": {
+      "rule": "CC-684-1",
+      "provision": "684(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'may, at any time, assign counsel' ('peut à tout moment désigner un avocat')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'A court of appeal or a judge of that court' ('Une cour d’appel, ou l’un de ses juges')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states assignment of counsel to an accused in an appeal or preliminary/incidental proceedings when desirable in the interests of justice and insufficient means exist in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Lists all three statutory conditions: accused party to appeal or preliminary/incidental proceedings; opinion desirable in interests of justice; appears accused lacks sufficient means (FR agrees)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 684(1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 684(1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 684(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' and 'counsel' are defined outside this slice." }
+      }
+    },
+    "CC-684-2": {
+      "rule": "CC-684-2",
+      "provision": "684(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches mandatory 'shall be paid' (FR 'le procureur général en cause paie')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Attorney General who is the appellant or respondent, as the case may be, in the appeal' ('le procureur général en cause')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the Attorney General's fee-and-disbursement payment duty where provincial legal aid is not granted in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both prerequisites: counsel assigned under s. 684(1), and legal aid not granted under a provincial legal aid program." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no fixed amounts in s. 684(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 684(2)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 684(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'Attorney General' and 'counsel' (s. 2) are defined outside this slice." }
+      }
+    },
+    "CC-684-3-a": {
+      "rule": "CC-684-3-a",
+      "provision": "684(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the Attorney General or the counsel may apply to the registrar' ('sur demande du procureur général ou de l’avocat')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Attorney General or the counsel' ('du procureur général ou de l’avocat')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the right/permission of either party to apply to the registrar upon fee/disbursement disagreement in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures both triggers: s. 684(2) applies, and counsel and Attorney General cannot agree on fees or disbursements." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 684(3)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 684(3)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'Attorney General', 'counsel', and 'registrar' are defined outside this slice." }
+      }
+    },
+    "CC-684-3-b": {
+      "rule": "CC-684-3-b",
+      "provision": "684(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the registrar may tax the disputed fees and disbursements' ('le registraire peut ... taxer les honoraires et les dépenses')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the registrar of the court of appeal' ('le registraire')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the registrar's taxation power on application under s. 684(3) in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 684(2) applicability and application by Attorney General or counsel upon disagreement (FR: 'sur demande ... si ... ne s’entendent pas')." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 684(3)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 684(3)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'registrar', 'Attorney General', and 'counsel' are defined outside this slice." }
+      }
+    },
+    "CC-685-1-REFER": {
+      "rule": "CC-685-1-REFER",
+      "provision": "685(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the registrar may refer the appeal to the court of appeal' ('le registraire peut renvoyer l’appel')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the registrar' ('le registraire')." },
+        "statement": { "verdict": "contestable", "reason": "Anchored to EN 'a notice of appeal, which purports to be on a ground of appeal that involves a question of law alone' vs FR 'un avis d’appel d’une condamnation, donné comme reposant sur un motif d’appel qui comporte une simple question de droit': although the statement records the FR phrase, treating 'against a conviction' as settled shared meaning under R. v. Daoust is contestable given s. 673's Part XXI definition of 'sentence, peine ou condamnation' (= 'sentence'), s. 675(1)(a)'s 'déclaration de culpabilité', and s. 676(1)(a) Crown acquittal appeals on a question of law alone (docs/lawyer-agent.md Steps 6, 7, 11)." },
+        "conditions": { "verdict": "contestable", "reason": "Anchored to EN 'a notice of appeal' vs FR 'un avis d’appel d’une condamnation': condition 1 ('the appeal is against a conviction (the French text; the English is not so limited)') depends on the contested R. v. Daoust resolution requiring Layer 6 adjudication." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 685(1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 685(1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 685(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'registrar' and 'court of appeal' (s. 673) are defined outside this slice." }
+      }
+    },
+    "CC-685-1-DISMISS": {
+      "rule": "CC-685-1-DISMISS",
+      "provision": "685(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the court of appeal may ... dismiss the appeal summarily' ('celle-ci peut ... rejeter sommairement l’appel')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the court of appeal' ('la cour d’appel')." },
+        "statement": { "verdict": "contestable", "reason": "Anchored to EN 'a notice of appeal ... where an appeal is referred under this section' vs FR 'un avis d’appel d’une condamnation': same R. v. Daoust bilingual shared-meaning conflict as CC-685-1-REFER regarding whether s. 685(1) excludes Crown acquittal appeals under s. 676(1)(a) or other non-conviction law-alone appeals (note party-neutral 'appear for the respondent' / 'comparaître pour l’intimé')." },
+        "conditions": { "verdict": "contestable", "reason": "Anchored to EN 'a notice of appeal' vs FR 'un avis d’appel d’une condamnation': condition 1 ('the appeal is against a conviction (the French text; the English is not so limited)') depends on the contested R. v. Daoust resolution requiring Layer 6 adjudication." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 685(1)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 685(1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 685(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' (s. 673) is defined outside this slice." }
+      }
+    },
+    "CC-685-2-REFER": {
+      "rule": "CC-685-2-REFER",
+      "provision": "685(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the registrar may refer the appeal to a judge of the court of appeal' ('il peut renvoyer l’appel')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the registrar' ('au registraire')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states referral power to a single judge for summary determination when notice of appeal should have been filed with another court in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'If it appears to the registrar that a notice of appeal should have been filed with another court' (FR agrees)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 685(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 685(2)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 685(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'registrar' and 'court of appeal' (s. 673) are defined outside this slice." }
+      }
+    },
+    "CC-685-2-DISMISS": {
+      "rule": "CC-685-2-DISMISS",
+      "provision": "685(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches 'the judge may dismiss the appeal summarily' ('celui-ci peut le rejeter sommairement')." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the court of appeal' ('un juge de la cour d’appel')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states single-judge summary dismissal without calling any person to attend or appear for the respondent in EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures referral to the judge under s. 685(2) on wrong-court filing (EN and FR agree)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts in s. 685(2)." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation in s. 685(2)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override, saving, or deeming words in s. 685(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'court of appeal' is defined outside this slice." }
+      }
+    }
+  }
+}

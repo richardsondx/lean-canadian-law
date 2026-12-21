@@ -16,6 +16,7 @@ def rule_CC_696_7_APPLICANT : Rule :=
     actor := "the Act",
     statement := "In Part XXI.2, for a miscarriage-of-justice review application made to the Commission, the applicant is the person who is the subject of the finding or verdict in question.",
     conditions := ["There is a miscarriage-of-justice review application made to the Commission."],
+    commissionEstablishmentCond := some .applicant,
     overrides := [],
     quote := "means the person who is the subject of the finding or verdict in question",
     defLinks := ["CC-2-PERSON", "CC-696.7-COMMISSION"] }
@@ -76,6 +77,7 @@ def rule_CC_696_71_2_APPOINTMENT : Rule :=
     actor := "the Governor in Council",
     statement := "The Governor in Council appoints the Chief Commissioner and the other commissioners on the Minister's recommendation, to hold office during good behaviour.",
     conditions := ["The Minister recommends the appointment."],
+    commissionEstablishmentCond := some .appoint,
     overrides := [],
     quote := "appointed to hold office during good behaviour by the Governor in Council on the recommendation of the Minister",
     defLinks := ["CC-696.7-COMMISSION", "CC-696.7-MINISTER"] }
@@ -100,6 +102,7 @@ def rule_CC_696_72_a : Rule :=
     actor := "the Commission",
     statement := "The active Body text gives the Commission a mandate to review applications for miscarriage of justice made under Part XXI.1 after section 3 of S.C. 2024, c. 33 comes into force. That commencement has not occurred at the source pin, so the clause supplies no operative review authority for an application under the old scheme. The separately enacted future replacement of section 696.72 is outside this encoding.",
     conditions := ["Section 3 of S.C. 2024, c. 33 has come into force.", "The application is made under Part XXI.1 on miscarriage-of-justice grounds."],
+    commissionEstablishmentCond := some .reviewMandate,
     overrides := [],
     quote := "review applications made under Part XXI.1 on the grounds of miscarriage of justice after section 3",
     defLinks := ["CC-696.7-COMMISSION"] }
@@ -124,6 +127,7 @@ def rule_CC_696_73 : Rule :=
     actor := "the Minister",
     statement := "When recommending commissioner appointments, the Minister must seek to reflect Canadian society's diversity and consider factors such as gender equality and overrepresentation of groups in the criminal justice system, including Indigenous peoples and Black persons.",
     conditions := ["The Minister is making recommendations for commissioner appointments."],
+    commissionEstablishmentCond := some .diversityConsideration,
     overrides := [],
     quote := "the Minister must seek to reflect the diversity of Canadian society",
     defLinks := ["CC-696.7-MINISTER"] }
@@ -148,6 +152,7 @@ def rule_CC_696_74_OTHER : Rule :=
     actor := "the Governor in Council",
     statement := "Commissioners other than the Chief Commissioner may be appointed full-time or part-time.",
     conditions := ["The appointment concerns a commissioner other than the Chief Commissioner."],
+    commissionEstablishmentCond := some .otherAppointment,
     overrides := [],
     quote := "The other commissioners may be appointed as full-time or part-time commissioners",
     defLinks := [] }
@@ -160,6 +165,7 @@ def rule_CC_696_75_1 : Rule :=
     actor := "commissioners",
     statement := "Commissioners must have knowledge and experience related to the Commission's mandate in the Governor in Council's opinion.",
     conditions := ["The Governor in Council considers the knowledge and experience related to the mandate."],
+    commissionEstablishmentCond := some .relevantKnowledgeAndExperience,
     overrides := [],
     quote := "must have, in the opinion of the Governor in Council, knowledge and experience",
     defLinks := ["CC-696.7-COMMISSION"] }
@@ -172,6 +178,7 @@ def rule_CC_696_75_2 : Rule :=
     actor := "the Governor in Council as appointing authority",
     statement := "At least one third of the commissioners, including the Chief Commissioner, must be members in good standing of a provincial bar and have at least ten years' criminal-law practice experience at appointment.",
     conditions := ["Count commissioners who satisfy both the bar-standing and ten-year experience tests at the time of appointment. The Chief Commissioner must be one of them."],
+    commissionEstablishmentCond := some .qualifiedRoster,
     overrides := [],
     quote := "At least one third of the commissioners, including the Chief Commissioner",
     defLinks := [] }
@@ -184,6 +191,7 @@ def rule_CC_696_75_3 : Rule :=
     actor := "the Governor in Council as appointing authority",
     statement := "If possible, at least one half of the commissioners must be outside the class of commissioners described in subsection (2).",
     conditions := ["Meeting the minimum share outside the subsection (2) qualified class is possible."],
+    commissionEstablishmentCond := some .outsideClassTarget,
     overrides := [],
     quote := "At least one half of the commissioners must not, if possible, be persons described in subsection (2)",
     defLinks := [] }
@@ -208,6 +216,7 @@ def rule_CC_696_76_2_ACTING : Rule :=
     actor := "the Commission",
     statement := "The Commission may authorize another commissioner described in subsection 696.75(2) to act as Chief Commissioner during the Chief's absence or incapacity or a vacancy in the office. The approval limit in the same subsection applies.",
     conditions := ["The Chief Commissioner is absent or incapacitated, or that office is vacant.", "The other commissioner is a person described in subsection 696.75(2)."],
+    commissionEstablishmentCond := some .authorizeActing,
     overrides := [],
     quote := "the Commission may authorize another commissioner who is a person described in subsection 696.75(2)",
     defLinks := ["CC-696.7-COMMISSION"] }
@@ -220,6 +229,7 @@ def rule_CC_696_76_2_LIMIT : Rule :=
     actor := "the authorized acting Chief Commissioner",
     statement := "A commissioner authorized under this subsection may act as Chief Commissioner for more than 90 days only with the Governor in Council's approval.",
     conditions := ["The commissioner was authorized to act as Chief Commissioner under this subsection.", "The acting period would exceed 90 days and the Governor in Council has not approved it."],
+    commissionEstablishmentCond := some .actingApprovalRequired,
     overrides := [{ kind := .exception, target := "696.76(2)", targetEncoded := true, words := "is not, however, authorized to act as Chief Commissioner for more than 90 days without the Governor in Council’s approval", note := "Restricts the acting authority given earlier in this subsection." }],
     quote := "is not, however, authorized to act as Chief Commissioner for more than 90 days without the Governor in Council’s approval",
     defLinks := ["CC-696.7-COMMISSION"] }
@@ -232,6 +242,7 @@ def rule_CC_696_77_1 : Rule :=
     actor := "the Governor in Council as appointing authority",
     statement := "A commissioner is appointed for at most seven years. To the extent possible, terms must be staggered so that at most half of the commissioners' terms end in any calendar year.",
     conditions := ["A commissioner is appointed and a term of office is fixed.", "The staggering requirement applies to the extent possible and uses calendar years."],
+    commissionEstablishmentCond := some .termFixed,
     overrides := [],
     quote := "a term not exceeding seven years such that, to the extent possible",
     defLinks := [] }
@@ -256,6 +267,7 @@ def rule_CC_696_77_3 : Rule :=
     actor := "the Governor in Council",
     statement := "The Governor in Council may remove a commissioner for cause.",
     conditions := ["There is cause for removal."],
+    commissionEstablishmentCond := some .removeForCause,
     overrides := [],
     quote := "A commissioner may be removed for cause by the Governor in Council",
     defLinks := [] }
@@ -280,6 +292,7 @@ def rule_CC_696_78_2 : Rule :=
     actor := "a commissioner",
     statement := "A commissioner is entitled under Treasury Board directives to payment for travel and living expenses incurred while absent in the course of their duties and functions from their ordinary place of work if full-time, or ordinary residence if part-time. English expressly qualifies the expenses as reasonable. The French expense description lacks that express modifier, and the treatment of an expense disputed as unreasonable remains outside the encoding.",
     conditions := ["The commissioner incurred travel or living expenses in the course of their duties and functions.", "The commissioner was absent from their ordinary workplace if full-time, or ordinary residence if part-time.", "Payment is in accordance with Treasury Board directives.", "The English text limits payment to reasonable expenses. The treatment of an expense disputed as unreasonable under the French wording is reserved."],
+    commissionEstablishmentCond := some .expensePayment,
     overrides := [],
     quote := "reasonable travel and living expenses incurred while absent in the course of their duties and functions",
     defLinks := [] }
@@ -369,5 +382,61 @@ theorem golden_rule_CC_696_79_3 : rule_CC_696_79_3.kind = .definition := by deci
 
 theorem golden_case_review_commencement :
   List.contains rule_CC_696_72_a.conditions "Section 3 of S.C. 2024, c. 33 has come into force." = true := by decide
+
+private def qualified : CommissionAppointmentQualifications :=
+  { provincialBarMemberInGoodStanding := true, yearsOfCriminalLawPractice := 10 }
+
+private def roster : CommissionEstablishmentCase :=
+  { chiefQualifications := some qualified, otherQualifications := [{}, {}] }
+
+example : CommissionEstablishmentCond.eval roster .qualifiedRoster = true := by decide
+example : CommissionEstablishmentCond.eval
+    { roster with otherQualifications := [{}, {}, {}] } .qualifiedRoster = false := by decide
+example : CommissionEstablishmentCond.eval
+    { roster with chiefQualifications := some {}, otherQualifications := [qualified] }
+    .qualifiedRoster = false := by decide
+example : CommissionEstablishmentCase.outsideClassMinimumMet
+    { roster with otherQualifications := [{}] } = true := by decide
+example : CommissionEstablishmentCase.outsideClassMinimumMet
+    { roster with otherQualifications := [qualified, {}] } = false := by decide
+example : CommissionEstablishmentCond.eval {} .applicant = false := by decide
+example : CommissionEstablishmentCond.eval
+    { miscarriageReviewApplicationMadeToCommission := true } .applicant = true := by decide
+example : CommissionEstablishmentCond.eval
+    { partXXI1MiscarriageReviewApplicationAfterCommencement := true } .reviewMandate = false := by decide
+example : CommissionEstablishmentCond.eval
+    { section3SubstitutionInForce := true } .reviewMandate = false := by decide
+example : CommissionEstablishmentCond.eval
+    { section3SubstitutionInForce := true
+      partXXI1MiscarriageReviewApplicationAfterCommencement := true } .reviewMandate = true := by decide
+example : CommissionEstablishmentCond.eval
+    { chiefAvailability := .absent
+      otherCommissionerActingCandidateQualifications := some qualified } .authorizeActing = true := by decide
+example : CommissionEstablishmentCond.eval
+    { chiefAvailability := .absent } .authorizeActing = false := by decide
+example : CommissionEstablishmentCond.eval
+    { actingChiefAuthorized := true, actingPeriodDays := 90 } .actingApprovalRequired = false := by decide
+example : CommissionEstablishmentCond.eval
+    { actingChiefAuthorized := true, actingPeriodDays := 91 } .actingApprovalRequired = true := by decide
+example : CommissionEstablishmentCond.eval
+    { actingChiefAuthorized := true, actingPeriodDays := 91
+      governorInCouncilApprovesExtendedActing := true } .actingApprovalRequired = false := by decide
+example : CommissionEstablishmentCase.termMaximumYears { appointmentWithTermFixed := true } =
+    some 7 := by decide
+example : CommissionEstablishmentCase.calendarYearStaggerMet [1, 1, 2, 2] 1 = true := by decide
+example : CommissionEstablishmentCase.calendarYearStaggerMet [1, 1, 2] 1 = false := by decide
+
+private def expense : CommissionEstablishmentCase :=
+  { travelOrLivingExpenseIncurredOnDuty := true, absentFromOrdinaryWorkplace := true
+    paymentFollowsTreasuryBoardDirectives := true, expenseReasonable := true }
+
+example : CommissionEstablishmentCond.eval expense .expensePayment = true := by decide
+example : CommissionEstablishmentCond.eval { expense with expenseReasonable := false }
+    .expensePayment = false := by decide
+example : CommissionEstablishmentCond.eval { expense with servicePattern := .partTime }
+    .expensePayment = false := by decide
+example : CommissionEstablishmentCond.eval
+    { expense with servicePattern := .partTime, absentFromOrdinaryResidence := true }
+    .expensePayment = true := by decide
 
 end CaLaw.Rules.CcAppealsCommissionEstablishment
