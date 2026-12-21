@@ -1,16 +1,17 @@
+# Eligible respondent count excludes excused, successfully challenged and stood-by jurors. Jury and alternate counts are supplied separately.
 CC-630	c.challenge629
 CC-630-NEW-PANEL	c.challenge629 && c.judgeSatisfiedGroundTrue
 CC-631-2.1	(c.oneAlternateAdvisableInInterestsOfJustice || c.twoAlternatesAdvisableInInterestsOfJustice)
 CC-631-2.2	c.orderAdvisableInInterestsOfJustice
 CC-631-3	(c.unchallengedArray || c.challengedWithoutNewPanel)
-CC-631-3.1	c.trialJudgeSatisfiedNecessaryForProperAdministration
-CC-631-5	c.countsKnown && decide (c.answeringCount < c.fullJuryCount + c.orderedAlternateCount)
+CC-631-3.1	((!c.frenchReading && c.trialCourtOrJudgeFindsCallNecessary) || (c.frenchReading && c.trialCourtOrJudgeFindsCallWouldServeAdministration))
+CC-631-5	c.countsKnown && decide (c.eligibleRespondentCount < c.fullJuryCount + c.orderedAlternateCount)
 CC-631-6-a	(c.prosecutorApplies || c.ownMotion) && c.necessaryForProperAdministration
 CC-631-6-b	(c.prosecutorApplies || c.ownMotion) && c.necessaryForProperAdministration
 CC-631.1	c.randomSelectionUnder631
-CC-632	c.trialNotStarted && (c.personalInterest || c.relationshipToListedParticipant || ((c.personalHardship || c.otherReasonableCause) && c.judgeFindsExcusalWarranted))
-CC-633	(c.called631sub3 || c.called631sub3p1) && (c.personalHardship || c.publicConfidenceNeed || c.otherReasonableCause)
-CC-635-2	c.jointTrial && decide (c.accusedCount ≥ 2) && (c.indictmentOrder || c.agreedOrder)
+CC-632	c.trialNotStarted && (c.personalInterest || c.relationshipToParticipantInSelectedReading || (!c.frenchReading && (c.personalHardship || c.otherReasonableCause) && c.judgeFindsExcusalWarranted) || (c.frenchReading && c.judgeAcceptsValidCauseForExcusal))
+CC-633	((!c.frenchReading && (c.called631sub3 || c.called631sub3p1) && (c.personalHardship || c.publicConfidenceNeed || c.otherReasonableCause)) || (c.frenchReading && c.nameOrNumberDrawnUnder631 && c.judgeAcceptsValidCauseForExcusal))
+CC-635-2	c.jointTrial && decide (c.accusedCount ≥ 2) && (c.indictmentOrder || c.allAccusedAgreeOnOrder)
 #test	CC-630	true	challenge629=true
 #test	CC-630	false	judgeSatisfiedGroundTrue=true
 #test	CC-630-NEW-PANEL	true	challenge629=true,judgeSatisfiedGroundTrue=true
@@ -23,11 +24,11 @@ CC-635-2	c.jointTrial && decide (c.accusedCount ≥ 2) && (c.indictmentOrder || 
 #test	CC-631-3	true	unchallengedArray=true
 #test	CC-631-3	true	challengedWithoutNewPanel=true
 #test	CC-631-3	false	challenge629=true,judgeSatisfiedGroundTrue=true
-#test	CC-631-3.1	true	trialJudgeSatisfiedNecessaryForProperAdministration=true
+#test	CC-631-3.1	true	trialCourtOrJudgeFindsCallNecessary=true
 #test	CC-631-3.1	false	orderAdvisableInInterestsOfJustice=true
-#test	CC-631-5	true	countsKnown=true,answeringCount=13,fullJuryCount=12,orderedAlternateCount=2
-#test	CC-631-5	false	countsKnown=true,answeringCount=14,fullJuryCount=12,orderedAlternateCount=2
-#test	CC-631-5	false	answeringCount=13,fullJuryCount=12,orderedAlternateCount=2
+#test	CC-631-5	true	countsKnown=true,eligibleRespondentCount=13,fullJuryCount=12,orderedAlternateCount=2
+#test	CC-631-5	false	countsKnown=true,eligibleRespondentCount=14,fullJuryCount=12,orderedAlternateCount=2
+#test	CC-631-5	false	eligibleRespondentCount=13,fullJuryCount=12,orderedAlternateCount=2
 #test	CC-631-6-a	true	prosecutorApplies=true,necessaryForProperAdministration=true
 #test	CC-631-6-a	false	prosecutorApplies=true
 #test	CC-631-6-b	true	ownMotion=true,necessaryForProperAdministration=true
@@ -39,5 +40,11 @@ CC-635-2	c.jointTrial && decide (c.accusedCount ≥ 2) && (c.indictmentOrder || 
 #test	CC-632	false	personalInterest=true
 #test	CC-633	true	called631sub3p1=true,publicConfidenceNeed=true
 #test	CC-633	false	publicConfidenceNeed=true
-#test	CC-635-2	true	jointTrial=true,accusedCount=2,agreedOrder=true
-#test	CC-635-2	false	jointTrial=true,accusedCount=1,agreedOrder=true
+#test	CC-635-2	true	jointTrial=true,accusedCount=2,allAccusedAgreeOnOrder=true
+#test	CC-635-2	false	jointTrial=true,accusedCount=1,allAccusedAgreeOnOrder=true
+#test	CC-631-3.1	true	frenchReading=true,trialCourtOrJudgeFindsCallWouldServeAdministration=true
+#test	CC-631-3.1	false	trialCourtOrJudgeFindsCallWouldServeAdministration=true
+#test	CC-632	true	frenchReading=true,trialNotStarted=true,judgeAcceptsValidCauseForExcusal=true
+#test	CC-632	false	frenchReading=true,trialNotStarted=true,personalHardship=true,judgeFindsExcusalWarranted=true
+#test	CC-633	true	frenchReading=true,nameOrNumberDrawnUnder631=true,judgeAcceptsValidCauseForExcusal=true
+#test	CC-633	false	frenchReading=true,called631sub3=true,publicConfidenceNeed=true

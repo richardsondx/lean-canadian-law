@@ -4,21 +4,25 @@ import CaLaw.Rules
 
 namespace CaLaw.Lifts.CcJuryQualificationsEmpanelling
 
+-- Eligible respondent count excludes excused, successfully challenged and stood-by jurors. Jury and alternate counts are supplied separately.
 
 structure CaseFacts where
   accusedCount : Nat := 0
-  agreedOrder : Bool := false
-  answeringCount : Nat := 0
+  allAccusedAgreeOnOrder : Bool := false
   called631sub3 : Bool := false
   called631sub3p1 : Bool := false
   challenge629 : Bool := false
   challengedWithoutNewPanel : Bool := false
   countsKnown : Bool := false
+  eligibleRespondentCount : Nat := 0
+  frenchReading : Bool := false
   fullJuryCount : Nat := 0
   indictmentOrder : Bool := false
   jointTrial : Bool := false
+  judgeAcceptsValidCauseForExcusal : Bool := false
   judgeFindsExcusalWarranted : Bool := false
   judgeSatisfiedGroundTrue : Bool := false
+  nameOrNumberDrawnUnder631 : Bool := false
   necessaryForProperAdministration : Bool := false
   oneAlternateAdvisableInInterestsOfJustice : Bool := false
   orderAdvisableInInterestsOfJustice : Bool := false
@@ -30,8 +34,9 @@ structure CaseFacts where
   prosecutorApplies : Bool := false
   publicConfidenceNeed : Bool := false
   randomSelectionUnder631 : Bool := false
-  relationshipToListedParticipant : Bool := false
-  trialJudgeSatisfiedNecessaryForProperAdministration : Bool := false
+  relationshipToParticipantInSelectedReading : Bool := false
+  trialCourtOrJudgeFindsCallNecessary : Bool := false
+  trialCourtOrJudgeFindsCallWouldServeAdministration : Bool := false
   trialNotStarted : Bool := false
   twoAlternatesAdvisableInInterestsOfJustice : Bool := false
   unchallengedArray : Bool := false
@@ -57,14 +62,14 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g2 => (c.oneAlternateAdvisableInInterestsOfJustice || c.twoAlternatesAdvisableInInterestsOfJustice)
   | .g3 => c.orderAdvisableInInterestsOfJustice
   | .g4 => (c.unchallengedArray || c.challengedWithoutNewPanel)
-  | .g5 => c.trialJudgeSatisfiedNecessaryForProperAdministration
-  | .g6 => c.countsKnown && decide (c.answeringCount < c.fullJuryCount + c.orderedAlternateCount)
+  | .g5 => ((!c.frenchReading && c.trialCourtOrJudgeFindsCallNecessary) || (c.frenchReading && c.trialCourtOrJudgeFindsCallWouldServeAdministration))
+  | .g6 => c.countsKnown && decide (c.eligibleRespondentCount < c.fullJuryCount + c.orderedAlternateCount)
   | .g7 => (c.prosecutorApplies || c.ownMotion) && c.necessaryForProperAdministration
   | .g8 => (c.prosecutorApplies || c.ownMotion) && c.necessaryForProperAdministration
   | .g9 => c.randomSelectionUnder631
-  | .g10 => c.trialNotStarted && (c.personalInterest || c.relationshipToListedParticipant || ((c.personalHardship || c.otherReasonableCause) && c.judgeFindsExcusalWarranted))
-  | .g11 => (c.called631sub3 || c.called631sub3p1) && (c.personalHardship || c.publicConfidenceNeed || c.otherReasonableCause)
-  | .g12 => c.jointTrial && decide (c.accusedCount ≥ 2) && (c.indictmentOrder || c.agreedOrder)
+  | .g10 => c.trialNotStarted && (c.personalInterest || c.relationshipToParticipantInSelectedReading || (!c.frenchReading && (c.personalHardship || c.otherReasonableCause) && c.judgeFindsExcusalWarranted) || (c.frenchReading && c.judgeAcceptsValidCauseForExcusal))
+  | .g11 => ((!c.frenchReading && (c.called631sub3 || c.called631sub3p1) && (c.personalHardship || c.publicConfidenceNeed || c.otherReasonableCause)) || (c.frenchReading && c.nameOrNumberDrawnUnder631 && c.judgeAcceptsValidCauseForExcusal))
+  | .g12 => c.jointTrial && decide (c.accusedCount ≥ 2) && (c.indictmentOrder || c.allAccusedAgreeOnOrder)
 
 def gateFor : String → Option Gate
   | "CC-630" => some .g0
@@ -110,15 +115,15 @@ example : (gateFor "CC-631-3").map (evaluate { challengedWithoutNewPanel := true
     some true := by decide
 example : (gateFor "CC-631-3").map (evaluate { challenge629 := true, judgeSatisfiedGroundTrue := true }) =
     some false := by decide
-example : (gateFor "CC-631-3.1").map (evaluate { trialJudgeSatisfiedNecessaryForProperAdministration := true }) =
+example : (gateFor "CC-631-3.1").map (evaluate { trialCourtOrJudgeFindsCallNecessary := true }) =
     some true := by decide
 example : (gateFor "CC-631-3.1").map (evaluate { orderAdvisableInInterestsOfJustice := true }) =
     some false := by decide
-example : (gateFor "CC-631-5").map (evaluate { countsKnown := true, answeringCount := 13, fullJuryCount := 12, orderedAlternateCount := 2 }) =
+example : (gateFor "CC-631-5").map (evaluate { countsKnown := true, eligibleRespondentCount := 13, fullJuryCount := 12, orderedAlternateCount := 2 }) =
     some true := by decide
-example : (gateFor "CC-631-5").map (evaluate { countsKnown := true, answeringCount := 14, fullJuryCount := 12, orderedAlternateCount := 2 }) =
+example : (gateFor "CC-631-5").map (evaluate { countsKnown := true, eligibleRespondentCount := 14, fullJuryCount := 12, orderedAlternateCount := 2 }) =
     some false := by decide
-example : (gateFor "CC-631-5").map (evaluate { answeringCount := 13, fullJuryCount := 12, orderedAlternateCount := 2 }) =
+example : (gateFor "CC-631-5").map (evaluate { eligibleRespondentCount := 13, fullJuryCount := 12, orderedAlternateCount := 2 }) =
     some false := by decide
 example : (gateFor "CC-631-6-a").map (evaluate { prosecutorApplies := true, necessaryForProperAdministration := true }) =
     some true := by decide
@@ -142,9 +147,21 @@ example : (gateFor "CC-633").map (evaluate { called631sub3p1 := true, publicConf
     some true := by decide
 example : (gateFor "CC-633").map (evaluate { publicConfidenceNeed := true }) =
     some false := by decide
-example : (gateFor "CC-635-2").map (evaluate { jointTrial := true, accusedCount := 2, agreedOrder := true }) =
+example : (gateFor "CC-635-2").map (evaluate { jointTrial := true, accusedCount := 2, allAccusedAgreeOnOrder := true }) =
     some true := by decide
-example : (gateFor "CC-635-2").map (evaluate { jointTrial := true, accusedCount := 1, agreedOrder := true }) =
+example : (gateFor "CC-635-2").map (evaluate { jointTrial := true, accusedCount := 1, allAccusedAgreeOnOrder := true }) =
+    some false := by decide
+example : (gateFor "CC-631-3.1").map (evaluate { frenchReading := true, trialCourtOrJudgeFindsCallWouldServeAdministration := true }) =
+    some true := by decide
+example : (gateFor "CC-631-3.1").map (evaluate { trialCourtOrJudgeFindsCallWouldServeAdministration := true }) =
+    some false := by decide
+example : (gateFor "CC-632").map (evaluate { frenchReading := true, trialNotStarted := true, judgeAcceptsValidCauseForExcusal := true }) =
+    some true := by decide
+example : (gateFor "CC-632").map (evaluate { frenchReading := true, trialNotStarted := true, personalHardship := true, judgeFindsExcusalWarranted := true }) =
+    some false := by decide
+example : (gateFor "CC-633").map (evaluate { frenchReading := true, nameOrNumberDrawnUnder631 := true, judgeAcceptsValidCauseForExcusal := true }) =
+    some true := by decide
+example : (gateFor "CC-633").map (evaluate { frenchReading := true, called631sub3 := true, publicConfidenceNeed := true }) =
     some false := by decide
 
 end CaLaw.Lifts.CcJuryQualificationsEmpanelling
