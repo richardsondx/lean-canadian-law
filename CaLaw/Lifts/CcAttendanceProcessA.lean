@@ -15,6 +15,7 @@ structure CaseFacts where
   evidenceAttendanceRequired : Bool := false
   frenchReading : Bool := false
   governedByRecordProductionSections : Bool := false
+  issuedBySuperiorCourt : Bool := false
   issuedUnderThisPart : Bool := false
   justiceHasJurisdiction : Bool := false
   likelyMaterialEvidence : Bool := false
@@ -55,7 +56,7 @@ def evaluate (c : CaseFacts) : Gate → Bool
   | .g3 => c.outside698TwoA
   | .g4 => c.evidenceAttendanceRequired && (c.superiorCriminalCourt || c.courtOfAppeal || (c.appealCourt && !c.frenchReading) || (c.criminalCourt && c.outsideProvincialJudgePartXIX))
   | .g5 => c.evidenceAttendanceRequired && (c.provincialJudgePartXIX || c.summaryCourtPartXXVII || c.justiceHasJurisdiction)
-  | .g6 => c.subpoenaIssued && c.under699TwoB
+  | .g6 => c.subpoenaIssued && c.under699TwoB && c.issuedBySuperiorCourt
   | .g7 => c.offence27811 && c.bringToCourt && (c.record || c.therapeuticRecord) && c.governedByRecordProductionSections
   | .g8 => c.offence27811 && c.bringToCourt
   | .g9 => c.servedSubpoena && c.issuedUnderThisPart
@@ -111,9 +112,11 @@ example : (gateFor "CC-699-2").map (evaluate { evidenceAttendanceRequired := tru
     some true := by decide
 example : (gateFor "CC-699-2").map (evaluate { evidenceAttendanceRequired := true, courtOfAppeal := true }) =
     some false := by decide
-example : (gateFor "CC-699-3").map (evaluate { subpoenaIssued := true, under699TwoB := true }) =
+example : (gateFor "CC-699-3").map (evaluate { subpoenaIssued := true, under699TwoB := true, issuedBySuperiorCourt := true }) =
     some true := by decide
 example : (gateFor "CC-699-3").map (evaluate { subpoenaIssued := true }) =
+    some false := by decide
+example : (gateFor "CC-699-3").map (evaluate { subpoenaIssued := true, under699TwoB := true }) =
     some false := by decide
 example : (gateFor "CC-699-5.1").map (evaluate { offence27811 := true, bringToCourt := true, therapeuticRecord := true, governedByRecordProductionSections := true }) =
     some true := by decide
