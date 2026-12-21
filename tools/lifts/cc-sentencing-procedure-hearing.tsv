@@ -35,3 +35,16 @@ CC-726.22-ENDORSE	c.guilty3201001 && c.dateKnown && decide (c.dateCount ≥ 2026
 CC-726.22-PROOF	c.guilty3201001 && c.dateKnown && decide (c.dateCount ≥ 20260718) && c.endorsement72622 && c.noContraryEvidence
 CC-726.3-INQUIRE	c.imposingSentence && c.dateKnown && decide (c.dateCount ≥ 20231026)
 CC-726.3-RECORD	c.imposingSentence && c.dateKnown && decide (c.dateCount ≥ 20231026) && c.victimWishesKnown
+#test	CC-726.11-ENDORSE	false	guilty2631sub1=true,dateKnown=true,dateCount=20260716
+#test	CC-726.11-ENDORSE	true	guilty2631sub1=true,dateKnown=true,dateCount=20260717
+#test	CC-726.11-ENDORSE	false	guilty2631sub1=true,dateKnown=true,dateCount=20260718
+#test	CC-726.11-ENDORSE	true	guilty2631sub1=true,dateKnown=true,dateCount=20260718,referenceReadWith301=true
+#test	CC-726.11-PROOF	false	guilty2631sub1=true,dateKnown=true,dateCount=20260718,referenceReadWith301=true,endorsement72611=true
+#test	CC-726.21-ENDORSE	false	guilty=true,againstIntimatePartner=true,threatenedViolence=true,dateKnown=true,dateCount=20260717
+#test	CC-726.21-ENDORSE	true	guilty=true,againstIntimatePartner=true,threatenedViolence=true,dateKnown=true,dateCount=20260718
+#test	CC-726.22-ENDORSE	false	guilty3201001=true,dateKnown=true,dateCount=20260717
+#test	CC-726.22-ENDORSE	true	guilty3201001=true,dateKnown=true,dateCount=20260718
+#test	CC-726.3-INQUIRE	false	imposingSentence=true,dateKnown=true,dateCount=20231025
+#test	CC-726.3-INQUIRE	true	imposingSentence=true,dateKnown=true,dateCount=20231026
+#test	CC-726.3-RECORD	false	imposingSentence=true,dateKnown=true,dateCount=20231026
+#test	CC-726.3-RECORD	true	imposingSentence=true,dateKnown=true,dateCount=20231026,victimWishesKnown=true

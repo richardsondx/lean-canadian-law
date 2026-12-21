@@ -204,5 +204,31 @@ def gateFor : String → Option Gate
 def applies (r : CaLaw.Rules.Rule) (c : CaseFacts) : Option Bool :=
   (gateFor r.id).map (evaluate c)
 
+example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1 := true, dateKnown := true, dateCount := 20260716 }) =
+    some false := by decide
+example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1 := true, dateKnown := true, dateCount := 20260717 }) =
+    some true := by decide
+example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1 := true, dateKnown := true, dateCount := 20260718 }) =
+    some false := by decide
+example : (gateFor "CC-726.11-ENDORSE").map (evaluate { guilty2631sub1 := true, dateKnown := true, dateCount := 20260718, referenceReadWith301 := true }) =
+    some true := by decide
+example : (gateFor "CC-726.11-PROOF").map (evaluate { guilty2631sub1 := true, dateKnown := true, dateCount := 20260718, referenceReadWith301 := true, endorsement72611 := true }) =
+    some false := by decide
+example : (gateFor "CC-726.21-ENDORSE").map (evaluate { guilty := true, againstIntimatePartner := true, threatenedViolence := true, dateKnown := true, dateCount := 20260717 }) =
+    some false := by decide
+example : (gateFor "CC-726.21-ENDORSE").map (evaluate { guilty := true, againstIntimatePartner := true, threatenedViolence := true, dateKnown := true, dateCount := 20260718 }) =
+    some true := by decide
+example : (gateFor "CC-726.22-ENDORSE").map (evaluate { guilty3201001 := true, dateKnown := true, dateCount := 20260717 }) =
+    some false := by decide
+example : (gateFor "CC-726.22-ENDORSE").map (evaluate { guilty3201001 := true, dateKnown := true, dateCount := 20260718 }) =
+    some true := by decide
+example : (gateFor "CC-726.3-INQUIRE").map (evaluate { imposingSentence := true, dateKnown := true, dateCount := 20231025 }) =
+    some false := by decide
+example : (gateFor "CC-726.3-INQUIRE").map (evaluate { imposingSentence := true, dateKnown := true, dateCount := 20231026 }) =
+    some true := by decide
+example : (gateFor "CC-726.3-RECORD").map (evaluate { imposingSentence := true, dateKnown := true, dateCount := 20231026 }) =
+    some false := by decide
+example : (gateFor "CC-726.3-RECORD").map (evaluate { imposingSentence := true, dateKnown := true, dateCount := 20231026, victimWishesKnown := true }) =
+    some true := by decide
 
 end CaLaw.Lifts.CcSentencingProcedureHearing
