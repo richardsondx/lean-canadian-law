@@ -479,6 +479,20 @@ example : CriminalInterestCond.eval
       exemptImmediatelyBeforeLimitRegulation := true
       costWithinLimitImmediatelyBeforeRegulation := true
     } .continuedPaydayExclusion = true := by decide
+private def earlierPaydayAgreement : CriminalInterestCase :=
+  { paydayAtLimits with
+    agreementDay := some 20241231
+    enteredPaydayAgreementToReceiveInterest := true
+    borrowingCostWithinLimit := false }
+
+example : CriminalInterestCond.eval earlierPaydayAgreement .paydayExclusion = true := by decide
+example : CriminalInterestCond.eval { earlierPaydayAgreement with agreementDay := some 20250101 }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { earlierPaydayAgreement with provinciallyAuthorized := false }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { earlierPaydayAgreement with outsideBankActClasses := false }
+    .paydayExclusion = false := by decide
+
 private def continued347Only : CriminalInterestCase :=
   { paydayAtLimits with
     borrowingCostWithinLimit := false

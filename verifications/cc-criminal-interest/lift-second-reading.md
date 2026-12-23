@@ -32,3 +32,5 @@ The payday route input is a finding under current subsection 347.1(2). The inclu
 The generator preserves all 27 accepted records and all 29 prose conditions. The kernel cases exercise the date boundary, agreement and receipt routes, the separate presumption, both regulatory branches, inclusive payday ceilings, the two continuation mechanisms, and selected evidentiary requirements.
 
 The reader rechecked the four corrections and found no remaining blocker within the current-version scope. Pre-commencement offence, presumption and payday merits require a separate historical analysis. Missing transition facts can yield no match. An unsuccessful local gate cannot establish liability.
+
+The follow-up to the review on PR #1845 adds the independent pre-2025 agreement alternative and checks the provincial authorization and Bank Act exclusions on that route. These are kernel examples of the existing predicate.
