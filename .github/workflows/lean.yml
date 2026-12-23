@@ -45,6 +45,11 @@ jobs:
         run: python3 tools/build_lifts.py --check
       - name: Build the hand-written library
         uses: leanprover/lean-action@v1
+        env:
+          # Cap Lake/Lean worker concurrency so large rules modules
+          # (RegisteredPlans, NonRefundableCredits, CppContributions)
+          # do not exceed ubuntu-latest's 16 GB RAM and hit exit 143.
+          LEAN_NUM_THREADS: "2"
         with:
           build-args: "CaLaw CaLaw.Rules.Labour"
       - name: Check date selection against real rule records
