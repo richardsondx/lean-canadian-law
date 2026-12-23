@@ -20,6 +20,10 @@ const rows = Array.from({ length: 200 }, () => comment(4, mark));
 rows[0] = comment(1, mark);
 rows[100] = comment(3, "This claim is released.");
 rows[199] = comment(1, mark, later);
+// The last PR and its contributor exist only on the second page.
+// Numbers 3 and 4 are already used by the comment fixtures above.
+const pulls = Array.from({ length: 100 }, (_, i) => ({ ...pr, number: i < 2 ? i + 1 : i + 3 }));
+pulls.push({ ...pr, number: 103, user: { login: "second-page" } });
 const pages = [];
 let failPageTwo = false;
 const ok = data => ({ ok: true, status: 200, json: async () => data });
@@ -36,7 +40,12 @@ globalThis.fetch = async url => {
     return ok(rows.slice((page - 1) * 100, page * 100));
   }
   assert.doesNotMatch(path, /^\/issues\/\d+\/comments/);
-  if (path.startsWith("/pulls?state=open")) return ok([{ ...pr, number: 1 }, { ...pr, number: 2 }]);
+  if (path.startsWith("/pulls?state=open")) {
+    const params = new URL(url).searchParams;
+    assert.equal(params.get("per_page"), "100");
+    const start = 100 * (Number(params.get("page") || "1") - 1);
+    return ok(pulls.slice(start, start + 100));
+  }
   if (path.startsWith("/issues?state=closed")) return ok([claim]);
   if (!url.startsWith(repo + "/")) return { status: 404 };
   return ok([]);
@@ -57,6 +66,11 @@ try {
   const data = JSON.parse(readFileSync(out, "utf8"));
   assert.deepEqual(pages, [1, 2, 3]);
   const prs = data.submissions.open;
+  assert.equal(data.submissions.counts.open, 101);
+  assert.equal(prs.length, 101);
+  assert.ok(prs.some(p => p.number === 103));
+  const contributor = data.contributors.find(c => c.login === "second-page");
+  assert.deepEqual(contributor.waiting.openPrs.map(p => p.number), [103]);
   assert.equal(prs.find(p => p.number === 1).stewardUrl, "comment/" + later);
   assert.equal(prs.find(p => p.number === 2).stewardReviewed, false);
   const history = data.claimHistory["bia-surplus-income"];

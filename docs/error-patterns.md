@@ -1162,6 +1162,17 @@ provision before treating a section-level substring hit as confirmation.
 
 An unclaimed block without an exported rules file may still mention an estimated rule count in its registry notes. Counting that number as written rules falsely labels the block as ready for checks. Prefer the actual exported list. With no export on an unclaimed row, count zero. Keep the legacy fallback for completed records. Regression cases exercise both an estimate-only row and an unclaimed row with a real export. Source: confirmed finding #1142.
 
+### A paginated API list published as a full count
+
+A single GitHub API page was used as the whole open pull-request
+list. The site published 100 open PRs when the API returned 188
+across two pages. The same truncated list fed contributor queues.
+Instance: [finding #575](https://github.com/richardsondx/lean-canadian-law/issues/575)
+and its [independent reproduction](https://github.com/richardsondx/lean-canadian-law/issues/575#issuecomment-7625708310).
+Check: replay the generator with one item beyond the page size and
+verify the published total, list, and contributor queue include
+that item. Confirm against the paginated API on a live snapshot.
+
 ## Bilingual definition qualifiers
 
 ### 57. The same qualification attaches to different actors in a definition
