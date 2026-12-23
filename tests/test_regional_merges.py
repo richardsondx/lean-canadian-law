@@ -180,6 +180,7 @@ class MunicipalRound(unittest.TestCase):
             pr["merged_by"]["id"] = 812376
             pr["head"]["sha"] = "0"*40
             self.assertFalse(check())
+
 class OntarioRound(unittest.TestCase):
     def test_pins_are_unique_and_paths_resolve(self):
         pins = m.ontario_pins()
