@@ -15,6 +15,17 @@
     "requires": [],
     "review": false
   },
+  "ab-building-nbc-2023": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-alberta-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection"
+    ],
+    "review": true
+  },
   "ab-regs-1994-242": {
     "draft": null,
     "holder": null,
@@ -167,11 +178,46 @@
     "requires": [],
     "review": false
   },
+  "bc-building-code-2024": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-british-columbia-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection"
+    ],
+    "review": true
+  },
+  "cal-building-permit-39m2018": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-calgary-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection"
+    ],
+    "review": true
+  },
   "cal-land-use-1p2007": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-calgary-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection",
+      "ab-building-nbc-2023",
+      "cal-building-permit-39m2018"
+    ],
+    "review": true
+  },
+  "edm-safety-codes-15894": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-alberta-municipal-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection"
@@ -181,11 +227,13 @@
   "edm-zoning-20001": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-alberta-municipal-law",
     "requires": [
       "nbc-part9-spatial-separation",
-      "nbc-part3-fire-protection"
+      "nbc-part3-fire-protection",
+      "ab-building-nbc-2023",
+      "edm-safety-codes-15894"
     ],
     "review": true
   },
@@ -277,14 +325,27 @@
     "requires": [],
     "review": false
   },
-  "mtl-urban-planning": {
+  "mtl-building-11-018": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-montreal-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection"
+    ],
+    "review": true
+  },
+  "mtl-urban-planning": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-montreal-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection",
+      "qc-building-chapter1",
+      "mtl-building-11-018"
     ],
     "review": true
   },
@@ -503,6 +564,17 @@
     ],
     "review": true
   },
+  "qc-building-chapter1": {
+    "draft": "untouched",
+    "holder": null,
+    "missing": false,
+    "repo": "lean-quebec-law",
+    "requires": [
+      "nbc-part9-spatial-separation",
+      "nbc-part3-fire-protection"
+    ],
+    "review": true
+  },
   "sk-f-8-001-reg-27": {
     "draft": null,
     "holder": null,
@@ -655,11 +727,12 @@
   "van-energy-step": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-vancouver-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection",
+      "bc-building-code-2024",
       "van-vbbl-egress",
       "van-zoning-density"
     ],
@@ -668,11 +741,12 @@
   "van-heritage": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-vancouver-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection",
+      "bc-building-code-2024",
       "van-vbbl-egress",
       "van-zoning-density"
     ],
@@ -681,11 +755,12 @@
   "van-trees-9958": {
     "draft": "done",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-vancouver-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection",
+      "bc-building-code-2024",
       "van-vbbl-egress",
       "van-zoning-density"
     ],
@@ -705,11 +780,12 @@
   "van-zoning-density": {
     "draft": "untouched",
     "holder": null,
-    "missing": true,
+    "missing": false,
     "repo": "lean-vancouver-law",
     "requires": [
       "nbc-part9-spatial-separation",
       "nbc-part3-fire-protection",
+      "bc-building-code-2024",
       "van-vbbl-egress"
     ],
     "review": true

@@ -1,0 +1,1514 @@
+{
+  "runHeader": {
+    "block": "cc-preliminary-inquiry-jurisdiction",
+    "title": "Preliminary inquiry jurisdiction",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its first second-reading entry of 17 December (“OpenAI Codex GPT-6 Luna (same family; not cross-family credit)”); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-b7244971",
+    "rulesExportSha256": "cdb7204dbb1de7a72d2f77d69d12431b78331b113097023b294cc1a2d359b16d",
+    "packet": "results/cc-preliminary-inquiry-jurisdiction-rules.json; ss. 535 to 536.2 EN/FR and the definitions the block uses, from the Body of the pinned C-46 XML (full XML available); a list of encoded definition records; the rendered slice; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the lift files, the mechanical output and the other readers. Each reported that the operator's project notes, loaded automatically, state this judge's grading convention for editorial sentences (pattern 95); they say nothing about this block's verdicts.",
+    "mechanicalLayers": {
+      "checker": "cc-preliminary-inquiry-jurisdiction: 25 rules; 7 edges (0 resolved, 7 marked unencoded); 14 definition links; 28 prose conditions all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.PreliminaryInquiryJurisdiction succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-536-2 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...a jury or by a court composed of a judge and jury or if you are deemed to have elected to be tried by a court composed of a judge and jury, ... CC-536-4.1 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...udge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court compo... CC-536-4.12 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...udge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court compo... CC-536.1-2 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...a jury or by a court composed of a judge and jury or if you are deemed to have elected to be tried by a court composed of a judge and jury, ... CC-536.1-4 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...udge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court compo... CC-536.1-4.02 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...udge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court compo... CC-536.1-4.2 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ... fix a time for the trial, or (ii) if the accused elects or is deemed to have elected to be tried by a court composed of a judge and jury, f... accounting: 25 rules, 7 unaccounted items All 7 are the word 'deemed' where the text refers back to an election already deemed by words on an edge in this block or by paragraph 565(1)(a), which is outside it; no further edge is needed.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 133,
+    "wrong": 25,
+    "contestable": 4,
+    "missing": 38
+  },
+  "blockNotes": [
+    "The “Marked gap” sentence closes all 25 statements and is the only defect in 22 of them. It has no legal effect.",
+    "The English “whether” and French “le cas échéant” (ss. 536(4.1), 536(4.11), 536.1(4), 536.1(4.01)) are treated as shared meaning throughout; “jointly charged” and “inculpations énoncées dans la même dénonciation” (ss. 536(4.2), 536.1(4.1)) are escalated in both places."
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-535",
+      "provision": "535",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the justice shall, in accordance with this Part, inquire into the charge\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix doit\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: the duty to inquire into the charge under Part XVIII is right, and the second limb (other offences) is carried by CC-535-OTHER. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"founded on the facts that are disclosed by the evidence taken in accordance with this Part\"."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The three triggers (before a justice, the charge, a request under 536(4) or 536.1(3)) are present, but the condition adds `applying the maximum legally applicable to the accused`, words neither version contains: \"charged with an indictable offence that is punishable by 14 years or more of imprisonment\" / \"inculpé d’un acte criminel passible d’un emprisonnement de quatorze ans ou plus\". Reading 1: the gloss only makes clear that the ceiling, not a minimum, is tested. Reading 2: it narrows an offence-based test to a personal one (the maximum this accused can actually receive), an interpretation needing case law. The sibling rules CC-536-2 and CC-536-4 use the same statutory words without the gloss."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "amounts is empty although the text sets a numeric threshold: \"punishable by 14 years or more of imprisonment\". The 14 years appears only in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception or deeming words; \"in accordance with this Part\" states manner and displaces nothing."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"is before a justice\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        38,
+        95
+      ],
+      "bilingualPass": "agree: \"a request has been made for a preliminary inquiry\" / \"une demande a été présentée en vue de la tenue d’une enquête préliminaire\"; \"in respect of the same transaction\" / \"qui découle de la même affaire\"; \"punishable by 14 years or more of imprisonment\" / \"passible d’un emprisonnement de quatorze ans ou plus\".",
+      "gapCalls": [
+        {
+          "what": "authority on how the 14-year test applies to an accused whose own maximum differs from the current one, and on the temporal reach of the 2019 amendment (2019, c. 25, s. 238); the pinned XML's related provisions of that Act contain no rule about preliminary inquiries",
+          "where": "case law, not in the packet",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Is \"punishable by 14 years or more of imprisonment\" measured by the maximum for the offence charged, or by the maximum this accused could legally receive (for example where the maximum was raised after the alleged offence)?",
+          "readingA": "Offence-based: the text attaches the test to the offence, \"an indictable offence that is punishable by 14 years or more of imprisonment\".",
+          "readingB": "Accused-based, as the record says: the text speaks of \"an accused who is charged with\" such an offence, so the jeopardy that accused faces is what counts.",
+          "turnsOn": "Whether an inquiry is available when the current maximum and the maximum applicable to the accused fall on different sides of 14 years. The packet holds no authority on the point."
+        }
+      ],
+      "guidanceNotes": [
+        "The added words in conditions (the maximum legally applicable to the accused) rest on something outside the packet. Text-only reading: the offence charged is one punishable by 14 years or more."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-535-OTHER",
+      "provision": "535",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the justice shall, in accordance with this Part, inquire into the charge and any other indictable offence\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix doit\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: it keeps all limits on the other offence: indictable, same transaction, founded on facts disclosed by evidence taken under the Part. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"founded on the facts that are disclosed by the evidence taken in accordance with this Part\"."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The second condition correctly carries \"any other indictable offence, in respect of the same transaction, founded on the facts that are disclosed by the evidence\". In the first, the condition adds `applying the maximum legally applicable to the accused`, words neither version contains: \"charged with an indictable offence that is punishable by 14 years or more of imprisonment\" / \"inculpé d’un acte criminel passible d’un emprisonnement de quatorze ans ou plus\". Reading 1: the gloss only makes clear that the ceiling, not a minimum, is tested. Reading 2: it narrows an offence-based test to a personal one (the maximum this accused can actually receive), an interpretation needing case law. The sibling rules CC-536-2 and CC-536-4 use the same statutory words without the gloss."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "amounts is empty although the text sets a numeric threshold: \"punishable by 14 years or more of imprisonment\". The 14 years appears only in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception or deeming words; \"in accordance with this Part\" states manner and displaces nothing."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"is before a justice\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        38,
+        95
+      ],
+      "bilingualPass": "agree: \"a request has been made for a preliminary inquiry\" / \"une demande a été présentée en vue de la tenue d’une enquête préliminaire\"; \"in respect of the same transaction\" / \"qui découle de la même affaire\"; \"punishable by 14 years or more of imprisonment\" / \"passible d’un emprisonnement de quatorze ans ou plus\".",
+      "gapCalls": [
+        {
+          "what": "authority on how the 14-year test applies to an accused whose own maximum differs from the current one, and on the temporal reach of the 2019 amendment (2019, c. 25, s. 238); the pinned XML's related provisions of that Act contain no rule about preliminary inquiries",
+          "where": "case law, not in the packet",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Is \"punishable by 14 years or more of imprisonment\" measured by the maximum for the offence charged, or by the maximum this accused could legally receive (for example where the maximum was raised after the alleged offence)?",
+          "readingA": "Offence-based: the text attaches the test to the offence, \"an indictable offence that is punishable by 14 years or more of imprisonment\".",
+          "readingB": "Accused-based, as the record says: the text speaks of \"an accused who is charged with\" such an offence, so the jeopardy that accused faces is what counts.",
+          "turnsOn": "Whether an inquiry is available when the current maximum and the maximum applicable to the accused fall on different sides of 14 years. The packet holds no authority on the point."
+        }
+      ],
+      "guidanceNotes": [
+        "The added words in conditions (the maximum legally applicable to the accused) rest on something outside the packet. Text-only reading: the offence charged is one punishable by 14 years or more."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-1",
+      "provision": "536(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the justice shall remand the accused\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\"; that this is a justice other than a provincial court judge is in conditions."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: remand to a provincial court judge with jurisdiction in the territorial division of the alleged offence is accurate. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"in which the offence is alleged to have been committed\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limits are carried: \"before a justice other than a provincial court judge\" and \"an offence over which a provincial court judge has absolute jurisdiction under section 553\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, deadline or threshold in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The Nunavut displacement is stated in s. 536.1(6) and its edge belongs there."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"before a justice other than a provincial court judge\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention. The CC-2-PROVINCIAL-COURT-JUDGE link is right."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"shall remand the accused to appear before a provincial court judge having jurisdiction in the territorial division\" / \"renvoie le prévenu pour qu’il comparaisse devant un juge de la cour provinciale ayant juridiction dans la circonscription territoriale\".",
+      "gapCalls": [
+        {
+          "what": "territorial division (s. 2) has no encoded definition record",
+          "where": "Criminal Code s. 2",
+          "limits": "statement (which provincial court judge receives the accused)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-2",
+      "provision": "536(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"put the accused to an election in the following words\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: the three options, the deemed election and the only-on-request limit are accurate. `Statutory election` stands in for the prescribed wording (\"in the following words\"), which the record does not set out. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"How do you elect to be tried?\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All limits are carried: before a justice, \"punishable by 14 years or more of imprisonment, other than an offence listed in section 469\", and \"after the information has been read to the accused\"."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "amounts is empty although the text sets a numeric threshold: \"punishable by 14 years or more of imprisonment\". The 14 years appears only in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming edge on the provision that contains the words, verbatim: \"If you do not elect now, you are deemed to have elected to be tried by a court composed of a judge and jury.\" The target is a subject matter, so targetEncoded false is right. The s. 469 and other carve-outs limit this rule's own reach and are conditions, not edges."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"If an accused is before a justice\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention. The provincial court judge and prosecutor links are right; both terms are in the prescribed words."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        95
+      ],
+      "bilingualPass": "agree: \"you will have a preliminary inquiry only if you or the prosecutor requests one\" / \"une enquête préliminaire ne sera tenue que si vous ou le poursuivant en faites la demande\"; \"other than an offence listed in section 469\" / \"autre qu’une infraction mentionnée à l’article 469\".",
+      "gapCalls": [
+        {
+          "what": "the list of offences in s. 469 decides which route applies and is outside this block",
+          "where": "Criminal Code s. 469",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-2.1",
+      "provision": "536(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"put the accused to an election in the following words\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: the three options and the deemed election are accurate, and the no-inquiry wording of subsection (2) is rightly absent. `Statutory election` stands in for the prescribed wording (\"in the following words\"), which the record does not set out. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"How do you elect to be tried?\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three exclusions and the reading of the information are carried. `A section 553 offence` is short for \"an offence over which a provincial court judge has absolute jurisdiction under section 553\", with the same reach because s. 553's own value limits define that class."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "amounts is empty although the text sets a numeric threshold: \"an offence that is punishable by 14 years or more of imprisonment\". The 14 years appears only in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming edge on the provision that contains the words, verbatim: \"If you do not elect now, you are deemed to have elected to be tried by a court composed of a judge and jury.\" The target is a subject matter, so targetEncoded false is right. The s. 469 and other carve-outs limit this rule's own reach and are conditions, not edges."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"If an accused is before a justice\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention. The provincial court judge link is right; prosecutor is not used here."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        95
+      ],
+      "bilingualPass": "agree: \"an offence listed in section 469 that is not punishable by 14 years or more of imprisonment\" / \"une infraction mentionnée à l’article 469 non passible d’un emprisonnement de quatorze ans ou plus\"; same three exclusions, joined by \"or\" / \"ou\".",
+      "gapCalls": [
+        {
+          "what": "the list of offences in s. 469 decides which route applies and is outside this block",
+          "where": "Criminal Code s. 469",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-3",
+      "provision": "536(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the justice shall endorse on the information a record of the election and shall\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" covers the endorsement and both branches."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: the endorsement and both branches (a) and (b) are accurate. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"proceed with the trial or fix a time for the trial\". The quote stops before paragraphs (a) and (b), so the verbatim check does not reach the branches the statement restates."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The election trigger is there. The triggers of the two branches are only in the statement: \"where the justice is not a provincial court judge\", \"where the justice is a provincial court judge\" and \"if the accused does not plead guilty\". They limit the branch duties, not the endorsement, and should be recorded as guarded conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, deadline or threshold in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"the justice shall endorse on the information a record of the election\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention. The provincial court judge link is right."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English \"if the accused does not plead guilty\" is wider in form than French \"si ce dernier nie sa culpabilité\", but s. 606(2) has a not guilty plea entered for an accused who refuses to plead, so the trial goes ahead under both. \"fix a time for the trial\" / \"fixe une date pour le procès\" is the same step.",
+      "gapCalls": [
+        {
+          "what": "territorial division (s. 2) has no encoded definition record",
+          "where": "Criminal Code s. 2",
+          "limits": "statement (which provincial court judge receives the accused)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-4",
+      "provision": "536(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"hold a preliminary inquiry into the charge\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix tient\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: the duty, the request and the section 577 limit are accurate. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"hold a preliminary inquiry into the charge\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first condition keeps the two routes as alternatives, including \"does not elect when put to the election\" and \"an offence listed in section 469 that is punishable by 14 years or more of imprisonment\". The second keeps who may ask and the time: \"made at that time or within the period fixed by rules of court made under section 482 or 482.1 or, if there are no such rules, by the justice\"."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "amounts is empty although the text sets a numeric threshold: \"an offence listed in section 469 that is punishable by 14 years or more of imprisonment\". The 14 years appears only in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to 577 sits on the provision containing \"subject to section 577\" and points the right way. Section 577 is encoded in another block, not this one, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"by the justice, hold a preliminary inquiry into the charge\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention. The prosecutor link is right."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        95
+      ],
+      "bilingualPass": "agree: \"subject to section 577\" / \"sous réserve de l’article 577\"; \"or, if there are no such rules, by the justice\" / \"ou, en l’absence de règles, dans le délai fixé par lui\". The clauses are ordered differently with the same content.",
+      "gapCalls": [
+        {
+          "what": "the list of offences in s. 469 decides which route applies and is outside this block",
+          "where": "Criminal Code s. 469",
+          "limits": "conditions"
+        },
+        {
+          "what": "the request periods fixed by rules of court",
+          "where": "court rules made under ss. 482 and 482.1",
+          "limits": "conditions (the deadline)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-4.1",
+      "provision": "536(4.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the justice shall endorse on the information\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix inscrit\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative part is accurate to the English on where and what to endorse, but the statement ends with “Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.” That is drafting commentary, names no specific gap, and is not in the law (pattern 95). The French “le cas échéant” is a shared-meaning difference and does not add a defect."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The election triggers are complete (\"elects to be tried by a judge without a jury or by a court composed of a judge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court composed of a judge and jury\"). But the custody limit on the second endorsement is only in the statement (`any custody remand warrant`) and not in conditions: \"if the accused is in custody, on the warrant of remand\" / \"si le prévenu est détenu sous garde, sur le mandat de renvoi\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The paragraph states no number; it only refers to \"an accused referred to in subsection (2)\"."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The mention of a deemed election refers to s. 565(1)(a) and deems nothing itself."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"the justice shall endorse on the information\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention. The prosecutor link is right."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English asks for a statement showing “whether the accused or the prosecutor has requested that a preliminary inquiry be held”; French asks for “une mention, le cas échéant, du fait que le prévenu ou le poursuivant a demandé la tenue d’une enquête préliminaire”. Where a request was made both require it to be endorsed; where none was made the French is content with silence. The endorsed record shows the same fact either way.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Adjudicated: the reader's escalation is withdrawn. The same difference was read as shared meaning by the other reader on CC-536.1-4. A silent endorsement under the French and a negative one under the English record the same fact, and no right or step depends on which form is used."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-4.11",
+      "provision": "536(4.11)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the justice shall endorse on the information\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix inscrit\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative part is accurate to the English on where and what to endorse, but the statement ends with “Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.” That is drafting commentary, names no specific gap, and is not in the law (pattern 95). The French “le cas échéant” is a shared-meaning difference and does not add a defect."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The charge trigger is complete (\"charged with an offence listed in section 469 that is punishable by 14 years or more of imprisonment\"). But the custody limit on the second endorsement is only in the statement (`any custody remand warrant`) and not in conditions: \"if the accused is in custody, on the warrant of remand\" / \"si le prévenu est détenu sous garde, sur le mandat de renvoi\"."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "amounts is empty although the text sets a numeric threshold: \"an offence listed in section 469 that is punishable by 14 years or more of imprisonment\". The 14 years appears only in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"If an accused is before a justice\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention. The prosecutor link is right."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        38,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English asks for a statement showing “whether the accused or the prosecutor has requested that a preliminary inquiry be held”; French asks for “une mention, le cas échéant, du fait que le prévenu ou le poursuivant a demandé la tenue d’une enquête préliminaire”. Where a request was made both require it to be endorsed; where none was made the French is content with silence. The endorsed record shows the same fact either way.",
+      "gapCalls": [
+        {
+          "what": "the list of offences in s. 469 decides which route applies and is outside this block",
+          "where": "Criminal Code s. 469",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Adjudicated: the reader's escalation is withdrawn. The same difference was read as shared meaning by the other reader on CC-536.1-4. A silent endorsement under the French and a negative one under the English record the same fact, and no right or step depends on which form is used."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-4.12",
+      "provision": "536(4.12)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the justice shall endorse on the information\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix inscrit\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: the endorsement places and content are accurate, and the request item of (4.1) is rightly absent. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"or that the accused did not elect, as the case may be\"."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The election triggers are complete (\"elects to be tried by a judge without a jury or by a court composed of a judge and jury or does not elect when put to the election or is deemed under paragraph 565(1)(a) to have elected to be tried by a court composed of a judge and jury\"). But the custody limit on the second endorsement is only in the statement (`any custody remand warrant`) and not in conditions: \"if the accused is in custody, on the warrant of remand\" / \"si le prévenu est détenu sous garde, sur le mandat de renvoi\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number; it only refers to \"an accused referred to in subsection (2.1)\"."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The mention of a deemed election refers to s. 565(1)(a) and deems nothing itself."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"the justice shall endorse on the information\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: \"the nature of the election or deemed election of the accused or that the accused did not elect\" / \"une mention de la nature du choix du prévenu — réel ou réputé — ou du fait qu’il n’a pas fait de choix\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-4.2",
+      "provision": "536(4.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"a preliminary inquiry must be held with respect to all of them\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive (\"a preliminary inquiry must be held\"); the person who holds it is the justice under s. 536(4), so the actor is a fair inference."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: one accused's request brings an inquiry for all, accurate to the English. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"with respect to all of them\". Also unrecorded: it follows \"jointly charged in an information\" without noting the wider French \"font l’objet d’inculpations énoncées dans la même dénonciation\" (pattern 65)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limits are carried: \"two or more persons are jointly charged in an information\" and \"one or more of them make a request for a preliminary inquiry under subsection (4)\"."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "amounts is empty although the text sets a numeric threshold: \"two or more persons\" (and \"one or more of them\"). Pattern 38's own instance is an omitted 2 or more threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; \"under subsection (4)\" is a plain reference."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-2-PERSON is right: \"two or more persons\" can include an organization. The subsection itself does not use the word justice."
+        }
+      },
+      "patterns": [
+        38,
+        65,
+        95
+      ],
+      "bilingualPass": "diverge-escalate: English applies where persons are \"jointly charged in an information\"; French applies where they \"font l’objet d’inculpations énoncées dans la même dénonciation\", which on its face also reaches persons charged separately in the same information. French also says one and the same inquiry is held, \"une même enquête est tenue à l’égard de toutes ces personnes\", where English says \"a preliminary inquiry must be held with respect to all of them\".",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does one accused's request bring an inquiry for a co-accused who is named in the same information but charged separately, not jointly?",
+          "readingA": "No. The persons must be \"jointly charged in an information\"; this is the narrower meaning common to both versions.",
+          "readingB": "Yes. It is enough that they \"font l’objet d’inculpations énoncées dans la même dénonciation\".",
+          "turnsOn": "Whether an accused who made no request and is not jointly charged is still taken through a preliminary inquiry. The record follows the English only and does not note the difference."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-4.3",
+      "provision": "536(4.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the justice shall fix the date for the trial\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice shall\" / \"le juge de paix fixe\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative part: the choice between a trial date and an appearance date in the trial court is accurate. Defect: the statement then adds `Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.` That is drafting commentary, names no specific unencoded matter, and is not in the law; the enacted text ends at \"must appear in the trial court to have the date fixed\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is carried: \"If no request for a preliminary inquiry is made under subsection (4)\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number or measured deadline in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "No link to CC-2-JUSTICE (cc-jury-prior-convictions-jurisdiction), although the provision uses the s. 2 term: \"the justice shall fix the date for the trial\". The defined sense matters because it covers both a justice of the peace and a provincial court judge; nothing here signals a contrary intention."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English has the accused appear \"in the trial court to have the date fixed\"; French says \"comparaître pour connaître cette date\" and does not name the court. Under both the justice fixes either the trial date or an appearance date at which the trial date is settled, and the more specific English place fits the French.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536-5",
+      "provision": "536(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The text confers jurisdiction (\"has jurisdiction for the purposes of subsection (4)\"; \"est compétent pour l’application du paragraphe (4)\"): a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"any justice having jurisdiction in the province\" is the holder of the power."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative content of \"has jurisdiction for the purposes of subsection (4)\" is right, including the province of the alleged offence. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The no-evidence-yet limit is recorded, but the territorial limit \"having jurisdiction in the province where the offence with which the accused is charged is alleged to have been committed\" is not. The actor field says only 'the province' without identifying it, so the limit is found in full only in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text states no amount, deadline or numeric threshold (section numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words; \"for the purposes of subsection (4)\" is a scope reference, not a displacement."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on \"any justice having jurisdiction in the province\". 'justice' is a defined term for the whole Act (s. 2) and an encoded record exists (CC-2-JUSTICE in cc-jury-prior-convictions-jurisdiction), but it is not linked."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"has not commenced to take evidence\" / \"n’a pas commencé à recueillir la preuve\"; \"any justice having jurisdiction in the province\" / \"tout juge de paix ayant juridiction dans la province\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-1",
+      "provision": "536.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall remand\" / \"renvoie\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice of the peace shall remand the accused\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The duty \"shall remand the accused to appear before a judge\" is correctly stated. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are recorded: before a justice of the peace, and \"charged with an indictable offence mentioned in section 553\". The Nunavut limit comes from subsection (6) and is accurate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text states no amount, deadline or numeric threshold (section numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the reference to section 553 identifies the offence class."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Nothing to link. The English says 'justice of the peace', not the defined word 'justice', so no CC-2-JUSTICE link is required; 'judge' has no s. 2 definition and the s. 552 one is confined to Part XIX."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "agree: \"charged with an indictable offence mentioned in section 553\" / \"inculpé devant lui d’un acte criminel mentionné à l’article 553\".",
+      "gapCalls": [
+        {
+          "what": "Which judge is meant by 'judge' in Nunavut",
+          "where": "No s. 2 definition; s. 552(j) names a judge of the Nunavut Court of Justice but is confined to Part XIX",
+          "limits": "actor, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-2",
+      "provision": "536.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall, after the information has been read to the accused, put the accused to an election\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the judge or justice of the peace shall\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The two options, the deemed election and the request-only inquiry in the prescribed words (\"you will have a preliminary inquiry only if you or the prosecutor requests one\") are correctly summarized. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the 14-year class, the exclusion \"other than an offence mentioned in section 469\", appearance before a judge or justice of the peace, and the prior reading of the information; all are conjunctive in the text."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The eligibility threshold \"punishable by 14 years or more of imprisonment\" is not in amounts, which is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The one deeming is carried with verbatim words (\"If you do not elect now, you are deemed to have elected\") and a subject-matter target, so targetEncoded false is right. The later \"if you are deemed to have elected\" refers back and is not a second deeming."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The prescribed words use \"the prosecutor\"; CC-2-PROSECUTOR is encoded. The English says 'justice of the peace', not the defined word 'justice', so no CC-2-JUSTICE link is required; 'judge' has no s. 2 definition and the s. 552 one is confined to Part XIX."
+        }
+      },
+      "patterns": [
+        38,
+        95
+      ],
+      "bilingualPass": "agree: \"punishable by 14 years or more of imprisonment\" / \"passible d’un emprisonnement de quatorze ans ou plus\"; \"only if you or the prosecutor requests one\" / \"ne sera tenue que si vous ou le poursuivant en faites la demande\".",
+      "gapCalls": [
+        {
+          "what": "Which judge is meant by 'judge' in Nunavut",
+          "where": "No s. 2 definition; s. 552(j) names a judge of the Nunavut Court of Justice but is confined to Part XIX",
+          "limits": "actor, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-2.1",
+      "provision": "536.1(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall, after the information has been read to the accused, put the accused to an election\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the judge or justice of the peace shall\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The two options and the deemed election (\"If you do not elect now, you are deemed to have elected\") are right, and it correctly says nothing of a preliminary inquiry. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three exclusions are carried in the right form, including \"an offence listed in section 469 that is not punishable by 14 years or more of imprisonment or an offence mentioned in section 553\", with the reading of the information."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The threshold that defines the exclusions, \"an offence that is punishable by 14 years or more of imprisonment\", is not in amounts, which is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The one deeming has its edge, with verbatim words \"If you do not elect now, you are deemed to have elected\"; targetEncoded false is right for a subject-matter target."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The subsection does not mention the prosecutor, so no link is missing. The English says 'justice of the peace', not the defined word 'justice', so no CC-2-JUSTICE link is required; 'judge' has no s. 2 definition and the s. 552 one is confined to Part XIX."
+        }
+      },
+      "patterns": [
+        38,
+        95
+      ],
+      "bilingualPass": "agree: the three exclusions match, \"non passible d’un emprisonnement de quatorze ans ou plus ou qu’une infraction mentionnée à l’article 553\" / \"not punishable by 14 years or more of imprisonment or an offence mentioned in section 553\".",
+      "gapCalls": [
+        {
+          "what": "Which judge is meant by 'judge' in Nunavut",
+          "where": "No s. 2 definition; s. 552(j) names a judge of the Nunavut Court of Justice but is confined to Part XIX",
+          "limits": "actor, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-3",
+      "provision": "536.1(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the justice or judge shall\" ... \"hold a preliminary inquiry into the charge\": a duty once requested."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or judge shall\" / \"le juge ou le juge de paix tient\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The duty \"hold a preliminary inquiry into the charge\" and the section 577 limit are right; 'qualifying request' is explained in the conditions. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two alternative routes are kept disjunctive inside one condition (the election route and \"an offence listed in section 469 that is punishable by 14 years or more of imprisonment\"), and the requester and timing (\"at that time or within the period fixed by rules of court made under section 482 or 482.1 or, if there are no such rules, by the judge or justice\") are in the second. The section 577 limit is on the edge."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The threshold \"punishable by 14 years or more of imprisonment\" on the section 469 route is not in amounts, which is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to section 577\" is carried by a subjectTo edge in the right direction. Section 577 is outside this block (encoded in cc-jury-indictment-preferral), so targetEncoded false is right. Paragraph 565(1)(a) is a cross-reference, not an override."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PROSECUTOR is right. But the text also uses \"the justice or judge shall\": 'justice' is a defined term for the whole Act (s. 2) and an encoded record exists (CC-2-JUSTICE in cc-jury-prior-convictions-jurisdiction), but it is not linked."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        95
+      ],
+      "bilingualPass": "agree: same two routes, \"sur demande présentée par le prévenu ou le poursuivant à ce moment ou dans le délai prévu par les règles établies\" / \"on the request of the accused or the prosecutor made at that time or within the period fixed by rules of court\"; the French orders the deemed election before the non-election, with no change in effect.",
+      "gapCalls": [
+        {
+          "what": "Which judge is meant by 'judge' in Nunavut",
+          "where": "No s. 2 definition; s. 552(j) names a judge of the Nunavut Court of Justice but is confined to Part XIX",
+          "limits": "actor, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-4",
+      "provision": "536.1(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the justice or judge shall endorse\" / \"inscrit sur la dénonciation\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or judge shall endorse\" / \"le juge ou le juge de paix inscrit\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Both documents and both items ((a) and (b)) are carried, ending with \"whether the accused or the prosecutor has requested that a preliminary inquiry be held\". It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The route triggers are right. The conditions omit the statutory trigger \"if the accused is in custody\" for the endorsement on the warrant of remand; it appears only compressed in the statement ('any custody remand warrant'). It should be recorded as limited to the warrant, since the endorsement on the information does not depend on it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text states no amount, deadline or numeric threshold (section numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; \"deemed under paragraph 565(1)(a)\" refers to a deeming made elsewhere."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PROSECUTOR is right. But the text also uses \"the justice or judge shall endorse\": 'justice' is a defined term for the whole Act (s. 2) and an encoded record exists (CC-2-JUSTICE in cc-jury-prior-convictions-jurisdiction), but it is not linked."
+        }
+      },
+      "patterns": [
+        18,
+        87,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: The English requires a statement showing \"whether the accused or the prosecutor has requested\"; the French requires a mention \"le cas échéant, du fait que le prévenu ou le poursuivant a demandé\". On the French, nothing need be recorded where there was no request. Both versions require a request to be recorded; that is the shared meaning. The record follows the English 'whether' without noting the French.",
+      "gapCalls": [
+        {
+          "what": "Which judge is meant by 'judge' in Nunavut",
+          "where": "No s. 2 definition; s. 552(j) names a judge of the Nunavut Court of Justice but is confined to Part XIX",
+          "limits": "actor, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "statement: the English 'whether' form is encoded and the French 'le cas échéant' form is not noted; the duty to record an actual request is the same in both."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-4.01",
+      "provision": "536.1(4.01)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the justice or judge shall endorse\" / \"le juge de paix inscrit\": a duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Reading A (English): the duty is on both, \"the justice or judge shall endorse\", as the record says. Reading B (French): it is on the justice of the peace only, \"le juge de paix inscrit sur la dénonciation\", although the French opening covers an accused \"accusé devant un juge ou un juge de paix\". The label '(English wording)' hints at the difference but nothing in the record says what the French provides."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The content of \"a statement showing whether the accused or the prosecutor has requested that a preliminary inquiry be held\" is right. It says 'the justice or judge' without recording that the French puts the duty on \"le juge de paix\" alone (pattern 65). It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The charge and the forum are right. The conditions omit the statutory trigger \"if the accused is in custody\" for the endorsement on the warrant of remand; it appears only compressed in the statement ('any custody remand warrant'). It should be recorded as limited to the warrant, since the endorsement on the information does not depend on it."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The threshold \"an offence listed in section 469 that is punishable by 14 years or more of imprisonment\" is not in amounts, which is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PROSECUTOR is right. But the text also uses \"the justice or judge shall endorse\": 'justice' is a defined term for the whole Act (s. 2) and an encoded record exists (CC-2-JUSTICE in cc-jury-prior-convictions-jurisdiction), but it is not linked."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        65,
+        87,
+        95
+      ],
+      "bilingualPass": "diverge-escalate: the English says \"the justice or judge shall endorse\"; the French says \"le juge de paix inscrit sur la dénonciation\", although its opening words cover an accused \"accusé devant un juge ou un juge de paix\". Who must endorse differs when the accused is before a judge. Also, the English requires a statement showing \"whether the accused or the prosecutor has requested\"; the French requires a mention \"le cas échéant, du fait que le prévenu ou le poursuivant a demandé\". On the French, nothing need be recorded where there was no request.",
+      "gapCalls": [
+        {
+          "what": "Which judge is meant by 'judge' in Nunavut",
+          "where": "No s. 2 definition; s. 552(j) names a judge of the Nunavut Court of Justice but is confined to Part XIX",
+          "limits": "actor, defLinks"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Under s. 536.1(4.01), must a judge in Nunavut endorse the information when an accused charged with a section 469 offence punishable by 14 years or more is before the judge, or is the duty on a justice of the peace only?",
+          "readingA": "The judge is bound too. Basis: English \"the justice or judge shall endorse\"; the French opening covers an accused \"accusé devant un juge ou un juge de paix\"; and the parallel French subsection (4) says \"le juge ou le juge de paix inscrit sur la dénonciation\".",
+          "readingB": "Only the justice of the peace is bound. Basis: French \"le juge de paix inscrit sur la dénonciation\", which is the narrower text common to both versions; subsection (4.02) likewise names only \"the justice shall endorse\" in English and \"le juge de paix inscrit sur la dénonciation\" in French.",
+          "turnsOn": "Whether a judge before whom such an accused appears has a statutory duty to endorse the information and the warrant of remand."
+        }
+      ],
+      "guidanceNotes": [
+        "statement: the English 'whether' form is encoded and the French 'le cas échéant' form is not noted."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-4.02",
+      "provision": "536.1(4.02)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the justice shall endorse\" / \"le juge de paix inscrit\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both versions name only the justice: \"the justice shall endorse\" / \"le juge de paix inscrit sur la dénonciation\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The content of \"a statement showing the nature of the election or deemed election of the accused or that the accused did not elect\" is right, and it correctly says nothing of a request for an inquiry. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The route triggers are right. The conditions omit the statutory trigger \"if the accused is in custody\" for the endorsement on the warrant of remand; it appears only compressed in the statement ('any custody remand warrant'). It should be recorded as limited to the warrant, since the endorsement on the information does not depend on it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text states no amount, deadline or numeric threshold (section numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; \"deemed under paragraph 565(1)(a)\" refers to a deeming made elsewhere."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text uses \"the justice shall endorse\": 'justice' is a defined term for the whole Act (s. 2) and an encoded record exists (CC-2-JUSTICE in cc-jury-prior-convictions-jurisdiction), but it is not linked."
+        }
+      },
+      "patterns": [
+        18,
+        87,
+        95
+      ],
+      "bilingualPass": "agree: \"the justice shall endorse on the information\" / \"le juge de paix inscrit sur la dénonciation\"; \"the nature of the election or deemed election\" / \"la nature du choix du prévenu — réel ou réputé —\".",
+      "gapCalls": [
+        {
+          "what": "Who endorses when a subsection (2.1) accused is before a judge: the subsection names only the justice, though (2.1) covers an accused before a judge or a justice of the peace",
+          "where": "The text is silent in both languages; no case law in the packet",
+          "limits": "actor"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-4.1",
+      "provision": "536.1(4.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"a preliminary inquiry must be held\" / \"une même enquête est tenue\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is in the passive (\"a preliminary inquiry must be held\"); the justice or judge is the person who holds the inquiry under subsection (3), to which it refers."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The effect, “a preliminary inquiry must be held with respect to all of them”, is right, but the statement ends with “Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.” That is drafting commentary, names no specific gap, and is not in the law (pattern 95). It also follows the English “jointly charged in an information” without recording that the French speaks of persons who “font l’objet d’inculpations énoncées dans la même dénonciation” (pattern 65), as on CC-536-4.2."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limits are carried: \"jointly charged in an information\" and \"one or more of them make a request for a preliminary inquiry under subsection (3)\"."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The numeric thresholds \"two or more persons\" and \"one or more of them\" are not in amounts, which is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; subsection (3) is referred to, not displaced."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"persons\" is used, and the s. 2 expression covers organizations; CC-2-PERSON is encoded. No other defined term is used."
+        }
+      },
+      "patterns": [
+        38,
+        65,
+        95
+      ],
+      "bilingualPass": "diverge-escalate: English applies where persons are “jointly charged in an information”; French applies where they “font l’objet d’inculpations énoncées dans la même dénonciation”, which on its face also reaches persons charged separately in the same information. Adjudicated as an escalation to match CC-536-4.2, which has the same wording.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does one accused's request bring an inquiry for a co-accused who is named in the same information but charged separately, not jointly?",
+          "readingA": "No. The persons must be \"jointly charged in an information\"; this is the narrower meaning common to both versions.",
+          "readingB": "Yes. It is enough that they \"font l’objet d’inculpations énoncées dans la même dénonciation\".",
+          "turnsOn": "Whether an accused who made no request and is not jointly charged is still taken through a preliminary inquiry. The record follows the English only and does not note the difference."
+        }
+      ],
+      "guidanceNotes": [
+        "conditions: the record follows the English 'jointly charged' and does not note the wider French phrase."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-4.2",
+      "provision": "536.1(4.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall remand\", \"the judge shall\": all branches are duties."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Paragraph (a) binds one actor, \"the justice of the peace shall remand the accused\", and paragraph (b) another, \"the judge shall\", with different duties. Reading A: the combined actor is acceptable because the statement allocates each duty. Reading B: these are distinct norms with distinct actors that call for separate rules (pattern 43), and 'the justice of the peace or judge' suggests that either may do any of them."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "All three branches are accurately stated, including \"proceed with the trial or fix a time for the trial\". It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the common trigger is recorded. The branch triggers \"if the accused is before a justice of the peace\", \"if the accused is before a judge\", \"if the accused elects to be tried by a judge without a jury\" and \"if the accused elects or is deemed to have elected to be tried by a court composed of a judge and jury\" are found only in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text states no amount, deadline or numeric threshold (section numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. \"is deemed to have elected\" refers to a deeming made elsewhere."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used. The English says 'justice of the peace', not the defined word 'justice', so no CC-2-JUSTICE link is required; 'judge' has no s. 2 definition and the s. 552 one is confined to Part XIX."
+        }
+      },
+      "patterns": [
+        43,
+        87,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: the English says \"if the accused does not plead guilty\", the French \"si celui-ci nie sa culpabilité\". The English also covers an accused who does not answer; the shared meaning is a plea of not guilty, and s. 606(2) has that plea entered for an accused who refuses to plead, so the result is the same. The rest agrees.",
+      "gapCalls": [
+        {
+          "what": "Which judge is meant by 'judge' in Nunavut",
+          "where": "No s. 2 definition; s. 552(j) names a judge of the Nunavut Court of Justice but is confined to Part XIX",
+          "limits": "actor, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The record's quote stops at the opening words and does not reach paragraphs (a) and (b), which hold every duty it states (compare pattern 79)."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-5",
+      "provision": "536.1(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"has jurisdiction for the purpose of subsection (3)\" / \"peut procéder au titre du paragraphe (3)\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"any justice of the peace having jurisdiction in Nunavut\", carried in full."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative content of \"has jurisdiction for the purpose of subsection (3)\" is right. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only other limit, \"has not commenced to take evidence\", is recorded; the Nunavut jurisdiction limit is carried in full by the actor."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text states no amount, deadline or numeric threshold (section numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; \"for the purpose of subsection (3)\" is a scope reference."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Nothing to link. The English says 'justice of the peace', not the defined word 'justice', so no CC-2-JUSTICE link is required; 'judge' has no s. 2 definition and the s. 552 one is confined to Part XIX."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "agree: \"has not commenced to take evidence\" / \"n’a pas commencé à recueillir la preuve\"; the French states the power directly (\"peut procéder au titre du paragraphe (3)\"), with the same effect.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.1-6",
+      "provision": "536.1(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection fixes which section applies in Nunavut (\"applies in respect of criminal proceedings in Nunavut\"): an application gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is right for a gate that binds no person."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The content of \"This section, and not section 536, applies in respect of criminal proceedings in Nunavut\" is right. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one condition, \"criminal proceedings in Nunavut\", is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text states no amount, deadline or numeric threshold (section numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The exception edge to 536 has the right type, direction and words, and targetEncoded false matches the bare label because no rule has provision '536'. But \"This section, and not section 536, applies\" displaces all of section 536, whose subsections (1) to (5) are encoded in this block, and none has an edge, so the gate connects to no encoded rule. It also has no edge to the encoded subsections of section 536.1 that it expressly applies."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used."
+        }
+      },
+      "patterns": [
+        53,
+        80,
+        95
+      ],
+      "bilingualPass": "agree: \"This section, and not section 536, applies\" / \"Le présent article s’applique, contrairement à l’article 536\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-536.2",
+      "provision": "536.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be made by submission of a document in writing\" / \"peut être effectué par écrit\": a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"An election or a re-election by an accused\": the accused."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The content of \"may be made by submission of a document in writing without the personal appearance of the accused\" is right. It ends with the 'Marked gap: this rule records the statutory text in prose; it does not resolve transition law or external procedural dependencies.' sentence, which is drafting commentary and names no specific unencoded matter; the enacted text of the subsection has only the operative words (pattern 95). Without that sentence the statement would be ok."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only limit, \"in respect of a mode of trial\", is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The text states no amount, deadline or numeric threshold (section numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words: the section does not say that it displaces the election procedure in section 536 or 536.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"writing\" is defined in s. 2, but no encoded record is listed, so no link is missing."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "agree: \"without the personal appearance of the accused\" / \"sans que celui-ci ait à comparaître\"; \"a mode of trial\" / \"mode de procès\".",
+      "gapCalls": [
+        {
+          "what": "The s. 2 definition of 'writing' is not encoded",
+          "where": "Criminal Code s. 2, 'writing' / 'écrit'",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
