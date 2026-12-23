@@ -694,8 +694,8 @@ The block plan in ROADMAP.md is the working list. The Design Plan in docs/design
 
 The same work, one public repo per jurisdiction, in this order.
 This repo is the federal layer. Repo links appear once public repos
-exist; status reflects the current build state. Quebec requires
-permission before a repo can be published.
+exist. The project requires permission before publishing repositories
+for Quebec, Newfoundland and Labrador, and Prince Edward Island.
 
 <!-- provinces:start -->
 | Jurisdiction | Repo | Status |
@@ -703,13 +703,13 @@ permission before a repo can be published.
 | Ontario | [lean-ontario-law](https://github.com/richardsondx/lean-ontario-law) | Done |
 | Alberta | [lean-alberta-law](https://github.com/richardsondx/lean-alberta-law) | Done |
 | British Columbia | [lean-british-columbia-law](https://github.com/richardsondx/lean-british-columbia-law) | Done |
-| Quebec | lean-quebec-law | Permission required |
+| Quebec | lean-quebec-law | Permission needed |
 | Manitoba | [lean-manitoba-law](https://github.com/richardsondx/lean-manitoba-law) | Done |
 | Saskatchewan | [lean-saskatchewan-law](https://github.com/richardsondx/lean-saskatchewan-law) | Done |
 | Nova Scotia | [lean-nova-scotia-law](https://github.com/gmann14/lean-nova-scotia-law) | Pilot (statutes only) |
 | New Brunswick | [lean-new-brunswick-law](https://github.com/richardsondx/lean-new-brunswick-law) | Not started |
-| Newfoundland and Labrador | lean-newfoundland-law | Not started |
-| Prince Edward Island | lean-pei-law | Not started |
+| Newfoundland and Labrador | lean-newfoundland-law | Permission needed |
+| Prince Edward Island | lean-pei-law | Permission needed |
 | Yukon | [lean-yukon-law](https://github.com/richardsondx/lean-yukon-law) | In progress |
 | Northwest Territories | [lean-northwest-territories-law](https://github.com/richardsondx/lean-northwest-territories-law) | In progress |
 | Nunavut | [lean-nunavut-law](https://github.com/richardsondx/lean-nunavut-law) | In progress |
