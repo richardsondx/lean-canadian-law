@@ -1,0 +1,2980 @@
+{
+  "runHeader": {
+    "block": "cc-forgery-documents",
+    "title": "Forgery and related document offences",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (three blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the block's registry note on main names the drafting agent as “OpenAI Codex (GPT-6 Luna)”; this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-6f9f8b01",
+    "rulesExportSha256": "cf6778ef762e533b1accfe5553c03830e5c8230d9ea39ac4f8b075c1d012db7e",
+    "packet": "results/cc-forgery-documents-rules.json; ss. 366 to 378 EN/FR and the definitions the block uses, from the Body of the pinned C-46 XML (full XML available); a list of encoded definition records; the rendered slice; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the lift files, the mechanical output and the other readers. Each reported that the operator's project notes, loaded automatically, state this judge's grading convention for editorial sentences (pattern 95); they say nothing about this block's verdicts.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-forgery-documents: 55 rules, 7 override edges (6 encoded, 1 unencoded), 13 definition links, rendered ForgeryDocuments.lean all quote, override-words, section, and defLink checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.ForgeryDocuments succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 55 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 311,
+    "wrong": 56,
+    "missing": 60,
+    "contestable": 13
+  },
+  "blockNotes": [
+    "The sentence “Prose conditions marked debt (Design Plan v2).” is not in the law and is graded wrong (pattern 95) wherever it appears. It has no legal effect.",
+    "The typed condition (forgeryCond) was read with the prose conditions and judged under conditions."
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-366-1-A",
+      "provision": "366(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Every one commits forgery who makes a false document” states an offence, so prohibition fits; s. 367 carries the punishment separately."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Every one” is the subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest is sound: making, knowledge of falsity, and the intent in “that it should in any way be used or acted on as genuine, to the prejudice of any one whether within Canada or not”. The words 'whether within Canada or not' appear only in the conditions, but they widen rather than limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both mental elements are there: “knowing it to be false” and the paragraph (a) intent, including “whether within Canada or not”. The typed condition prejudice is knowsFalse AND prejudiceThroughGenuineUse, the same conjunction; the conduct of making is carried by the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“makes a false document” uses the Part IX defined term false document: link CC-321-FALSE-DOCUMENT, and the in-block extensions in s. 366(2) of making a false document (CC-366-2-A, CC-366-2-B, CC-366-2-C). “Every one” is also defined: CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “with intent” / “avec l’intention, selon le cas”; “used or acted on as genuine” / “employé ou qu’on y donne suite, de quelque façon, comme authentique”; “to the prejudice of any one” / “au préjudice de quelqu’un”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The quote is verbatim but stops at the chapeau (“with intent”), so the paragraph (a) words that the statement and second condition restate are not covered by it (compare error pattern 79). Quote is not one of the eight fields."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-366-1-B",
+      "provision": "366(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Offence provision, “Every one commits forgery who makes a false document”; prohibition fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Every one” is the subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest is sound: the statement carries “that a person should be induced, by the belief that it is genuine, to do or to refrain from doing anything”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“knowing it to be false” and the paragraph (b) intent are both there, with do or refrain and “whether within Canada or not”. The typed condition induce is knowsFalse AND (induceAction OR induceInaction), matching the text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“makes a false document” uses the defined term: link CC-321-FALSE-DOCUMENT and CC-366-2-A, CC-366-2-B, CC-366-2-C. “Every one” and “a person”: CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “a person should be induced, by the belief that it is genuine” / “d’engager quelqu’un, en lui faisant croire que ce document est authentique”; both cover doing and refraining, in Canada or abroad.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-366-2-A",
+      "provision": "366(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Making a false document includes” is an inclusive definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry the Act as actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text tests the part altered: “altering a genuine document in any material part” / “l’altération, en quelque partie essentielle, d’un document authentique”. The statement says 'materially altering a genuine document', which tests the alteration, the wording of paragraph (c) (“making a material alteration in a genuine document”). Reading A: the two come to the same thing, since altering a material part is a material alteration. Reading B: the Act uses two tests, and a small change made in a material part is inside (a) without being a material alteration, so the statement narrows (a)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The paragraph has no if, where or purpose trigger; the materiality qualifier belongs to the definition itself and is in the statement. No typed condition is needed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“Making a false document” and “a genuine document” use Part IX defined terms: link CC-321-FALSE-DOCUMENT and CC-321-DOCUMENT. The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        24
+      ],
+      "bilingualPass": "agree: “in any material part” / “en quelque partie essentielle”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-366-2-B",
+      "provision": "366(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Making a false document includes” is an inclusive definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry the Act as actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text has two alternatives: “making a material addition to a genuine document or adding to it a false date, attestation, seal or other thing that is material” / “une addition essentielle à un document authentique, ou l’addition, à un tel document, d’une fausse date, attestation, sceau ou autre chose essentielle”. The statement turns the second into an example of the first ('materially adding ..., including a false date, attestation or seal') and leaves out “other thing that is material”. Reading A: “that is material” governs the whole list, so every listed addition is a material one and nothing is lost. Reading B: a false date, attestation or seal is caught by being listed, with materiality tested only for the “other thing”, so the statement adds a materiality test."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No if, where or purpose trigger in the paragraph; the qualifiers belong to the definition. No typed condition is needed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“Making a false document” and “a genuine document” use Part IX defined terms: link CC-321-FALSE-DOCUMENT and CC-321-DOCUMENT. The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        24
+      ],
+      "bilingualPass": "agree: “a false date, attestation, seal or other thing that is material” / “d’une fausse date, attestation, sceau ou autre chose essentielle”; the same question about how far material reaches exists in both versions.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-366-2-C",
+      "provision": "366(2)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Making a false document includes” is an inclusive definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry the Act as actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Follows “making a material alteration in a genuine document by erasure, obliteration, removal or in any other way”, including the open-ended last item, and has no editorial marker."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No if, where or purpose trigger in the paragraph. No typed condition is needed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“Making a false document” and “a genuine document” use Part IX defined terms: link CC-321-FALSE-DOCUMENT and CC-321-DOCUMENT. The list is empty."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “material alteration” / “une altération essentielle”; “erasure, obliteration, removal or in any other way” / “soit par rature, oblitération ou enlèvement, soit autrement”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-366-3",
+      "provision": "366(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Forgery is complete as soon as” fixes when the offence is made out; the definition kind covers it."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry the Act as actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest follows the text; it shortens “to do or refrain from doing anything” to 'to act', and leaves out “as genuine”, without changing the point that no particular person need be intended."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“made with the knowledge and intent referred to in subsection (1)” is recorded. The typed condition completion is knowsFalse AND (prejudice OR induce to act OR induce to refrain), which matches subsection (1)'s two alternative intents."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The quoted words are verbatim and targetEncoded is right, but “notwithstanding that the person who makes it does not intend that any particular person should use or act on it as genuine” concedes a fact, not a provision. Subsection (3) keeps subsection (1) whole (“with the knowledge and intent referred to in subsection (1)”), and the edge's own note says one of those intents is still required. Reading A: the clause rules out a narrower reading of the subsection (1) offence, so edges to 366(1)(a) and (b) are a fair way to attach it. Reading B: subsection (1) is not displaced at all, so a notwithstanding edge to it states a conflict the text does not create, and the edge should target the conceded fact as unencoded or be left out."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“as soon as a document is made” uses the defined term document: link CC-321-DOCUMENT. “the person who makes it”: CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        94,
+        95
+      ],
+      "bilingualPass": "agree: “as soon as a document is made” / “dès qu’un document est fait”; “notwithstanding that” / “bien que”; “any particular person” / “une personne en particulier”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-366-4",
+      "provision": "366(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "States when forgery is complete; the definition kind covers it."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry the Act as actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). It also writes 'intended use as genuine' where the text says “intended to be acted on as genuine”; see conditions."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The structure is right: (incomplete OR not purporting to be binding) AND the indication, and the typed condition incomplete says the same. The test itself is reworded. The text asks whether the document is “such as to indicate that it was intended to be acted on as genuine” / “de nature à indiquer qu’on avait l’intention d’y faire donner suite comme authentique”; the condition and the typed fact indicatesGenuineUse ask about intended use. Reading A: use as genuine and being acted on as genuine are the same idea here. Reading B: the section keeps them apart (“used or acted on as genuine”; “employé ou qu’on y donne suite”), and subsection (4) names only the second, so 'use' is wider than the text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The quoted words are verbatim and targetEncoded is right, but “notwithstanding that the false document is incomplete or does not purport to be a document that is binding in law” concedes a fact, not a provision. Nothing in subsection (1) requires a complete or binding document. Reading A: the clause rules out a narrower reading of the subsection (1) offence, so edges to 366(1)(a) and (b) are a fair way to attach it. Reading B: subsection (1) is not displaced at all, so a notwithstanding edge to it states a conflict the text does not create, and the edge should target the conceded fact as unencoded or be left out."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“the false document is incomplete” uses the defined term: link CC-321-FALSE-DOCUMENT (and CC-321-DOCUMENT for “a document that is binding in law”). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        94,
+        95
+      ],
+      "bilingualPass": "agree: “does not purport to be a document that is binding in law” / “ne soit pas donné comme étant un document qui lie légalement”; “acted on as genuine” / “donner suite comme authentique”. Both versions name only acting on the document, not using it.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-366-5",
+      "provision": "366(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No person commits forgery by reason only that” takes a class of people out of the offence; exemption fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor names the exempted person: good faith, making a false document, at the request of a public authority."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest is sound: 'solely because' carries “by reason only”, and all the listed authorities are named."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "“by reason only that the person, in good faith, makes a false document” / “du seul fait qu’il a fait de bonne foi un faux document” limits the exemption to cases where that making is the only ground for the forgery. The limit is in the statement but in neither condition nor the actor, and the typed condition goodFaith (good faith AND a listed requester) does not test it either. Good faith and the request are recorded correctly, and the three kinds of requester are properly alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The two exception edges point from subsection (5) to the offence in 366(1)(a) and (b), the direction “No person commits forgery by reason only” requires; both targets are in the block, so targetEncoded is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“the Canadian Forces” is defined in s. 2: link CC-2-CF. “makes a false document”: CC-321-FALSE-DOCUMENT. “No person”: CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: “a department or agency of the federal government or of a provincial government” / “d’un ministère ou organisme public fédéral ou provincial”; French says public body where English says agency of the government. The common ground is a public agency of a federal or provincial government, which is what the statement records. The rest agrees (“by reason only” / “du seul fait”).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-367-A",
+      "provision": "367(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“liable to imprisonment for a term not exceeding ten years” is a liability and its measure; penalty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable is the one “who commits forgery”, not the court."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest is right. The provision offers (a) or (b) as alternatives (“ten years; or”); the statement does not say so, and only the sibling CC-367-B shows the other branch."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is that the person “commits forgery”; the typed condition forgery tests the established s. 366 offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“a term not exceeding ten years” is recorded as a maximum of 10 years."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“Every one who commits forgery” uses the s. 2 expression every one: link CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “a term not exceeding ten years” / “un emprisonnement maximal de dix ans”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-367-B",
+      "provision": "367(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Liability on summary conviction is a penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable is the one “who commits forgery”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest follows “is guilty of an offence punishable on summary conviction”; as with CC-367-A, it does not say that (a) and (b) are alternatives."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is that the person “commits forgery”; the typed condition forgery tests the established s. 366 offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“Every one who commits forgery” uses the s. 2 expression every one: link CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “guilty of an offence punishable on summary conviction” / “d’une infraction punissable sur déclaration de culpabilité par procédure sommaire”.",
+      "gapCalls": [
+        {
+          "what": "The punishment on summary conviction is not stated in this provision; it comes from the general summary conviction penalty.",
+          "where": "Criminal Code s. 787(1)",
+          "limits": "statement, amounts"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368-1-A",
+      "provision": "368(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Everyone commits an offence who” states an offence; prohibition fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). It also says the document is forged ('a forged document as if genuine'), while the text asks only for the person's state of mind: “knowing or believing that a document is forged” / “sachant ou croyant qu’un document est contrefait”. A person who wrongly believes a document is forged meets those words but not the statement, so it is narrower than the text and than the rule's own condition (error pattern 24)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“knowing or believing that a document is forged” is recorded with its alternative, and the typed condition forged is knowsForged OR believesForged. The manner “as if it were genuine” is part of the conduct in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“a document is forged” uses the defined term document: link CC-321-DOCUMENT. “Everyone”: CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        95
+      ],
+      "bilingualPass": "agree: “uses, deals with or acts on it as if it were genuine” / “s’en sert, le traite ou agit à son égard comme s’il était authentique”; “knowing or believing” / “sachant ou croyant”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368-1-B",
+      "provision": "368(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Everyone commits an offence who” states an offence; prohibition fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). It also says the document is forged ('a forged document as if genuine'), while the text asks only for the person's state of mind: “knowing or believing that a document is forged” / “sachant ou croyant qu’un document est contrefait”. A person who wrongly believes a document is forged meets those words but not the statement, so it is narrower than the text and than the rule's own condition (error pattern 24). Causing and attempting are both kept, and 'another person' for “any person” changes nothing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“knowing or believing that a document is forged” is recorded with its alternative, and the typed condition forged is knowsForged OR believesForged. Causing or attempting is the conduct in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“a document is forged” uses the defined term document: link CC-321-DOCUMENT. “Everyone” and “any person”: CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        95
+      ],
+      "bilingualPass": "agree: “causes or attempts to cause any person to use, deal with or act on it” / “fait ou tente de faire accomplir l’un des actes prévus à l’alinéa a)”; French refers back to paragraph (a) instead of repeating the acts, with the same reach.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368-1-C",
+      "provision": "368(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Everyone commits an offence who” states an offence; prohibition fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). It also says the document is forged ('making a forged document available'), while the text asks only for the person's state of mind: “knowing or believing that a document is forged” / “sachant ou croyant qu’un document est contrefait”. A person who wrongly believes a document is forged meets those words but not the statement, so it is narrower than the text and than the rule's own condition (error pattern 24). The four forms of conduct and the second mental element are kept; the recipient words “to any person” are left out without effect."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both mental elements are there: “knowing or believing that a document is forged” and “knowing that or being reckless as to whether an offence will be committed under paragraph (a) or (b)”. The typed condition transfer is (knows OR believes) AND (known OR reckless), the same structure."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“a document is forged” uses the defined term document: link CC-321-DOCUMENT. “Everyone” and “any person”: CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        95
+      ],
+      "bilingualPass": "agree: “being reckless as to whether an offence will be committed” / “ne se souciant pas de savoir si tel sera le cas”; “transfers, sells or offers to sell it or makes it available” / “le transmet, le vend, l’offre en vente ou le rend accessible”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368-1-D",
+      "provision": "368(1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Everyone commits an offence who” states an offence; prohibition fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). It also says the document is forged ('possessing a forged document'), while the text asks only for the person's state of mind: “knowing or believing that a document is forged” / “sachant ou croyant qu’un document est contrefait”. A person who wrongly believes a document is forged meets those words but not the statement, so it is narrower than the text and than the rule's own condition (error pattern 24)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both are there: “knowing or believing that a document is forged” and “intent to commit an offence under any of paragraphs (a) to (c)”. The typed condition possession is (knows OR believes) AND (intends the (a) offence OR the (b) offence OR the (c) offence), the same structure."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“possesses it” relies on the s. 4(3) rule on possession: link CC-4-3. “a document is forged”: CC-321-DOCUMENT. “Everyone”: CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        95
+      ],
+      "bilingualPass": "agree: “possesses it with intent to commit an offence under any of paragraphs (a) to (c)” / “l’a en sa possession dans l’intention de commettre une infraction prévue à l’un des alinéas a) à c)”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368-1.1-A",
+      "provision": "368(1.1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“liable to imprisonment for a term of not more than 10 years” is a liability and its measure; penalty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone who commits an offence under subsection (1)” is the person liable."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest is right; it does not say that paragraphs (a) and (b) are alternatives (“10 years; or”)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is “commits an offence under subsection (1)”; the typed condition dealingOffence tests the established s. 368 offence, and subsection (1) is the only offence in that section."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“not more than 10 years” is recorded as a maximum of 10 years."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“Everyone who commits an offence” uses the s. 2 expression every one (and similar expressions): link CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “a term of not more than 10 years” / “un emprisonnement maximal de dix ans”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368-1.1-B",
+      "provision": "368(1.1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Liability on summary conviction is a penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone who commits an offence under subsection (1)” is the person liable."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest follows “is guilty of an offence punishable on summary conviction”; it does not say that paragraphs (a) and (b) are alternatives."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is “commits an offence under subsection (1)”; the typed condition dealingOffence tests the established s. 368 offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“Everyone who commits an offence” uses the s. 2 expression every one (and similar expressions): link CC-2-PERSON (s. 2, every one / person). The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “guilty of an offence punishable on summary conviction” / “d’une infraction punissable sur déclaration de culpabilité par procédure sommaire”.",
+      "gapCalls": [
+        {
+          "what": "The punishment on summary conviction is not stated in this provision; it comes from the general summary conviction penalty.",
+          "where": "Criminal Code s. 787(1)",
+          "limits": "statement, amounts"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368-2-PLACE",
+      "provision": "368(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the place where a document was forged is not material” sets the scope of what counts in a proceeding; the definition kind covers scope provisions, and nobody is commanded or barred."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry the Act as actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The sentence 'Prose conditions marked debt (Design Plan v2).' is editorial text inside the operative statement; the provision says nothing of the kind (error pattern 95). The rest follows “the place where a document was forged is not material”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“For the purposes of proceedings under this section” is recorded, and the typed condition proceeding tests that the proceeding is under s. 368."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, term or deadline."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision's text contains no words that apply, displace or subject it to another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“a document was forged” uses the defined term document: link CC-321-DOCUMENT. The list is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “For the purposes of proceedings under this section” / “Aux fins des poursuites engagées en vertu du présent article”; “is not material” / “est sans conséquence”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368.1",
+      "provision": "368.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “any instrument, device, apparatus, material or thing that they know has been used or know is adapted or intended for use by any person to commit forgery” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“without lawful authority or excuse” and the three knowledge alternatives (used, adapted, intended) are all present. The typed condition equipment tests no authority and no excuse and (used or adapted or intended), which is the same structure."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. The 14-year maximum is on CC-368.1-PENALTY."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right. The s. 368.2 exemption edge belongs on s. 368.2."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty. The text also uses “possesses”: link CC-4-3 (possession, cc-foundations-general)."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “has been used or know is adapted or intended for use by any person to commit forgery”; FR “a été utilisé ou modifié pour la commission d’un faux ou qu’il est destiné à cette fin”. FR has no counterpart to “by any person” and puts the adapting in the past (“modifié”), but both reach a thing known to be used, adapted or intended for forgery by anyone.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368.1-PENALTY",
+      "provision": "368.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the liability to punishment; penalty is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable, not the court, is the actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years, or is guilty of an offence punishable on summary conviction” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is commission of the s. 368.1 offence. The typed condition equipmentOffence is true only for an established s. 368.1 offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“not more than 14 years” is recorded as 14, on indictment; the summary alternative states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right. The s. 368.2 exemption edge belongs on s. 368.2."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: EN “for a term of not more than 14 years, or is guilty of an offence punishable on summary conviction”; FR “d’un emprisonnement maximal de quatorze ans, soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-368.2",
+      "provision": "368.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No public officer” is guilty of the listed offences in the stated case: a class is taken out of the prohibitions, so exemption is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“No public officer, as defined in subsection 25.1(1)” is carried in full."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative sentence matches the text, but two notes are attached. First, the debt marker is drafting commentary. Second, the statement says the s. 25.1(1) definition is not encoded; “as defined in subsection 25.1(1)” is encoded as CC-25.1-1-PO in cc-authority-peace-officers, so the gap note is not accurate for the repository (it is true only that the definition is outside this slice)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Status, sole purpose, “establishing or maintaining a covert identity” and use in duties or employment are present, and the typed condition covert joins them correctly. The offence scope is carried by the statement and the edge. The text: “for the sole purpose of establishing or maintaining a covert identity for use in the course of the public officer’s duties or employment”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. "
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "One edge points to the free text ‘offences under ss. 366 to 368.1’ with targetEncoded false, but “any of sections 366 to 368.1” names a range whose offences are rules in this same slice: 366(1)(a), 366(1)(b), 368(1)(a) to (d) and 368.1. Each needs an exception edge with targetEncoded true, as CC-366-5 already does for 366(1)(a) and (b); the note that the range is outside a single provision rule does not make the targets external."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text relies on “public officer, as defined in subsection 25.1(1)”; CC-25.1-1-PO (cc-authority-peace-officers) encodes that definition and is not linked. The s. 2 record CC-2-PUBO would be the wrong link here."
+        }
+      },
+      "patterns": [
+        18,
+        53,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “is guilty of an offence”, FR “ne peut être reconnu coupable d’une infraction”; EN “committed by the public officer for the sole purpose”, FR “accomplis dans le seul but”. Both remove liability on the same facts.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-369-A",
+      "provision": "369(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “any exchequer bill paper, revenue paper or paper that is used to make bank-notes” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The no authority or excuse limit and all four kinds of paper are present. The typed condition paper tests no authority and no excuse and (exchequer or revenue or bank-note or imitation), matching “any paper that is intended to resemble paper mentioned in subparagraph (i)”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. The 14-year maximum in the opening words is on CC-369-PENALTY."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“exchequer bill paper” and “revenue paper” are s. 321 defined terms: link CC-321-EXCHEQUER-BILL-PAPER and CC-321-REVENUE-PAPER (cc-theft-robbery). “possesses” calls for CC-4-3 (cc-foundations-general). The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “revenue paper”; FR “papier du revenu”, while the French s. 321 term is worded papier de revenu. EN “used to make bank-notes”; FR “employé pour billets de banque”. The same objects are meant.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-369-B",
+      "provision": "369(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “a public seal of Canada or of a province, or the seal of a public body or authority in Canada or of a court of law” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The second condition reads ‘the seal is a public seal listed in paragraph (b)’. The text uses “public seal” only for Canada or a province and separately lists “the seal of a public body or authority in Canada or of a court of law”. Reading 1: the condition points to everything in paragraph (b), so nothing is lost, and the typed condition seal does list all four. Reading 2: taken as written it reaches only the “public seal” limb and leaves out the seals of public bodies, authorities and courts, whose list is not set out in the condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. The 14-year maximum in the opening words is on CC-369-PENALTY."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: EN “the seal of a public body or authority in Canada or of a court of law”; FR “le sceau d’un organisme public ou d’une autorité publique au Canada ou celui d’un tribunal judiciaire”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-369-PENALTY",
+      "provision": "369",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the liability to punishment; penalty is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable is the actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “Everyone is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is commission of the s. 369 offence, under (a) or (b). The typed condition paperOrSealOffence matches."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“not more than 14 years” is recorded as 14."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: EN “not more than 14 years”; FR “d’un emprisonnement maximal de quatorze ans”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-372-1",
+      "provision": "372(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “conveys information that they know is false, or causes such information to be conveyed by letter or any means of telecommunication” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Knowledge of falsity and “with intent to injure or alarm a person” are right. The third condition, and the typed condition falseInfo (direct, or causes with letter or telecommunication), limit the means to the causing branch only. That follows the English punctuation, “conveys information that they know is false, or causes such information to be conveyed by letter or any means of telecommunication”. The French “transmet ou fait en sorte que soient transmis par lettre ou tout moyen de télécommunication des renseignements” can also be read as limiting both verbs. The rule adopts one reading without recording the difference. See the escalation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. The maximum is on CC-372-4-A."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty. The text also speaks of “a person” as the target."
+        }
+      },
+      "patterns": [
+        18,
+        65,
+        95
+      ],
+      "bilingualPass": "diverge-escalate: EN “conveys information that they know is false, or causes such information to be conveyed by letter or any means of telecommunication” ties the means to the causing branch; FR “transmet ou fait en sorte que soient transmis par lettre ou tout moyen de télécommunication des renseignements qu’il sait être faux” places the means before the object the two verbs share, so it can govern both. The result differs for false information conveyed directly, face to face.",
+      "gapCalls": [
+        {
+          "what": "Meaning of telecommunication",
+          "where": "Interpretation Act, s. 35 (outside the packet)",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the limit to a letter or any means of telecommunication in s. 372(1) apply to a person who conveys the false information directly, or only to a person who causes it to be conveyed?",
+          "readingA": {
+            "reading": "Only to causing. Direct conveyance by any means, including in person, is covered.",
+            "basis": "EN “conveys information that they know is false, or causes such information to be conveyed by letter or any means of telecommunication”: the first branch is complete before the comma. The French can bear this reading, since “par lettre ou tout moyen de télécommunication” directly follows “soient transmis”."
+          },
+          "readingB": {
+            "reading": "To both branches. In-person conveyance is outside the subsection.",
+            "basis": "FR “transmet ou fait en sorte que soient transmis par lettre ou tout moyen de télécommunication des renseignements”: the object comes after the means and is shared by both verbs. Subsections (2) and (3) are both limited to “a means of telecommunication”."
+          },
+          "whatTurnsOnIt": "Whether telling a person known falsehoods face to face, with intent to injure or alarm, is an offence under s. 372(1)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-372-2",
+      "provision": "372(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “makes an indecent communication to that person or to any other person by a means of telecommunication” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“with intent to alarm or annoy a person”, indecency, telecommunication and either recipient are present. The typed condition indecent tests (alarm or annoy) and indecent and telecommunication; it need not test the recipient, because “to that person or to any other person” covers everyone."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. The maximum is on CC-372-4-A."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty. The text also uses “any other person”."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: EN “makes an indecent communication to that person or to any other person”; FR “lui fait ou fait à toute autre personne une communication indécente par un moyen de télécommunication”.",
+      "gapCalls": [
+        {
+          "what": "Meaning of telecommunication",
+          "where": "Interpretation Act, s. 35 (outside the packet)",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-372-3",
+      "provision": "372(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “repeatedly communicates, or causes repeated communications to be made, with them by a means of telecommunication” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text requires the repeated communications to be “with them”, that is, with the person the accused has “intent to harass”. The conditions say ‘the person intends to harass’, naming no target, and then ‘communications with the person’, although ‘the person’ means the accused in the first two conditions. Reading 1: in context the last condition means the harassed person and the statement confirms it. Reading 2: read on their own the conditions lose the link between the target of the intent and the recipient, so contacting A in order to harass B would pass. The typed condition harassment also has no test for the link. FR “communique avec lui de façon répétée” makes the link explicit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. “repeatedly” is not a number. The maximum is on CC-372-4-A."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty. The text also uses “a person” for the target."
+        }
+      },
+      "patterns": [
+        18,
+        52,
+        95
+      ],
+      "bilingualPass": "agree: EN “repeatedly communicates, or causes repeated communications to be made, with them by a means of telecommunication”; FR “communique avec lui de façon répétée ou fait en sorte que des communications répétées lui soient faites, par un moyen de télécommunication”. In both, the punctuation carries the means to both branches.",
+      "gapCalls": [
+        {
+          "what": "Meaning of telecommunication",
+          "where": "Interpretation Act, s. 35 (outside the packet)",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-372-4-A",
+      "provision": "372(4)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the liability to punishment; penalty is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone who commits an offence under this section” is the actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “guilty of an indictable offence and liable to imprisonment for a term of not more than two years” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“commits an offence under this section” is the only trigger. The typed condition communicationOffence matches and covers subsections (1) to (3)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“not more than two years” is recorded as 2, on indictment."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: EN “not more than two years”; FR “passible d’un emprisonnement maximal de deux ans”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-372-4-B",
+      "provision": "372(4)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the liability to punishment; penalty is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Everyone who commits an offence under this section” is the actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “guilty of an offence punishable on summary conviction” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“commits an offence under this section” is the only trigger. The typed condition communicationOffence matches."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. Paragraph (b) states no maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Everyone” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: EN “guilty of an offence punishable on summary conviction”; FR “d’une infraction punissable sur déclaration de culpabilité par procédure sommaire”.",
+      "gapCalls": [
+        {
+          "what": "General punishment on summary conviction",
+          "where": "Criminal Code, s. 787 (outside this block)",
+          "limits": "amounts"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-374-A",
+      "provision": "374(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Every one who” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “with intent to defraud and without lawful authority makes, executes, draws, signs, accepts or endorses a document” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The intent to defraud and the lack of lawful authority are present, but the limit that the document be “in the name or on the account of another person” is only in the statement. Without it the conditions are met by a person who, meaning to defraud, signs a document in their own name. The typed condition defraud tests only intent and authority, so it has the same gap."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. The fourteen-year maximum is on CC-374-PENALTY."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“document” is a s. 321 defined term for Part IX: link CC-321-DOCUMENT (cc-theft-robbery). The provision’s subject is “Every one who” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: EN “in the name or on the account of another person by procuration or otherwise”; FR “au nom ou pour le compte d’une autre personne, par procuration ou autrement”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-374-B",
+      "provision": "374(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Every one who” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “makes use of or utters a document knowing that it has been made, executed, signed, accepted or endorsed” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The one condition says the person knows of ‘the described fraudulent and unauthorized making or execution’. It does not say that the document was made “in the name or on the account of another person”, nor that signing, accepting or endorsing also counts (“made, executed, signed, accepted or endorsed”). Those limits and alternatives are only in the statement. The typed condition knowledge is one undivided finding and does not supply them."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. The fourteen-year maximum is on CC-374-PENALTY."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“document” is a s. 321 defined term for Part IX: link CC-321-DOCUMENT (cc-theft-robbery). The provision’s subject is “Every one who” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “makes use of or utters a document”; FR “utilise ou met en circulation un document”. To utter a document is to put it into circulation. Both versions leave drawing out of the list in (b), and the rule rightly does too.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-374-PENALTY",
+      "provision": "374",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the liability to punishment; penalty is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable is the actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “is guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conduct under (a) or (b) is the only trigger, matching the disjunction in the text. The typed condition instrumentOffence matches."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“not exceeding fourteen years” is recorded as 14."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Every one who” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: EN “for a term not exceeding fourteen years”; FR “d’un emprisonnement maximal de quatorze ans”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-375-CONDUCT",
+      "provision": "375",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision makes the conduct an offence; prohibition is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Every one who” is the subject of the offence."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “demands, receives or obtains anything, or causes or procures anything to be delivered or paid to any person” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Issue under the authority of law and knowledge of the forged basis are present, and the typed condition forgedBasis joins them. The link between the thing obtained and the instrument, “under, on or by virtue of any instrument”, is only in the statement. Reading 1: ‘the instrument’ in the conditions already means the one the thing was demanded or obtained under, so nothing is lost. Reading 2: “under, on or by virtue of” is a limit of its own, and the conditions and the typed facts never test it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in this rule’s own operative words. The fourteen-year maximum is on CC-375."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“forged document” uses the s. 321 term document: link CC-321-DOCUMENT (cc-theft-robbery). The provision’s subject is “Every one who” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “demands”, FR “demande formellement”: the French is the narrower wording and the English can bear the same sense, a formal demand. EN “under, on or by virtue of”, FR “au moyen ou en vertu d’un instrument”. EN “knowing that it is based on a forged document” is made certain by FR “sachant que l’instrument est fondé sur un document contrefait”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-375",
+      "provision": "375",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the liability to punishment; penalty is the right kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable is the actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative proposition matches the text, but the statement ends with 'Prose conditions marked debt (Design Plan v2).', a drafting note and not part of the law (and out of date, since the rule now carries a typed condition). The enacted words “is guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years” contain nothing of the kind."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is commission of the s. 375 offence. The typed condition forgedBasisOffence matches."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "“not exceeding fourteen years” is recorded as 14."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; the provision computes no amount."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision’s own words do not override, or yield to, another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision’s subject is “Every one who” (FR “quiconque”), an expression s. 2 defines to include Her Majesty and an organization; CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling) is encoded and defLinks is empty."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: EN “for a term not exceeding fourteen years”; FR “d’un emprisonnement maximal de quatorze ans”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-1-A",
+      "provision": "376(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"fraudulently uses, mutilates, affixes, removes or counterfeits a stamp or part thereof\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one qualifier, \"fraudulently\", is recorded and governs every verb. The typed condition tests the same fraud fact."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-STAMP is right. CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"fraudulently uses, mutilates, affixes, removes or counterfeits\" matches \"frauduleusement emploie, mutile, appose, enlève ou contrefait\"; both cover part of a stamp.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-1-B",
+      "provision": "376(1)(b)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"a counterfeit stamp or a stamp that has been fraudulently mutilated\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "\"knowingly and without lawful excuse\" is recorded and the typed condition tests both parts conjunctively. The second kind of stamp must also be one \"that has been fraudulently mutilated\", a fraud element found only in the statement; the typed condition ignores its own fraud fact. Reading A: this only identifies the thing possessed, which the rule takes as given. Reading B: it is a limit that belongs in conditions, guarded to the mutilated-stamp branch (pattern 35)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-STAMP is right. CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\"). CC-4-3 is not linked: s. 4(3) fixes possession \"For the purposes of this Act\", including \"has it in the actual possession or custody of another person\"."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: \"knowingly and without lawful excuse has in their possession\" matches \"sciemment et sans excuse légitime, a en sa possession\"; both list a counterfeit or a fraudulently mutilated stamp.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-1-B2",
+      "provision": "376(1)(b)(ii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"anything bearing a stamp of which a part has been fraudulently erased, removed or concealed\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "\"knowingly and without lawful excuse\" is recorded and typed conjunctively. The erasure, removal or concealment must have been done \"fraudulently\"; that element is only in the statement, and the typed condition returns true on the stamp facts even when fraud is false. Reading A: it only identifies the thing possessed. Reading B: it is a required mental-element limit and belongs in conditions (pattern 35)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-STAMP is right. CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\"). CC-4-3 is not linked: s. 4(3) fixes possession \"For the purposes of this Act\", including \"has it in the actual possession or custody of another person\"."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: \"of which a part has been fraudulently erased, removed or concealed\" matches \"dont une partie a été frauduleusement effacée, enlevée ou cachée\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-1-C",
+      "provision": "376(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"makes or knowingly has in their possession a die or instrument\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). The statement also narrows the object: it says 'capable of making a stamp impression', while the text covers an instrument \"capable of making the impression of a stamp or part of a stamp\" (French \"d’un timbre ou d’une partie de timbre\"), so a die for part of a stamp is dropped (pattern 24)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"without lawful excuse\" governs both branches and \"knowingly\" only possession, as recorded. The typed condition has the same structure: no excuse, and either making or knowing possession."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-STAMP is right. CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\"). CC-4-3 is not linked: s. 4(3) fixes possession \"For the purposes of this Act\", including \"has it in the actual possession or custody of another person\"."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        95
+      ],
+      "bilingualPass": "agree: \"makes or knowingly has in their possession\" matches \"fait ou sciemment a en sa possession\"; both include part of a stamp.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-2-A",
+      "provision": "376(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"makes a mark\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only limit is \"without lawful authority\", recorded in prose and tested by the typed condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-MARK is right. CC-2-PERSON is not linked: the provision uses \"Every one\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"without lawful authority\" matches \"sans autorisation légitime\", and \"makes a mark\" matches \"fait une marque\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-2-B",
+      "provision": "376(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"has in his possession a counterfeit mark\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). The statement also replaces \"exposes for sale\" (French \"expose en vente\") with 'offering for sale'. Exposing is displaying goods for sale; offering is a different act, so the paraphrase drops display without an offer and adds an offer without display (pattern 24)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only limit is \"without lawful authority\", recorded and typed; it governs all three verbs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-MARK is right. CC-2-PERSON is not linked: the provision uses \"Every one\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\"). CC-4-3 is not linked: s. 4(3) fixes possession \"For the purposes of this Act\", including \"has it in the actual possession or custody of another person\"."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        95
+      ],
+      "bilingualPass": "agree: \"sells, or exposes for sale, or has in his possession a counterfeit mark\" matches \"vend ou expose en vente ou a en sa possession une marque contrefaite\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-2-C",
+      "provision": "376(2)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"affixes a mark to anything that is required by law to be marked, branded, sealed or wrapped\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the lack of lawful authority is recorded. Two limits are found only in the statement: the thing must be one \"that is required by law to be marked, branded, sealed or wrapped\", and the carve-out \"other than the thing to which the mark was originally affixed or was intended to be affixed\". The typed condition tests authority alone (pattern 35)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-MARK is right. CC-2-PERSON is not linked: the provision uses \"Every one\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: the legal requirement (\"d’après la loi, doit être marquée, estampillée, scellée ou enveloppée\") and the carve-out (\"autre que la chose sur laquelle la marque était originairement apposée ou était destinée à l’être\") match the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-2-D",
+      "provision": "376(2)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"affixes a counterfeit mark to anything that is required by law to be marked, branded, sealed or wrapped\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the lack of lawful authority is recorded. The limit that the thing be one \"that is required by law to be marked, branded, sealed or wrapped\" is found only in the statement, and the typed condition tests authority alone (pattern 35)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-MARK is right. CC-2-PERSON is not linked: the provision uses \"Every one\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: \"appose une marque contrefaite sur une chose qui, d’après la loi, doit être marquée, estampillée, scellée ou enveloppée\" matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-1-PENALTY",
+      "provision": "376(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty: the text sets liability to punishment and its maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the person liable, not the sentencing court (pattern 48 checked)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is commission of an offence in the subsection; the typed condition queries the established s. 376(1) offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only number is the 14-year maximum, recorded as 14 years."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-STAMP is right. CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"not more than 14 years\" matches \"un emprisonnement maximal de quatorze ans\"; indictable only in both.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-2-PENALTY",
+      "provision": "376(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty: the text sets liability to punishment and its maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the person liable, not the sentencing court (pattern 48 checked)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is commission of an offence in the subsection. The typed condition is named equipmentStampOffence, a misleading name, but its evaluator queries the established s. 376(2) mark offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only number is the 14-year maximum, recorded as 14 years."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-376-3-MARK is right. CC-2-PERSON is not linked: the provision uses \"Every one\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"not exceeding fourteen years\" matches \"un emprisonnement maximal de quatorze ans\"; indictable only in both.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-3-MARK",
+      "provision": "376(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: the text fixes what the term means for the section."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Paragraph (c) covers a body \"established by a government mentioned in paragraph (a) or (b) in connection with the service or business of that government\" (French \"créé par un gouvernement mentionné\"). The statement drops the establishment requirement and the tie to that same government, leaving any 'government department, board, commission or agent in connection with government service or business' (pattern 89)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A plain definition with no trigger; its scope, \"In this section\", is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision encoded here contains no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other term in the definition has an encoded definition record."
+        }
+      },
+      "patterns": [
+        89
+      ],
+      "bilingualPass": "diverge-shared-meaning: English lists \"brand\" where French has \"signe\", and \"agent\" where French has \"un agent ou un mandataire\". Both lists are general and overlap (\"mark, brand, seal, wrapper or design\"; \"Marque, signe, sceau, enveloppe ou dessin\"), and both require use by or for a listed government or a body it established, so the shared meaning is the same class.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-376-3-STAMP",
+      "provision": "376(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: the text fixes what the term means for the section."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the two forms, the revenue purpose and the three governments: \"an impressed or adhesive stamp used for the purpose of revenue by the government of Canada or a province or by the government of a state other than Canada\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A plain definition with no trigger; its scope, \"In this section\", is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision encoded here contains no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No other term in the definition has an encoded definition record."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: \"impressed or adhesive\" against \"imprimé ou gommé\". Gummed is a form of adhesive; read together, both cover a printed or impressed stamp and one that sticks on, and the revenue purpose is the same (\"employé à des fins de revenu\").",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-377-1-A",
+      "provision": "377(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"destroys, defaces or injures a register\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). The statement refers only to 'specified' registers or copies and does not mention the express extension to \"any part of a register\" and \"any part of a copy\"."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition merges two different tests into 'required or authorized by law to be kept or transmitted in Canada'. A register must be one \"required or authorized by law to be kept in Canada\"; a copy must be one \"required by law to be transmitted to a registrar or other officer\" (French \"que la loi prescrit de transmettre à un registrateur ou autre fonctionnaire\"). As written, a copy whose transmission is merely authorized is covered, a Canada limit is attached to transmission, and the registrar or officer recipient is lost (patterns 83, 87). The typed condition has one merged fact, requiredOrAuthorizedInCanada, with the same defect."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        83,
+        87,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: \"defaces or injures\" against \"maquille ou détériore\". Maquiller suggests doctoring the appearance and deface spoiling it; the neighbouring verbs (destroy, injure; \"détruit\", \"détériore\") make the shared meaning damage to the register. The limits on registers and copies agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-377-1-B",
+      "provision": "377(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"inserts or causes to be inserted in a register or copy referred to in paragraph (a) an entry\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). The statement also drops the causing branch, \"causes to be inserted\" (French \"fait insérer\"), so a person who has another insert the false entry is left out (pattern 24)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The prose list is conjunctive and says 'the entry is known to be false' for the whole rule, but \"that he knows is false\" qualifies only the inserted entry; the separate branch \"or erases any material part from that register or copy\" needs no false entry (pattern 67). The limit to \"a register or copy referred to in paragraph (a)\" is also not in the prose conditions. The typed condition has the right structure (unlawful, covered register, and either known falsity or erasure), so it does not match the prose; its covered-register fact carries the merged test described under CC-377-1-A."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        35,
+        67,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: \"any material part\" against \"toute partie essentielle\". The Code pairs the same words in s. 366(2) (\"in any material part\"; \"en quelque partie essentielle\"), so the shared meaning is a part that matters to the record. Knowledge of falsity is tied only to the entry in both (\"une inscription qu’il sait être fausse\").",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-377-1-C",
+      "provision": "377(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"destroys, damages or obliterates an election document\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only limit is \"unlawfully\", recorded and typed; the causing branch is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-377-2 is right. CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"destroys, damages or obliterates\" and the causing branch match \"détruit, endommage ou oblitère, ou fait détruire, endommager ou oblitérer\". The difference inside the definition of election document is escalated under CC-377-2.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-377-1-D",
+      "provision": "377(1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau reaches everyone, with no status limit on the offender."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"makes or causes to be made an erasure, alteration or interlineation in or on an election document\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only limit is \"unlawfully\", recorded and typed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-377-2 is right. CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: \"erasure\" against \"rature\", which can mean striking out. Section 366(2)(c) pairs the same words (\"by erasure, obliteration, removal\"; \"soit par rature, oblitération ou enlèvement\"), and \"alteration\" / \"altération\" covers either act, so the result is the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-377-1-PENALTY",
+      "provision": "377(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty: the text sets liability to punishment and its maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the person liable, not the sentencing court (pattern 48 checked)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The trigger, \"who unlawfully\" does one of the listed acts, is recorded, and the typed condition queries the established s. 377 offence. The second entry, that 'paragraphs (c) and (d) include offences concerning an election document', is not a condition of the penalty. Reading A: a harmless, always-true note. Reading B: commentary in a list read conjunctively, which could be taken to limit the penalty to election documents (compare pattern 95)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only number is the five-year maximum on indictment, recorded as 5 years; the text gives no summary conviction maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to CC-377-2 is right. CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"not more than five years\" or summary conviction matches \"un emprisonnement maximal de cinq ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-377-2",
+      "provision": "377(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition: the text fixes what the term means for the section."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement follows the English: the election must be one \"held pursuant to the authority of that Act\", the Act under which the document was issued. French says \"tenue sous l’autorité d’une telle loi\", an Act of that kind. Reading A: the narrower same-Act meaning is common to both and the statement is right. Reading B: the French reaches a document issued under one Act for an election held under another, and the statement should record the difference (pattern 65)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "A plain definition with no trigger; its scope, \"In this section\", is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision encoded here contains no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-321-DOCUMENT is not linked: the definition is built on \"any document or writing\", which s. 321 defines for this Part as \"any paper, parchment or other material on which is recorded or marked anything that is capable of being read or understood\"."
+        }
+      },
+      "patterns": [
+        18,
+        65
+      ],
+      "bilingualPass": "diverge-escalate: English ties the election to the same Act (\"held pursuant to the authority of that Act\"); French ties it to an Act of that kind (\"tenue sous l’autorité d’une telle loi\"), which can cover an election held under a different Act from the one under which the document was issued.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Must the election be held under the same Act as the one under which the document was issued?",
+          "readingA": "Yes. \"an election held pursuant to the authority of that Act\" points to the single Act already named, and this narrower meaning also fits the French.",
+          "readingB": "No. \"une élection tenue sous l’autorité d’une telle loi\" refers to any federal or provincial Act of that kind, so the two Acts may differ.",
+          "whatTurnsOnIt": "Whether s. 377(1)(c) and (d) protect a document issued under one Act for an election held under another."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-378-PENALTY",
+      "provision": "378",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty: the text sets liability to punishment and its maximum."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the person liable, not the sentencing court (pattern 48 checked)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"liable to imprisonment for a term of not more than five years or is guilty of an offence punishable on summary conviction\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is commission of an offence in the section; the typed condition queries the established s. 378 offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only number is the five-year maximum on indictment, recorded as 5 years; the text gives no summary conviction maximum."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"not more than five years\" or summary conviction matches \"un emprisonnement maximal de cinq ans ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-378-A",
+      "provision": "378(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor is limited to those authorized or required 'to issue'. The text says \"authorized or required by law to make or issue\", so a person authorized only to make is left out (pattern 114)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"knowingly makes or issues a false certified copy, extract or certificate\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The authority condition says only 'to issue it'. The text covers a person \"authorized or required by law to make or issue\" (French \"l’autorisation ou l’obligation de faire ou d’émettre\"), so someone authorized to make but not to issue such copies is left out (pattern 24). Knowledge of falsity is right, and the typed condition (authorized or required, and knows it is false) has the right structure."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\"). CC-321-DOCUMENT is not linked: the provision uses \"document\", which s. 321 defines for this Part as \"any paper, parchment or other material on which is recorded or marked anything that is capable of being read or understood\"."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        95,
+        114
+      ],
+      "bilingualPass": "diverge-shared-meaning: in English \"certified\" sits only before copy (\"a false certified copy, extract or certificate\"), while French \"attestés conformes\" is plural and covers the copy, the extract and the certificate (\"une fausse copie ou un faux extrait ou certificat attestés conformes\"). English can bear the same reading, so the shared meaning is that each must be certified.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-378-B",
+      "provision": "378(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The actor is anyone not authorized or required 'to issue'. The text excludes anyone authorized or required \"to make or issue\", so a person authorized to make is wrongly brought in (pattern 114)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"fraudulently makes or issues a copy, extract or certificate that purports to be certified as authorized or required by law\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). Also, the link to \"a register, record or document\" appears nowhere in the statement, actor or conditions, though the text defines the missing authority by it (pattern 89)."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition says only 'not authorized or required by law to issue it'. The text is \"not being authorized or required by law to make or issue\", and French is explicit that both are absent (\"ni l’autorisation ni l’obligation de faire ou d’émettre\"). As written, a person who is authorized to make but not to issue would meet the condition (pattern 24). Fraud is right, and the typed condition (neither authorized nor required, and fraudulent) has the right structure."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\"). CC-321-DOCUMENT is not linked: the provision uses \"document\", which s. 321 defines for this Part as \"any paper, parchment or other material on which is recorded or marked anything that is capable of being read or understood\"."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        89,
+        95,
+        114
+      ],
+      "bilingualPass": "diverge-shared-meaning: French \"attestés conformes\" covers the copy, the extract and the certificate, while in English \"certified\" sits before copy only in the authority limb. The operative limb agrees: \"purports to be certified as authorized or required by law\" matches \"donné comme étant attesté selon une autorisation ou une prescription de la loi\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-378-C",
+      "provision": "378(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: the paragraph describes conduct made an offence; the punishment sits in the separate penalty rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries the status limit \"authorized or required by law to make a certificate or declaration\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The operative clause carries the text (\"knowingly and falsely makes the certificate or declaration\"), but the statement ends with the drafting marker 'Prose conditions marked debt (Design Plan v2)', which is not in the provision (pattern 95). That marker is the only defect in this field."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Authority and \"knowingly and falsely\" are recorded, and the typed condition tests authorized or required, and knowing falsity. The limit on which certificate or declaration counts, one \"concerning any particular required for the purpose of making entries in a register, record or document\", is found only in the statement (pattern 35)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph; the maximum term is in the penalty rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text is not subject to, and does not displace or deem, any other provision; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PERSON is not linked: the provision uses \"Every person\", and s. 2 says \"every one, person and owner, and similar expressions, include Her Majesty and an organization\" (French \"quiconque, individu, personne et propriétaire\"). CC-321-DOCUMENT is not linked: the provision uses \"document\", which s. 321 defines for this Part as \"any paper, parchment or other material on which is recorded or marked anything that is capable of being read or understood\"."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: \"concerning any particular required for the purpose of making entries\" matches \"concernant tout détail requis pour permettre d’opérer des inscriptions\", and \"knowingly and falsely\" matches \"sciemment et faussement\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

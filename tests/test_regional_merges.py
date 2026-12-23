@@ -180,3 +180,66 @@ class MunicipalRound(unittest.TestCase):
             pr["merged_by"]["id"] = 812376
             pr["head"]["sha"] = "0"*40
             self.assertFalse(check())
+
+class OntarioRound(unittest.TestCase):
+    def test_pins_are_unique_and_paths_resolve(self):
+        pins = m.ontario_pins()
+        self.assertEqual(len(pins), 31)
+        self.assertEqual(len({p["number"] for p in pins}), 31)
+        registry = m.Registry()
+        for p in pins:
+            files = [dict(filename=p["path"], status="added", additions=1)]
+            self.assertEqual(m.artifact(registry, "lean-ontario-law", files),
+                             (p["key"], p["layer"]))
+
+    def test_waiver_requires_exact_revision_and_unchanged_blob(self):
+        pin = m.ontario_pins()[0]
+        owner = dict(id=812376)
+        pr = dict(number=pin["number"], user=owner, merged_by=owner,
+                  head=dict(sha=pin["head"]), merge_commit_sha="a"*40,
+                  body=f"Regional claim: https://github.com/{m.CENTRAL}/issues/{pin['claim']}")
+        files = [dict(filename=pin["path"], status="added")]
+        def allowed(p=pr, f=files, reviews=(), repo="richardsondx/lean-ontario-law",
+                    changed=False):
+            def get(path):
+                return dict(sha="b"*40 if changed and path.endswith(pin["head"]) else "c"*40)
+            return m.ontario_round(get, repo, p, pin["key"], pin["layer"], f, reviews)
+        self.assertTrue(allowed())
+        self.assertFalse(allowed(dict(pr, head=dict(sha="d"*40))))
+        self.assertFalse(allowed(dict(pr, merged_by=None)))
+        self.assertFalse(allowed(f=files*2))
+        self.assertFalse(allowed(repo=m.CENTRAL))
+        self.assertFalse(allowed(changed=True))
+        self.assertFalse(allowed(reviews=[dict(state="CHANGES_REQUESTED")]))
+
+    def test_bot_rejection_recovery_is_pinned_and_layer_specific(self):
+        pin = next(p for p in m.ontario_pins() if p["number"] == 9)
+        pr = dict(number=pin["number"], head=dict(sha=pin["head"]))
+        claim = dict(number=pin["claim"], closed_by=dict(login="github-actions[bot]"),
+                     state_reason="not_planned")
+        comment = dict(user=dict(login="github-actions[bot]"),
+                       body=f"Claim unavailable. Prerequisite · Complete text for {pin['key']}.")
+        def allowed(c=claim, p=pr, comments=(comment,)):
+            return m.ontario_rejected_claim(lambda *_: comments, "richardsondx/lean-ontario-law",
+                                           p, pin["key"], pin["layer"], c)
+        self.assertTrue(allowed())
+        self.assertFalse(allowed(dict(claim, number=999)))
+        self.assertFalse(allowed(dict(claim, closed_by=dict(login="someone"))))
+        self.assertFalse(allowed(dict(claim, state_reason="completed")))
+        self.assertFalse(allowed(p=dict(pr, head=dict(sha="a"*40))))
+        self.assertFalse(allowed(comments=[dict(comment, body="Claim unavailable.")]))
+        self.assertFalse(allowed(comments=[dict(comment, user=dict(login="someone"))]))
+
+class CollectionOrder(unittest.TestCase):
+    def test_retries_prerequisites_after_progress(self):
+        rows = [dict(merged_at="1", number=1, body="Regional claim: https://github.com/richardsondx/lean-canadian-law/issues/1"),
+                dict(merged_at="2", number=2, body="Regional claim: https://github.com/richardsondx/lean-canadian-law/issues/2")]
+        accepted = []
+        def reconcile(registry, repo, number, get):
+            if number == 1 and 2 not in accepted:
+                return "Prerequisite · Complete text."
+            accepted.append(number)
+            return "accepted"
+        with patch.object(m, "reconcile", side_effect=reconcile):
+            m.collect(None, ["lean-ontario-law"], lambda *_: rows)
+        self.assertEqual(accepted, [2, 1])
