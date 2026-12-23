@@ -4,6 +4,7 @@ import { fixture } from "./fixture.mjs";
 // first holds the block, and their pull request carries the
 // credit. Four shapes, one per run of the generator against
 // stubbed API data modelled on the real record:
+// - adjudication: only a report for a done block earns a check.
 // - history: claim #756 ("Claim: oas-pension", a parent the
 //   registry no longer carries) was completed by PR #874, whose
 //   body names the claim and the sub-block that replaced the
@@ -18,8 +19,9 @@ import { fixture } from "./fixture.mjs";
 //   reference in its title, plus a later PR that merely mentions
 //   the claim after the claim closed. The lifter record names
 //   the title-reference PR, not the mention.
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -125,6 +127,38 @@ try {
   assert.equal(cwb.state, "lifted");
   assert.equal(cwb.liftPr, 666);
   assert.equal(cwb.lifter, "lifter");
+
+  // --- adjudication: a report earns a check, never a second reading ---
+  const artifact = "verifications/ita-cwb/adjudication.md";
+  const registryPath = join(dir, "docs/rules-blocks.json");
+  const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+  registry.blocks.find(b => b.id === "ita-cwb").verifications = [
+    { layer: "second-reading", artifact, who: "reader", date: "2026-12-12" }
+  ];
+  writeFileSync(registryPath, JSON.stringify(registry));
+  for (const block of ["ita-cwb", "cpp-adjustments-admin"]) {
+    mkdirSync(join(dir, "verifications", block), { recursive: true });
+    writeFileSync(join(dir, "verifications", block, "adjudication.md"), "Report\n");
+  }
+  const git = (...args) => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8" }).trim();
+  git("-c", "core.autocrlf=false", "add", "verifications");
+  git("-c", "user.name=Site data fixture", "-c", "user.email=fixture@example.test",
+    "-c", "commit.gpgsign=false", "commit", "-qm", "Add reports");
+  const sha = git("rev-parse", "HEAD");
+  commitHistory.unshift({ sha, parents: [{ sha: commitHistory[0].sha }] });
+  const report = { number: 268, title: "Adjudication: additional-payment floor", body: "",
+    user: user("judge"), created_at: "2026-12-11T00:00:00Z", html_url: "pr/268" };
+  const merged = { ...report, merged_at: "2026-12-12T00:00:00Z", merge_commit_sha: sha };
+  scenario = { openIssues: [], closedIssues: [],
+    openPrs: [{ ...report, number: 269, updated_at: report.created_at, head: { sha: "pending" } }],
+    closedPrs: [merged, { ...merged, number: 270, merge_commit_sha: "no-report" }] };
+  data = await run("adjudication");
+  assert.equal(data.submissions.open[0].kind, "verification");
+  assert.equal(data.submissions.mergedRecent[0].kind, "verification");
+  const credits = data.contributors.find(c => c.login === "judge").landed;
+  assert.equal(credits.mergedPrs[0].kind, "verification");
+  assert.deepEqual(credits.checksRun, ["ita-cwb"]);
+  assert.equal(data.judgingHistory["ita-cwb"][0].pr, null);
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

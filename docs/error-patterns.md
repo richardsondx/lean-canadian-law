@@ -1156,6 +1156,21 @@ when the deeming edge was checked against its own subsection. In the
 second reading, compare override words against the narrowest cited
 provision before treating a section-level substring hit as confirmation.
 
+## Contributor credit patterns
+
+### Verification work dropped by a title classifier
+
+The site uses both pull-request titles and added reports to count checks.
+A classifier that recognized `Verification` missed merged records
+with titles beginning `Verify` or `Adjudication:`. The affected
+rows appeared as `other` and were omitted from contributor check
+counts. Instance: [finding #602](https://github.com/richardsondx/lean-canadian-law/issues/602)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/602#issuecomment-7627540732).
+Check: replay actual merged verification rows with each supported
+title form and confirm that their blocks appear in `checksRun`.
+Keep adjudications out of second-reading history. Use a rules-block
+title and an infrastructure title as controls.
+
 ## Published board counts
 
 ### 56. Unclaimed sizing estimates counted as written rules

@@ -155,7 +155,8 @@ const blockFromText = (title, body) => {
   const m = (body || "").match(/Block\s*(?:id)?\s*[:#]?\s*`?([a-z]{2,}(?:-[a-z0-9]+)+)`?/i);
   return m ? m[1] : null;
 };
-const kindOf = title => /^(?:(?:cross-family |add \w+ )?verification|verify|judge)\b/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
+const kindOf = title => /^adjudication:/i.test(title) ||
+  /^(?:(?:cross-family |add \w+ )?verification|verify|judge)\b/i.test(title) ? "verification" : /rules block/i.test(title) ? "rules" : "other";
 // The claim a pull request names, read tolerantly: contributors
 // write the reference in the title as often as the body, and with a
 // colon or backticks as often as bare ("Claim issue: #756",
