@@ -1,0 +1,221 @@
+{
+  "block": "eta-input-tax-credits",
+  "act": "Excise Tax Act (E-15)",
+  "layer": "adversarial",
+  "layerNote": "Layer 5 adversarial targeted reading using docs/error-patterns.md; not a complete clause-by-clause review of all 205 rules.",
+  "who": "adversarial lawyer agent (OpenAI Codex)",
+  "model": "OpenAI Codex",
+  "date": "2026-12-15",
+  "sourceVersion": "Excise Tax Act (E-15), English and French, lims:pit-date 2026-10-29, lims:current-date 2026-10-29; pinned source commit 855cdfc65207a6906c414e09a77d7f93267c5356; src-data/laws-lois-xml/{eng/acts,fra/lois}/E-15.xml; SHA-256 EN a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac, FR 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61.",
+  "scope": "Targeted adversarial review: ITC-225.1-11, ITC-141-5, and ITC-169-1.1C; EN/FR reading of cited provisions and focused checks against error patterns concerning override completeness, quote span, and nil floor. Independent reader sampled additional provisions but neither reading completed all 205 rules.",
+  "summary": {
+    "rulesJudged": 3,
+    "fieldsJudged": 24,
+    "ok": 22,
+    "wrong": 1,
+    "missing": 0,
+    "contestable": 1,
+    "anchorFailures": 0,
+    "bilingual": {
+      "agree": 3,
+      "divergeSharedMeaning": 0,
+      "divergeEscalate": 0
+    },
+    "gaps": 1,
+    "escalations": 1
+  },
+  "notChecked": [
+    "Full field-by-field review of the other 202 rules and comprehensive application of every error pattern to every rule",
+    "case law",
+    "guidance divergence",
+    "provisions outside this block closure",
+    "versions after pinned date",
+    "Targeted slice Lean check and full lake build were queued but have not completed as of report creation"
+  ],
+  "mechanical": {
+    "sourcePin": {
+      "commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+      "xmlHashMatch": true
+    },
+    "golden": {
+      "command": "python3 tools/check_golden.py",
+      "exit": 0,
+      "output": "GOLDEN CHECK PASSED: every golden expectation reproduced."
+    },
+    "counts": {
+      "command": "python3 tools/check_counts.py",
+      "exit": 0,
+      "output": "COUNTS CHECK PASSED."
+    },
+    "accounting": {
+      "command": "python3 tools/accounting.py --rules results/eta-input-tax-credits-rules.json --xml src-data/laws-lois-xml/eng/acts/E-15.xml",
+      "exit": 1,
+      "output": "205 rules, 484 unaccounted items; flags were not individually adjudicated in this targeted run."
+    },
+    "comparators": {
+      "command": "python3 tools/comparators.py --rules results/eta-input-tax-credits-rules.json --xml-en src-data/laws-lois-xml/eng/acts/E-15.xml --xml-fr src-data/laws-lois-xml/fra/lois/E-15.xml",
+      "exit": 1,
+      "output": "23 formula rules, 10 unaccounted items (5 known mechanical flags in each language); ITC-169-1.1C s. 125 nil-floor flag remains legally contestable."
+    },
+    "boundary": {
+      "command": "python3 tools/boundary.py --rules results/eta-input-tax-credits-rules.json --module CaLaw.Rules.EtaInputTaxCredits --out /tmp/BoundaryEtaInputTaxCredits.lean --report /tmp/eta-itc-boundary.json --open CaLaw.Rules.EtaInputTaxCredits",
+      "exit": 0,
+      "output": "67 theorems over 23 formula rules generated."
+    },
+    "targetedLean": {
+      "command": "PATH=\"$LEANLAWBAR_SHIMS_DIR:$PATH\" lake env lean CaLaw/Rules/EtaInputTaxCredits.lean",
+      "status": "queued behind shared LeanLawBar lock; no exit status yet"
+    },
+    "fullBuild": {
+      "command": "\"$LEANLAWBAR_LAKE_SHIM\" build CaLaw",
+      "status": "queued behind shared LeanLawBar lock; no exit status yet"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "ITC-225.1-11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection determines when section 225.1 applies, fitting applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule is a statutory application gate; “the Act” is appropriate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement accurately expresses the designated-charity exclusion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The designation under section 178.7 is the stated trigger."
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The whole-section exclusion omits two encoded provisions within section 225.1: the subsection (7) election-filing duty and subsection (8) revocation permission. English says “This section does not apply to a charity that is designated under section 178.7”; French likewise says “Les dispositions du présent article ne s’appliquent pas”. The recorded exception edges stop at (6) and resume at (9).",
+          "anchor": "“This section does not apply to a charity that is designated under section 178.7” / « Les dispositions du présent article ne s’appliquent pas à l’organisme de bienfaisance désigné en application de l’article 178.7 »"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both texts disapply the section as a whole for a charity designated under section 178.7.",
+        "frenchAnchor": "Les dispositions du présent article ne s’appliquent pas à l’organisme de bienfaisance désigné en application de l’article 178.7."
+      }
+    },
+    {
+      "rule": "ITC-141-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The statement includes both the separate-property deeming and the non-residential extent limit."
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "ok"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "quoteCoverageNote": {
+        "verdict": "incomplete",
+        "reason": "The stored quote ends after paragraph (a), before paragraph (b), although the statement and four exception edges rely on the non-residential extent limit. English says “only to the extent that it relates to the part of the real property that is not part of the residential complex”; French says « seulement dans la mesure où il se rapporte à la partie de l’immeuble qui n’est pas une unité d’habitation ». Extend the quote to include paragraph (b). This is a quote-span finding outside the eight-field verdict schema."
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both texts divide the mixed property and limit subsections 141(1) to (4) to the non-residential part.",
+        "frenchAnchor": "seulement dans la mesure où il se rapporte à la partie de l’immeuble qui n’est pas une unité d’habitation"
+      }
+    },
+    {
+      "rule": "ITC-169-1.1C",
+      "fields": {
+        "kind": {
+          "verdict": "ok"
+        },
+        "actor": {
+          "verdict": "ok"
+        },
+        "statement": {
+          "verdict": "ok"
+        },
+        "conditions": {
+          "verdict": "ok"
+        },
+        "amounts": {
+          "verdict": "ok"
+        },
+        "formula": {
+          "verdict": "contestable",
+          "reason": "The rule encodes the statutory “difference between the total tax payable and the amount determined under paragraph (b)” as a bare subtraction. ETA s. 125 imposes a nil floor on a negative amount or number required under Part IX to be determined by or in accordance with an algebraic formula, unless otherwise provided. It is unclear from this wording alone whether the paragraph (c) “difference” is such a formula or whether the amount is otherwise constrained; the Layer 1 C3 flag is not treated as a settled defect.",
+          "anchor": "s. 169(1.1)(c): “the difference between the total tax payable and the amount determined under paragraph (b)”; s. 125: “where an amount or a number is required under this Part to be determined or calculated by or in accordance with an algebraic formula” / « tout montant ou nombre dont la présente partie prévoit le calcul selon une formule algébrique »"
+        },
+        "overrides": {
+          "verdict": "ok"
+        },
+        "defLinks": {
+          "verdict": "ok"
+        }
+      },
+      "bilingual": {
+        "status": "agree",
+        "note": "Both versions prescribe the difference between total tax and paragraph (b)’s amount; section 125 also imposes a corresponding general negative-amount rule in both languages. The application of that general rule to this difference is escalated."
+      }
+    }
+  ],
+  "gaps": [
+    "Adjudication needed on whether ETA s. 125 nil-floor applies to the s. 169(1.1)(c) difference represented as subtraction, considering both language texts and the algebraic-formula criterion."
+  ],
+  "escalations": [
+    {
+      "question": "Does ETA s. 125 require Expr.excess (or otherwise a nil floor) for the s. 169(1.1)(c) difference?",
+      "readingA": {
+        "basis": "s. 125 applies when an amount is required to be determined by or in accordance with an algebraic formula; s. 169(1.1)(c) defines the amount as the difference between total tax and paragraph (b)’s calculated amount, so a negative result is deemed nil. French uses “calcul ... selon une formule algébrique” and “la différence”."
+      },
+      "readingB": {
+        "basis": "s. 169(1.1)(c) does not expressly call the difference a formula, and the paired allocation of an acquisition into improvement and non-improvement portions may constrain paragraph (b)’s amount; neither point alone settles whether the encoded inputs can yield a negative result."
+      },
+      "whatTurnsOnIt": "Whether the top-level subtraction in ITC-169-1.1C omits the general Part IX nil floor."
+    }
+  ],
+  "againstPriorRuns": {
+    "disagreements": "No prior verdict JSON was present in verifications/eta-input-tax-credits/. The registry records one earlier second-reading run, but its raw verdict artifact was absent from this checkout. This run found an additional ITC-225.1-11 edge omission and ITC-141-5 quote-span issue."
+  },
+  "patternCoverage": "Focused checks for error patterns 15/18/70 (complete overrides/deemings), 79 (quote-span coverage), 16/22 (formula floors), bilingual scope and gate classification. The complete library was reviewed as a checklist, but it was not applied rule-by-rule to the whole block.",
+  "jurisdiction": "Federal (Canada)",
+  "priorityAreas": "GST/HST & Excise Tax Act; this is a corporate tax/compliance adjacent review.",
+  "intersections": "No CBCA or provincial Securities Act intersection identified in the three provisions reviewed.",
+  "claimIssue": 77,
+  "statementHash": "stmt-bfae3358",
+  "statementHashNote": "Checked-in registry and claim issue #77 show stmt-bfae3358; live block agent brief showed stmt-1f637e25 on 2026-12-15. The discrepancy is unresolved and reported in the PR.",
+  "additionalReading": {
+    "role": "isolated independent adversarial reader requested for second reading/escalation support",
+    "model": "OpenAI Codex",
+    "date": "2026-12-15",
+    "scope": "Detailed 141.01 and 225.1 review; sample 169, 202, 225.2, 178.8; conceptual pattern check. Not a whole-block pass and same model family as reviewer of record. Its evidence on ITC-225.1-11 and ITC-141-5 is incorporated above."
+  }
+}
